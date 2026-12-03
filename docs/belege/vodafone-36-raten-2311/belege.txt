@@ -1,0 +1,37 @@
+Vodafone: XS und S nicht mit 36 Raten; Young-Tarife
+Gemessen 23.11.2026 mit dem Projekt-HTTP (Kennung TelcoRadar/1.0), robots.txt von www.vodafone.de
+erlaubt /privat/handys/ und /simplicity/; api.vodafone.de hat keine robots.txt. Gerät: Samsung Galaxy S26
+(virtualItem 253, hardwareId 57765 = 256 GB Black).
+
+1. REGEL "XS/S NICHT MIT 36 RATEN"
+   Produktseite https://www.vodafone.de/privat/handys/samsung-galaxy-s26.html und Tarifübersicht
+   .../alle-tarife-mit-vertrag.html tragen versteckte Meldungen (ws10-is-hidden, Kennungen
+   device-details-[gigakombi-][young-][tariff-]duration-notification), wörtlich:
+     "Du kannst Dein Smartphone nicht in 36 Raten zahlen, wenn Du den Tarif GigaMobil XS oder S wählst.
+      Du willst in 36 Raten zahlen? Wähl den Tarif M, L oder XL."
+     "In den Tarifen GigaMobil XS und S kannst Du Dein Smartphone nicht in 36 Raten zahlen. Du willst den
+      Tarif XS oder S? Wähl 24 oder 12 Raten."
+   Dieselben Sätze mit "GigaMobil Young XS und S" und "Im Tarif GigaMobil Young S" (Gigakombi).
+   Maschinenlesbares Merkmal: keines. glados/v2/tariff/v2/hardware liefert XS (267) und S (268) mit
+   financingDuration 12, 24 und 36 (auch mit virtualItemId=267,268,271&financingDuration=36).
+   Skripte device-details.bundle.js, core.js, vendor.js, flyout.bundle.js, global-page-options.js
+   nennen die Meldungskennungen nicht; die Ratenauswahl liest nur die Laufzeiten der Preisantwort.
+   -> Die Regel wird aus dem Meldungstext gelesen (vodafone_raten.hinweise); fehlt er, gilt die zuletzt
+      belegte Regel, Laufergebnis regel_36_raten_nicht_belegt nennt es.
+
+2. YOUNG
+   GET api.vodafone.de/glados/v2/tariff/v2/hardware?hardwareId=57765&businessTransaction=newContract&
+       salesChannel=Online.Young  ->  138 "GigaMobil Young XS", 139 S, 140 M, 141 L, 142 XL (je 12/24/36),
+       dazu FamilyCard S/M/L/XL (sub).
+   Produktseite: householdPortfolio.subscriptions.young ['138','139','140','141','142'];
+   additionalPageOptions.bntPromoHiddenSubscriptions.young ['140','141'] -> wählbar 138, 139, 142.
+   device-details.bundle.js: Hn[2024] = XS 138, S 139, M 140, L 141, XL 142.
+   Preise (S26 256 GB, 24 Raten): Young XS 14,99 € statt 21,99 € Monat 1-24; Young S 19,99 € statt 31,99 €;
+   Young XL 25,49 € statt 71,99 €.
+
+3. RATENZAHLUNGSRABATT
+   discount.monetary mit isFinancingDiscount true, "Ratenzahlungsrabatt: Wird für die Dauer der
+   Ratenzahlung gewährt" (Mobil XL: -3,00 € bei 36, -4,50 € bei 24, -9,00 € bei 12 Raten).
+   Die Preisantwort nennt Tarifphasen nur bis Monat 24; Monat 25 bis Ratenende = Listenpreis minus Rabatt.
+
+Fixtures: tests/fixtures/geraete/vodafone_*_s26_*20261123.*

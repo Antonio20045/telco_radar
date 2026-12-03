@@ -1,0 +1,2579 @@
+{
+ "anbieter": "vodafone-auto",
+ "datum": "2026-11-24",
+ "dauer_sekunden": 777.3,
+ "format": 1,
+ "frischegrenze_tage": 3,
+ "grund": null,
+ "karte": "vodafone.yaml",
+ "laufstatus": "gelesen",
+ "lesefrist_tage": 1,
+ "name": "Vodafone",
+ "seiten": [
+  {
+   "adresse": "https://www.vodafone.de/privat/handys/iphone-duo.html",
+   "geraet": "apple-iphone-duo",
+   "gescheitert": 1,
+   "grund": null,
+   "http_status": 200,
+   "kombinationen": [
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256 GB",
+      "tarif": "267"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "cf18cbcd5f2b90440f09c7ce2265cebf56c059446f2e2ffcdd1bee0246acd407",
+      "bildfolge": [
+       {
+        "ansicht": "333791242cb0",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
+       },
+       {
+        "ansicht": "28fbdf33d645",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XS"
+       },
+       {
+        "ansicht": "6b4d636ae1eb",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 75,45 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:09:55Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil XS"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256 GB",
+      "tarif": "267"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 289.0,
+      "rate": 55.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        19.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256 GB",
+      "tarif": "268"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "411163b549ad0da68994d9398d6364386c32d6309ef55110d96fa023594396c5",
+      "bildfolge": [
+       {
+        "ansicht": "333791242cb0",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
+       },
+       {
+        "ansicht": "dc187a99d5ff",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil S"
+       },
+       {
+        "ansicht": "6b4d636ae1eb",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 80,45 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:09:57Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256 GB",
+      "tarif": "268"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 289.0,
+      "rate": 55.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        24.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256 GB",
+      "tarif": "271"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "690897c9445d81a46a201be127b28665f02d38ccd5025ead89e8eb6faccb82e7",
+      "bildfolge": [
+       {
+        "ansicht": "333791242cb0",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
+       },
+       {
+        "ansicht": "7eaa845a1f27",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "6b4d636ae1eb",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 87,45 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:09:59Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil XL"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256 GB",
+      "tarif": "271"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 289.0,
+      "rate": 55.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        31.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256 GB",
+      "tarif": "267"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "dcef1f19113539d1db05cdca759fb06283b3462a4b6d5b198ffc2a2b5cbb53fb",
+      "bildfolge": [
+       {
+        "ansicht": "e64e6abe000b",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
+       },
+       {
+        "ansicht": "9afa4b65a5c3",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XS"
+       },
+       {
+        "ansicht": "b968a6ea3c1e",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 103,20 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:10:59Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil XS"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256 GB",
+      "tarif": "267"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 289.0,
+      "rate": 83.25,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        19.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256 GB",
+      "tarif": "268"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "95b464af1251d083882bc603499557d0637513da96d8c496d88c3090c7df4073",
+      "bildfolge": [
+       {
+        "ansicht": "e64e6abe000b",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
+       },
+       {
+        "ansicht": "2ac5caa27618",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil S"
+       },
+       {
+        "ansicht": "b968a6ea3c1e",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 108,20 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:11:01Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256 GB",
+      "tarif": "268"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 289.0,
+      "rate": 83.25,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        24.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256 GB",
+      "tarif": "271"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "ba22465beef8a965ce2781481a89ee60ae9c7de7759160b798f9b9eaf0061dac",
+      "bildfolge": [
+       {
+        "ansicht": "e64e6abe000b",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
+       },
+       {
+        "ansicht": "a250ce67d6eb",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "b968a6ea3c1e",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 113,70 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:11:02Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil XL"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256 GB",
+      "tarif": "271"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 289.0,
+      "rate": 83.25,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        30.45
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "256 GB",
+      "tarif": "267"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "3a00a9769aaddbced650e39d741291387a79e13245c60cbeeb051beb20dba30a",
+      "bildfolge": [
+       {
+        "ansicht": "bb83f91ff490",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
+       },
+       {
+        "ansicht": "57597d117e61",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XS"
+       },
+       {
+        "ansicht": "33f70ede1248",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 186,45 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:11:59Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil XS"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "256 GB",
+      "tarif": "267"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 289.0,
+      "rate": 166.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        19.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "256 GB",
+      "tarif": "268"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "aea6a2070aab6092dbd1e001bdb9fb60aeb0ab3c0ad1bbf80cf1a502d916571c",
+      "bildfolge": [
+       {
+        "ansicht": "bb83f91ff490",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
+       },
+       {
+        "ansicht": "d6af48f8c8b7",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil S"
+       },
+       {
+        "ansicht": "33f70ede1248",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 191,45 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:12:01Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "256 GB",
+      "tarif": "268"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 289.0,
+      "rate": 166.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        24.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "256 GB",
+      "tarif": "271"
+     },
+     "befunde": [
+      {
+       "feld": "rate",
+       "grund": "fehlt im Text, Antwort 166,50"
+      },
+      {
+       "feld": "tarifphasen",
+       "grund": "fehlt im Text, Antwort Monat 1–12: 25,95; Monat 13–24: 34,95"
+      }
+     ],
+     "beleg": {
+      "beleg_id": "600a72ae97e3489394eea658435d087ec2fcdc925002ebc249c2312f6a8d2b79",
+      "bildfolge": [
+       {
+        "ansicht": "bb83f91ff490",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
+       },
+       {
+        "ansicht": "fa07584b3858",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "33f70ede1248",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: Zuzahlung 289,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:12:02Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": "fehlt im Text, Antwort 166,50",
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "status": "befund",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "256 GB",
+      "tarif": "271"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 289.0,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "512 GB",
+      "tarif": "267"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "cd3ad8295880cf64d14ed575d1b1f4d515eecf3730dd44acb0bf8d328ccd050b",
+      "bildfolge": [
+       {
+        "ansicht": "a9196dc6e565",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
+       },
+       {
+        "ansicht": "d9f0554b40ae",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XS"
+       },
+       {
+        "ansicht": "820fba5fe876",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 75,45 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:12:59Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil XS"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "512 GB",
+      "tarif": "267"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 541.0,
+      "rate": 55.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        19.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "512 GB",
+      "tarif": "268"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "9ff4cd4ecd1eb53a826f2c2af5c666ca787df5fad09d4a7ded2499e12801d320",
+      "bildfolge": [
+       {
+        "ansicht": "a9196dc6e565",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
+       },
+       {
+        "ansicht": "b9ca4b1a19d4",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil S"
+       },
+       {
+        "ansicht": "820fba5fe876",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 80,45 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:13:01Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "512 GB",
+      "tarif": "268"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 541.0,
+      "rate": 55.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        24.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "512 GB",
+      "tarif": "271"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "0df57be1b44c71d4626f127c4afb7f856529de15dafaa5b233b317d03c67a473",
+      "bildfolge": [
+       {
+        "ansicht": "a9196dc6e565",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
+       },
+       {
+        "ansicht": "81f5585573bb",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "820fba5fe876",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 87,45 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:13:02Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil XL"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "512 GB",
+      "tarif": "271"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 541.0,
+      "rate": 55.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        31.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512 GB",
+      "tarif": "267"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "4679282175767828abf8b28caccbf3c6891f1a2477847a8f168ae0702d1a0f57",
+      "bildfolge": [
+       {
+        "ansicht": "cb8667869866",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
+       },
+       {
+        "ansicht": "52d9c4d42a61",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XS"
+       },
+       {
+        "ansicht": "9d76c84a3828",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 103,20 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:14:06Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil XS"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512 GB",
+      "tarif": "267"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 541.0,
+      "rate": 83.25,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        19.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512 GB",
+      "tarif": "268"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "0c9d94aa7621e41c57987c710028c82448678d34ad007df93510015d3633a15c",
+      "bildfolge": [
+       {
+        "ansicht": "cb8667869866",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
+       },
+       {
+        "ansicht": "763ca9f35d69",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil S"
+       },
+       {
+        "ansicht": "9d76c84a3828",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 108,20 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:14:07Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512 GB",
+      "tarif": "268"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 541.0,
+      "rate": 83.25,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        24.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512 GB",
+      "tarif": "271"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "c5c8ba871733c02dcbf1b002b13929b1315b280df16cd20d1f22cac81492a1d9",
+      "bildfolge": [
+       {
+        "ansicht": "cb8667869866",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
+       },
+       {
+        "ansicht": "4fef683db622",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "9d76c84a3828",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 113,70 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:14:09Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil XL"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512 GB",
+      "tarif": "271"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 541.0,
+      "rate": 83.25,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        30.45
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "512 GB",
+      "tarif": "267"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "a57b20d0b82ff0513901d906b336b75dc7ad1213c418a5dc5d2c6a0b02efa538",
+      "bildfolge": [
+       {
+        "ansicht": "b5f32cff67ac",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
+       },
+       {
+        "ansicht": "b96c4129ab22",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XS"
+       },
+       {
+        "ansicht": "04c459a9b38a",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 186,45 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:15:10Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil XS"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "512 GB",
+      "tarif": "267"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 541.0,
+      "rate": 166.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        19.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "512 GB",
+      "tarif": "268"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "4556dabe6353ab510a4f781df0336c551711b2807727a655f821893dc32b8704",
+      "bildfolge": [
+       {
+        "ansicht": "b5f32cff67ac",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
+       },
+       {
+        "ansicht": "9966a8a54193",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil S"
+       },
+       {
+        "ansicht": "04c459a9b38a",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 191,45 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:15:12Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "512 GB",
+      "tarif": "268"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 541.0,
+      "rate": 166.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        24.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "512 GB",
+      "tarif": "271"
+     },
+     "befunde": [
+      {
+       "feld": "rate",
+       "grund": "fehlt im Text, Antwort 166,50"
+      },
+      {
+       "feld": "tarifphasen",
+       "grund": "fehlt im Text, Antwort Monat 1–12: 25,95; Monat 13–24: 34,95"
+      }
+     ],
+     "beleg": {
+      "beleg_id": "1166ed580ce53d36c80bd3025e880ea78ff7dd34dec11f7c0a309b3c21c070b0",
+      "bildfolge": [
+       {
+        "ansicht": "b5f32cff67ac",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
+       },
+       {
+        "ansicht": "4414d9c4ccc8",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "04c459a9b38a",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: Zuzahlung 541,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:15:13Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": "fehlt im Text, Antwort 166,50",
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "status": "befund",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "512 GB",
+      "tarif": "271"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 541.0,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "1 TB",
+      "tarif": "267"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "4a40774cec80cc00cc55cee01072832e0ce2ca77a2862e961fa2c70bc1b45906",
+      "bildfolge": [
+       {
+        "ansicht": "3b8ab28b8f43",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
+       },
+       {
+        "ansicht": "dc3688b44b6b",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XS"
+       },
+       {
+        "ansicht": "635b2c236941",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 75,45 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:16:14Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil XS"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "1 TB",
+      "tarif": "267"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1027.0,
+      "rate": 55.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        19.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "1 TB",
+      "tarif": "268"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "2692c6aa41b79ba3ec965a178ca5fb1763a4aa6a09aac4bec0d1ee74d0a62113",
+      "bildfolge": [
+       {
+        "ansicht": "3b8ab28b8f43",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
+       },
+       {
+        "ansicht": "87d9c2aea4b9",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil S"
+       },
+       {
+        "ansicht": "635b2c236941",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 80,45 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:16:16Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "1 TB",
+      "tarif": "268"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1027.0,
+      "rate": 55.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        24.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "1 TB",
+      "tarif": "271"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "f110e92917de74ba01262504cfd1d31852d5c9386674be39ca2d77659e7a120e",
+      "bildfolge": [
+       {
+        "ansicht": "3b8ab28b8f43",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
+       },
+       {
+        "ansicht": "297c6f88a810",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "635b2c236941",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 87,45 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:16:18Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil XL"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "1 TB",
+      "tarif": "271"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1027.0,
+      "rate": 55.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        31.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "1 TB",
+      "tarif": "267"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "54c1859df4de99b9a7ce7be80bdb2005506ed8641b2f8194947fcb5e345d3149",
+      "bildfolge": [
+       {
+        "ansicht": "4e2cba7e2798",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
+       },
+       {
+        "ansicht": "dcca08281bdd",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XS"
+       },
+       {
+        "ansicht": "a64ab0894ec0",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 103,20 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:17:15Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil XS"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "1 TB",
+      "tarif": "267"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1027.0,
+      "rate": 83.25,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        19.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "1 TB",
+      "tarif": "268"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "d44f360390a39c630c01b20d7c9580356d489f3c53e3b4a28426ecf4b441d55b",
+      "bildfolge": [
+       {
+        "ansicht": "4e2cba7e2798",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
+       },
+       {
+        "ansicht": "b2653e305ad6",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil S"
+       },
+       {
+        "ansicht": "a64ab0894ec0",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 108,20 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:17:17Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "1 TB",
+      "tarif": "268"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1027.0,
+      "rate": 83.25,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        24.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "1 TB",
+      "tarif": "271"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "d072995ba46a249217e281f657676602b39983a5f09dedaa221d64912ef85f70",
+      "bildfolge": [
+       {
+        "ansicht": "4e2cba7e2798",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
+       },
+       {
+        "ansicht": "0d072141e34e",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "a64ab0894ec0",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 113,70 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:17:18Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil XL"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "1 TB",
+      "tarif": "271"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1027.0,
+      "rate": 83.25,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        30.45
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "1 TB",
+      "tarif": "267"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "ba418145c8e7e232e42c5b0b6b9268646d8f1df2074d2797a3c4f052522473cd",
+      "bildfolge": [
+       {
+        "ansicht": "ec6507f23702",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
+       },
+       {
+        "ansicht": "e10de2f0968b",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XS"
+       },
+       {
+        "ansicht": "03128320486e",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 186,45 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:18:17Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil XS"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "1 TB",
+      "tarif": "267"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1027.0,
+      "rate": 166.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        19.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "1 TB",
+      "tarif": "268"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "5a1837250a25f3dfd250a4079ffe154eee5bd0510b908dae112d198ff89885d0",
+      "bildfolge": [
+       {
+        "ansicht": "ec6507f23702",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
+       },
+       {
+        "ansicht": "1bb7942e6a35",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil S"
+       },
+       {
+        "ansicht": "03128320486e",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 191,45 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:18:18Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "1 TB",
+      "tarif": "268"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1027.0,
+      "rate": 166.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        24.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "1 TB",
+      "tarif": "271"
+     },
+     "befunde": [
+      {
+       "feld": "rate",
+       "grund": "fehlt im Text, Antwort 166,50"
+      },
+      {
+       "feld": "tarifphasen",
+       "grund": "fehlt im Text, Antwort Monat 1–12: 25,95; Monat 13–24: 34,95"
+      }
+     ],
+     "beleg": {
+      "beleg_id": "8ebb8c8486c5f955c8483f539d093aab9b9e11c3ac7d0536afe143894b62535b",
+      "bildfolge": [
+       {
+        "ansicht": "ec6507f23702",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
+       },
+       {
+        "ansicht": "7b3928c2db5e",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "03128320486e",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: Zuzahlung 1.027,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:18:20Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": "fehlt im Text, Antwort 166,50",
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "status": "befund",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "1 TB",
+      "tarif": "271"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1027.0,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "2 TB",
+      "tarif": "267"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "6024c6eec805cb74e745e4681257e1ee37a1a34afc152b38dd1cd6169b15f052",
+      "bildfolge": [
+       {
+        "ansicht": "ab767c9c437e",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
+       },
+       {
+        "ansicht": "c747760d16e5",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XS"
+       },
+       {
+        "ansicht": "addc936f0575",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 75,45 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:19:22Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil XS"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "2 TB",
+      "tarif": "267"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1764.99,
+      "rate": 55.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        19.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "2 TB",
+      "tarif": "268"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "81455879b4bbf22c9937bd2a353e05213218cd91998b6868c4f6bca04dbae20d",
+      "bildfolge": [
+       {
+        "ansicht": "ab767c9c437e",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
+       },
+       {
+        "ansicht": "d07b8db69eb4",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil S"
+       },
+       {
+        "ansicht": "addc936f0575",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 80,45 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:19:23Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "2 TB",
+      "tarif": "268"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1764.99,
+      "rate": 55.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        24.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "2 TB",
+      "tarif": "271"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "5cacd75760ecc0a954cdc42672a03262447571bb8fc80098c40c279fe427b5e1",
+      "bildfolge": [
+       {
+        "ansicht": "ab767c9c437e",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
+       },
+       {
+        "ansicht": "175865aa02a3",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "addc936f0575",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 87,45 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:19:25Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil XL"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "2 TB",
+      "tarif": "271"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1764.99,
+      "rate": 55.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        31.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "2 TB",
+      "tarif": "267"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "8af726732093657c13d44f26d73132cf32223dbb8c124204c0266517858ccc50",
+      "bildfolge": [
+       {
+        "ansicht": "d0ef1f691913",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
+       },
+       {
+        "ansicht": "0d434354389d",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XS"
+       },
+       {
+        "ansicht": "c4dfea71e5bd",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 103,20 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:20:28Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil XS"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "2 TB",
+      "tarif": "267"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1764.99,
+      "rate": 83.25,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        19.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "2 TB",
+      "tarif": "268"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "cfe95f9844506d51365eb3ee1743ed7014b45890c3292f6e40809bd109182311",
+      "bildfolge": [
+       {
+        "ansicht": "d0ef1f691913",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
+       },
+       {
+        "ansicht": "c32055e96f6a",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil S"
+       },
+       {
+        "ansicht": "c4dfea71e5bd",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 108,20 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:20:30Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "2 TB",
+      "tarif": "268"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1764.99,
+      "rate": 83.25,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        24.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "2 TB",
+      "tarif": "271"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "71821dee4ad99be30674534badeac2b0aec0e642062f5abe991d0265cb2dfa60",
+      "bildfolge": [
+       {
+        "ansicht": "d0ef1f691913",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
+       },
+       {
+        "ansicht": "c7220860d199",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "c4dfea71e5bd",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 113,70 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:20:32Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil XL"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "2 TB",
+      "tarif": "271"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1764.99,
+      "rate": 83.25,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        30.45
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "2 TB",
+      "tarif": "267"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "6374ee395dd0e5b8a2dc692455bf8b4ee8c511e04716987762dd7f98665bdb07",
+      "bildfolge": [
+       {
+        "ansicht": "6b062918b095",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
+       },
+       {
+        "ansicht": "348ac131482c",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XS"
+       },
+       {
+        "ansicht": "84dceff9656b",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 186,45 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:21:33Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil XS"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "2 TB",
+      "tarif": "267"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1764.99,
+      "rate": 166.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        19.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "2 TB",
+      "tarif": "268"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "4a9a3a28fcff850a9499f6369dae61452a7b41078005275f4e41caeafe7b0774",
+      "bildfolge": [
+       {
+        "ansicht": "6b062918b095",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
+       },
+       {
+        "ansicht": "45d1d00df4bf",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil S"
+       },
+       {
+        "ansicht": "84dceff9656b",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 191,45 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:21:35Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "tarifname": "Mobil S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "2 TB",
+      "tarif": "268"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1764.99,
+      "rate": 166.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        24.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "2 TB",
+      "tarif": "271"
+     },
+     "befunde": [
+      {
+       "feld": "rate",
+       "grund": "fehlt im Text, Antwort 166,50"
+      },
+      {
+       "feld": "tarifphasen",
+       "grund": "fehlt im Text, Antwort Monat 1–12: 25,95; Monat 13–24: 34,95"
+      }
+     ],
+     "beleg": {
+      "beleg_id": "4d8e229be11092d4f2b73cc09361d2091145ea4174d20f1a17422ef726175673",
+      "bildfolge": [
+       {
+        "ansicht": "6b062918b095",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
+       },
+       {
+        "ansicht": "90e83c1fcaf4",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "84dceff9656b",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: Zuzahlung 1.764,99 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-11-24T00:21:36Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": "fehlt im Text, Antwort 166,50",
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "status": "befund",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "2 TB",
+      "tarif": "271"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1764.99,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    }
+   ],
+   "ladung": {
+    "abstand_s": 2.0,
+    "anfragen": 157,
+    "beendet": 156,
+    "dokument": "complete",
+    "geladen": true,
+    "offen": {
+     "cdn.dimml.io": 1,
+     "collect.vodafone.de": 1,
+     "tags.vodafone.de": 1
+    },
+    "ohne_antwort_ms": 0,
+    "sekunden": 20.9,
+    "takte_ms": 17900,
+    "wartet_auf": "load"
+   },
+   "speicher_gb": 256,
+   "sperre": null,
+   "status": "gelesen",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": 0.14285714285714285,
+    "anteil_knoepfe": 1.0,
+    "felder_gefunden": 36,
+    "felder_gesucht": 252,
+    "knoepfe_gefunden": 74,
+    "knoepfe_gesucht": 74
+   },
+   "verworfen": 60,
+   "zustand": "neu"
+  }
+ ],
+ "seitengrund": null,
+ "seitenstand": null,
+ "ueberfaellig": [],
+ "uebersichten": [],
+ "vertragsform": "tarif_plus_ratenkauf",
+ "zeitbudget_sekunden": 10219
+}

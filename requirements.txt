@@ -1,0 +1,42 @@
+httpx>=0.27
+# collect/http.py prueft TLS gegen DIESES Buendel statt gegen den
+# Zertifikatsspeicher des Containers. Der wechselt mit dem Basis-Image des
+# Runners, und am 07.08.2026 fiel die NTIA deshalb mit
+# CERTIFICATE_VERIFY_FAILED aus - obwohl dieselbe URL anderswo 200 lieferte.
+certifi>=2024.2
+feedparser>=6.0
+beautifulsoup4>=4.12
+soupsieve<4.0
+PyYAML>=6.0
+Jinja2>=3.1
+Markdown>=3.6
+# <9.2 seit 02.11.2026: pytest 9.2 entfernt Item._nodeid, mutmut 3.8.0 scheitert
+# dann mit "failed to collect stats" (Stufe 5, test_mutation, test_auftrag).
+pytest>=8.0,<9.2
+playwright>=1.44
+# report/bilder.py misst jeden Bildkandidaten, bevor es einen auswaehlt, und
+# rechnet ihn auf Zeitungsmasse herunter. Ohne Pillow gaebe es weder das eine
+# noch das andere - und die Titelseite haette wieder 120x90-Bilder.
+Pillow>=10.0
+# Nur fuer die TESTS des Signup-Dienstes (tests/test_signup_service.py). Der
+# Dienst selbst laeuft auf Render aus service/signup/requirements.txt und
+# zieht die Pipeline-Abhaengigkeiten nicht mit - er ist ein eigener Prozess.
+# Hier stehen sie, damit sich der Test in CI nicht mangels Import
+# ueberspringt: ein Skip sieht im Protokoll aus wie ein Erfolg.
+fastapi>=0.115
+# Volltext-Uebersetzung (src/telco_radar/uebersetzung/). py3langid erkennt die
+# Sprache - IMMER auf dem Fliesstext, nie auf der Ueberschrift: auf Titeln
+# gemessen galt "AT&T, Ericsson demonstrate drone-sensing 5G capabilities" als
+# franzoesisch. trafilatura zieht den Artikeltext aus der Seite; ein Eigenbau
+# darueber liefert frueher oder spaeter Navigation und Cookie-Banner statt des
+# Artikels, und das steht dann uebersetzt auf der eigenen Domain.
+#
+# Beide fallen GESCHLOSSEN aus: fehlt die Bibliothek, wird nichts uebersetzt -
+# nicht alles.
+# <0.4 seit 03.09.2026: 0.4.0 hat die API geaendert - der Import
+# `from py3langid.langid import LanguageIdentifier, MODEL_FILE` (sprache.py)
+# scheitert, die Spracherkennung enthaelt sich, 14 Uebersetzungs-Tests fallen.
+# Gruen gewesen ist die Suite zuletzt mit 0.3.0 (CI-Lauf 33333961330,
+# 30.08.2026). Eine Anpassung an 0.4 ist ein eigener Auftrag, kein Pin.
+py3langid>=0.2,<0.4
+trafilatura>=1.8

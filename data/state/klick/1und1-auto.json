@@ -1,0 +1,3864 @@
+{
+ "anbieter": "1und1-auto",
+ "datum": "2026-11-22",
+ "dauer_sekunden": 244.1,
+ "format": 1,
+ "frischegrenze_tage": 3,
+ "grund": null,
+ "karte": "1und1.yaml",
+ "laufstatus": "gelesen",
+ "lesefrist_tage": 1,
+ "name": "1&1",
+ "seiten": [
+  {
+   "adresse": "https://mobile.1und1.de/iphone-duo",
+   "geraet": "apple-iphone-duo",
+   "gescheitert": 0,
+   "grund": null,
+   "http_status": 200,
+   "kombinationen": [
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256",
+      "tarif": "tariff-anf-s-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "5c5d5eae7e3a1f90afc6deaf0ba4803a829b704d52468da2509584a947f73acf",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+      "zeitpunkt": "2026-11-22T00:03:37Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 77.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2376.0",
+      "tarifname": "1&1 All-Net-Flat S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256",
+      "tarif": "tariff-anf-s-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256",
+      "tarif": "tariff-anf-m-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "14976671cf0114f21a405a6caf302f561208f1e42ea962334ba9c74e419ab783",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+      "zeitpunkt": "2026-11-22T00:03:37Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 82.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2376.0",
+      "tarifname": "1&1 All-Net-Flat M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256",
+      "tarif": "tariff-anf-m-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256",
+      "tarif": "tariff-anf-l-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "44949203be9f732470546ec165b9d365d7a66be8a714bad9bd2579c1bf26ea54",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+      "zeitpunkt": "2026-11-22T00:03:38Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 87.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2376.0",
+      "tarifname": "1&1 All-Net-Flat L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256",
+      "tarif": "tariff-anf-l-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256",
+      "tarif": "tariff-anf-xxl-unlimited-s-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "feefe162dd6811f6f97dee185b5976375e6204c9df5e45d4789ae8028e072211",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+      "zeitpunkt": "2026-11-22T00:03:38Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 82.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2376.0",
+      "tarifname": "1&1 Unlimited on demand S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256",
+      "tarif": "tariff-anf-xxl-unlimited-s-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256",
+      "tarif": "tariff-anf-xxl-unlimited-m-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "3179c35705f2cb2ba3c2e613298ac7eb2ea3f8356b2b25302008b2007276a0f1",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+      "zeitpunkt": "2026-11-22T00:03:38Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 87.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2376.0",
+      "tarifname": "1&1 Unlimited on demand M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256",
+      "tarif": "tariff-anf-xxl-unlimited-m-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256",
+      "tarif": "tariff-anf-xxl-unlimited-l-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "7272df9feedee39e476869ff7fad3499aa69aa7cd01f29d7fb04253bd8966354",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+      "zeitpunkt": "2026-11-22T00:03:38Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 92.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2376.0",
+      "tarifname": "1&1 Unlimited on demand L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256",
+      "tarif": "tariff-anf-xxl-unlimited-l-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256",
+      "tarif": "tariff-anf-xxl-unlimited-xl-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "56b3b45cb21161c00c1c2d02cdbd534e15d874ea1987ba315adfa9d6048406f4",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+      "zeitpunkt": "2026-11-22T00:03:38Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 102.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e0f6e368-a241-4e80-822d-4efd9b27d416",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2376.0",
+      "tarifname": "1&1 Unlimited XL"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256",
+      "tarif": "tariff-anf-xxl-unlimited-xl-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256",
+      "tarif": "tariff-anf-s-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "02def1b7450c5e80c33e575592c40301ebc4fd0921180c49b29912729a453812",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+      "zeitpunkt": "2026-11-22T00:04:03Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 109.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2400.0",
+      "tarifname": "1&1 All-Net-Flat S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256",
+      "tarif": "tariff-anf-s-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256",
+      "tarif": "tariff-anf-m-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "1329985e0df86011a2fbfb43409babff2ec70b7d28f5f05cdc278b9e53d7bb3d",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+      "zeitpunkt": "2026-11-22T00:04:03Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 114.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2400.0",
+      "tarifname": "1&1 All-Net-Flat M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256",
+      "tarif": "tariff-anf-m-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256",
+      "tarif": "tariff-anf-l-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "561d4186542e62189ce30eae1097ede16eace400f71e9c57217c31026641ec61",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+      "zeitpunkt": "2026-11-22T00:04:03Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 119.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2400.0",
+      "tarifname": "1&1 All-Net-Flat L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256",
+      "tarif": "tariff-anf-l-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256",
+      "tarif": "tariff-anf-xxl-unlimited-s-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "b1f6a47283590a2b8d693f20ce7ec97442355718ae14d97fabc148d56995ef73",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+      "zeitpunkt": "2026-11-22T00:04:03Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 114.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2400.0",
+      "tarifname": "1&1 Unlimited on demand S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256",
+      "tarif": "tariff-anf-xxl-unlimited-s-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256",
+      "tarif": "tariff-anf-xxl-unlimited-m-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "f3a4a42ac25a6e518b1b85760b7ca0d95d695ba5c90033e1978f4513a3d1c078",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+      "zeitpunkt": "2026-11-22T00:04:04Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 119.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2400.0",
+      "tarifname": "1&1 Unlimited on demand M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256",
+      "tarif": "tariff-anf-xxl-unlimited-m-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256",
+      "tarif": "tariff-anf-xxl-unlimited-l-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "fb34365dcdca0b8b1ae3658d0cd0befeb068fcca1696e1dc9959e33985402588",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+      "zeitpunkt": "2026-11-22T00:04:04Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 124.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2400.0",
+      "tarifname": "1&1 Unlimited on demand L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256",
+      "tarif": "tariff-anf-xxl-unlimited-l-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256",
+      "tarif": "tariff-anf-xxl-unlimited-xl-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "b6ce51d42b6d0e307c10c83c6673b4abc8933d76c90cec0c64aadba5afe4e05b",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+      "zeitpunkt": "2026-11-22T00:04:04Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 134.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=1420b43b-bc98-4924-9e39-299afd60aa60",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2400.0",
+      "tarifname": "1&1 Unlimited XL"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256",
+      "tarif": "tariff-anf-xxl-unlimited-xl-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "512",
+      "tarif": "tariff-anf-s-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "46da479c1480057fa92f8080a0ee56eb22e6ccfbd51c22cb4194611c7ef29c16",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+      "zeitpunkt": "2026-11-22T00:04:29Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 84.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2628.0",
+      "tarifname": "1&1 All-Net-Flat S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "512",
+      "tarif": "tariff-anf-s-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "512",
+      "tarif": "tariff-anf-m-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "e3aeb811545206758bc428e07fb971f3358ae6a035386b46c34c28bd2bcea108",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+      "zeitpunkt": "2026-11-22T00:04:29Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 89.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2628.0",
+      "tarifname": "1&1 All-Net-Flat M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "512",
+      "tarif": "tariff-anf-m-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "512",
+      "tarif": "tariff-anf-l-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "f22f593ed8889eb08f8ec147024f86f0f4e3428bc4eb17f68226c6208507f733",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+      "zeitpunkt": "2026-11-22T00:04:29Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 94.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2628.0",
+      "tarifname": "1&1 All-Net-Flat L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "512",
+      "tarif": "tariff-anf-l-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "512",
+      "tarif": "tariff-anf-xxl-unlimited-s-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "8a3d6708a19102501db4844c542e42e6bd908fb6b26f1b7a737cb27f28a43f51",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+      "zeitpunkt": "2026-11-22T00:04:29Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 89.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2628.0",
+      "tarifname": "1&1 Unlimited on demand S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "512",
+      "tarif": "tariff-anf-xxl-unlimited-s-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "512",
+      "tarif": "tariff-anf-xxl-unlimited-m-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "de000e11d26d7a2bf926d44d2cc7d06c3246b19eb4fb8bf3b1f0d31c2f9ae292",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+      "zeitpunkt": "2026-11-22T00:04:29Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 94.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2628.0",
+      "tarifname": "1&1 Unlimited on demand M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "512",
+      "tarif": "tariff-anf-xxl-unlimited-m-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "512",
+      "tarif": "tariff-anf-xxl-unlimited-l-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "0d24161341958a23fda889e5e79f01489a79df37032dd21833302098dafd62b4",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+      "zeitpunkt": "2026-11-22T00:04:29Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 99.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2628.0",
+      "tarifname": "1&1 Unlimited on demand L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "512",
+      "tarif": "tariff-anf-xxl-unlimited-l-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "512",
+      "tarif": "tariff-anf-xxl-unlimited-xl-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "1f7e451c50552c79daaebe2dc5685744aff74f668ed3be5cc9cd4dac2deefcde",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+      "zeitpunkt": "2026-11-22T00:04:30Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 109.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=90243f23-f378-4eea-823f-a411ea491e28",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2628.0",
+      "tarifname": "1&1 Unlimited XL"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "512",
+      "tarif": "tariff-anf-xxl-unlimited-xl-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512",
+      "tarif": "tariff-anf-s-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "8a49929eed6f05af6ba04aa2254f360dbaf6fdf33f23903e43a1a079bb58dbf8",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+      "zeitpunkt": "2026-11-22T00:04:58Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 120.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2640.0",
+      "tarifname": "1&1 All-Net-Flat S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512",
+      "tarif": "tariff-anf-s-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512",
+      "tarif": "tariff-anf-m-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "8bad416ba4dca950b4231608e8d983758ac32073bc018e789b901e4273177de8",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+      "zeitpunkt": "2026-11-22T00:04:58Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 125.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2640.0",
+      "tarifname": "1&1 All-Net-Flat M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512",
+      "tarif": "tariff-anf-m-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512",
+      "tarif": "tariff-anf-l-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "1a275284b5779caa28b7158a3db44207e70d311bd90cd090ea954c6d186b0516",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+      "zeitpunkt": "2026-11-22T00:04:58Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 130.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2640.0",
+      "tarifname": "1&1 All-Net-Flat L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512",
+      "tarif": "tariff-anf-l-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512",
+      "tarif": "tariff-anf-xxl-unlimited-s-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "2fe5c71a112686e0193016c67b132d0ea077943133114a302ed6bd88c2b9e042",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+      "zeitpunkt": "2026-11-22T00:04:58Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 125.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2640.0",
+      "tarifname": "1&1 Unlimited on demand S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512",
+      "tarif": "tariff-anf-xxl-unlimited-s-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512",
+      "tarif": "tariff-anf-xxl-unlimited-m-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "4ddf8ddf7f60b4453d821c0c861ec14e59092278b70d8e474dcd37a218139646",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+      "zeitpunkt": "2026-11-22T00:04:58Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 130.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2640.0",
+      "tarifname": "1&1 Unlimited on demand M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512",
+      "tarif": "tariff-anf-xxl-unlimited-m-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512",
+      "tarif": "tariff-anf-xxl-unlimited-l-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "e79bdff75c08adf7ee410b845153db1143e29d40888291a2faced6d11acd8f06",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+      "zeitpunkt": "2026-11-22T00:04:58Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 135.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2640.0",
+      "tarifname": "1&1 Unlimited on demand L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512",
+      "tarif": "tariff-anf-xxl-unlimited-l-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512",
+      "tarif": "tariff-anf-xxl-unlimited-xl-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "466198f5ce3ef09d4e37c5f9af571cc0372245496e9328f28c2f04ffa99d128e",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+      "zeitpunkt": "2026-11-22T00:04:59Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 145.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=96ce0518-9dee-4fbc-bee2-12f1dee9e263",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "2640.0",
+      "tarifname": "1&1 Unlimited XL"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512",
+      "tarif": "tariff-anf-xxl-unlimited-xl-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "1024",
+      "tarif": "tariff-anf-s-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "c2c67560c3d293f3c0f99b34cc68b909e6bb8ad04bc49446ca77eb2dd2555a35",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+      "zeitpunkt": "2026-11-22T00:05:24Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 98.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3168.0",
+      "tarifname": "1&1 All-Net-Flat S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "1024",
+      "tarif": "tariff-anf-s-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "1024",
+      "tarif": "tariff-anf-m-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "9999e1c22ffa31792dfdb8e2a4852242ee169f2e0870ce217e4c2053bfc0f8c1",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+      "zeitpunkt": "2026-11-22T00:05:24Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 103.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3168.0",
+      "tarifname": "1&1 All-Net-Flat M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "1024",
+      "tarif": "tariff-anf-m-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "1024",
+      "tarif": "tariff-anf-l-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "35787e8df2eedccee12c550af5971c465e61331cfd37913f80f14fd0cc9c94c8",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+      "zeitpunkt": "2026-11-22T00:05:24Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 108.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3168.0",
+      "tarifname": "1&1 All-Net-Flat L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "1024",
+      "tarif": "tariff-anf-l-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "1024",
+      "tarif": "tariff-anf-xxl-unlimited-s-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "2d7f0b4a3c6cc01444cc2ba35e14f59ada97e0ef08650d7b80e4b3e0afc43500",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+      "zeitpunkt": "2026-11-22T00:05:25Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 103.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3168.0",
+      "tarifname": "1&1 Unlimited on demand S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "1024",
+      "tarif": "tariff-anf-xxl-unlimited-s-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "1024",
+      "tarif": "tariff-anf-xxl-unlimited-m-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "c87c745023702be595c75ebe334b52b312fd4e6dd9d6a3722f06c17ed03414b5",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+      "zeitpunkt": "2026-11-22T00:05:25Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 108.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3168.0",
+      "tarifname": "1&1 Unlimited on demand M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "1024",
+      "tarif": "tariff-anf-xxl-unlimited-m-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "1024",
+      "tarif": "tariff-anf-xxl-unlimited-l-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "61f29b7438f70a1df20ff2478bdef21f47baa194ef7a66ee594fa560bf0b3066",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+      "zeitpunkt": "2026-11-22T00:05:25Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 113.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3168.0",
+      "tarifname": "1&1 Unlimited on demand L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "1024",
+      "tarif": "tariff-anf-xxl-unlimited-l-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "1024",
+      "tarif": "tariff-anf-xxl-unlimited-xl-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "8d04bf0198e0e771a31ced022bf961a010678d5bf0413dff56ecd41f8a57842e",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+      "zeitpunkt": "2026-11-22T00:05:25Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 123.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=e54525bd-6085-4999-bd42-1f3f195652de",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3168.0",
+      "tarifname": "1&1 Unlimited XL"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "1024",
+      "tarif": "tariff-anf-xxl-unlimited-xl-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "1024",
+      "tarif": "tariff-anf-s-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "4ec4aa62092384762b2d21a3f3470a63431dd1baeda8a6591f00c6b3f17bbffd",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+      "zeitpunkt": "2026-11-22T00:05:53Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 141.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3168.0",
+      "tarifname": "1&1 All-Net-Flat S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "1024",
+      "tarif": "tariff-anf-s-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "1024",
+      "tarif": "tariff-anf-m-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "978185d76477c5c42c211de687cd46115c5ef4421d05bb6b34f9b27c5833685c",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+      "zeitpunkt": "2026-11-22T00:05:53Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 146.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3168.0",
+      "tarifname": "1&1 All-Net-Flat M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "1024",
+      "tarif": "tariff-anf-m-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "1024",
+      "tarif": "tariff-anf-l-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "c53f4251ae4a4f6883b2ccfc22a13c20964c106b9e855b4adc7c244fdd7d6499",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+      "zeitpunkt": "2026-11-22T00:05:53Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 151.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3168.0",
+      "tarifname": "1&1 All-Net-Flat L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "1024",
+      "tarif": "tariff-anf-l-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "1024",
+      "tarif": "tariff-anf-xxl-unlimited-s-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "57df0965c161fac12b2c84d499c8951f69975e3683a23c9b42c053c00840d6e7",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+      "zeitpunkt": "2026-11-22T00:05:54Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 146.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3168.0",
+      "tarifname": "1&1 Unlimited on demand S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "1024",
+      "tarif": "tariff-anf-xxl-unlimited-s-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "1024",
+      "tarif": "tariff-anf-xxl-unlimited-m-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "35625d86cffbafa342b44a7310875679699a06a787e3594bbdb7b77cabb336d1",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+      "zeitpunkt": "2026-11-22T00:05:54Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 151.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3168.0",
+      "tarifname": "1&1 Unlimited on demand M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "1024",
+      "tarif": "tariff-anf-xxl-unlimited-m-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "1024",
+      "tarif": "tariff-anf-xxl-unlimited-l-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "6251542bca2e1bf618ac29f327f9ce890770f83d62efb37220917b7fa08bd54a",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+      "zeitpunkt": "2026-11-22T00:05:54Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 156.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3168.0",
+      "tarifname": "1&1 Unlimited on demand L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "1024",
+      "tarif": "tariff-anf-xxl-unlimited-l-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "1024",
+      "tarif": "tariff-anf-xxl-unlimited-xl-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "a9bf2bf917e528eaf85475a1417be1fef2757fc14f7f7d6b520611a68ab3efb5",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+      "zeitpunkt": "2026-11-22T00:05:54Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 166.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=b30a1809-cda9-4a81-9d33-f8f1566ae10e",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3168.0",
+      "tarifname": "1&1 Unlimited XL"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "1024",
+      "tarif": "tariff-anf-xxl-unlimited-xl-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "2048",
+      "tarif": "tariff-anf-s-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "ec3205b06e459ab9f7f537c748f897a8ba4353883db9ea785f421c0b586277f3",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+      "zeitpunkt": "2026-11-22T00:06:22Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 119.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3924.0",
+      "tarifname": "1&1 All-Net-Flat S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "2048",
+      "tarif": "tariff-anf-s-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "2048",
+      "tarif": "tariff-anf-m-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "de585a683de7d5f1f395240f03b5cd4f2706fbf3e793e7f6999cf31e134cb7d9",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+      "zeitpunkt": "2026-11-22T00:06:22Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 124.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3924.0",
+      "tarifname": "1&1 All-Net-Flat M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "2048",
+      "tarif": "tariff-anf-m-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "2048",
+      "tarif": "tariff-anf-l-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "2acde7c7f15fa078c4a3f7801839a1597408c4fd333075cf2b3cf7fbaa93b502",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+      "zeitpunkt": "2026-11-22T00:06:22Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 129.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3924.0",
+      "tarifname": "1&1 All-Net-Flat L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "2048",
+      "tarif": "tariff-anf-l-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "2048",
+      "tarif": "tariff-anf-xxl-unlimited-s-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "de5c4edf6789ee01396fe7b2939aea71231130497841e8826a811371175de8ac",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+      "zeitpunkt": "2026-11-22T00:06:22Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 124.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3924.0",
+      "tarifname": "1&1 Unlimited on demand S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "2048",
+      "tarif": "tariff-anf-xxl-unlimited-s-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "2048",
+      "tarif": "tariff-anf-xxl-unlimited-m-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "f6e164d4aafd9534579c6dd3c37c3ef9b16e5fd4e53d45981c522201e46a2f72",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+      "zeitpunkt": "2026-11-22T00:06:22Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 129.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3924.0",
+      "tarifname": "1&1 Unlimited on demand M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "2048",
+      "tarif": "tariff-anf-xxl-unlimited-m-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "2048",
+      "tarif": "tariff-anf-xxl-unlimited-l-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "7d87d74123ba1f5904f64a3ee24e023a226b4422c8ebc3887fde9a4b0f2e2633",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+      "zeitpunkt": "2026-11-22T00:06:23Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 134.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3924.0",
+      "tarifname": "1&1 Unlimited on demand L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "2048",
+      "tarif": "tariff-anf-xxl-unlimited-l-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "2048",
+      "tarif": "tariff-anf-xxl-unlimited-xl-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "b22e54923e3ac17126e234baf6e9a47a0a5cbcf543b5216bc4ac4667f6dd4ce7",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+      "zeitpunkt": "2026-11-22T00:06:23Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 144.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=d8f4c8dd-dd13-45f1-ab39-96ee9a234a41",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3924.0",
+      "tarifname": "1&1 Unlimited XL"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "2048",
+      "tarif": "tariff-anf-xxl-unlimited-xl-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "2048",
+      "tarif": "tariff-anf-s-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "0b2748b4fac64bad300e32a84a4da302ce5c4f50472b4f6713da0a7f473e2909",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+      "zeitpunkt": "2026-11-22T00:06:51Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 173.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3936.0",
+      "tarifname": "1&1 All-Net-Flat S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "2048",
+      "tarif": "tariff-anf-s-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "2048",
+      "tarif": "tariff-anf-m-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "c37fb3243d613b5ff0e7014bbfb2792b554c82d086f3cea3e8970ad9a673d22d",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+      "zeitpunkt": "2026-11-22T00:06:51Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 178.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3936.0",
+      "tarifname": "1&1 All-Net-Flat M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "2048",
+      "tarif": "tariff-anf-m-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "2048",
+      "tarif": "tariff-anf-l-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "4157aba1dd3a9782c254fca525956c91655d91f816fb4a0929a0ac7edbbc848f",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+      "zeitpunkt": "2026-11-22T00:06:51Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 183.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3936.0",
+      "tarifname": "1&1 All-Net-Flat L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "2048",
+      "tarif": "tariff-anf-l-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "2048",
+      "tarif": "tariff-anf-xxl-unlimited-s-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "3c0f4f3240ae8a641aaca9dc56f926e1d7a0b414df9a83805373182501736580",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+      "zeitpunkt": "2026-11-22T00:06:51Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 178.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3936.0",
+      "tarifname": "1&1 Unlimited on demand S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "2048",
+      "tarif": "tariff-anf-xxl-unlimited-s-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "2048",
+      "tarif": "tariff-anf-xxl-unlimited-m-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "0438bf346bbc76cf48f0dcc18c4042bcef3de406538bba2b6a3af656bc628d15",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+      "zeitpunkt": "2026-11-22T00:06:52Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 183.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3936.0",
+      "tarifname": "1&1 Unlimited on demand M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "2048",
+      "tarif": "tariff-anf-xxl-unlimited-m-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "2048",
+      "tarif": "tariff-anf-xxl-unlimited-l-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "63a7f69a74e8554e7786ce68957c33d1a501ddfe9fb5f44888b3c7ad8f46e10a",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+      "zeitpunkt": "2026-11-22T00:06:52Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 188.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3936.0",
+      "tarifname": "1&1 Unlimited on demand L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "2048",
+      "tarif": "tariff-anf-xxl-unlimited-l-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "2048",
+      "tarif": "tariff-anf-xxl-unlimited-xl-mvl"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "0b9a1fea72a800421e9292d26f4e94ba1b60be7fcba1b5080bf1989e64eeed5c",
+      "bildfolge": [
+       {
+        "schritt": "preis",
+        "text": "Preisbereich der Anbieterseite nach der Wahl"
+       }
+      ],
+      "bildfolge_fehlt": [
+       "geraet_speicher: Der Speicher steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl",
+       "tarif: Die Tarifkachel selbst ist das Bild des Belegs",
+       "laufzeit: Die Laufzeit steht nur auf der Produktseite, das Bild entsteht auf der Tarifauswahl"
+      ],
+      "seite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+      "zeitpunkt": "2026-11-22T00:06:52Z"
+     },
+     "beleg_status": "offen",
+     "buendel": {
+      "buendelbetrag": 198.99,
+      "einmalzahlung": 0.0
+     },
+     "diagnose": {
+      "antwort_betrag": null,
+      "antwort_einmalzahlung": null,
+      "antwort_laufzeit": null,
+      "folgeseite": "https://mobile.1und1.de/flow2/mobile/ssc-private/tariffselect?tariffChangeUrl=%2F%2Fmobile.1und1.de%2Fiphone-duo&optionalPrecedingDocuments=%2F%2Fmobile.1und1.de%2Fiphone-duo&addFlowStates=tradeInAvailable%2CbrandApple%2Ciphone18Series%2CwatchAvailable%2CaskWatch%2CaskHeadphones&traceId=7df6f7d8-6f9d-4ee8-97d7-a0410bc06cdd",
+      "fundstellen": [],
+      "gleicher_betrag": null,
+      "kachel_betrag": true,
+      "kachel_einmalzahlung": true,
+      "ohne_suche": null
+     },
+     "grund": null,
+     "luecken": [
+      "anzahlung",
+      "tarifphasen",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb"
+     ],
+     "nachweise": {
+      "geraetegesamtpreis": "3936.0",
+      "tarifname": "1&1 Unlimited XL"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "2048",
+      "tarif": "tariff-anf-xxl-unlimited-xl-mvl"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    }
+   ],
+   "ladung": {
+    "abstand_s": 2.0,
+    "anfragen": 45,
+    "beendet": 44,
+    "dokument": "complete",
+    "geladen": true,
+    "offen": {
+     "cdn.appdynamics.com": 1
+    },
+    "ohne_antwort_ms": 0,
+    "sekunden": 8.5,
+    "takte_ms": 3700,
+    "wartet_auf": "load"
+   },
+   "speicher_gb": 256,
+   "sperre": null,
+   "status": "gelesen",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": 0.2857142857142857,
+    "anteil_knoepfe": 1.0,
+    "felder_gefunden": 112,
+    "felder_gesucht": 392,
+    "knoepfe_gefunden": 26,
+    "knoepfe_gesucht": 26
+   },
+   "verworfen": 67,
+   "zustand": "neu"
+  }
+ ],
+ "seitengrund": null,
+ "ueberfaellig": [],
+ "uebersichten": [],
+ "vertragsform": "ein_vertrag",
+ "zeitbudget_sekunden": 10219
+}

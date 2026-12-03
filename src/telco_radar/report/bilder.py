@@ -1,0 +1,429 @@
+"""Bilder fuer den Wochenbericht: beschaffen, MESSEN, verkleinern, ablegen.
+
+Kein Deckel je Lauf (bis 06.08.2026 wurden 153 von 193 Meldungen nie gefragt).
+Die GROESSE entscheidet, nicht die Herkunft: Feed-Bild und `og:image` werden
+gemessen, das breitere gewinnt; ist das Feed-Bild breit genug (`_GUT_GENUG`),
+bleibt der teure Abruf der Artikelseite aus. Abgelegt wird als JPEG in
+Zeitungsmass (`_BREIT_GROSS`, `_BREIT_KLEIN`) unter data/state/report_images/,
+beim Rendern nach site/images/ kopiert. Ins Repo kommt nur die Quelle
+(`bild_quellen`); Render holt die Datei beim Bau (`scripts/bilder_holen.py`).
+"""
+
+from __future__ import annotations
+
+import hashlib
+import io
+import logging
+import re
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+
+import httpx
+
+from .. import bild_quellen
+
+log = logging.getLogger(__name__)
+
+_MAX_BYTES = 6_000_000
+_TIMEOUT = 10.0
+_MIND_BYTES_BILD = 2_000
+_UA = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+)
+_KOPF = {"User-Agent": _UA}
+TRANSPORT: httpx.BaseTransport | None = None
+_ERLAUBTE_TYPEN = ("image/jpeg", "image/png", "image/webp", "image/avif", "image/jpg")
+
+_GLEICHZEITIG = 12
+
+_BREIT_GROSS = 1280
+_BREIT_KLEIN = 800
+_JPEG_QUALITAET = 78
+_GUT_GENUG = 1000
+_MIND_BREITE = 400
+MIND_BREITE_GROSS = 800
+
+_OG_RE = (
+    re.compile(
+        r'<meta[^>]+property=["\']og:image(?::url)?["\'][^>]+content=["\']([^"\']+)',
+        re.I,
+    ),
+    re.compile(
+        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image(?::url)?["\']',
+        re.I,
+    ),
+    re.compile(
+        r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)', re.I
+    ),
+)
+_MUELL = re.compile(
+    r"(logo|sprite|favicon|/icons?[-_/.]|placeholder|avatar|1x1|"
+    r"pixel|spacer|blank)",
+    re.I,
+)
+
+
+def bildordner(root: Path) -> Path:
+    return Path(root) / "data" / "state" / "report_images"
+
+
+def _taugt(url: str) -> bool:
+    if not url or not url.startswith(("http://", "https://")):
+        return False
+    return not _MUELL.search(urlsplit(url).path)
+
+
+def og_bild(seiten_url: str, client: httpx.Client) -> str:
+    """Die og:image-URL einer Artikelseite, oder "" wenn es keine gibt."""
+    try:
+        r = client.get(seiten_url, follow_redirects=True)
+        if r.status_code != 200 or "html" not in r.headers.get("content-type", ""):
+            return ""
+        kopf = r.text[:200_000]
+        for muster in _OG_RE:
+            m = muster.search(kopf)
+            if m:
+                url = urljoin(str(r.url), m.group(1).strip())
+                if _taugt(url):
+                    return url
+    except (httpx.HTTPError, ValueError, UnicodeDecodeError) as exc:
+        log.debug("og:image fehlgeschlagen fuer %s: %s", seiten_url, exc)
+    return ""
+
+
+def _hol(bild_url: str, client: httpx.Client) -> bytes:
+    """Laedt die Rohdaten eines Bildes ("" bzw. b"" bei Fehlschlag)."""
+    try:
+        r = client.get(bild_url, follow_redirects=True)
+        if r.status_code != 200:
+            return b""
+        typ = r.headers.get("content-type", "").split(";")[0].strip().lower()
+        if typ not in _ERLAUBTE_TYPEN or len(r.content) > _MAX_BYTES:
+            return b""
+        if len(r.content) < _MIND_BYTES_BILD:
+            return b""
+        return r.content
+    except (httpx.HTTPError, OSError) as exc:
+        log.debug("Bild-Download fehlgeschlagen fuer %s: %s", bild_url, exc)
+    return b""
+
+
+def masse(daten: bytes) -> tuple[int, int]:
+    """Breite und Hoehe eines Bildes aus den Rohdaten - (0, 0) wenn unlesbar.
+
+    Pillow liest dafuer nur den Dateikopf, nicht die Pixel.
+    """
+    try:
+        from PIL import Image
+
+        with Image.open(io.BytesIO(daten)) as im:
+            return im.size
+    except Exception:  # noqa: BLE001
+        return (0, 0)
+
+
+_MIND_STREUUNG = 6.0
+
+
+def auf_weiss(im):
+    """Legt ein Bild mit Transparenz auf WEISS und gibt RGB zurueck.
+
+    `Image.convert("RGB")` wirft den Alphakanal weg, ohne ihn zu verrechnen -
+    und was durchsichtig war, wird dabei SCHWARZ. Genau das stand am
+    16.08.2026 auf der Promo Uebersicht: von 51 gezeigten Motiven trugen 13
+    schwarze Bloecke, wo der Werbebanner durchsichtig war (o2s
+    Freisteller-Grafiken, congstars Geraetebilder, winSIMs schwarze Kachel).
+    Antonio: "bei einigen Bildern sind die komplett verpixelt." Es war kein
+    Skalierungsfehler - es war der Alphakanal.
+
+    Weiss und nicht `--paper`: ein Werbemotiv wird auf weissem Grund
+    gestaltet, und ein Freisteller auf 246/244/238 traegt einen sichtbaren
+    Rahmen, sobald er neben einem weissen Motiv steht.
+    """
+    from PIL import Image
+
+    if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):
+        rgba = im.convert("RGBA")
+        grund = Image.new("RGB", rgba.size, (255, 255, 255))
+        grund.paste(rgba, mask=rgba.split()[-1])
+        return grund
+    return im.convert("RGB")
+
+
+def ist_leer(daten: bytes) -> bool:
+    """True, wenn das Bild eine einfarbige Flaeche ist - also nichts zeigt.
+
+    Der Fall, fuer den das gebaut wurde: die Promo-Uebersicht band als
+    einziges Bild einen 1280x720-Screenshot ein, der eine weisse Seite war
+    (Aufnahme vor dem Seitenaufbau). Masse und Dateityp waren tadellos -
+    nur zu sehen war nichts. Wer nur `masse()` prueft, sieht das nie.
+
+    Gemessen wird auf der Fassung, die spaeter auch abgelegt wird - also mit
+    Transparenz auf Weiss. Ohne das misst die Pruefung ein anderes Bild als
+    das, das auf der Seite landet: ein Freisteller auf durchsichtigem Grund
+    hat als RGBA eine hohe Streuung (der Alphakanal traegt sie) und als
+    fertiges JPEG fast keine.
+    """
+    try:
+        from PIL import Image, ImageStat
+
+        with Image.open(io.BytesIO(daten)) as im:
+            grau = auf_weiss(im).convert("L")
+            return ImageStat.Stat(grau).stddev[0] < _MIND_STREUUNG
+    except Exception:  # noqa: BLE001
+        return True
+
+
+def _schreibe(daten: bytes, ziel: Path, max_breite: int) -> tuple[int, int]:
+    """Verkleinert auf `max_breite` und legt das Bild als JPEG ab.
+
+    Gibt die Masse der ABGELEGTEN Datei zurueck - das ist die Zahl, mit der
+    die Seite spaeter rechnet, nicht die des Originals.
+    """
+    from PIL import Image
+
+    with Image.open(io.BytesIO(daten)) as im:
+        im = auf_weiss(im)
+        if im.width > max_breite:
+            hoehe = max(1, round(im.height * max_breite / im.width))
+            im = im.resize((max_breite, hoehe), Image.LANCZOS)
+        ziel.parent.mkdir(parents=True, exist_ok=True)
+        im.save(ziel, "JPEG", quality=_JPEG_QUALITAET, optimize=True, progressive=True)
+        return im.size
+
+
+def _lege_ab(daten: bytes, ziel: Path, max_breite: int, quelle: str) -> tuple[int, int]:
+    """`_schreibe` und die Quelle dazu, damit der Bau das Bild neu holen kann."""
+    breite, hoehe = _schreibe(daten, ziel, max_breite)
+    bild_quellen.merke(ziel.parent, ziel.name, quelle, max_breite, breite, hoehe)
+    return breite, hoehe
+
+
+def _bekannt(ordner: Path, name: str, mind_breite: int) -> tuple[int, int] | None:
+    """Maße eines schon abgelegten Bildes: aus der Datei oder aus der Quellenliste."""
+    fertig = ordner / name
+    if fertig.exists():
+        w, hh = masse(fertig.read_bytes())
+    else:
+        e = bild_quellen.eintrag(ordner, name) or {}
+        w, hh = e.get("w") or 0, e.get("h") or 0
+    return (w, hh) if w >= mind_breite else None
+
+
+def _dateiname(bild_url: str, max_breite: int) -> str:
+    """Stabiler Name. Die Zielbreite gehoert hinein: dieselbe Quell-URL kann
+    einmal als Listenbild und einmal als Aufmacherbild gebraucht werden."""
+    return f"{hashlib.sha1(bild_url.encode('utf-8')).hexdigest()[:16]}-{max_breite}.jpg"
+
+
+def lade_und_lege_ab(
+    bild_url: str,
+    ordner: Path,
+    max_breite: int,
+    client: httpx.Client,
+    mind_breite: int = _MIND_BREITE,
+) -> tuple[str, int, int] | None:
+    """Holt EIN Bild, misst es, verkleinert es und legt es ab.
+
+    Gibt `(dateiname, breite, hoehe)` der abgelegten Datei zurueck - oder
+    None, wenn die URL nichts taugt, der Abruf scheitert, das Bild schmaler
+    als *mind_breite* ist, nichts zeigt (`ist_leer`) oder sich nicht
+    schreiben laesst. Wirft nie.
+
+    Gemeinsam fuer Promo und Differenzierung, damit die Mindestbreite nur an
+    einer Stelle steht. Ein schon abgelegtes Bild wird nicht erneut geholt."""
+    if not _taugt(bild_url):
+        return None
+    fertig = ordner / _dateiname(bild_url, max_breite)
+    schon = _bekannt(ordner, fertig.name, mind_breite)
+    if schon:
+        return fertig.name, *schon
+    daten = _hol(bild_url, client)
+    if not daten:
+        return None
+    w, _ = masse(daten)
+    if w < mind_breite or ist_leer(daten):
+        return None
+    try:
+        breite, hoehe = _lege_ab(daten, fertig, max_breite, bild_url)
+    except Exception as exc:  # noqa: BLE001
+        log.debug("Bild konnte nicht abgelegt werden (%s): %s", bild_url, exc)
+        return None
+    return fertig.name, breite, hoehe
+
+
+def _eine_meldung(
+    h: dict, ordner: Path, client: httpx.Client, max_breite: int
+) -> Counter:
+    """Beschafft das beste verfuegbare Bild EINER Meldung.
+
+    Setzt bei Erfolg h["image"], h["image_w"], h["image_h"].
+    """
+    z: Counter = Counter(geprueft=1)
+    for feld in ("image", "image_w", "image_h"):
+        h.pop(feld, None)
+
+    feed_url = (h.get("image_url") or "").strip()
+    if feed_url and not _taugt(feed_url):
+        z["muellfilter"] += 1
+        feed_url = ""
+
+    kandidaten: list[tuple[str, bytes, int, int]] = []
+
+    if feed_url:
+        fertig = ordner / _dateiname(feed_url, max_breite)
+        schon = _bekannt(ordner, fertig.name, _MIND_BREITE)
+        if schon:
+            h["image"], (h["image_w"], h["image_h"]) = fertig.name, schon
+            z["geladen"] += 1
+            z["aus_cache"] += 1
+            return z
+        daten = _hol(feed_url, client)
+        if daten:
+            w, hh = masse(daten)
+            if w:
+                kandidaten.append((feed_url, daten, w, hh))
+                z["feed_bild"] += 1
+            else:
+                z["unlesbar"] += 1
+        else:
+            z["feed_abruf_fehl"] += 1
+
+    beste_feedbreite = max((w for _, _, w, _ in kandidaten), default=0)
+    if beste_feedbreite < _GUT_GENUG and h.get("url"):
+        og_url = og_bild(h["url"], client)
+        if og_url and og_url != feed_url:
+            daten = _hol(og_url, client)
+            if daten:
+                w, hh = masse(daten)
+                if w:
+                    kandidaten.append((og_url, daten, w, hh))
+                    z["og_bild"] += 1
+                else:
+                    z["unlesbar"] += 1
+            else:
+                z["og_abruf_fehl"] += 1
+        elif not og_url:
+            z["kein_og"] += 1
+
+    if not kandidaten:
+        return z
+
+    url, daten, w, hh = max(kandidaten, key=lambda k: k[2])
+    if w < _MIND_BREITE:
+        z["zu_klein"] += 1
+        return z
+    try:
+        ziel = ordner / _dateiname(url, max_breite)
+        breite, hoehe = _lege_ab(daten, ziel, max_breite, url)
+    except Exception as exc:  # noqa: BLE001
+        log.debug("Bild konnte nicht abgelegt werden (%s): %s", url, exc)
+        z["schreibfehler"] += 1
+        return z
+    h["image"], h["image_w"], h["image_h"] = ziel.name, breite, hoehe
+    z["geladen"] += 1
+    return z
+
+
+def abrufer() -> httpx.Client:
+    """Der Abrufer der Bildstufe: Kennung, Frist, Weiterleitungen."""
+    return httpx.Client(
+        headers=_KOPF, timeout=_TIMEOUT, follow_redirects=True, transport=TRANSPORT
+    )
+
+
+def hole_bilder(highlights: list[dict], root: Path, gross_bis_rang: int = 40) -> dict:
+    """Beschafft Bilder fuer ALLE Meldungen und stempelt sie ein.
+
+    Setzt `h["image"]` auf den Dateinamen im Bildordner sowie `h["image_w"]`
+    und `h["image_h"]` auf die abgelegten Masse. Meldungen ohne Bild behalten
+    schlicht keins - der Satz faengt das ab, ein Platzhalter waere schlimmer.
+
+    Die dringendsten `gross_bis_rang` Meldungen werden in Aufmachergroesse
+    abgelegt (`_BREIT_GROSS`), alle weiteren als Listenbild
+    (`_BREIT_KLEIN`). Nur die vorderen koennen auf der Titelseite oder als
+    Ressortaufmacher gross stehen; ein 1280-px-JPEG fuer eine Zeile weit
+    unten waere reiner Repo-Ballast.
+
+    Gibt die Bilanz zurueck (geprueft, geladen, warum die anderen nicht) -
+    die Pipeline schreibt sie ins Laufprotokoll. "0 von 193" und "0 von 40"
+    sind zwei verschiedene Befunde, und bis zum 06.08.2026 sah man den
+    Unterschied nirgends.
+    """
+    ordner = bildordner(root)
+    kandidaten = sorted(highlights, key=lambda h: h.get("relevance") or 0, reverse=True)
+    if not kandidaten:
+        return dict(Counter())
+
+    bilanz: Counter = Counter()
+    with abrufer() as client:
+
+        def arbeite(paar: tuple[int, dict]) -> Counter:
+            i, h = paar
+            breite = _BREIT_GROSS if i < gross_bis_rang else _BREIT_KLEIN
+            try:
+                return _eine_meldung(h, ordner, client, breite)
+            except Exception as exc:  # noqa: BLE001
+                log.debug("Bildbeschaffung fuer %s gescheitert: %s", h.get("url"), exc)
+                return Counter(geprueft=1, fehler=1)
+
+        with ThreadPoolExecutor(max_workers=_GLEICHZEITIG) as pool:
+            for teil in pool.map(arbeite, enumerate(kandidaten)):
+                bilanz.update(teil)
+
+    log.info(
+        "Bilder: %d von %d Meldungen haben eins (%s)",
+        bilanz["geladen"],
+        bilanz["geprueft"],
+        ", ".join(f"{k}={v}" for k, v in sorted(bilanz.items())),
+    )
+    return dict(bilanz)
+
+
+def raeume_auf(root: Path, reports_dir: Path, behalte_berichte: int = 4) -> int:
+    """Loescht Bilder, die kein aktueller Bericht mehr referenziert.
+
+    Ohne das waechst das Repo unbegrenzt. Seit der Deckel weg ist, sind es
+    rund 120 statt 9 Bilder je Lauf - deshalb stehen hier jetzt vier statt
+    acht Ausgaben. Die letzten vier behalten ihre Bilder, aeltere
+    Archivseiten fallen auf den Textsatz zurueck (der Satz kommt ohne Bild
+    aus, das ist von Anfang an so gebaut).
+    """
+    import json
+
+    ordner = bildordner(root)
+    berichte = sorted(
+        (
+            f
+            for f in reports_dir.glob("*.json")
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", f.stem)
+        ),
+        reverse=True,
+    )[:behalte_berichte]
+    gebraucht: set[str] = set()
+    for f in berichte:
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            continue
+        for region in (d.get("regions") or {}).values():
+            for h in region.get("highlights") or []:
+                if h.get("image"):
+                    gebraucht.add(h["image"])
+    bild_quellen.behalte(ordner, gebraucht)
+    geloescht = 0
+    if not ordner.exists():
+        return 0
+    for bild in ordner.iterdir():
+        if bild.is_file() and bild.name not in gebraucht:
+            try:
+                bild.unlink()
+                geloescht += 1
+            except OSError:
+                pass
+    if geloescht:
+        log.info("Bilder aufgeraeumt: %d nicht mehr referenzierte geloescht", geloescht)
+    return geloescht

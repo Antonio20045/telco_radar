@@ -1,0 +1,219 @@
+{
+ "anbieter": "telekom",
+ "datum": "2026-11-23",
+ "dauer_sekunden": 5077.5,
+ "format": 1,
+ "frischegrenze_tage": 3,
+ "grund": null,
+ "karte": "telekom.yaml",
+ "laufstatus": "gelesen",
+ "lesefrist_tage": 1,
+ "name": "Telekom",
+ "seitengrund": null,
+ "seitenstand": null,
+ "vertragsform": "tarif_plus_ratenkauf",
+ "zeitbudget_sekunden": 10251,
+ "ueberfaellig": [],
+ "seiten": [
+  {
+   "adresse": "https://www.telekom.de/shop/geraet/apple/apple-iphone-18-pro/polar-256-gb?tariffId=MF_17743&tariffCategoryId=page-1679",
+   "geraet": "apple-iphone-18-pro",
+   "gescheitert": 0,
+   "grund": null,
+   "http_status": 200,
+   "kombinationen": [
+    {
+     "antwort_url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-18-pro/polar-256-gb?tariffId=MF_17743&tariffCategoryId=page-1679&installmentValue=31&instalmentId=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256 GB",
+      "tarif": "MagentaMobil L Young"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "23c1dba16295edd19ff25400fc4269f9288386f29e7847a47b173da18ddb82d8",
+      "bildfolge": [
+       {
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone 18 Pro · 256 GB"
+       },
+       {
+        "schritt": "tarif",
+        "text": "Tarif gewählt: MagentaMobil L Young"
+       },
+       {
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: einmalig 138,95 € · monatlich 60,95 € (Gerät und Tarif zusammen)"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.telekom.de/shop/geraet/apple/apple-iphone-18-pro/polar-256-gb?tariffId=MF_17743&tariffCategoryId=page-1679&installmentValue=31&instalmentId=36",
+      "zeitpunkt": "2026-11-23T00:19:58Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "tarifbindung"
+     ],
+     "nachweise": {
+      "ratenplan": "[]"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256 GB",
+      "tarif": "MagentaMobil L Young"
+     },
+     "werte": {
+      "anschluss": 39.95,
+      "anzahlung": 99.0,
+      "rate": 31.0,
+      "ratenzahl": 36,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        29.95
+       ],
+       [
+        25,
+        null,
+        49.95
+       ]
+      ],
+      "volumen_gb": "unbegrenzt"
+     }
+    },
+    {
+     "antwort_url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-18-pro/polar-256-gb?tariffId=MF_17743&tariffCategoryId=page-1679&installmentValue=47&instalmentId=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256 GB",
+      "tarif": "MagentaMobil L Young"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "fae79d56c3ea55abfcaf65b3982952145646cf334feb6e9e6613aaf4aaa97442",
+      "bildfolge": [
+       {
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone 18 Pro · 256 GB"
+       },
+       {
+        "schritt": "tarif",
+        "text": "Tarif gewählt: MagentaMobil L Young"
+       },
+       {
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: einmalig 138,95 € · monatlich 76,95 € (Gerät und Tarif zusammen)"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.telekom.de/shop/geraet/apple/apple-iphone-18-pro/polar-256-gb?tariffId=MF_17743&tariffCategoryId=page-1679&installmentValue=47&instalmentId=24",
+      "zeitpunkt": "2026-11-23T00:20:00Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "tarifbindung"
+     ],
+     "nachweise": {
+      "ratenplan": "[]"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256 GB",
+      "tarif": "MagentaMobil L Young"
+     },
+     "werte": {
+      "anschluss": 39.95,
+      "anzahlung": 99.0,
+      "rate": 47.0,
+      "ratenzahl": 24,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        29.95
+       ],
+       [
+        25,
+        null,
+        49.95
+       ]
+      ],
+      "volumen_gb": "unbegrenzt"
+     }
+    }
+   ],
+   "ladung": {
+    "abstand_s": 10.0,
+    "anfragen": 104,
+    "beendet": 101,
+    "dokument": "complete",
+    "geladen": true,
+    "offen": {
+     "bf72977jfz.bf.dynatrace.com": 2,
+     "onebot-webfrontend.oneai.yo-digital.com": 1
+    },
+    "ohne_antwort_ms": 0,
+    "sekunden": 144.7,
+    "takte_ms": 1600,
+    "wartet_auf": "load"
+   },
+   "speicher_gb": 256,
+   "sperre": null,
+   "status": "gelesen",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": 0.8571428571428571,
+    "anteil_knoepfe": 1.0,
+    "felder_gefunden": 48,
+    "felder_gesucht": 56,
+    "knoepfe_gefunden": 48,
+    "knoepfe_gesucht": 48
+   },
+   "verworfen": 72,
+   "zustand": "neu"
+  }
+ ],
+ "uebersichten": [
+  {
+   "adresse": "https://www.telekom.de/shop/geraete/smartphones?tariffId=MF_17743&tariffCategoryId=page-1679",
+   "status": "gelesen",
+   "grund": null,
+   "http_status": 200,
+   "stoerung": null,
+   "unvollstaendig": null,
+   "vollstaendig": true,
+   "saetze": [
+    {
+     "anschlusspreis": 39.95,
+     "geraet_monatsrate": 31.0,
+     "geraet_zuzahlung": 99.0,
+     "laufzeit_monate": 36,
+     "speicher_gb": 256,
+     "tarif_monatlich": 49.95,
+     "tarif_name": "MagentaMobil L Young",
+     "tarif_slug": "MF_17743",
+     "titel": "Apple iPhone 18 Pro 256 GB",
+     "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-18-pro/polar-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17743&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false"
+    }
+   ],
+   "seiten": []
+  }
+ ]
+}

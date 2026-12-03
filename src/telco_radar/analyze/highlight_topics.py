@@ -1,0 +1,946 @@
+"""Temporaere Themenseiten: erkennen, wenn viele Meldungen dasselbe meinen.
+
+Antonio am 08.08.2026: "Wenn zu einem Thema/Event viele Meldungen auftreten
+(Beispiel: Launch des Samsung Z Fold), will ich eine temporaere
+Highlight-Seite zu diesem Thema ... Wenn das Thema nicht mehr relevant ist,
+soll die Seite wieder verschwinden."
+
+Das Modul ist bewusst ZWEITEILIG, und die Trennlinie ist die zwischen
+Mechanik und Urteil:
+
+  KANDIDATENSUCHE (deterministisch, kein LLM)
+      Findet Gruppen von Meldungen, die ueber SELTENE gemeinsame Woerter
+      zusammenhaengen - dieselbe 1/Haeufigkeit-Rechnung wie der rote Faden
+      der Titelseite (textwerkzeug.py). Sie sagt, WO etwas zusammenhaengt,
+      nicht WAS es ist: "Deutsche Telekom" bindet sieben Meldungen zusammen
+      und ist trotzdem kein Ereignis, sondern eine Firma.
+
+  THEMEN-AGENT (LLM, eigener Prompt)
+      Entscheidet je Kandidat, ob das ein Ereignis ist, das eine eigene
+      Seite traegt, gibt ihm einen deutschen Titel, einen Leitsatz fuer
+      Laien und die Suchwoerter, mit denen die folgenden Laeufe weitere
+      Meldungen zuordnen. Faellt er aus, entstehen KEINE neuen Themen - die
+      bestehenden werden trotzdem weiter gepflegt, denn dafuer braucht es
+      kein Modell.
+
+Die Alterung ist der Teil, der die Seiten wieder verschwinden laesst: ein
+Thema ohne nennenswerten Zuwachs zaehlt einen Lauf hoch, nach vier solchen
+Laeufen (rund zwei Wochen bei zwei Laeufen je Woche) gilt es als beendet.
+Beendete Themen bleiben im Speicher - als Gedaechtnis, damit derselbe
+Samsung-Launch nicht in der uebernaechsten Woche noch einmal als "neu"
+entdeckt wird.
+"""
+
+from __future__ import annotations
+
+import itertools
+import json
+import logging
+import re
+from datetime import date, timedelta
+from pathlib import Path
+
+from ..textwerkzeug import gewicht, haeufigkeiten, slug, wortmenge
+from .begriffe import MIND_TREFFER, suchmuster, treffer
+from .themen_store import aktive_themen, lade_store, speichere_store
+from .llm import complete, extract_json
+
+log = logging.getLogger(__name__)
+
+
+MIND_MELDUNGEN = 4
+MIND_QUELLEN = 3
+MIND_AKTUELL = 2
+MIND_GEMEINSAM = 2
+MIND_WORTHAEUFIGKEIT = 3
+MAX_KANDIDATEN = 6
+UEBERLAPPUNG = 0.6
+
+RAUSCH_WOERTER = frozenset(
+    {
+        "quartal",
+        "quartals",
+        "quartalszahlen",
+        "halbjahr",
+        "geschaeftsjahr",
+        "umsatz",
+        "umsaetze",
+        "ergebnis",
+        "ergebnisse",
+        "gewinn",
+        "verlust",
+        "bilanz",
+        "revenue",
+        "milliarden",
+        "millionen",
+        "prozent",
+        "ersten",
+        "zweiten",
+        "dritten",
+        "vierten",
+    }
+)
+_MONATE = (
+    "januar",
+    "februar",
+    "märz",
+    "april",
+    "mai",
+    "juni",
+    "juli",
+    "august",
+    "september",
+    "oktober",
+    "november",
+    "dezember",
+)
+_ANKUENDIGUNG_WOERTER = (
+    "keynote",
+    "event",
+    "launch",
+    "vorstellung",
+    "vorgestellt",
+    "praesentation",
+    "praesentiert",
+    "ankuendigung",
+    "ankuendigt",
+    "erwartet",
+    "vorbestellung",
+    "vorbestellbar",
+    "marktstart",
+    "erscheint",
+    "unveil",
+    "unveils",
+    "unveiled",
+    "unveiling",
+)
+EREIGNIS_WOERTER = frozenset(_MONATE) | frozenset(_ANKUENDIGUNG_WOERTER)
+
+_PRODUKTWORT = re.compile(r"\d")
+
+_VORAUS_WOERTER = tuple(
+    w
+    for w in _ANKUENDIGUNG_WOERTER
+    if w not in {"vorgestellt", "praesentiert", "unveils", "unveiled"}
+)
+_ANKUENDIGUNG_WORTMUSTER = re.compile(
+    r"(?<!\w)(?:" + "|".join(_VORAUS_WOERTER) + r")(?!\w)", re.IGNORECASE
+)
+
+_DATUM_MUSTER = re.compile(
+    r"(?<!\w)(?P<m1>" + "|".join(_MONATE) + r")(?!\w)\s*(?P<t1>\d{1,2})\b"
+    r"|\b(?P<t2>\d{1,2})\.\s*(?P<m2>" + "|".join(_MONATE) + r")(?!\w)",
+    re.IGNORECASE,
+)
+
+MIND_MELDUNGEN_ANTIZIPATION = 3
+MIND_QUELLEN_ANTIZIPATION = 2
+MIND_ANKUENDIGUNGSTREFFER = 2
+MAX_ANTIZIPATION = 3
+ANKUENDIGUNG_HORIZONT_TAGE = 180
+
+MIND_ZUWACHS = 2
+MAX_RUNS_OHNE_ZUWACHS = 4
+EREIGNIS_SCHUTZ_TAGE = 7
+MAX_ITEMS_JE_THEMA = 80
+
+ARCHIV_TAGE = 14
+
+_TOKENS = 16000
+
+
+def _archiv_highlights(reports_dir: Path, heute: str, bekannt: set[str]) -> list[dict]:
+    """Highlights der letzten Ausgaben, per URL entdoppelt gegen `bekannt`.
+
+    Jede Meldung traegt ihr Ausgabedatum als `_woche` mit - im Themenspeicher
+    soll die Woche stehen, in der sie BERICHTET wurde, nicht die, in der das
+    Thema entstand. Ein unlesbares Berichts-JSON wird uebersprungen, nie
+    geworfen: das Archiv ist Zugabe, nicht Voraussetzung.
+    """
+    try:
+        grenze = (date.fromisoformat(heute) - timedelta(days=ARCHIV_TAGE)).isoformat()
+    except ValueError:
+        return []
+    out: list[dict] = []
+    urls = set(bekannt)
+    for pfad in sorted(Path(reports_dir).glob("*.json"), reverse=True):
+        datum = pfad.stem
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", datum):
+            continue
+        if datum > heute or datum < grenze:
+            continue
+        try:
+            daten = json.loads(pfad.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        regionen = daten.get("regions") or {}
+        bereiche = regionen.values() if isinstance(regionen, dict) else regionen
+        for bereich in bereiche:
+            if not isinstance(bereich, dict):
+                continue
+            for h in bereich.get("highlights") or []:
+                url = (h or {}).get("url") or ""
+                if not url or url in urls:
+                    continue
+                urls.add(url)
+                out.append(dict(h, _woche=datum))
+    return out
+
+
+def _text(h: dict) -> str:
+    return (
+        f"{h.get('headline') or ''} {h.get('operator') or ''} "
+        f"{h.get('title') or ''} {h.get('summary') or ''}"
+    )
+
+
+def _rang(h: dict) -> tuple:
+    return (int(h.get("relevance") or 0), h.get("date") or "")
+
+
+def _seltenheitsdeckel(n: int, ausgaben: int = 1) -> int:
+    """Ab welcher Haeufigkeit ein Wort nichts mehr bindet.
+
+    Ein Wort, das ein Fuenftel der AUSGABE durchzieht ("mobile", "network",
+    "2026"), verbindet nichts - es beschreibt die Branche. Die Untergrenze
+    ist doppelt so hoch wie die Mindestgruppe und darf nicht kleiner sein:
+    ein Wort, das vier Meldungen bindet, kommt zwangslaeufig viermal vor.
+    Mit einem Deckel unterhalb von MIND_MELDUNGEN schloesse die Suche genau
+    die Woerter aus, die sie sucht, und faende in einer kleinen Ausgabe
+    grundsaetzlich nichts.
+
+    Seit die Kandidatensuche das Berichtsarchiv mitliest, muss der Deckel
+    JE AUSGABE rechnen, nicht ueber den zusammengelegten Korpus: an 610
+    Meldungen aus vier Ausgaben gemessen (15.08.2026) liesse n // 5 = 122
+    sogar "eine" (119x), "2026" (87x) und "ueber" (76x) als Bindewoerter
+    durch, und die groessten sechs "Gruppen" waren 57 Meldungen Fuellwort-
+    Rauschen, waehrend die echte Pixel-11-Gruppe hinter MAX_KANDIDATEN
+    verschwand.
+
+    Am Bericht vom 07.08.2026 (138 Meldungen) gemessen ist der genaue Wert
+    unkritisch: zwischen 13 und 34 aendern sich die gefundenen Gruppen von
+    vier auf sechs, und keine davon wird groesser als sieben Meldungen. Die
+    Arbeit macht die Paarbedingung, nicht der Deckel.
+    """
+    je_ausgabe = n // max(1, ausgaben)
+    return max(2 * MIND_MELDUNGEN, je_ausgabe // 5)
+
+
+def _gruppen(
+    kandidaten_items: list[dict], *, mind_meldungen: int, mind_quellen: int
+) -> tuple[list[dict], list[list[str]], dict[str, int]]:
+    """Wortpaar-Gruppen roh, ohne Aktualitaets- oder Rangfilter jenseits der
+    uebergebenen Schwellen - die gemeinsame Mechanik von finde_kandidaten()
+    und finde_antizipation(). Nur Gruppengroesse und Quellenzahl unterscheiden
+    die beiden Pfade, deshalb Parameter statt Modulkonstanten hier.
+
+    Gesucht wird ueber WORTPAARE, nicht ueber eine Verbindungskette: zwei
+    Meldungen gelten als verwandt, wenn sie zwei bestimmte seltene Woerter
+    TEILEN, und die Gruppe ist genau die Menge der Meldungen mit beiden
+    Woertern. Eine Kette ("A und B teilen zwei Woerter, B und C zwei andere")
+    ergibt am Bericht vom 07.08.2026 gemessen EINE Gruppe aus 129 der 138
+    Meldungen - jede Ausgabe haengt ueber irgendein Wort mit jeder anderen
+    zusammen.
+    """
+    if len(kandidaten_items) < mind_meldungen:
+        return [], [], {}
+
+    mengen = [wortmenge(_text(h)) for h in kandidaten_items]
+    haeufigkeit = haeufigkeiten(mengen)
+    ausgaben = len({h.get("_woche") or "" for h in kandidaten_items})
+    deckel = _seltenheitsdeckel(len(kandidaten_items), ausgaben)
+    selten = [
+        sorted(w for w in m if MIND_WORTHAEUFIGKEIT <= haeufigkeit[w] <= deckel)
+        for m in mengen
+    ]
+
+    paare: dict[tuple[str, ...], list[int]] = {}
+    for i, woerter in enumerate(selten):
+        for kombination in itertools.combinations(woerter, MIND_GEMEINSAM):
+            paare.setdefault(kombination, []).append(i)
+
+    roh: list[tuple[set[int], set[str]]] = []
+    for kombination, idx in paare.items():
+        if len(idx) < mind_meldungen:
+            continue
+        quellen = {(kandidaten_items[i].get("source") or "").strip() for i in idx}
+        if len(quellen - {""}) < mind_quellen:
+            continue
+        roh.append((set(idx), set(kombination)))
+    roh.sort(key=lambda g: (-len(g[0]), sorted(g[1])))
+
+    gruppen: list[dict] = []
+    for idx, worte in roh:
+        for g in gruppen:
+            if len(g["idx"] & idx) / min(len(g["idx"]), len(idx)) >= UEBERLAPPUNG:
+                g["idx"] |= idx
+                g["worte"] |= worte
+                break
+        else:
+            gruppen.append({"idx": set(idx), "worte": set(worte)})
+    return gruppen, selten, haeufigkeit
+
+
+def _kandidat_aus_gruppe(
+    kandidaten_items: list[dict],
+    idx: set[int],
+    worte: set[str],
+    selten: list[list[str]],
+    haeufigkeit: dict[str, int],
+    *,
+    mind_meldungen: int,
+    mind_quellen: int,
+) -> dict | None:
+    """Eine Wortpaar-Gruppe zu Ende geprueft (Groesse, Quellen, Aktualitaet)
+    und in die Kandidatenform gebracht - oder None, wenn sie an einer der
+    Schwellen scheitert. `worte` traegt nur die Gewichtsrechnung; die
+    tragenden Woerter im Ergebnis (`worte` im zurueckgegebenen Dict) sind das,
+    was mindestens ein Drittel der Meldungen teilt - der Vorschlag an den
+    Agenten, nicht die spaeteren Suchwoerter, die schreibt er selbst.
+    """
+    items = sorted((kandidaten_items[i] for i in idx), key=_rang, reverse=True)
+    quellen = {(h.get("source") or "").strip() for h in items} - {""}
+    if len(items) < mind_meldungen or len(quellen) < mind_quellen:
+        return None
+    aktuell = sum(1 for h in items if not h.get("_woche"))
+    if aktuell < MIND_AKTUELL:
+        return None
+    zaehler = haeufigkeiten(selten[i] for i in idx)
+    schwelle = max(2, len(idx) // 3)
+    tragend = sorted(
+        (w for w, n in zaehler.items() if n >= schwelle),
+        key=lambda w: (-zaehler[w], haeufigkeit[w], w),
+    )[:8]
+    return {
+        "items": items,
+        "worte": tragend,
+        "quellen": len(quellen),
+        "gewicht": gewicht(worte, haeufigkeit),
+        "spezifitaet": _spezifitaet(tragend),
+    }
+
+
+def _spezifitaet(worte) -> float:
+    """Wie sehr die Bindewoerter einer Gruppe ein EREIGNIS statt einer
+    wiederkehrenden KATEGORIE oder eines blossen NAMENS benennen.
+
+    Kein Urteil - die Zahl steuert nur die Reihenfolge vor dem
+    MAX_KANDIDATEN-Schnitt, das eigentliche "ist das ein Ereignis?" bleibt
+    beim Agenten. Eine Gruppe, deren Bindewoerter VOLLSTAENDIG aus
+    Finanzrauschen bestehen, bindet keinen Vorgang (0.0). Eine Gruppe mit
+    hoechstens zwei Bindewoertern und OHNE jede Ereignis-/Datumssprache ist
+    ebenfalls unspezifisch (0.1) - ob die zwei Woerter zufaellig eine Firma
+    buchstabieren ("deutsche"+"telekom") oder etwas anderes, spielt dabei
+    keine Rolle: eine Firmenliste braucht es dafuer nicht (siehe RAUSCH_
+    WOERTER oben).
+
+    **Ein ANTEIL, keine Summe.** Bis zum 27.08.2026 wurde `eigen + 2 *
+    ereignis` unbeschraenkt aufaddiert, und damit gewann schlicht, wer mehr
+    Bindewoerter hatte: am Korpus vom 27.08. trugen fuenf der sechs
+    Top-Kandidaten den Wert 10,0 - darunter Gruppen, deren tragende Woerter
+    "keine", "text", "your" und "weiteren" lauten. `_kandidat_aus_gruppe`
+    liefert bis zu acht Woerter, eine praezise Gruppe kommt oft mit vier aus
+    ("apple", "iphone", "september", "ultra"), und die verlor gegen das
+    Rauschen. Gerechnet wird deshalb je Bindewort.
+
+    Der Produktwort-Anteil zaehlt mit: ein Bindewort mit einer Ziffer darin
+    ("pixel-11-serie", "s25", "5g") ist praktisch immer eine Modell- oder
+    Generationsbezeichnung, also ein Eigenname - und Eigennamen benennen
+    Vorgaenge, waehrend Allerweltswoerter Kategorien benennen. Grossschreibung
+    steht hier nicht zur Verfuegung: `wortmenge` hat sie laengst entfernt.
+    """
+    woerter = list(worte or [])
+    if not woerter:
+        return 0.0
+    rauschig = sum(1 for w in woerter if w in RAUSCH_WOERTER)
+    if rauschig == len(woerter):
+        return 0.0
+    ereignis = sum(1 for w in woerter if w in EREIGNIS_WOERTER)
+    if len(woerter) <= 2 and ereignis == 0:
+        return 0.1
+    eigen = len(woerter) - rauschig
+    produkt = sum(1 for w in woerter if _PRODUKTWORT.search(w))
+    return (eigen + 2 * ereignis + produkt) / len(woerter)
+
+
+def finde_kandidaten(highlights: list[dict]) -> list[dict]:
+    """Gruppen von Meldungen, die dasselbe Ereignis beschreiben koennten.
+
+    Zurueck kommt je Gruppe: die Meldungen (dringendste zuerst), die
+    tragenden Woerter und die Zahl der beteiligten Quellen. Ob das ein
+    Ereignis ist, entscheidet der Agent - hier steht nur, dass es
+    zusammenhaengt. Vor dem MAX_KANDIDATEN-Schnitt fuehrt SPEZIFITAET, nicht
+    rohe Gruppengroesse (siehe _spezifitaet) - sonst verdraengen grosse
+    Finanz- oder Namensgruppen kleinere, aber eindeutige Ereignisgruppen.
+    """
+    kandidaten_items = [h for h in (highlights or []) if h.get("url")]
+    gruppen, selten, haeufigkeit = _gruppen(
+        kandidaten_items, mind_meldungen=MIND_MELDUNGEN, mind_quellen=MIND_QUELLEN
+    )
+
+    out: list[dict] = []
+    for g in gruppen:
+        kandidat = _kandidat_aus_gruppe(
+            kandidaten_items,
+            g["idx"],
+            g["worte"],
+            selten,
+            haeufigkeit,
+            mind_meldungen=MIND_MELDUNGEN,
+            mind_quellen=MIND_QUELLEN,
+        )
+        if kandidat is not None:
+            out.append(kandidat)
+    out.sort(key=lambda g: (-g["spezifitaet"], -len(g["items"]), -g["gewicht"]))
+    return out[:MAX_KANDIDATEN]
+
+
+def _kuenftiger_termin(text: str, heute: date | None) -> bool:
+    """Ob im Text ein Tag-und-Monat-Termin steht, der noch BEVORSTEHT.
+
+    Ohne `heute` zaehlt jede Tag-und-Monat-Angabe - dann fehlt schlicht der
+    Bezugspunkt, und Raten waere schlechter als das grobe Mass.
+
+    Mit `heute` wird gerechnet, und das aendert viel: am Korpus vom
+    27.08.2026 lagen von 40 Datumstreffern 30 in der VERGANGENHEIT
+    ("12. August", "2. August", "28. Juli"). Ein Rueckblick ist das Gegenteil
+    dessen, was dieser Pfad sucht. Die Jahreszahl fehlt in solchen Angaben
+    fast immer; gerechnet wird deshalb gegen das laufende Jahr und, wenn der
+    Tag dann schon vorbei ist, gegen das naechste - so bleibt "10. Januar"
+    im Dezember ein bevorstehender Termin.
+    """
+    for fund in _DATUM_MUSTER.finditer(text or ""):
+        monat = (fund.group("m1") or fund.group("m2") or "").lower()
+        tag = fund.group("t1") or fund.group("t2") or ""
+        if heute is None:
+            return True
+        try:
+            nummer = _MONATE.index(monat) + 1
+            termin = date(heute.year, nummer, int(tag))
+        except ValueError:
+            continue
+        if termin < heute:
+            try:
+                termin = date(heute.year + 1, nummer, int(tag))
+            except ValueError:
+                continue
+        if (termin - heute).days <= ANKUENDIGUNG_HORIZONT_TAGE:
+            return True
+    return False
+
+
+def _ankuendigungstreffer(items: list[dict], heute: date | None) -> int:
+    """Wie viele Meldungen der Gruppe nach VORNE zeigen - Ankuendigungs-
+    vokabular oder ein noch bevorstehender Termin, gemessen auf dem
+    FLIESSTEXT (`_text(h)`), nicht auf den seltenen Bindewoertern."""
+    return sum(
+        1
+        for h in items
+        if _ANKUENDIGUNG_WORTMUSTER.search(_text(h))
+        or _kuenftiger_termin(_text(h), heute)
+    )
+
+
+def _ankuendigungssprache(items: list[dict], heute: date | None = None) -> bool:
+    """Ob eine Gruppe ein noch BEVORSTEHENDES Ereignis beschreibt.
+
+    Ein einzelner Treffer reicht nicht: "... seit September im Handel" ist
+    eine beilaeufige Datumsnennung, kein Ereignishinweis. Erst ein Muster
+    ueber mehrere Meldungen der Gruppe ist eins.
+    """
+    anzahl = _ankuendigungstreffer(items, heute)
+    return anzahl >= max(MIND_ANKUENDIGUNGSTREFFER, len(items) // 2)
+
+
+def _ankuendigungsdichte(kandidat: dict, heute: date | None) -> float:
+    """Anteil der Meldungen einer Gruppe, die nach vorne zeigen.
+
+    Das Sortierkriterium des Antizipations-Pfades - und ausdruecklich NICHT
+    die Gruppengroesse. Nach Groesse sortiert stuenden vor dem Deckel die
+    grossen Sammelgruppen, in denen zwei Meldungen zufaellig ein Datum
+    tragen; gesucht ist aber die Gruppe, die GESCHLOSSEN ueber einen Termin
+    berichtet.
+    """
+    items = kandidat.get("items") or []
+    if not items:
+        return 0.0
+    return _ankuendigungstreffer(items, heute) / len(items)
+
+
+def finde_antizipation(highlights: list[dict], heute: str = "") -> list[dict]:
+    """Zweiter Erkennungspfad neben finde_kandidaten(): BEVORSTEHENDE
+    Ereignisse (eine angekuendigte Keynote, ein Marktstart mit Datum), deren
+    Meldungen schon ueber die Ankuendigung berichten, aber noch nicht ueber
+    das grosse Echo verfuegen koennen - das kommt erst MIT dem Ereignis.
+
+    Deshalb eine niedrigere Schwelle als finde_kandidaten()
+    (MIND_MELDUNGEN_ANTIZIPATION statt MIND_MELDUNGEN) und ein zusaetzliches
+    Erfordernis (_ankuendigungssprache), das die niedrigere Schwelle wieder
+    einfaengt. Ergebnisse KONKURRIEREN NICHT um MAX_KANDIDATEN - sie werden
+    von pflege_highlight_themen() zusaetzlich zu den Top-Kandidaten
+    vorgelegt, markiert mit `bevorstehend: True`, hoechstens aber
+    MAX_ANTIZIPATION viele: die dichtesten zuerst.
+
+    `heute` entscheidet, ob ein genannter Termin noch bevorsteht. Fehlt es,
+    zaehlt jede Tag-und-Monat-Angabe - der aufrufende Lauf gibt es immer mit.
+    """
+    try:
+        stichtag = date.fromisoformat(heute) if heute else None
+    except ValueError:
+        stichtag = None
+    kandidaten_items = [h for h in (highlights or []) if h.get("url")]
+    gruppen, selten, haeufigkeit = _gruppen(
+        kandidaten_items,
+        mind_meldungen=MIND_MELDUNGEN_ANTIZIPATION,
+        mind_quellen=MIND_QUELLEN_ANTIZIPATION,
+    )
+
+    out: list[dict] = []
+    for g in gruppen:
+        kandidat = _kandidat_aus_gruppe(
+            kandidaten_items,
+            g["idx"],
+            g["worte"],
+            selten,
+            haeufigkeit,
+            mind_meldungen=MIND_MELDUNGEN_ANTIZIPATION,
+            mind_quellen=MIND_QUELLEN_ANTIZIPATION,
+        )
+        if kandidat is not None and _ankuendigungssprache(kandidat["items"], stichtag):
+            kandidat["bevorstehend"] = True
+            out.append(kandidat)
+    out.sort(
+        key=lambda g: (
+            -_ankuendigungsdichte(g, stichtag),
+            -len(g["items"]),
+            -g["gewicht"],
+        )
+    )
+    return out[:MAX_ANTIZIPATION]
+
+
+def _item(h: dict, woche: str) -> dict:
+    """Eine Meldung, wie sie im Themenspeicher steht.
+
+    Ohne `why_it_matters`: das ist die interne Einordnung fuer Vodafone, und
+    die Themenseite ist oeffentlich - dieselbe Regel wie bei den
+    Wochenseiten (`public_highlights` in report/html.py).
+    """
+    item = {
+        "url": h.get("url") or "",
+        "title": h.get("title") or "",
+        "headline": h.get("headline") or "",
+        "summary": h.get("summary") or "",
+        "operator": h.get("operator") or "",
+        "source": h.get("source") or "",
+        "date": h.get("date") or "",
+        "week": woche,
+        "relevance": h.get("relevance") or 0,
+    }
+    for feld in ("image", "image_w", "image_h"):
+        if h.get(feld):
+            item[feld] = h[feld]
+    return item
+
+
+def _einsortieren(thema: dict, highlights: list[dict], woche: str) -> int:
+    """Neue Meldungen per Suchwort in ein bestehendes Thema. Zahl der
+    aufgenommenen Meldungen zurueck; Dubletten erkennt die URL."""
+    muster = suchmuster(thema.get("keywords"))
+    if not muster:
+        return 0
+    bekannt = {i.get("url") for i in thema.get("items") or []}
+    neu = 0
+    for h in highlights or []:
+        url = h.get("url") or ""
+        if not url or url in bekannt:
+            continue
+        if treffer(_text(h), muster) < MIND_TREFFER:
+            continue
+        thema.setdefault("items", []).append(_item(h, woche))
+        bekannt.add(url)
+        neu += 1
+    if neu:
+        thema["items"] = sorted(thema["items"], key=_rang, reverse=True)[
+            :MAX_ITEMS_JE_THEMA
+        ]
+    return neu
+
+
+_AGENT_SYSTEM = """\
+Du entscheidest, ob eine Gruppe von Nachrichtenmeldungen ein eigenes
+EREIGNIS beschreibt, das eine temporäre Themenseite trägt.
+
+Du bekommst Kandidatengruppen (automatisch über gemeinsame seltene Wörter
+gefunden) und die bereits laufenden Themen. Ein Kandidat kann als
+"bevorstehendes_ereignis" markiert sein: seine Meldungen KÜNDIGEN etwas an
+(eine Keynote, einen Marktstart), das zum Zeitpunkt dieses Laufs noch nicht
+stattgefunden hat - das darf trotzdem ein Thema sein.
+
+Ein Ereignis ist zum Beispiel: die Vorstellung einer Gerätegeneration, eine
+Übernahme, ein Netzausfall, eine Regulierungsentscheidung, ein Markteintritt.
+KEIN Ereignis ist: eine Firma („Deutsche Telekom"), eine Technologie („5G",
+„KI"), eine Region oder eine Kategorie. Wenn die Meldungen einer Gruppe nur
+denselben Absender haben, aber von verschiedenen Dingen handeln, ist das
+kein Thema.
+
+Prüfe zuerst, ob die Gruppe zu einem der laufenden Themen gehört. Wenn ja,
+nenne dessen slug und entscheide nicht neu.
+
+Antworte AUSSCHLIESSLICH mit einem JSON-Array, ein Objekt je Kandidat:
+[{"i": <index>,
+  "thema": true|false,
+  "gehoert_zu": "<slug eines laufenden Themas oder null>",
+  "titel": "<deutscher Titel, höchstens 7 Wörter, kein Doppelpunkt-Kicker>",
+  "leitsatz": "<ein Satz, der einer Managerin ohne Technikhintergrund sagt,
+     worum es geht und warum es zählt. Keine Fachbegriffe ohne Erklärung.>",
+  "suchwoerter": ["<4 bis 8 Wörter, mit denen weitere Meldungen zu genau
+     diesem Ereignis erkannt werden. Eigennamen bevorzugt (Produktnamen,
+     Firmennamen, Ortsnamen). Keine Allerweltswörter wie 'Netz' oder
+     'Kunden'.>"],
+  "bevorstehend": true|false,
+  "event_datum": "<JJJJ-MM-TT, wenn die Meldungen ein konkretes Datum fuer
+     ein noch NICHT stattgefundenes Ereignis nennen, sonst null. Fuer ein
+     bereits eingetretenes Ereignis bleibt es null, auch wenn ein Datum in
+     der Vergangenheit genannt wird.>"}]
+Bei "thema": false duerfen die uebrigen Felder leer bzw. null bleiben.
+Kein weiterer Text.
+"""
+
+
+def _agent_payload(kandidaten: list[dict], laufende: list[dict]) -> str:
+    return json.dumps(
+        {
+            "laufende_themen": [
+                {
+                    "slug": t.get("slug"),
+                    "titel": t.get("title"),
+                    "suchwoerter": t.get("keywords") or [],
+                }
+                for t in laufende
+            ],
+            "kandidaten": [
+                {
+                    "i": i,
+                    "verbindende_woerter": k["worte"],
+                    "bevorstehendes_ereignis": bool(k.get("bevorstehend")),
+                    "meldungen": [
+                        {
+                            "titel": h.get("headline") or h.get("title") or "",
+                            "zusammenfassung": (h.get("summary") or "")[:300],
+                            "quelle": h.get("source") or "",
+                        }
+                        for h in k["items"][:12]
+                    ],
+                }
+                for i, k in enumerate(kandidaten)
+            ],
+        },
+        ensure_ascii=False,
+    )
+
+
+def befrage_agent(
+    kandidaten: list[dict], laufende: list[dict], model: str
+) -> list[dict]:
+    """Das Urteil des Themen-Agenten, ein Eintrag je Kandidat.
+
+    max_tokens ist bewusst gross: bei Reasoning-Modellen frisst die Denkspur
+    das Budget, und eine leere Antwort sieht dann aus wie "nichts gefunden"
+    (CLAUDE.md §6, Laeufe #83-85). 8000 ist die Untergrenze, die sich
+    bewaehrt hat.
+    """
+    roh = complete(
+        _AGENT_SYSTEM,
+        _agent_payload(kandidaten, laufende),
+        model=model,
+        max_tokens=_TOKENS,
+    )
+    urteile = extract_json(roh)
+    if not isinstance(urteile, list):
+        raise ValueError("Themen-Agent lieferte kein JSON-Array")
+    return [u for u in urteile if isinstance(u, dict)]
+
+
+def _freier_slug(titel: str, vergeben: set[str]) -> str:
+    basis = slug(titel)
+    if basis not in vergeben:
+        return basis
+    n = 2
+    while f"{basis}-{n}" in vergeben:
+        n += 1
+    return f"{basis}-{n}"
+
+
+_ISO_DATUM = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+EVENT_HORIZONT_TAGE = 90
+
+
+def _valid_iso_datum(wert, heute: str = "") -> str:
+    """Ein Datum vom Agenten, geprueft statt geglaubt - ein falsches Format,
+    ein ungueltiger Kalendertag oder ein unplausibler Termin bricht die
+    Alterung nicht, sondern wird wie ein fehlendes Datum behandelt (leerer
+    String).
+
+    Mit `heute` kommt die Plausibilitaetspruefung dazu: nur ein Termin
+    zwischen heute und heute + EVENT_HORIZONT_TAGE zaehlt. Ohne `heute` wird
+    nur das Format geprueft - die Uhr wird hier nie selbst gelesen, damit ein
+    Test nicht die Zeit prueft (CLAUDE.md §6).
+    """
+    text = str(wert or "").strip()
+    if not _ISO_DATUM.match(text):
+        return ""
+    try:
+        termin = date.fromisoformat(text)
+    except ValueError:
+        return ""
+    if heute:
+        try:
+            stichtag = date.fromisoformat(heute)
+        except ValueError:
+            return text
+        if not (0 <= (termin - stichtag).days <= EVENT_HORIZONT_TAGE):
+            return ""
+    return text
+
+
+def _ueberschneidet(a: dict, b: dict) -> bool:
+    """Ob zwei Kandidaten im Wesentlichen dieselben Meldungen tragen -
+    dieselbe UEBERLAPPUNG-Rechnung wie beim Zusammenlegen zweier Gruppen.
+    Haelt den Antizipations-Pfad davon ab, eine Gruppe zusaetzlich
+    vorzulegen, die schon unter den Top-Kandidaten steht."""
+    urls_a = {h.get("url") for h in a.get("items") or [] if h.get("url")}
+    urls_b = {h.get("url") for h in b.get("items") or [] if h.get("url")}
+    if not urls_a or not urls_b:
+        return False
+    return len(urls_a & urls_b) / min(len(urls_a), len(urls_b)) >= UEBERLAPPUNG
+
+
+def _durch_event_geschuetzt(thema: dict, heute: str) -> bool:
+    """Ob die Zuwachs-Alterung fuer dieses Thema noch ausgesetzt ist.
+
+    Ein Thema mit einem bevorstehenden Ereignis (`event_datum`) hat VOR dem
+    Termin naturgemaess wenig zu berichten - das Echo kommt erst MIT dem
+    Ereignis. Die normale Alterung wuerde es genau dann beenden, wenn es am
+    wichtigsten wird. Ohne event_datum (der Regelfall, jedes Bestandsthema)
+    gilt diese Sperre nicht - dessen Alterung bleibt exakt wie zuvor.
+
+    **Die Sperre hat eine Obergrenze**, und die ist der Grund, warum hier
+    nicht einfach `_valid_iso_datum` genuegt: das Datum kommt aus einem
+    Modell, und ein halluziniertes "2028-09-09" ist ein formal gueltiger
+    Kalendertag. Es haelt das Thema dann ZWEI JAHRE aktiv - eine Seite im
+    Fokusband, zu der nie wieder eine Meldung kommt und die keine Alterung
+    mehr erreicht. Jenseits von EVENT_HORIZONT_TAGE gilt das Datum deshalb
+    als nicht vorhanden.
+
+    Nach dem Termin laeuft die Sperre wie bisher noch EREIGNIS_SCHUTZ_TAGE
+    weiter: das Echo kommt MIT dem Ereignis, und genau dann darf das Thema
+    nicht altern.
+    """
+    event_datum = _valid_iso_datum(thema.get("event_datum"))
+    if not event_datum:
+        return False
+    try:
+        termin = date.fromisoformat(event_datum)
+        stichtag = date.fromisoformat(heute)
+    except ValueError:
+        return False
+    if (termin - stichtag).days > EVENT_HORIZONT_TAGE:
+        return False
+    return stichtag < termin + timedelta(days=EREIGNIS_SCHUTZ_TAGE)
+
+
+def _schon_erfasst(kandidat: dict, laufende: list[dict]) -> bool:
+    """Ob ein Kandidat im Wesentlichen aus Meldungen besteht, die ein
+    aktives Thema schon traegt.
+
+    Seit die Kandidatensuche das Berichtsarchiv mitliest, findet sie ein
+    einmal erkanntes Ereignis in jedem folgenden Lauf erneut. Ohne diesen
+    Filter wuerde derselbe Kandidat dem Agenten jedes Mal wieder vorgelegt -
+    ein Modellaufruf je Lauf fuer eine laengst beantwortete Frage. Neue
+    Meldungen erreichen das Thema weiter ueber die Suchwort-Zuordnung
+    (_einsortieren), die kein Modell braucht. Gerechnet mit derselben
+    UEBERLAPPUNG wie beim Zusammenlegen zweier Gruppen.
+    """
+    urls = {h.get("url") for h in kandidat.get("items") or [] if h.get("url")}
+    if not urls:
+        return True
+    for t in laufende:
+        bekannt = {i.get("url") for i in t.get("items") or []}
+        if len(urls & bekannt) / len(urls) >= UEBERLAPPUNG:
+            return True
+    return False
+
+
+def _passendes_thema(suchwoerter, themen: list[dict]) -> dict | None:
+    """Ein bestehendes Thema, das dieselben Suchwoerter traegt.
+
+    Der Agent bekommt die laufenden Themen und soll sie selbst wiedererkennen,
+    aber verlassen darf sich der Speicher darauf nicht: ein zweites Thema mit
+    denselben Suchwoertern wuerde dieselben Meldungen ein zweites Mal
+    einsammeln, und auf der Titelseite stuende dasselbe Ereignis zweimal.
+    """
+    neu = {str(w).lower().strip() for w in suchwoerter or []}
+    for t in themen:
+        alt = {str(w).lower().strip() for w in t.get("keywords") or []}
+        if len(neu & alt) >= MIND_GEMEINSAM:
+            return t
+    return None
+
+
+def pflege_highlight_themen(
+    highlights: list[dict],
+    state_dir: Path,
+    heute: str,
+    model: str | None = None,
+    use_llm: bool = False,
+    reports_dir: Path | None = None,
+) -> dict:
+    """Ein Lauf Themenpflege. Gibt eine Bilanz fuer das Protokoll zurueck.
+
+    Failsafe an genau einer Stelle: scheitert der Agent, entstehen KEINE
+    neuen Themen. Die Pflege der bestehenden laeuft trotzdem - sie kommt
+    ohne Modell aus, und ein Aussetzer des Anbieters darf eine laufende
+    Themenseite nicht altern lassen, obwohl neue Meldungen da waren.
+    """
+    state_dir = Path(state_dir)
+    store = lade_store(state_dir)
+    themen: list[dict] = store.get("topics") or []
+    laufende = [t for t in themen if t.get("status") == "aktiv"]
+    beendete = [t for t in themen if t.get("status") != "aktiv"]
+
+    zuwachs: dict[str, int] = {}
+    for thema in laufende:
+        zuwachs[thema["slug"]] = _einsortieren(thema, highlights, heute)
+
+    basis = [h for h in (highlights or []) if h.get("url")]
+    if reports_dir is not None:
+        basis = basis + _archiv_highlights(
+            Path(reports_dir), heute, bekannt={h["url"] for h in basis}
+        )
+    kandidaten = finde_kandidaten(basis)
+    kandidaten = kandidaten + [
+        k
+        for k in finde_antizipation(basis, heute)
+        if not any(_ueberschneidet(k, vorhanden) for vorhanden in kandidaten)
+    ]
+    kandidaten = [
+        k
+        for k in kandidaten
+        if _passendes_thema(k["worte"], beendete) is None
+        and not _schon_erfasst(k, laufende)
+    ]
+
+    neu_angelegt: list[str] = []
+    agent_fehler = ""
+    if kandidaten and use_llm and model:
+        try:
+            urteile = befrage_agent(kandidaten, laufende, model)
+        except Exception as exc:  # noqa: BLE001
+            agent_fehler = str(exc)[:200]
+            log.warning(
+                "Themen-Agent fehlgeschlagen (%s) - dieser Lauf legt "
+                "kein neues Thema an",
+                agent_fehler,
+            )
+            urteile = []
+        vergeben = {t.get("slug") for t in themen}
+        for u in urteile:
+            try:
+                i = int(u.get("i"))
+            except (TypeError, ValueError):
+                continue
+            if not (0 <= i < len(kandidaten)) or not u.get("thema"):
+                continue
+            kandidat = kandidaten[i]
+            suchwoerter = [
+                str(w) for w in (u.get("suchwoerter") or []) if str(w).strip()
+            ]
+            titel = " ".join(str(u.get("titel") or "").split())
+            if not titel or len(suchwoerter) < MIND_GEMEINSAM:
+                continue
+            event_datum = (
+                _valid_iso_datum(u.get("event_datum"), heute)
+                if u.get("bevorstehend")
+                else ""
+            )
+
+            ziel = next(
+                (t for t in laufende if t.get("slug") == (u.get("gehoert_zu") or "")),
+                None,
+            )
+            ziel = ziel or _passendes_thema(suchwoerter, laufende)
+            if ziel is None and slug(titel) in vergeben:
+                ziel = next((t for t in themen if t.get("slug") == slug(titel)), None)
+                if ziel is not None and ziel.get("status") != "aktiv":
+                    continue
+            if ziel is not None:
+                bekannt = {i2.get("url") for i2 in ziel.get("items") or []}
+                fuer_ziel = [
+                    h
+                    for h in kandidat["items"]
+                    if h.get("url") and h["url"] not in bekannt
+                ]
+                ziel.setdefault("items", []).extend(
+                    _item(h, h.get("_woche") or heute) for h in fuer_ziel
+                )
+                ziel["items"] = sorted(ziel["items"], key=_rang, reverse=True)[
+                    :MAX_ITEMS_JE_THEMA
+                ]
+                zuwachs[ziel["slug"]] = zuwachs.get(ziel["slug"], 0) + len(fuer_ziel)
+                if event_datum and not ziel.get("event_datum"):
+                    ziel["event_datum"] = event_datum
+                continue
+
+            s = _freier_slug(titel, vergeben)
+            vergeben.add(s)
+            thema = {
+                "slug": s,
+                "title": titel,
+                "description": " ".join(str(u.get("leitsatz") or "").split()),
+                "keywords": suchwoerter[:8],
+                "first_seen": heute,
+                "last_active": heute,
+                "runs_ohne_zuwachs": 0,
+                "status": "aktiv",
+                "items": [
+                    _item(h, h.get("_woche") or heute) for h in kandidat["items"]
+                ],
+            }
+            if event_datum:
+                thema["event_datum"] = event_datum
+            themen.append(thema)
+            laufende.append(thema)
+            zuwachs[s] = len(thema["items"])
+            neu_angelegt.append(s)
+
+    beendet: list[str] = []
+    for thema in laufende:
+        n = zuwachs.get(thema["slug"], 0)
+        if n >= MIND_ZUWACHS:
+            thema["runs_ohne_zuwachs"] = 0
+            thema["last_active"] = heute
+        elif _durch_event_geschuetzt(thema, heute):
+            continue
+        else:
+            thema["runs_ohne_zuwachs"] = int(thema.get("runs_ohne_zuwachs") or 0) + 1
+            if thema["runs_ohne_zuwachs"] >= MAX_RUNS_OHNE_ZUWACHS:
+                thema["status"] = "beendet"
+                thema["ended"] = heute
+                beendet.append(thema["slug"])
+
+    store["topics"] = themen
+    store["updated"] = heute
+    speichere_store(state_dir, store)
+
+    bilanz = {
+        "kandidaten": len(kandidaten),
+        "neu": neu_angelegt,
+        "beendet": beendet,
+        "aktiv": len(aktive_themen(store)),
+        "zuwachs": sum(zuwachs.values()),
+    }
+    if agent_fehler:
+        bilanz["error"] = agent_fehler
+    return bilanz

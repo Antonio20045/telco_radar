@@ -1,0 +1,62 @@
+{# Der Zeitreihen-Block der Hauptansicht (E2, AUFTRAG_GERAETE_EINE_SEITE_V2
+   §1a, 16.09.2026) - JEIN Makro, zwei Montageorte, EINE Quelle:
+   der Startzustand rendert der Server hier in die Seite (First Paint ohne
+   JavaScript), jedes andere (Modell x Band) steht im lazy Fragment
+   `site/data/geraete-zeitreihe.html` und wird von app.js als FERTIGES
+   Markup eingesetzt - kein Client-Renderer, keine zweite Zahlenquelle.
+   Alle Zeichenketten (Antwort-Satz, Messtag-Zeile, Legende, beide
+   SVG-Varianten, Lueckensatz) entstehen in `report/geraete_zeitreihe.py`.
+
+   Der Aufbau folgt dem von Antonio angesehenen und genehmigten Prototyp
+   (entwurf-v2.html): Antwort-Satz, EINE Zeile Rechenschaft als
+   Aufklapper, Graphkopf mit Messtag-Zeile und Legende, der Graph, der
+   Lueckensatz. Nichts dazwischen, nichts danach ausser den Bündel-Zeilen
+   (die stehen im aufrufenden Template, sie sind kein Teil dieses Blocks).
+
+   Die IDs (gr-zr-antwort & Co.) stehen genau EINMAL im aktiven Zustand:
+   der Montagepunkt wird beim Wechsel geleert, bevor der neue Block
+   eingehängt wird. #}
+{% macro paarblock(p) %}
+  {# P4/D4 (STRATEGIE_GERAETE_V3, 18.09.2026): DIE LEITZAHL UEBER DEM SATZ.
+     Das TCO-Delta zur Vodafone-Referenz ist die Antwort dieses Reiters und
+     stand bis hierhin als 13-px-Zahl mitten im Antwort-Satz (design.md
+     Regel 1 und §4). Es steht jetzt als EIGENE Zeile mit der groessten
+     Schrift des ersten Viewports DARUEBER (Zahl gross, Label klein -
+     Typo im bestehenden Stil, .gr-leit-zahl). Der Satz darunter verliert
+     seinen Delta-Anhang dafuer: dieselbe Rechnung aus geraete_zeitreihe
+     (_leitzahl_html), keine Zahl zweimal am selben Ort. Kein Delta
+     (Vodafone fuehrt selbst / hat im Band kein Bündel): keine Zeile,
+     der Satz traegt die Antwort allein. #}
+  {% if p.leitzahl_html %}
+  <div class="gr-leit gr-zr-leit">{{ p.leitzahl_html | safe }}</div>
+  {% endif %}
+  <p class="gr-zr-antwort{% if p.leitzahl_html %} gr-zr-antwort--nach-leit{% endif %}" id="gr-zr-antwort">{{ p.antwort_html | safe }}</p>
+  {# (a) Der Rechenschaftssatz - EINE Zeile unter dem Antwort-Satz, als
+     Aufklapper (§3.1). Er nennt die Formel der Leitzahl und den Beleg des
+     günstigsten Angebots mit Link und Abrufdatum - Antonios
+     Transparenz-Befund vom Morgen („man kann hier nirgendwo auf den Link
+     drücken") am wichtigsten Ort der Tafel. #}
+  {% if p.rechnung_html %}
+  <details class="gr-auf gr-zr-rechnung">
+    <summary>So gerechnet</summary>
+    <p class="gr-basis--duenn">{{ p.rechnung_html | safe }}</p>
+  </details>
+  {% endif %}
+  {# Der Zeitraum kommt aus den DATEN (p.graph_beschriftung, gebaut mit
+     derselben Wortregel wie die Kurvenetiketten). Eine feste Zahl hier
+     behauptet fuer jedes Bild denselben Zeitraum - auch fuer die, in denen
+     eine 36-Monats-Kurve liegt. #}
+  <section class="gr-zr-graph" aria-label="{{ p.graph_beschriftung
+      or 'Kosten je Messtag und Anbieter' }}">
+    <div class="gr-zr-fenster-inhalt">{{ p.fenster_html | safe }}</div>
+    <template class="gr-zr-fenster-standard">{{ p.fenster_html | safe }}</template>
+    {# P1 (17.09.2026): der Rechenweg JE MESSUNG als <template>-Blöcke,
+       serverseitig fertig - unter dem SVG, im Fragment genauso wie im
+       Server-First-Paint (DEMSELBEN Makro). Der Container ist hidden;
+       app.js setzt bei Klick auf einen Punkt (data-anb/data-m) oder die
+       Preiszahl den passenden Block in EIN Panel - reine Montage,
+       keine Client-Rechnung (Regel 1). Format:
+       outputs/strategie-geraete-v3-2026-09-17/p1/schnittstelle-rechenweg.md #}
+    {% if p.rechenweg_html %}{{ p.rechenweg_html | safe }}{% endif %}
+  </section>
+{% endmacro %}

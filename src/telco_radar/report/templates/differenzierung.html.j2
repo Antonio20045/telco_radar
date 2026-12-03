@@ -1,0 +1,185 @@
+{# Wettbewerb · Welt (Neubau 11.10.2026, Antonio: "dass man einfach drauf
+   drueckt und dann muss man runterscrollen, die ganzen Artikel runterscrollen,
+   das ist extrem schlecht gemacht"). Eine Buehne statt einer Liste: links
+   die Hebel als grosse Zeilen, rechts ein Fenster mit dem Bild des Hebels.
+   Ein Klick blaettert die Beispiele IM Fenster durch, die Seite bleibt
+   stehen (ohne JavaScript per :target). Am Telefon kommt der Stapel als
+   Blatt von unten.
+
+   Vorgaenger (Redesign 09.10.2026): die zwoelf Hebel als Bildkacheln.
+   Ein Klick oeffnet den Hebel und zeigt, wer was macht. Marktbild,
+   "Was waechst, was kippt", Monatstabelle und die Vergleichstabelle sind
+   mit dem Redesign gefallen (Antonio: "diese Statistiken finde ich blöd");
+   je Hebel bleibt eine Zahl - wie viele Anbieter ihn ziehen.
+
+   Frueherer Kopf dieser Datei:
+   Das Inspirations-Radar: womit heben sich Telkos ab, jenseits von Preis
+   und Datenvolumen?
+
+   Antonio am 08.08.2026, nach dem ersten Umbau: "Es ist total
+   unuebersichtlich, sich das anzugucken. Keine Bilder, es ist schwer zu
+   verstehen. Der Sinn hinter der Differenzierung ist ja zu schauen, was
+   andere Wettbewerber machen, sich vom Markt abzuheben ... viel besser sein
+   analytisch. Eigentlich hat es noch einen Bericht, und Bericht finde ich
+   auch gut, aber nicht einfach so reinpasten, dieser eine lange Bereich ...
+   damit nicht so viel kognitive Arbeit darin besteht, erstmal zu verstehen,
+   was die Differenzierung ist."
+
+   Vier Dinge sind daraufhin anders, und jedes beantwortet einen der Saetze:
+
+   1. JEDE KARTE TRAEGT EIN MOTIV - ein Bild von der Originalseite oder eine
+      Schriftkachel mit dem Absender (report/diff_bilder.py). Vorher: 77
+      Karten, null Bilder.
+   2. DAS MARKTBILD STEHT VOR DEN BEISPIELEN. Welcher Hebel wird wie oft
+      gezogen, wer ist am breitesten aufgestellt, aus welchen Regionen kommen
+      die Beispiele - gerechnet aus dem Bestand, ohne Modell.
+   3. JEDER HEBEL SAGT IN EINEM SATZ, WAS ER BEDEUTET. Wer "Super-App &
+      Oekosystem" liest, soll nicht raten muessen.
+   4. DER BERICHT IST VERTEILT, nicht angehaengt: die Lage oben, die Muster
+      neben dem Marktbild, die Einordnung je Hebel ueber dessen Beispielen
+      (report/differenzierung_bericht.py). Ein alter Bericht ohne diese
+      Gliederung steht weiterhin zugeklappt am Ende.
+
+   Die Ordnung:
+     LAGE + MARKTBILD  was der Bestand zusammen sagt.
+     RADAR             die juengsten Funde, gross.
+     BIBLIOTHEK        je Hebel eine Rubrik, GEWICHTET: ein Aufmacher, ein
+                       paar Karten, der Rest als Zeilen.
+
+   Die Anker `dz-theme-<key>` sitzen an den Hebel-Rubriken und muessen bleiben
+   (der Suchindex verlinkt dorthin). Sie stehen IM Seitenfluss statt in einem
+   geschlossenen <details> - ein Sprungziel in einem zugeklappten Aufklapper
+   fuehrt ins Nichts.
+
+   Jede Schlagzeile traegt `szl`, und jedes Beispiel - auch die Zeilen -
+   traegt `dzk`: daran haengt der Wahrheitstest, der die Rubrikzahl gegen die
+   wirklich gerenderten Beispiele haelt. #}
+{% extends "base.html.j2" %}
+{% import "_design.html.j2" as d %}
+{% set active = 'differenzierung' %}
+{% set buehne = true %}
+{% set wrap_class = 'voll' %}
+{% block title %}Vodafone Product and Services Insights · Welt{% endblock %}
+
+{% macro motiv(e) %}
+{# Bild oder Schriftkachel - nie ein leerer Kasten. Dieselbe Regel wie auf
+   der Promo Uebersicht: die Kachel ist die zweite gueltige Form einer Karte,
+   nicht der Notnagel fuer ein fehlendes Bild. #}
+<span class="dzk-motiv">
+  {% if e.image %}<img src="{{ prefix }}images/{{ e.image }}" alt=""
+     {% if e.image_w %}width="{{ e.image_w }}" height="{{ e.image_h }}"{% endif %}
+     loading="lazy">
+  {% else %}<span class="dzk-kachel">{{ e.kachelwort }}</span>{% endif %}
+</span>
+{% endmacro %}
+
+{% macro karte(e, stufe='') %}
+<article class="dzk{% if stufe %} dzk--{{ stufe }}{% endif %}{% if not e.image %} ohne-bild{% endif %}"{% if e.farbe %} style="--c:{{ e.farbe }}"{% endif %}>
+  {% if stufe != 'zeile' %}{{ motiv(e) }}{% endif %}
+  <div class="dzk-text">
+    {# Traegt die Schriftkachel schon den Absender, steht er hier nicht noch
+       einmal - sonst liest man "T-Mobile" zweimal untereinander, und das
+       sieht nach Panne aus, nicht nach Gestaltung. Die Region bleibt: sie
+       ist die zweite Information dieser Zeile, nicht dieselbe. #}
+    <p class="dzk-kopf">{% if e.image or stufe == 'zeile' %}<b class="dzk-op">{{ e.operator }}</b>{% endif %}{% if e.region %}<span class="dzk-reg">{{ e.region }}</span>{% endif %}</p>
+    <a class="dzk-what szl" href="{{ e.url }}" target="_blank" rel="noopener">{{ e.what }}</a>
+    {% if e.why and stufe != 'zeile' %}<p class="dzk-why">{{ e.why }}</p>{% endif %}
+    <p class="dzk-fuss">
+      {# Oben mischen alle Hebel - dort muss die Karte sagen, aus welchem Feld
+         sie kommt. In der Bibliothek steht das schon in der Rubrik darueber. #}
+      {% if stufe == 'gross' and e.hebel_label %}<a class="dzk-hebel" href="#dz-theme-{{ e.theme }}">{{ e.hebel_label }}</a>{% endif %}
+      <a class="dzk-quelle" href="{{ e.url }}" target="_blank" rel="noopener">{{ e.source }} &nearr;</a>
+      {% if e.neu %}<span class="dz-new">neu</span>{% endif %}
+    </p>
+  </div>
+</article>
+{% endmacro %}
+
+{% block buehne %}
+<section class="wa-auftakt mg-auftakt kopfband">
+  <div class="wa-auftakt-buehne">
+    <div class="wa-rahmen">
+      <div class="wa-bild" aria-hidden="true">{{ d.motiv('band-welt' if 'band-welt' in bilder else 'kapitel-global', prefix, 'wa-motiv', eager=true) }}</div>
+      <div class="wa-schleier" aria-hidden="true"></div>
+      <header class="mg-kopf wa-text wa-kopf-schlicht">
+        <h1 class="mg-titel">Welt</h1>
+        <p class="mg-datum">Wettbewerb</p>
+      </header>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+{{ d.glas_schalter([{'key': 'de', 'href': 'wettbewerb.html', 'label': 'Deutschland'},
+                    {'key': 'welt', 'href': 'differenzierung.html', 'label': 'Global'}], 'welt', prefix, 'Ansicht') }}
+{% if diff.hebel %}
+<section class="wl" data-welt>
+  <nav class="wl-liste dz-nav" id="hebel-wand" aria-label="Die Hebel" style="scroll-margin-top:96px">
+    {% for h in diff.hebel %}
+    {% set beispiele = ([h.lead] if h.lead else []) + (h.karten or []) + (h.zeilen_offen or []) + (h.zeilen_rest or []) %}
+    {% set anbieter = beispiele | map(attribute='operator') | reject('none') | unique | list | length %}
+    {% set neu = beispiele | selectattr('neu') | list | length %}
+    <a class="hebel-kachel wl-zeile" href="#dz-theme-{{ h.key }}" data-hebel="{{ h.key }}" data-auftritt>
+      <span class="hebel-name">{{ h.label }}</span>
+      <span class="hebel-zahl"><b data-zaehler="{{ anbieter }}">{{ anbieter }}</b> Anbieter</span>
+      {% if neu %}<span class="wl-neu">{{ neu }} neu</span>{% endif %}
+    </a>
+    {% endfor %}
+  </nav>
+
+  <div class="wl-fenster">
+    <div class="wl-bilder" aria-hidden="true">
+      {% for h in diff.hebel %}
+      <span class="wl-bild{% if loop.first %} an{% endif %}" data-hebel="{{ h.key }}">{{ d.motiv('hebel-' ~ h.key, prefix, 'wl-motiv', breite=900, hoehe=1125) }}
+        <span class="wl-bild-name">{{ h.label }}</span></span>
+      {% endfor %}
+    </div>
+    {% for h in diff.hebel %}
+    {% set beispiele = ([h.lead] if h.lead else []) + (h.karten or []) + (h.zeilen_offen or []) + (h.zeilen_rest or []) %}
+    <section class="dz-hebel wl-stapel" id="dz-theme-{{ h.key }}" aria-label="{{ h.label }}">
+      <div class="hebel-kopf">
+        <h2>{{ h.label }}</h2>
+        <span class="rubrik-zahl wl-anzahl">{{ beispiele | length }} Beispiel{{ 'e' if beispiele | length != 1 else '' }}</span>
+        <a class="hebel-zurueck" href="#hebel-wand" aria-label="Schließen">×</a>
+      </div>
+      {% if h.erklaerung %}<p class="dz-hebel-was">{{ h.erklaerung }}</p>{% endif %}
+      <div class="wl-karten">
+        {% for e in beispiele %}{{ karte(e) }}{% endfor %}
+      </div>
+      <div class="wl-blaettern" hidden>
+        <button type="button" data-schritt="-1" aria-label="Zurück">←</button>
+        <span class="wl-stand" data-stand>1 / {{ beispiele | length }}</span>
+        <button type="button" data-schritt="1" aria-label="Weiter">→</button>
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+</section>
+{% else %}
+<p class="empty-note">Für dieses Ressort liegt noch kein belegtes Beispiel vor.</p>
+{% endif %}
+
+{% if diff_lage_html %}
+<section class="dz-lage wl-lage" data-auftritt>
+  <article class="prose">{{ diff_lage_html | safe }}</article>
+</section>
+{% endif %}
+{% if diff_muster %}
+<section class="dz-muster-band wl-muster" data-auftritt>
+  <ul class="dz-muster">
+    {% for m in diff_muster %}
+    <li>{% if m.titel %}<b>{{ m.titel }}</b> {% endif %}{{ m.text_html | safe }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% if diff_report_html %}
+<details class="evidence dz-essay">
+  <summary><span>Der Differenzierungsbericht</span><small>Bericht vom {{ diff_report_date }}</small></summary>
+  <div class="evidence-body">
+    <article class="prose">{{ diff_report_html | safe }}</article>
+  </div>
+</details>
+{% endif %}
+{% endblock %}

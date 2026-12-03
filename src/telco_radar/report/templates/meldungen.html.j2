@@ -1,0 +1,209 @@
+{# Meldungen - die Woche als Magazin (Antonio, 10.10.2026; Vorbild ist die
+   Weltseite von The Atlantic).
+
+   Oben drei Spalten mit dem Aufmacher in der Mitte (im Quelltext zuerst), darunter eine
+   Bildreihe, ein farbiger Schwerpunkt je Thema, die uebrigen Meldungen als
+   Liste und am Ende Deutschland. Die Verteilung rechnet
+   `meldungen_seite.ausgabe()`; jede Meldung steht genau einmal, der
+   Schwerpunkt verweist nur auf sie. Ein Klick oeffnet die Leseansicht;
+   ohne JavaScript fuehrt derselbe Link zur Originalquelle.
+
+   Jede Meldung traegt die Klasse `meldung` - daran haengen die
+   Wahrheitstests. #}
+{% extends "base.html.j2" %}
+{% import "_uebersetzung.html.j2" as ueb %}
+{% import "_design.html.j2" as d %}
+{% set active = 'meldungen' %}
+{% set buehne = true %}
+{% block title %}Vodafone Product and Services Insights · Alle Meldungen{% endblock %}
+
+{% macro detail(h) %}
+<div class="mw-detail" hidden>
+  {% if h.image %}<figure class="lp-bild"><img src="{{ prefix }}images/{{ h.image }}" alt=""
+    {% if h.image_w %}width="{{ h.image_w }}" height="{{ h.image_h }}"{% endif %} loading="lazy" decoding="async"></figure>{% endif %}
+  <p class="lp-kicker">{{ h.ressort_label }}{% if h.region %} · {{ h.region }}{% endif %}</p>
+  <h2 class="lp-titel">{{ h.schlagzeile }}</h2>
+  <p class="lp-meta"><span class="punkt punkt--r{{ h.relevance }}" aria-hidden="true"></span>
+    <b>{{ h.operator or h.source_label }}</b> · Priorität {{ h.relevance }}/5{% if h.date %} · {{ h.date | date_de }}{% endif %}</p>
+  {% if h.summary %}<p class="lp-text">{{ h.summary }}</p>{% endif %}
+  {% if h.ctm_satz %}<p class="ctm-satz"><span class="ctm-marke">Was das für uns heißt</span>{{ h.ctm_satz }}</p>{% endif %}
+  <p class="lp-aktionen"><a class="knopf knopf--voll" href="{{ h.url }}" target="_blank" rel="noopener">Originalquelle öffnen &nearr;</a>
+    <span class="lp-quelle">{{ h.source_label }}</span></p>
+  {{ ueb.uebersetzung_link(h, prefix) }}
+  {% if h.weitere_quellen %}
+  <p class="mz-belege">Auch berichtet von {% for q in h.weitere_quellen %}<a
+     href="{{ q.url }}" target="_blank" rel="noopener">{{ q.source }}</a>{{ ", " if not loop.last }}{% endfor %}</p>
+  {% endif %}
+</div>
+{% endmacro %}
+
+{% macro wer(h) -%}
+<span class="mg-wer">{{ h.operator or h.source_label }}{% if h.region %} · {{ h.region }}{% endif %}{% if h.date %} · {{ h.date[:10] | date_de }}{% endif %}</span>
+{%- endmacro %}
+
+{# Eine Meldung im Lauf der Seite. `art` waehlt die Groesse, `bild` und
+   `dek` schalten Bild und Kurztext. #}
+{% macro meldung(h, art, bild=true, dek=false, klasse='') %}
+<article class="mg mg--{{ art }} meldung{% if not (bild and h.image) %} mg--ohne-bild{% endif %} {{ klasse }}" id="{{ meldung_id(h) }}"
+         data-ressort="{{ h.ressort }}" data-region="{{ h.region }}" data-auftritt>
+  <a class="mw-link mg-link" href="{{ h.url }}" target="_blank" rel="noopener" data-panel>
+    {% if bild and h.image %}<span class="mg-bild"><img src="{{ prefix }}images/{{ h.image }}" alt=""
+      {% if h.image_w %}width="{{ h.image_w }}" height="{{ h.image_h }}"{% endif %}
+      loading="{{ 'eager' if art == 'aufmacher' else 'lazy' }}" decoding="async"></span>{% endif %}
+    <span class="mg-text">
+      <span class="mg-kicker">{{ h.ressort_label }}</span>
+      <span class="mg-schlag szl">{{ h.schlagzeile }}</span>
+      {% if dek and h.summary %}<span class="mg-dek">{{ h.summary }}</span>{% endif %}
+      {{ wer(h) }}
+    </span>
+  </a>
+  {{ detail(h) }}
+</article>
+{% endmacro %}
+
+{# Kopfband statt Startbildschirm (Antonio, 14.10.2026): ein flaches Bild
+   mit dem Zeitungskopf, ohne Scrollstrecke und ohne Bewegung; die
+   Artikel stehen direkt darunter im ersten Bildschirm. #}
+{% block buehne %}
+<section class="wa-auftakt mg-auftakt kopfband">
+  <div class="wa-auftakt-buehne">
+    <div class="wa-rahmen">
+      <div class="wa-bild" aria-hidden="true">{{ d.motiv('band-meldungen', prefix, 'wa-motiv', eager=true) }}</div>
+      <div class="wa-schleier" aria-hidden="true"></div>
+      <header class="mg-kopf wa-text">
+        {% if ausgabe.kw %}<p class="mg-woche">Kalenderwoche {{ ausgabe.kw }}</p>{% endif %}
+        <h1 class="mg-titel">Meldungen</h1>
+        {# data-ausgabe-heute: app.js ersetzt das Datum durch den heutigen Tag
+           in Duesseldorf statt dem Tag des letzten radar.yml-Laufs. Ohne
+           JavaScript steht weiterhin das Datum der zuletzt gebauten Ausgabe. #}
+        {% if date_de %}<p class="mg-datum" data-ausgabe-heute>Ausgabe vom {{ date_de }}</p>{% endif %}
+      </header>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block content %}
+
+{% if redaktion_ausfall %}
+<p class="ausfall-hinweis">Stand: {{ redaktion_ausfall.stand_de }} –
+  {{ redaktion_ausfall.grund }}. Diese Seite zeigt weiterhin die
+  zuletzt vollständig redigierte Ausgabe.</p>
+{% endif %}
+
+{% if ausgabe.aufmacher %}
+<section class="mg-oben" aria-label="Die wichtigsten Meldungen">
+  {% if ausgabe.aufmacher %}{{ meldung(ausgabe.aufmacher, 'aufmacher', dek=true) }}{% endif %}
+  <div class="mg-links">
+    {% for h in ausgabe.links %}{{ meldung(h, 'links', dek=true) }}{% endfor %}
+  </div>
+  {% if ausgabe.unter %}
+  <div class="mg-unter">{% for h in ausgabe.unter %}{{ meldung(h, 'unter', bild=false) }}{% endfor %}</div>
+  {% endif %}
+  <div class="mg-rechts">
+    {% if ausgabe.rechts %}<h2 class="mg-spaltenkopf">Auch wichtig</h2>{% endif %}
+    {% for h in ausgabe.rechts %}{{ meldung(h, 'rechts', bild=false) }}{% endfor %}
+  </div>
+</section>
+
+{% if ausgabe.reihe %}
+<section class="mg-reihe" aria-label="Weitere Meldungen mit Bild">
+  {% for h in ausgabe.reihe %}{{ meldung(h, 'reihe') }}{% endfor %}
+</section>
+{% endif %}
+{% endif %}
+</div>
+
+{% if ausgabe.schwerpunkte %}
+{% set erster = ausgabe.schwerpunkte[0] %}
+<section class="mg-schwerpunkt sp--{{ erster.key }}" id="schwerpunkt" aria-label="Schwerpunkt" data-schwerpunkt>
+  <div class="mg-sp-innen">
+    <p class="mg-sp-zeile">Schwerpunkt</p>
+    {% for s in ausgabe.schwerpunkte %}
+    <div class="mg-sp-tafel" data-thema="{{ s.key }}"{% if not loop.first %} hidden{% endif %}>
+      <div class="mg-sp-kopf">
+        <h2 class="mg-sp-titel">{{ s.label }}</h2>
+        {% if s.bild %}<figure class="mg-sp-bild"><img src="{{ prefix }}images/{{ s.bild.image }}" alt=""
+          {% if s.bild.image_w %}width="{{ s.bild.image_w }}" height="{{ s.bild.image_h }}"{% endif %} loading="lazy" decoding="async"></figure>{% endif %}
+      </div>
+      <ol class="mg-sp-liste">
+        {% for h in s.meldungen %}
+        <li><a class="mg-sp-link" href="#{{ meldung_id(h) }}" data-zu="{{ meldung_id(h) }}">
+          <span class="mg-sp-schlag szl">{{ h.schlagzeile }}</span>
+          {% if h.summary %}<span class="mg-sp-dek">{{ h.summary }}</span>{% endif %}
+          {{ wer(h) }}
+        </a></li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% endfor %}
+    {% if ausgabe.schwerpunkte|length > 1 %}
+    <div class="mg-sp-themen" role="group" aria-label="Thema des Schwerpunkts">
+      {% for s in ausgabe.schwerpunkte %}
+      <button type="button" data-thema="{{ s.key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ s.label }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+<div class="wrap">
+{% if ausgabe.aufmacher %}
+{% if ausgabe.strom %}
+<section class="mg-weiter" aria-labelledby="mg-weiter-titel">
+  <div class="mg-abschnitt" data-auftritt><h2 id="mg-weiter-titel">Weitere Meldungen</h2></div>
+  <div class="mg-strom" id="mg-strom">
+    {% for h in ausgabe.strom %}{{ meldung(h, 'strom', klasse=('mg-spaeter' if loop.index > ausgabe.strom_sichtbar else '')) }}{% endfor %}
+  </div>
+  {% if ausgabe.strom|length > ausgabe.strom_sichtbar %}
+  <button type="button" class="mg-mehr" id="mg-mehr" hidden>Mehr Meldungen</button>
+  {% endif %}
+</section>
+{% endif %}
+{% else %}
+<p class="empty-note">Für die aktuelle Woche liegen noch keine bewerteten Meldungen vor.</p>
+{% endif %}
+</div>
+
+{% if ausgabe.deutschland %}
+<section class="mg-deutschland" aria-labelledby="mg-de-titel">
+  <div class="wrap">
+    <div class="mg-abschnitt" data-auftritt><h2 id="mg-de-titel">Deutschland</h2></div>
+    <div class="mg-de-raster">
+      {{ meldung(ausgabe.deutschland[0], 'de-gross', dek=true) }}
+      {% set rest = ausgabe.deutschland[1:] %}
+      {% set haelfte = ((rest|length) + 1) // 2 %}
+      <div class="mg-de-spalte">{% for h in rest[:haelfte] %}{{ meldung(h, 'de', bild=false) }}{% endfor %}</div>
+      <div class="mg-de-spalte">{% for h in rest[haelfte:] %}{{ meldung(h, 'de', bild=false) }}{% endfor %}</div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<div class="wrap">
+<section class="archiv" id="archiv" style="scroll-margin-top:96px" data-auftritt>
+  <h2 class="abschnitt-titel">Frühere Ausgaben</h2>
+  {% if archive %}
+  <div class="archiv-reihe">
+    {% for e in archive %}
+    <a class="archiv-datum" href="{{ prefix }}reports/{{ e.date }}.html">{{ e.date_de }}</a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-note">Noch keine Berichte im Archiv.</p>
+  {% endif %}
+</section>
+
+{# Die Leseansicht: EIN Panel fuer alle Meldungen; app.js setzt den Inhalt
+   aus dem verborgenen Detailblock der angeklickten Meldung ein. #}
+<div class="lesepanel" id="lesepanel" hidden>
+  <div class="lesepanel-schleier" data-schliessen></div>
+  <aside class="lesepanel-blatt" role="dialog" aria-modal="true" aria-labelledby="lesepanel-titel">
+    <button type="button" class="lesepanel-zu" data-schliessen aria-label="Schließen">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <div class="lesepanel-inhalt"></div>
+  </aside>
+</div>
+{% endblock %}

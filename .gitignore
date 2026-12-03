@@ -1,0 +1,57 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+.DS_Store
+run.log
+validate.log
+
+# P1-Fix (Code-S3-5, 17.09.2026): Lauf-Artefakt eines Nachfuehr-Agenten -
+# kompletter Site-Snapshot, reproduzierbarer Render. Darf nie in einen
+# Commit geraten (git add -A haette es genommen).
+tmp_nachpruef/
+
+# P0-B (21.09.2026): Worktrees der Dynamic Workflows. Der Harness legt sie
+# INNERHALB des Repos ab (.claude/worktrees/<lauf-id>/), und jeder ist ein
+# vollstaendiger zweiter Checkout - ein `git add` darauf naehme das ganze
+# Repo doppelt mit, inklusive site/ und data/state/ (harte Regeln 2/3).
+# Sie sind Wegwerfstaende und gehoeren nie in einen Commit.
+.claude/worktrees/
+
+# Abgelegter Ballast; der Ordner wurde im Umbau-Paket 1 geloescht und darf
+# nicht wieder eingecheckt werden.
+_to_delete/
+.pruefleiter/
+.mypy_cache/
+.ruff_cache/
+.import_linter_cache/
+mutants/
+.mutmut-cache
+.claude/settings.local.json
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+
+# Neustart 02.12.2026: keine fremden Bilder im Repo. Im Repo stehen nur ihre
+# Quellen (data/state/bild_quellen/); Render holt sie beim Bau
+# (scripts/bilder_holen.py). Abnahmebilder bleiben lokal; nur die
+# Beweis-Screenshots unter docs/belege/ (Links der Geräteseite) bleiben im Repo.
+data/state/report_images/
+data/state/diff_images/
+data/state/promo_images/
+data/state/ki_videos/
+site/images/
+site/promo/images/
+site/static/geraete/
+site/bilder-bilanz.json
+src/telco_radar/report/templates/static/geraete/
+abnahme/
+docs/archiv/**/*.png
+docs/archiv/**/*.jpg
+docs/entwuerfe/**/*.png
+docs/entwuerfe/**/*.jpg
+outputs/**/*.png
+outputs/**/*.jpg

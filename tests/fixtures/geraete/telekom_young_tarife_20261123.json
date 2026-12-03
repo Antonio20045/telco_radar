@@ -1,0 +1,796 @@
+{
+ "tariffs": [
+  {
+   "id": "MF_17749",
+   "name": "MagentaMobil XL Young",
+   "isSelected": false,
+   "prices": [
+    {
+     "priceType": "activationFee",
+     "actualValue": 39.95,
+     "discountedValue": 39.95,
+     "displayValue": 39.95,
+     "totalDiscount": 0.0,
+     "discounts": [],
+     "currency": "EUR",
+     "name": "oneTimeTariffFee",
+     "id": "MF_17749-OTC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    },
+    {
+     "priceType": "recurringFee",
+     "actualValue": 74.95,
+     "discountedValue": 42.45,
+     "displayValue": 74.95,
+     "totalDiscountExcludingPromotional": 0.0,
+     "totalDiscount": -32.5,
+     "discounts": [
+      {
+       "id": "MF_P-034189",
+       "name": "promotionDiscount",
+       "label": "monatlicher Tarifvorteil",
+       "silentDiscount": false,
+       "discount": -32.5,
+       "recurringChargePeriod": "month",
+       "recurringChargeDuration": 1,
+       "recurringChargeOccurrence": 24,
+       "discountedValueExcludingCurrentDiscount": 74.95,
+       "characteristics": [
+        {
+         "name": "externalID",
+         "label": "externalID",
+         "valueType": "text",
+         "isCustomerVisible": true,
+         "currencyCode": "",
+         "configurable": false,
+         "minCardinality": 1,
+         "maxCardinality": 1,
+         "entityType": "configuration",
+         "characteristicValues": [
+          {
+           "label": "P-034189,MRC,TARIFF_MRC_01234",
+           "labelResponseType": "INLINE",
+           "isDefault": false,
+           "value": "externalID",
+           "valueResponseType": "INLINE"
+          }
+         ],
+         "validationRules": []
+        }
+       ]
+      }
+     ],
+     "currency": "EUR",
+     "recurringChargePeriod": "month",
+     "recurringChargeOccurrence": 24,
+     "recurringChargeLabel": "monatlicher Tarifvorteil",
+     "recurringChargeDuration": 1,
+     "name": "promotionDiscount",
+     "id": "MF_17749-MRC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    },
+    {
+     "priceType": "recurringFee",
+     "actualValue": 74.95,
+     "discountedValue": 74.95,
+     "displayValue": 74.95,
+     "totalDiscountExcludingPromotional": 0.0,
+     "totalDiscount": 0.0,
+     "discounts": [],
+     "currency": "EUR",
+     "recurringChargePeriod": "month",
+     "recurringChargeOccurrence": -1,
+     "recurringChargeLabel": "Monatlich",
+     "recurringChargeStartShift": 24,
+     "recurringChargeDuration": 1,
+     "name": "monthlyTariffFee",
+     "id": "MF_17749-MRC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    }
+   ],
+   "totalPrices": [
+    {
+     "priceType": "activationFee",
+     "actualValue": 39.95,
+     "discountedValue": 39.95,
+     "displayValue": 39.95,
+     "totalDiscount": 0.0,
+     "discounts": [],
+     "currency": "EUR",
+     "name": "oneTimeTariffFee",
+     "id": "MF_17749-OTC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    },
+    {
+     "priceType": "recurringFee",
+     "actualValue": 74.95,
+     "discountedValue": 42.45,
+     "displayValue": 74.95,
+     "totalDiscountExcludingPromotional": 0.0,
+     "totalDiscount": -32.5,
+     "discounts": [
+      {
+       "id": "MF_P-034189",
+       "name": "promotionDiscount",
+       "label": "monatlicher Tarifvorteil",
+       "silentDiscount": false,
+       "discount": -32.5,
+       "recurringChargePeriod": "month",
+       "recurringChargeDuration": 1,
+       "recurringChargeOccurrence": 24,
+       "discountedValueExcludingCurrentDiscount": 74.95,
+       "characteristics": [
+        {
+         "name": "externalID",
+         "label": "externalID",
+         "valueType": "text",
+         "isCustomerVisible": true,
+         "currencyCode": "",
+         "configurable": false,
+         "minCardinality": 1,
+         "maxCardinality": 1,
+         "entityType": "configuration",
+         "characteristicValues": [
+          {
+           "label": "P-034189,MRC,TARIFF_MRC_01234",
+           "labelResponseType": "INLINE",
+           "isDefault": false,
+           "value": "externalID",
+           "valueResponseType": "INLINE"
+          }
+         ],
+         "validationRules": []
+        }
+       ]
+      }
+     ],
+     "currency": "EUR",
+     "recurringChargePeriod": "month",
+     "recurringChargeOccurrence": 24,
+     "recurringChargeLabel": "monatlicher Tarifvorteil",
+     "recurringChargeDuration": 1,
+     "name": "promotionDiscount",
+     "id": "MF_17749-MRC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    },
+    {
+     "priceType": "recurringFee",
+     "actualValue": 74.95,
+     "discountedValue": 74.95,
+     "displayValue": 74.95,
+     "totalDiscountExcludingPromotional": 0.0,
+     "totalDiscount": 0.0,
+     "discounts": [],
+     "currency": "EUR",
+     "recurringChargePeriod": "month",
+     "recurringChargeOccurrence": -1,
+     "recurringChargeLabel": "Monatlich",
+     "recurringChargeStartShift": 24,
+     "recurringChargeDuration": 1,
+     "name": "monthlyTariffFee",
+     "id": "MF_17749-MRC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    }
+   ],
+   "dataBenefits": [
+    {
+     "name": "DataVolumePostpaid5GLTE",
+     "label": "unlimited",
+     "value": "unlimited"
+    }
+   ]
+  },
+  {
+   "id": "MF_17743",
+   "name": "MagentaMobil L Young",
+   "isSelected": true,
+   "prices": [
+    {
+     "priceType": "activationFee",
+     "actualValue": 39.95,
+     "discountedValue": 39.95,
+     "displayValue": 39.95,
+     "totalDiscount": 0.0,
+     "discounts": [],
+     "currency": "EUR",
+     "name": "oneTimeTariffFee",
+     "id": "MF_17743-OTC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    },
+    {
+     "priceType": "recurringFee",
+     "actualValue": 49.95,
+     "discountedValue": 29.95,
+     "displayValue": 49.95,
+     "totalDiscountExcludingPromotional": 0.0,
+     "totalDiscount": -20.0,
+     "discounts": [
+      {
+       "id": "MF_P-034512",
+       "name": "promotionDiscount",
+       "label": "monatlicher Tarifvorteil",
+       "silentDiscount": false,
+       "discount": -20.0,
+       "recurringChargePeriod": "month",
+       "recurringChargeDuration": 1,
+       "recurringChargeOccurrence": 24,
+       "discountedValueExcludingCurrentDiscount": 49.95,
+       "characteristics": [
+        {
+         "name": "externalID",
+         "label": "externalID",
+         "valueType": "text",
+         "isCustomerVisible": true,
+         "currencyCode": "",
+         "configurable": false,
+         "minCardinality": 1,
+         "maxCardinality": 1,
+         "entityType": "configuration",
+         "characteristicValues": [
+          {
+           "label": "P-034512,MRC,TARIFF_MRC_00082",
+           "labelResponseType": "INLINE",
+           "isDefault": false,
+           "value": "externalID",
+           "valueResponseType": "INLINE"
+          }
+         ],
+         "validationRules": []
+        }
+       ]
+      }
+     ],
+     "currency": "EUR",
+     "recurringChargePeriod": "month",
+     "recurringChargeOccurrence": 24,
+     "recurringChargeLabel": "monatlicher Tarifvorteil",
+     "recurringChargeDuration": 1,
+     "name": "promotionDiscount",
+     "id": "MF_17743-MRC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    },
+    {
+     "priceType": "recurringFee",
+     "actualValue": 49.95,
+     "discountedValue": 49.95,
+     "displayValue": 49.95,
+     "totalDiscountExcludingPromotional": 0.0,
+     "totalDiscount": 0.0,
+     "discounts": [],
+     "currency": "EUR",
+     "recurringChargePeriod": "month",
+     "recurringChargeOccurrence": -1,
+     "recurringChargeLabel": "Monatlich",
+     "recurringChargeStartShift": 24,
+     "recurringChargeDuration": 1,
+     "name": "monthlyTariffFee",
+     "id": "MF_17743-MRC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    }
+   ],
+   "totalPrices": [
+    {
+     "priceType": "activationFee",
+     "actualValue": 39.95,
+     "discountedValue": 39.95,
+     "displayValue": 39.95,
+     "totalDiscount": 0.0,
+     "discounts": [],
+     "currency": "EUR",
+     "name": "oneTimeTariffFee",
+     "id": "MF_17743-OTC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    },
+    {
+     "priceType": "recurringFee",
+     "actualValue": 49.95,
+     "discountedValue": 29.95,
+     "displayValue": 49.95,
+     "totalDiscountExcludingPromotional": 0.0,
+     "totalDiscount": -20.0,
+     "discounts": [
+      {
+       "id": "MF_P-034512",
+       "name": "promotionDiscount",
+       "label": "monatlicher Tarifvorteil",
+       "silentDiscount": false,
+       "discount": -20.0,
+       "recurringChargePeriod": "month",
+       "recurringChargeDuration": 1,
+       "recurringChargeOccurrence": 24,
+       "discountedValueExcludingCurrentDiscount": 49.95,
+       "characteristics": [
+        {
+         "name": "externalID",
+         "label": "externalID",
+         "valueType": "text",
+         "isCustomerVisible": true,
+         "currencyCode": "",
+         "configurable": false,
+         "minCardinality": 1,
+         "maxCardinality": 1,
+         "entityType": "configuration",
+         "characteristicValues": [
+          {
+           "label": "P-034512,MRC,TARIFF_MRC_00082",
+           "labelResponseType": "INLINE",
+           "isDefault": false,
+           "value": "externalID",
+           "valueResponseType": "INLINE"
+          }
+         ],
+         "validationRules": []
+        }
+       ]
+      }
+     ],
+     "currency": "EUR",
+     "recurringChargePeriod": "month",
+     "recurringChargeOccurrence": 24,
+     "recurringChargeLabel": "monatlicher Tarifvorteil",
+     "recurringChargeDuration": 1,
+     "name": "promotionDiscount",
+     "id": "MF_17743-MRC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    },
+    {
+     "priceType": "recurringFee",
+     "actualValue": 49.95,
+     "discountedValue": 49.95,
+     "displayValue": 49.95,
+     "totalDiscountExcludingPromotional": 0.0,
+     "totalDiscount": 0.0,
+     "discounts": [],
+     "currency": "EUR",
+     "recurringChargePeriod": "month",
+     "recurringChargeOccurrence": -1,
+     "recurringChargeLabel": "Monatlich",
+     "recurringChargeStartShift": 24,
+     "recurringChargeDuration": 1,
+     "name": "monthlyTariffFee",
+     "id": "MF_17743-MRC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    }
+   ],
+   "dataBenefits": [
+    {
+     "name": "DataVolumePostpaid5GLTE",
+     "label": "unlimited",
+     "value": "unlimited"
+    }
+   ]
+  },
+  {
+   "id": "MF_17737",
+   "name": "MagentaMobil M Young",
+   "isSelected": false,
+   "prices": [
+    {
+     "priceType": "activationFee",
+     "actualValue": 39.95,
+     "discountedValue": 39.95,
+     "displayValue": 39.95,
+     "totalDiscount": 0.0,
+     "discounts": [],
+     "currency": "EUR",
+     "name": "oneTimeTariffFee",
+     "id": "MF_17737-OTC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    },
+    {
+     "priceType": "recurringFee",
+     "actualValue": 39.95,
+     "discountedValue": 24.95,
+     "displayValue": 39.95,
+     "totalDiscountExcludingPromotional": 0.0,
+     "totalDiscount": -15.0,
+     "discounts": [
+      {
+       "id": "MF_P-033414",
+       "name": "promotionDiscount",
+       "label": "monatlicher Tarifvorteil",
+       "silentDiscount": false,
+       "discount": -15.0,
+       "recurringChargePeriod": "month",
+       "recurringChargeDuration": 1,
+       "recurringChargeOccurrence": 24,
+       "discountedValueExcludingCurrentDiscount": 39.95,
+       "characteristics": [
+        {
+         "name": "externalID",
+         "label": "externalID",
+         "valueType": "text",
+         "isCustomerVisible": true,
+         "currencyCode": "",
+         "configurable": false,
+         "minCardinality": 1,
+         "maxCardinality": 1,
+         "entityType": "configuration",
+         "characteristicValues": [
+          {
+           "label": "P-033414,MRC,TARIFF_MRC_00061",
+           "labelResponseType": "INLINE",
+           "isDefault": false,
+           "value": "externalID",
+           "valueResponseType": "INLINE"
+          }
+         ],
+         "validationRules": []
+        }
+       ]
+      }
+     ],
+     "currency": "EUR",
+     "recurringChargePeriod": "month",
+     "recurringChargeOccurrence": 24,
+     "recurringChargeLabel": "monatlicher Tarifvorteil",
+     "recurringChargeDuration": 1,
+     "name": "promotionDiscount",
+     "id": "MF_17737-MRC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    },
+    {
+     "priceType": "recurringFee",
+     "actualValue": 39.95,
+     "discountedValue": 39.95,
+     "displayValue": 39.95,
+     "totalDiscountExcludingPromotional": 0.0,
+     "totalDiscount": 0.0,
+     "discounts": [],
+     "currency": "EUR",
+     "recurringChargePeriod": "month",
+     "recurringChargeOccurrence": -1,
+     "recurringChargeLabel": "Monatlich",
+     "recurringChargeStartShift": 24,
+     "recurringChargeDuration": 1,
+     "name": "monthlyTariffFee",
+     "id": "MF_17737-MRC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    }
+   ],
+   "totalPrices": [
+    {
+     "priceType": "activationFee",
+     "actualValue": 39.95,
+     "discountedValue": 39.95,
+     "displayValue": 39.95,
+     "totalDiscount": 0.0,
+     "discounts": [],
+     "currency": "EUR",
+     "name": "oneTimeTariffFee",
+     "id": "MF_17737-OTC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    },
+    {
+     "priceType": "recurringFee",
+     "actualValue": 39.95,
+     "discountedValue": 24.95,
+     "displayValue": 39.95,
+     "totalDiscountExcludingPromotional": 0.0,
+     "totalDiscount": -15.0,
+     "discounts": [
+      {
+       "id": "MF_P-033414",
+       "name": "promotionDiscount",
+       "label": "monatlicher Tarifvorteil",
+       "silentDiscount": false,
+       "discount": -15.0,
+       "recurringChargePeriod": "month",
+       "recurringChargeDuration": 1,
+       "recurringChargeOccurrence": 24,
+       "discountedValueExcludingCurrentDiscount": 39.95,
+       "characteristics": [
+        {
+         "name": "externalID",
+         "label": "externalID",
+         "valueType": "text",
+         "isCustomerVisible": true,
+         "currencyCode": "",
+         "configurable": false,
+         "minCardinality": 1,
+         "maxCardinality": 1,
+         "entityType": "configuration",
+         "characteristicValues": [
+          {
+           "label": "P-033414,MRC,TARIFF_MRC_00061",
+           "labelResponseType": "INLINE",
+           "isDefault": false,
+           "value": "externalID",
+           "valueResponseType": "INLINE"
+          }
+         ],
+         "validationRules": []
+        }
+       ]
+      }
+     ],
+     "currency": "EUR",
+     "recurringChargePeriod": "month",
+     "recurringChargeOccurrence": 24,
+     "recurringChargeLabel": "monatlicher Tarifvorteil",
+     "recurringChargeDuration": 1,
+     "name": "promotionDiscount",
+     "id": "MF_17737-MRC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    },
+    {
+     "priceType": "recurringFee",
+     "actualValue": 39.95,
+     "discountedValue": 39.95,
+     "displayValue": 39.95,
+     "totalDiscountExcludingPromotional": 0.0,
+     "totalDiscount": 0.0,
+     "discounts": [],
+     "currency": "EUR",
+     "recurringChargePeriod": "month",
+     "recurringChargeOccurrence": -1,
+     "recurringChargeLabel": "Monatlich",
+     "recurringChargeStartShift": 24,
+     "recurringChargeDuration": 1,
+     "name": "monthlyTariffFee",
+     "id": "MF_17737-MRC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    }
+   ],
+   "dataBenefits": [
+    {
+     "name": "DataVolumePostpaid5GLTE",
+     "label": "200 GB",
+     "value": "1"
+    }
+   ]
+  },
+  {
+   "id": "MF_17731",
+   "name": "MagentaMobil S Young",
+   "isSelected": false,
+   "prices": [
+    {
+     "priceType": "activationFee",
+     "actualValue": 39.95,
+     "discountedValue": 39.95,
+     "displayValue": 39.95,
+     "totalDiscount": 0.0,
+     "discounts": [],
+     "currency": "EUR",
+     "name": "oneTimeTariffFee",
+     "id": "MF_17731-OTC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    },
+    {
+     "priceType": "recurringFee",
+     "actualValue": 29.95,
+     "discountedValue": 19.95,
+     "displayValue": 29.95,
+     "totalDiscountExcludingPromotional": 0.0,
+     "totalDiscount": -10.0,
+     "discounts": [
+      {
+       "id": "MF_P-033411",
+       "name": "promotionDiscount",
+       "label": "monatlicher Tarifvorteil",
+       "silentDiscount": false,
+       "discount": -10.0,
+       "recurringChargePeriod": "month",
+       "recurringChargeDuration": 1,
+       "recurringChargeOccurrence": 24,
+       "discountedValueExcludingCurrentDiscount": 29.95,
+       "characteristics": [
+        {
+         "name": "externalID",
+         "label": "externalID",
+         "valueType": "text",
+         "isCustomerVisible": true,
+         "currencyCode": "",
+         "configurable": false,
+         "minCardinality": 1,
+         "maxCardinality": 1,
+         "entityType": "configuration",
+         "characteristicValues": [
+          {
+           "label": "P-033411,MRC,TARIFF_MRC_00930",
+           "labelResponseType": "INLINE",
+           "isDefault": false,
+           "value": "externalID",
+           "valueResponseType": "INLINE"
+          }
+         ],
+         "validationRules": []
+        }
+       ]
+      }
+     ],
+     "currency": "EUR",
+     "recurringChargePeriod": "month",
+     "recurringChargeOccurrence": 24,
+     "recurringChargeLabel": "monatlicher Tarifvorteil",
+     "recurringChargeDuration": 1,
+     "name": "promotionDiscount",
+     "id": "MF_17731-MRC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    },
+    {
+     "priceType": "recurringFee",
+     "actualValue": 29.95,
+     "discountedValue": 29.95,
+     "displayValue": 29.95,
+     "totalDiscountExcludingPromotional": 0.0,
+     "totalDiscount": 0.0,
+     "discounts": [],
+     "currency": "EUR",
+     "recurringChargePeriod": "month",
+     "recurringChargeOccurrence": -1,
+     "recurringChargeLabel": "Monatlich",
+     "recurringChargeStartShift": 24,
+     "recurringChargeDuration": 1,
+     "name": "monthlyTariffFee",
+     "id": "MF_17731-MRC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    }
+   ],
+   "totalPrices": [
+    {
+     "priceType": "activationFee",
+     "actualValue": 39.95,
+     "discountedValue": 39.95,
+     "displayValue": 39.95,
+     "totalDiscount": 0.0,
+     "discounts": [],
+     "currency": "EUR",
+     "name": "oneTimeTariffFee",
+     "id": "MF_17731-OTC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    },
+    {
+     "priceType": "recurringFee",
+     "actualValue": 29.95,
+     "discountedValue": 19.95,
+     "displayValue": 29.95,
+     "totalDiscountExcludingPromotional": 0.0,
+     "totalDiscount": -10.0,
+     "discounts": [
+      {
+       "id": "MF_P-033411",
+       "name": "promotionDiscount",
+       "label": "monatlicher Tarifvorteil",
+       "silentDiscount": false,
+       "discount": -10.0,
+       "recurringChargePeriod": "month",
+       "recurringChargeDuration": 1,
+       "recurringChargeOccurrence": 24,
+       "discountedValueExcludingCurrentDiscount": 29.95,
+       "characteristics": [
+        {
+         "name": "externalID",
+         "label": "externalID",
+         "valueType": "text",
+         "isCustomerVisible": true,
+         "currencyCode": "",
+         "configurable": false,
+         "minCardinality": 1,
+         "maxCardinality": 1,
+         "entityType": "configuration",
+         "characteristicValues": [
+          {
+           "label": "P-033411,MRC,TARIFF_MRC_00930",
+           "labelResponseType": "INLINE",
+           "isDefault": false,
+           "value": "externalID",
+           "valueResponseType": "INLINE"
+          }
+         ],
+         "validationRules": []
+        }
+       ]
+      }
+     ],
+     "currency": "EUR",
+     "recurringChargePeriod": "month",
+     "recurringChargeOccurrence": 24,
+     "recurringChargeLabel": "monatlicher Tarifvorteil",
+     "recurringChargeDuration": 1,
+     "name": "promotionDiscount",
+     "id": "MF_17731-MRC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    },
+    {
+     "priceType": "recurringFee",
+     "actualValue": 29.95,
+     "discountedValue": 29.95,
+     "displayValue": 29.95,
+     "totalDiscountExcludingPromotional": 0.0,
+     "totalDiscount": 0.0,
+     "discounts": [],
+     "currency": "EUR",
+     "recurringChargePeriod": "month",
+     "recurringChargeOccurrence": -1,
+     "recurringChargeLabel": "Monatlich",
+     "recurringChargeStartShift": 24,
+     "recurringChargeDuration": 1,
+     "name": "monthlyTariffFee",
+     "id": "MF_17731-MRC-Price",
+     "isDynamicPrice": false,
+     "priceConditions": [],
+     "validFor": {},
+     "defaultBasePrice": false
+    }
+   ],
+   "dataBenefits": [
+    {
+     "name": "DataVolumePostpaid5GLTE",
+     "label": "100 GB",
+     "value": "1"
+    }
+   ]
+  }
+ ]
+}

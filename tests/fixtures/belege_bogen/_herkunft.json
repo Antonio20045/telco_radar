@@ -1,0 +1,19 @@
+{
+  "zweck": "Echte Preisbilder des Klick-Laufs vom 22.11.2026 (Artefakt belegbilder, 556 x 186): eines lesbar, eines mit dem festen Seitenkopf über dem Preis (142 von 994 Bildern von 1&1). Für tests/test_beleg_bogen_nachbesserung.py: ein verdecktes Bild darf kein Streifen im Bogen werden.",
+  "eintraege": [
+    {
+      "datei": "lesbar.webp",
+      "quelle": "Klick-Lauf 45049846157 (22.11.2026), 1&1, Preisbild: Preis vollständig sichtbar",
+      "abgerufen_am": "2026-11-22",
+      "bytes_roh": 8724,
+      "sha256_roh": "6724a9785f1895e393a5eb300b02b12aeea3ab1bb6d779c5da36e1125ed71492"
+    },
+    {
+      "datei": "verdeckt.webp",
+      "quelle": "Klick-Lauf 45049846157 (22.11.2026), 1&1, Preisbild: der feste Seitenkopf verdeckt die Ziffern",
+      "abgerufen_am": "2026-11-22",
+      "bytes_roh": 6082,
+      "sha256_roh": "80eb876d379360544704a56d4f2dcb3be8a21233cd00c87a7953912be269d114"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{# Beleg je Preis (geraete_preisbeleg.beleg): Quelle, Messzeit, Rohwerte,
+   Rechenweg, Konfigurationsbild, Gegenprobe. Jede Angabe steht da oder als
+   benannte Lücke (`gr-t-luecke`), nie leer. Der Rechenweg sind die Summanden aus
+   `kosten_ueber`; ihre Summe ist die Zahl der Zeile. Das Bild ist das der
+   Gegenprobe (Gerät, Auswahl, Preis); das Messbild des Klick-Laufs steht als
+   Zusatz-Link daneben. Das Bild lädt erst beim Aufklappen: `loading=lazy` im
+   geschlossenen details, auf der Geräteseite `data-src`, das app.js beim Öffnen
+   der Zeile setzt (`bildattr`). #}
+{% macro gp_marke(g) %}{% set offen = not g or g.status == 'nicht_gegengeprueft' %}<span class="gr-pb-gp gr-pb-gp--{{ 'offen' if offen else g.status }}">{{
+  'nicht gegengeprüft' if offen else ('Gegenprobe ' ~ g.wort) }}</span>{% endmacro %}
+
+{% macro gp_bilanz(g, n) %}{% if g.offen == n %}nicht gegengeprüft{% else %}Gegenprobe: {% for teil in [(g.bestaetigt, 'bestätigt'), (g.teilweise, 'teilweise bestätigt'), (g.abweichend, 'abweichend'), (g.erfassungsluecke, 'Erfassungslücke'), (g.nicht_pruefbar, 'nicht prüfbar'), (g.offen, 'nicht gegengeprüft')] if teil[0] %}{{ teil[0] }} {{ teil[1] }}{% if not loop.last %} · {% endif %}{% endfor %}{% endif %}{% endmacro %}
+
+{# Das Belegbild einer Zeile: ein ganzes Bild, oder ihr Streifen in einem Bildbogen
+   (`ausschnitt`: x, y, b, h im Bogen, bw, bh seine Groesse). Der Streifen steht in
+   einem Rahmen mit festem Seitenverhaeltnis (`.gr-ausschnitt`, style.css); der Link
+   oeffnet die Bildansicht (app.js; dort auch der ganze Bogen). `data-src` laedt app.js. #}
+{% macro belegbild(url, ausschnitt, alt, breite=640, hoehe=400, attr='data-src') %}{% if ausschnitt %}<a class="gr-ausschnitt-link" href="{{ url }}" target="_blank" rel="noopener" title="Beleg ansehen" style="--b:{{ ausschnitt.b }};--h:{{ ausschnitt.h }};--x:{{ ausschnitt.x }};--y:{{ ausschnitt.y }};--bw:{{ ausschnitt.bw }};--bh:{{ ausschnitt.bh }}"><span class="gr-ausschnitt"><img {{ attr }}="{{ url }}" alt="{{ alt }}"{% if attr == 'src' %} loading="lazy"{% endif %}></span></a>{% else %}<img {{ attr }}="{{ url }}" alt="{{ alt }}" width="{{ breite }}" height="{{ hoehe }}">{% endif %}{% endmacro %}
+
+{% macro bildzeile(b, alt='', bildattr='src') %}{% set k = b.konfig %}{% set messbild %}{% if b.zusatz %}<a class="gr-pb-zusatz" href="{{ b.zusatz.url }}" rel="noopener" target="_blank">{{ b.zusatz.text or ('Messbild vom ' ~ b.zusatz.datum) }}</a>{% endif %}{% endset %}{% if k %}{% if k.ausschnitt %}{{ belegbild(k.url, k.ausschnitt, 'Screenshot ' ~ alt ~ ', ' ~ k.art ~ ' vom ' ~ k.datum, attr=bildattr) }}{% else %}<a class="gr-pb-bildlink" href="{{ k.url }}" rel="noopener" target="_blank"><img class="gr-pb-bild" {{ bildattr }}="{{ k.url }}" loading="lazy" alt="Screenshot {{ alt }}, {{ k.art }} vom {{ k.datum }}" width="240" height="150"></a>{% endif %}{% if k.frueher %}<span class="gr-pb-bildzeile">{{ k.frueher }}{% if b.zusatz %} · {{ messbild }}{% endif %}</span>{% else %}<span class="gr-pb-bildzeile{% if not k.ordnet_zu %} gr-t-luecke{% endif %}">{{ k.art }} vom {{ k.datum }}{% if k.ordnet_zu %}{% if k.zeigt %} · zeigt {{ k.zeigt }}{% endif %}{% if k.scheiben and not b.zusatz %} · aus {{ k.scheiben }} Ausschnitten zusammengesetzt{% endif %}{% else %}{% if not k.zeile_belegt %} · kein Beleg dieser Zeile{% endif %} · {{ k.grund or 'Bild zeigt die Auswahl nicht' }}{% endif %}{% if b.zusatz %} · {{ messbild }}{% endif %}</span>{% endif %}{% elif b.konfig_fehlt %}<span class="gr-t-luecke gr-pb-ohnebild">{{ b.konfig_fehlt }}</span>{% elif b.zusatz %}<span class="gr-pb-bildzeile">{{ messbild }}</span>{% endif %}{% if b.zusatz and not k and b.konfig_fehlt %}<span class="gr-pb-bildzeile">{{ messbild }}</span>{% endif %}{% endmacro %}
+
+{# Das Angebot hinter der Zeile (`geraete_zeilen_angebot`, Felder an der Karte):
+   der Originaltarif steht zuerst, die Vergleichsstufe und Young als eigene,
+   benannte Merkmale daneben - nie anstelle des Tarifnamens. #}
+{% macro stufe_chips(k) %}{% if k.stufe %}<span class="gr-ang-stufe">Vergleichsstufe {{ k.stufe }}</span>{% endif %}{% if k.young_marke %}<span class="gr-ang-young">{{ k.young_marke }}</span>{% endif %}{% endmacro %}
+
+{# Bedingte Vorteile (Cashback, Tauschbonus): nie in der Gesamtsumme, immer daneben mit
+   ihrer Voraussetzung. Kopf der Zeile: eine Zeile „nicht eingerechnet: …“. #}
+{% macro aktion_zeile(k) %}{% set offen = (k.aktionen or []) | rejectattr('eingerechnet') | selectattr('betrag') | list %}{% if offen %}<span class="gr-ang-aktion">nicht eingerechnet: {% if offen | length > 1 %}bis {{ k.aktion_summe_text }} ({% endif %}{% for a in offen %}{{ a.name }} {{ a.betrag_text }}{% if not loop.last %} + {% endif %}{% endfor %}{% if offen | length > 1 %}){% endif %}</span>{% endif %}{% endmacro %}
+
+{% macro aktion_inhalt(k) %}{% set offen = (k.aktionen or []) | rejectattr('eingerechnet') | list %}{% if offen %}<dt>Nicht eingerechnet</dt><dd class="gr-ang-zeile">{% for a in offen %}<span class="gr-ang-voraus"><b>{{ a.name }}</b>{% if a.betrag_text %} {{ a.betrag_text }}{% endif %} · Voraussetzung: {{ a.bedingung }}{% if a.gueltig_text %} · bis {{ a.gueltig_text }}{% endif %} · <a href="{{ a.quelle_url }}" rel="nofollow noopener" target="_blank">Beleg</a></span>{% endfor %}</dd>{% endif %}{% endmacro %}
+
+{% macro auswahlschritte(hinweis, schritte) %}{% if schritte %}<span class="gr-ang-hinweis">{{ hinweis }}</span><ol class="gr-ang-schritte">{% for s in schritte %}<li>{{ s }}</li>{% endfor %}</ol>{% endif %}{% endmacro %}
+
+{% macro beleg_inhalt(b, alt='', bildattr='src', k=none) %}<dl class="gr-pb-daten">
+  {% if k and k.stufe_satz %}<dt>Vergleichsstufe</dt><dd class="gr-ang-zeile"><b>{{ k.stufe }}</b> · {{ k.stufe_satz }}</dd>{% endif %}{% if k and k.young_marke %}<dt>Kundengruppe</dt><dd class="gr-ang-zeile"><b>{{ k.young_marke }}</b> · nicht im Standardvergleich</dd>{% endif %}{{ aktion_inhalt(k) if k else '' }}
+  <dt>Quelle</dt><dd>{% if b.quelle_url %}<a href="{{ b.quelle_url }}" rel="nofollow noopener" target="_blank">{{ b.quelle }}<span class="gr-a-pfeil" aria-hidden="true">↗</span></a>{% else %}<span class="gr-t-luecke">keine Quelle</span>{% endif %}{{ auswahlschritte(k.auswahl_hinweis, k.auswahlschritte) if k else '' }}</dd>
+  <dt>Gemessen</dt><dd class="gr-pb-messzeit">{{ b.messzeit or b.gelesen_am or '–' }}</dd>
+  <dt>Rohwerte</dt><dd class="gr-pb-roh">{% if b.rohwerte %}{% for r in b.rohwerte %}<span class="gr-pb-rohwert">{{ r }}</span>{% if not loop.last %} · {% endif %}{% endfor %}{% else %}<span class="gr-t-luecke">{{ b.rohwerte_fehlt }}</span>{% endif %}{% if b.seite_roh %}<span class="gr-pb-bildzeile">Auf der Seite: {{ b.seite_roh | join(' · ') }}</span>{% endif %}</dd>
+  <dt>Rechenweg</dt><dd class="gr-pb-rw">{% if b.rechenweg %}{% for t in b.rechenweg.terme %}<span class="gr-pb-term">{{ t }}</span>{% if not loop.last %} + {% endif %}{% endfor %} = <b class="gr-pb-ergebnis">{{ b.rechenweg.gesamt | euro }}</b>{% else %}<span class="gr-t-luecke">{{ b.rechenweg_fehlt }}</span>{% endif %}</dd>
+  <dt>Screenshot</dt><dd class="gr-pb-screenshot">{{ bildzeile(b, alt, bildattr) }}</dd>
+  <dt>Gegenprobe</dt><dd>{% set g = b.gegenprobe %}{% if g %}{{ gp_marke(g) }} <span class="gr-pb-zeiten">{% if g.messung %}Messung {{ g.messung }} · {% endif %}Gegenprobe {{ g.datum }}{% if g.uhrzeit %}, {{ g.uhrzeit }}{% endif %}</span>{% for h in g.hinweise %}<span class="gr-pb-hinweis">{{ h }}</span>{% endfor %}{% for a in g.abweichungen %}<span class="gr-pb-abw">{{ a }}</span>{% endfor %}{% for a in g.luecken %}<span class="gr-pb-grund">{{ a }}</span>{% endfor %}{% if g.grund %}<span class="gr-pb-grund">{{ g.grund }}</span>{% endif %}{% if g.nicht_gelesen and g.status == 'bestaetigt' %}<span class="gr-pb-grund">Nicht auf der Seite: {{ g.nicht_gelesen | join(', ') }}</span>{% endif %}{% if b.faellig %}<span class="gr-pb-hinweis">{{ b.faellig }}</span>{% endif %}{% else %}<span class="gr-t-luecke">{{ b.gegenprobe_fehlt }}</span>{% endif %}</dd>
+</dl>{% endmacro %}

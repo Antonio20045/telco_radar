@@ -1,0 +1,662 @@
+# =============================================================================
+# TELCO RADAR - Settings
+# =============================================================================
+
+# Report language ("de" or "en")
+report_language: "de"
+
+# ---------------------------------------------------------------------------
+# Welcher Anbieter den Lauf bedient.
+#   deepseek   DeepSeek-API direkt (LLM_API_KEY + deepseek_api_base)
+#   anthropic  Anthropic-API direkt (Secret ANTHROPIC bzw. ANTHROPIC_API_KEY)
+#   openai     NVIDIA-Endpunkt, OpenAI-kompatibel (LLM_API_KEY + llm_api_base)
+#   bedrock    Amazon Bedrock (AWS_BEARER_TOKEN_BEDROCK)
+#   auto       nimmt, was gerade an Schluesseln da ist: bedrock > openai >
+#              anthropic
+#   frei       kostenlose Modelle mehrerer Anbieter als Kette (seit 09.10.2026,
+#              Pitch 4 "Meldungen kostenlos"); Liste unten in frei_endpunkte
+# Bewusst explizit: unter "auto" gewinnt der zuerst gefundene Schluessel, und
+# ein Anbieterwechsel soll eine Zeile hier sein, kein Loeschen von Secrets.
+# ACHTUNG: deepseek und openai teilen sich das Secret LLM_API_KEY - dort muss
+# der Schluessel des Anbieters liegen, der hier eingetragen ist.
+llm_provider: "frei"
+
+# ---------------------------------------------------------------------------
+# Anbieter "frei" (analyze/llm_frei.py). Quelle der Modelle und Gratis-Limits:
+# Antonios Recherche vom 09.10.2026 (pitches/4-meldungen-kostenlos-design.md).
+# Ein Glied ohne gesetzten Schluessel (GitHub-Secret, in radar.yml
+# weitergereicht) wird ohne Anfrage uebersprungen. Ein Glied, das 401/402/403/
+# 404 oder "Tageskontingent leer" meldet, ist fuer den Rest des Laufs tot; die
+# Kette geht weiter. Reihenfolge = Vorrang. Stufen:
+#   mechanik   viele kurze Aufrufe: Vorsortierung, Analyst, Uebersetzung, Promo
+#   redaktion  wenige lange Aufrufe: Wochenbericht, Wettbewerber; danach die
+#              ganze Mechanik-Kette als Reserve
+# rpm haelt das Minutenlimit ein; max_output kappt max_tokens (Groq zaehlt
+# max_tokens gegen 8000 Token je Minute). system_im_user: Gemma ueber die
+# Gemini-API kennt keine Systemanweisung.
+# Modell tauschen = eine Zeile hier. Google nennt die echten Gratis-Limits nur
+# im AI Studio (Projekt -> Rate limits).
+frei_anbieter:
+  google: {base_url: "https://generativelanguage.googleapis.com/v1beta/openai", key_env: GEMINI_API_KEY}
+  groq: {base_url: "https://api.groq.com/openai/v1", key_env: GROQ_API_KEY}
+  mistral: {base_url: "https://api.mistral.ai/v1", key_env: MISTRAL_API_KEY, rpm: 50}
+  cloudflare: {base_url: "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1", key_env: CLOUDFLARE_API_TOKEN}
+  openrouter: {base_url: "https://openrouter.ai/api/v1", key_env: OPENROUTER_API_KEY, rpm: 20}
+  ovh: {base_url: "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1", key_env: "", rpm: 2}
+frei_endpunkte:
+  - {anbieter: google, modell: gemini-3.8-flash, stufen: [redaktion], rpm: 5, params: {reasoning_effort: low}}
+  - {anbieter: google, modell: gemini-3.7-flash, stufen: [redaktion], rpm: 5, params: {reasoning_effort: low}}
+  - {anbieter: google, modell: gemini-3.6-flash, stufen: [redaktion], rpm: 5, params: {reasoning_effort: low}}
+  - {anbieter: google, modell: gemini-3.5-flash, stufen: [redaktion], rpm: 5, params: {reasoning_effort: low}}
+  - {anbieter: mistral, modell: mistral-medium-latest, stufen: [redaktion], rpm: 20}
+  - {anbieter: openrouter, modell: "nvidia/nemotron-3-ultra-550b-a55b:free", stufen: [redaktion]}
+  - {anbieter: google, modell: gemini-3.5-flash-lite, stufen: [mechanik], rpm: 15}
+  - {anbieter: google, modell: gemini-3.1-flash-lite, stufen: [mechanik], rpm: 15}
+  - {anbieter: google, modell: gemma-4-31b-it, stufen: [mechanik], rpm: 30, system_im_user: true}
+  - {anbieter: google, modell: gemma-4-26b-a4b-it, stufen: [mechanik], rpm: 30, system_im_user: true}
+  - {anbieter: groq, modell: openai/gpt-oss-120b, stufen: [mechanik, redaktion], rpm: 30, max_output: 3000, params: {reasoning_effort: low}}
+  - {anbieter: groq, modell: qwen/qwen3.8-27b, stufen: [mechanik], rpm: 30, max_output: 3000}
+  - {anbieter: mistral, modell: mistral-small-latest, stufen: [mechanik], rpm: 30}
+  - {anbieter: cloudflare, modell: "@cf/zai-org/glm-4.7-flash", stufen: [mechanik], rpm: 60}
+  - {anbieter: cloudflare, modell: "@cf/google/gemma-4-26b-a4b-it", stufen: [mechanik], rpm: 60}
+  - {anbieter: groq, modell: openai/gpt-oss-20b, stufen: [mechanik], rpm: 30, max_output: 3000, params: {reasoning_effort: low}}
+  - {anbieter: ovh, modell: gpt-oss-120b, stufen: [mechanik]}
+  - {anbieter: ovh, modell: qwen3.5-397b-a17b, stufen: [mechanik]}
+
+# ---------------------------------------------------------------------------
+# Models (fallback Anthropic; OpenAI-compatible provider used when LLM_API_KEY
+# is set - see .github/workflows/radar.yml).
+# ---------------------------------------------------------------------------
+model: "claude-sonnet-5"
+analyst_model: "claude-sonnet-5"
+editor_model: "claude-sonnet-5"
+
+# Amazon Bedrock. Aktiv, SOBALD das Secret AWS_BEARER_TOKEN_BEDROCK gesetzt ist -
+# dann hat es Vorrang vor NVIDIA. Modell-IDs tragen dort das Präfix "anthropic.";
+# das regionale Inference-Profil ("us."/"eu.") setzt llm.py selbst davor, denn
+# jedes aktuelle Claude-Modell auf Bedrock ist INFERENCE_PROFILE-only.
+# Region über BEDROCK_REGION (Standard us-east-1).
+#
+# STAND 02.08.2026, mit echten Aufrufen gegen Antonios Bedrock-Konto geprueft.
+# Zwei VERSCHIEDENE Sperren, die nacheinander fallen muessen:
+#   1. Sonnet 5 / Opus 5 / Fable 5 / Opus 4.8 / 4.7 -> HTTP 403
+#      "is not available for this account ... contact AWS Sales".
+#      Kein Self-Service, das schaltet nur der AWS-Vertrieb frei.
+#   2. Alle uebrigen (Sonnet 4.6, Opus 4.6/4.5, Sonnet 4.5, Haiku 4.5) -> HTTP 403
+#      "INVALID_PAYMENT_INSTRUMENT: A valid payment instrument must be provided".
+#      Das Konto hat keine gueltige Zahlungsmethode; die Marketplace-Subscription
+#      der Modelle kommt deshalb nicht zustande. Davor kam zeitweise ein 429
+#      "Too many tokens per day" - das Gratis-Tageskontingent.
+# Die Modelle stehen in der foundation-models-Liste des Kontos also alle als
+# ACTIVE, abrufbar ist aber keines. Das Secret erst setzen, wenn ein echter
+# Testaufruf durchgeht - sonst laeuft jeder Call in einen 403 und der Lauf
+# publiziert nur den Notfall-Digest.
+# Praeferenzkette, bestes Modell zuerst. Der Lauf probiert sie der Reihe nach
+# ab und nimmt das erste, das dieses Konto wirklich bedient - ein Modell, das
+# mit "not available for this account" / "payment instrument" abgelehnt wird,
+# gilt fuer den Rest des Laufs als tot und wird uebersprungen. So muss hier
+# niemand raten, welche Freigabe gerade steht: sobald AWS Sonnet 5 aufmacht,
+# nutzt der naechste Lauf es von selbst, ohne Aenderung an dieser Datei.
+bedrock_model_chain:
+  - "anthropic.claude-sonnet-5"
+  - "anthropic.claude-sonnet-4-6"
+  - "anthropic.claude-opus-4-6-v1"
+  - "anthropic.claude-sonnet-4-5-20250929-v1:0"
+  - "anthropic.claude-haiku-4-5-20251001-v1:0"
+
+# Kopf der Kette; nur setzen, wenn die Kette NICHT benutzt werden soll.
+bedrock_analyst_model: ""
+bedrock_editor_model: ""
+
+# DeepSeek direkt (api-docs.deepseek.com). Nicht zu verwechseln mit den
+# DeepSeek-Modellen auf NVIDIAs Gratis-Endpunkt weiter unten: das ist ein
+# anderer Betreiber mit anderer Verfuegbarkeit. Die Warnung dort vor v4-pro
+# stammt aus Messungen gegen NVIDIA und gilt hier NICHT.
+# Beide Modelle haben 1M Kontext - der Editor-Prompt (147 Meldungen ~ 32k
+# Token) passt also mit weitem Abstand, anders als beim NVIDIA-Endpunkt.
+# Preis je 1M Token (Stand 08/2026): flash 0,14 $ ein / 0,28 $ aus,
+# pro 0,435 $ ein / 0,87 $ aus. Zu Pekinger Stosszeiten (9-12 und 14-18 Uhr)
+# kuendigt DeepSeek doppelte Preise an.
+# Beide Stufen laufen auf "pro" (Antonios Entscheidung vom 06.08.2026,
+# bestaetigt am 27.08.2026). Vorher war der Analyst auf "flash", weil er
+# ~25 Aufrufe je Lauf macht und damit den Preis bestimmt. Das war am falschen
+# Ende gespart: der Analyst schreibt Ueberschrift, Zusammenfassung und
+# Einordnung JEDER Meldung - also genau den Text, der auf der Titelseite
+# steht. Die Redaktion darunter kann nur so gut sein wie das, was sie bekommt.
+#
+# Am 27.08.2026 stand der Wechsel auf flash erneut zur Debatte (der Lauf
+# kostete 1,95 $, davon rund 90 % der Analyst). Antonio hat ihn erneut
+# abgelehnt: gespart wird an den TOKEN, nicht am Urteil - groessere Stapel
+# (weniger Denkspur je Meldung, siehe BATCH_SIZE in analyze/agents.py),
+# weniger Dubletten (E7) und weniger Ballastquellen (E9).
+deepseek_api_base: "https://api.deepseek.com"
+deepseek_analyst_model: "deepseek-v4-pro"
+deepseek_editor_model: "deepseek-v4-pro"
+# Das Modell der MECHANIK-Stufen (Uebersetzung, Clustering-Pruefung,
+# Beleg-Pruefung, Promo-Extraktion und -Score, Kategorie-Sweep, CT-Radar,
+# Diff-Kurator). Diese Stufen brauchen kein Urteil, nur Fleiss - und
+# v4-pro schreibt seit 08/2026 je Aufruf ~8-9k Token Denkspur, die als
+# Ausgabe abgerechnet wird, egal wie klein die Aufgabe ist. flash kostet
+# ein Drittel (0,14/0,28 $/M) und denkt kurz. Analyst, Redaktion,
+# Themen-Agent und Wettbewerber-Analyse bleiben auf pro - dort entsteht
+# die Qualitaet (Antonios Entscheidung vom 06.08.2026 bleibt unberuehrt).
+# Leer lassen = alles laeuft wie vorher auf dem Analystenmodell.
+deepseek_mechanik_model: "deepseek-v4-flash"
+
+# --------------------------------------------------------- Vorsortierung
+# Laeuft VOR dem Analysten auf dem Mechanik-Modell und sortiert die
+# offensichtlich Irrelevanten aus (Boilerplate, Kapitalmarkt-Formalia,
+# Zulieferer-PR ohne Marktfolge, Ratgebertexte). Anlass: am 27.08.2026 gingen
+# 890 Ereignisse in den Analysten und 362 kamen heraus - das WEGWERFEN
+# bezahlte damit das teuerste Modell der Kette.
+#
+# Was hier faellt, gilt als gelesen und kommt nicht wieder. Deshalb der
+# Schalter: zeigt die Stichprobe im Bericht-JSON (run.vorsortierung) nach dem
+# ersten Lauf eine Meldung, die in den Bericht gehoert haette, schaltet diese
+# eine Zeile die Stufe ab, und der Lauf verhaelt sich wie vor dem 27.08.2026.
+vorsortierung_enabled: true
+
+# Das Zeitbudget der Stufe in Sekunden - eine OBERGRENZE, keine Zuteilung.
+# Gerechnet wird gegen die Restzeit des Jobs abzueglich
+# `veroeffentlichung_reserve_sekunden` (pipeline.vorsortierung_budget), und
+# unterhalb einer Minute Rest faengt die Stufe gar nicht erst an.
+#
+# Der Unterschied zu `uebersetzung_frist_sekunden` ist die POSITION: die Vorsortierung steht VOR dem
+# Analysten, also vor der laengsten Stufe des Laufs. Ueberzieht sie, kostet
+# das nicht ein paar Meldungen, sondern den Bericht. Was nach Ablauf der
+# Frist noch offen ist, geht UNGEFILTERT zum Analysten - teurer, aber
+# vollstaendig.
+vorsortierung_frist_sekunden: 480
+
+# ---------------------------------------------------------------- Anker
+# Der RETTUNGSANKER: an welchem Claude-Modell jede Kette endet, wenn der
+# gewaehlte Anbieter aussteigt. Er greift NUR nach einem harten Ausfall des
+# Primaermodells - im Normalfall kostet er nichts.
+#
+# Anlass (E2 der Strategie vom 27.08.2026): vom 15. bis zum 27.08. lief JEDER
+# Lauf ohne Redaktion, weil DeepSeeks Guthaben leer war (HTTP 402) und es
+# strukturell keinen Ausweg gab - llm.py waehlte sein Backend einmal je
+# Prozess, und die Pipeline loeschte den vorhandenen Anthropic-Schluessel
+# aktiv aus der Umgebung. Beides ist behoben: eine `claude-*`-Modell-ID geht
+# jetzt immer an die Anthropic-API.
+#
+# Ein leerer Wert (oder llm_anker: false) schaltet den Anker ab - dann
+# verhaelt sich der Lauf wie vor dem 27.08.2026.
+# "claude-haiku-4-5" ist derselbe Stand ohne Datumskennung.
+# Seit 09.10.2026 aus (Pitch 4): unter llm_provider frei soll nichts Geld
+# kosten. Ein Anthropic-Konto mit Guthaben wuerde sonst am Kettenende zahlen.
+llm_anker: false
+anker_redaktion_model: "claude-sonnet-5"
+anker_mechanik_model: "claude-haiku-4-5-20251001"
+
+# --------------------------------------------------------------- Kosten
+# WARNSCHWELLE je Lauf in USD - kein Not-Aus. Wird sie ueberschritten,
+# entsteht eine deutliche Zeile im Protokoll und eine auf transparenz.html;
+# in den Lauf greift der Zaehler NIE ein.
+#
+# Die erste Fassung stoppte bei Erreichen weitere Analysten-Stapel. Antonio
+# hat das am 27.08.2026 verworfen, und die Begruendung stand schon da: ein
+# Lauf, der auf halber Strecke aufhoert zu lesen, ist von einer duennen
+# Nachrichtenwoche nicht zu unterscheiden - genau das Bild der degenerierten
+# 402-Laeufe vom 15. bis 27.08. Die harte Grenze bleibt das Guthaben beim
+# Anbieter; stirbt es, faengt der Anker oben die sichtbaren Stufen.
+#
+# 1,50 $ ist an der ehrlichen Erwartung eines GESUNDEN Laufs kalibriert
+# (1,3-1,6 $, gerechnet am 27.08.2026 aus dem unvollstaendigen 1,95-$-Lauf).
+# Sie ist nicht gemessen - nach dem ersten Lauf mit echtem Zaehler
+# nachkalibrieren. 0 oder leer = keine Schwelle.
+llm_budget_usd: 1.50
+
+# Preise je 1 Mio Token, Stand 08/2026 - BEI PREISAENDERUNG NACHPFLEGEN.
+# Ein Modell ohne Zeile wird in Token gezaehlt, aber nicht beziffert; es
+# geht dann mit 0 $ in die Summe ein. Geraten wird nie - die Luecke steht
+# als `ohne_preis` im Kostenblock des Berichts.
+#
+# DeepSeek: api-docs.deepseek.com, dieselben Werte wie in
+# scripts/kostenrechnung.py. Zu Pekinger Stosszeiten (9-12 und 14-18 Uhr,
+# also 01-04 und 06-10 UTC) kuendigt DeepSeek doppelte Preise an; der Cron
+# liegt seit dem 18.08.2026 deshalb auf 11:00 UTC.
+# Anthropic: Listenpreise der Messages-API. Die Anker-Modelle sind mit
+# aufgenommen, damit ein Ankerlauf nicht als "unbeziffert" durchgeht.
+# Die `deepseek-ai/...`-IDs des NVIDIA-Endpunkts stehen bewusst NICHT hier:
+# was der dort kostet, ist nicht gemessen, und eine geratene Zahl waere
+# schlimmer als die Zeile "ohne Preis" im Kostenblock.
+llm_preise:
+  deepseek-v4-flash: {ein: 0.14, aus: 0.28}
+  deepseek-v4-pro: {ein: 0.435, aus: 0.87}
+  claude-sonnet-5: {ein: 2.00, aus: 10.00}
+  claude-haiku-4-5: {ein: 1.00, aus: 5.00}
+  claude-haiku-4-5-20251001: {ein: 1.00, aus: 5.00}
+
+llm_api_base: "https://integrate.api.nvidia.com/v1"
+openai_analyst_model: "deepseek-ai/deepseek-v4-flash"
+# Gemessen am 25.07.2026 mit dem ECHTEN Editor-Prompt (14k Token Eingabe,
+# 5000 Token Ausgabe) gegen integrate.api.nvidia.com, 8 Versuche je Modell:
+#
+#   v4-pro    1 von 8 erfolgreich. Die Fehlschlaege sind Read-Timeouts nach
+#             300-600s ohne ein einziges Byte, unabhaengig von Prompt-Groesse,
+#             max_tokens, Streaming oder dem thinking-Flag. Ein geglueckter
+#             Lauf brauchte 312s, davon 305s reine Wartezeit in der Queue.
+#             Auf diesem geteilten Gratis-Endpunkt ist die Wartezeit nach oben
+#             offen - fuer einen Cron-Lauf damit unbrauchbar.
+#   v4-flash  antwortet in 8-21s, sauber beendet (finish_reason=stop, ~470
+#             Token). Die Fehlschlaege sind HTTP 503 nach 0,3-0,4s, also
+#             "gerade voll, frag gleich nochmal" - billig zu wiederholen.
+#
+# Deshalb laeuft auch die Redaktion auf flash. Wer v4-pro erneut versuchen
+# will, aendert nur diese Zeile; scripts/llm_probe4.py misst es nach.
+openai_editor_model: "deepseek-ai/deepseek-v4-flash"
+
+# Only items newer than this many days are considered.
+lookback_days: 8
+
+# Obergrenze der Meldungen, die EIN Regional-Analyst zu sehen bekommt.
+# 0 = keine Kappung, und das ist die richtige Einstellung: der Seen-Store
+# markiert jede neue Meldung als bekannt, egal ob ein Analyst sie gelesen hat.
+# Eine hier verworfene Meldung ist damit dauerhaft weg, nicht auf den naechsten
+# Lauf verschoben. Mit 15 wurden im Lauf vom 31.07.2026 von 220 neuen
+# Meldungen nur 70 bewertet.
+# Kosten: der Analyst arbeitet in Stapeln zu BATCH_SIZE (15) Meldungen, ein
+# LLM-Aufruf je Stapel. Ohne Kappung sind das bei ~360 neuen Meldungen rund
+# 25 statt 7 Aufrufe pro Lauf.
+max_items_per_region: 0
+
+# Wie viele bewertete Meldungen die Redaktion (Editor-Agent) zu sehen bekommt.
+# 0 = alle, und so ist es gedacht: ein Wochenbericht, der die Haelfte der Woche
+# stillschweigend auslaesst, ist keiner.
+# Preis dafuer ist die Prompt-Laenge. An einem echten Analysten-Lauf gemessen:
+# rund 750 Zeichen je bewerteter Meldung, eine Woche mit 362 Meldungen sind also
+# etwa 265 KB oder ~68k Token Eingabe. Das braucht ein Modell mit grossem
+# Kontextfenster; die aktuell konfigurierten schaffen das mit Abstand
+# (deepseek-v4-pro 1M, claude-sonnet-5 1M). Nur wenn ein Anbieter
+# einen kuerzeren Prompt erzwingt, hier eine Zahl eintragen: dann behaelt die
+# Auswahl die staerksten Meldungen je Region reihum, damit nicht eine volle
+# Region alle anderen verdraengt.
+editor_max_highlights: 0
+
+# ---------------------------------------------------------------------------
+# Zweistufige Redaktion (analyze/editor.py::synthesize_zweistufig)
+#
+#   auto        unter der Schwelle einstufig, ab der Schwelle zweistufig
+#   einstufig   immer EIN Editor-Aufruf ueber alle Meldungen (Stand bis 08/2026)
+#   zweistufig  immer Bereichsredakteure + Chefredaktion
+#
+# Warum eine Schwelle und keine Grundsatzentscheidung: bei 36 bewerteten
+# Meldungen (Lauf #67) schreibt ein einzelner Aufruf den besseren, weil
+# zusammenhaengenderen Bericht - und kostet ein Zwoelftel. Ab einigen hundert
+# Meldungen kippt das: dann kann ein Aufruf nicht mehr abwaegen, sondern nur
+# noch aufzaehlen, ein Fehlschlag kostet den ganzen Wochenbericht, und die
+# Latenz eines 120k-Token-Calls ist nach oben offen.
+#
+# 120 ist bewusst niedrig angesetzt. Hochgerechnet auf 1000 Quellen waeren es
+# ~650 bewertete Meldungen; die Schwelle greift also lange vorher, naemlich bei
+# der ersten groesseren Quellenwelle - und wird damit im echten Betrieb
+# ausprobiert, statt beim ersten Grosslauf zum ersten Mal zu laufen.
+# ABGENOMMEN im Lauf #75 (05.08.2026, erzwungen zweistufig): 167 Quellen,
+# 426 neue Meldungen, 92 bewertet, 14 Bereichsredakteure plus Chefredaktion,
+# 24,8 min. Der montierte Bericht hielt die Pflichtgliederung ein
+# (Chefteil -> Regionen -> Themen-H2 mit H3 je Themenfeld -> Muster der
+# Woche), 2 877 Woerter. Bereiche ohne bewertete Meldungen bekommen korrekt
+# keinen Abschnitt.
+editor_modus: "auto"
+editor_zweistufig_ab_meldungen: 120
+
+# How many previously reported topics the editor gets as "do not repeat" memory
+reported_topics_memory: 300
+
+# ---------------------------------------------------------------------------
+# Ereignis-Clustering (src/telco_radar/analyze/clustering.py)
+#
+# Der Seen-Store dedupliziert die URL, nicht das Ereignis. Ohne diese Stufe
+# stand dieselbe Sache aus drei Quellen dreimal auf der Seite - am 07.08.2026
+# belegten zwei Varianten einer rumaenischen Spamfilter-Ankuendigung Platz 2
+# und Platz 5 der Spalte "Was wichtig ist".
+#
+# Die erste Stufe ist deterministisch (Zeitfenster, gemeinsamer Akteur,
+# Wortaehnlichkeit, gemeinsame Zahl) und laeuft immer. Die zweite fragt bei
+# Zweifelsfaellen das Modell - dort landen die Faelle, die in verschiedenen
+# Sprachen berichtet werden und deshalb kaum Woerter teilen.
+cluster_llm_pruefung: true
+# Leer = mit der Meldungsmenge mitwachsend (max(40, Meldungen/4), Deckel 120).
+# Eine Zahl hier setzt eine feste Obergrenze.
+cluster_max_llm_pruefungen: null
+
+# ---------------------------------------------------------------------------
+# CTM-Linse (src/telco_radar/analyze/ctm.py + config/ctm_fokus.yaml)
+#
+# Der Prueflauf gegen den Originaltext (analyze/faithfulness.py). Er ist KEIN
+# optionales Extra, sondern die Bedingung dafuer, dass das System ueberhaupt
+# folgern darf: solange es zusammenfasst, ist ein Fehler eine ungenaue Zeile;
+# sobald es "drueckt die Preisuntergrenze fuer unsere Unlimited-Stufe"
+# schreibt, klingt ein Fehler plausibel und steht unter einem Quellenlink.
+# Ausschalten heisst: es erscheint gar kein Folgerungssatz (fail closed).
+ctm_belegpruefung: true
+
+# ---------------------------------------------------------------------------
+# Versand (src/telco_radar/versand.py)
+#
+# Bis zum 08.08.2026 war alles an diesem Portal Pull: wer nicht von selbst auf
+# die Seite ging, erfuhr nichts. Das ist die haeufigste Todesursache interner
+# Intelligence-Programme.
+#
+# Zwei Kanaele, zwei Aufgaben:
+#   Mail   feste Kadenz, fester Wochentag, nur der Zwei-Minuten-Pfad plus
+#          Link. Planbar, weiterleitbar, verschwindet nicht im Chatverlauf.
+#   Teams  NUR die Ausnahme (CTM-Stufe 3 UND Prioritaet 5). Die Schwelle ist
+#          bewusst so hoch, dass hoechstens ein bis zwei Meldungen im Monat
+#          durchkommen - bei taeglichem Lauf ist jeder niedrigere Wert
+#          innerhalb von zwei Wochen stummgeschaltet.
+#
+# Zugangsdaten kommen aus der Umgebung, nicht aus dieser Datei:
+#   SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, MAIL_FROM, MAIL_TO
+#   TEAMS_WEBHOOK
+# Fehlt eine davon, wird nicht verschickt UND nicht so getan - der Grund
+# steht im Laufprotokoll.
+# ---------------------------------------------------------------------------
+# Aenderungsradar (src/telco_radar/collect/aenderungen.py + config/tarif_seiten.yaml)
+#
+# Beobachtet die DAUERTARIFE der Wettbewerber und meldet, wenn sich ein WERT
+# aendert - nicht, wenn sich die Darstellung aendert. Die wichtigsten
+# Preisbewegungen im Endkundengeschaeft kommen ohne Pressemitteilung.
+#
+# Aktionsseiten stehen NICHT hier, sondern in config/promo_sources.yaml: das
+# ist die andere Frage ("womit wirbt jemand gerade?") und hat eine eigene
+# Pipeline.
+aenderungsradar_aktiv: true
+
+# ---------------------------------------------------------------------------
+# Lieferzeit-Radar (src/telco_radar/collect/lieferzeit.py +
+# config/lieferzeit_warenkorb.yaml)
+#
+# Es existiert KEINE oeffentliche Studie, die Lieferzeiten der deutschen
+# Telko-Anbieter systematisch vergleicht. Was hier entsteht, ist deshalb
+# Eigenwissen - und der Grund, warum die Seite ihre eigene Gegenprobe
+# mitliefert: Originaltext, Methode, Belastbarkeit, Messzeitpunkt.
+lieferzeit_radar_aktiv: true
+
+# ---------------------------------------------------------------------------
+# CT-Radar (src/telco_radar/collect/ct_log.py + config/ct_domains.yaml)
+#
+# Die einzige Ebene dieses Projekts, die VOR der Veroeffentlichung liegt: wer
+# eine Kampagnenseite vorbereitet, braucht vorher ein TLS-Zertifikat, und
+# jedes davon steht nach RFC 6962 in einem oeffentlichen Log. Gemessen gegen
+# congstar.de: 48 DNS-Namen, darunter die Zweitmarken fuer Rewe und Penny.
+#
+# Die Meldungen sind INDIZIEN und sagen das in ihrem eigenen Text. Wer den
+# Radar abschaltet, verliert Vorlauf - wer ihn fuer bare Muenze nimmt,
+# verliert Vertrauen.
+ct_radar_aktiv: true
+
+# ---------------------------------------------------------------------------
+# Tarif-Datenbank (src/telco_radar/collect/tarif_crawler.py +
+# config/tarif_quellen.yaml)
+#
+# Ab hier ist Telco Radar kein Nachrichtenprodukt mehr, sondern ein
+# Analysewerkzeug: nicht "Anbieter X hat etwas angekuendigt", sondern
+# "Anbieter X verlangt 59,95 € bei 80 GB, und vor vier Wochen waren es 100".
+#
+# Es wird ausschliesslich abgerufen, was auf einer konfigurierten Seite
+# VERLINKT ist. Keine hochgezaehlten Blob-IDs - die Grenze zu § 87b UrhG
+# ist genau dort, und ein Test haelt sie.
+tarif_radar_aktiv: true
+
+versand:
+  mail_aktiv: true
+  teams_aktiv: true
+  # Montag=0 ... Sonntag=6. Montag ist der Tag, an dem jemand die Woche
+  # plant; eine Freitagsmail liest niemand mehr.
+  wochentag: 0
+  site_url: "https://telco-radar.onrender.com"
+
+# Parallelitaet der Sammelphase (collect/__init__.py::collect_all).
+# Mit dem Quellen-Ausbau vom 04.08.2026 hat sich die Zahl der Quellen mehr als
+# verdoppelt. Die Sammelphase ist fast reine Wartezeit auf fremde Server, also
+# skaliert sie mit der Parallelitaet - anders als die Analyse, die an
+# Anbieter-Ratelimits haengt. Das ist der richtige Hebel gegen die Laufzeit;
+# eine Kappung der Meldungen waere die falsche Antwort, weil eine nicht
+# gesammelte Meldung von keinem Analysten je gelesen wird und der Seen-Store
+# sie nie wieder anbietet.
+# Nicht beliebig hochdrehen: dieselbe Quelle mit vielen gleichzeitigen
+# Verbindungen anzufassen provoziert 429/403. Genau dagegen steht die
+# Host-Drosselung darunter - erst mit ihr ist ein grosser Pool vertretbar.
+#
+# GEMESSEN am 05.08.2026 mit scripts/miss_sammelphase.py ueber alle 132
+# crawlbaren Quellen, drei Laeufe hintereinander gegen dieselben Server:
+#
+#   Worker | je Host | Abstand | Wanduhr | Arbeit/Quelle | ok/leer/Fehler | 403
+#        8 |    ohne |       - | 185,6 s |        2,90 s |     115/4/13   |  1
+#       48 |       2 |   0,5 s |  97,1 s |        6,88 s |     115/4/13   |  1
+#       64 |       2 |   0,5 s |  22,2 s |        5,17 s |     115/4/13   |  1
+#
+# Entscheidend ist die rechte Haelfte: Status und Meldungszahl (2101) sind in
+# allen drei Laeufen IDENTISCH. Die Drosselung kostet also keine Quelle, und
+# der grosse Pool holt sich keine zusaetzlichen Sperren - der einzige 403
+# (Telecompetitor) kommt auch beim langsamsten Lauf.
+#
+# Die Spalte "Arbeit/Quelle" STEIGT dabei, und das ist kein Widerspruch: die
+# Wartezeit vor dem Host-Gate zaehlt als Arbeitszeit der Quelle. Was zaehlt,
+# ist die Wanduhr. Sie faellt um Faktor 8,4.
+#
+# Warnung fuer die naechste Messung: die Wanduhr haengt bei diesen Zahlen fast
+# nur noch an der LANGSAMSTEN Quelle. Telecoms Tech News allein brauchte im
+# Baseline-Lauf 165 s von 186 s (drei Leseversuche in den Timeout). Wer die
+# Zahl unten weiter hochdreht, gewinnt deshalb wenig - der naechste Hebel ist
+# das Timeout je Quelle, nicht der Pool.
+collect_max_workers: 64
+
+# Host-Drosselung (collect/http.py::HostGate). Bei 1000 Quellen liegen
+# zwangslaeufig mehrere Quellen auf derselben Domain - blog.google hat heute
+# schon drei. Ohne diese Grenze wuerde ein Pool von 64 Workern denselben
+# Server mit einem Schlag anfassen und sich 429/403 einhandeln; eine so
+# gesperrte Quelle kostet dann drei Versuche mit 4 s und 9 s Backoff, die
+# Parallelitaet macht den Lauf also langsamer statt schneller.
+# Das Gate sitzt in fetch(), nicht in collect_all() - so zaehlen auch die
+# Wiederholungen der Collectors (rss.py holt bei kaputtem XML bis zu drei Mal)
+# und die Folgeabrufe der Newsroom-Parser mit.
+collect_host_max_parallel: 2
+collect_host_min_interval_seconds: 0.5
+
+# Automatische Quarantaene (src/telco_radar/quellen_register.py).
+# Nach so vielen Laeufen ohne eine einzige Meldung wird eine Quelle stillgelegt
+# und nicht mehr abgerufen. 6 sind bei zwei Laeufen die Woche drei Wochen: lang
+# genug, dass ein Relaunch oder eine zeitweise Sperre nicht sofort zur
+# Stilllegung fuehrt, kurz genug, dass tote Quellen nicht ein halbes Jahr
+# Laufzeit kosten. Bei 130 Quellen faellt eine tote Quelle beim Lesen des
+# Protokolls auf; bei 1000 faellt gar nichts mehr auf.
+# Kein Loeschen: die Quelle bleibt in der Konfiguration, bleibt im Register
+# sichtbar und bekommt alle 10 Laeufe einen Bewaehrungsabruf. Ein einziger
+# Erfolg hebt die Quarantaene auf - Telecompetitor antwortet mal mit 403 und
+# mal mit 200, eine Quelle, die nie wieder probiert wird, waere dauerhaft weg,
+# obwohl ihr Server nur zeitweise dicht war.
+quellen_quarantaene_nach_laeufen: 6
+
+# Concurrency for the independent LLM calls (regional analysts + competitor
+# profiles). Only ~10 calls/run, so this just overlaps their latency; the
+# editor synthesis still runs once, after the analysts. Same models, same output.
+llm_max_workers: 3
+
+# Wie viele Stapel EINER Region gleichzeitig laufen (analyze/agents.py).
+# Bis zum Quellen-Ausbau lief jede Region ihre Stapel strikt nacheinander ab.
+# Das war die eigentliche Laufzeitbremse: der Lauf vom 31.07.2026 brauchte mit
+# 220 neuen Meldungen 49 von 50 zulaessigen Minuten, und mit doppelt so vielen
+# Quellen waere er ins Job-Timeout gelaufen. Die Stapel sind unabhaengig
+# voneinander und reine Wartezeit auf den Anbieter - also parallelisierbar.
+# Obergrenze der gleichzeitigen LLM-Aufrufe ist llm_max_workers x
+# analyst_batch_workers, hier also 12. Wer hoeher geht, sollte vorher pruefen,
+# ob der Anbieter das ohne 429 mitmacht; llm.py faengt sie zwar mit Backoff ab,
+# aber gewonnen ist damit nichts.
+analyst_batch_workers: 4
+
+# A temporary LLM outage must not leave the public site stale. The pipeline
+# publishes a clearly labelled, source-linked fallback digest instead.
+publish_requires_editorial_briefing: false
+
+# NVIDIA's shared endpoint hands out worker slots by model size. Measured on
+# 2026-07-25: v4-flash answers a 400-token request in 3s, while v4-pro accepts
+# the connection and returns nothing at all (3x read timeout after 90s), with
+# the endpoint reporting "Worker local total request limit reached (170/48)".
+# Four stages run on the editor model, so when it stalls the job timeout kills
+# the run before it publishes. With this enabled, the FIRST hard failure of the
+# editor model switches the remaining stages to the analyst model for the rest
+# of that run. Nothing is persisted: the next run tries the editor model again
+# and returns to it as soon as the provider has capacity.
+editor_model_fallback: true
+
+# ---------------------------------------------------------------------------
+# Sources: every operator has its OWN official primary source (feed / json_api /
+# newsroom / newsroom_js / official-reference) - defined per source in
+# config/watchlist.yaml (generated by scripts/build_sources.py). There is NO
+# keyword news-search. Telco trade press is a separate second layer
+# (config/news_sources.yaml).
+# ---------------------------------------------------------------------------
+
+# Promo Uebersicht (Deutschland): eigener zweiter Anwendungsfall neben der
+# globalen Marktrecherche (siehe promo_pipeline.py, config/promo_sources.yaml).
+# Eigene Quellen und eigener State - kann bei Bedarf ausgeschaltet werden,
+# ohne den Hauptlauf/die Hauptseite zu beruehren.
+promo_enabled: true
+
+# KI-Ranglisten fuer das Band „Modelle“ auf ki.html (zusatzstufen.py,
+# collect/ki_ranglisten.py): Artificial Analysis und Arena, je Lauf zwei
+# Seiten plus robots.txt. Fehlt der Schalter (goldener Lauf), bleibt sie aus.
+ki_ranglisten_aktiv: true
+
+# KI-Videos auf ki.html (zusatzstufen.py, collect/youtube_api.py): offizielle
+# YouTube Data API v3, Schluessel nur im Secret YOUTUBE_API_KEY, Kanaele in
+# config/ki_videos.yaml. Fehlt der Schalter (goldener Lauf), bleibt sie aus.
+ki_videos_aktiv: true
+
+# Wie lange der Job insgesamt darf (radar.yml: timeout-minutes: 180) und wie
+# viel davon fuer Rendern, Committen und Deploy reserviert bleibt. Beide
+# Zahlen sind die Rechengrundlage der Zeitbudgets von Vorsortierung und
+# Uebersetzung - wer `timeout-minutes`
+# im Workflow aendert, aendert `job_frist_sekunden` mit.
+# 3000 -> 10800 am 14.08.2026, zusammen mit timeout-minutes 50 -> 180: die
+# Laeufe #88, #89 und #90 sind alle drei genau an der 50-Minuten-Marke
+# gestorben, jedes Mal VOR dem Commit - also ohne irgendetwas zu
+# veroeffentlichen. Ein realistischer Lauf braucht 55-70 Minuten; die drei
+# Stunden sind bewusst Luft, keine Schaetzung.
+job_frist_sekunden: 10800
+veroeffentlichung_reserve_sekunden: 420
+
+# Wichtigkeits-Score der Promo-Uebersicht (src/telco_radar/analyze/promo_ranker.py).
+# Methodisch ein composite indicator nach OECD/JRC-Handbuch: fuenf Achsen mit
+# je 0-3 Punkten und FESTEN Ankertexten, gewichtete Summe, skaliert auf 0-100.
+#
+#   lever     Wechselhebel        (LLM)   Praemie/Abloesung > Geraetesubvention
+#                                         > reiner Rabatt
+#   depth     Angebotstiefe       (LLM)   bezifferbarer wirtschaftlicher Vorteil
+#   reach     Marktreichweite     (Code)  Feld "reach" in promo_sources.yaml
+#   momentum  Marktbewegung       (Code)  wie viele andere Marken fahren gerade
+#                                         dieselbe Mechanik
+#   campaign  Kampagnencharakter  (Code)  befristete Aktion vs. Dauerpreis
+#
+# Die Gewichte sind Trade-off-Raten, keine "Wichtigkeiten" im Alltagssinn -
+# wer sie dreht, sollte danach einmal die Rangfolge gegenpruefen (Paruolo/
+# Saisana/Saltelli 2013, "Ratings and rankings: voodoo or science?").
+# Werte muessen nicht auf 1.0 summieren, sie werden normiert.
+promo_score:
+  weights:
+    lever: 0.30
+    depth: 0.25
+    reach: 0.20
+    momentum: 0.15
+    campaign: 0.10
+  # Hysterese-Band gegen Flackern an der Grenze: ein Angebot wird ab
+  # highlight_enter zum Highlight und faellt erst unter highlight_exit wieder
+  # heraus. Kalibriert am echten Bestand vom 27.07.2026 (72 aktive Angebote);
+  # nach dem ersten echten Bewertungslauf gegenpruefen.
+  highlight_enter: 68
+  highlight_exit: 60
+
+# Focus competitors for the dedicated "Wettbewerber" deep-dive tab.
+focus_competitors:
+  - name: "Deutsche Telekom"
+    aliases: ["Telekom", "T-Mobile", "T-Systems", "Magenta"]
+  - name: "Telefónica / O2"
+    aliases: ["O2", "Telefónica", "Telefonica", "Movistar", "Virgin Media O2"]
+  - name: "1&1"
+    aliases: ["1&1", "1und1", "United Internet", "Drillisch"]
+
+# HTTP settings for collectors
+http:
+  timeout_seconds: 20
+  render_timeout_seconds: 16   # headless (newsroom_js) page render budget
+  image_timeout_seconds: 17    # Promo-Uebersicht hero-screenshot page-load budget
+                                # (collect/promo_snapshot.py::capture_hero_image;
+                                # separate navigation from render_timeout_seconds
+                                # above - images/CSS load, unlike the text fetch)
+  user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+  max_links_per_newsroom: 30
+  # Wie viele Eintraege eines RSS-Feeds gelesen werden. Am 07.08.2026 lieferten
+  # die zehn ergiebigsten Quellen exakt 40 Meldungen - also den damaligen
+  # Deckel und nicht ihren Bestand. Zwischen einem Freitags- und einem
+  # Dienstagslauf liegen vier Tage; was eine Fachpresse in dieser Zeit ueber
+  # den Deckel hinaus veroeffentlicht, sieht dieses Projekt nie.
+  max_entries_per_feed: 60
+
+# =============================================================================
+# NEWSLETTER
+# =============================================================================
+# Die Adresse des Signup-Dienstes auf Render. Sie steht HIER und nicht im
+# JavaScript, weil sie sich aendern kann, ohne dass sich der Code aendert -
+# und weil eine Adresse in einer Vorlage genau so lange richtig ist, bis
+# jemand den Dienst umzieht.
+#
+# LEER heisst: das Anmeldeformular wird gebaut, aber es kann nichts
+# absenden. Zusammen mit der Veroeffentlichungsschwelle aus
+# `report/rechtstexte.py` (Impressum und Datenschutzerklaerung vollstaendig)
+# sind das ZWEI unabhaengige Bedingungen - und beide muessen erfuellt sein,
+# bevor diese Seite eine E-Mail-Adresse entgegennimmt.
+#
+# Eintragen, sobald der Dienst laeuft, zum Beispiel:
+#   newsletter_dienst_url: "https://telco-radar-signup.onrender.com"
+newsletter_dienst_url: "https://telco-radar-signup.onrender.com"
+
+# =============================================================================
+# VOLLTEXT-UEBERSETZUNG
+# =============================================================================
+# Artikel, deren Original weder deutsch noch englisch ist, bekommen eine
+# vollstaendige deutsche Uebersetzung als eigene statische Seite. Auf der
+# Meldungskarte steht dann ein roter Link darauf - der Link zur
+# ORIGINALQUELLE bleibt unveraendert daneben.
+#
+# Der Hauptschalter. Auf `false` laeuft die Pipeline exakt wie vorher: keine
+# Abrufe, keine Modellaufrufe, keine Links. Bereits erzeugte
+# Uebersetzungsseiten bleiben erreichbar und verlinkt - sie sind fertig,
+# und ein abgeschalteter Schalter ist kein Grund, Vorhandenes zu verstecken.
+uebersetzung_enabled: true
+
+# Wie viele Artikel je Lauf hoechstens uebersetzt werden.
+#
+# Gezaehlt wird auf den BERICHTETEN Meldungen, nicht auf den neuen - seit dem
+# 15.08.2026 bekommt die Stufe nur, was auch eine Karte hat (§6). Das sind je
+# Ausgabe 58 bis 193; nach der Vorauswahl bleiben davon typischerweise 10-25
+# fremdsprachige uebrig. An der Ausgabe vom 14.08.2026 nachgerechnet: 58
+# berichtete Meldungen, 40 Kandidaten, 11 Uebersetzungen.
+#
+# Seit dem 27.08.2026 gilt Englisch nicht mehr als Muttersprache
+# (uebersetzung/sprache.py MUTTERSPRACHEN) - am Lauf vom 27.08. waren 143 von
+# 163 vorgefilterten Meldungen englisch. Der Kandidatenstrom waechst damit von
+# ~83 auf ~226 je Lauf, der Deckel deshalb von 40 auf 60.
+#
+# Der Deckel liegt bewusst darueber und ist trotzdem hart: eine Ausgabe mit
+# 193 Meldungen darf nicht den Lauf kosten. Wenn er greift, schneidet er die
+# unwichtigste Meldung weg - die Stufe arbeitet in Berichtsreihenfolge.
+uebersetzung_max_je_lauf: 60
+
+# Das Zeitbudget der Stufe in Sekunden. Es ist eine OBERGRENZE, keine
+# Zuteilung: gerechnet wird gegen die Restzeit des Jobs abzueglich
+# `veroeffentlichung_reserve_sekunden`, und unterhalb einer Minute Rest
+# faengt die Stufe gar nicht erst an. Genau daran ist Lauf 31422689829
+# gescheitert - eine Nebenstufe mit eigenem Budget in einem Job, der weniger
+# Zeit hatte als sie.
+uebersetzung_frist_sekunden: 600
+
+# Ob die ARTIKELSEITE abgerufen werden darf, wenn der Feed keinen Volltext
+# mitliefert. Auf `false` bleibt nur der kostenlose Weg (content:encoded).
+#
+# Das kostet mehr, als es klingt: gemessen tragen nur 43 % der
+# fremdsprachigen Eintraege ihren Volltext im Feed. Ohne den Artikelabruf
+# faellt also die Mehrheit aus.
+uebersetzung_artikelabruf: true

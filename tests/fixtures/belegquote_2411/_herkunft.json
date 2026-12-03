@@ -1,0 +1,45 @@
+{
+ "zweck": "Echte Preiszeilen, Gegenproben, ein Flex-Satz und Vodafone-Sätze vom 24.11.2026 für tests/test_belegquote_eine_definition_2411.py und tests/test_vodafone_nicht_im_angebot_2411.py.",
+ "eintraege": [
+  {
+   "datei": "karten.json",
+   "quelle": "Karten der Seite aus data/state/geraete_tco.json und data/state/gegenprobe/ (Stand origin/main a4a54ff5a, 24.11.2026)",
+   "abgerufen_am": "2026-11-24",
+   "werkzeug": "render_site mit Abfangen der Zeilen vor geraete_zeilenquote.quote, Auswahl je Anbieter und Fall, danach Entfernen schwerer Felder",
+   "beleg": "Preiszeilen der Geräteseite vom 24.11.2026, je Anbieter und Fall (zaehlt, anderer_tag, ohne) eine; Karten aus render_site(data/) vor der Quote, schwere Felder (rechnung, zerlegung, bestandteile, boni, aktionen, …) entfernt, belastbar unverändert",
+   "gzip": false,
+   "bytes_roh": 49998,
+   "sha256_roh": "067bfdee3d5dd0c309579c1630507415f5f29125e0005c6b2fe976a2d469fed5"
+  },
+  {
+   "datei": "gegenproben.jsonl",
+   "quelle": "data/state/gegenprobe/2026-11-21.jsonl bis 2026-11-23.jsonl (origin/main a4a54ff5a)",
+   "abgerufen_am": "2026-11-24",
+   "werkzeug": "Auswahl der Zeilen mit gleichem Angebot (gegenprobe_fenster.angebot) wie eine Karte",
+   "beleg": "Gegenproben der Angebote aus karten.json, 21. bis 23.11.2026, Zeilen unverändert",
+   "gzip": false,
+   "bytes_roh": 114732,
+   "sha256_roh": "18dab517ab08d184dd3d1e68ce06ac2d6ad9a8247b798cdc52425fe133fe647a"
+  },
+  {
+   "datei": "satz_1und1_flex.json",
+   "quelle": "data/state/geraete_tco.json (origin/main a4a54ff5a, 24.11.2026)",
+   "abgerufen_am": "2026-11-24",
+   "werkzeug": "Auswahl des Satzes buendel--1-1--samsung-galaxy-s26-256gb-schwarz--1-1-all-net-flat-s--24m-flex12",
+   "beleg": "Der Bestandssatz einer 1&1-Flex-Zeile (nachraten_monate 12) aus data/state/geraete_tco.json, unverändert",
+   "gzip": false,
+   "bytes_roh": 1320,
+   "sha256_roh": "fabdf71b7882c0bd94442797ea7661ec098a9d2c140a72969b472e5dbf2c21e9"
+  },
+  {
+   "datei": "vodafone_saetze.json",
+   "quelle": "data/state/geraete_tco.json (origin/main a4a54ff5a, 24.11.2026)",
+   "abgerufen_am": "2026-11-24",
+   "werkzeug": "Auswahl je Fall (Mobil XS/S 36 Raten markiert am 24.11., Mobil M 36 markiert am 22.11., Mobil XS 24 ohne Marke) für Galaxy S26 256 GB, Felder unverändert",
+   "beleg": "Vodafone Mobil XS und S gibt es nicht mit 36 Raten: docs/belege/vodafone-36-raten-2311/",
+   "gzip": false,
+   "bytes_roh": 5130,
+   "sha256_roh": "47cfba7e39b1178bdbbf9a2faa027e58f5d3c7f46dbd57858b4ebe619ffc778a"
+  }
+ ]
+}

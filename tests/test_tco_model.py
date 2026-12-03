@@ -1,0 +1,960 @@
+"""Das TCO-Datenmodell: Ratenzahlung, Buendel, SIM-only-Referenz, TCO-24.
+
+WAS DIESE TESTS FESTHALTEN
+--------------------------
+Die Leitzahl heisst "Kosten ueber 24 Monate" (A1 vom 20.09.2026, vorher
+TCO-24, Entscheidung E2 vom 03.09.2026): Gesamtkosten ueber 24 Monate,
+Ø/Monat daneben. Sie wird GERECHNET, nie gespeichert, sie rechnet keinen
+Rabatt ein, und was nach Monat 24 noch geschuldet ist, bleibt IN der Zahl
+und steht zusaetzlich als offener Restbetrag daneben.
+
+Die Zahlen stammen aus dem Live-Abruf des o2-Katalogs vom 03.09.2026, zitiert
+in `docs/STRATEGY_GERAETE_TCO.md`: `oneTimePrice: 1`, `monthlyPrice: 30.0`,
+`totalPrice: 721.0` - also 1 EUR Anzahlung plus 24 x 30 EUR = 721 EUR. Die
+Tarifbetraege sind erfundene Rechenbeispiele und als solche gekennzeichnet;
+es gibt noch keinen Sammellauf, der Buendel misst.
+
+KEIN NETZ, KEINE UHR, KEIN gemeinsamer Zustand zwischen den Tests.
+"""
+
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+from bestand_pfad import ZUSTAND
+
+from telco_radar.analyze.geraete_store import GeraeteDB
+from telco_radar.analyze.tco_store import TcoDB
+from telco_radar.geraete_model import Ratenzahlung, listung_id, probe_geht_auf
+from telco_radar.tarif_model import Preisphase
+from telco_radar.tco_kosten import POSTEN_ZEITRAUM
+from telco_radar.tco_model import (
+    LAUFZEIT_LUECKE,
+    POSTEN_LAUFZEIT,
+    POSTEN_RATE,
+    TCO_HORIZONT,
+    Buendel,
+    Rabatt,
+    SimOnlyReferenz,
+    buendel_id,
+    buendel_id_aktuell,
+    buendel_id_ohne_laufzeit,
+    kosten_ueber,
+    laufzeit_in_monaten,
+    laufzeit_segment,
+    phasensumme,
+    sim_only_id,
+)
+
+_WURZEL = Path(__file__).parent.parent
+
+_ANZAHLUNG, _RATE, _GESAMT = 1.0, 30.0, 721.0
+
+
+def _buendel(**kw) -> Buendel:
+    """Ein vollstaendiges Buendel; jeder Test aendert nur, was er misst."""
+    felder = dict(
+        sku_id="apple-iphone-14-128gb-mitternacht",
+        anbieter="o2",
+        tarif_name="o2 Mobile M",
+        tarif_id="o2:o2-mobile-m",
+        tarif_id_guete="hoch",
+        tarif_monatlich=29.99,
+        geraet_zuzahlung=_ANZAHLUNG,
+        geraet_monatsrate=_RATE,
+        laufzeit_monate=24,
+        anschlusspreis=39.99,
+        quelle_url="https://www.o2online.de/tarife/mobile-m",
+        abgerufen_am="2026-09-03",
+    )
+    felder.update(kw)
+    return Buendel(**felder)
+
+
+def _referenz(**kw) -> SimOnlyReferenz:
+    felder = dict(
+        anbieter="o2",
+        tarif_name="o2 Mobile M",
+        tarif_id="o2:o2-mobile-m",
+        tarif_id_guete="hoch",
+        tarif_sim_only_monatlich=19.99,
+        anschlusspreis=39.99,
+        quelle_url="https://www.o2online.de/tarife/mobile-m-sim",
+        abgerufen_am="2026-09-03",
+    )
+    felder.update(kw)
+    return SimOnlyReferenz(**felder)
+
+
+def test_die_ratenzahlung_rechnet_ihren_gesamtbetrag_selbst():
+    """1 + 24 x 30 = 721 - die Zahl, die o2 als `totalPrice` ausweist."""
+    raten = Ratenzahlung(
+        anzahlung=_ANZAHLUNG, monatsrate=_RATE, laufzeit_monate=24, zins_effektiv=0.0
+    )
+    assert raten.gesamt == _GESAMT
+    assert raten.deckt(_GESAMT) is True
+    assert raten.hinweis == "in 24 Raten (0 %)"
+
+
+def test_die_rechenprobe_steht_an_einer_stelle_und_faellt_ohne_zahlen_durch():
+    """Eine Probe, die ohne Zahlen zustimmt, prueft nichts."""
+    assert probe_geht_auf(_ANZAHLUNG, _RATE, 24, _GESAMT) is True
+    assert probe_geht_auf(_ANZAHLUNG, _RATE, 24, 999.0) is False
+    assert probe_geht_auf(None, _RATE, 24, _GESAMT) is False
+    assert probe_geht_auf(_ANZAHLUNG, None, 24, _GESAMT) is False
+    assert probe_geht_auf(_ANZAHLUNG, _RATE, None, _GESAMT) is False
+    assert probe_geht_auf(_ANZAHLUNG, _RATE, 0, _GESAMT) is False
+
+
+def test_die_probe_erlaubt_genau_einen_cent_abweichung():
+    """Rundung auf zwei Nachkommastellen darf sie nicht kippen (G26)."""
+    assert probe_geht_auf(_ANZAHLUNG, _RATE, 24, _GESAMT + 0.01) is True
+    assert probe_geht_auf(_ANZAHLUNG, _RATE, 24, _GESAMT + 0.02) is False
+
+
+def test_eine_ratenzahlung_ohne_laufzeit_gibt_es_nicht():
+    with pytest.raises(ValueError, match="laufzeit_monate"):
+        Ratenzahlung(anzahlung=_ANZAHLUNG, monatsrate=_RATE, laufzeit_monate=0)
+
+
+def test_die_geraetefinanzierung_des_buendels_ist_dieselbe_struktur():
+    """Eine Zuzahlung mit Rate IST ein Teilzahlungsgeschaeft - dieselbe
+    Klasse wie bei der Listung, also dieselbe Rechnung."""
+    raten = _buendel().geraeteraten
+    assert isinstance(raten, Ratenzahlung)
+    assert raten.gesamt == _GESAMT
+
+
+def test_ohne_rate_gibt_es_keine_halbe_finanzierung():
+    assert _buendel(geraet_monatsrate=None).geraeteraten is None
+
+
+def test_die_tco_summiert_tarif_geraet_und_anschluss():
+    ergebnis = kosten_ueber(_buendel())
+    assert ergebnis.posten == {
+        "Tarif über 24 Monate": 719.76,
+        "Gerätezuzahlung": 1.0,
+        "Geräteraten über 24 Monate": 720.0,
+        "Anschlusspreis": 39.99,
+    }
+    assert ergebnis.gesamt == 1480.75
+    assert ergebnis.monate == 24
+    assert ergebnis.monatlich == 61.7
+
+
+def test_der_monatsschnitt_teilt_durch_den_zeitraum_der_eigenen_summe():
+    """P0-B-h1: Ø/Monat teilt die Summe durch die Monate, die sie TRAEGT.
+
+    1&1 „36 Monate Fix“ (iPhone 17 Pro 256 GB, All-Net-Flat S): 360,00 einmalig +
+    36 x 44,99 + 39,90 = 2.019,54 EUR über 36 Monate, Ø 56,10 EUR - nicht
+    2.019,54 / 24 = 84,15 EUR (der Befund vom 21.09.2026)."""
+    ergebnis = kosten_ueber(
+        _buendel(
+            anbieter="1&1",
+            tarif_monatlich=None,
+            geraet_monatsrate=None,
+            buendel_monatlich=44.99,
+            laufzeit_monate=36,
+            geraet_zuzahlung=360.0,
+            anschlusspreis=39.9,
+        )
+    )
+    assert ergebnis.gesamt == 2019.54
+    assert ergebnis.monate == 36
+    assert ergebnis.monatlich == 56.1
+    assert ergebnis.monatlich != 84.15, "das ist 2.019,54 / 24 (der Befund)"
+    assert abs(ergebnis.monatlich * ergebnis.monate - ergebnis.gesamt) <= 0.36
+
+
+def test_ohne_gemessene_laufzeit_gibt_es_keinen_monatsschnitt():
+    """Ein Teiler 24 waere geraten (Clean Code 3): ohne Laufzeit bleiben
+    Zeitraum UND Ø/Monat `None`, und es gibt keine Summe."""
+    ergebnis = kosten_ueber(
+        _buendel(
+            tarif_monatlich=None,
+            geraet_monatsrate=None,
+            buendel_monatlich=44.99,
+            laufzeit_monate=None,
+        )
+    )
+    assert POSTEN_LAUFZEIT in ergebnis.luecken
+    assert ergebnis.monate is None
+    assert ergebnis.monatlich is None
+    assert ergebnis.gesamt is None
+
+
+def test_ohne_tarifpreis_gibt_es_keine_gesamtkosten():
+    """`1 € + 24 x 30 € = 721 €` sind belegt, aber ohne Tarif keine Gesamtkosten."""
+    ergebnis = kosten_ueber(_buendel(tarif_monatlich=None, anschlusspreis=None))
+    assert ergebnis.posten["Gerätezuzahlung"] == _ANZAHLUNG
+    assert ergebnis.posten["Geräteraten über 24 Monate"] == 720.0
+    assert sum(ergebnis.posten.values()) == _GESAMT
+    assert ergebnis.luecken == ["Tarifgrundpreis", "Anschlusspreis"]
+    assert ergebnis.gesamt is None
+
+
+def test_null_euro_zuzahlung_ist_eine_aussage_und_keine_luecke():
+    """0.0 ist gemessen, None ist unbekannt - der Unterschied ist der Punkt."""
+    ergebnis = kosten_ueber(_buendel(geraet_zuzahlung=0.0))
+    assert ergebnis.posten["Gerätezuzahlung"] == 0.0
+    assert "Gerätezuzahlung" not in ergebnis.luecken
+    assert ergebnis.gesamt == 1479.75
+
+    ohne = kosten_ueber(_buendel(geraet_zuzahlung=None))
+    assert "Gerätezuzahlung" in ohne.luecken
+    assert "Gerätezuzahlung" not in ohne.posten
+    assert ohne.gesamt is None
+
+
+def test_ein_fehlender_anschlusspreis_ist_nicht_kostenlos():
+    ergebnis = kosten_ueber(_buendel(anschlusspreis=None))
+    assert ergebnis.luecken == ["Anschlusspreis"]
+    assert ergebnis.gesamt is None
+
+
+def test_36_raten_zaehlen_alle():
+    """§ 6.3 und A1: Wer 36 Raten schuldet, zahlt alle 36 (Vodafone, 20.11.2026: „Du
+    musst die Raten auch dann zahlen, wenn Dein Vertrag früher endet“), und den Tarif
+    in allen 36 Monaten (Antonio, 22.11.2026), sofern der Anbieter den Preis ab Monat
+    25 nennt.
+
+        1 + (24 × 29,99 + 12 × 34,99) + 36 × 30,00 + 39,99
+      = 1 + (719,76 + 419,88) + 1.080,00 + 39,99 = 2.260,63 €
+
+    Ohne Preis ab Monat 25 ist die Zahl die Lücke „Tarifgrundpreis Monat 25–36“."""
+    b = _buendel(laufzeit_monate=36)
+    ohne = kosten_ueber(b)
+    assert (ohne.gesamt, ohne.luecken) == (None, ["Tarifgrundpreis Monat 25–36"])
+    assert ohne.folgepreis_ab == 25
+    assert ohne.posten["Geräteraten über 36 Monate"] == 1080.0
+
+    b.tarif_phasen = [Preisphase(1, 24, 29.99), Preisphase(25, None, 34.99)]
+    ergebnis = kosten_ueber(b)
+    assert ergebnis.luecken == []
+    assert ergebnis.posten["Geräteraten über 36 Monate"] == 1080.0
+    assert ergebnis.posten["Tarif über 36 Monate"] == 1139.64
+    assert "Tarif über 24 Monate" not in ergebnis.posten
+    assert ergebnis.gesamt == 2260.63
+    assert (ergebnis.monate, ergebnis.tarifmonate) == (36, 36)
+
+
+def test_eine_kuerzere_ratenlaufzeit_zaehlt_ihre_raten_und_24_tarifmonate():
+    ergebnis = kosten_ueber(_buendel(laufzeit_monate=12))
+    assert ergebnis.posten["Geräteraten über 12 Monate"] == 360.0
+    assert ergebnis.posten["Tarif über 24 Monate"] == 719.76
+    assert ergebnis.monate == 24
+
+
+def test_ein_buendelmonatspreis_ueber_24_monate_traegt_den_vertrag():
+    b = Buendel(
+        sku_id="apple-iphone-14-128gb-mitternacht",
+        anbieter="1&1",
+        tarif_name="1&1 Allnet Flat",
+        tarif_id="einsundeins:allnet",
+        tarif_id_guete="hoch",
+        buendel_monatlich=44.99,
+        laufzeit_monate=24,
+        quelle_url="https://www.1und1.de/x",
+        abgerufen_am="2026-09-03",
+    )
+    ergebnis = kosten_ueber(b)
+    assert ergebnis.posten == {
+        "Bündelpreis (Tarif und Gerät zusammen) über 24 Monate": 1079.76,
+    }
+    assert ergebnis.luecken == ["Gerätezuzahlung", "Anschlusspreis"]
+
+
+def test_rabatte_stehen_daneben_und_nie_in_der_zahl():
+    """Der Nachlass aendert die Kennzahl um KEINEN Cent."""
+    rabatte = [
+        Rabatt(
+            name="Wechselbonus",
+            betrag_monatlich=10.0,
+            von_monat=1,
+            bis_monat=6,
+            beleg_url="https://www.o2online.de/x",
+        ),
+        Rabatt(name="Startguthaben", einmalbetrag=50.0),
+    ]
+    ohne = kosten_ueber(_buendel())
+    mit = kosten_ueber(_buendel(rabatte=rabatte))
+    assert mit.gesamt == ohne.gesamt
+    assert mit.posten == ohne.posten
+    assert sum(r.wert(TCO_HORIZONT) for r in rabatte) == 110.0
+
+
+def test_ein_rabatt_jenseits_des_horizonts_zaehlt_nicht_mit():
+    spaet = Rabatt(name="Treuebonus", betrag_monatlich=5.0, von_monat=25)
+    assert spaet.wert(TCO_HORIZONT) == 0.0
+
+
+def test_ein_rabatt_ohne_namen_ist_nicht_nachpruefbar():
+    with pytest.raises(ValueError, match="Namen"):
+        Rabatt(name="  ", betrag_monatlich=10.0)
+
+
+def test_die_rechnung_ist_rein_und_fasst_ihr_buendel_nicht_an():
+    """Zwei Aufrufe, dasselbe Ergebnis, kein veraendertes Buendel."""
+    b = _buendel()
+    vorher = dict(b.__dict__)
+    erste, zweite = kosten_ueber(b), kosten_ueber(b)
+    assert erste == zweite
+    assert b.__dict__ == vorher
+
+
+def test_geld_wird_auf_zwei_stellen_gerundet():
+    ergebnis = kosten_ueber(
+        _buendel(
+            tarif_monatlich=19.999,
+            geraet_monatsrate=0.005,
+            geraet_zuzahlung=0.0,
+            anschlusspreis=0.0,
+        )
+    )
+    assert ergebnis.posten["Tarif über 24 Monate"] == 480.0
+    assert ergebnis.gesamt == 480.24
+    assert ergebnis.monatlich == 20.01
+
+
+def test_der_pflichtfall_des_auftrags_congstar_xs_ergibt_1639_euro():
+    """A1, wortgerecht: congstar Allnet Flat XS zum iPhone 17 Pro 256 GB -
+    1 € Anzahlung, 15 € Tarif, 36 Raten à 30,50 €, kein Anschlusspreis. congstar nennt
+    keinen Rabatt, der Tarifpreis läuft über die ganze Ratenlaufzeit (Phase 1 bis 36).
+
+        1 + 36 × 15,00 + 36 × 30,50 + 0 = 1 + 540,00 + 1.098,00 = 1.639,00 €
+
+    Weder 1.093,00 € (24 statt 36 Raten gerechnet) noch 1.459,00 € (nur 24
+    Tarifmonate, bis 22.11.2026) darf als Leitzahl auftauchen."""
+    b = _buendel(
+        anbieter="congstar",
+        tarif_name="Allnet Flat XS",
+        tarif_id="congstar:allnet-flat-xs",
+        tarif_monatlich=15.0,
+        geraet_zuzahlung=1.0,
+        geraet_monatsrate=30.5,
+        laufzeit_monate=36,
+        anschlusspreis=0.0,
+        sku_id="apple-iphone-17-pro-256gb-cosmic-orange",
+    )
+    ohne = kosten_ueber(b)
+    assert (ohne.gesamt, ohne.luecken) == (None, ["Tarifgrundpreis Monat 25–36"])
+
+    b.tarif_phasen = [Preisphase(1, 36, 15.0)]
+    ergebnis = kosten_ueber(b)
+    assert ergebnis.gesamt == 1639.0
+    assert ergebnis.gesamt not in (1093.0, 1459.0)
+    assert ergebnis.posten == {
+        "Tarif über 36 Monate": 540.0,
+        "Gerätezuzahlung": 1.0,
+        "Geräteraten über 36 Monate": 1098.0,
+        "Anschlusspreis": 0.0,
+    }
+    assert ergebnis.monatlich == 45.53
+
+
+def test_tarifphasen_werden_phasengewichtet_gerechnet():
+    """Ein Tarif mit Preisphasen ("12 Monate 10 €, danach 20 €") wird
+    phasengewichtet gerechnet: 12 × 10 + 12 × 20 = 360 € statt flach
+    24 × 20 = 480 €."""
+    phasen = [
+        Preisphase(von_monat=1, bis_monat=12, betrag=10.0),
+        Preisphase(von_monat=13, bis_monat=None, betrag=20.0),
+    ]
+    ergebnis = kosten_ueber(_buendel(tarif_monatlich=20.0, tarif_phasen=phasen))
+    assert ergebnis.posten["Tarif über 24 Monate"] == 360.0
+    assert ergebnis.gesamt == 1120.99
+    flat = kosten_ueber(_buendel(tarif_monatlich=20.0))
+    assert flat.posten["Tarif über 24 Monate"] == 480.0
+
+
+def test_ein_buendelmonatspreis_ueber_36_monate_zaehlt_alle_betraege():
+    """1&1 „36 Monate Fix“ (seit 20.11.2026; die Ablöse „24 + 12“ ist entfallen):
+    36 × 44,99 + 0 + 39,90 = 1.659,54 €."""
+    b = Buendel(
+        sku_id="apple-iphone-14-128gb-mitternacht",
+        anbieter="1&1",
+        tarif_name="1&1 Allnet Flat",
+        tarif_id="einsundeins:allnet",
+        tarif_id_guete="hoch",
+        buendel_monatlich=44.99,
+        geraet_zuzahlung=0.0,
+        anschlusspreis=39.9,
+        laufzeit_monate=36,
+        quelle_url="https://www.1und1.de/x",
+        abgerufen_am="2026-09-03",
+    )
+    ergebnis = kosten_ueber(b)
+    assert ergebnis.posten == {
+        "Bündelpreis (Tarif und Gerät zusammen) über 36 Monate": 1619.64,
+        "Gerätezuzahlung": 0.0,
+        "Anschlusspreis": 39.9,
+    }
+    assert ergebnis.gesamt == 1659.54
+
+
+def test_phasensumme_wohnt_im_modul_der_leitzahl():
+    """A1: `phasensumme` ist aus `report/effektivpreis.py` hierher gezogen
+    - die Leitzahl und der Effektivpreis teilen EINE phasengewichtete
+    Summe, sonst rechneten zwei Stellen dasselbe Blatt verschieden."""
+    assert (
+        phasensumme([Preisphase(1, 12, 10.0), Preisphase(13, None, 20.0)], 24) == 360.0
+    )
+    assert phasensumme([Preisphase(1, 6, 9.99)], 24) == round(6 * 9.99 + 18 * 9.99, 2)
+    assert phasensumme([], 24) is None
+
+
+def test_die_sim_only_referenz_rechnet_ueber_denselben_weg():
+    """Zwei Rechenwege waeren zwei Rechnungen."""
+    ergebnis = kosten_ueber(_referenz().als_buendel())
+    assert ergebnis.gesamt == 519.75
+    assert "Gerätezuzahlung" not in ergebnis.luecken, (
+        "einer SIM-only-Zeile fehlt kein Geraet - sie hat keins"
+    )
+
+
+def test_ein_buendel_ohne_tarif_ist_keins():
+    """Teil C4 auf der Buendelebene: "iPhone fuer 1 Euro" ist ohne den Tarif
+    dahinter eine Zahl ohne Bedeutung."""
+    with pytest.raises(ValueError, match="ohne Tarif"):
+        _buendel(tarif_name="")
+
+
+def test_ein_buendel_ohne_anbieter_ist_keins():
+    with pytest.raises(ValueError, match="ohne Anbieter"):
+        _buendel(anbieter="")
+
+
+def test_eine_sim_only_zeile_kann_keinen_geraetepreis_tragen():
+    """Sonst zoege der effektive Geraetepreis ihn von sich selbst ab."""
+    with pytest.raises(ValueError, match="ohne SKU"):
+        _buendel(sku_id="", geraet_zuzahlung=1.0, geraet_monatsrate=None)
+
+
+def test_negative_betraege_kommen_nicht_ins_modell():
+    with pytest.raises(ValueError, match="negativer preis"):
+        _buendel(tarif_monatlich=-1.0)
+    with pytest.raises(ValueError, match="negativer betrag"):
+        Rabatt(name="Bonus", einmalbetrag=-50.0)
+
+
+def test_das_buendel_hat_kein_feld_fuer_einen_barpreis():
+    """Ein Ratengesamtbetrag gehoert nie in `preis_ohne_vertrag` - das war
+    der Befund, mit dem dieses Vorhaben angefangen hat."""
+    assert not hasattr(_buendel(), "preis_ohne_vertrag")
+
+
+def test_die_ids_sagen_im_klartext_was_sie_sind():
+    assert (
+        buendel_id("apple-iphone-14-128gb-mitternacht", "o2", "o2 Mobile M", 36)
+        == "buendel--o2--apple-iphone-14-128gb-mitternacht--o2-mobile-m--36m"
+    )
+    assert sim_only_id("o2", "o2 Mobile M") == "simonly--o2--o2-mobile-m"
+
+
+def test_eine_fehlende_angabe_steht_offen_in_der_id():
+    assert buendel_id("", "o2", "o2 Mobile M", 24).split("--")[2] == "ohne-geraet"
+    assert sim_only_id("o2", "").endswith("--ohne-tarif")
+
+
+def test_eine_fehlende_laufzeit_steht_offen_in_der_id():
+    """B1: die Laufzeit gehoert in den Schluessel - fehlt sie, sagt die ID
+    das, statt eine 24 zu raten. Eine geratene 24 verschmolze
+    ein Angebot unbekannter Laufzeit mit dem echten 24-Monats-Angebot."""
+    ohne = buendel_id("apple-iphone-14-128gb-mitternacht", "o2", "o2 Mobile M", None)
+    assert ohne.endswith("--" + LAUFZEIT_LUECKE)
+    assert ohne != buendel_id(
+        "apple-iphone-14-128gb-mitternacht", "o2", "o2 Mobile M", 24
+    )
+    assert buendel_id("x", "o2", "M", 0).endswith("--" + LAUFZEIT_LUECKE)
+
+
+@pytest.mark.parametrize("wert", [24.5, "24,5", 23.9, -3, 0, "ohne Angabe", True, None])
+def test_was_keine_ganze_monatszahl_ist_wird_benannt_nicht_gerundet(wert):
+    """Befund 3 (P0-B-fix1): Docstring und Code decken sich wieder.
+
+    `laufzeit_segment` kuendigt seit B1 an, eine Zahl, die keine Laufzeit
+    sein kann - "0, negativ, kein Ganzes" -, werde benannt. Fuer 0 und
+    negativ traf das zu; fuer "kein Ganzes" nicht: `int(24.5)` schnitt
+    still auf 24 ab, und ein Angebot mit 24,5 Monaten Ratenlauf landete
+    damit auf dem Schluessel des echten 24-Monats-Angebots - genau der
+    Schaden, den das Segment verhindern soll.
+    """
+    assert laufzeit_in_monaten(wert) is None
+    assert laufzeit_segment(wert) == LAUFZEIT_LUECKE
+    assert buendel_id("x", "o2", "M", wert).endswith("--" + LAUFZEIT_LUECKE)
+    assert buendel_id("x", "o2", "M", wert) != buendel_id("x", "o2", "M", 24)
+
+
+@pytest.mark.parametrize(
+    "wert,monate", [(24, 24), (36, 36), ("12", 12), (24.0, 24), (1, 1)]
+)
+def test_eine_ganze_monatszahl_bleibt_die_laufzeit(wert, monate):
+    """Die Gegenprobe: was eine Laufzeit IST, wird nicht zur Luecke.
+
+    Ohne diese Zeilen waere die Pruefung oben auch mit einer Funktion
+    gruen, die jede Eingabe verwirft."""
+    assert laufzeit_in_monaten(wert) == monate
+    assert laufzeit_segment(wert) == f"{monate}m"
+
+
+def test_ein_buendel_ohne_laufzeit_traegt_die_luecke_statt_einer_zahl():
+    """Befund 2 (P0-B-fix1) am Datensatz: keine Vorgabe von 24 mehr.
+
+    `Buendel.laufzeit_monate` hatte bis hierher den Vorgabewert
+    `STANDARD_LAUFZEIT = 24`. Ein Satz, dessen Quelle die Dauer nicht
+    nennt (1&1, wenn die Produktseite sie weglaesst), bekam damit eine
+    geratene Laufzeit - im Schluessel UND in der Kennzahl: 24 x 34,00 EUR
+    = 816,00 EUR Geraeteraten, die niemand gemessen hat.
+
+    Jetzt fehlt der Posten als BENANNTE Luecke, die Kennzahl ist
+    unbelastbar, und die Karte sagt das (Regel 9).
+    """
+    ohne = Buendel(
+        sku_id="apple-iphone-17-256gb-schwarz",
+        anbieter="1&1",
+        tarif_name="Allnet Flat M",
+        tarif_id="einsundeins:m",
+        tarif_monatlich=20.0,
+        geraet_zuzahlung=0.0,
+        geraet_monatsrate=34.0,
+        anschlusspreis=39.99,
+    )
+    assert ohne.laufzeit_monate is None
+    assert ohne.id.endswith("--" + LAUFZEIT_LUECKE)
+    assert ohne.geraeteraten is None
+
+    tco = kosten_ueber(ohne)
+    assert tco.luecken == [POSTEN_ZEITRAUM, POSTEN_LAUFZEIT]
+    assert POSTEN_RATE not in tco.luecken
+    assert tco.gesamt is None
+    assert all("Geräteraten" not in name for name in tco.posten)
+
+
+def test_ein_buendelmonatspreis_ohne_laufzeit_ergibt_keine_summe():
+    """Dieselbe Regel in der 1&1-Form: EIN Monatsbetrag, keine Monatszahl.
+
+    Hier haengt der GANZE Monatsblock an der Laufzeit - der Buendelpreis
+    steht anstelle von Tarif UND Rate. Mit der geratenen 24 stand
+    44,99 x 24 = 1079,76 EUR in der Leitzahl; uebrig bleiben ohne sie nur
+    Zuzahlung und Anschlusspreis, und die duerfen nicht als "Kosten über
+    24 Monate" durchgehen.
+    """
+    ohne = Buendel(
+        sku_id="apple-iphone-17-256gb-schwarz",
+        anbieter="1&1",
+        tarif_name="Allnet Flat M",
+        tarif_id="einsundeins:m",
+        buendel_monatlich=44.99,
+        geraet_zuzahlung=360.0,
+        anschlusspreis=39.99,
+    )
+    tco = kosten_ueber(ohne)
+    assert POSTEN_LAUFZEIT in tco.luecken
+    assert tco.gesamt is None
+    assert not any(name.startswith("Bündelpreis") for name in tco.posten)
+
+
+@pytest.mark.parametrize("wert", [0, -12, 24.5, "ohne Angabe"])
+def test_eine_unmoegliche_laufzeit_wirft_statt_zur_luecke_zu_werden(wert):
+    """FEHLT ist eine Luecke, UNMOEGLICH ist ein Nutzlastfehler.
+
+    `aus_rohsaetzen` faengt die Ausnahme, zaehlt den Satz als `ungueltig`
+    und protokolliert ihn - sie stumm zur Luecke zu machen waere ein
+    `except` ohne Weitergabe (CLAUDE.md, Clean Code 5). Bis P0-B-fix1
+    wurde 24,5 hier still auf 24 abgeschnitten.
+    """
+    with pytest.raises(ValueError, match="laufzeit_monate"):
+        Buendel(
+            sku_id="x",
+            anbieter="o2",
+            tarif_name="M",
+            tarif_monatlich=20.0,
+            laufzeit_monate=wert,
+        )
+
+
+def test_zwei_ratenlaufzeiten_zum_selben_tarif_sind_zwei_buendel():
+    """B1, der Kern: Telekom finanziert 6/12/24/36, o2 und congstar 24/36.
+    Ohne die Laufzeit im Schluessel ueberschrieben sich diese Varianten
+    gegenseitig - der Bestand zeigte willkuerlich eine von ihnen."""
+    sku = "apple-iphone-17-256gb-schwarz"
+    kurz = Buendel(
+        sku_id=sku,
+        anbieter="congstar",
+        tarif_name="Allnet Flat M",
+        tarif_id="congstar:m",
+        tarif_monatlich=22.0,
+        geraet_zuzahlung=97.0,
+        geraet_monatsrate=50.25,
+        laufzeit_monate=24,
+    )
+    lang = Buendel(
+        sku_id=sku,
+        anbieter="congstar",
+        tarif_name="Allnet Flat M",
+        tarif_id="congstar:m",
+        tarif_monatlich=22.0,
+        geraet_zuzahlung=97.0,
+        geraet_monatsrate=33.50,
+        laufzeit_monate=36,
+    )
+    assert kurz.id != lang.id
+    assert kurz.id.endswith("--24m") and lang.id.endswith("--36m")
+    assert buendel_id_ohne_laufzeit(kurz.id) == buendel_id_ohne_laufzeit(lang.id)
+
+
+def test_die_lesemigration_haelt_eine_alte_id_am_selben_buendel():
+    """Der Altbestand (vier Segmente) wird beim LESEN zugeordnet, nicht
+    umgeschrieben - ueber `laufzeit_monate`, das jede Zeile traegt."""
+    alt = "buendel--o2--apple-iphone-14-128gb-mitternacht--o2-mobile-m"
+    assert buendel_id_aktuell(alt, 36) == buendel_id(
+        "apple-iphone-14-128gb-mitternacht", "o2", "o2 Mobile M", 36
+    )
+    heute = buendel_id("apple-iphone-14-128gb-mitternacht", "o2", "o2 Mobile M", 36)
+    assert buendel_id_aktuell(heute, 36) == heute
+    assert buendel_id_aktuell(alt, None).endswith("--" + LAUFZEIT_LUECKE)
+    assert buendel_id_aktuell("o2--apple-iphone-14", 24) is None
+    assert buendel_id_aktuell("", 24) is None
+
+
+def test_keine_neue_id_kann_eine_listung_id_treffen():
+    """Nicht dem Zufall ueberlassen, sondern der Form: eine `listung_id` hat
+    zwei Bestandteile, ein Buendel seit B1 fuenf (vorher vier), eine
+    Referenz drei - auch bei einem Anbieter, der wirklich "Buendel" hiesse."""
+    sku = "apple-iphone-14-128gb-mitternacht"
+    ids = [
+        listung_id(sku, "o2"),
+        listung_id(sku, "Buendel"),
+        listung_id(sku, "SIM only"),
+        buendel_id(sku, "o2", "o2 Mobile M", 36),
+        sim_only_id("o2", "o2 Mobile M"),
+    ]
+    assert len(set(ids)) == len(ids)
+    assert [len(i.split("--")) for i in ids] == [2, 2, 2, 5, 3]
+
+
+def test_der_bestand_nimmt_buendel_und_referenzen_auf(tmp_path):
+    db = TcoDB(tmp_path / "geraete_tco.json")
+    neu, gesehen = db.upsert_buendel([_buendel()], "2026-09-03")
+    assert (neu, gesehen) == (1, {_buendel().id})
+    assert db.setze_referenzen([_referenz()], "2026-09-03") == 1
+
+    eintrag = db.buendel()[0]
+    assert eintrag["first_seen"] == "2026-09-03"
+    assert eintrag["tarif_monatlich"] == 29.99
+    assert db.referenz("o2", "o2 Mobile M")["tarif_sim_only_monatlich"] == 19.99
+
+
+def test_derselbe_lauf_zweimal_legt_kein_zweites_buendel_an(tmp_path):
+    db = TcoDB(tmp_path / "geraete_tco.json")
+    db.upsert_buendel([_buendel()], "2026-09-03")
+    neu, _ = db.upsert_buendel([_buendel(tarif_monatlich=34.99)], "2026-09-04")
+    assert neu == 0
+    assert len(db.buendel()) == 1
+    eintrag = db.buendel()[0]
+    assert eintrag["first_seen"] == "2026-09-03", "seit wann ist keine Messung"
+    assert eintrag["last_verified"] == "2026-09-04"
+    assert eintrag["tarif_monatlich"] == 34.99
+
+
+def test_ein_buendel_zeigt_immer_EINE_messung(tmp_path):
+    """Ein Tarifpreis von gestern plus eine Geraeterate von heute ergaebe eine
+    Summe, die an keinem Tag gegolten hat - anders als bei den Listungen wird
+    hier gemeinsam geschrieben, auch leer."""
+    db = TcoDB(tmp_path / "geraete_tco.json")
+    db.upsert_buendel([_buendel()], "2026-09-03")
+    db.upsert_buendel([_buendel(tarif_monatlich=None)], "2026-09-04")
+    assert db.buendel()[0]["tarif_monatlich"] is None
+    assert "Tarifgrundpreis" in kosten_ueber(_buendel(tarif_monatlich=None)).luecken
+
+
+def test_der_bestand_ueberlebt_das_schreiben_und_lesen(tmp_path):
+    pfad = tmp_path / "geraete_tco.json"
+    db = TcoDB(pfad)
+    db.upsert_buendel(
+        [
+            _buendel(
+                rabatte=[
+                    Rabatt(name="Wechselbonus", betrag_monatlich=10.0, bis_monat=6)
+                ]
+            )
+        ],
+        "2026-09-03",
+    )
+    db.setze_referenzen([_referenz()], "2026-09-03")
+    assert db.save("2026-09-03") is True
+
+    wieder = TcoDB(pfad)
+    assert wieder.lesbar is True
+    assert wieder.buendel() == db.buendel()
+    assert wieder.referenzen() == db.referenzen()
+    assert wieder.buendel()[0]["rabatte"][0]["name"] == "Wechselbonus"
+
+
+def test_ein_leerer_bestand_legt_keine_datei_an(tmp_path):
+    """Eine Datei mit zwei leeren Listen sieht im Repo aus wie ein Ergebnis."""
+    pfad = tmp_path / "geraete_tco.json"
+    assert TcoDB(pfad).save("2026-09-03") is False
+    assert not pfad.exists()
+
+
+def test_eine_unlesbare_datei_ist_nicht_dasselbe_wie_leer(tmp_path):
+    pfad = tmp_path / "geraete_tco.json"
+    pfad.write_text("{kaputt", encoding="utf-8")
+    db = TcoDB(pfad)
+    assert db.lesbar is False
+    assert db.buendel() == []
+
+
+def test_nur_echte_buendel_kommen_in_den_bestand(tmp_path):
+    """Ein Woerterbuch koennte jedes Feld tragen und keine Zusicherung."""
+    db = TcoDB(tmp_path / "geraete_tco.json")
+    with pytest.raises(TypeError):
+        db.upsert_buendel([{"anbieter": "o2"}], "2026-09-03")
+
+
+_ALTBESTAND = {
+    "updated": "2026-09-03",
+    "anbieter": {"o2": {"laeufe": 5, "termine": ["2026-09-01"]}},
+    "listungen": [
+        {
+            "id": "o2--apple-iphone-14-128gb-mitternacht",
+            "sku_id": "apple-iphone-14-128gb-mitternacht",
+            "device_id": "apple-iphone-14",
+            "anbieter": "o2",
+            "anbieter_typ": "netzbetreiber",
+            "netz": "o2",
+            "speicher_gb": 128,
+            "farbe_roh": "Mitternacht",
+            "farbe_normalisiert": "schwarz",
+            "ean": "",
+            "zustand": "neu",
+            "first_seen": "2026-08-10",
+            "status": "aktiv",
+            "missed_checks": 0,
+            "erstpreis": 721.0,
+            "erstpreis_art": "ohne_vertrag",
+            "erstpreis_am": "2026-08-10",
+            "last_verified": "2026-09-03",
+            "letzter_check": "2026-09-03",
+            "quelle_url": "https://www.o2online.de/p",
+            "abgerufen_am": "2026-09-03",
+            "verfuegbarkeit": "lieferbar",
+            "confidence": "hoch",
+            "preis_ohne_vertrag": 721.0,
+        },
+        {
+            "id": "freenet--apple-iphone-14-128gb-mitternacht",
+            "sku_id": "apple-iphone-14-128gb-mitternacht",
+            "device_id": "apple-iphone-14",
+            "anbieter": "freenet",
+            "anbieter_typ": "handel",
+            "netz": "",
+            "speicher_gb": 128,
+            "farbe_roh": "Mitternacht",
+            "farbe_normalisiert": "schwarz",
+            "ean": "",
+            "zustand": "neu",
+            "first_seen": "2026-08-10",
+            "status": "aktiv",
+            "missed_checks": 0,
+            "erstpreis": 949.0,
+            "erstpreis_art": "ohne_vertrag",
+            "erstpreis_am": "2026-08-10",
+            "last_verified": "2026-09-03",
+            "letzter_check": "2026-09-03",
+            "quelle_url": "https://www.freenet.de/p",
+            "abgerufen_am": "2026-09-03",
+            "verfuegbarkeit": "lieferbar",
+            "confidence": "hoch",
+            "preis_ohne_vertrag": 949.0,
+        },
+    ],
+}
+
+_ALTE_HISTORIE = (
+    '{"listung_id": "o2--apple-iphone-14-128gb-mitternacht", '
+    '"datum": "2026-08-10", "preis_ohne_vertrag": 721.0}\n'
+    '{"listung_id": "freenet--apple-iphone-14-128gb-mitternacht", '
+    '"datum": "2026-08-10", "preis_ohne_vertrag": 949.0}\n'
+)
+
+
+def _lege_altbestand_an(tmp_path) -> tuple[Path, Path]:
+    db_pfad = tmp_path / "geraete_db.json"
+    jsonl = tmp_path / "geraete_preise.jsonl"
+    db_pfad.write_text(
+        json.dumps(_ALTBESTAND, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+    jsonl.write_text(_ALTE_HISTORIE, encoding="utf-8")
+    return db_pfad, jsonl
+
+
+def test_die_neuen_datensaetze_lassen_listungen_und_historie_unberuehrt(tmp_path):
+    """Der Migrationsbeweis: ein Buendel fuer DIESELBE SKU beim DEMSELBEN
+    Anbieter darf keine `listung_id` verschieben und keine Zeile der
+    Preishistorie anfassen."""
+    db_pfad, jsonl = _lege_altbestand_an(tmp_path)
+    vorher_db = db_pfad.read_bytes()
+    vorher_jsonl = jsonl.read_bytes()
+
+    tco = TcoDB(tmp_path / "geraete_tco.json")
+    tco.upsert_buendel([_buendel()], "2026-09-04")
+    tco.setze_referenzen([_referenz()], "2026-09-04")
+    assert tco.save("2026-09-04") is True
+
+    assert db_pfad.read_bytes() == vorher_db, "geraete_db.json angefasst"
+    assert jsonl.read_bytes() == vorher_jsonl, "Preishistorie angefasst"
+
+    bestand = GeraeteDB(db_pfad)
+    listungen = {e["id"] for e in bestand.eintraege()}
+    neue = {e["id"] for e in tco.buendel()} | {e["id"] for e in tco.referenzen()}
+    assert listungen == {
+        "o2--apple-iphone-14-128gb-mitternacht",
+        "freenet--apple-iphone-14-128gb-mitternacht",
+    }
+    assert not (listungen & neue)
+
+
+def _nach_id(listungen: list) -> dict:
+    """Die Listungen ueber ihre ID, damit die Reihenfolge der Datei die
+    Gleichheit nicht beeinflusst - `eintraege()` sortiert nach Anbieter."""
+    return {e["id"]: e for e in listungen}
+
+
+def test_ein_altbestand_ueberlebt_laden_und_speichern_wertgleich(tmp_path):
+    """Was schon da war, bleibt Feld fuer Feld dasselbe - bis auf das Datum,
+    das der Lauf setzt."""
+    db_pfad, _ = _lege_altbestand_an(tmp_path)
+    bestand = GeraeteDB(db_pfad)
+    bestand.save("2026-09-04")
+
+    danach = json.loads(db_pfad.read_text(encoding="utf-8"))
+    assert _nach_id(danach["listungen"]) == _nach_id(_ALTBESTAND["listungen"])
+    assert danach["anbieter"] == _ALTBESTAND["anbieter"]
+    assert danach["updated"] == "2026-09-04"
+
+
+def test_der_echte_bestand_behaelt_jede_id_und_jeden_betrag(tmp_path):
+    """Dieselbe Probe am Schnappschuss 2026-10-03 (737 Listungen in geraete_db.json).
+
+    Gelesen wird das Original, geschrieben wird in ein temporaeres
+    Verzeichnis - der Schnappschuss wird nie beschrieben.
+    """
+    original = ZUSTAND / "geraete_db.json"
+    unberuehrt = original.read_bytes()
+    kopie = tmp_path / "geraete_db.json"
+    shutil.copy(original, kopie)
+    vorher = json.loads(unberuehrt.decode("utf-8"))
+
+    bestand = GeraeteDB(kopie)
+    bestand.save("2026-09-04")
+    danach = json.loads(kopie.read_text(encoding="utf-8"))
+
+    assert len(vorher["listungen"]) == 737, "Listungen in state/geraete_db.json"
+    assert _nach_id(danach["listungen"]) == _nach_id(vorher["listungen"])
+    assert original.read_bytes() == unberuehrt, "Schnappschuss angefasst"
+
+
+def test_ein_geraetepreis_ohne_tarif_id_kommt_nicht_in_den_bestand(tmp_path):
+    """ "Kein Buendelpreis im Bestand ohne aufloesbaren tarif_id."
+
+    Die Regel sitzt am SPEICHER und nicht am Datensatz: ein Buendel zu
+    bauen und festzustellen, dass sein Tarif nicht aufloest, ist ein
+    gueltiger Zwischenschritt - es abzulegen waere eine Zahl, deren
+    Bezugsgroesse niemand nachschlagen kann.
+    """
+    db = TcoDB(tmp_path / "geraete_tco.json")
+    with pytest.raises(ValueError, match="ohne aufloesbaren Tarif"):
+        db.upsert_buendel([_buendel(tarif_id="")], "2026-09-04")
+    neu, _ = db.upsert_buendel([_buendel()], "2026-09-04")
+    assert neu == 1
+
+
+def test_eine_sim_only_zeile_braucht_keinen_geraetepreis_und_keinen_schluessel(
+    tmp_path,
+):
+    """Die Sperre gilt dem GERAETEpreis, nicht jedem Datensatz.
+
+    Ein Buendel ohne Geraet traegt keine Zuzahlung und keine Rate - es gibt
+    dort keine Zahl, deren Bezug fehlen koennte.
+    """
+    db = TcoDB(tmp_path / "geraete_tco.json")
+    ohne = _buendel(
+        sku_id="", tarif_id="", geraet_zuzahlung=None, geraet_monatsrate=None
+    )
+    neu, _ = db.upsert_buendel([ohne], "2026-09-04")
+    assert neu == 1
+
+
+def test_der_schluessel_ueberlebt_das_schreiben_und_lesen(tmp_path):
+    """Sonst stuende er im Datensatz und nicht in der Datei - und die
+    naechste Sitzung faende einen Bestand ohne Bezug."""
+    pfad = tmp_path / "geraete_tco.json"
+    db = TcoDB(pfad)
+    db.upsert_buendel(
+        [_buendel(tarif_id="o2:o2-mobile-m", tarif_id_guete="mittel")], "2026-09-04"
+    )
+    db.setze_referenzen([_referenz()], "2026-09-04")
+    db.save("2026-09-04")
+
+    wieder = TcoDB(pfad)
+    assert wieder.buendel()[0]["tarif_id"] == "o2:o2-mobile-m"
+    assert wieder.buendel()[0]["tarif_id_guete"] == "mittel"
+    assert wieder.referenzen()[0]["tarif_id"] == "o2:o2-mobile-m"
+
+
+def test_die_referenz_reicht_ihren_schluessel_an_ihr_buendel_weiter():
+    """`als_buendel()` ist derselbe Datensatz in anderer Form.
+
+    Verloere er dabei den Schluessel, waere die SIM-only-Zeile im selben
+    Bestand plotzlich beziehungslos - und `kosten_ueber` rechnete gegen einen
+    Tarif, den niemand nachschlagen kann.
+    """
+    b = _referenz(tarif_id="o2:o2-mobile-m", tarif_id_guete="hoch").als_buendel()
+    assert b.tarif_id == "o2:o2-mobile-m"
+    assert b.tarif_id_guete == "hoch"
+
+
+def test_der_referenzbestand_wird_ersetzt_und_waechst_nicht(tmp_path):
+    """Abgeleitete Daten werden neu gesetzt, nicht ergaenzt.
+
+    Am 04.09.2026 gemessen: nach zwei Laeufen standen 40 Referenzen zu 32
+    Tarifen auf der Seite - fuenfzehn davon zu Tarifnamen, die es im
+    Bestand nicht mehr gab. Beide Laeufe hatten fuer sich richtig
+    gerechnet; aufgefallen ist es beim ANSEHEN der Tafel.
+    """
+    db = TcoDB(tmp_path / "geraete_tco.json")
+    db.setze_referenzen([_referenz(tarif_name="Alter Name")], "2026-09-04")
+    neu, entfernt = db.ersetze_referenzen(
+        [_referenz(tarif_name="Neuer Name")], "2026-09-04"
+    )
+    assert (neu, entfernt) == (1, 1)
+    assert [r["tarif_name"] for r in db.referenzen()] == ["Neuer Name"]
+
+
+def test_zweimal_dasselbe_ersetzen_entfernt_nichts(tmp_path):
+    """Der Normalfall des naechtlichen Laufs: nichts hat sich geaendert.
+
+    Ohne diese Zeile bewiese der Test darueber nur, dass etwas geloescht
+    wird - nicht, dass unveraenderte Referenzen stehen bleiben.
+    """
+    db = TcoDB(tmp_path / "geraete_tco.json")
+    db.ersetze_referenzen([_referenz()], "2026-09-04")
+    neu, entfernt = db.ersetze_referenzen([_referenz()], "2026-09-05")
+    assert (neu, entfernt) == (0, 0)
+    assert db.referenzen()[0]["last_verified"] == "2026-09-05"
+
+
+def test_das_ersetzen_laesst_die_buendel_unberuehrt(tmp_path):
+    """Ein Buendel ist eine MESSUNG und wird nie stillschweigend geloescht.
+
+    Die Trennung ist der ganze Punkt: die Referenzen leitet dieses Projekt
+    aus `tarife.jsonl` ab, die Buendel misst es bei einem Anbieter.
+    """
+    db = TcoDB(tmp_path / "geraete_tco.json")
+    db.upsert_buendel([_buendel()], "2026-09-04")
+    db.ersetze_referenzen([], "2026-09-04")
+    assert len(db.buendel()) == 1
+    assert db.referenzen() == []

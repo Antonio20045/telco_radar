@@ -1,0 +1,210 @@
+# Klick-Karte 1&1, Zahlweise „+ 12 Monate Flex“ (Format 2, Stufe 6): dieselbe Strecke wie
+# config/klickkarten/1und1.yaml, aber im gewählten Reiter („36 Monate“, „24 Monate“) ist
+# das Zahlungsmodell „N + 12 Monate Flex“ gewählt statt „N Monate Fix“.
+#
+# Befund 23.11.2026 (Konfigurator https://mobile.1und1.de/samsung-galaxy-s26, „1&1
+# Cyber-Deal“): „36 Monate Fix 24,– €/Mon.“ neben „36 + 12 Monate Flex 18,– €/Mon.“ mit
+# „Flexibel entscheiden nach 36 Monaten: 12 weitere Raten zahlen. Oder: Jederzeit neues
+# Handy bei 1&1 wählen und Altgerät zurückschicken. Die Ratenzahlungen enden sofort.“ Die
+# Karte „1und1“ liest nur Fix (`gleich: {flex: false}`); Flex fiel hier heraus.
+# Fixtures (Herkunft in tests/fixtures/klickcrawler/_herkunft.json): Produktseite
+# einsundeins_produktseite_20261120.html (beide Zahlungsmodelle je Reiter) und
+# einsundeins_tarifauswahl_flex_20261120.html („24 + 12“, iPhone 17 256 GB, sieben Kacheln,
+# Preisleiste „Gesamtpreis Hardware 1.080,– €, Ratenzahlung Hardware: 36 Monate“).
+#
+# Was Flex ändert: Die Antwort jeder Kachel (`data-tariff-price-hint`, `flex: true`)
+# nennt die gewählte Laufzeit (`hardwareSelectedTermMonths` = 24 oder 36), die Geräterate
+# und den Gesamtpreis über ALLE Raten (36 × 30 bzw. 48 × 18); die zwölf weiteren Raten
+# stehen nur im Namen der Wahl und in der Preisleiste („Ratenzahlung Hardware: 36
+# Monate“). Die Karte nennt sie darum einmal (`ratenmodell.nachraten`, YAML-Anker) und
+# zieht sie in der Einmalzahlung mit ab (`abzug` mit `nachraten`); die Preisleiste
+# rechnet dieselbe Einmalzahlung aus ihrem Text, und stimmt die Zahl nicht mehr, ist die
+# Kombination ein Befund statt einer Zahl. Der Tarifpreis der Kachel kann bei Flex höher
+# sein als bei Fix (iPhone 17: All-Net-Flat S 12,99 € statt 10,99 €); jede Kachel wird
+# gelesen, nichts wird aus Fix abgeleitet.
+#
+# Preis nach Aktionsende: die Preisleiste nennt „Monatliche Gesamtkosten … €/Mon. (1. - 36.
+# Monat (24 + 12)) Anschließend 24,99 €/Mon.“; der Tarifrabatt gilt für die Dauer der
+# Handy-Ratenzahlung. „Anschließend“ liegt hinter den Raten und damit hinter dem
+# Zeitraum der Zahl (`tco_kosten`), geht nicht ein.
+anbieter: 1&1
+vertragsform: ein_vertrag
+ratenmodell: {art: flex, nachraten: &nachraten 12}
+
+knoepfe:
+  speicher:
+    # Produktseite 20.11.: label.variant-chooser__tile aria-label „Speicherauswahl
+    # iPhone 17“ mit input name hw-apple-iphone-17.storage value 256/512.
+    selektor: >-
+      #hwd-configuration-section
+      label.variant-chooser__tile:has(input[name$=".storage"])
+    wert_in: input
+    wert: value
+    gewaehlt: {passt: ":has(input:checked)"}
+  laufzeit:
+    # Reiter der Zahlungsart: button.contract-toggle__contract data-target-model-id
+    # contract-tab-36 / contract-tab-24 / contract-tab-sofort, gewählt aria-expanded.
+    # „Sofort“ ist keine Laufzeit und wird nicht geklickt.
+    selektor: >-
+      .contract-toggle
+      button.contract-toggle__contract:not([data-target-model-id="contract-tab-sofort"])
+    wert: data-target-model-id
+    muster: '^contract-tab-(\d+)$'
+    gewaehlt: {attribut: aria-expanded, wert: "true"}
+  tarif:
+    # Kacheln der Tarifauswahl: je Tarif ein div.content-box mit
+    # input[name=tariff-plan] value „tariff-anf-s-mvl-bundle-anf-s-mvl-oos-hw“. Dieselben
+    # Kacheln stehen dreimal je Tarifbox; sichtbar ist nur die Box ohne d-none.
+    selektor: >-
+      .tariffbox:not(.d-none) .content-box:has(input[name="tariff-plan"])
+    wert_in: 'input[name="tariff-plan"]'
+    wert: value
+    muster: '^(tariff-[a-z0-9-]+?)-bundle-'
+
+weiter:
+  # Knopf der Preisleiste (add-to-cart-button#price-summary-overlay-cta > button, Text
+  # „Weiter zur Tarifauswahl“); data-linkid „sticky_bottom :: button :: Weiter zur
+  # Tarifauswahl“.
+  selektor: "#price-summary-overlay-cta > button"
+  text: Weiter zur Tarifauswahl
+  kacheln: tarif
+
+vorbereitung:
+  # Im gewählten Reiter ist „+ 12 Monate Flex“ vorgewählt (hwdOfferTermDefaultIsFlex);
+  # die Karte stellt es her, statt sich auf die Vorwahl zu verlassen. Erreicht ist der
+  # Zustand erst, wenn auch der Weiter-Knopf dieselbe Wahl trägt: sein Attribut config
+  # (der Warenkorb des Klicks) folgt dem Radio erst nach der Antwort der Preisleiste
+  # (Probe 20.11.: 0,2–0,5 s). Fehlt Flex im Reiter (nicht jedes Gerät hat es), bleibt
+  # Fix stehen, und das Echo der Laufzeit (seite.laufzeit nennt nur „<n>-flex“) macht die
+  # Kombination zum Befund, nie zu einer Fix-Zahl unter dem Namen Flex.
+  - klick: >-
+      .contract-toggle__payment-models:not(.d-none)
+      label.toggle-label:has(input[value$="-flex"])
+    pruefe: '.contract-toggle__payment-models:not(.d-none) input[value$="-flex"]'
+    bis: >-
+      :checked:is(body:has(#price-summary-overlay-cta[config*='-24-flex"'])
+      #contract-tab-24 *, body:has(#price-summary-overlay-cta[config*='-36-flex"'])
+      #contract-tab-36 *)
+    darf_fehlen: true
+
+bildfolge:
+  # Drei Ansichten statt des Kachelstreifens allein (Auftrag 23.11.2026, Befund 0 von 980
+  # vollständig; Probe 23.11.2026, iPhone 17, 1440 px):
+  # (1) Produktseite vor „Weiter zur Tarifauswahl“ (vorab, ein Bild je Start, es gilt für
+  #     alle sieben Kacheln): Überschrift „iPhone 17 mit Vertrag“ bis zu den gewählten
+  #     Speichertasten; (2) dieselbe Seite mit dem Kasten „Wie möchten Sie Ihr Smartphone
+  #     bezahlen?“ (Reiter 36/24 Monate, Zahlungsmodell Fix/Flex mit Geräterate).
+  # (3) Tarifauswahl, je Kachel: der Name der Tarifwelt („1&1 All-Net-Flat“) und die
+  #     Kachel selbst (Datenvolumen, Tarifpreis). Die Kachel trägt keine Markierung und
+  #     wird nie geklickt; das Bild zeigt die Kachel, aus der die Werte gelesen sind
+  #     (`kachel: tariffbox` = Behälter der Kachel). Den Namen mit Größe („… S“) nennt
+  #     die Seite nur in der Preisleiste der vorgewählten Kachel, darum steht er nur im
+  #     Text des Schritts (`text_aus`) und in der Beschriftung des Bogens.
+  geraet_speicher:
+    selektor: >-
+      h1, #hwd-configuration-section
+      label.variant-chooser__tile:has(input[name$=".storage"])
+    vorab: true
+    zeigt_wert: true
+    hoehe: 1000
+  tarif:
+    selektor: .tariffbox__head-name
+    kachel: tariffbox
+    text_aus: tarifname
+    # Die vierte Kachel der zweiten Tarifwelt liegt rund 1010 px unter dem Namen; die
+    # feste Preisleiste liegt am unteren Fensterrand und darf nicht ins Bild ragen.
+    hoehe: 1250
+  laufzeit:
+    selektor: .contract-toggle
+    vorab: true
+    zeigt_wert: true
+    # Die feste Preisleiste (rund 145 px hoch) liegt am unteren Fensterrand und verdeckte
+    # in einem Fenster von 900 px den unteren Teil des Kastens mit Fix- und Flex-Rate
+    # (Probe 24.11.2026); bei 1000 px bleibt sie unter dem Ausschnitt.
+    hoehe: 1000
+
+seite:
+  # Auf der Produktseite vor dem Weiter gelesen (Echo „Seite zeigt“).
+  speicher:
+    selektor: '#hwd-configuration-section input[name$=".storage"]:checked'
+    attribut: value
+  laufzeit:
+    # Der gewählte Radio im sichtbaren Reiter, nur „<n>-flex“ zählt.
+    selektor: >-
+      .contract-toggle__payment-models:not(.d-none) input.toggle-label__radio:checked
+    attribut: value
+    muster: '^(\d+)-flex$'
+
+zusammenfassung:
+  # Die Kachel selbst; dazu die Geräterate der Preisleiste als zweiter Teil der Summe.
+  selektor: >-
+    .tariffbox:not(.d-none) .content-box:has(input[name="tariff-plan"])
+  # Ohne die Beschriftung des Radios („Unlimited“, „Unlimitiertes Datenvolumen.“):
+  # die allgemeine Lesung nähme daraus ein Volumen, das die Antwort nicht nennt
+  # (Lauf 20.11.: Unlimited XL „fehlt in der Antwort, Text unbegrenzt“).
+  ohne:
+    - .tariffbox:not(.d-none) .toggle-label__text
+    - .tariffbox:not(.d-none) .toggle-label__sub-text
+  muster:
+    buendelbetrag:
+      muster: '(\d+,\s*\d{2})\s*€/Monat'
+      summe:
+        - selektor: >-
+            #pso [data-pso-main-monthly-section]
+            > .price-summary-overlay__item:first-child .price-summary-overlay__item-price
+          muster: '(\d+,(?:\d{2}|–))\s*€/Mon'
+    # Dieselbe Rechnung aus dem Text der Preisleiste (aufgeklappt sichtbar: „Ratenzahlung
+    # Hardware: 24 Monate | Gesamtpreis Hardware: 1.392,– €“, zugeklappt im DOM).
+    einmalzahlung:
+      selektor: >-
+        #pso [data-pso-main-monthly-section]
+        > .price-summary-overlay__item:first-child .price-summary-overlay__item-description
+      muster: 'Gesamtpreis Hardware:\s*(\d[\d.]*,(?:\d{2}|–))\s*€'
+      abzug:
+        - selektor: >-
+            #pso [data-pso-main-monthly-section]
+            > .price-summary-overlay__item:first-child .price-summary-overlay__item-description
+          muster: 'Ratenzahlung Hardware:\s*(\d+)\s*Monate'
+        - selektor: >-
+            #pso [data-pso-main-monthly-section]
+            > .price-summary-overlay__item:first-child .price-summary-overlay__item-price
+          muster: '(\d+,(?:\d{2}|–))\s*€/Mon'
+
+antwort:
+  kachel: 'input[name="tariff-plan"]'
+  attribut: data-tariff-price-hint
+  # Nur „Flex“: dieselbe Laufzeitzahl trägt auch „Fix“ (flex: false, keine weiteren
+  # Raten); eine Kachel mit flex ≠ true ist Befund mit Grund.
+  gleich: {flex: true}
+  pfade:
+    buendelbetrag: {pfad: hardwarePricePerMonth, summe: [tariffPricePerMonth]}
+    # Einmalige Gerätezahlung = genannter Gerätegesamtpreis − (Laufzeit + weitere Raten)
+    # × Geräterate (Entscheidung 20.11.2026: Differenz zweier genannter Zahlen; 0 heißt
+    # gemessen null, negativ oder fehlend ist eine Lücke). Der Gesamtpreis steht über alle
+    # Raten (48 × 18 bei 36 + 12). Gesamtpreis und Geräterate als Nachweis.
+    einmalzahlung:
+      pfad: hardwareTotalPrice
+      abzug: [hardwareSelectedTermMonths, hardwarePricePerMonth]
+      nachraten: *nachraten
+    geraetegesamtpreis: hardwareTotalPrice
+    geraeterate: hardwarePricePerMonth
+    tarifname: tariffName
+    # "Anschließend 24,99 €/Mon." der Preisleiste: der Tarifpreis nach den Raten.
+    tarifpreis_danach: tariffDiscount
+  variante:
+    laufzeit: hardwareSelectedTermMonths
+
+kanarie:
+  # aria-label „Speicherauswahl iPhone 17“ (Katalog: „iPhone 17“); ohne Unterschied
+  # der Groß- und Kleinschreibung („Speicherauswahl Xiaomi REDMI Note 17 Pro 5G“,
+  # Katalog „Redmi Note 17 Pro“, Erkundung 21.11.2026).
+  selektor: "#hwd-configuration-section label.variant-chooser__tile"
+  attribut: aria-label
+  enthaelt: "{modell}"
+  # Ein nicht mehr angebotenes Gerät leitet 1&1 (301) auf ein anderes weiter
+  # (Erkundung 21.11.2026: /iphone-16e → /iphone-17e?traceId=…): dort fehlt der
+  # Kanarienwert zu Recht, die Seite ist leer, keine andere Form. Greift nur mit
+  # Umleitung auf einen anderen Pfad, genauem Host und einem Pfad aus einem Glied.
+  ausgelistet_url:
+    host: mobile.1und1.de
+    pfad: '/[a-z0-9-]*/?'

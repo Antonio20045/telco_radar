@@ -1,0 +1,39 @@
+Speicher-Wähler der o2-Produktseiten, je Farbe (Playwright, Kennung TelcoRadar/1.0, 23.11.2026, nichts im Warenkorb)
+
+iphone17: HTTP 200 https://www.o2online.de/e-shop/apple/apple-iphone-17-details?tarif=o2-mobile-m&ratenzahlung=24&zielgruppe=privatkunden
+    Lavendel: 256 GB
+    Nebelblau: 256 GB
+    Salbei: 256 GB
+    schwarz: 256 GB
+    weiss: 256 GB
+iphone17pro: HTTP 200 https://www.o2online.de/e-shop/apple/apple-iphone-17-pro-details?tarif=o2-mobile-m&ratenzahlung=24&zielgruppe=privatkunden
+    Cosmic Orange: 256 GB
+    Tiefblau: 256 GB
+    silber: 256 GB
+iphone17promax: HTTP 200 https://www.o2online.de/e-shop/apple/apple-iphone-17-pro-max-details?tarif=o2-mobile-m&ratenzahlung=24&zielgruppe=privatkunden
+    Cosmic Orange: 256 GB, 512 GB
+iphoneair: HTTP 200 https://www.o2online.de/e-shop/apple/apple-iphone-air-details?tarif=o2-mobile-m&ratenzahlung=24&zielgruppe=privatkunden
+    Himmelblau: 256 GB
+    Space Schwarz: 256 GB
+pixel11: HTTP 200 https://www.o2online.de/e-shop/google/google-pixel-11-details?tarif=o2-mobile-m&ratenzahlung=24&zielgruppe=privatkunden
+    Frost: 256 GB
+    Hibiscus: 256 GB
+    Obsidian: 256 GB
+    Pistachio: 256 GB
+pixel11proxl: HTTP 200 https://www.o2online.de/e-shop/google/google-pixel-11-pro-xl-details?tarif=o2-mobile-m&ratenzahlung=24&zielgruppe=privatkunden
+    Canyon: 256 GB
+    Fog: 256 GB
+    Obsidian: 256 GB
+    Olive: 256 GB
+a37: HTTP 200 https://www.o2online.de/e-shop/samsung/samsung-galaxy-a37-128gb-awesome-charcoal-details?tarif=o2-mobile-on-demand-m&ratenzahlung=24&zielgruppe=privatkunden
+    Awesome Charcoal: 128 GB
+redmi15: HTTP 404 https://www.o2online.de/resources/error/404%20NOT_FOUND.html
+s26ultra: HTTP 200 https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-ultra-details?tarif=o2-mobile-m&ratenzahlung=24&zielgruppe=privatkunden
+    Black: 512 GB, 1 TB
+    Cobalt Violet: 512 GB, 1 TB
+    Sky Blue: 512 GB
+    White: 512 GB
+
+Hinweis zum Galaxy S26 Ultra: der Wähler hängt an der Produktadresse. Modelladresse (…-s26-ultra-details):
+Black und Cobalt Violet 512 GB und 1 TB, Sky Blue und White 512 GB. Die Adresse …-256gb-black-bw-details zeigt
+nur 256 GB (Farbe Black). 256 GB ist also kaufbar, in keiner Farbe der Modelladresse aber als Wähler-Stufe.

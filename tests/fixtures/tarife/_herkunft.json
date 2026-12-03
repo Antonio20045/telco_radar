@@ -1,0 +1,113 @@
+{
+  "zweck": "Messrunde 04.09.2026: rohe, unveraenderte HTTP-Antworten als Beleg je Tarifquelle, abgerufen mit dem Absender TelcoRadar/1.0. sha256_roh gilt fuer den ENTPACKTEN Inhalt. Dieselbe Form wie tests/fixtures/geraete/_herkunft.json.",
+  "eintraege": [
+    {
+      "datei": "1und1_handytarife.html.gz",
+      "url": "https://www.1und1.de/handytarife",
+      "abgerufen_am": "2026-09-04",
+      "http_status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes_roh": 452202,
+      "sha256_roh": "c728eac09cf5851d181950365fbc1367276973d2bfbe7d376128cfcaafb39e2f",
+      "gzip": true,
+      "absender": "TelcoRadar/1.0",
+      "bytes_abgelegt": 55171
+    },
+    {
+      "datei": "o2_handyvertrag_ohne_handy.html.gz",
+      "url": "https://www.o2online.de/tarife/handyvertrag-ohne-handy/",
+      "abgerufen_am": "2026-09-04",
+      "http_status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes_roh": 210306,
+      "sha256_roh": "66a329e8b8b175382281e84406c3239b5a3ae89d2e9adaf427b46aeabac658b2",
+      "gzip": true,
+      "absender": "TelcoRadar/1.0",
+      "bytes_abgelegt": 27457
+    },
+    {
+      "datei": "telekom_shop_tarife_handyvertrag.html.gz",
+      "url": "https://www.telekom.de/shop/tarife/handyvertrag",
+      "abgerufen_am": "2026-09-05",
+      "http_status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes_roh": 2267192,
+      "sha256_roh": "e4353c05950fc4576c6007c8345583d770d701d92aaf49888435ca07f721a99b",
+      "gzip": true,
+      "absender": "TelcoRadar/1.0",
+      "bytes_abgelegt": 500679,
+      "hinweis": "Fuenf Tarifkacheln (XS/S/M/L/XL) servergerendert als React-CSS-Modul-Markup (TariffTileModified_...); window.__INITIAL_STATE__ traegt weiterhin keinen Tarifpreis (tariffv2.plans leer, tariffHtmlSnippet.snippet.data leer) - siehe collect/tarif_telekom_kacheln.py."
+    },
+    {
+      "datei": "1und1_handytarife_ohne_handy.html.gz",
+      "url": "https://www.1und1.de/handytarife-ohne-handy",
+      "abgerufen_am": "2026-09-09",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes_roh": 444227,
+      "sha256_roh": "7ad67019e3b1f55dc134af7b0ecf2dc05cb0301defeb8d15434d57341ba89dba",
+      "gzip": true,
+      "absender": "TelcoRadar/1.0",
+      "bytes_abgelegt": 53000
+    },
+    {
+      "datei": "1und1_details_all_net_flat_s.html.gz",
+      "url": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-s-mvl&chosenNet=1u1&lightbox=true&bk=false",
+      "abgerufen_am": "2026-09-09",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes_roh": 48112,
+      "sha256_roh": "d10f04ac61d5dfd9aaab4a3310de95d3b331d0fb849a49836a326a053994d0ce",
+      "gzip": true,
+      "absender": "TelcoRadar/1.0",
+      "bytes_abgelegt": 11157
+    },
+    {
+      "datei": "bestand_2026-09-04.jsonl",
+      "abgerufen_am": "2026-09-04",
+      "commit": "f546849d",
+      "quelle": "data/state/tarife.jsonl @e37cb297, vollstaendig (44 Zeilen, byte-gleich); zugleich Teilmenge von data/state/tarife.jsonl @040d5510 (Bot-Lauf 2026-09-04), Filter: anbieter != '1&1'",
+      "beleg": "Unveraenderte Kopie von Lauf-State: Fassung 1 (f546849d, 32 Zeilen) byte-gleich mit data/state/tarife.jsonl @4f9dacb3; jetzige Fassung (e37cb297, 44 Zeilen, sha256 f08c4f80...) byte-gleich mit data/state/tarife.jsonl @e37cb297 (Lokallauf Antonio, kein Bot). Alle 44 Zeilen stehen unveraendert in data/state/tarife.jsonl @040d5510 (Bot 'radar: run 2026-09-04', 51 Zeilen); fehlend dort nur die 7 1&1-Zeilen. Aenderung nach Aufnahme = Neukopie des ganzen State, keine Handbearbeitung. Test test_tarif_bezug.py 'Die MESSUNG vom 04.09.2026, als Fixture'. git --follow zeigt Bot-Commits nur ueber die Umbenennungserkennung.",
+      "gzip": false,
+      "bytes_roh": 75922,
+      "sha256_roh": "f08c4f803b058e0f0d567e3ec971db2881af8291ac638c806d82e0c032d4b9ba",
+      "nachgetragen": "Paket 11: Herkunft aus Commit, Inhalt und Testdokumentation belegt, nicht neu abgerufen"
+    },
+    {
+      "datei": "beleg-telekom-lokallauf-2026-09-15.json",
+      "quelle": "outputs/beleg-telekom-lokallauf-2026-09-15.json, Commit 316eb692 (Tageslauf 2026-09-15), byte-gleich kopiert",
+      "abgerufen_am": "2026-09-15",
+      "commit": "316eb692",
+      "gzip": false,
+      "bytes_roh": 3368,
+      "sha256_roh": "20091f3b73c2673a01dc063ee3efd1d9d8a0c220969addca0e3d92824ab4bf05",
+      "nachgetragen": "Paket 11: Laufzeitbeleg als Fixture, damit kein Test outputs/ liest"
+    },
+    {
+      "datei": "congstar_allnet_flat_l_2026-10-26.html",
+      "url": "https://www.congstar.de/handytarife/allnet-flat-tarife/allnet-flat-l/",
+      "abgerufen_am": "2026-10-26",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes_roh": 4011,
+      "sha256_roh": "1b1c0fd61f008476cac333bf02eb6ab2ca7bd1734602e9dc02365abe46194ffa",
+      "gzip": false,
+      "absender": "TelcoRadar/1.0",
+      "bytes_abgelegt": 4011,
+      "notiz": "Ausschnitt: title, h1, h2 und die Laufzeitauswahl (kleinster Knoten mit beiden Knoepfen) der rohen Antwort"
+    },
+    {
+      "datei": "telekom_kacheln_2026-10-26.html",
+      "url": "https://www.telekom.de/shop/tarife/handyvertrag",
+      "abgerufen_am": "2026-10-26",
+      "http_status": 200,
+      "content_type": "text/html",
+      "bytes_roh": 16345,
+      "sha256_roh": "eeb5187bd09c15eb7f1c9c4fbf96f000945a4a9701a75716f76e6d6401968aad",
+      "gzip": false,
+      "absender": "TelcoRadar/1.0",
+      "bytes_abgelegt": 16345,
+      "notiz": "Ausschnitt: die fuenf Tarifkacheln aus dem im Browser gerenderten DOM"
+    }
+  ]
+}

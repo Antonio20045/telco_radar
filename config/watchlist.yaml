@@ -1,0 +1,1062 @@
+# =============================================================================
+# TELCO RADAR - Watchlist  (gepflegte Wahrheitsquelle, siehe Hinweis unten)
+# =============================================================================
+# Each operator has ONE primary source on its OWN official domain.
+# Source types: rss | json_api | newsroom (static HTML) |
+#   newsroom_js (headless/Playwright) | official (verified reference, not
+#   crawled, carries a 'plan' explaining why + how to enable crawling).
+# Third-party trade press lives separately in news_sources.yaml.
+#
+# DIESE DATEI IST DIE WAHRHEITSQUELLE - hier wird direkt editiert.
+# scripts/build_sources.py hat sie urspruenglich erzeugt, kann aber die seither
+# ergaenzten Felder (item_selector, link_template, timeout_seconds,
+# allow_short_titles) gar nicht abbilden. Ein erneuter Lauf wuerde die
+# Reparaturen mehrerer Sessions loeschen; das Skript sperrt sich deshalb selbst.
+# =============================================================================
+
+regions:
+  europe:
+    name: Europa
+    operators:
+    - name: Vodafone Group
+      country: GB
+      website: vodafone.com
+      aliases:
+      - Vodafone
+      sources:
+      - type: json_api
+        url: https://www.vodafone.com/tools/urlproxy/advurlproxy.aspx?settingname=news-feed&categories=*&tags=*
+    - name: Vodafone Deutschland
+      country: DE
+      website: vodafone.de
+      sources:
+      # Der Newsroom rendert die Kacheln clientseitig; der Render lieferte pro
+      # Lauf ein Mediathek-Album und "Zu den Ansprechpartnern". Der Newsroom
+      # hat einen RSS-Feed, der nirgends verlinkt ist.
+      - type: rss
+        url: https://newsroom.vodafone.de/rss
+    # Vodafones britische Landesgesellschaft. Nach dem Zusammenschluss mit
+    # Three UK der groesste Mobilfunkanbieter Grossbritanniens - und ein
+    # eigener Absender: das News Centre meldet Endkundenangebote und
+    # Netzausbau, die in der Konzernmitteilung von vodafone.com nie auftauchen.
+    - name: Vodafone UK
+      country: GB
+      website: vodafone.co.uk
+      aliases:
+      - Vodafone UK
+      - VodafoneThree
+      sources:
+      - type: rss
+        url: https://www.vodafone.co.uk/newscentre/feed/
+    # Britisches Gemeinschaftsunternehmen von Telefónica und Liberty Global -
+    # in der Watchlist stehen bisher nur die beiden Muttergesellschaften. Der
+    # eigene Newsroom fuehrt die O2- und Virgin-Media-Angebote, um die es im
+    # britischen Wettbewerb tatsaechlich geht.
+    - name: Virgin Media O2
+      country: GB
+      website: o2.co.uk
+      aliases:
+      # Bewusst OHNE das blosse "Virgin Media": das ist bereits ein Alias von
+      # Liberty Global, und das Fachpresse-Tagging nimmt bei gleicher Laenge
+      # den zuerst eingetragenen Betreiber. Der volle Name "Virgin Media O2"
+      # gewinnt ohnehin, weil laengere Begriffe zuerst geprueft werden.
+      - VMO2
+      sources:
+      - type: rss
+        url: https://news.o2.co.uk/feed/
+    - name: Deutsche Telekom
+      country: DE
+      website: telekom.com
+      aliases:
+      - Telekom
+      - T-Systems
+      - T-Mobile
+      - Magenta
+      sources:
+      - type: newsroom
+        url: https://www.telekom.com/de/medien/medieninformationen
+        item_selector: div.content-wrapper
+      # Investor-Relations-Feed. Er publiziert selten (5 Meldungen im Abruf,
+      # neueste vom 13.05.2026) und liegt damit ausserhalb des Frischefensters -
+      # aber genau das ist der im Auftrag vorgesehene Ausnahmefall: hier stehen
+      # Konzernzahlen und Grossvorhaben ("Rheinmetall and Telekom Plan to
+      # Develop a Drone Defense Shield"), die in den taeglichen
+      # Medieninformationen untergehen oder gar nicht erscheinen.
+      - type: rss
+        url: https://www.telekom.com/service/rss/427676/feed.rss
+    - name: O2 Telefónica Deutschland
+      country: DE
+      website: telefonica.de
+      aliases:
+      - O2 Telefonica
+      - Telefónica Deutschland
+      - O2
+      sources:
+      # Dritter Kanal, 05.08.2026: ein anderes Feed-System (group_id statt
+      # category_id) mit den regionalen NETZAUSBAU-Meldungen, die in den
+      # beiden Konzern-Feeds nicht vorkommen ("Besseres Netz fuer die
+      # Suedheide | Telefonica Deutschland bringt 5G nach Weyhausen"). Die
+      # Inhaltspruefung gegen die bestehenden Feeds hat keine Ueberschneidung
+      # gefunden. Relevant, weil O2 Deutschland in der Trefferquote bisher
+      # 201 gesammelte und 0 bewertete Meldungen hat - der Betreiber war da,
+      # seine konkreten Marktschritte nicht.
+      - type: rss
+        url: https://www.telefonica.de/o2/rss/news?group_id=62;pubdate=1
+        herkunft: Breitensuche (Kandidatenpfad)
+        abgenommen: '2026-08-05'
+      # category_id=11 ist "Products & Services" - eine schmale Rubrik mit rund
+      # vier Beitraegen im Jahr; die Quelle sah deshalb seit Mai tot aus. Der
+      # lebende Presse-Feed ist category_id=10 ("Company"). Beide zusammen
+      # ergeben Konzern- UND Produktmeldungen; das Reihum-Verfahren verteilt
+      # pro Betreiber, zwei Feeds verschaffen also keinen Volumenvorteil.
+      - type: rss
+        url: https://www.telefonica.de/o2/rss/news?category_id=10;pubdate=1
+      - type: rss
+        url: https://www.telefonica.de/o2/rss/news?category_id=11;pubdate=1
+    - name: Telefónica
+      country: ES
+      website: telefonica.com
+      aliases:
+      - Movistar
+      - Vivo
+      sources:
+      - type: rss
+        url: https://www.telefonica.com/en/feed/
+    - name: Orange
+      country: FR
+      website: orange.com
+      aliases:
+      - Orange Group
+      sources:
+      - type: newsroom
+        url: https://www.orange.com/en/newsroom
+    - name: BT Group
+      country: GB
+      website: bt.com
+      aliases:
+      - BT
+      - EE
+      sources:
+      - type: rss
+        url: https://newsroom.bt.com/feed/en
+    - name: Swisscom
+      country: CH
+      website: swisscom.ch
+      # sources entfernt 27.08.2026: 5 neue Meldungen, 0 bewertet ueber 23
+      # Laeufe (scripts/quellen_trefferquote.py); Wiederaufnahme moeglich.
+    - name: Telia
+      country: SE
+      website: teliacompany.com
+      aliases:
+      - Telia Company
+      sources:
+      # teliacompany.com/en/newsroom ist eine React-SPA (3,9-kB-Shell), der
+      # Render zog Evergreen-Policyseiten ("Anti bribery and corruption").
+      # Cision ist Telias offizieller Verbreitungsweg - wie bei Millicom eine
+      # bewusste Ausnahme vom Grundsatz "eigene Domain".
+      - type: newsroom
+        url: https://news.cision.com/telia-company
+        item_selector: .card-item
+    - name: KPN
+      country: NL
+      website: kpn.com
+      sources:
+      - type: rss
+        url: https://www.overons.kpn/nieuws/feed/en
+    - name: Proximus
+      country: BE
+      website: proximus.com
+      sources:
+      - type: newsroom
+        url: https://www.proximus.com/news.html
+    - name: TIM
+      country: IT
+      website: gruppotim.it
+      aliases:
+      - Telecom Italia
+      - Gruppo TIM
+      sources:
+      - type: official
+        url: https://www.gruppotim.it/en/press-archive.html
+        plan: 'Erneut mit echtem Internetzugang und vollem Playwright-Render (45s, networkidle,
+          Cookie-Consent-Klick, Scroll-Trigger) geprueft: identisches DOM zur statischen
+          curl-Antwort (316541 Zeichen, nur 30 Nav-Links, 0 Presse-Links). 0 XHR/fetch/JSON-Responses
+          waehrend des gesamten Renders - die Seite laedt nur ein reCAPTCHA-Script, nie einen
+          Daten-Call. 46 Feed-Kandidaten von rescue_sources.py probiert, keiner funktioniert;
+          robots.txt-Alternative /en/press/press-releases.html redirectet zurueck auf dieselbe
+          leere Seite; /en/sitemap.xml und /it.sitemap.xml beide 404. Kein Bot-Block (curl bekommt
+          200), die Seite ist einfach clientseitig kaputt/leer. Bis auf Weiteres kein Ansatz
+          gefunden; Referenz + Fachpresse.'
+    - name: Liberty Global
+      country: GB
+      website: libertyglobal.com
+      aliases:
+      - Virgin Media
+      - Sunrise
+      sources:
+      - type: rss
+        url: https://www.libertyglobal.com/feed/
+    - name: VEON
+      country: NL
+      website: veon.com
+      aliases:
+      - Jazz
+      - Kyivstar
+      - Beeline
+      sources:
+      - type: newsroom
+        url: https://www.veon.com/newsroom
+    - name: Telenor
+      country: 'NO'
+      website: telenor.com
+      sources:
+      - type: newsroom
+        url: https://www.telenor.com/media/newsroom/
+        item_selector: a.link-wrap
+    - name: Turkcell
+      country: TR
+      website: turkcell.com.tr
+      sources:
+      - type: rss
+        url: https://medya.turkcell.com.tr/bulletins/feed/
+    - name: Iliad
+      country: FR
+      website: iliad.fr
+      aliases:
+      - Free Mobile
+      - Free
+      sources:
+      - type: json_api
+        url: https://api.scw.iliad.fr/iliad-cms/news-items/deep-find?language=en&year=all&tag=all
+        link_template: 'https://www.iliad.fr/en/actualites/article/{url}'
+    - name: 1&1
+      country: DE
+      website: united-internet.de
+      aliases:
+      - 1und1
+      - United Internet
+      - Drillisch
+      sources:
+      - type: rss
+        url: https://unternehmen.1und1.de/presse/feed
+    - name: Bouygues Telecom
+      country: FR
+      website: bouyguestelecom.fr
+      aliases:
+      - Bouygues
+      sources:
+      - type: newsroom
+        url: https://www.corporate.bouyguestelecom.fr/presse-et-actualites/
+    - name: A1 Telekom Austria
+      country: AT
+      website: a1.group
+      aliases:
+      - A1 Group
+      - Telekom Austria
+      sources:
+      - type: newsroom_js
+        url: https://newsroom.a1.net/
+    - name: Tele2
+      country: SE
+      website: tele2.com
+      sources:
+      # Ohne Selektor nahm der Parser den kompletten Kartentext (Label + Datum
+      # + Teaser, oft ueber 300 Zeichen) als Titel und verwarf die Karte dann
+      # wegen Ueberlaenge - es kamen 2 statt 5 Meldungen an.
+      - type: newsroom
+        url: https://www.tele2.com/media/press-releases
+        item_selector: a.item
+    - name: Elisa
+      country: FI
+      website: elisa.com
+      sources:
+      # Das JS-Widget auf der Seite hat maxResults:4 fest verdrahtet, deshalb
+      # kamen pro Lauf nur 4 Karten an. Dies ist der Endpunkt dahinter.
+      # WICHTIG: nur der Tag "press" - "national-press" schleppt Meldungen
+      # FREMDER Firmen ein (daher "TenForce recognized for..." im Seen-Store).
+      - type: json_api
+        url: https://cms-rest-api-public.csf.elisa.fi/public/bulletins?tags=corporate.elisa.com:press&maxResults=30
+        link_template: https://elisa.com/corporate/news-room/press-releases/press-release/{id}/
+    - name: Three UK
+      country: GB
+      website: three.co.uk
+      aliases:
+      - CK Hutchison
+      - Hutchison 3
+      sources:
+      # /press-release-browser/ endet statisch bei 28.05.2026; die Startseite
+      # desselben Newsrooms hat die aktuellen Karten. Headless ist unnoetig.
+      - type: newsroom
+        url: https://www.threemediacentre.co.uk/
+        item_selector: a.card
+    - name: Cosmote
+      country: GR
+      website: cosmote.gr
+      aliases:
+      - OTE Group
+      - OTE
+      sources:
+      - type: official
+        url: https://www.cosmote.gr/otegroupcompanysite/en/media/press-releases
+        plan: 'Echter Imperva-Incapsula-Bot-Wall, kein Timing-/Consent-Problem: selbst reiner curl
+          mit Browser-UA bekommt HTTP 200, aber der Body ist nur das
+          _Incapsula_Resource-Challenge-Script (585 Byte, 0 <a>-Tags); mit Googlebot-UA sogar HTTP 404.
+          Playwright mit Cookie-Consent-Klick + 8s Wartezeit liefert dasselbe Ergebnis
+          (visid_incap_*/x-iinfo-Cookies vorhanden, Titel "404 Not Found"). JS wird nie ausgefuehrt,
+          das ist eine serverseitige WAF-Entscheidung, kein Render-Problem. Nur mit
+          Residential-Proxy oder expliziter Incapsula-Allowlist loesbar; bis dahin Referenz.'
+    # Schwedische Landesgesellschaft von Telia, 05.08.2026. Der Konzern-Feed
+    # (news.cision.com/telia-company) meldet Konzernthemen; dieser
+    # Presseserver meldet das schwedische Endkundengeschaeft - Tarife,
+    # Netzausbau, lokale Partnerschaften.
+    - name: Telia Sverige
+      country: SE
+      website: telia.se
+      aliases:
+      - Telia Sverige
+      sources:
+      # Frische-Ausnahme belegt: neueste Meldung im Abruf 20.07.2026.
+      # press.telia.se ist Telias eigener Presseserver, keine Fremddomain.
+      - type: rss
+        url: https://press.telia.se/rss/current_news/55401
+        herkunft: Firmenliste (Breitensuche)
+        abgenommen: '2026-08-05'
+    # Rumaenien war bisher gar nicht abgedeckt. Orange Romania ist dort
+    # Marktfuehrer; der Feed lieferte 40 Meldungen im Abruf.
+    - name: Orange Romania
+      country: RO
+      website: orange.ro
+      aliases:
+      - Orange Romania
+      sources:
+      # Frische-Ausnahme belegt: die Landesgesellschaft publiziert schubweise,
+      # neueste Meldung im Abruf 02.07.2026.
+      - type: rss
+        url: https://www.orange.ro/index.xml
+        herkunft: Firmenliste (Breitensuche)
+        abgenommen: '2026-08-05'
+  north_america:
+    name: Nordamerika
+    operators:
+    - name: Verizon
+      country: US
+      website: verizon.com
+      sources:
+      # /about/news lieferte Eltern-Ratgeber ("A busy parent guide to students
+      # using AI") und Nav-Links. Die newsroom-eigene JSON-API filtert auf
+      # type=press_release. Der apikey ist der oeffentliche Client-Key aus der
+      # Seite selbst, kein Geheimnis von uns - faellt er weg, schlaegt nur
+      # diese eine Quelle fehl.
+      - type: json_api
+        url: https://www.verizon.com/about/nextgen/api/articles?limit=25&type=press_release
+        headers:
+          apikey: QOQZl9rcsiV1w70xBD635aDfwSyqubQcl5b2fs2jUEPGkaDA
+        exclude_url_pattern: /about/news/es/
+    - name: AT&T
+      country: US
+      website: att.com
+      aliases:
+      - ATT
+      sources:
+      # about.att.com ist vollstaendig hinter Akamai (403 mit Browser- UND
+      # Bot-UA, auch fuer einzelne Story-URLs). Die IR-Meldungsliste auf der
+      # Schwester-Subdomain ist frei zugaenglich und verlinkt genau die
+      # about.att.com-Meldungen, an die wir sonst nicht herankommen.
+      - type: newsroom
+        url: https://investors.att.com/news-and-events/news-releases
+        item_selector: tr[class*=yr-]
+    - name: T-Mobile US
+      country: US
+      website: t-mobile.com
+      aliases:
+      - T-Mobile
+      - Metro
+      sources:
+      - type: newsroom
+        url: https://www.t-mobile.com/news
+      # Investor-Relations-Feed auf T-Mobiles Q4-Plattform. Andere Meldungen
+      # als der Endkunden-Newsroom: Quartalszahlen, Kundenwachstum,
+      # Netzinvestitionen - und teilweise frueher ("T-Mobile Delivers
+      # Continued Strong Account Growth ...").
+      - type: rss
+        url: https://investor.t-mobile.com/rss/pressrelease.aspx?T=1
+    - name: Comcast
+      country: US
+      website: comcast.com
+      aliases:
+      - Xfinity Mobile
+      - Xfinity
+      sources:
+      # corporate.comcast.com/rss ist zu zwei Dritteln hyperlokales Marketing
+      # ("Now Available in <Ort>"); der IR-Feed hat die Konzernmeldungen.
+      - type: rss
+        url: https://www.cmcsa.com/rss/news-releases.xml
+    - name: Charter Communications
+      country: US
+      website: charter.com
+      aliases:
+      - Spectrum Mobile
+      - Spectrum
+      sources:
+      - type: json_api
+        url: https://corporate.charter.com/page-data/sq/d/2336972469.json
+      # Investor-Relations-Feed. Publiziert etwa monatlich (neueste Meldung im
+      # Abruf vom 24.07.2026, also knapp ausserhalb des 8-Tage-Fensters) und
+      # traegt die Finanz- und Strukturmeldungen - Quartalszahlen,
+      # Anleihetausch -, die der Gatsby-Newsroom nicht fuehrt.
+      - type: rss
+        url: https://ir.charter.com/rss/news-releases.xml
+      # Investor Relations, 05.08.2026. Quartalsgetaktet, deshalb mit
+      # belegter Frische-Ausnahme; neueste Meldung im Abruf 24.07.2026.
+      - type: rss
+        url: https://ir.charter.com/rss.xml
+        herkunft: Firmenliste (Breitensuche)
+        abgenommen: '2026-08-05'
+    - name: DISH Wireless
+      country: US
+      website: dish.com
+      aliases:
+      - Boost Mobile
+      - EchoStar
+      sources:
+      # Der DISH-Brand-Feed ist technisch in Ordnung, seine juengste Meldung
+      # aber vom 05.05.2026: nach der Uebernahme publiziert der Konzern unter
+      # EchoStar.
+      - type: rss
+        url: https://ir.echostar.com/rss/news-releases.xml
+    - name: UScellular
+      country: US
+      website: uscellular.com
+      aliases:
+      - U.S. Cellular
+      sources:
+      - type: official
+        url: https://investors.uscellular.com/news/default.aspx
+        plan: 'Kein Crawling-Problem, sondern ein Fakt: T-Mobile hat die UScellular-Mobilfunksparte
+          uebernommen (Deal abgeschlossen 2025). investors.uscellular.com liefert per curl
+          Cloudflare-403; mit Playwright wird die Challenge zwar bestanden, aber die Seite leitet
+          clientseitig komplett auf investor.t-mobile.com weiter - es gibt keinen eigenstaendigen
+          UScellular-Newsroom mehr. Vodafone-relevante Meldungen zu diesem Konzern laufen inzwischen
+          ueber den (reparierten) T-Mobile-US-Eintrag. Referenz, kein technisches Fix noetig.'
+    - name: Bell Canada
+      country: CA
+      website: bce.ca
+      aliases:
+      - Bell
+      - BCE
+      sources:
+      # bce.ca liefert nur Next.js-RSC-Flight-Chunks, im DOM stehen bloss
+      # Navigations- und IR-Links (daher "Media contacts"/"Media library" im
+      # Seen-Store). Newswire ist BCEs offizieller Verbreitungsweg - wie bei
+      # Millicom und Telia eine bewusste Ausnahme vom Grundsatz eigene Domain.
+      - type: newsroom
+        url: https://www.newswire.ca/news/bce-inc./
+        item_selector: .newsCards
+    - name: Rogers
+      country: CA
+      website: rogers.com
+      sources:
+      - type: rss
+        url: https://about.rogers.com/feed
+    - name: Telus
+      country: CA
+      website: telus.com
+      sources:
+      - type: newsroom_js
+        url: https://www.telus.com/en/about/newsroom
+      # VERWORFEN, nicht vergessen: https://www.newswire.ca/news/telus-communications-inc/
+      # bestand den Abnahme-Check im Einzelabruf mit 23 von 23 datierten
+      # Meldungen - im Gesamtlauf und bei zwei Wiederholungen lieferte
+      # dieselbe URL dann 30 Meldungen mit NULL Datum. newswire.ca liefert das
+      # Kartenlayout offenbar wechselnd mit und ohne Zeitstempel aus. Eine
+      # undatierte Meldung sortiert ans Ende und wird faktisch nie gelesen,
+      # also ist eine Quelle, die das bei jedem zweiten Abruf tut, unbrauchbar.
+      # Dasselbe betrifft die bestehende Bell-Canada-Quelle (siehe dort).
+  latin_america:
+    name: Lateinamerika
+    operators:
+    - name: América Móvil
+      country: MX
+      website: americamovil.com
+      aliases:
+      - America Movil
+      - Claro
+      sources:
+      - type: rss
+        url: https://www.americamovil.com/rss/pressrelease.aspx?LanguageId=1
+    - name: Millicom
+      country: LU
+      website: millicom.com
+      aliases:
+      - Tigo
+      sources:
+      # millicom.com ist eine Angular-SPA ohne auffindbaren Datenendpunkt (jeder
+      # Pfad liefert dieselbe 5-kB-Shell). mfn.se ist Millicoms offizieller
+      # Verbreitungsweg fuer Boersen-/Pressemitteilungen - eigene Domain war
+      # nicht erreichbar, dieser Feed ist es.
+      - type: rss
+        url: https://mfn.se/all/a/millicom.rss
+    - name: TIM Brasil
+      country: BR
+      website: tim.com.br
+      aliases:
+      - TIM Brazil
+      sources:
+      # ohne Selektor kamen Asset-Namen statt Meldungen ("Tapume Full -Tim-Fun-")
+      - type: newsroom
+        url: https://www.tim.com.br/sobre-a-tim/sala-de-imprensa
+        item_selector: div.artigo-sem-imagem
+    - name: Entel
+      country: CL
+      website: entel.cl
+      sources:
+      - type: newsroom
+        url: https://informacioncorporativa.entel.cl/comunicados-de-prensa
+    - name: Oi
+      country: BR
+      website: oi.com.br
+      sources:
+      # Geprueft 01.08.2026: die statische Seite enthaelt nur Meldungen bis
+      # 01/2025, aktuellere werden per JS nachgeladen. Kein Feed (/feed, /rss
+      # -> 404), ri.oi.com.br/rss liefert 1,2 kB ohne Eintraege, die
+      # IR-Mitteilungsseite ist 404. Oi ist in Restrukturierung und publiziert
+      # kaum noch - die Quelle bleibt, liefert aber realistisch wenig.
+      - type: newsroom
+        url: https://www.oi.com.br/sala-de-imprensa/
+        item_selector: .news__item
+    - name: Telecom Argentina
+      country: AR
+      website: telecom.com.ar
+      aliases:
+      - Personal
+      sources:
+      - type: newsroom_js
+        url: https://institucional.telecom.com.ar/prensa/noticias
+        item_selector: article.lastest-news-card
+    - name: WOM
+      country: CL
+      website: wom.cl
+      sources:
+      - type: json_api
+        url: https://sobrenosotros.wom.cl/wp-json/wp/v2/posts?categories=1&per_page=20
+    # Der karibisch-lateinamerikanische Arm von Liberty Global, seit 2018
+    # eigenstaendig boersennotiert - eigene Meldungen, eigene Maerkte
+    # (Puerto Rico, Chile, Panama, Karibik).
+    - name: Liberty Latin America
+      country: PR
+      website: lla.com
+      aliases:
+      - Liberty Latin America
+      - LLA
+      sources:
+      # Frische-Ausnahme belegt: Konzernmeldungen etwa monatlich, neueste im
+      # Abruf 27.07.2026.
+      - type: rss
+        url: https://www.lla.com/rss.xml
+        herkunft: Firmenliste (Breitensuche)
+        abgenommen: '2026-08-05'
+  africa_middle_east:
+    name: Afrika & Naher Osten
+    operators:
+    - name: MTN Group
+      country: ZA
+      website: mtn.com
+      aliases:
+      - MTN
+      # sources entfernt 27.08.2026: 9 neue Meldungen, 0 bewertet ueber 23
+      # Laeufe (scripts/quellen_trefferquote.py); Wiederaufnahme moeglich.
+    - name: Vodacom
+      country: ZA
+      website: vodacom.com
+      sources:
+      - type: newsroom_js
+        url: https://www.vodacom.com/press-releases.php
+    - name: Safaricom
+      country: KE
+      website: safaricom.co.ke
+      aliases:
+      - M-Pesa
+      sources:
+      # Die Landing-Page zeigt nur 3 Meldungen und daneben FAQ-Kacheln;
+      # die Unterseite listet den vollen Bestand.
+      - type: newsroom
+        url: https://www.safaricom.co.ke/media-center-landing/press-releases
+    - name: Airtel Africa
+      country: NG
+      website: airtel.africa
+      # sources entfernt 27.08.2026: 7 neue Meldungen, 0 bewertet ueber 23
+      # Laeufe (scripts/quellen_trefferquote.py); Wiederaufnahme moeglich.
+      # (Beide Kanaele betroffen: die RNS-Boersenmeldungen via Investegate
+      # und der Konzern-Feed airtel.africa/rss.xml.)
+    - name: stc
+      country: SA
+      website: stc.com.sa
+      aliases:
+      - Saudi Telecom
+      sources:
+      - type: json_api
+        url: https://www.stc.com/bin/public/assets?root=/content/dam/stc/content-fragments/press-release&isContentFragment=true&getJCRProps=false
+        link_template: 'https://www.stc.com/en/media-center/press-release/press-release-detail.html?id={id}'
+    - name: e&
+      country: AE
+      website: eand.com
+      aliases:
+      - Etisalat
+      - e& Group
+      sources:
+      - type: newsroom
+        url: https://www.eand.com/en/news/news-overview.html
+      # Boersenpflichtmeldungen an die ADX - anderer Inhalt als die
+      # allgemeine PR: Beteiligungen und Kapitalmassnahmen ("e& Group
+      # completed the sale of its stake in Vodafone Group for a total
+      # consideration of USD 5.95 billion"). exclude_url_pattern wirft die
+      # wiederkehrenden Formularmeldungen zu Vorstandssitzungen heraus, die
+      # sonst als immer gleiche Titelzeile im Bericht stuenden.
+      - type: newsroom
+        url: https://www.eand.com/en/investors/corporate-announcements.html
+        item_selector: .report-block-tile
+        exclude_url_pattern: (?i)board-meeting|board-resolution|board-notification
+        item_selector: .tile-box-tile
+    # Bahrains ehemaliger Monopolist (frueher Batelco), heute Beyon. Neuer
+    # Betreiber, 05.08.2026 - der Golfraum war bisher nur ueber stc, e&, du,
+    # Zain und Ooredoo abgedeckt.
+    - name: Beyon
+      country: BH
+      website: beyon.com
+      aliases:
+      - Batelco
+      - Beyon Group
+      sources:
+      - type: rss
+        url: https://www.beyon.com/feed/
+        herkunft: Firmenliste (Breitensuche)
+        abgenommen: '2026-08-05'
+    - name: Ooredoo
+      country: QA
+      website: ooredoo.com
+      sources:
+      - type: official
+        url: https://www.ooredoo.com/en/media/news_view/
+        plan: '403. Plan: Playwright über Residential-Proxy; bis dahin Referenz.
+          Seit 04.08.2026 praktisch abgeloest durch die Landesgesellschaft
+          Ooredoo Katar (unten) - der Konzern-Newsroom bleibt gesperrt, die
+          Meldungen des Heimatmarkts sind damit aber wieder im Radar.'
+      # Ooredoo Katar, der Heimatmarkt. Der Konzern-Newsroom oben ist seit
+      # Monaten mit 403 gesperrt und war damit ein echter blinder Fleck -
+      # Ooredoo kam in 1611 gesammelten Meldungen nur dreimal vor. Die
+      # katarische Landesgesellschaft betreibt einen offenen WordPress-
+      # Newsroom mit Datum je Eintrag.
+      # Publiziert alle zwei bis vier Wochen; die neueste Meldung im Abruf war
+      # vom 20.07.2026 und lag damit knapp ausserhalb des Frischefensters.
+      - type: newsroom
+        url: https://www.ooredoo.qa/web/en/press-release/
+        item_selector: article.press-post
+    - name: Zain
+      country: KW
+      website: zain.com
+      sources:
+      - type: newsroom_js
+        url: https://www.zain.com/en/media-center
+        item_selector: .PressCard
+    - name: Orange MEA
+      country: EG
+      website: orange.eg
+      aliases:
+      - Orange Egypt
+      - Orange Jordan
+      # sources entfernt 27.08.2026: 9 neue Meldungen, 0 bewertet ueber 23
+      # Laeufe (scripts/quellen_trefferquote.py); Wiederaufnahme moeglich.
+      # (orange.eg selbst blockt den Presse-Pfad per F5-WAF, das war die
+      # Ersatzquelle Orange Jordanien.)
+    - name: du
+      country: AE
+      website: du.ae
+      aliases:
+      - EITC
+      # sources entfernt 27.08.2026: 9 neue Meldungen, 0 bewertet ueber 23
+      # Laeufe (scripts/quellen_trefferquote.py); Wiederaufnahme moeglich.
+    - name: Maroc Telecom
+      country: MA
+      website: iam.ma
+      sources:
+      - type: official
+        url: https://www.iam.ma/groupe/salle-de-presse/communiques-de-presse.aspx
+        plan: '403. Plan: Playwright über Residential-Proxy; bis dahin Referenz.'
+    - name: Turk Telekom
+      country: TR
+      website: turktelekom.com.tr
+      # sources entfernt 27.08.2026: 10 neue Meldungen, 0 bewertet ueber 23
+      # Laeufe (scripts/quellen_trefferquote.py); Wiederaufnahme moeglich.
+    # Marktfuehrer im Senegal und Ankerbeteiligung von Orange in Westafrika -
+    # eine Region, die im Bestand bisher nur ueber MTN und Airtel sichtbar war.
+    - name: Sonatel
+      country: SN
+      website: sonatel.sn
+      aliases:
+      - Sonatel
+      - Orange Senegal
+      sources:
+      # Frische-Ausnahme belegt: publiziert unregelmaessig, neueste Meldung im
+      # Abruf 25.07.2026.
+      - type: rss
+        url: https://sonatel.sn/feed/
+        herkunft: Firmenliste (Breitensuche)
+        abgenommen: '2026-08-05'
+    # Panafrikanischer Glasfaser- und Cloud-Anbieter (frueher Liquid Telecom),
+    # aktiv in ueber 20 Laendern. Kein Endkundenanbieter im Mobilfunk, aber
+    # der Netzbetreiber, ueber dessen Backbone ein grosser Teil des
+    # afrikanischen Verkehrs laeuft - und damit ein Wettbewerber um
+    # Geschaeftskunden.
+    - name: Liquid Intelligent Technologies
+      country: ZA
+      website: liquid.tech
+      aliases:
+      - Liquid Telecom
+      - Liquid Intelligent Technologies
+      # sources entfernt 27.08.2026: 6 neue Meldungen, 0 bewertet ueber 23
+      # Laeufe (scripts/quellen_trefferquote.py); Wiederaufnahme moeglich.
+  asia:
+    name: Asien
+    operators:
+    - name: KDDI
+      country: JP
+      website: kddi.com
+      aliases:
+      - au
+      sources:
+      - type: rss
+        url: https://newsroom.kddi.com/english/news/newsrelease.xml
+      # Investor-Relations-Feed. Publiziert unregelmaessig (neueste Meldung im
+      # Abruf vom 08.07.2026) und liegt damit ausserhalb des Frischefensters -
+      # traegt dafuer Kapitalmassnahmen und Beteiligungen, die im
+      # Produkt-Newsroom nicht vorkommen.
+      - type: rss
+        url: https://newsroom.kddi.com/english/ir-news/rss.xml
+    - name: Bharti Airtel
+      country: IN
+      website: airtel.in
+      aliases:
+      - Airtel India
+      - Airtel
+      sources:
+      - type: newsroom
+        url: https://www.airtel.in/press-release
+    - name: Reliance Jio
+      country: IN
+      website: jio.com
+      aliases:
+      - Jio
+      sources:
+      - type: json_api
+        url: https://www.jio.com/jcms-api/v1-press-release-page
+    - name: Vodafone Idea
+      country: IN
+      website: myvi.in
+      aliases:
+      - Vi India
+      - Vi
+      sources:
+      - type: json_api
+        url: https://www.myvi.in/bin/vodafoneideadigital/newssearchservlet?search=%7B%22q%22%3A%22%2A%22%2C%22newsType%22%3A%22press%22%2C%22newsCategory%22%3A%22%2A%22%2C%22newsCircle%22%3A%22%2A%22%2C%22newsYear%22%3A0%2C%22pageNumber%22%3A1%7D
+    - name: Singtel
+      country: SG
+      website: singtel.com
+      sources:
+      # Der Render zog IR-Kacheln ("Stock Exchange Announcements") und
+      # verklebte Titel. Die Meldungsliste steht als JSON im
+      # datamodel-Attribut des statischen HTML - gleiche Bauart wie Optus.
+      - type: newsroom
+        url: https://www.singtel.com/about-us/media-centre
+    - name: SK Telecom
+      country: KR
+      website: sktelecom.com
+      aliases:
+      - SKT
+      sources:
+      - type: newsroom
+        url: https://www.sktelecom.com/en/press/press.do
+      # Zweite, redaktionell gepflegte Newsroom-Plattform von SK Telecom. Sie
+      # fuehrt die KI- und Rechenzentrumsstrategie ausfuehrlicher als die
+      # Pressemitteilungsliste ("SK Telecom Launches Dedicated AI Data Center
+      # Business Development Company").
+      - type: rss
+        url: https://news.sktelecom.com/en/feed
+        item_selector: a.link
+    - name: KT
+      country: KR
+      website: corp.kt.com
+      aliases:
+      - Korea Telecom
+      sources:
+      - type: json_api
+        url: https://rdi.kt.com/corp/presses/v1.0/channels/KOR/sections/ALL?limit=20&offset=1
+        timeout_seconds: 45
+        link_template: 'https://corp.kt.com/html/promote/news/report_detail.html?datNo={datNo}'
+    # Der Konzern ueber NTT Docomo, 05.08.2026. Bewusst zusaetzlich und nicht
+    # statt: Docomo meldet das japanische Endkundengeschaeft, die Konzern-
+    # mitteilung die globale Seite - Rechenzentren, Seekabel, IOWN und die
+    # Beteiligungen, ueber die NTT in Europa auftritt. Andere Domain, andere
+    # Meldungen; die Inhaltspruefung fand keine Ueberschneidung.
+    - name: NTT Group
+      country: JP
+      website: group.ntt
+      aliases:
+      - NTT Corporation
+      - NTT Data
+      sources:
+      - type: rss
+        url: https://www.group.ntt/en/newsrelease/rss/release.rdf
+        herkunft: Firmenliste (Breitensuche)
+        abgenommen: '2026-08-05'
+    - name: NTT Docomo
+      country: JP
+      website: docomo.ne.jp
+      aliases:
+      - Docomo
+      sources:
+      - type: newsroom
+        url: https://www.docomo.ne.jp/english/info/media_center/pr/
+    - name: SoftBank
+      country: JP
+      website: softbank.jp
+      sources:
+      - type: newsroom_js
+        url: https://www.softbank.jp/en/corp/news/press/
+      # SB News ist SoftBanks englisches Nachrichtenmagazin und - anders als
+      # die JS-gerenderte Presseliste darueber - statisch abrufbar, also
+      # ueberhaupt pruefbar. Inhaltlich naeher an Technik und Strategie
+      # ("SoftBank Corp. Prepares for its First HAPS Flight"), was fuer den
+      # Radar mehr hergibt als die reinen Pflichtmitteilungen.
+      - type: newsroom
+        url: https://www.softbank.jp/en/sbnews/
+    - name: Rakuten Mobile
+      country: JP
+      website: rakuten.co.jp
+      aliases:
+      - Rakuten
+      sources:
+      - type: newsroom
+        url: https://corp.mobile.rakuten.co.jp/english/news/press/
+      # Konzern-Newsroom der Rakuten Group. Rakuten Symphony (Open RAN) und
+      # die KI-Vorhaben laufen dort und nicht unter Rakuten Mobile - fuer den
+      # Radar der interessantere Teil des Konzerns.
+      - type: newsroom
+        url: https://global.rakuten.com/corp/news/press/
+    - name: China Mobile
+      country: CN
+      website: chinamobileltd.com
+      sources:
+      - type: rss
+        url: https://www.irasia.com/cgi-local/news/rss.cgi?id=chinamobile&loc=hk&t=p&title_for_section=yes
+    - name: China Telecom
+      country: CN
+      website: chinatelecom-h.com
+      sources:
+      - type: rss
+        url: https://www.irasia.com/cgi-local/news/rss.cgi?id=chinatelecom&loc=hk&t=p&title_for_section=yes
+    # Chinas dritter Netzbetreiber - bisher gar nicht beobachtet, obwohl
+    # China Mobile und China Telecom seit Langem drinstehen. Gleicher
+    # Verbreitungsweg wie die beiden (irasia, Hongkonger Boersenmeldungen).
+    # Der Feed publiziert selten: neueste Meldung im Abruf vom 26.05.2026,
+    # also ausserhalb des Frischefensters. Dafuer sind es echte Meldungen
+    # ("China Unicom Announces 2025 Annual Results - Free Cash Flow Up by
+    # Nearly 30%") und keine Formularzeilen - die Variante t=a desselben
+    # Dienstes liefert nur "Monthly Return - JUL 26" und wurde verworfen.
+    - name: China Unicom
+      country: CN
+      website: chinaunicom.com.hk
+      aliases:
+      - China Unicom
+      sources:
+      - type: rss
+        url: https://www.irasia.com/cgi-local/news/rss.cgi?id=chinaunicom&loc=hk&t=p&title_for_section=yes
+    - name: Chunghwa Telecom
+      country: TW
+      website: cht.com.tw
+      aliases:
+      - Chunghwa
+      # sources entfernt 27.08.2026: 6 neue Meldungen, 0 bewertet ueber 23
+      # Laeufe (scripts/quellen_trefferquote.py); Wiederaufnahme moeglich.
+    - name: Telkomsel
+      country: ID
+      website: telkomsel.com
+      sources:
+      - type: newsroom
+        url: https://www.telkomsel.com/en/about-us/news
+    - name: AIS
+      country: TH
+      website: ais.co.th
+      aliases:
+      - Advanced Info Service
+      # sources entfernt 27.08.2026: 13 neue Meldungen, 0 bewertet ueber 23
+      # Laeufe (scripts/quellen_trefferquote.py); Wiederaufnahme moeglich.
+      # (Der Newsroom lieferte ohnehin nur undatierte Items - Inhalt schlug
+      # Formalie, aber keine davon war je relevant.)
+    - name: Viettel
+      country: VN
+      website: viettel.com.vn
+      sources:
+      - type: newsroom_js
+        url: https://viettel.com.vn/en/news
+    - name: Globe Telecom
+      country: PH
+      website: globe.com.ph
+      aliases:
+      - Globe
+      sources:
+      - type: newsroom_js
+        url: https://www.globe.com.ph/about-us/newsroom
+        item_selector: .media-card
+    - name: PLDT
+      country: PH
+      website: pldt.com
+      aliases:
+      - Smart Communications
+      # sources entfernt 27.08.2026: 31 neue Meldungen, 0 bewertet ueber 23
+      # Laeufe (scripts/quellen_trefferquote.py); Wiederaufnahme moeglich.
+    - name: Indosat Ooredoo Hutchison
+      country: ID
+      website: ioh.co.id
+      aliases:
+      - Indosat
+      sources:
+      - type: json_api
+        url: https://web-api.ioh.co.id/api/content-hub/public?page=1&limit=20&paginateDisable=false&site=&type=Press%20Release&lang=EN&language=EN
+        link_template: 'https://ioh.co.id/EN/contents?slug={slug}'
+    - name: CelcomDigi
+      country: MY
+      website: celcomdigi.com
+      sources:
+      - type: newsroom
+        url: https://corporate.celcomdigi.com/newsroom
+    - name: Maxis
+      country: MY
+      website: maxis.com.my
+      sources:
+      - type: json_api
+        url: https://www.maxis.com.my/en/about-maxis/newsroom/jcr:content/content/section_container/section_container/container/repository_search_co.newsroom.json?keyword=*:*
+    - name: True Corporation
+      country: TH
+      website: truecorp.co.th
+      aliases:
+      - True Corp
+      sources:
+      - type: rss
+        url: https://www.true.th/blog/en/feed/
+    # Der dritte philippinische Netzbetreiber neben Globe und PLDT, seit 2021
+    # im Markt - der Preisbrecher, an dem sich die beiden anderen abarbeiten.
+    - name: DITO Telecommunity
+      country: PH
+      website: dito.ph
+      aliases:
+      - DITO
+      sources:
+      # Frische-Ausnahme belegt: publiziert monatlich, neueste 01.07.2026.
+      - type: rss
+        url: https://dito.ph/news/rss.xml
+        herkunft: Firmenliste (Breitensuche)
+        abgenommen: '2026-08-05'
+    # Kein Endkundenanbieter, sondern einer der groessten Grosshandels-Carrier
+    # der Welt - Seekabel, IP-Transit, IoT-Konnektivitaet. Bewusst hier und
+    # nicht im Themenfeld: Tata Communications tritt gegenueber Betreibern als
+    # Wettbewerber um Grosskunden auf, nicht nur als Zulieferer.
+    - name: Tata Communications
+      country: IN
+      website: tatacommunications.com
+      aliases:
+      - Tata Communications
+      sources:
+      # Frische-Ausnahme belegt: Meldungen etwa zweiwoechentlich, neueste
+      # 28.07.2026.
+      - type: rss
+        url: https://www.tatacommunications.com/press-release/rss.xml
+        herkunft: Firmenliste (Breitensuche)
+        abgenommen: '2026-08-05'
+    # Japans groesster unabhaengiger Internetanbieter und einer der
+    # groessten MVNOs des Landes - der Gegenpol zu NTT, KDDI und SoftBank.
+    - name: Internet Initiative Japan
+      country: JP
+      website: iij.ad.jp
+      aliases:
+      - IIJ
+      - Internet Initiative Japan
+      sources:
+      - type: rss
+        url: https://www.iij.ad.jp/rss-temp/press/index.xml
+        herkunft: Firmenliste Welle 2
+        abgenommen: '2026-08-05'
+  oceania:
+    name: Ozeanien
+    operators:
+    - name: Telstra
+      country: AU
+      website: telstra.com.au
+      sources:
+      - type: newsroom_js
+        url: https://www.telstra.com.au/exchange
+        item_selector: a.tcom-article-box__link
+    - name: Optus
+      country: AU
+      website: optus.com.au
+      sources:
+      # Akamai blockt Chromium (deshalb die alte newsroom_js-Sperre), aber nicht
+      # curl: das statische HTML enthaelt die Meldungen als JSON im
+      # datamodel-Attribut der AEM-ArticleList. Siehe
+      # _extract_datamodel_articles in collect/newsroom.py.
+      - type: newsroom
+        url: https://www.optus.com.au/about/media-centre/media-releases
+    - name: TPG Telecom
+      country: AU
+      website: tpgtelecom.com.au
+      aliases:
+      - TPG
+      sources:
+      - type: newsroom
+        url: https://www.tpgtelecom.com.au/media_release
+        item_selector: .mediaItem
+    - name: One NZ
+      country: NZ
+      website: one.nz
+      aliases:
+      - One New Zealand
+      - Vodafone NZ
+      sources:
+      - type: rss
+        url: https://media.one.nz/index.rss
+    # Australischer Glasfaser- und Wholesale-Netzbetreiber, bisher nicht
+    # beobachtet. Mit der Uebernahme des TPG-Festnetzes 2026 einer der
+    # groessten Infrastrukturanbieter des Landes - und damit ein Absender,
+    # der ueber Netzausbau berichtet, den sonst niemand meldet.
+    - name: Vocus Group
+      country: AU
+      website: vocus.com.au
+      aliases:
+      - Vocus
+      - Dodo
+      sources:
+      - type: newsroom
+        url: https://www.vocus.com.au/vocus-news
+        item_selector: a.article-card
+    - name: Spark
+      country: NZ
+      website: sparknz.co.nz
+      aliases:
+      - Spark New Zealand
+      sources:
+      - type: newsroom
+        url: https://www.nzx.com/companies/SPK/announcements
+        item_selector: tbody tr
+        allow_short_titles: true
+        label: 'NZX-Boersenmeldungen statt sparknz.co.nz/news (Radware-Bot-Wall unveraendert
+          blockiert; businessgroup.spark.co.nz ist nur eine B2B-Microsite ohne Presseliste)'
+    - name: 2degrees
+      country: NZ
+      website: 2degrees.nz
+      sources:
+      - type: newsroom_js
+        url: https://www.2degrees.nz/media-releases
+      # Statisch gerendertes Archiv derselben Meldungen - anders als die
+      # Kartenansicht darueber ueberhaupt pruefbar, und im Abruf mit 30
+      # datierten Meldungen ergiebiger.
+      - type: newsroom
+        url: https://www.2degrees.nz/media-release-archives

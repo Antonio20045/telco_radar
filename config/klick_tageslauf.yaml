@@ -1,0 +1,399 @@
+# =============================================================================
+# TELCO RADAR - Klick-Tageslauf (Datenkonzept Geräteradar §8 „Betrieb“)
+# =============================================================================
+# Je Anbieter die Produktseiten, die `scripts/klick_tageslauf.py` täglich mit der
+# Klick-Karte config/klickkarten/<schluessel>.yaml durchklickt (Matrix-Job je
+# Anbieter im eigenen Workflow klick.yml; Ergebnisse in data/state/klick/).
+# Format und Prüfung wie config/klick_erkundung.yaml (`klickziele.lade_ziele`),
+# aber ohne Grenze der Seitenzahl; `weiter` gibt es hier nicht.
+#
+# o2 STEHT SEIT 21.11.2026 NICHT MEHR HIER: o2 misst nur der Adapter (`o2_katalog`,
+# alle Geräte, Speicher, Laufzeiten und Tarife per HTTP). Der Klick-Lauf las am
+# 21.11.2026 in 24.700 s Jobzeit 523 Kombinationen, davon keine, die der Adapter nicht
+# hat oder anders nennt, ausgenommen eine erneuerte Seite, die er als Neuware las
+# (docs/geraete/ist-zustand-preise.md). Die letzten o2-Einträge liegen als Fixture in
+# tests/fixtures/klickliste/o2_tageslauf_20261121.yaml; die Karten o2 und o2-tarife
+# bleiben für die Erkundung (config/klick_erkundung.yaml).
+#
+# congstar STEHT SEIT 21.11.2026 EBENFALLS NICHT MEHR HIER: congstar misst nur der
+# Adapter (`congstar_next`, die ganze Tarifmatrix je Produktseite per HTTP, 920 Sätze
+# in rund 90 s). Der Klick-Lauf las am 21.11.2026 in 2150 s 712 Kombinationen, jede mit
+# Adapter-Gegenstück und denselben Werten (docs/geraete/ist-zustand-preise.md). Der
+# letzte Eintrag liegt als Fixture in tests/fixtures/klickliste/congstar_tageslauf_20261121.yaml;
+# die Karte congstar bleibt für die Erkundung.
+#
+# DIE ADRESSEN SIND NICHT ZUSAMMENGESETZT. Jede steht wörtlich als `quelle_url`
+# im Bestand des Geräteradars (Stand 07.10.2026): Telekom aus
+# data/state/geraete_tco.json (eine `tariffId` je Tarif), 1&1 (und bis 21.11.2026 congstar) aus
+# data/state/geraete_db.json, dazu
+# die Seiten der Klick-Erkundung. Telekom zeigt je Seite nur einen Tarif
+# (Karte: der Tarif kommt aus der Startadresse); jede Tarifstufe ist darum eine
+# eigene Seite. Telekom steht seit 20.11.2026 nicht mehr von Hand hier
+# (`seiten_aus_uebersicht`): jede Seite ist der Produktlink einer Kachel der
+# Übersichten, wörtlich.
+#
+# Neue Modelle: was hier fehlt, leitet `klickliste_auto` aus Katalog (auch den
+# Auto-Einträgen) und Bestand ab: je Anbieter ein Ziel `<Schlüssel>-auto` (Telefone von
+# Apple, Samsung Galaxy S, Google Pixel) mit höchstens 8 Plätzen (Gerät × Speicherstufe).
+# Ein Platz ist eine Seite, bei Telekom aber eine je MagentaMobil-Tarif (die Seite zeigt
+# nur den Tarif ihrer Startadresse), also bis zu 5; acht Plätze wären 40 Seiten. Eine
+# Telekom-Seite braucht bis zu 330 s, ein Job rund 10.258 s: das passt nicht immer ganz,
+# darum gibt es keine Seitengrenze in der Liste. Die Rotation (unten) trägt das Budget,
+# jede Seite kommt höchstens alle 2 Tage dran. Ein Platz fällt nie aus der Liste, weil
+# er nicht gelesen wurde: auch ein veraltetes Bündel liefert seine Adresse. Hier nichts
+# eintragen. Für einen Anbieter mit `seiten_aus_uebersicht` leitet `klickliste_auto`
+# nichts ab, solange die Kacheln Seiten liefern.
+#
+# Rotation: nie gelesene Seiten zuerst, dann die am längsten nicht gelesenen
+# (data/state/klick/klick_stand.json). Reicht das Zeitbudget nicht für alle Seiten
+# eines Tages, liest der nächste Tag die übrigen; jede Seite soll jeden Tag
+# gelesen sein (`ueberfaellig` nach einem Tag ohne Lesung, in der Ergebnisdatei).
+#
+# Aufteilen (Antonio 11.10.2026: alle Geräte jeden Tag): ein 180-min-Job liest rund
+# 20 Telekom- oder Vodafone-Seiten (Telekom ~500 s je Seite, Vodafone 5–9 min). Ein
+# großer Anbieter steht darum in mehreren Einträgen mit eigenen Seiten, gleichem
+# `name` und `karte: <schluessel>` des ersten Eintrags; jeder Eintrag ist ein
+# eigener Matrix-Job, der Lesestand gilt je `name`. Übersichten nur im ersten, außer
+# den 1&1-Tarifdetail-Seiten (Anschlusspreis): die liest jeder 1&1-Eintrag selbst.
+#
+# `seitenabstand_sekunden` (Vorgabe 0): Pause zwischen zwei Seiten eines Anbieters,
+# ruhiges Tempo als Normalfall, keine Anpassung an eine Sperre (Pitch 1, 08.10.2026).
+#
+# `uebersichten` (Telekom): Smartphone-Übersicht je Tarif, wörtlich ein Einstieg
+# aus config/geraete_quellen.yaml; gelesen vor den Produktseiten, im selben Zeitbudget
+# (`klickuebersicht`), samt Folgeseiten über ihren gelesenen Folgelink. Alle fünf
+# MagentaMobil-Tarife, M zuerst (Pitch 4, Schnitt 3). 1&1: Tarifdetail-Seiten mit
+# dem Anschlusspreis je Tarif, eigene Lesart (`klickuebersicht.LESARTEN`).
+#
+# Vodafone: die Produktseite wählt den Tarif nicht; die Karte klickt „Zur
+# Tarifauswahl“ und dort jeden Tarif (`weiter.klicken: tarif`, seit 242d23c3).
+# Lücke `tarif_unbekannt` bleibt nur, wenn die Tarifauswahl keinen Tarif liefert.
+
+anbieter:
+  - schluessel: vodafone
+    name: Vodafone
+    seiten:
+      - geraet: apple-iphone-17-pro
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/iphone-17-pro.html
+      - geraet: samsung-galaxy-s26
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/samsung-galaxy-s26.html
+      # Alle übrigen Vodafone-Geräte (11.10.2026, nach „wie ein Browser laden“: 9 min für
+      # 45 Kombinationen), Adresse wörtlich `quelle_url` in data/state/geraete_tco.json,
+      # kleinster Speicher; die Karte klickt die übrigen Speicher selbst.
+      - geraet: apple-iphone-15
+        speicher_gb: 128
+        url: https://www.vodafone.de/privat/handys/iphone-15.html
+      - geraet: apple-iphone-16
+        speicher_gb: 128
+        url: https://www.vodafone.de/privat/handys/iphone-16.html
+      - geraet: apple-iphone-16-plus
+        speicher_gb: 128
+        url: https://www.vodafone.de/privat/handys/iphone-16-plus.html
+      - geraet: apple-iphone-16e
+        speicher_gb: 128
+        url: https://www.vodafone.de/privat/handys/iphone-16e.html
+      - geraet: apple-iphone-17
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/iphone-17.html
+      - geraet: apple-iphone-17-pro-max
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/iphone-17-pro-max.html
+      - geraet: apple-iphone-17e
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/iphone-17e.html
+      - geraet: apple-iphone-18-pro
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/iphone-18-pro.html
+      - geraet: apple-iphone-18-pro-max
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/iphone-18-pro-max.html
+      - geraet: samsung-galaxy-s25
+        speicher_gb: 128
+        url: https://www.vodafone.de/privat/handys/samsung-galaxy-s25.html
+      - geraet: samsung-galaxy-s25-fe
+        speicher_gb: 128
+        url: https://www.vodafone.de/privat/handys/samsung-galaxy-s25-fe.html
+      - geraet: samsung-galaxy-s26-fe
+        speicher_gb: 128
+        url: https://www.vodafone.de/privat/handys/samsung-galaxy-s26-fe.html
+
+  - schluessel: vodafone-2
+    name: Vodafone
+    karte: vodafone
+    seiten:
+      - geraet: samsung-galaxy-s26-plus
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/samsung-galaxy-s26-plus.html
+        modell: "Galaxy S26+"
+      - geraet: samsung-galaxy-s26-ultra
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/samsung-galaxy-s26-ultra.html
+      - geraet: google-pixel-10
+        speicher_gb: 128
+        url: https://www.vodafone.de/privat/handys/google-pixel-10.html
+      - geraet: google-pixel-10-pro
+        speicher_gb: 128
+        url: https://www.vodafone.de/privat/handys/google-pixel-10-pro.html
+      - geraet: google-pixel-10-pro-xl
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/google-pixel-10-pro-xl.html
+      - geraet: google-pixel-10a
+        speicher_gb: 128
+        url: https://www.vodafone.de/privat/handys/google-pixel-10a.html
+      - geraet: google-pixel-11
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/google-pixel-11.html
+      - geraet: google-pixel-11-pro
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/google-pixel-11-pro.html
+      - geraet: google-pixel-11-pro-fold
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/google-pixel-11-pro-fold.html
+      - geraet: google-pixel-11-pro-xl
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/google-pixel-11-pro-xl.html
+      - geraet: samsung-galaxy-z-flip-7
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/samsung-galaxy-z-flip7.html
+        modell: "Galaxy Z Flip7"
+      - geraet: samsung-galaxy-z-flip8
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/samsung-galaxy-z-flip8.html
+      - geraet: samsung-galaxy-z-fold-7
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/samsung-galaxy-z-fold7.html
+        modell: "Galaxy Z Fold7"
+      - geraet: samsung-galaxy-z-fold8
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/samsung-galaxy-z-fold8.html
+
+  - schluessel: vodafone-3
+    name: Vodafone
+    karte: vodafone
+    seiten:
+      - geraet: samsung-galaxy-z-fold8-ultra
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/samsung-galaxy-z-fold8-ultra.html
+      - geraet: apple-iphone-air
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/iphone-air.html
+      - geraet: samsung-galaxy-a17
+        speicher_gb: 128
+        url: https://www.vodafone.de/privat/handys/samsung-galaxy-a17-5g.html
+      - geraet: samsung-galaxy-a37
+        speicher_gb: 128
+        url: https://www.vodafone.de/privat/handys/samsung-galaxy-a37-5g.html
+      - geraet: samsung-galaxy-a57
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/samsung-galaxy-a57-5g.html
+      - geraet: xiaomi-17
+        speicher_gb: 512
+        url: https://www.vodafone.de/privat/handys/xiaomi-17.html
+      - geraet: xiaomi-17-ultra
+        speicher_gb: 512
+        url: https://www.vodafone.de/privat/handys/xiaomi-17-ultra.html
+      - geraet: xiaomi-17t
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/xiaomi-17t.html
+      - geraet: xiaomi-17t-pro
+        speicher_gb: 512
+        url: https://www.vodafone.de/privat/handys/xiaomi-17t-pro.html
+      - geraet: xiaomi-redmi-17
+        speicher_gb: 128
+        url: https://www.vodafone.de/privat/handys/xiaomi-redmi-17-5g.html
+        modell: "REDMI 17"
+      - geraet: xiaomi-redmi-note-15
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/xiaomi-redmi-note-15-5g.html
+      - geraet: xiaomi-redmi-note-17
+        speicher_gb: 128
+        url: https://www.vodafone.de/privat/handys/xiaomi-redmi-note-17-5g.html
+        modell: "REDMI Note 17"
+      - geraet: xiaomi-redmi-note-17-pro
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/xiaomi-redmi-note-17-pro-5g.html
+        modell: "REDMI Note 17 Pro"
+      - geraet: fairphone-6
+        speicher_gb: 256
+        url: https://www.vodafone.de/privat/handys/fairphone-6.html
+
+  - schluessel: 1und1
+    name: 1&1
+    # Zweite Variante je Seite im selben Job: „N + 12 Monate Flex“ (Befund 23.11.2026, Cyber-Deal;
+    # config/klickkarten/1und1-flex.yaml). Nach Fix liest derselbe Besuch Flex, mit derselben
+    # Pause (robots.txt, Crawl-delay): die Last auf mobile.1und1.de verdoppelt sich, die
+    # Matrix bleibt gleich groß (kein neuer Job, Grenze 20 gleichzeitige Jobs).
+    zweitkarte: 1und1-flex
+    # Tarifdetail-Seiten je Tarif mit Smartphone (Einstiege `kind: klick` in
+    # config/geraete_quellen.yaml, wörtlich die data-iframe-Adressen der
+    # Tarifübersichten vom 29.09.2026, ohne Unlimited XS „Ohne Handy“). Gelesen
+    # wird nur der Anschlusspreis je Tarif-Slug und Tarifname
+    # (`klickanschluss.anschluss_saetze`); er kommt auf jeden Produktseiten-Satz mit
+    # demselben Tarif (Pitch 2, Schnitt 3; seit 20.11.2026 über den Namen der Kachel,
+    # Unlimited XL heißt dort `…-xl-mvl`, hier `…-xl-ovl`).
+    uebersichten:
+      # Die Geräteübersicht: je Kachel der Produktlink (`klickraster.liste_saetze`),
+      # daraus die Seiten beider 1&1-Einträge (`seiten_aus_uebersicht`, ab dem Lauf
+      # danach); vor den Tarifdetail-Seiten, damit drei 502 dort sie nicht kosten.
+      # Die sieben Geräteraster (smartphones-all-net-flat-s …) stehen seit
+      # 20.11.2026 nicht mehr hier: sie lesen sich seit dem Shop-Umbau nicht mehr, und
+      # jede Produktseite liest alle sieben Tarife selbst (Tarifauswahl im Bestellweg).
+      - https://mobile.1und1.de/smartphones
+      - https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-s-mvl&chosenNet=1u1&lightbox=true&bk=false
+      - https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-m-mvl&chosenNet=1u1&lightbox=true&bk=false
+      - https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-l-mvl&chosenNet=1u1&lightbox=true&bk=false
+      - https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-s-mvl&chosenNet=1u1&lightbox=true&bk=false
+      - https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-m-mvl&chosenNet=1u1&lightbox=true&bk=false
+      - https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-l-mvl&chosenNet=1u1&lightbox=true&bk=false
+      - https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-xl-ovl&chosenNet=1u1&lightbox=true&bk=false
+    # Übersichten NACH den Produktseiten, erst die Geräteliste, dann die
+    # Tarifdetail-Seiten: drei HTTP 502 dort in Folge beenden den Eintrag
+    # (`klickwiederholung`); zuerst gelesen kosteten sie alle Geräteseiten
+    # (21.11.2026), zuletzt nur den Anschlusspreis.
+    uebersichten_zuletzt: true
+    # Seiten (seit 20.11.2026) aus den Kacheln der Geräteübersicht des letzten
+    # abgelegten Laufs (data/state/klick/1und1.json, `klickliste_kacheln`): je Gerät
+    # der Produktlink wörtlich, neue Modelle kommen ohne Handarbeit (Xiaomi 18 Pro).
+    # Fehlt die Übersicht, gilt ihr Vorrat (7 Tage), ohne jede Kachel die Seiten des
+    # letzten Laufs. Zwei Einträge (je ein Matrix-Job): 41 Seiten × 88–133 s
+    # (Lokallauf 20.11.2026) sind bis 91 min; geteilt je ~45 min, Luft für Ausreißer.
+    seiten_aus_uebersicht: 1und1
+
+  - schluessel: 1und1-2
+    name: 1&1
+    karte: 1und1
+    zweitkarte: 1und1-flex
+    # Dieselben sieben Tarifdetail-Seiten wie `1und1`: Nachtlauf 21.11.2026 bekam
+    # `1und1` auf der ersten HTTP 502 und las keine; alle 308 Sätze dieses Eintrags
+    # standen ohne Anschlusspreis, also ohne Gesamtkosten. Die Tarifauswahl der
+    # Produktseiten nennt ihn nicht. Was einer der beiden am Tag liest, gilt für
+    # beide (`klickanschluss.tagesanschluesse`); ein anderer Tag zählt nie. Wie bei
+    # `1und1` nach den Produktseiten: ein Ausfall kostet nur den Anschlusspreis.
+    uebersichten_zuletzt: true
+    uebersichten:
+      - https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-s-mvl&chosenNet=1u1&lightbox=true&bk=false
+      - https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-m-mvl&chosenNet=1u1&lightbox=true&bk=false
+      - https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-l-mvl&chosenNet=1u1&lightbox=true&bk=false
+      - https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-s-mvl&chosenNet=1u1&lightbox=true&bk=false
+      - https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-m-mvl&chosenNet=1u1&lightbox=true&bk=false
+      - https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-l-mvl&chosenNet=1u1&lightbox=true&bk=false
+      - https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-xl-ovl&chosenNet=1u1&lightbox=true&bk=false
+    seiten_aus_uebersicht: 1und1
+
+  # Telekom alle fünf Tarife (Antonio 11.10.2026: alles, immer) und seit 23.11.2026 die
+  # vier Young-Tarife (unter 28; Kundengruppe young, eigenes Bündel je Tarif). Eine
+  # Produktseite zeigt einen Tarif (tariffId), also je Gerät und Tarif eine Seite. Die
+  # Seiten stehen nicht mehr hier: sie kommen aus den Kacheln der neun Übersichten, die
+  # der Eintrag `telekom` liest (data/state/klick/telekom.json, letzter abgelegter Lauf),
+  # je Produkt und Tarif der Produktlink der Kachel wörtlich (`klickliste_kacheln`,
+  # 20.11.2026: feste Farbadressen wie apple-iphone-15/blau-128-gb leiteten um, iPhone
+  # 14 und Xiaomi 18 Pro hatten keine Seite). Reihum verteilt auf die vierzehn Einträge
+  # mit derselben Quelle (je ein Matrix-Job); `telekom` liest zusätzlich die Übersichten.
+  #
+  # Platzrechnung (23.11.2026): gemessen sind 220 s je Seite samt 60 s Abstand (Nachtlauf:
+  # 23 Seiten in 5050-5250 s, 72-82 Kombinationen je Job; Übersichten im ersten Job
+  # rund 1300 s für fünf). Die fünf Standardtarife geben 254 Seiten, die Übersicht Young L
+  # (Lokallauf 23.11.2026) 47; vier Young-Tarife also rund 188 weitere: 442 Seiten auf 14
+  # Jobs sind 32 je Job, 7000 s (im ersten Job dazu 9 Übersichten rund 2300 s); die
+  # Grenze trägt 10 800 s - 480 s Reserve (JOB_FRIST_S). Selbst bei den 330-500 s je
+  # Seite der älteren Läufe kommt jede Seite höchstens alle zwei Tage dran (Rotation).
+  # Mit den drei Plätzen mehr laufen 20 Klick-Jobs zugleich (Vodafone 3 + auto, 1&1 2,
+  # Telekom 14): die Grenze von 20 gleichzeitigen Jobs im Free-Plan; ein 21. Job
+  # startete erst nach einem fertigen und schöbe `ablegen` und den Gerätelauf um bis zu
+  # drei Stunden. Die Young-Seiten kommen am Tag nach der ersten Übersicht (Kacheln aus
+  # dem letzten abgelegten Lauf).
+  - schluessel: telekom
+    name: Telekom
+    seitenabstand_sekunden: 60
+    uebersichten:
+      - https://www.telekom.de/shop/geraete/smartphones?tariffId=MF_17791
+      - https://www.telekom.de/shop/geraete/smartphones?tariffId=MF_17779
+      - https://www.telekom.de/shop/geraete/smartphones?tariffId=MF_17785
+      - https://www.telekom.de/shop/geraete/smartphones?tariffId=MF_17797
+      - https://www.telekom.de/shop/geraete/smartphones?tariffId=MF_17803
+      # Die vier Young-Tarife (unter 28, 23.11.2026), L zuerst; Kundengruppe young.
+      - https://www.telekom.de/shop/geraete/smartphones?tariffId=MF_17743&tariffCategoryId=page-1679
+      - https://www.telekom.de/shop/geraete/smartphones?tariffId=MF_17737&tariffCategoryId=page-1679
+      - https://www.telekom.de/shop/geraete/smartphones?tariffId=MF_17731&tariffCategoryId=page-1679
+      - https://www.telekom.de/shop/geraete/smartphones?tariffId=MF_17749&tariffCategoryId=page-1679
+    seiten_aus_uebersicht: telekom
+
+  - schluessel: telekom-2
+    name: Telekom
+    karte: telekom
+    seitenabstand_sekunden: 60
+    seiten_aus_uebersicht: telekom
+
+  - schluessel: telekom-3
+    name: Telekom
+    karte: telekom
+    seitenabstand_sekunden: 60
+    seiten_aus_uebersicht: telekom
+
+  - schluessel: telekom-4
+    name: Telekom
+    karte: telekom
+    seitenabstand_sekunden: 60
+    seiten_aus_uebersicht: telekom
+
+  - schluessel: telekom-5
+    name: Telekom
+    karte: telekom
+    seitenabstand_sekunden: 60
+    seiten_aus_uebersicht: telekom
+
+  - schluessel: telekom-6
+    name: Telekom
+    karte: telekom
+    seitenabstand_sekunden: 60
+    seiten_aus_uebersicht: telekom
+
+  - schluessel: telekom-7
+    name: Telekom
+    karte: telekom
+    seitenabstand_sekunden: 60
+    seiten_aus_uebersicht: telekom
+
+  - schluessel: telekom-8
+    name: Telekom
+    karte: telekom
+    seitenabstand_sekunden: 60
+    seiten_aus_uebersicht: telekom
+
+  - schluessel: telekom-9
+    name: Telekom
+    karte: telekom
+    seitenabstand_sekunden: 60
+    seiten_aus_uebersicht: telekom
+
+  - schluessel: telekom-10
+    name: Telekom
+    karte: telekom
+    seitenabstand_sekunden: 60
+    seiten_aus_uebersicht: telekom
+
+  - schluessel: telekom-11
+    name: Telekom
+    karte: telekom
+    seitenabstand_sekunden: 60
+    seiten_aus_uebersicht: telekom
+
+  - schluessel: telekom-12
+    name: Telekom
+    karte: telekom
+    seitenabstand_sekunden: 60
+    seiten_aus_uebersicht: telekom
+
+  - schluessel: telekom-13
+    name: Telekom
+    karte: telekom
+    seitenabstand_sekunden: 60
+    seiten_aus_uebersicht: telekom
+
+  - schluessel: telekom-14
+    name: Telekom
+    karte: telekom
+    seitenabstand_sekunden: 60
+    seiten_aus_uebersicht: telekom

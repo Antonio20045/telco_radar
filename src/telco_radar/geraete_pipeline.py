@@ -1,0 +1,587 @@
+"""Die Geraetestufe des Wochenlaufs - und ihr eigener naechtlicher Lauf.
+
+Sie haengt wie der Promo-Zweig NACH dem Kernlauf, mit eigenem try/except.
+Zwei Dinge macht sie besser als er, beide aus Teil F des Auftrags:
+
+  * **Ein echtes Zeitbudget.** Der Promo-Zweig hat keines (nur das Job-Timeout, in
+    GitHub "cancelled", nicht "failed"). Diese Stufe hat eine Frist, bricht bei
+    Ablauf sauber ab, speichert das Teilergebnis und vermerkt es.
+  * **Sie ist auf der Website sichtbar.** `promo_result` liest niemand, der Promo-
+    Zweig steht nur im Actions-Log; diese Stufe gibt eine Bilanz fuer `stats`.
+
+WARUM ES AUSSERDEM EINEN EIGENEN NAECHTLICHEN LAUF GIBT
+------------------------------------------------------
+medimax.de und ep.de erlauben Abrufe laut eigener robots.txt nur zwischen
+02:00 und 08:00 UTC. Der Wochenlauf startet um 08:30. Im Tageslauf werden sie
+deshalb uebersprungen - und, das ist der wichtigere Teil, NICHT gealtert.
+`.github/workflows/geraete.yml` holt sie um 02:17 UTC nach.
+
+DIE REGEL, DIE DIESE DATEI TRAEGT
+---------------------------------
+`mark_stale` laeuft NUR fuer Anbieter, deren Bilanz `vollstaendig` ist. Ein
+Teilausfall, ein Fristablauf, eine gesperrte oder ausserhalb ihrer Besuchszeit
+liegende Quelle - alles das heisst "nicht gelesen", und was nicht gelesen
+wurde, altert nicht.
+"""
+
+from __future__ import annotations
+
+import logging
+import time
+from datetime import UTC, datetime, timezone
+from pathlib import Path
+from typing import Any, Callable, Optional
+
+from .geraete_abruf import hole_fabrik as _hole_fabrik, hole_fuer_anbieter
+from .geraete_alarm import baue_alarm_mail as baue_alarm_mail
+from .geraete_alarm import melde_ausfall
+from .geraete_nachsammeln import haken_in_restzeit
+from .geraete_alarm import sende_alarm_mail as sende_alarm_mail
+from .analyze.geraete_store import (
+    GELESEN,
+    GeraeteDB,
+    LESEFEHLER,
+    NICHT_GELESEN,
+    Preishistorie,
+    TEILGELESEN,
+)
+from .analyze.klick_angebot import zusammenfuehren
+from .geraete_adressen import adressbilanz as _adressbilanz
+from .analyze.klick_nachholen import Nachholen
+from .analyze.tarif_referenzen import aus_bestand
+from .analyze.geraete_pruefstelle import Seite, vermerke as pruefe_buendel
+from .analyze.tco_store import TcoDB
+from .tarif_bezug import Tarifbestand
+from .collect.geraete import ADAPTER, autoerkennung, laufuhr, sammle
+from .collect.geraete.congstar import ergaenze_pib_slug
+from .collect.geraete.vodafone_sicht import nicht_geprueft, regel_nicht_belegt
+
+from . import angebot_ende, geraete_fragment, geraete_tarifwelt
+from .geraete_nachholen import (
+    TARIFWELT_NICHT_NACHGEHOLT,
+    klick_fuer,
+    offene_pflichtanbieter,
+    teil_quellen,
+)
+from .geraete_referenzen import ersetze_referenzen
+from .geraete_o2_anschluss import speichere as o2_messe
+from .report.geraete_tco_karten import geraet_aus_sku, ist_frisch
+from .geraete_config import lade_farben, lade_katalog, lade_quellen
+
+log = logging.getLogger(__name__)
+
+FRIST_STANDARD = 900.0
+FRIST_TAGESLAUF = 3000.0
+UNBEKANNTE_TITEL_MAX = 40
+
+
+def abgesichert(aufgabe: Callable[[], Any], bei_fehler: Callable[[Exception], Any]):
+    """Die Absicherung des Gerätelaufs (`analyze.takt.Absicherung`, wie im Wochenlauf):
+    ein Fehler der Aufgabe geht an `bei_fehler`, der Lauf und sein Messtag bleiben."""
+    try:
+        return aufgabe()
+    except Exception as exc:  # noqa: BLE001
+        return bei_fehler(exc)
+
+
+def _abdeckungszustand(bilanz) -> str:
+    """Wie ist dieser Anbieter heute gelesen worden? EINE Definition.
+
+    Sie steht hier und nicht im Store, weil nur diese Schicht beide Seiten
+    kennt: den Sammelstatus des Collectors und den Bestand, der ihn
+    aufnimmt. Vier Faelle, und die zwei mittleren sind die teuren:
+
+      * `uebersprungen` / `nicht_umgesetzt`: der Lauf hat den Anbieter gar
+        nicht angefasst (nicht crawlbar, kein Adapter).
+      * AUSSERHALB DER BESUCHSZEIT, OHNE EINE EINZIGE GELESENE SEITE:
+        robots.txt erlaubt den Abruf zu dieser Stunde nicht, und zwar von
+        Anfang an. Das ist KEIN Ausfall, sondern eine Luecke: der Fall,
+        den medimax.de und ep.de an jedem Tag erzeugen, an dem der Lauf
+        ganz hinter 08:00 UTC liegt. Der PREIS dieser Regel steht hier,
+        damit ihn niemand suchen muss: ueber einen Anbieter, der gar
+        nicht erreichbar war, kann der Waechter nichts sagen. Das ist die
+        ehrliche Luecke; die falsche Alternative waere ein taeglicher
+        Alarm, den nach einer Woche niemand mehr liest.
+      * AUSSERHALB DER BESUCHSZEIT, ABER MIT GELESENEM: die Tuer ging
+        MITTEN im Lauf zu. Bis zum 22.09.2026 galt dieser Anbieter
+        ebenfalls als "nicht angefasst" - auch mit vier gelesenen
+        Produktseiten und drei Listungen (S2-1). Weil genau medimax.de und
+        ep.de jede Nacht an ihrem Fenster haengen, war der Waechter fuer
+        sie im REGELFALL blind. Was gelesen wurde, ist gesehen worden: der
+        Teiltag bleibt im Vergleich, taugt aber nicht als Vergleichsbasis
+        (`Messtag.vergleichsbasis`).
+      * sonst `vollstaendig`: gelesen. Und alles andere - Zeitbudget,
+        HTTP-Fehler, tote Einstiegsseite, abgeschalteter Collector - ist
+        ein Leseversuch, der nicht durchkam. Der zaehlt als Ausfall, denn
+        genau dafuer gibt es diesen Waechter.
+
+    WARUM TOTE PRODUKTADRESSEN HIER NICHT VORKOMMEN (22.09.2026). Eine Quelle, deren
+    Sitemap veraltete Adressen fuehrt, liefert einen Lauf mit Luecken - und trotzdem
+    GELESEN, nicht TEILGELESEN. Das ist kein zweiter Teilzustand neben dem des
+    Waechters, sondern ausdruecklich ein anderer Fall, und der Unterschied ist der
+    Grund fuer beide Zustaende: TEILGELESEN heisst "der Lauf wurde ABGEBROCHEN, was
+    durchkam ist nicht das Sortiment" - deshalb taugt so ein Tag nicht als
+    Vergleichsbasis (`Messtag.vergleichsbasis`). Bei einer toten Adresse ist nichts
+    abgebrochen: jede Adresse, die der Anbieter nennt, wurde versucht, und die
+    fehlenden hat er selbst als nicht mehr vorhanden beantwortet. Da ist nichts mehr zu
+    lesen - das IST das Sortiment, und der Tag ist eine taugliche Basis. Waere er
+    TEILGELESEN, haette mobilcom-debitel nie wieder einen vollstaendigen Vergleichstag
+    und liefe nach `_OHNE_BASIS_TAGE` dauerhaft in `ALARM_OHNE_BASIS` - genau die
+    Blindheit, gegen die S2-1 gebaut wurde. Wie viele tote Adressen ein Lauf
+    vertraegt, entscheidet allein
+    `collect.geraete._MINDESTANTEIL_GELESENER_PRODUKTSEITEN`; reisst er die Schwelle,
+    ist `vollstaendig` False und der Tag hier LESEFEHLER. Dass
+    diese Schwelle je Nacht rechnet und eine langsame Erosion darunter durchginge,
+    faengt nicht dieser Zustand ab, sondern der Verlauf: `geraete_store.ALARM_EROSION`,
+    gespeist aus `_adressbilanz`.
+
+    Erkannt wird die Besuchszeit am Flag der Bilanz
+    (`ausserhalb_besuchszeit`), nicht am Grundtext - ein Waechter, der
+    zwei Zustaende an einem String auseinanderhaelt, kippt bei der ersten
+    Umformulierung.
+    """
+    if bilanz.status in ("uebersprungen", "nicht_umgesetzt"):
+        return NICHT_GELESEN
+    if getattr(bilanz, "ausserhalb_besuchszeit", False):
+        gelesen = bilanz.gelesene_einstiege or bilanz.listungen or bilanz.buendel
+        return TEILGELESEN if gelesen else NICHT_GELESEN
+    return GELESEN if bilanz.vollstaendig else LESEFEHLER
+
+
+def melde_proben(bilanzen: list) -> None:
+    """Je Anbieter MIT Feld-Proben eine Zeile - die Existenz-Schwelle.
+
+    100 % sind eine Info-Zeile, darunter eine Warnung mit den gescheiterten Feldebenen:
+    genau der Fall, in dem die Nutzlast einer Schnittstelle sich geaendert hat, ohne
+    dass ein Abruf fehlschlaegt (FM 2). Der TOTALTOD des Referenzfeldes zaehlt als
+    gescheiterte Probe (Ebene "monthlyPrice"), nicht als Stille - sonst wuerde der Fall
+    an der Buendelzeile ("0 von 0", Info) und am Ausfallalarm (o2 liefert seine
+    LISTUNGEN weiter, Funde bleiben > 0) vorbeigehen (S2-1 der P5-Codepruefung). Ohne
+    Kandidaten (Probe lief nicht - kein Bündelzweig, nur Zubehör- und tariflose Sätze)
+    steht keine Zeile: dafuer sind die Buendel- und Ausfallzeile da.
+    """
+    for satz in bilanzen:
+        proben = satz.get("proben") or {}
+        erwartete = int(proben.get("kandidaten", 0))
+        if not erwartete:
+            continue
+        bestanden = int(proben.get("bestanden", 0))
+        prozent = int(100.0 * bestanden / erwartete)
+        ebenen = ", ".join(
+            f"{wert}x {name}"
+            for name, wert in sorted(proben.items())
+            if name not in ("kandidaten", "bestanden") and int(wert) > 0
+        )
+        if prozent >= 100:
+            log.info(
+                "Geraeteradar-Probe: %s liefert %d von %d erwarteten "
+                "Saetzen noch ihre Felder (%d %%)",
+                satz["anbieter"],
+                bestanden,
+                erwartete,
+                prozent,
+            )
+        else:
+            log.warning(
+                "Geraeteradar-Probe: %s liefert %d von %d erwarteten "
+                "Saetzen noch ihre Felder (%d %%) - gescheitert an: %s",
+                satz["anbieter"],
+                bestanden,
+                erwartete,
+                prozent,
+                ebenen or "unbekannt",
+            )
+
+
+def nachsammle_buendel(
+    bilanzen: list,
+    quellen,
+    hole: Callable,
+    uhr: Callable[[], datetime],
+    beginn: float | None = None,
+) -> None:
+    """Den Nachbearbeitungs-Haken `loese_tarifnamen` der Adapter ueber die
+    Buendel laufen lassen. Wirft nie - ein Fehler hier darf den Bestand nicht
+    kosten, er ist an dieser Stelle laengst gespeichert.
+
+    ROBOTS GILT AUCH HIER (S2-3, 22.09.2026). Der Haken ruft selbst ab
+    (`vodafone.loese_tarifnamen`) und bekam bis hierher das ROHE `hole`:
+    ohne Disallow, ohne Crawl-delay, ohne Fensterpruefung - und das
+    ausgerechnet nach der Sammelphase, also an der spaetesten Stelle des
+    Laufs, an der ein Besuchsfenster am ehesten zu ist. Er bekommt deshalb ein
+    `hole` durch dieselbe `Abrufschleuse` wie die Sammelphase, je Anbieter eine.
+
+    `uhr()` ist die Zeit des NAECHSTEN Abrufs (Echtzeit, nie eingefroren).
+    `beginn` (`time.monotonic()` des Pipelinestarts) gibt dem Haken die Restzeit des
+    Jobs als Frist (`geraete_nachsammeln.haken_in_restzeit`, CLAUDE.md Regel 8).
+    """
+    for bilanz in bilanzen:
+        if not bilanz.buendel:
+            continue
+        anbieter = quellen.nach_name(bilanz.name)
+        adapter = ADAPTER.get(anbieter.methode) if anbieter else None
+        if adapter is None or adapter.loese_tarifnamen is None:
+            continue
+        gebremst = hole_fuer_anbieter(hole, anbieter, uhr)
+        try:
+            gesetzt = haken_in_restzeit(adapter, gebremst, anbieter, bilanz, beginn)
+            if gesetzt:
+                log.info(
+                    "%s: %d von %d Buendel-Tarifnamen ueber die "
+                    "Tarifschnittstelle aufgeloest",
+                    bilanz.name,
+                    gesetzt,
+                    len(bilanz.buendel),
+                )
+        except Exception as exc:  # noqa: BLE001
+            log.warning("%s: Buendel-Nachsammeln gescheitert (%s)", bilanz.name, exc)
+
+
+def run_geraete_stage(
+    root: Path,
+    http_cfg: dict,
+    heute: Optional[str],
+    jetzt: Optional[datetime] = None,
+    frist_sekunden: Optional[float] = FRIST_STANDARD,
+    hole: Optional[Callable] = None,
+    klick: Path | None = None,
+    klick_nachholen: Nachholen | None = None,
+    nur: tuple[str, ...] = (),
+) -> dict:
+    """Sammeln, aufnehmen, altern, speichern. Gibt die Bilanz zurueck.
+
+    `klick` ist der Ordner der Klick-Ergebnisse (`analyze.klick_zusammenfuehrung`),
+    ohne Angabe aus TELCO_KLICK_ERGEBNISSE, sonst `data/state/klick`; `klick_nachholen`
+    holt dort vor dem Merge den Stand von origin, wenn er nicht vom Messtag ist.
+    """
+    beginn = time.monotonic()
+    if jetzt is None:
+        jetzt = datetime.now(timezone.utc)
+    if heute is None:
+        heute = jetzt.strftime("%Y-%m-%d")
+    uhr = laufuhr(jetzt)
+    root = Path(root)
+
+    katalog = lade_katalog(root)
+    auto_vorher = len([g for g in katalog.geraete if g.auto])
+    farben = lade_farben(root)
+    quellen = teil_quellen(lade_quellen(root), nur, root)
+    if not quellen.anbieter or not katalog.geraete:
+        return {
+            "status": "keine Konfiguration",
+            "anbieter": [],
+            "listungen": 0,
+            "neu": 0,
+            "gealtert": 0,
+        }
+
+    hole = hole or _hole_fabrik(http_cfg)
+    ergebnis = sammle(quellen, katalog, farben, hole, heute, jetzt, frist_sekunden, uhr)
+
+    zustand = root / "data" / "state"
+    db = GeraeteDB(zustand / "geraete_db.json")
+    historie = Preishistorie(zustand / "geraete_preise.jsonl")
+
+    neu_gesamt = gealtert_gesamt = punkte = 0
+    bilanzen = []
+    kollisionen: list = []
+    for bilanz in ergebnis["anbieter"]:
+        anbieter = quellen.nach_name(bilanz.name)
+        neu, gesehen = db.upsert(bilanz.listungen, heute)
+        neu_gesamt += neu
+        uebergangen = {id(x) for x in getattr(db, "uebergangen", [])}
+        for listung in bilanz.listungen:
+            if id(listung) in uebergangen:
+                continue
+            if historie.schreibe(listung, heute):
+                punkte += 1
+        kollisionen.extend(getattr(db, "kollisionen", []))
+        if bilanz.vollstaendig:
+            leitseite = (
+                anbieter.crawled_einstiege[0].url
+                if anbieter and anbieter.crawled_einstiege
+                else ""
+            )
+            gealtert_gesamt += db.mark_stale(
+                bilanz.name,
+                gesehen,
+                heute,
+                gelesene_einstiege=bilanz.gelesene_einstiege,
+                leitseite=leitseite,
+            )
+        versucht, tote = _adressbilanz(bilanz)
+        db.protokolliere_lauf(
+            bilanz.name,
+            heute,
+            funde=len(bilanz.listungen),
+            vollstaendig=bilanz.vollstaendig,
+            zustand=_abdeckungszustand(bilanz),
+            buendel=len(bilanz.buendel),
+            tote_adressen=tote,
+            produkte_versucht=versucht,
+        )
+        bilanzen.append(
+            {
+                "anbieter": bilanz.name,
+                "status": bilanz.status,
+                "grund": bilanz.grund,
+                "listungen": len(bilanz.listungen),
+                "neu": neu,
+                "seiten": bilanz.seiten_versucht,
+                "gelesen": len(bilanz.gelesene_einstiege),
+                "produkte_abgerufen": bilanz.produkte_abgerufen,
+                "rohsaetze": bilanz.rohsaetze,
+                "proben": dict(bilanz.proben),
+                "gedeckelt": bilanz.gedeckelt,
+                "vollstaendig": bilanz.vollstaendig,
+                "nicht_verlinkt": bilanz.nicht_verlinkt,
+                "produkte_versucht": versucht,
+                "tote_adressen": tote,
+            }
+        )
+
+    historie.save()
+    db.save(heute)
+
+    nachsammle_buendel(ergebnis["anbieter"], quellen, hole, uhr, beginn)
+
+    rohbuendel = [
+        b for bilanz in ergebnis["anbieter"] for b in getattr(bilanz, "buendel", [])
+    ]
+    referenzen: list = []
+    tarife = 0
+    neue_buendel, buendelbilanz, ende = 0, None, {}
+    klickbilanz, tarifwelt, geschrieben = None, {"status": "aus"}, False
+    nachholen = None
+    try:
+        bestand = Tarifbestand.aus_datei(zustand / "tarife.jsonl")
+        ergaenze_pib_slug(bestand)
+        tarife = len(bestand)
+        referenzen = aus_bestand(bestand)
+        if not referenzen:
+            log.warning(
+                "Tarif-Referenzen: der Tarifbestand liefert keine "
+                "einzige Referenz (%d Saetze gelesen) - der "
+                "bisherige Massstab bleibt unangetastet",
+                tarife,
+            )
+        else:
+            tco = TcoDB(zustand / "geraete_tco.json")
+            if not nur:
+                referenzen = ersetze_referenzen(
+                    tco, referenzen, hole, heute, uhr, abgesichert
+                )
+            klickzug = zusammenfuehren(
+                rohbuendel,
+                klick,
+                root,
+                katalog,
+                heute,
+                lambda sku: geraet_aus_sku(sku, katalog),
+                klick_nachholen,
+            )
+            klickzug, erfassung = klick_fuer(klickzug, tco.erfassung, nur)
+            if klickzug.rohsaetze:
+                buendelbilanz = klickzug.buendel(bestand, heute, tco.nach_id)
+            klickbilanz, tco.erfassung = klickzug.bilanz, erfassung
+            tarifwelt = (
+                TARIFWELT_NICHT_NACHGEHOLT
+                if nur
+                else geraete_tarifwelt.stufe(
+                    quellen, bestand, hole, uhr, heute, zustand, tco, beginn
+                )
+            )
+            neue_buendel = o2_messe(
+                buendelbilanz, tco, quellen, hole, uhr, heute, beginn
+            )
+            ende = angebot_ende.nach_lauf(tco.buendel(), ergebnis["anbieter"], heute)
+            seite = Seite(ist_frisch, geraet_aus_sku, katalog)
+            pruefe_buendel(tco, db, bestand, heute, seite, abgesichert)
+            tco.nachholen = nachholen = offene_pflichtanbieter(
+                tco.buendel(), heute, root
+            )
+            zeit = uhr().isoformat(timespec="minutes")
+            if nur:
+                alt = tco.messzeit.get("nachgemessen_um") or {}
+                von = {b.anbieter for b in getattr(buendelbilanz, "buendel", [])}
+                tco.messzeit["nachgemessen_um"] = {**alt, **dict.fromkeys(von, zeit)}
+            tco.save(heute, "" if nur else zeit)
+            geschrieben = True
+    except Exception as exc:  # noqa: BLE001
+        log.warning("SIM-only-Referenzen nicht geschrieben: %s", exc)
+    log.info(
+        "Tarif-Referenzen: %d SIM-only-Referenzen aus %d Tarifen%s",
+        len(referenzen),
+        tarife,
+        "" if geschrieben else " - NICHT GESCHRIEBEN",
+    )
+    log.info(
+        "Buendel: %d von %d Rohsaetzen uebernommen (%d neu)%s%s",
+        len(buendelbilanz.buendel) if buendelbilanz else 0,
+        len(rohbuendel),
+        neue_buendel,
+        f", {buendelbilanz.verworfen} verworfen"
+        if buendelbilanz and buendelbilanz.verworfen
+        else "",
+        "" if geschrieben else " - NICHT GESCHRIEBEN",
+    )
+
+    if kollisionen:
+        log.warning(
+            "Geraeteradar: %d Kollisionen - zwei Artikel desselben "
+            "Laufs auf einer Listungs-ID, der zweite ist weder "
+            "eingetragen noch in der Historie: %s",
+            len(kollisionen),
+            "; ".join(f"{lid} <- {titel!r}" for lid, titel in kollisionen[:12]),
+        )
+
+    auto_eintraege = [g for g in katalog.geraete if g.auto]
+    auto_neu = max(0, len(auto_eintraege) - auto_vorher)
+    if auto_eintraege:
+        autoerkennung.speichere_auto_zusaetze(root, katalog)
+    if auto_neu:
+        log.info(
+            "Geraeteradar: Auto-Erkennung hat %d neue Katalog-"
+            "Eintraege angelegt (Auto-Bestand %d, Stand via data/state/"
+            "geraete_katalog_auto.json): %s",
+            auto_neu,
+            len(auto_eintraege),
+            " | ".join(
+                f"{g.hersteller} {g.modell} (auto:{g.auto})"
+                for g in auto_eintraege[-auto_neu:]
+            ),
+        )
+    unbekannte = ergebnis.get("unbekannte") or []
+    if unbekannte:
+        zeilen = autoerkennung.persistiere_unbekannte(root, unbekannte, heute)
+        log.info(
+            "Geraeteradar: %d unbekannte Titel/Farben in data/state/"
+            "geraete_unbekannt.jsonl gezaehlt (%d Zeilen Bestand)",
+            len(unbekannte),
+            zeilen,
+        )
+    bilanz = {
+        "status": "ok",
+        "anbieter": bilanzen,
+        "abgefragt": ergebnis["abgefragt"],
+        "listungen": len(ergebnis["listungen"]),
+        "neu": neu_gesamt,
+        "gealtert": gealtert_gesamt,
+        "preispunkte": punkte,
+        "bestand": len(db.eintraege()),
+        "unbekannte_titel": ergebnis["unbekannte_titel"][:UNBEKANNTE_TITEL_MAX],
+        "unbekannte_titel_gesamt": len(ergebnis["unbekannte_titel"]),
+        "unbekannte_farben": sorted(
+            {f for b in ergebnis["anbieter"] for f in b.unbekannte_farben}
+        )[:40],
+        "rohbuendel": len(rohbuendel),
+        "buendel": len(buendelbilanz.buendel) if buendelbilanz else 0,
+        "buendel_neu": neue_buendel,
+        "buendel_ohne_tarif": buendelbilanz.ohne_tarif if buendelbilanz else 0,
+        "sichtbarkeit_nicht_geprueft": nicht_geprueft(rohbuendel),
+        "regel_36_raten_nicht_belegt": regel_nicht_belegt(rohbuendel),
+        "klick": klickbilanz,
+        "tarifwelt": tarifwelt,
+        "nicht_mehr_im_angebot": ende,
+        "kollisionen": len(kollisionen),
+        "auto_neu": auto_neu,
+        "auto_eintraege": len(auto_eintraege),
+        "sim_only_referenzen": len(referenzen) if geschrieben else 0,
+        "nur": list(nur),
+        "nachholen": nachholen,
+        "tarife_im_bestand": tarife,
+        "sekunden": round(time.monotonic() - beginn, 1),
+    }
+    log.info(
+        "Geraeteradar: %d Anbieter abgefragt, %d Listungen (%d neu), "
+        "%d Preispunkte, %d gealtert, Bestand %d, %.1fs",
+        bilanz["abgefragt"],
+        bilanz["listungen"],
+        bilanz["neu"],
+        punkte,
+        gealtert_gesamt,
+        bilanz["bestand"],
+        bilanz["sekunden"],
+    )
+    for satz in bilanzen:
+        if satz["status"] != "ok":
+            log.info(
+                "Geraeteradar: %s -> %s, %d Listungen aus %d Produktseiten "
+                "(%d Preissaetze gelesen) (%s)",
+                satz["anbieter"],
+                satz["status"],
+                satz["listungen"],
+                satz["produkte_abgerufen"],
+                satz["rohsaetze"],
+                satz["grund"][:160],
+            )
+        if satz["tote_adressen"]:
+            log.info(
+                "Geraeteradar: %s -> %d von %d Produktadressen tot "
+                "(HTTP 404/410, von der Quelle selbst verlinkt), %d "
+                "Produktseiten gelesen, Lauf %s",
+                satz["anbieter"],
+                satz["tote_adressen"],
+                satz["produkte_versucht"],
+                satz["produkte_abgerufen"],
+                "vollständig" if satz["vollstaendig"] else "unvollständig",
+            )
+    alarme = db.ausfall_alarme(nur={satz["anbieter"] for satz in bilanzen}, heute=heute)
+    melde_ausfall(alarme)
+    bilanz["abdeckung_alarme"] = [a.als_dict() for a in alarme]
+    melde_proben(bilanzen)
+    if bilanz["unbekannte_titel"]:
+        log.info(
+            "Geraeteradar: %d Titel ohne Katalogtreffer (Arbeitsliste "
+            "fuer config/geraete_katalog.yaml): %s",
+            bilanz["unbekannte_titel_gesamt"],
+            " | ".join(bilanz["unbekannte_titel"][:25]),
+        )
+    if bilanz["unbekannte_farben"]:
+        log.info(
+            "Geraeteradar: unbekannte Farbschreibweisen (Arbeitsliste "
+            "fuer config/farben.yaml): %s",
+            ", ".join(bilanz["unbekannte_farben"]),
+        )
+    ohne_start = [g.modell for g in katalog.geraete if not g.marktstart]
+    if ohne_start:
+        log.info(
+            "Geraeteradar: %d von %d Katalogmodellen ohne Marktstartdatum "
+            "(Arbeitsliste fuer config/geraete_katalog.yaml, keine "
+            "Nachfolger-Analyse): %s",
+            len(ohne_start),
+            len(katalog.geraete),
+            " | ".join(ohne_start[:25]),
+        )
+    ohn_kette = [
+        g.modell
+        for g in katalog.geraete
+        if g.vorgaenger and katalog.nach_id(g.vorgaenger_device_id) is None
+    ]
+    if ohn_kette:
+        log.warning(
+            "Geraeteradar: Vorgaenger-Bezug ohne Katalogziel in "
+            "config/geraete_katalog.yaml: %s",
+            " | ".join(ohn_kette[:25]),
+        )
+    zeile = geraete_fragment.protokoll_zeile(root)
+    if zeile:
+        log.info("%s", zeile)
+    return bilanz
+
+
+def main() -> None:
+    """Eigener Einstieg fuer den naechtlichen Lauf: Stufe, Soll/Ist-Zaehlung und
+    Lauf-Datei (`geraete_nachtlauf.main`)."""
+    from .geraete_nachtlauf import main as nachtlauf
+
+    nachtlauf(
+        run_geraete_stage,
+        abgesichert,
+        FRIST_STANDARD,
+        lambda: datetime.now(UTC),
+    )
+
+
+if __name__ == "__main__":
+    main()

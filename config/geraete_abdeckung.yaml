@@ -1,0 +1,641 @@
+# =============================================================================
+# Pflichtabdeckung des Geräteradars (Bündel = Gerät plus Tarif)
+# =============================================================================
+# Gelesen von `analyze/buendel_abdeckung.py` und dem Wächterschritt in
+# `.github/workflows/geraete.yml`. Fehlt am Messtag ein Pflichtanbieter oder
+# ein Pflichtmodell bei einem Pflichtanbieter, wird der Lauf rot.
+#
+# Eine Lücke ist nur dann kein Befund, wenn sie hier mit Grund steht:
+# „Anbieter führt das Gerät nicht“ (geprüft an seiner Seite, mit Datum) oder
+# „Anbieter nicht erreichbar“ (gemessen). Eine Lücke ohne Grund gibt es nicht.
+# =============================================================================
+
+pflicht_anbieter:
+  - Telekom
+  - Vodafone
+  - o2
+  - 1&1
+  - congstar
+
+# Pflichtanbieter, die erst gelten, wenn ihre Quelle in
+# `config/geraete_quellen.yaml` `aktiv: true` trägt (Schlüssel = Name der Quelle,
+# Werte = Anbieterzeilen der Bündel). Ist die Quelle `aktiv: false`, misst der
+# Wächter sie nicht; sonst gelten sie wie jeder Pflichtanbieter (Modelle unten,
+# belegte Lücken mit Grund). Saturn/MediaMarkt mit Tarif (Tarifwelt), aktiv seit
+# 08.11.2026: je Netz eine Zeile. Probelauf 08.11.2026: 214 von 450 Netz-Band-
+# Zellen gefüllt; für den Wächter zählt nur, ob ein Netz ein Pflichtmodell
+# überhaupt führt (zwei Paare, belegte Lücken unten). Band-Lücken sind kein
+# Wächter-Thema (Seite: "Noch nicht erfasst").
+pflicht_anbieter_wenn_aktiv:
+  "MediaMarkt/Saturn Tarifwelt":
+    - "Saturn/MediaMarkt · Telekom-Netz"
+    - "Saturn/MediaMarkt · Vodafone-Netz"
+    - "Saturn/MediaMarkt · o2-Netz"
+
+# Welche Pflichtmodelle der Wächter für die Zeilen einer vorbereiteten Quelle
+# PRUEFT (CI-Gate): eine TEILMENGE der Modelle, die ihr Leser tatsächlich
+# erfasst (`MODELL_SLUGS` in `collect/geraete/tarifwelt_lauf.py`; Test:
+# `pflicht_modelle_wenn_aktiv` ⊆ `MODELL_SLUGS`). Seit 13.11.2026 (Baupaket
+# P6) erfasst der Leser zusätzlich rund 20 weitere, sitemap-bestätigte
+# Modelle, die bewusst NICHT hier stehen: sie würden sonst automatisch zu
+# `pflicht_modelle` (unten) und damit zum CI-Gate für ALLE Netzbetreiber -
+# ein Risiko außerhalb dieses Pakets. Gilt nur für die Zeilen oben, nie für
+# `pflicht_anbieter` - die Netzbetreiber werden immer gegen alle
+# `pflicht_modelle` geprüft. Führt ein Netz ein Pflichtmodell bei
+# Saturn/MediaMarkt nicht, steht das unten als belegte Lücke (Screenshot am
+# Original, höchstens 14 Tage), nicht hier.
+pflicht_modelle_wenn_aktiv:
+  "MediaMarkt/Saturn Tarifwelt":
+    - apple-iphone-18-pro
+    - apple-iphone-18-pro-max
+    - apple-iphone-17
+    - apple-iphone-17-pro
+    - apple-iphone-17-pro-max
+    - apple-iphone-17e
+    - apple-iphone-duo
+    - apple-iphone-air
+    - samsung-galaxy-s26
+    - samsung-galaxy-s26-plus
+    - samsung-galaxy-s26-ultra
+    - samsung-galaxy-z-fold8
+    - samsung-galaxy-z-flip8
+    - samsung-galaxy-a57
+    - google-pixel-11
+    - google-pixel-11-pro
+    - google-pixel-11-pro-xl
+    - google-pixel-10a
+
+# Anbieter, deren Pflichtmodelle zusätzlich je SPEICHERSTUFE geprüft werden:
+# führt ein anderer Pflichtanbieter am Messtag eine Stufe, die dieser
+# Anbieter nicht führt, und steht dafür unten keine belegte Lücke, ist das
+# ein Befund `speicher_fehlt`. Rollout je Anbieter, erst nach einer echten
+# Prüfung an seiner Seite - sonst stünde hier eine erfundene Portfolio-
+# Aussage. o2 seit 08.11.2026 (Auftrag „o2-Lücken Band S“, Belege unten).
+speicher_pflicht_anbieter:
+  - o2
+
+# Modell-IDs wie in der SKU (`geraete_model.device_id`): die aktuellen
+# Topmodelle je Hersteller, die jeder Netzbetreiber üblicherweise führt.
+pflicht_modelle:
+  - apple-iphone-18-pro
+  - apple-iphone-18-pro-max
+  - apple-iphone-17
+  - apple-iphone-17-pro
+  - apple-iphone-17-pro-max
+  - apple-iphone-17e
+  - apple-iphone-duo
+  - apple-iphone-air
+  - samsung-galaxy-s26
+  - samsung-galaxy-s26-plus
+  - samsung-galaxy-s26-ultra
+  - samsung-galaxy-z-fold8
+  - samsung-galaxy-z-flip8
+  - samsung-galaxy-a57
+  - google-pixel-11
+  - google-pixel-11-pro
+  - google-pixel-11-pro-xl
+  - google-pixel-10a
+
+# anbieter + modelle (fehlt `modelle`, gilt der Grund für den ganzen
+# Anbieter) + grund + geprueft (Datum der Prüfung am Original) + bis (Ablauf,
+# höchstens 14 Tage nach `geprueft`). Optional `art: nicht_im_portfolio` plus
+# `beleg` (Link auf den Screenshot) und `original` (Seite des Anbieters): nur
+# so eine Ausnahme zeigt die Portfolio-Ansicht der Geräteseite als Lücke, jede
+# andere ist dort eine Messlücke. Nach `bis` ist die Ausnahme ein Befund
+# (rot), bis sie neu geprüft und verlängert oder gestrichen ist. Kommt ein
+# Bündel zurück, warnt der Wächter: Eintrag streichen.
+belegte_luecken:
+  # Nachprüfung 23.11.2026 (Zweig geraete/luecken-pruefen-2311): 14 Einträge mit
+  # Ablauf bis 24.11. an der Anbieterseite neu geprüft und bis 07.12.2026
+  # verlängert (Playwright, Kennung TelcoRadar/1.0, robots.txt beachtet, Cookie-
+  # Dialog abgelehnt, nichts im Warenkorb). Belege: docs/belege/{o2-speicher,
+  # congstar-luecken,1und1-sortiment,tarifwelt}-2311/. Die congstar-Übersicht liegt
+  # ganzseitig vor (27 Geräte, kein 17 Pro Max, kein Duo). Das iPhone 15 steht bei
+  # 1&1 noch in der Sitemap, die Seite meldet aber "nicht mehr verfügbar".
+  # Gestrichen: o2 Galaxy S26 Ultra 512 GB und 1 TB (zwei Einträge). Der Wähler
+  # hängt an der Produktadresse: die Modelladresse bietet bei Black und Cobalt
+  # Violet 512 GB und 1 TB, die Adresse ...-256gb-black-bw nur 256 GB. Die
+  # Messung (256 GB Black, 512 GB Cobalt Violet) und der Wähler widersprechen
+  # sich also nicht; 1 TB ist kaufbar, aber noch nicht gemessen.
+  # congstar: iPhone 17 Pro ist nicht in der Geräteliste. Belegt (05.11.2026,
+  # docs/belege/congstar-17pro-0511/): Apple-Übersicht (3, Screenshot, 4, Linkliste)
+  # und sitemap/devices.xml (5) führen nur 17, 17 Pro Max, 17e, 18 Pro, 18 Pro Max,
+  # Air und 16, kein 17 Pro. Die Einzelseite leitet per 307 auf die Übersicht um
+  # (Screenshot 1 zeigt dort „Gerät derzeit nicht verfügbar“): das allein wäre nur
+  # „nicht lieferbar“ und kein Beleg; maßgeblich ist die fehlende Geräteliste. Die
+  # Portfolio-Ansicht zählt einen Beleg nur, wenn `grund` eine Sortiments-Aussage
+  # trägt („nicht im Sortiment“, „Seite entfernt“, „nicht in der Geräteliste“).
+  # Der Tageslauf liest die Seite weiter und meldet sie als „Gerät nicht mehr
+  # angeboten“; kommt sie zurück, entsteht wieder ein Bündel.
+  # congstar: iPhone 17 Pro weiterhin nicht in der Geräteliste (Nachprüfung
+  # 19.11.2026, Frist aus dem Eintrag vom 05.11.2026 lief heute ab). Belegt
+  # (docs/belege/congstar-17pro-1911/, Playwright, ehrliche Kennung
+  # TelcoRadar/1.0, robots.txt beachtet, nichts im Warenkorb): die Einzelseite
+  # /geraete/apple/apple-iphone-17-pro/ leitet per 307 auf die Apple-Übersicht
+  # um (Screenshot 1). Die Übersicht (Screenshot 2+3, Linkliste 4, 29 Links)
+  # führt nur noch 16, 17, 17e, 18 Pro, 18 Pro Max, Air und Refurbished-Modelle
+  # - kein 17 Pro. Die Sitemap /sitemap/devices.xml (5) bestätigt das (die
+  # beiden Treffer auf "17-pro" sind Xiaomi Redmi Note 17 Pro/Pro Max).
+  - anbieter: congstar
+    modelle:
+      - apple-iphone-17-pro
+    grund: Gerät ist weiterhin nicht in der Geräteliste (Apple-Übersicht) und nicht in der Sitemap; die Seite leitet auf die Übersicht um
+    art: nicht_im_portfolio
+    beleg: https://github.com/Antonio20045/telco_radar/blob/main/docs/belege/congstar-17pro-1911/3-apple-uebersicht-ganz.png
+    original: https://www.congstar.de/geraete/apple/apple-iphone-17-pro/
+    geprueft: "2026-11-19"
+    bis: "2026-12-03"
+  # congstar: iPhone 17 Pro Max ist nicht mehr in der Geräteliste. Lauf
+  # 42356867331 (07.11.2026, 08:46 UTC) war deshalb rot: "congstar, 1
+  # Pflichtmodell ohne Bündel und ohne belegte Lücke: apple-iphone-17-pro-max".
+  # Belegt (08.11.2026, docs/belege/congstar-17promax-0811/): die Einzelseite
+  # /geraete/apple/apple-iphone-17-pro-max/ leitet per 307 auf die
+  # Apple-Übersicht um (redirectFrom=device-details, Screenshot 1). Die
+  # Übersicht (Screenshot 2, Linkliste 3, 28 Links) führt nur noch 18 Pro,
+  # 18 Pro Max, 17, 17e, 16, Air - kein 17 Pro Max mehr. Die Sitemap
+  # /sitemap/devices.xml (4) bestätigt das. Die Links der Übersicht vom
+  # Vorfall-Beleg (docs/belege/congstar-17pro-0511/4, 05.11.2026) führten das
+  # Gerät noch - zwischen 05.11. und 07.11.2026 aus dem Sortiment genommen.
+  # Der Tageslauf liest die Seite weiter; kommt das Gerät zurück, warnt der
+  # Wächter "überholt".
+  - anbieter: congstar
+    modelle:
+      - apple-iphone-17-pro-max
+    grund: Gerät ist nicht mehr in der Geräteliste (Apple-Übersicht) und nicht in der Sitemap; die Seite leitet auf die Übersicht um
+    art: nicht_im_portfolio
+    beleg: https://github.com/Antonio20045/telco_radar/blob/main/docs/belege/congstar-luecken-2311/3-apple-uebersicht-ganz.png
+    original: https://www.congstar.de/geraete/apple/apple-iphone-17-pro-max/
+    geprueft: "2026-11-23"
+    bis: "2026-12-07"
+  # o2: sieben Pflichtmodelle ohne die größte(n) Speicherstufe(n), die ein
+  # anderer Pflichtanbieter führt (Auftrag „o2-Lücken Band S“, 08.11.2026).
+  # Belegt mit echtem Browser (Playwright, Standard-UA, kein Warenkorb): der
+  # Speicher-Wähler der jeweiligen Produktseite (`tef-choice-group
+  # "Speicher:"`) zeigt nur die tatsächlich verkauften Stufen, unabhängig
+  # vom gewählten Tarif - siehe arbeit/o2-original-0811.md (Methodik-Hinweis)
+  # und arbeit/o2-luecken-band-s-0811.md. Jede Zeile einzeln, weil jedes
+  # Modell einen eigenen Beleg trägt.
+  - anbieter: o2
+    modelle:
+      - apple-iphone-17
+    speicher:
+      - 512gb
+    grund: Speicherstufe bei o2 nicht im Sortiment (geprüft 23.11.2026) - der Speicher-Wähler der Produktseite zeigt nur 256 GB
+    art: nicht_im_portfolio
+    beleg: https://github.com/Antonio20045/telco_radar/blob/main/docs/belege/o2-speicher-2311/1-iphone17-nur256gb.png
+    original: https://www.o2online.de/e-shop/apple/apple-iphone-17-details?tarif=o2-mobile-m&ratenzahlung=24&zielgruppe=privatkunden
+    geprueft: "2026-11-23"
+    bis: "2026-12-07"
+  - anbieter: o2
+    modelle:
+      - apple-iphone-17-pro
+    speicher:
+      - 512gb
+    grund: Speicherstufe bei o2 nicht im Sortiment (geprüft 23.11.2026) - der Speicher-Wähler der Produktseite zeigt nur 256 GB
+    art: nicht_im_portfolio
+    beleg: https://github.com/Antonio20045/telco_radar/blob/main/docs/belege/o2-speicher-2311/2-iphone17pro-nur256gb.png
+    original: https://www.o2online.de/e-shop/apple/apple-iphone-17-pro-details?tarif=o2-mobile-m&ratenzahlung=24&zielgruppe=privatkunden
+    geprueft: "2026-11-23"
+    bis: "2026-12-07"
+  - anbieter: o2
+    modelle:
+      - apple-iphone-17-pro-max
+    speicher:
+      - 1024gb
+      - 2048gb
+    grund: Speicherstufe bei o2 nicht im Sortiment (geprüft 23.11.2026) - der Speicher-Wähler der Produktseite zeigt nur 256 GB und 512 GB
+    art: nicht_im_portfolio
+    beleg: https://github.com/Antonio20045/telco_radar/blob/main/docs/belege/o2-speicher-2311/3-iphone17promax-256-und-512gb.png
+    original: https://www.o2online.de/e-shop/apple/apple-iphone-17-pro-max-details?tarif=o2-mobile-m&ratenzahlung=24&zielgruppe=privatkunden
+    geprueft: "2026-11-23"
+    bis: "2026-12-07"
+  - anbieter: o2
+    modelle:
+      - apple-iphone-air
+    speicher:
+      - 512gb
+      - 1024gb
+    grund: Speicherstufe bei o2 nicht im Sortiment (geprüft 23.11.2026) - der Speicher-Wähler der Produktseite zeigt nur 256 GB
+    art: nicht_im_portfolio
+    beleg: https://github.com/Antonio20045/telco_radar/blob/main/docs/belege/o2-speicher-2311/4-iphoneair-nur256gb.png
+    original: https://www.o2online.de/e-shop/apple/apple-iphone-air-details?tarif=o2-mobile-m&ratenzahlung=24&zielgruppe=privatkunden
+    geprueft: "2026-11-23"
+    bis: "2026-12-07"
+  - anbieter: o2
+    modelle:
+      - google-pixel-11
+    speicher:
+      - 512gb
+    grund: Speicherstufe bei o2 nicht im Sortiment (geprüft 23.11.2026) - der Speicher-Wähler der Produktseite zeigt nur 256 GB
+    art: nicht_im_portfolio
+    beleg: https://github.com/Antonio20045/telco_radar/blob/main/docs/belege/o2-speicher-2311/5-pixel11-nur256gb.png
+    original: https://www.o2online.de/e-shop/google/google-pixel-11-details?tarif=o2-mobile-m&ratenzahlung=24&zielgruppe=privatkunden
+    geprueft: "2026-11-23"
+    bis: "2026-12-07"
+  - anbieter: o2
+    modelle:
+      - google-pixel-11-pro-xl
+    speicher:
+      - 512gb
+    grund: Speicherstufe bei o2 nicht im Sortiment (geprüft 23.11.2026) - der Speicher-Wähler der Produktseite zeigt nur 256 GB
+    art: nicht_im_portfolio
+    beleg: https://github.com/Antonio20045/telco_radar/blob/main/docs/belege/o2-speicher-2311/6-pixel11proxl-nur256gb.png
+    original: https://www.o2online.de/e-shop/google/google-pixel-11-pro-xl-details?tarif=o2-mobile-m&ratenzahlung=24&zielgruppe=privatkunden
+    geprueft: "2026-11-23"
+    bis: "2026-12-07"
+  # o2: zwei weitere Speicherstufen ohne Angebot (Auftrag „o2-Rest“, 09.11.2026).
+  # Belegt mit echtem Browser (Playwright, Standard-UA, robots.txt beachtet, kein
+  # Warenkorb), Seitentexte in arbeit/original-duo-o2-0911.md. Die Export-Zeilen
+  # (A37 256 GB abgerufen 14.10., Redmi Note 15 256 GB 30.09.) sind Altbestand. Das
+  # iPhone 17 Pro 512 GB (oben) ist mit dem Beleg vom 09.11.2026 erneuert.
+  - anbieter: o2
+    modelle:
+      - samsung-galaxy-a37
+    speicher:
+      - 256gb
+    grund: Speicherstufe bei o2 nicht im Sortiment (geprüft 23.11.2026) - der Speicher-Wähler der Produktseite hat genau eine Option, 128 GB
+    art: nicht_im_portfolio
+    beleg: https://github.com/Antonio20045/telco_radar/blob/main/docs/belege/o2-speicher-2311/7-galaxya37-nur128gb.png
+    original: https://www.o2online.de/e-shop/samsung/samsung-galaxy-a37-128gb-awesome-charcoal-details?tarif=o2-mobile-on-demand-m&ratenzahlung=24&zielgruppe=privatkunden
+    geprueft: "2026-11-23"
+    bis: "2026-12-07"
+  - anbieter: o2
+    modelle:
+      - xiaomi-redmi-note-15
+    speicher:
+      - 256gb
+    grund: Gerät bei o2 nicht im Sortiment (geprüft 23.11.2026) - die Xiaomi-Liste führt nur das Redmi Note 15 Pro 5G, die frühere Seite ergibt 404
+    art: nicht_im_portfolio
+    beleg: https://github.com/Antonio20045/telco_radar/blob/main/docs/belege/o2-speicher-2311/9-xiaomi-liste-ohne-redmi-note15.png
+    original: https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-15-256gb-schwarz-5g-details
+    geprueft: "2026-11-23"
+    bis: "2026-12-07"
+  # congstar: Apple iPhone Duo ist nicht in der Geräteliste. Belegt (10.11.2026,
+  # docs/belege/congstar-duo-1011/, Playwright, ehrliche Kennung, Menü-Links
+  # statt geratener Adresse, nichts im Warenkorb, Seitentexte in
+  # arbeit/original-congstar-duo-1011.md): die Apple-Kategorie „iPhones mit
+  # Vertrag“ (1, ganze Seite, 28 Einträge) nennt kein „Duo“, die Smartphone-
+  # Kategorie (38 Geräte) ebenso nicht. Die frühere Einzelseite (geratene
+  # Adresse, Soft-404) ist kein Beleg mehr.
+  - anbieter: congstar
+    modelle:
+      - apple-iphone-duo
+    grund: Gerät ist nicht in der Geräteliste (Apple-Übersicht, 27 Geräte, kein Duo) und nicht in der Sitemap
+    art: nicht_im_portfolio
+    beleg: https://github.com/Antonio20045/telco_radar/blob/main/docs/belege/congstar-luecken-2311/3-apple-uebersicht-ganz.png
+    original: https://www.congstar.de/geraete/apple/
+    geprueft: "2026-11-23"
+    bis: "2026-12-07"
+  # congstar: Google Pixel 10a ist aus dem Sortiment genommen. Lauf 45313610566
+  # (24.11.2026) war deshalb rot: "congstar: 1 Pflichtmodelle ohne Bündel und
+  # ohne belegte Lücke: google-pixel-10a". Das Gerät war am 23.11.2026 noch im
+  # Bestand (32 Zeilen, Abruf der Einzelseite). Belegt (24.11.2026,
+  # docs/belege/congstar-pixel10a-2411/, Playwright, ehrliche Kennung
+  # TelcoRadar/1.0, robots.txt beachtet, Cookie-Dialog abgelehnt, nichts im
+  # Warenkorb): die Einzelseite /geraete/google/google-pixel-10a/ leitet per 307
+  # auf die Google-Übersicht um und meldet "Gerät derzeit nicht verfügbar"
+  # (Screenshot 1, 2); die Übersicht (Screenshot 3, Linkliste 4) zeigt nur die vier
+  # Pixel-11-Modelle. Die Sitemap (5) führt das Gerät nicht, das war aber schon am
+  # 23.11. so und ist hier kein Grund. Kommt das Gerät zurück, warnt der Wächter
+  # "überholt".
+  - anbieter: congstar
+    modelle:
+      - google-pixel-10a
+    grund: Gerät ist nicht mehr in der Geräteliste (Google-Übersicht, nur Pixel 11) und nicht in der Sitemap; die Seite leitet auf die Übersicht um
+    art: nicht_im_portfolio
+    beleg: https://github.com/Antonio20045/telco_radar/blob/main/docs/belege/congstar-pixel10a-2411/3-google-uebersicht-ganz.png
+    original: https://www.congstar.de/geraete/google/google-pixel-10a/
+    geprueft: "2026-11-24"
+    bis: "2026-12-08"
+  # 1&1: iPhone 16e und iPhone 15 werden nicht mehr verkauft. Belegt (08.11.2026,
+  # docs/belege/1und1-sortiment-0811/, Playwright, ehrliche Kennung, nichts im
+  # Warenkorb): /iphone-16e leitet auf /iphone-17e um (Screenshot 2; das 17e gibt es
+  # nur ab 256 GB, 128 GB steht dort nicht), /iphone-15 zeigt "Leider ist dieses
+  # Gerät nicht mehr verfügbar" (1); die M-Übersicht (3) führt keines von beiden.
+  # Die Bündelzeilen im Bestand (16e abgerufen 05.11.2026 als "gueltig", 15 am
+  # 08.10.2026) stehen deshalb ohne Preis als Lücke ("nicht im Sortiment", Seite,
+  # Export, Grafik; `report/geraete_sortiment`), nicht als gültiger Preis. Wird
+  # ein Bündel NACH dem Prüfdatum abgerufen, ist das Gerät zurück: die Zeile
+  # zählt wieder, der Wächter warnt "überholt".
+  - anbieter: 1&1
+    modelle:
+      - apple-iphone-16e
+    grund: Gerät ist bei 1&1 nicht im Sortiment; die Seite mobile.1und1.de/iphone-16e leitet auf das iPhone 17e um (erst ab 256 GB)
+    art: nicht_im_portfolio
+    beleg: https://github.com/Antonio20045/telco_radar/blob/main/docs/belege/1und1-sortiment-2311/2-iphone16e-leitet-auf-iphone17e.png
+    original: https://mobile.1und1.de/iphone-16e
+    geprueft: "2026-11-23"
+    bis: "2026-12-07"
+  - anbieter: 1&1
+    modelle:
+      - apple-iphone-15
+    grund: Gerät ist bei 1&1 nicht im Sortiment; die Seite mobile.1und1.de/iphone-15 meldet "Leider ist dieses Gerät nicht mehr verfügbar"
+    art: nicht_im_portfolio
+    beleg: https://github.com/Antonio20045/telco_radar/blob/main/docs/belege/1und1-sortiment-2311/1-iphone15-nicht-mehr-verfuegbar.png
+    original: https://mobile.1und1.de/iphone-15
+    geprueft: "2026-11-23"
+    bis: "2026-12-07"
+  # Saturn/MediaMarkt (Tarifwelt): zwei Pflichtmodelle haben bei einem Netz gar
+  # keinen Tarif. Belegt (08.11.2026, docs/belege/tarifwelt-0811/, Playwright,
+  # ehrliche Kennung, robots.txt beachtet, nichts im Warenkorb): der Dialog
+  # "Tarif ändern" der Produktseite zählt je Netzbetreiber die Tarife des
+  # Geräts. iPhone Duo: Telekom 00 (nur o2 und Vodafone, je ein Tarif). Galaxy
+  # Z Fold8: Telefónica/o2 00 (nur Telekom 02 und Vodafone 01). Der Tageslauf
+  # liest weiter; kommt ein Tarif zurück, warnt der Wächter "überholt". Alle
+  # übrigen leeren Zellen (Band nicht angeboten, Messlücke) sind kein Wächter-
+  # Thema und bleiben "Noch nicht erfasst" (arbeit/tarifwelt-0811.md).
+  - anbieter: "Saturn/MediaMarkt · Telekom-Netz"
+    modelle:
+      - apple-iphone-duo
+    grund: iPhone Duo ist bei Saturn/MediaMarkt mit Telekom-Tarif nicht im Sortiment; der Tarif-Dialog der Produktseite zeigt Telekom 00
+    art: nicht_im_portfolio
+    beleg: https://github.com/Antonio20045/telco_radar/blob/main/docs/belege/tarifwelt-2311/1-iphone-duo-ohne-telekom.png
+    original: https://tarife.mediamarkt.de/smartphones/apple/iphone-duo
+    geprueft: "2026-11-23"
+    bis: "2026-12-07"
+  - anbieter: "Saturn/MediaMarkt · o2-Netz"
+    modelle:
+      - samsung-galaxy-z-fold8
+    grund: Galaxy Z Fold8 ist bei Saturn/MediaMarkt mit o2-Tarif nicht im Sortiment; der Tarif-Dialog der Produktseite zeigt Telefónica 00
+    art: nicht_im_portfolio
+    beleg: https://github.com/Antonio20045/telco_radar/blob/main/docs/belege/tarifwelt-2311/2-galaxy-z-fold8-ohne-o2.png
+    original: https://tarife.mediamarkt.de/smartphones/samsung/galaxy-z-fold-8
+    geprueft: "2026-11-23"
+    bis: "2026-12-07"
+  # Saturn/MediaMarkt (Tarifwelt): drei Pflichtmodelle haben in KEINEM der drei
+  # Netze ein Bündel. Gleich bei allen heißt nach Regel 11 zuerst
+  # "Erfassungslücke" - deshalb am Original nachgemessen (13.11.2026,
+  # docs/belege/tarifwelt-nicht-lieferbar-1311/, ein GET je Modell mit ehrlicher
+  # Kennung, nur die öffentliche Übersicht, nichts im Warenkorb): in
+  # `hardware.variantFilter` steht bei Galaxy S26+ (512 GB, 4 Farben), Galaxy A57
+  # (128 GB, 1 Farbe) und Pixel 10a (128/256 GB, 8 Farben) JEDE Variante auf
+  # `available: false`. Ohne lieferbare Variante gibt die Tarifwelt keine
+  # Tarifliste heraus - es gibt kein Bündel zu messen; im Lauf-Protokoll steht je
+  # Modell nur der eine Übersichtsabruf. Gegenprobe Galaxy S26: 8 von 8 Varianten
+  # lieferbar, derselbe Leser liest sie einwandfrei.
+  # Die Lücke sagt "nicht lieferbar", NICHT "nicht im Sortiment": deshalb ohne
+  # `art: nicht_im_portfolio`, die Portfolio-Ansicht zeigt sie als Messlücke.
+  # Kommt eine Variante zurück, warnt der Wächter "überholt" - dann streichen.
+  - anbieter: "Saturn/MediaMarkt · Telekom-Netz"
+    modelle:
+      - samsung-galaxy-s26-plus
+      - samsung-galaxy-a57
+      - google-pixel-10a
+    grund: Keine lieferbare Variante in der Tarifwelt (geprüft 13.11.2026) - in hardware.variantFilter steht jede Farbe jeder Speicherstufe auf available=false, deshalb gibt die Seite keine Tarifliste und kein Bündel heraus
+    geprueft: "2026-11-13"
+    bis: "2026-11-27"
+  - anbieter: "Saturn/MediaMarkt · Vodafone-Netz"
+    modelle:
+      - samsung-galaxy-s26-plus
+      - samsung-galaxy-a57
+      - google-pixel-10a
+    grund: Keine lieferbare Variante in der Tarifwelt (geprüft 13.11.2026) - in hardware.variantFilter steht jede Farbe jeder Speicherstufe auf available=false, deshalb gibt die Seite keine Tarifliste und kein Bündel heraus
+    geprueft: "2026-11-13"
+    bis: "2026-11-27"
+  - anbieter: "Saturn/MediaMarkt · o2-Netz"
+    modelle:
+      - samsung-galaxy-s26-plus
+      - samsung-galaxy-a57
+      - google-pixel-10a
+    grund: Keine lieferbare Variante in der Tarifwelt (geprüft 13.11.2026) - in hardware.variantFilter steht jede Farbe jeder Speicherstufe auf available=false, deshalb gibt die Seite keine Tarifliste und kein Bündel heraus
+    geprueft: "2026-11-13"
+    bis: "2026-11-27"
+  # Saturn/MediaMarkt (Tarifwelt), Baupaket P6 (13.11.2026, Analyse
+  # "analyse-abdeckung-1313.md"): 486 Modell-Speicher-Zellen standen ohne
+  # Datensatz UND ohne Beleg, davon 103-107 je Netz bei Saturn/MediaMarkt -
+  # weil `MODELL_SLUGS` (collect/geraete/tarifwelt_lauf.py) bis dahin nur die
+  # 18 Pflichtmodelle versuchte. Nachmessung am Original (13.11.2026, ein GET
+  # je Modell an https://tarife-api2.mediamarkt.de/v1/productdetail/<slug>,
+  # ehrliche Kennung, robots.txt von tarife.mediamarkt.de beachtet, nichts im
+  # Warenkorb; Methodik und Rohdaten in
+  # docs/belege/tarifwelt-modelle-1313/README.md):
+  #
+  # (Stand 20.11.2026: sieben - motorola-edge-70 ist wieder lieferbar und steht
+  # in `MODELL_SLUGS`.)
+  # acht weitere Katalogmodelle stehen in der Sitemap, aber JEDE Variante war
+  # beim Abruf `available: false` - wie bei den drei oben bereits belegten
+  # Modellen ist das "nicht lieferbar", NICHT "nicht im Sortiment", deshalb
+  # ohne `art: nicht_im_portfolio`. Sie bleiben bewusst aus `MODELL_SLUGS`
+  # draussen (ein taeglicher Leerlauf-Abruf ohne Nutzen); kommt eine Variante
+  # zurueck, ist das beim naechsten Nachmessen zu pruefen.
+  - anbieter: "Saturn/MediaMarkt · Telekom-Netz"
+    modelle:
+      - samsung-galaxy-z-flip-7
+      - samsung-galaxy-a17
+      - samsung-galaxy-a26
+      - honor-magic-v6
+      - google-pixel-10-pro
+      - xiaomi-redmi-note-15
+      - xiaomi-redmi-note-15-pro
+    grund: Keine lieferbare Variante in der Tarifwelt (geprüft 13.11.2026) - in hardware.variantFilter steht jede Farbe jeder Speicherstufe auf available=false, deshalb gibt die Seite keine Tarifliste und kein Bündel heraus
+    geprueft: "2026-11-13"
+    bis: "2026-11-27"
+  - anbieter: "Saturn/MediaMarkt · Vodafone-Netz"
+    modelle:
+      - samsung-galaxy-z-flip-7
+      - samsung-galaxy-a17
+      - samsung-galaxy-a26
+      - honor-magic-v6
+      - google-pixel-10-pro
+      - xiaomi-redmi-note-15
+      - xiaomi-redmi-note-15-pro
+    grund: Keine lieferbare Variante in der Tarifwelt (geprüft 13.11.2026) - in hardware.variantFilter steht jede Farbe jeder Speicherstufe auf available=false, deshalb gibt die Seite keine Tarifliste und kein Bündel heraus
+    geprueft: "2026-11-13"
+    bis: "2026-11-27"
+  - anbieter: "Saturn/MediaMarkt · o2-Netz"
+    modelle:
+      - samsung-galaxy-z-flip-7
+      - samsung-galaxy-a17
+      - samsung-galaxy-a26
+      - honor-magic-v6
+      - google-pixel-10-pro
+      - xiaomi-redmi-note-15
+      - xiaomi-redmi-note-15-pro
+    grund: Keine lieferbare Variante in der Tarifwelt (geprüft 13.11.2026) - in hardware.variantFilter steht jede Farbe jeder Speicherstufe auf available=false, deshalb gibt die Seite keine Tarifliste und kein Bündel heraus
+    geprueft: "2026-11-13"
+    bis: "2026-11-27"
+  # Dieselbe Nachmessung: 43 weitere Katalogmodelle stehen in KEINEM Pfad der
+  # Sitemap https://tarife.mediamarkt.de/sitemap.xml (gespeichert als
+  # docs/belege/tarifwelt-modelle-1313/sitemap-smartphones-2026-11-13.txt,
+  # 93 Smartphone-Einträge) - anders als bei "nicht lieferbar" ist das eine
+  # Sortimentsaussage (dieselbe Lesart wie bei congstar: fehlt ein Gerät in
+  # der Geräteliste/Sitemap des Anbieters, ist es nicht im Sortiment), deshalb
+  # MIT `art: nicht_im_portfolio`. Betrifft vor allem ältere iPhone- und
+  # Motorola-Generationen sowie Marken, die die Tarifwelt gar nicht führt
+  # (AirPods, Fairphone, Nothing, Telekom "T Phone").
+  - anbieter: "Saturn/MediaMarkt · Telekom-Netz"
+    modelle:
+      - apple-airpods-5
+      - fairphone-6
+      - fairphone-6-plus
+      - samsung-galaxy-a27
+      - samsung-galaxy-a36
+      - samsung-galaxy-a56
+      - samsung-galaxy-s23
+      - samsung-galaxy-s24
+      - samsung-galaxy-s24-ultra
+      - samsung-galaxy-s25-edge
+      - samsung-galaxy-s26-enterprise-edition
+      - samsung-galaxy-xcover7-pro-ee
+      - samsung-galaxy-xcover-7-ee
+      - samsung-galaxy-z-fold-7
+      - motorola-edge-60-neo
+      - motorola-edge-70-fusion
+      - motorola-edge-70-fusion-fifa-edition
+      - motorola-moto-g37
+      - motorola-moto-g77
+      - motorola-razr-70
+      - motorola-razr-fold
+      - motorola-razr-fold-fifa-edition
+      - motorola-signature
+      - nothing-phone-3
+      - nothing-phone-4a
+      - nothing-phone-4a-pro
+      - google-pixel-10-pro-fold
+      - google-pixel-11-pro-fold
+      - telekom-t-phone-3
+      - telekom-t-phone-3-pro
+      - xiaomi-15t
+      - apple-iphone-14
+      - apple-iphone-14-pro
+      - apple-iphone-14-pro-max
+      - apple-iphone-15
+      - apple-iphone-15-plus
+      - apple-iphone-15-pro
+      - apple-iphone-15-pro-max
+      - apple-iphone-16
+      - apple-iphone-16-plus
+      - apple-iphone-16-pro
+      - apple-iphone-16-pro-max
+      - apple-iphone-16e
+    grund: Gerät ist in keinem Pfad der MediaMarkt-Tarifwelt-Sitemap (sitemap.xml, 93 Smartphone-Einträge, geprüft 13.11.2026) - Sortimentsaussage, keine Messlücke
+    art: nicht_im_portfolio
+    beleg: https://github.com/Antonio20045/telco_radar/blob/main/docs/belege/tarifwelt-modelle-1313/sitemap-smartphones-2026-11-13.txt
+    original: https://tarife.mediamarkt.de/sitemap.xml
+    geprueft: "2026-11-13"
+    bis: "2026-11-27"
+  - anbieter: "Saturn/MediaMarkt · Vodafone-Netz"
+    modelle:
+      - apple-airpods-5
+      - fairphone-6
+      - fairphone-6-plus
+      - samsung-galaxy-a27
+      - samsung-galaxy-a36
+      - samsung-galaxy-a56
+      - samsung-galaxy-s23
+      - samsung-galaxy-s24
+      - samsung-galaxy-s24-ultra
+      - samsung-galaxy-s25-edge
+      - samsung-galaxy-s26-enterprise-edition
+      - samsung-galaxy-xcover7-pro-ee
+      - samsung-galaxy-xcover-7-ee
+      - samsung-galaxy-z-fold-7
+      - motorola-edge-60-neo
+      - motorola-edge-70-fusion
+      - motorola-edge-70-fusion-fifa-edition
+      - motorola-moto-g37
+      - motorola-moto-g77
+      - motorola-razr-70
+      - motorola-razr-fold
+      - motorola-razr-fold-fifa-edition
+      - motorola-signature
+      - nothing-phone-3
+      - nothing-phone-4a
+      - nothing-phone-4a-pro
+      - google-pixel-10-pro-fold
+      - google-pixel-11-pro-fold
+      - telekom-t-phone-3
+      - telekom-t-phone-3-pro
+      - xiaomi-15t
+      - apple-iphone-14
+      - apple-iphone-14-pro
+      - apple-iphone-14-pro-max
+      - apple-iphone-15
+      - apple-iphone-15-plus
+      - apple-iphone-15-pro
+      - apple-iphone-15-pro-max
+      - apple-iphone-16
+      - apple-iphone-16-plus
+      - apple-iphone-16-pro
+      - apple-iphone-16-pro-max
+      - apple-iphone-16e
+    grund: Gerät ist in keinem Pfad der MediaMarkt-Tarifwelt-Sitemap (sitemap.xml, 93 Smartphone-Einträge, geprüft 13.11.2026) - Sortimentsaussage, keine Messlücke
+    art: nicht_im_portfolio
+    beleg: https://github.com/Antonio20045/telco_radar/blob/main/docs/belege/tarifwelt-modelle-1313/sitemap-smartphones-2026-11-13.txt
+    original: https://tarife.mediamarkt.de/sitemap.xml
+    geprueft: "2026-11-13"
+    bis: "2026-11-27"
+  - anbieter: "Saturn/MediaMarkt · o2-Netz"
+    modelle:
+      - apple-airpods-5
+      - fairphone-6
+      - fairphone-6-plus
+      - samsung-galaxy-a27
+      - samsung-galaxy-a36
+      - samsung-galaxy-a56
+      - samsung-galaxy-s23
+      - samsung-galaxy-s24
+      - samsung-galaxy-s24-ultra
+      - samsung-galaxy-s25-edge
+      - samsung-galaxy-s26-enterprise-edition
+      - samsung-galaxy-xcover7-pro-ee
+      - samsung-galaxy-xcover-7-ee
+      - samsung-galaxy-z-fold-7
+      - motorola-edge-60-neo
+      - motorola-edge-70-fusion
+      - motorola-edge-70-fusion-fifa-edition
+      - motorola-moto-g37
+      - motorola-moto-g77
+      - motorola-razr-70
+      - motorola-razr-fold
+      - motorola-razr-fold-fifa-edition
+      - motorola-signature
+      - nothing-phone-3
+      - nothing-phone-4a
+      - nothing-phone-4a-pro
+      - google-pixel-10-pro-fold
+      - google-pixel-11-pro-fold
+      - telekom-t-phone-3
+      - telekom-t-phone-3-pro
+      - xiaomi-15t
+      - apple-iphone-14
+      - apple-iphone-14-pro
+      - apple-iphone-14-pro-max
+      - apple-iphone-15
+      - apple-iphone-15-plus
+      - apple-iphone-15-pro
+      - apple-iphone-15-pro-max
+      - apple-iphone-16
+      - apple-iphone-16-plus
+      - apple-iphone-16-pro
+      - apple-iphone-16-pro-max
+      - apple-iphone-16e
+    grund: Gerät ist in keinem Pfad der MediaMarkt-Tarifwelt-Sitemap (sitemap.xml, 93 Smartphone-Einträge, geprüft 13.11.2026) - Sortimentsaussage, keine Messlücke
+    art: nicht_im_portfolio
+    beleg: https://github.com/Antonio20045/telco_radar/blob/main/docs/belege/tarifwelt-modelle-1313/sitemap-smartphones-2026-11-13.txt
+    original: https://tarife.mediamarkt.de/sitemap.xml
+    geprueft: "2026-11-13"
+    bis: "2026-11-27"
+  # congstar: Xiaomi 17 (Basis-Modell) ist nicht in der Geräteliste. Die
+  # Portfolio-Ansicht der Geräteseite zeigte das als offene Messlücke, obwohl
+  # bereits am 18.11.2026 nachgewiesen war, dass congstar das Gerät nicht
+  # führt. Belegt (18.11.2026, ein GET auf die öffentliche Sitemap, ehrliche
+  # Kennung, robots.txt von congstar.de erlaubt Sitemaps ausdrücklich, kein
+  # Login/Checkout/Suche-Pfad, Rohdaten gesichert unter
+  # docs/belege/congstar-xiaomi17-1118/sitemap-devices-2026-11-18.txt, 581
+  # Zeilen): die Sitemap listet bei Xiaomi nur Leica Leitz Phone powered by
+  # Xiaomi, Xiaomi 17 Ultra, 17T, 17T Pro, 18 Pro, 18 Pro Max und vier Redmi-
+  # Modelle - kein "xiaomi-17/" (Basis). Kein Screenshot, weil kein Geräte-
+  # oder Klick-Lauf gestartet wurde (dieselbe Lesart wie bei den MediaMarkt-
+  # Sitemap-Belegen oben: Sitemap-Textabzug statt Screenshot). Der Tageslauf
+  # liest die Sitemap weiter; kommt das Gerät zurück, warnt der Wächter
+  # "überholt".
+  - anbieter: congstar
+    modelle:
+      - xiaomi-17
+    grund: Gerät ist bei congstar nicht im Sortiment (Sitemap https://www.congstar.de/sitemap/devices.xml geprüft 18.11.2026, führt kein Xiaomi 17 Basis-Modell)
+    art: nicht_im_portfolio
+    beleg: https://github.com/Antonio20045/telco_radar/blob/main/docs/belege/congstar-xiaomi17-1118/sitemap-devices-2026-11-18.txt
+    original: https://www.congstar.de/sitemap/devices.xml
+    geprueft: "2026-11-18"
+    bis: "2026-12-02"
