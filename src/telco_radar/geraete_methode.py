@@ -45,6 +45,9 @@ def gesamtkosten(w: dict) -> float | None:
     if rate and raten:
         geraet += rate * (raten - 1) + (schluss or rate)
     tarif, monate = _zahl(w.get("tarif_eur")), _zahl(w.get("laufzeit_monate"))
+    zusammen = _zahl(w.get("monat_gesamt_eur"))
+    if monate and not tarif and not rate and zusammen:
+        return round(geraet + anschluss + zusammen * monate, 2)
     summe = geraet + anschluss + (tarif * monate if tarif and monate else 0.0)
     return round(summe, 2) if summe else None
 
@@ -132,6 +135,7 @@ def aufbereiten(ordner: Path, heute: date | None = None) -> dict:
                     "rate": _zahl(w.get("rate_eur")),
                     "raten": _zahl(w.get("raten")),
                     "tarif_eur": _zahl(w.get("tarif_eur")),
+                    "monat_gesamt": _zahl(w.get("monat_gesamt_eur")),
                     "rueckgabe": _zahl(w.get("rueckgabe_rabatt_eur")),
                     "gesamt": gesamtkosten(w),
                     "zitat": w.get("kasten") or "",

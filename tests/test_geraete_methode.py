@@ -110,3 +110,13 @@ def test_geraete_mehrerer_anbieter_stehen_zusammen(tmp_path):
 
 def test_leerer_oder_fehlender_ordner_hat_keine_daten(tmp_path):
     assert not gm.aufbereiten(tmp_path / "fehlt")["hat_daten"]
+
+
+def test_gesamtkosten_mit_monatspreis_fuer_geraet_und_tarif_zusammen():
+    w = {
+        "heute_eur": 1,
+        "anschluss_eur": 0,
+        "monat_gesamt_eur": 52.99,
+        "laufzeit_monate": 36,
+    }
+    assert gm.gesamtkosten(w) == round(1 + 52.99 * 36, 2)

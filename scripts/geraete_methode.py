@@ -64,6 +64,7 @@ FELDER = {
     "raten": "Zahl der Raten",
     "schlussrate_eur": "letzte Rate, falls abweichend",
     "tarif_eur": "regulärer Monatspreis des Tarifs",
+    "monat_gesamt_eur": "Monatspreis Gerät und Tarif zusammen, nur wenn nur so genannt",
     "rueckgabe_rabatt_eur": "Rabatt nur bei Rückgabe eines Altgeräts",
 }
 ZAHLEN = [f for f in FELDER if f not in ("geraet", "tarif")]

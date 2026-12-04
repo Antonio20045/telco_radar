@@ -49,7 +49,7 @@
           <td>{{ z.anbieter }}</td>
           <td>{{ z.gewaehlt | join(' · ') }}{% if z.tarif %}<br><small>{{ z.tarif }}{% if z.laufzeit %}, {{ z.laufzeit | int }} Monate{% endif %}</small>{% endif %}</td>
           <td class="num">{{ eur(z.heute) }}</td>
-          <td class="num">{% if z.rate %}{{ eur(z.rate) }}{% if z.raten %} × {{ z.raten | int }}{% endif %}{% else %}–{% endif %}</td>
+          <td class="num">{% if z.rate %}{{ eur(z.rate) }}{% if z.raten %} × {{ z.raten | int }}{% endif %}{% elif z.monat_gesamt %}{{ eur(z.monat_gesamt) }}<br><small>mit Tarif</small>{% else %}–{% endif %}</td>
           <td class="num">{{ eur(z.tarif_eur) }}</td>
           <td class="num"><b>{{ eur(z.gesamt) }}</b>{% if z.rueckgabe %}<br><small>Rückgabe-Rabatt {{ eur(z.rueckgabe) }} nicht eingerechnet</small>{% endif %}</td>
           <td><a href="{{ z.url }}" rel="noopener" title="{{ z.zitat }}">Seite vom {{ z.datum }}</a></td>
