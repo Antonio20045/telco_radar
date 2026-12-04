@@ -1,0 +1,19 @@
+# Anbieter für scripts/geraete_methode.py (eine Methode für alle Anbieter).
+# Je Anbieter steht hier NUR die Übersichtsseite der Smartphones. Alles andere
+# (welche Geräte, welche Wahlmöglichkeiten, welche Preise) findet die Methode
+# selbst. Ein neuer Anbieter ist eine neue Zeile.
+anbieter:
+  - {name: Telekom, start: "https://www.telekom.de/shop/geraete/smartphones"}
+  - {name: Vodafone, start: "https://www.vodafone.de/privat/handys-tablets-tarife/smartphones.html"}
+  - {name: o2, start: "https://www.o2online.de/handys/"}
+  - {name: 1&1, start: "https://mobile.1und1.de/handys"}
+  - {name: congstar, start: "https://www.congstar.de/geraete/"}
+  - {name: mobilcom-debitel, start: "https://www.freenet.de/handys/"}
+  - {name: Blau, start: "https://www.blau.de/e-shop/neue-handys"}
+  - {name: otelo, start: "https://www.otelo.de/handy-mit-vertrag"}
+  - {name: ALDI TALK, start: "https://www.alditalk.de/smartphones"}
+  - {name: klarmobil, start: "https://www.klarmobil.de/handys"}
+  - {name: smartmobil, start: "https://www.smartmobil.de/handys"}
+  - {name: WinSIM, start: "https://www.winsim.de/handys"}
+  - {name: MediaMarkt, start: "https://www.mediamarkt.de/de/category/smartphones-276.html"}
+  - {name: Saturn, start: "https://www.saturn.de/de/category/smartphones-276.html"}
