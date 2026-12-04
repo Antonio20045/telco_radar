@@ -35,7 +35,7 @@
      oben. Die Aufmacher-Gestalt haengt im CSS an `.aufmacher :is(h1,h2)`. #}
   <h2 class="szl"><a href="{{ a.url }}" target="_blank" rel="noopener">{{ a.schlagzeile }}</a></h2>
   {% if a.image %}
-  <figure class="aufmacher-bild">
+  <figure class="aufmacher-bild" data-bild-ersatz="ohne-bild">
     <img src="{{ prefix }}images/{{ a.image }}" alt=""
          {% if a.image_w %}width="{{ a.image_w }}" height="{{ a.image_h }}"{% endif %}
          loading="eager">
@@ -59,7 +59,7 @@
   {% for h in t.zwei %}
   <article class="stueck stueck-mittel{% if not h.image %} ohne-bild{% endif %}">
     <a href="{{ h.url }}" target="_blank" rel="noopener">
-      {% if h.image %}<span class="stueck-bild"><img src="{{ prefix }}images/{{ h.image }}" alt=""
+      {% if h.image %}<span class="stueck-bild" data-bild-ersatz="ohne-bild"><img src="{{ prefix }}images/{{ h.image }}" alt=""
          {% if h.image_w %}width="{{ h.image_w }}" height="{{ h.image_h }}"{% endif %}
          loading="lazy"></span>{% endif %}
       <span class="stueck-kicker">{{ h.absender }}{% if h.date %} &middot; {{ h.date | date_de }}{% endif %}</span>

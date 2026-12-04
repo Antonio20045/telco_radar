@@ -65,10 +65,12 @@
 {# Bild oder Schriftkachel - nie ein leerer Kasten. Dieselbe Regel wie auf
    der Promo Uebersicht: die Kachel ist die zweite gueltige Form einer Karte,
    nicht der Notnagel fuer ein fehlendes Bild. #}
-<span class="dzk-motiv">
+<span class="dzk-motiv"{% if e.image %} data-bild-ersatz="ohne-bild"{% endif %}>
   {% if e.image %}<img src="{{ prefix }}images/{{ e.image }}" alt=""
      {% if e.image_w %}width="{{ e.image_w }}" height="{{ e.image_h }}"{% endif %}
      loading="lazy">
+  {# Laedt das Bild nicht, tauscht app.js die Flaeche gegen diese Kachel. #}
+  <template><span class="dzk-motiv"><span class="dzk-kachel">{{ e.kachelwort }}</span></span></template>
   {% else %}<span class="dzk-kachel">{{ e.kachelwort }}</span>{% endif %}
 </span>
 {% endmacro %}

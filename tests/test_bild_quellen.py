@@ -138,3 +138,30 @@ def test_render_bau_scheitert_laut_wenn_kein_bild_zu_holen_ist(tmp_path, monkeyp
 def test_fremde_bildordner_sind_vom_repo_ausgeschlossen(ordner):
     zeilen = (WURZEL / ".gitignore").read_text(encoding="utf-8").splitlines()
     assert ordner in zeilen
+
+
+def test_render_bau_versucht_ein_gescheitertes_bild_ein_zweites_mal(
+    tmp_path, monkeypatch
+):
+    """04.12.2026: mobile.1und1.de lieferte dem Render-Bau 23 Bilder nicht."""
+    bau = _bau_modul()
+    monkeypatch.setattr(bau, "NACHVERSUCH_PAUSE_S", 0)
+    ordner = tmp_path / "data" / "state" / "promo_images"
+    bild_quellen.merke(ordner, "p-1280.jpg", URL, 1280, 1280, 720)
+    site = tmp_path / "site"
+    site.mkdir()
+    (site / "promo.html").write_text('<img src="promo/images/p-1280.jpg">')
+    abrufe: list[str] = []
+
+    def handler(anfrage: httpx.Request) -> httpx.Response:
+        abrufe.append(str(anfrage.url))
+        if len(abrufe) == 1:
+            return httpx.Response(429)
+        return httpx.Response(
+            200, content=_jpeg(1600, 900), headers={"content-type": "image/jpeg"}
+        )
+
+    monkeypatch.setattr(report_bilder, "TRANSPORT", httpx.MockTransport(handler))
+    assert bau.main(["--root", str(tmp_path)]) == 0
+    assert (site / "promo" / "images" / "p-1280.jpg").exists()
+    assert abrufe == [URL, URL]

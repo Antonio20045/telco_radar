@@ -5944,3 +5944,37 @@ grFilterleiste('wr-abweichung', 'gr-wmehr');
     else if (ev.key === 'Tab') tabulator(ev);
   });
 })();
+
+/* Fremdbild, das nicht laedt: Seit 04.12.2026 holt Render die Presse-, Promo-
+   und Videobilder beim Bau von ihrer Quelle; sperrt eine Quelle den Abruf (am
+   04.12. lieferte mobile.1und1.de Render 23 Bilder nicht), fehlt die Datei. Die
+   Karte nimmt dann die Form an, die der Server ohne Bild gebaut haette: die
+   Flaeche mit `data-bild-ersatz` weicht dem Inhalt ihres <template> (oder
+   verschwindet), die Karte bekommt die genannte Klasse, und was nur mit Bild
+   Sinn ergibt (`data-nur-mit-bild`), geht mit. Nie ein kaputtes Bild. error
+   bubbelt nicht - deshalb Capture; was schon vor diesem Skript scheiterte,
+   findet der Durchgang beim Laden. */
+(function () {
+  function ersetze(bild) {
+    var flaeche = bild.closest('[data-bild-ersatz]');
+    if (!flaeche || !flaeche.parentNode) return;
+    var karte = flaeche.parentNode.closest ? flaeche.parentNode.closest('article') : null;
+    var klasse = flaeche.getAttribute('data-bild-ersatz');
+    if (karte && klasse) karte.classList.add(klasse);
+    if (karte) {
+      var weg = karte.querySelectorAll('[data-nur-mit-bild]');
+      for (var i = 0; i < weg.length; i++) weg[i].remove();
+    }
+    var vorlage = flaeche.querySelector('template');
+    if (vorlage) flaeche.replaceWith(vorlage.content.cloneNode(true));
+    else flaeche.remove();
+  }
+  document.addEventListener('error', function (ev) {
+    var bild = ev.target;
+    if (bild && bild.tagName === 'IMG' && bild.closest) ersetze(bild);
+  }, true);
+  var bilder = document.querySelectorAll('[data-bild-ersatz] img, img[data-bild-ersatz]');
+  for (var i = 0; i < bilder.length; i++) {
+    if (bilder[i].complete && !bilder[i].naturalWidth && bilder[i].getAttribute('src')) ersetze(bilder[i]);
+  }
+})();
