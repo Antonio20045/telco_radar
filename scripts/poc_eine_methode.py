@@ -72,7 +72,9 @@ _ELEMENTE_JS = r"""
   const pfad = (e) => {
     const t = [];
     for (let k = e; k && k !== document.body; k = k.parentElement) {
-      if (k.id && document.querySelectorAll("#" + CSS.escape(k.id)).length === 1) {
+      // Zufalls-ids (Ziffern, react, ":") wechseln beim Neuladen: nicht nutzen
+      if (k.id && !/\d{3}|react|:/i.test(k.id)
+          && document.querySelectorAll("#" + CSS.escape(k.id)).length === 1) {
         t.unshift("#" + CSS.escape(k.id)); return t.join(" > ");
       }
       let n = 1;
@@ -194,7 +196,8 @@ class Browser:
         sonst den ersten SICHTBAREN Treffer mit demselben Text (Menüs und mobile
         Varianten enthalten oft unsichtbare Doppelgänger)."""
         ort = self.seite.locator(element["pfad"]).first
-        kurz = element["text"][:30]
+        # Die ersten Wörter genügen; Kacheltexte sind oft lange Verkettungen
+        kurz = " ".join(element["text"].split()[:3])
         with contextlib.suppress(PlaywrightFehler):
             if not (ort.is_visible() and kurz in " ".join(ort.inner_text().split())):
                 treffer = self.seite.get_by_text(kurz)
@@ -278,9 +281,21 @@ def waehle(b: Browser, ki: Ki, ziel: str) -> bool:
         if not isinstance(nr, int) or not 0 <= nr < len(elemente):
             b.seite.keyboard.press("Escape")
             b.ruhe()
-            return b.fenster() is None
-        b.klicke(elemente[nr])
-    return b.fenster() is None
+            if b.fenster() is not None:
+                _fenster_offen(f"KI-Antwort {antwort!r}, Escape half nicht", elemente)
+                return False
+            return True
+        if not b.klicke(elemente[nr]):
+            _fenster_offen(f"Klick auf Nr. {nr} gescheitert", elemente)
+    if b.fenster() is not None:
+        _fenster_offen(f"nach {SCHRITTE} Schritten", b.elemente(b.fenster()))
+        return False
+    return True
+
+
+def _fenster_offen(grund: str, elemente: list[dict]) -> None:
+    angebot = " | ".join(e["text"][:40] for e in elemente[:12])
+    print(f"    Fenster bleibt offen ({grund}). Angeboten: {angebot}"[:600])
 
 
 def achsen(b: Browser, ki: Ki) -> dict[str, list[dict]]:
@@ -344,7 +359,9 @@ def lies(b: Browser, ki: Ki) -> dict:
     kasten = str(werte.get("kasten") or "")
     seite = " ".join(text.split())
     teile = [" ".join(t.split()) for t in re.split(r"\n| / ", kasten) if t.strip()]
-    falsch = [] if teile and all(t in seite for t in teile) else ["kasten"]
+    ganz = " ".join(kasten.split())
+    belegt = teile and (all(t in seite for t in teile) or ganz in seite)
+    falsch = [] if belegt else ["kasten"]
     # Geldbeträge müssen im Zitat stehen; Speicher, Laufzeit und 0 nicht
     falsch += [
         f
