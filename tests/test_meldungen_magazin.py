@@ -167,12 +167,9 @@ def test_t_mobile_ausland_steht_nicht_unter_deutschland():
         title="T-Mobile picks crazy week to launch T-Mix",
     )
     de = dict(_h(2, 4, operator="Deutsche Telekom"), title="Telekom senkt Preise")
-    mit_land = dict(_h(3, 4, operator="Deutsche Telekom"), land="US", title="Telekom")
     cfg = _cfg("Deutsche Telekom")
-    a = meldungen_seite.ausgabe({"highlights": [us, de, mit_land]}, cfg)
+    a = meldungen_seite.ausgabe({"highlights": [us, de]}, cfg)
     assert a["deutschland"] == [de]
-    land_de = dict(_h(4, 3, operator="Orange"), land="DE")
-    assert meldungen_seite.ist_deutschland(land_de, set())
 
 
 def test_dieselbe_adresse_steht_einmal_und_die_neueste_gilt():

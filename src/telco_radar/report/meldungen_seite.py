@@ -10,11 +10,9 @@ wegschieben). Reihenfolge: Dringlichkeit, dann Zahl der Quellen, dann
 Bezug zu uns, dann Datum. Aelteres steht in den frueheren Ausgaben
 (Liste am Seitenende). Meldungen der KI-Anbieter stehen nur auf der KI-Seite.
 
-Deutschland heisst: der Markt der Meldung ist Deutschland (Feld `land`
-aus der Bewertung). Aeltere Berichte ohne `land` zaehlen ueber das
-Watchlist-Land des Betreibers, ausser die Meldung nennt "T-Mobile" -
-die Marke fuehrt die Telekom in Deutschland nicht, gemeint ist dann
-immer eine Auslandstochter.
+Deutschland heisst: der Betreiber steht in der Watchlist mit Land DE, und
+die Meldung nennt nicht "T-Mobile" - die Marke fuehrt die Telekom in
+Deutschland nicht, gemeint ist dann immer eine Auslandstochter.
 
 Jede Meldung steht genau einmal auf der Seite. Der Schwerpunkt verweist
 nur auf Meldungen, die weiter oben oder unten vollstaendig stehen.
@@ -151,9 +149,6 @@ def zeitung(wochen: list[dict], ohne_region: str | None = None) -> list[dict]:
 
 def ist_deutschland(h: dict, de: set[str]) -> bool:
     """Ob der Markt der Meldung Deutschland ist (siehe Moduldoku)."""
-    land = str(h.get("land") or "").strip().upper()
-    if land:
-        return land == DEUTSCHLAND
     text = " ".join(
         str(h.get(k) or "") for k in ("title", "headline", "schlagzeile")
     ).lower()
