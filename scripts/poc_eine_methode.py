@@ -82,13 +82,19 @@ _ELEMENTE_JS = r"""
     }
     return "body > " + t.join(" > ");
   };
+  // Text des nächsten Vorfahren mit Text, für Eingaben ohne eigene Beschriftung
+  const umgebung = (e) => {
+    for (let k = e.parentElement, i = 0; k && i < 4; k = k.parentElement, i++)
+      if ((k.innerText || "").trim()) return k.innerText;
+    return "";
+  };
   const sel = "button, a[href], input[type=radio], label, select, [role=button], "
     + "[role=radio], [role=tab], [role=option], [aria-pressed], [aria-checked]";
   return [...root.querySelectorAll(sel)]
     .filter((e) => sichtbar(e) && !e.disabled).map((e) => ({
     text: (e.innerText || (e.labels && e.labels[0] && e.labels[0].innerText)
       || e.getAttribute("aria-label")
-      || (e.closest("li, [role=radio], div") || {}).innerText || e.value || "")
+      || umgebung(e) || e.value || "")
       .replace(/[\s­]+/g, " ").trim().slice(0, 80),
     markiert: e.checked === true || ["aria-pressed", "aria-checked", "aria-selected"]
       .some((a) => e.getAttribute(a) === "true"),
@@ -183,16 +189,27 @@ class Browser:
     def elemente(self, wurzel: str | None = None) -> list[dict]:
         return self.seite.evaluate(_ELEMENTE_JS, wurzel)[:ELEMENTE]
 
-    def klicke(self, pfad: str) -> bool:
-        ort = self.seite.locator(pfad).first
+    def klicke(self, element: dict) -> bool:
+        """Klickt das Element: am gemerkten Pfad, wenn dort sichtbar dasselbe steht,
+        sonst den ersten SICHTBAREN Treffer mit demselben Text (Menüs und mobile
+        Varianten enthalten oft unsichtbare Doppelgänger)."""
+        ort = self.seite.locator(element["pfad"]).first
+        kurz = element["text"][:30]
+        with contextlib.suppress(PlaywrightFehler):
+            if not (ort.is_visible() and kurz in " ".join(ort.inner_text().split())):
+                treffer = self.seite.get_by_text(kurz)
+                for i in range(min(treffer.count(), 10)):
+                    if treffer.nth(i).is_visible():
+                        ort = treffer.nth(i)
+                        break
         try:
             ort.click(timeout=8000)
         except PlaywrightFehler as fehler:
-            # verdeckte oder unsichtbare Eingabe (etwa ein Radio unter einer Karte)
             try:
                 ort.click(timeout=5000, force=True)
             except PlaywrightFehler:
-                print(f"    Klick gescheitert: {str(fehler).splitlines()[0][:140]}")
+                grund = [z for z in str(fehler).splitlines() if z.strip()][:6]
+                print("    Klick gescheitert: " + " | ".join(grund)[:400])
                 return False
         self.ruhe()
         return True
@@ -262,7 +279,7 @@ def waehle(b: Browser, ki: Ki, ziel: str) -> bool:
             b.seite.keyboard.press("Escape")
             b.ruhe()
             return b.fenster() is None
-        b.klicke(elemente[nr]["pfad"])
+        b.klicke(elemente[nr])
     return b.fenster() is None
 
 
@@ -271,7 +288,7 @@ def achsen(b: Browser, ki: Ki) -> dict[str, list[dict]]:
     Nennt die KI ein Element, nach dessen Klick eine Wahl erst sichtbar wird, wird
     es geklickt und Frage A für das Neue gestellt (höchstens SCHRITTE mal)."""
     gefunden: dict[str, list[dict]] = {}
-    weg: list[str] = []
+    weg: list[dict] = []
     for _ in range(SCHRITTE):
         elemente = b.elemente(b.fenster())
         antwort = ki.frage(
@@ -288,7 +305,7 @@ def achsen(b: Browser, ki: Ki) -> dict[str, list[dict]]:
             break
         for a in ACHSEN:
             optionen = [
-                {"weg": [*weg, elemente[n]["pfad"]], "text": elemente[n]["text"]}
+                {"weg": [*weg, elemente[n]], "text": elemente[n]["text"]}
                 for n in antwort.get(a) or []
                 if isinstance(n, int) and 0 <= n < len(elemente)
             ]
@@ -297,7 +314,7 @@ def achsen(b: Browser, ki: Ki) -> dict[str, list[dict]]:
         nr = antwort.get("erst_klicken")
         if not isinstance(nr, int) or not 0 <= nr < len(elemente):
             break
-        weg = [*weg, elemente[nr]["pfad"]]
+        weg = [*weg, elemente[nr]]
         b.klicke(weg[-1])
     return gefunden
 
@@ -325,16 +342,28 @@ def lies(b: Browser, ki: Ki) -> dict:
     )
     werte = antwort if isinstance(antwort, dict) else {}
     kasten = str(werte.get("kasten") or "")
-    echt = bool(kasten) and " ".join(kasten.split()) in " ".join(text.split())
-    falsch = [] if echt else ["kasten"]
+    seite = " ".join(text.split())
+    teile = [" ".join(t.split()) for t in re.split(r"\n| / ", kasten) if t.strip()]
+    falsch = [] if teile and all(t in seite for t in teile) else ["kasten"]
+    # Geldbeträge müssen im Zitat stehen; Speicher, Laufzeit und 0 nicht
     falsch += [
-        f for f in ZAHLEN if werte.get(f) is not None and not steht_da(werte[f], kasten)
+        f
+        for f in ZAHLEN
+        if f.endswith("_eur")
+        and als_zahl(werte.get(f))
+        and not steht_da(werte[f], kasten)
     ]
     return {
         "werte": werte,
         "nicht_belegt": falsch,
         "belegt": bool(werte) and not falsch,
     }
+
+
+def als_zahl(wert: object) -> float | None:
+    with contextlib.suppress(TypeError, ValueError):
+        return float(str(wert).replace(",", "."))
+    return None
 
 
 def steht_da(wert: object, text: str) -> bool:
@@ -366,7 +395,8 @@ def geraet(b: Browser, ki: Ki, url: str, aus: Path, grenze: int) -> dict:
     for nr, kombi in enumerate(alle[:: max(1, len(alle) // grenze)][:grenze]):
         if nr and not b.oeffne(url):
             break
-        ok = all(waehle_option(b, ki, o) for o in kombi)
+        reihe = sorted(kombi, key=lambda o: -len(o["weg"]))
+        ok = all(waehle_option(b, ki, o) for o in reihe)
         bild = aus / f"{hashlib.md5(f'{url}{nr}'.encode()).hexdigest()[:10]}.png"
         b.seite.screenshot(path=str(bild))
         x = lies(b, ki) if ok else {"werte": {}, "nicht_belegt": [], "belegt": False}
