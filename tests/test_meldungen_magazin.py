@@ -125,21 +125,19 @@ def test_ein_neuer_lauf_schiebt_wichtiges_der_woche_nicht_weg():
     alles der letzten sieben Tage, nach Dringlichkeit."""
     neu = [_h(i, 3, "tarife") for i in range(60)]
     alt = [_h(500, 5, "tarife")]
-    sichtbar, archiv = meldungen_seite.zeitung(
-        [_w("2026-11-10", neu), _w("2026-11-07", alt)]
-    )
+    sichtbar = meldungen_seite.zeitung([_w("2026-11-10", neu), _w("2026-11-07", alt)])
     assert sichtbar[0]["url"] == "https://example.com/500"
-    assert len(sichtbar) == 61 and archiv == []
+    assert len(sichtbar) == 61
 
 
-def test_aelter_als_das_fenster_geht_ins_archiv():
+def test_aelter_als_das_fenster_steht_nur_in_frueheren_ausgaben():
     from datetime import date, timedelta
 
     stichtag = date(2026, 10, 12)
     tage = meldungen_seite.FENSTER_TAGE
     drin = (stichtag - timedelta(days=tage)).isoformat()
     raus = (stichtag - timedelta(days=tage + 1)).isoformat()
-    sichtbar, archiv = meldungen_seite.zeitung(
+    sichtbar = meldungen_seite.zeitung(
         [
             _w(stichtag.isoformat(), [_h(1, 2)]),
             _w(drin, [_h(2, 5)]),
@@ -150,13 +148,12 @@ def test_aelter_als_das_fenster_geht_ins_archiv():
         "https://example.com/2",
         "https://example.com/1",
     ]
-    assert [h["url"] for h in archiv] == ["https://example.com/3"]
 
 
 def test_ki_anbieter_stehen_nicht_auf_der_meldungsseite():
     ki = dict(_h(1, 5), region="KI-Anbieter")
     netz = dict(_h(2, 3), region="Europa")
-    sichtbar, _ = meldungen_seite.zeitung([_w("2026-10-12", [ki, netz])], "KI-Anbieter")
+    sichtbar = meldungen_seite.zeitung([_w("2026-10-12", [ki, netz])], "KI-Anbieter")
     assert [h["url"] for h in sichtbar] == ["https://example.com/2"]
     cfg = SimpleNamespace(operators=[], theme_names={"thema:ki": "KI-Anbieter"})
     a = meldungen_seite.ausgabe({"highlights": [ki, netz]}, cfg)
@@ -182,10 +179,10 @@ def test_dieselbe_adresse_steht_einmal_und_die_neueste_gilt():
     neu = _h(1, 4)
     neu["url"] = "https://www.example.com/1/?utm_source=x"
     alt = _h(1, 2)
-    sichtbar, archiv = meldungen_seite.zeitung(
+    sichtbar = meldungen_seite.zeitung(
         [_w("2026-10-12", [neu]), _w("2026-10-09", [alt])]
     )
-    assert len(sichtbar) == 1 and archiv == []
+    assert len(sichtbar) == 1
     assert sichtbar[0]["relevance"] == 4 and sichtbar[0]["lauf"] == "2026-10-12"
 
 

@@ -7,8 +7,8 @@ je Thema, die uebrigen Meldungen als ruhige Liste und am Ende Deutschland.
 Die Seite zeigt die wichtigsten Meldungen der letzten `FENSTER_TAGE` Tage,
 egal aus welchem Lauf (Antonio, 04.12.2026: ein Lauf darf Wichtiges nicht
 wegschieben). Reihenfolge: Dringlichkeit, dann Zahl der Quellen, dann
-Bezug zu uns, dann Datum. Was aelter ist, steht bis `HOECHSTALTER_TAGE`
-im Archiv. Meldungen der KI-Anbieter stehen nur auf der KI-Seite.
+Bezug zu uns, dann Datum. Aelteres steht in den frueheren Ausgaben
+(Liste am Seitenende). Meldungen der KI-Anbieter stehen nur auf der KI-Seite.
 
 Deutschland heisst: der Markt der Meldung ist Deutschland (Feld `land`
 aus der Bewertung). Aeltere Berichte ohne `land` zaehlen ueber das
@@ -37,7 +37,6 @@ STROM_SICHTBAR = 18
 MIND_BREITE_SPALTE = 400
 DEUTSCHLAND = "DE"
 FENSTER_TAGE = 7
-HOECHSTALTER_TAGE = 60
 AUSLANDSMARKE = "t-mobile"
 
 
@@ -119,22 +118,18 @@ def rang(h: dict) -> tuple:
     )
 
 
-def zeitung(
-    wochen: list[dict], ohne_region: str | None = None
-) -> tuple[list[dict], list[dict]]:
-    """Sichtbare Meldungen und Archiv aus allen Ausgaben.
+def zeitung(wochen: list[dict], ohne_region: str | None = None) -> list[dict]:
+    """Die Meldungen der letzten `FENSTER_TAGE` Tage aus allen Ausgaben.
 
     `wochen` ist `[{"date", "highlights"}]` mit der neuesten Ausgabe vorn.
-    Steht eine Adresse in mehreren Ausgaben, gilt die neueste. Sichtbar ist
-    alles der letzten `FENSTER_TAGE` Tage nach `rang`, das Archiv reicht bis
-    `HOECHSTALTER_TAGE`, neueste zuerst. `ohne_region` faellt ganz weg.
+    Steht eine Adresse in mehreren Ausgaben, gilt die neueste. Sortiert nach
+    `rang`; `ohne_region` faellt ganz weg.
     """
     if not wochen:
-        return [], []
+        return []
     stichtag = _tag({}, wochen[0].get("date"))
     gesehen: set[str] = set()
     sichtbar: list[dict] = []
-    archiv: list[dict] = []
     for woche in wochen:
         for h in woche.get("highlights") or []:
             schluessel = normalize_url(h.get("url") or "") or str(id(h))
@@ -145,17 +140,10 @@ def zeitung(
                 continue
             h = dict(h, lauf=woche.get("date"))
             tag = _tag(h, h["lauf"])
-            if stichtag is None or tag is None:
+            if stichtag is None or tag is None or (stichtag - tag).days <= FENSTER_TAGE:
                 sichtbar.append(h)
-                continue
-            alter = (stichtag - tag).days
-            if alter <= FENSTER_TAGE:
-                sichtbar.append(h)
-            elif alter <= HOECHSTALTER_TAGE:
-                archiv.append(h)
     sichtbar.sort(key=rang, reverse=True)
-    archiv.sort(key=lambda h: str(_tag(h, h["lauf"]) or ""), reverse=True)
-    return sichtbar, archiv
+    return sichtbar
 
 
 def ist_deutschland(h: dict, de: set[str]) -> bool:
@@ -185,7 +173,6 @@ def ausgabe(kontext: dict | None, cfg, wochen: list[dict] | None = None) -> dict
     """
     kontext = kontext or {}
     ohne_region = ki_region(cfg)
-    archiv: list[dict] = []
     if wochen is None:
         alle = [
             h
@@ -193,7 +180,7 @@ def ausgabe(kontext: dict | None, cfg, wochen: list[dict] | None = None) -> dict
             if ohne_region is None or h.get("region") != ohne_region
         ]
     else:
-        alle, archiv = zeitung(wochen, ohne_region)
+        alle = zeitung(wochen, ohne_region)
     de = deutsche_anbieter(cfg)
     deutschland = [h for h in alle if ist_deutschland(h, de)]
     frei = [h for h in alle if not ist_deutschland(h, de)]
@@ -222,5 +209,4 @@ def ausgabe(kontext: dict | None, cfg, wochen: list[dict] | None = None) -> dict
         "strom": strom,
         "strom_sichtbar": STROM_SICHTBAR,
         "deutschland": deutschland,
-        "archiv": archiv,
     }

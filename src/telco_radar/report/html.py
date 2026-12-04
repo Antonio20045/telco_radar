@@ -1401,14 +1401,9 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
         env.get_template("meldungen.html.j2").render(
             prefix="",
             archive=archive,
-            num_operators=num_operators,
             date_de=(latest_ctx or {}).get("date_de", ""),
             redaktion_ausfall=(latest_ctx or {}).get("redaktion_ausfall"),
-            highlights=(latest_ctx or {}).get("highlights", []),
             ausgabe=meldungen_seite.ausgabe(latest_ctx, cfg, wochen),
-            explorer_json=(latest_ctx or {}).get("explorer_json", "[]"),
-            regions=(latest_ctx or {}).get("regions", []),
-            categories=(latest_ctx or {}).get("categories", []),
         ),
         encoding="utf-8",
     )
