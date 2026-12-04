@@ -23,12 +23,9 @@ Mechanik und Urteil:
       bestehenden werden trotzdem weiter gepflegt, denn dafuer braucht es
       kein Modell.
 
-Die Alterung ist der Teil, der die Seiten wieder verschwinden laesst: ein
-Thema ohne nennenswerten Zuwachs zaehlt einen Lauf hoch, nach vier solchen
-Laeufen (rund zwei Wochen bei zwei Laeufen je Woche) gilt es als beendet.
-Beendete Themen bleiben im Speicher - als Gedaechtnis, damit derselbe
-Samsung-Launch nicht in der uebernaechsten Woche noch einmal als "neu"
-entdeckt wird.
+Alterung: ein Thema endet nach vier Laeufen ohne Zuwachs UND 14 Tagen Ruhe
+(`themen_store.ruht`). Beendete bleiben als Gedaechtnis im Speicher, damit
+derselbe Launch nicht noch einmal als "neu" entdeckt wird.
 """
 
 from __future__ import annotations
@@ -42,7 +39,7 @@ from pathlib import Path
 
 from ..textwerkzeug import gewicht, haeufigkeiten, slug, wortmenge
 from .begriffe import MIND_TREFFER, suchmuster, treffer
-from .themen_store import aktive_themen, lade_store, speichere_store
+from .themen_store import aktive_themen, lade_store, ruht, speichere_store
 from .llm import complete, extract_json
 
 log = logging.getLogger(__name__)
@@ -925,7 +922,9 @@ def pflege_highlight_themen(
             continue
         else:
             thema["runs_ohne_zuwachs"] = int(thema.get("runs_ohne_zuwachs") or 0) + 1
-            if thema["runs_ohne_zuwachs"] >= MAX_RUNS_OHNE_ZUWACHS:
+            if thema["runs_ohne_zuwachs"] >= MAX_RUNS_OHNE_ZUWACHS and ruht(
+                thema, heute
+            ):
                 thema["status"] = "beendet"
                 thema["ended"] = heute
                 beendet.append(thema["slug"])

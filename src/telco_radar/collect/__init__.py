@@ -305,8 +305,21 @@ def tag_news_regions(items: list[Item], operators: list[Operator]) -> None:
         if item.origin != "industry_news":
             continue
         hay = item.title.lower()
-        for _t, pattern, op in terms:
-            if pattern.search(hay):
-                item.region = op.region_key
-                item.operator = op.name
-                break
+        treffer = [(t, op) for t, pattern, op in terms if pattern.search(hay)]
+        if not treffer:
+            continue
+        laenge = len(treffer[0][0])
+        gleich = [(t, op) for t, op in treffer if len(t) == laenge]
+        _, op = min(gleich, key=lambda g: _vorrang(g[0], g[1], item.region))
+        item.region = op.region_key
+        item.operator = op.name
+
+
+def _vorrang(term: str, op: Operator, quellregion: str) -> tuple[int, int]:
+    """Gleich lange Treffer: zuerst der Betreiber, dessen Name mit dem
+    Begriff beginnt ("T-Mobile" -> T-Mobile US, nicht die Deutsche Telekom,
+    die die Marke in Deutschland nicht fuehrt), dann der der Quellregion."""
+    return (
+        0 if op.name.lower().startswith(term) else 1,
+        0 if op.region_key == quellregion else 1,
+    )

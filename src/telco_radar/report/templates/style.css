@@ -94,7 +94,7 @@
      Deutschland. */
   --zeitung:'Newsreader',Georgia,'Times New Roman',serif;
   --sp-netz:#12324a; --sp-tarife:#3a2346; --sp-satellit:#0f1a2e; --sp-regulierung:#1f3a2c;
-  --sp-geld:#3b2716; --sp-partner:#173c40; --sp-vermischt:#2b2b2b;
+  --sp-geld:#3b2716; --sp-partner:#173c40; --sp-vermischt:#2b2b2b; --sp-produkte:#2e2a4f;
   --sp-text-2:rgba(255,255,255,.72); --sp-linie:rgba(255,255,255,.22);
   --mg-warm:#efe8dc; --mg-warm-linie:#dcd3c4;
 
@@ -4873,6 +4873,7 @@ body:not(.mit-buehne) main{padding-top:112px}
 .mg-schwerpunkt{--band:var(--sp-netz);position:relative;isolation:isolate;color:var(--bildtext)}
 .mg-schwerpunkt.sp--netz{--band:var(--sp-netz)}
 .mg-schwerpunkt.sp--tarife{--band:var(--sp-tarife)}
+.mg-schwerpunkt.sp--produkte{--band:var(--sp-produkte)}
 .mg-schwerpunkt.sp--satellit{--band:var(--sp-satellit)}
 .mg-schwerpunkt.sp--regulierung{--band:var(--sp-regulierung)}
 .mg-schwerpunkt.sp--geld{--band:var(--sp-geld)}

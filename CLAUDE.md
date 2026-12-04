@@ -10,7 +10,7 @@ Automatisches Competitive-Intelligence-System für Vodafone-Manager ohne Technik
 
 - Website https://telco-radar.onrender.com (Render Static Site; Render baut `site/` beim Deploy selbst mit `scripts/render_bau.py`, Build Command dort im Kopf, `site/` liegt nicht im Repo), Repo https://github.com/Antonio20045/telco_radar (öffentlich, Neustart 02.12.2026 ohne Historie; das alte `telco-radar` hat GitHub gesperrt). GitHub Pages bleibt aus.
 - Fremde Bilder (Meldungen, Promo, Differenzierung, KI-Videos) liegen nie im Repo (`.gitignore`); im Repo stehen nur ihre Quellen (`data/state/bild_quellen/`), der Render-Bau holt sie (`scripts/bilder_holen.py`).
-- `radar.yml` Mi und Fr 11:00 UTC und manuell, `geraete.yml` täglich 02:17 UTC; beide committen nur `data/`, bauen `site/` zur Probe und rufen den Render-Hook über `scripts/render_deploy.sh` (Ablauf in `docs/betrieb.md`). `ci.yml` läuft bei Pull Request gegen `main`, bei `merge_group`, nachts und von Hand; Pflicht-Check ist der Job `test`.
+- `radar.yml` täglich 11:00 UTC und manuell, `geraete.yml` täglich 02:17 UTC; beide committen nur `data/`, bauen `site/` zur Probe und rufen den Render-Hook über `scripts/render_deploy.sh` (Ablauf in `docs/betrieb.md`). `ci.yml` läuft bei Pull Request gegen `main`, bei `merge_group`, nachts und von Hand; Pflicht-Check ist der Job `test`.
 - Ein Push auf `main` ist kein Deploy. Den Live-Stand bestätigt nur das ausgelieferte HTML (`curl -L -sS …/index.html`).
 - Actions laufen mit Python 3.11 (`.python-version`): keine Syntax erst ab 3.12, etwa Zeilenumbrüche oder gleiche Anführungszeichen in f-String-Feldern.
 - Ein Workflow-Push mit `GITHUB_TOKEN` startet keine weiteren Workflows. Ein Job-Timeout heißt in GitHub „cancelled“. Laufzeit steht in `run.phases` im Berichts-JSON.

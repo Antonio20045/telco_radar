@@ -42,6 +42,7 @@ Respond with ONLY valid JSON, no markdown, matching this schema:
     {{
       "title": "<original title, kept verbatim>",
       "operator": "<the operator / company the news is about>",
+      "land": "<ISO code of the market concerned: DE, US, PL ...; XX if several>",
       "url": "<original url, verbatim>",
       "category": "<one of: Produktlaunch | Tarif/Pricing | Kampagne | Partnerschaft | Netz/Technologie | Regulierung | M&A | Finanzen | Sonstiges>",
       "relevance": <1-5, 5 = Vodafone should react now / copy / watch closely>,
@@ -109,6 +110,7 @@ Respond with ONLY valid JSON, no markdown, matching this schema:
     {{
       "title": "<original title, kept verbatim>",
       "operator": "<the company / authority the news is about>",
+      "land": "<ISO code of the market concerned: DE, US, PL ...; XX if several>",
       "url": "<original url, verbatim>",
       "category": "<one of: Produktlaunch | Tarif/Pricing | Kampagne | Partnerschaft | Netz/Technologie | Regulierung | M&A | Finanzen | Sonstiges>",
       "relevance": <1-5, 5 = changes what Vodafone can offer or must plan for now>,

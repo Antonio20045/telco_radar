@@ -119,55 +119,63 @@ def _w(datum: str, hs: list[dict]) -> dict:
     return {"date": datum, "highlights": hs}
 
 
-def test_zeitung_kappt_je_rubrik_die_aeltesten():
-    """Antonio, 13.10.2026: Hoechstzahl je Rubrik, Aeltestes ins Archiv."""
-    grenze = meldungen_seite.HOECHSTZAHL["netz"]
-    alt = [_h(i, 3) for i in range(grenze + 5)]
-    for i, h in enumerate(alt):
-        h["date"] = f"2026-10-{1 + i % 9:02d}"
-    neu = [_h(100, 2), _h(101, 2)]
+def test_ein_neuer_lauf_schiebt_wichtiges_der_woche_nicht_weg():
+    """Antonio, 04.12.2026: T-Mix (Dringlichkeit 5, drei Tage alt) stand im
+    Archiv, weil der letzte Lauf alle Plaetze belegte. Sichtbar ist jetzt
+    alles der letzten sieben Tage, nach Dringlichkeit."""
+    neu = [_h(i, 3, "tarife") for i in range(60)]
+    alt = [_h(500, 5, "tarife")]
     sichtbar, archiv = meldungen_seite.zeitung(
-        [_w("2026-10-12", neu), _w("2026-10-09", alt)]
+        [_w("2026-11-10", neu), _w("2026-11-07", alt)]
     )
-    assert len(sichtbar) == grenze
-    assert sichtbar[:2] == [dict(h, lauf="2026-10-12") for h in neu]
-    assert len(archiv) == 7
-    juengstes_archiv = max(h["date"] for h in archiv)
-    aeltestes_sichtbar = min(h["date"] for h in sichtbar[2:])
-    assert juengstes_archiv <= aeltestes_sichtbar
+    assert sichtbar[0]["url"] == "https://example.com/500"
+    assert len(sichtbar) == 61 and archiv == []
 
 
-def test_neue_meldungen_des_letzten_laufs_bleiben_alle():
-    """Bringt ein Lauf mehr Neues als die Hoechstzahl, geht nichts verloren."""
-    grenze = meldungen_seite.HOECHSTZAHL["tarife"]
-    neu = [_h(i, 3, "tarife") for i in range(grenze + 12)]
-    alt = [_h(500, 5, "tarife"), _h(501, 5, "geld")]
-    sichtbar, archiv = meldungen_seite.zeitung(
-        [_w("2026-10-12", neu), _w("2026-10-09", alt)]
-    )
-    assert len(sichtbar) == grenze + 13
-    assert [h["url"] for h in archiv] == ["https://example.com/500"]
-
-
-def test_seltene_rubrik_behaelt_alte_meldungen_bis_zur_altersgrenze():
-    tage = meldungen_seite.HOECHSTALTER_TAGE
+def test_aelter_als_das_fenster_geht_ins_archiv():
     from datetime import date, timedelta
 
     stichtag = date(2026, 10, 12)
-    knapp = (stichtag - timedelta(days=tage)).isoformat()
-    zu_alt = (stichtag - timedelta(days=tage + 1)).isoformat()
+    tage = meldungen_seite.FENSTER_TAGE
+    drin = (stichtag - timedelta(days=tage)).isoformat()
+    raus = (stichtag - timedelta(days=tage + 1)).isoformat()
     sichtbar, archiv = meldungen_seite.zeitung(
         [
-            _w(stichtag.isoformat(), [_h(1, 3)]),
-            _w(knapp, [_h(2, 3, "regulierung")]),
-            _w(zu_alt, [_h(3, 3, "regulierung")]),
+            _w(stichtag.isoformat(), [_h(1, 2)]),
+            _w(drin, [_h(2, 5)]),
+            _w(raus, [_h(3, 5)]),
         ]
     )
     assert [h["url"] for h in sichtbar] == [
-        "https://example.com/1",
         "https://example.com/2",
+        "https://example.com/1",
     ]
     assert [h["url"] for h in archiv] == ["https://example.com/3"]
+
+
+def test_ki_anbieter_stehen_nicht_auf_der_meldungsseite():
+    ki = dict(_h(1, 5), region="KI-Anbieter")
+    netz = dict(_h(2, 3), region="Europa")
+    sichtbar, _ = meldungen_seite.zeitung([_w("2026-10-12", [ki, netz])], "KI-Anbieter")
+    assert [h["url"] for h in sichtbar] == ["https://example.com/2"]
+    cfg = SimpleNamespace(operators=[], theme_names={"thema:ki": "KI-Anbieter"})
+    a = meldungen_seite.ausgabe({"highlights": [ki, netz]}, cfg)
+    assert [h["url"] for h in _alle(a)] == ["https://example.com/2"]
+
+
+def test_t_mobile_ausland_steht_nicht_unter_deutschland():
+    """Die Telekom fuehrt die Marke T-Mobile in Deutschland nicht."""
+    us = dict(
+        _h(1, 5, operator="Deutsche Telekom"),
+        title="T-Mobile picks crazy week to launch T-Mix",
+    )
+    de = dict(_h(2, 4, operator="Deutsche Telekom"), title="Telekom senkt Preise")
+    mit_land = dict(_h(3, 4, operator="Deutsche Telekom"), land="US", title="Telekom")
+    cfg = _cfg("Deutsche Telekom")
+    a = meldungen_seite.ausgabe({"highlights": [us, de, mit_land]}, cfg)
+    assert a["deutschland"] == [de]
+    land_de = dict(_h(4, 3, operator="Orange"), land="DE")
+    assert meldungen_seite.ist_deutschland(land_de, set())
 
 
 def test_dieselbe_adresse_steht_einmal_und_die_neueste_gilt():
@@ -181,13 +189,13 @@ def test_dieselbe_adresse_steht_einmal_und_die_neueste_gilt():
     assert sichtbar[0]["relevance"] == 4 and sichtbar[0]["lauf"] == "2026-10-12"
 
 
-def test_kopf_kommt_aus_dem_letzten_lauf():
+def test_kopf_ist_das_wichtigste_der_woche():
     alt = [_h(i, 5, image_w=MIND_BREITE_GROSS) for i in range(5)]
     neu = [_h(9, 2, image_w=MIND_BREITE_GROSS)]
     a = meldungen_seite.ausgabe(
         {"highlights": neu}, None, [_w("2026-10-12", neu), _w("2026-10-09", alt)]
     )
-    assert a["aufmacher"]["url"] == "https://example.com/9"
+    assert a["aufmacher"]["relevance"] == 5
     assert len(_alle(a)) == 6
 
 

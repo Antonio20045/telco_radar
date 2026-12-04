@@ -29,7 +29,7 @@ from .analyze.llm import llm_available, active_backend
 from .analyze.takt import Takt
 from .collect import collect_all, tag_news_regions
 from .config import Config, load_config
-from .dedupe import ReportedTopics, SeenStore, filter_fresh
+from .dedupe import ReportedTopics, SeenStore, filter_fresh, rueckschau_tage
 from .models import Item
 from .naehte import PRODUKTION, Naehte
 from .quellen_register import Quellenregister, quellen_der_config
@@ -506,7 +506,7 @@ def _nur_neues(
     td = stoppuhr()
     seen = SeenStore(sammlung.state_dir / "seen.jsonl")
     first_run = len(seen) == 0
-    lookback = lookback_days or cfg.lookback_days
+    lookback = lookback_days or rueckschau_tage(sammlung, jetzt, cfg.lookback_days)
     new_items = filter_fresh(seen.filter_new(sammlung.items), lookback, jetzt)
     neu_je_quelle: dict[str, int] = defaultdict(int)
     for i in new_items:

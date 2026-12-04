@@ -426,22 +426,16 @@ def _tag_tech(text):
 
 RESSORTS: list[tuple[str, str, set[str]]] = [
     ("netz", "Netz & Technik", {"Netz/Technologie"}),
-    ("tarife", "Tarife & Angebote", {"Tarif/Pricing", "Produktlaunch", "Kampagne"}),
+    ("tarife", "Tarife & Angebote", {"Tarif/Pricing", "Kampagne"}),
+    ("produkte", "Produkte & Dienste", {"Produktlaunch"}),
     ("regulierung", "Regulierung & Politik", {"Regulierung"}),
     ("geld", "Geld & Übernahmen", {"Finanzen", "M&A"}),
     ("partner", "Partnerschaften", {"Partnerschaft"}),
     ("vermischt", "Vermischtes", {"Sonstiges"}),
 ]
 _SATELLIT = ("satellit", "Satellit & Direct-to-Cell")
-_RESSORT_REIHENFOLGE = [
-    "netz",
-    "tarife",
-    _SATELLIT[0],
-    "regulierung",
-    "geld",
-    "partner",
-    "vermischt",
-]
+_RESSORT_REIHENFOLGE = [k for k, _l, _k in RESSORTS]
+_RESSORT_REIHENFOLGE.insert(3, _SATELLIT[0])
 _RESSORT_LABEL = dict([(k, l) for k, l, _ in RESSORTS] + [_SATELLIT])
 
 
