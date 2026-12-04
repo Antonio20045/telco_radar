@@ -307,8 +307,8 @@ def _quelltext_probe(tmp_path, rumpf):
             "src/telco_radar/report/templates/app.js",
         ),
         (
-            "open(w / '.github/workflows/geraete.yml').read()",
-            ".github/workflows/geraete.yml",
+            "open(w / '.github/workflows/geraete-methode.yml').read()",
+            ".github/workflows/geraete-methode.yml",
         ),
         ("(w / 'CLAUDE.md').read_bytes()", "CLAUDE.md"),
         ("(w / 'docs/umbau/plan.md').read_text()", "docs/umbau/plan.md"),
@@ -363,7 +363,7 @@ def test_inspect_getsource_scheitert_mit_regel(tmp_path):
 @pytest.mark.parametrize(
     "rumpf",
     [
-        "import telco_radar.report.geraete_tco_band",
+        "import telco_radar.report.startseite",
         "(w / 'config/settings.yaml').read_text()",
         "(w / 'tests/fixtures/tarife/_herkunft.json').read_text()",
         "__import__('telco_radar.report.html', fromlist=['x'])"

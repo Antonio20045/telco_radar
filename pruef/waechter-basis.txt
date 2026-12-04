@@ -70,8 +70,6 @@ src/telco_radar/collect/geraete/__init__.py breite-ausnahme 3
 src/telco_radar/collect/geraete/__init__.py noqa:BLE001 3
 src/telco_radar/collect/geraete/o2.py breite-ausnahme 1
 src/telco_radar/collect/geraete/o2.py noqa:BLE001 1
-src/telco_radar/collect/geraete/robots.py breite-ausnahme 1
-src/telco_radar/collect/geraete/robots.py noqa:BLE001 1
 src/telco_radar/collect/geraete/vodafone.py breite-ausnahme 1
 src/telco_radar/collect/geraete/vodafone.py noqa:BLE001 1
 src/telco_radar/collect/lieferzeit.py breite-ausnahme 1
@@ -80,6 +78,8 @@ src/telco_radar/collect/newsroom_js.py breite-ausnahme 1
 src/telco_radar/collect/newsroom_js.py noqa:BLE001 1
 src/telco_radar/collect/promo_snapshot.py breite-ausnahme 2
 src/telco_radar/collect/promo_snapshot.py noqa:BLE001 2
+src/telco_radar/collect/robots_waechter.py breite-ausnahme 1
+src/telco_radar/collect/robots_waechter.py noqa:BLE001 1
 src/telco_radar/collect/tarif_crawler.py breite-ausnahme 3
 src/telco_radar/collect/tarif_crawler.py noqa:BLE001 3
 src/telco_radar/collect/tarif_einsundeins_simonly.py breite-ausnahme 2

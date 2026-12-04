@@ -11,8 +11,18 @@
 {% import "_design.html.j2" as d %}
 {% set buehne = true %}
 {% block buehne %}
-{% call d.band('band-geraete', 'Geräte', 'Gerätepreise', prefix, geraete.stand) %}
-{% endcall %}
+<section class="wa-auftakt gx-auftakt kopfband">
+  <div class="wa-auftakt-buehne">
+    <div class="wa-rahmen">
+      <div class="wa-bild" aria-hidden="true">{{ d.motiv('band-geraete', prefix, 'wa-motiv', eager=true) }}</div>
+      <div class="wa-schleier" aria-hidden="true"></div>
+      <div class="wa-text">
+        <h1 class="gx-held">Was ein Smartphone bei jedem Anbieter kostet</h1>
+        {% if geraete.stand %}<p class="mg-datum">Stand {{ geraete.stand }}</p>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
 {% endblock %}
 
 {% macro eur(v) -%}
@@ -20,16 +30,6 @@
 {%- endmacro %}
 
 {% block content %}
-<section class="page-hero wide">
-  <div class="page-hero-row">
-    <div>
-      <p class="page-kicker">Deutschland · Gerätepreise</p>
-      <h1>Was ein Smartphone bei jedem Anbieter kostet.</h1>
-    </div>
-    {% if geraete.stand %}<span class="page-date">Stand {{ geraete.stand }}</span>{% endif %}
-  </div>
-</section>
-
 {% if geraete.hat_daten %}
 <section class="gm-geraete" id="gm-geraete">
 {% for g in geraete.geraete %}

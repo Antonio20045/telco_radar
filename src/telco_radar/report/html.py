@@ -18,8 +18,7 @@ from bs4 import BeautifulSoup
 from . import anbieter_farben as _anbieter_farben, bilder as report_bilder
 from .ausfall import NEWSLETTER_TEIL, Ausfall, ohne_konfiguration
 from . import diff_bilder, differenzierung_bericht
-from . import differenzierung_view, geraete_belege, wettbewerb_puls
-from . import geraete_ratenwort as _rw, geraete_tco_grafik as _geraete_tco_grafik
+from . import differenzierung_view, wettbewerb_puls
 from . import fruehwarnung as fruehwarnung_mod, lieferzeit_view as lieferzeit_view_mod
 from . import glas as glas_mod, ki_vorschau, luecken as luecken_mod
 from . import newsletter_protokoll, rechtstexte as rechtstexte_mod
@@ -29,7 +28,7 @@ from .differentiation import DIFF_THEMES
 from .promo import prepare_promo_view
 from .thema import build_thema_view
 from .wettbewerb import anker as _wb_anker, build_wettbewerb_view
-from ..analyze import ctm, geraete_pruefkennzahlen
+from ..analyze import ctm
 from ..analyze import ki_inhalte, ki_modelle, themen_store
 from ..analyze.diff_curator import DiffStore
 from ..analyze.begriffe import (
@@ -124,7 +123,6 @@ def _env() -> Environment:
     )
     env.filters["domain"] = lambda u: urlsplit(u or "").netloc.removeprefix("www.")
     env.filters["date_de"] = _fmt_date_de
-    env.filters.update(euro=_geraete_tco_grafik.euro, schnitt=_rw.schnitt_anzeige)
     env.filters["monat_de"] = _fmt_monat_de
     env.globals.update(startseite_mod.VORLAGEN_HELFER)
     return env
@@ -1178,7 +1176,6 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
                     for feld in ("image", "image_w", "image_h"):
                         h.pop(feld, None)
     state_dir = reports_dir.parent / "state"
-    ausfaelle.extend(geraete_belege.installiere(env, state_dir, reports))
     themen = themen_store.lade_themen(state_dir)
     for thema in themen:
         for item in thema.get("items") or []:
@@ -1702,7 +1699,6 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
             newsletter=newsletter_protokoll.aufbereiten(
                 state_dir / "newsletter_stats.jsonl"
             ),
-            geraete_pruefung=geraete_pruefkennzahlen.aufbereiten(state_dir),
             by_region=by_region,
             news_sources=news_sources,
             tech_themes=tech_themes,

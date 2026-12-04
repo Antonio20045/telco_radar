@@ -92,7 +92,7 @@ def aufbereiten(ordner: Path, heute: date | None = None) -> dict:
     laeufe = lade(ordner, heute)
     zeilen: dict[tuple, dict] = {}
     anbieter: dict[str, dict] = {}
-    for lauf in laeufe:  # jüngste zuerst: der erste Treffer gewinnt
+    for lauf in laeufe:
         a = anbieter.setdefault(
             lauf["anbieter"],
             {

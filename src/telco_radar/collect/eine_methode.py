@@ -1,0 +1,271 @@
+"""Browser der einen Gerätemethode: öffnen, Elemente lesen, klicken, Preistext.
+
+Kein Wissen über einzelne Anbieter. robots.txt gilt je Host und wird mit derselben
+ehrlichen Kennung gelesen wie die Seiten; eine Cookie-Abfrage wird abgelehnt.
+"""
+
+from __future__ import annotations
+
+import contextlib
+import json
+import re
+import time
+from typing import Any
+from urllib.parse import urlsplit
+from urllib.robotparser import RobotFileParser
+
+from playwright.sync_api import Error as PlaywrightFehler
+
+EINWILLIGUNG_AB = re.compile(
+    r"^\s*(?:alle\s+)?(?:cookies\s+)?ablehnen|nur\s+(?:notwendige|erforderliche)"
+    r"|weiter\s+ohne\s+(?:zustimmung|einwilligung|cookies|akzeptieren)"
+    r"|verweigern|^\s*reject",
+    re.I,
+)
+KENNUNG = "TelcoRadar/1.0 (Wettbewerbsbeobachtung; ehrlicher Browser)"
+PAUSE_S = 2.0
+ELEMENTE = 150
+TEXT = 3000
+DIALOG = "[role=dialog]:visible, [aria-modal=true]:visible"
+
+_ELEMENTE_JS = r"""
+(wurzel) => {
+  const sichtbar = (e) => {
+    const r = e.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== "hidden";
+  };
+  // Bei verschachtelten Fenstern das äußerste nehmen, damit der Fußbereich dabei ist
+  const kandidaten = wurzel
+    ? [...document.querySelectorAll(wurzel)].filter(sichtbar) : [document.body];
+  const root = kandidaten.find(
+    (e) => !kandidaten.some((o) => o !== e && o.contains(e)));
+  if (!root) return [];
+  const pfad = (e) => {
+    const t = [];
+    for (let k = e; k && k !== document.body; k = k.parentElement) {
+      // Zufalls-ids (Ziffern, react, ":") wechseln beim Neuladen: nicht nutzen
+      if (k.id && !/\d{3}|react|:/i.test(k.id)
+          && document.querySelectorAll("#" + CSS.escape(k.id)).length === 1) {
+        t.unshift("#" + CSS.escape(k.id)); return t.join(" > ");
+      }
+      let n = 1;
+      for (let s = k.previousElementSibling; s; s = s.previousElementSibling)
+        if (s.tagName === k.tagName) n++;
+      t.unshift(k.tagName.toLowerCase() + ":nth-of-type(" + n + ")");
+    }
+    return "body > " + t.join(" > ");
+  };
+  // Text des nächsten Vorfahren mit Text, für Eingaben ohne eigene Beschriftung
+  const umgebung = (e) => {
+    for (let k = e.parentElement, i = 0; k && i < 4; k = k.parentElement, i++)
+      if ((k.innerText || "").trim()) return k.innerText;
+    return "";
+  };
+  const sel = "button, a[href], input[type=radio], label, select, [role=button], "
+    + "[role=radio], [role=tab], [role=option], [aria-pressed], [aria-checked]";
+  return [...root.querySelectorAll(sel)]
+    .filter((e) => sichtbar(e) && !e.disabled).map((e) => ({
+    text: (e.innerText || (e.labels && e.labels[0] && e.labels[0].innerText)
+      || e.getAttribute("aria-label")
+      || umgebung(e) || e.value || "")
+      .replace(/[\s­]+/g, " ").trim().slice(0, 80),
+    markiert: e.checked === true || ["aria-pressed", "aria-checked", "aria-selected"]
+      .some((a) => e.getAttribute(a) === "true"),
+    pfad: pfad(e),
+    y: Math.round(e.getBoundingClientRect().top + window.scrollY),
+  })).filter((e) => e.text);
+}
+"""
+
+
+class Browser:
+    """Öffnen (robots.txt, Pause, Cookie-Ablehnung), Elemente lesen, klicken."""
+
+    def __init__(self, pw, start: str, sichtbar: bool) -> None:
+        self.browser = pw.chromium.launch(headless=not sichtbar)
+        self.seite = self.browser.new_page(
+            locale="de-DE", viewport={"width": 1440, "height": 1000}
+        )
+        self.robots: dict[str, RobotFileParser] = {}
+        self.zuletzt = 0.0
+
+    def regeln(self, url: str) -> RobotFileParser:
+        """robots.txt je Host, mit derselben ehrlichen Kennung wie die Seiten
+        (nicht „Python-urllib“, das manche Anbieter abweisen)."""
+        teile = urlsplit(url)
+        if teile.netloc in self.robots:
+            return self.robots[teile.netloc]
+        adresse = f"{teile.scheme}://{teile.netloc}/robots.txt"
+        regeln = RobotFileParser(adresse)
+        try:
+            antwort = self.seite.request.get(
+                adresse, headers={"User-Agent": KENNUNG}, timeout=20000
+            )
+            if antwort.ok:
+                regeln.parse(antwort.text().splitlines())
+            elif antwort.status in (401, 403):
+                regeln.disallow_all = True
+            elif 400 <= antwort.status < 500:
+                regeln.allow_all = True
+            regeln.modified()
+        except PlaywrightFehler:
+            pass
+        self.robots[teile.netloc] = regeln
+        return regeln
+
+    def oeffne(self, url: str) -> bool:
+        """Öffnet eine Seite, wenn robots.txt es erlaubt; lehnt Cookies ab."""
+        if not self.regeln(url).can_fetch(KENNUNG, url):
+            print(f"  robots.txt verbietet {url}")
+            return False
+        time.sleep(max(0.0, PAUSE_S - (time.monotonic() - self.zuletzt)))
+        self.zuletzt = time.monotonic()
+        try:
+            self.seite.goto(url, wait_until="domcontentloaded", timeout=45000)
+        except PlaywrightFehler as fehler:
+            print(f"  Laden gescheitert: {str(fehler)[:120]}")
+            return False
+        self.ruhe()
+        with contextlib.suppress(PlaywrightFehler):
+            knoepfe = self.seite.get_by_role("button", name=EINWILLIGUNG_AB)
+            for i in range(min(knoepfe.count(), 5)):
+                if knoepfe.nth(i).is_visible():
+                    knoepfe.nth(i).click(timeout=5000)
+                    self.ruhe()
+                    break
+        return True
+
+    def ruhe(self) -> None:
+        """Wartet, bis die Seite nach einem Klick zur Ruhe kommt."""
+        with contextlib.suppress(PlaywrightFehler):
+            self.seite.wait_for_load_state("networkidle", timeout=10000)
+        time.sleep(1.0)
+
+    def fenster(self) -> str | None:
+        """CSS-Auswahl des offenen Fensters, sonst None."""
+        with contextlib.suppress(PlaywrightFehler):
+            if self.seite.locator(DIALOG).count():
+                return "[role=dialog], [aria-modal=true]"
+        return None
+
+    def elemente(self, wurzel: str | None = None) -> list[dict]:
+        """Sichtbare, klickbare Elemente (im offenen Fenster, sonst der Seite)."""
+        return self.seite.evaluate(_ELEMENTE_JS, wurzel)[:ELEMENTE]
+
+    def klicke(self, element: dict) -> bool:
+        """Klickt das Element am gemerkten Pfad. Gibt es den Pfad nicht mehr, den
+        sichtbaren Treffer mit denselben ersten Wörtern, der der alten Stelle am
+        nächsten liegt (Menüs tragen oft dieselben Wörter). Ein verstecktes Eingabe-
+        feld klickt zuletzt seine Beschriftung, wie es ein Mensch tun würde."""
+        ort = self.seite.locator(element["pfad"]).first
+        with contextlib.suppress(PlaywrightFehler):
+            if ort.count() == 0:
+                ort = self._naechster_treffer(element) or ort
+        try:
+            ort.click(timeout=8000)
+        except PlaywrightFehler as fehler:
+            try:
+                ort.click(timeout=5000, force=True)
+            except PlaywrightFehler:
+                try:
+                    ort.evaluate("e => ((e.labels && e.labels[0]) || e).click()")
+                except PlaywrightFehler:
+                    grund = [z for z in str(fehler).splitlines() if z.strip()][:6]
+                    print("    Klick gescheitert: " + " | ".join(grund)[:400])
+                    return False
+        self.ruhe()
+        return True
+
+    def _naechster_treffer(self, element: dict):
+        kurz = " ".join(element["text"].split()[:3])
+        treffer = self.seite.get_by_text(kurz)
+        oben = self.seite.evaluate("window.scrollY")
+        beste, abstand = None, float("inf")
+        for i in range(min(treffer.count(), 20)):
+            t = treffer.nth(i)
+            box = t.bounding_box() if t.is_visible() else None
+            if box and abs(box["y"] + oben - element.get("y", 0)) < abstand:
+                beste, abstand = t, abs(box["y"] + oben - element.get("y", 0))
+        return beste
+
+    def preistext(self) -> str:
+        """Zeilen mit € oder GB, jeweils mit der Zeile davor (ihrer Beschriftung)."""
+        zeilen = [z.strip() for z in self.seite.inner_text("body").splitlines()]
+        zeilen = [z for z in zeilen if z]
+        auswahl = [
+            f"{zeilen[i - 1]} {z}" if i else z
+            for i, z in enumerate(zeilen)
+            if "€" in z or "GB" in z
+        ]
+        return "\n".join(dict.fromkeys(auswahl))[:TEXT]
+
+
+def liste(elemente: list[dict]) -> str:
+    """Elemente als nummerierte Liste für eine KI-Frage."""
+    return "\n".join(
+        f"{i}: {e['text']}{' [markiert]' if e['markiert'] else ''}"
+        for i, e in enumerate(elemente)
+    )
+
+
+def als_zahl(wert: object) -> float | None:
+    """Ein Wert aus einer KI-Antwort als Zahl, sonst None."""
+    with contextlib.suppress(TypeError, ValueError):
+        return float(str(wert).replace(",", "."))
+    return None
+
+
+def steht_da(wert: object, text: str) -> bool:
+    """Wahr, wenn die Zahl in einer üblichen Schreibweise im Text steht."""
+    try:
+        z = float(str(wert).replace(",", "."))
+    except ValueError:
+        return False
+    deutsch = f"{z:,.2f}".replace(",", " ").replace(".", ",").replace(" ", ".")
+    formen = {f"{z:.2f}".replace(".", ","), deutsch}
+    if z == int(z):
+        formen |= {str(int(z)), f"{int(z):,}".replace(",", "."), f"{int(z)},-"}
+    return any(re.search(rf"(?<![\d,.]){re.escape(f)}(?![\d])", text) for f in formen)
+
+
+def json_aus(text: str) -> object:
+    """Erstes JSON-Objekt oder erste Liste einer Antwort, ohne Denkspur."""
+    text = re.sub(r"<(thought|think)>.*?</\1>|```(?:json)?", "", text, flags=re.S)
+    for a, e in (("{", "}"), ("[", "]")):
+        i, j = text.find(a), text.rfind(e)
+        with contextlib.suppress(json.JSONDecodeError):
+            if -1 < i < j:
+                return json.loads(text[i : j + 1])
+    return None
+
+
+def bericht(ergebnisse: list[dict], ki: Any, dauer: float) -> str:
+    """Kurzbericht eines Laufs: KI-Verbrauch und je Gerät geklickt/belegt."""
+    m = ki.messung
+    z = [
+        "# Gerätepreise, eine Methode",
+        "",
+        f"Modell {ki.modell}; {len(m)} KI-Aufrufe, Eingabe ca. "
+        f"{sum(t for t, _ in m)} Token, größter {max((t for t, _ in m), default=0)}, "
+        f"längster {max((s for _, s in m), default=0):.0f} s; "
+        f"Dauer {dauer / 60:.1f} min",
+        "",
+        "| Gerät | Achsen | Soll | geklickt | belegt |",
+        "|---|---|---|---|---|",
+    ]
+    for e in ergebnisse:
+        k = e["kombinationen"]
+        z.append(
+            f"| {e['url']} | {e.get('achsen', e.get('fehler'))} | {e['soll']} | "
+            f"{sum(x['geklickt'] for x in k)}/{len(k)} | "
+            f"{sum(x['belegt'] for x in k)} |"
+        )
+    return "\n".join(z) + "\n"
+
+
+def waehle_geraete(urls: list[str], anzahl: int, tag: int) -> list[str]:
+    """Jeden Tag die nächsten ``anzahl`` Geräte, damit über die Tage alle drankommen."""
+    if len(urls) <= anzahl:
+        return urls
+    start = (tag * anzahl) % len(urls)
+    return (urls[start:] + urls[:start])[:anzahl]

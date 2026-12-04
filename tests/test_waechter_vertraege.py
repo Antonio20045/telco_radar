@@ -21,42 +21,20 @@ jobs:
     timeout-minutes: 60
 """
 GERAETE = """\
-on:
-  schedule:
-    - cron: "17 2 * * *"
-    - cron: "47 9 * * *"
-    - cron: "47 15 * * *"
-  workflow_dispatch:
-    inputs:
-      frist:
-        default: "1500"
 jobs:
-  geraete:
-    timeout-minutes: 70
+  lauf:
+    timeout-minutes: 330
     steps:
-      - name: Heute schon gemessen?
-        id: heute
-        run: echo
-      - name: Run geraete stage
-        if: steps.heute.outputs.fertig != 'true'
-        run: python -m x --frist "${{ github.event.inputs.frist || 1500 }}"
-      - name: Commit state
-        if: steps.heute.outputs.fertig != 'true'
-        run: |
-          git add data/state/geraete_db.json data/state/geraete_preise.jsonl \\
-            data/state/geraete_tco.json data/state/geraete_tco_historie.jsonl
-      - name: Render site
-        if: steps.heute.outputs.fertig != 'true'
+      - name: Gerätepreise lesen
+        run: python scripts/geraete_methode.py
+      - name: Daten committen
+        run: git add data/state/geraete_methode
+      - name: Seite bauen
         id: render
         run: python -m render
-      - name: Trigger Render deploy
-        if: >-
-          steps.heute.outputs.fertig != 'true' &&
-          steps.render.outputs.gerendert == 'true'
-        run: bash scripts/render_deploy.sh geraete.html
-      - name: Buendelabdeckung pruefen
-        if: always() && steps.heute.outputs.fertig != 'true'
-        run: python scripts/geraete_abdeckungswaechter.py
+      - name: Ausliefern und live prüfen
+        if: ${{ !cancelled() && steps.render.outputs.gerendert == 'true' }}
+        run: scripts/render_deploy.sh geraete.html
 """
 DEPLOY = """\
 for versuch in 1 2 3; do
@@ -64,16 +42,6 @@ for versuch in 1 2 3; do
 done
 exit 1
 """
-BELEG_ABLAGE = "ZEIT_JE_AUFRUF_S = 300\n"
-BELEG_SKRIPT = (
-    "JOB_MINUTEN = 40\nPUFFER_S = 300\n"
-    "JOB_ENDE_S = JOB_MINUTEN * 60 - PUFFER_S\n"
-    "JOB_FRIST_S = JOB_ENDE_S - ZEIT_JE_AUFRUF_S\n"
-    "def wirksame_frist(x):\n    return x\n"
-)
-BELEG_MANIFEST = "SCHRITT_FRIST_S = 300\nGESAMT_FRIST_S = 200\nSCHREIB_RESERVE_S = 20\n"
-PIPELINE = "FRIST_STANDARD = 900.0\nFRIST_TAGESLAUF = 1500.0\n"
-TARIFWELT = "JOB_FRIST_SEKUNDEN = 70 * 60.0\n"
 
 
 def _schreibe(wurzel: Path, pfad: str, inhalt: str | bytes) -> Path:
@@ -108,11 +76,6 @@ def projekt(tmp_path: Path) -> Path:
     _schreibe(tmp_path, wv.GERAETE, GERAETE)
     _schreibe(tmp_path, wv.SETTINGS, "job_frist_sekunden: 3600\n")
     _schreibe(tmp_path, wv.DEPLOY, DEPLOY)
-    _schreibe(tmp_path, wv.GERAETE_PIPELINE, PIPELINE)
-    _schreibe(tmp_path, wv.TARIFWELT_STUFE, TARIFWELT)
-    _schreibe(tmp_path, wv.BELEG_ABLAGE, BELEG_ABLAGE)
-    _schreibe(tmp_path, wv.BELEG_SKRIPT, BELEG_SKRIPT)
-    _schreibe(tmp_path, wv.BELEG_MANIFEST, BELEG_MANIFEST)
     _schreibe(tmp_path, "tests/test_a.py", "def test_a():\n    assert True\n")
     roh = b"<html>echt</html>"
     _schreibe(tmp_path, "tests/fixtures/x/seite.html.gz", gzip.compress(roh))
@@ -259,23 +222,7 @@ def test_jobfrist_ohne_passendes_timeout_ist_rot(projekt):
     ]
 
 
-def test_tarifwelt_frist_ohne_passendes_geraete_timeout_ist_rot(projekt):
-    _ersetze(projekt, wv.GERAETE, "timeout-minutes: 70", "timeout-minutes: 90")
-    assert wv.pruefe(projekt) == [
-        "src/telco_radar/geraete_tarifwelt.py: JOB_FRIST_SEKUNDEN 4200.0 ≠"
-        " .github/workflows/geraete.yml timeout 90 min"
-    ]
-
-
-def test_fehlende_zustandsdatei_im_commit_ist_rot(projekt):
-    _ersetze(projekt, wv.GERAETE, " data/state/geraete_tco_historie.jsonl", "")
-    assert wv.pruefe(projekt) == [
-        ".github/workflows/geraete.yml: 'git add data/state' nimmt"
-        " geraete_tco_historie.jsonl nicht mit"
-    ]
-
-
-@pytest.mark.parametrize("schritt", ["Commit state", "Render site"])
+@pytest.mark.parametrize("schritt", ["Daten committen", "Seite bauen"])
 def test_seitenbau_mit_continue_on_error_ist_rot(projekt, schritt):
     _ersetze(
         projekt,
@@ -284,64 +231,15 @@ def test_seitenbau_mit_continue_on_error_ist_rot(projekt, schritt):
         f"      - name: {schritt}\n        continue-on-error: true\n",
     )
     assert wv.pruefe(projekt) == [
-        f".github/workflows/geraete.yml: Schritt {schritt!r} schluckt Fehler"
+        f".github/workflows/geraete-methode.yml: Schritt {schritt!r} schluckt Fehler"
         " (continue-on-error)"
     ]
 
 
-@pytest.mark.parametrize(
-    ("alt", "neu", "meldung"),
-    [
-        ("GESAMT_FRIST_S = 200", "GESAMT_FRIST_S = 300", "liegt nicht 60 s unter"),
-        ("GESAMT_FRIST_S = 200", "GESAMT_FRIST_S = 250", "liegt nicht 60 s unter"),
-        ("SCHREIB_RESERVE_S = 20", "SCHREIB_RESERVE_S = 0", "muss zwischen 0"),
-        ("SCHREIB_RESERVE_S = 20", "SCHREIB_RESERVE_S = 200", "muss zwischen 0"),
-        ("GESAMT_FRIST_S = 200\n", "", "GESAMT_FRIST_S nicht lesbar"),
-    ],
-)
-def test_belege_manifest_haelt_die_frist_unter_dem_schritt_timeout(
-    projekt, alt, neu, meldung
-):
-    """Gegenprobe zum Beispielprojekt: jede Lockerung im Skript ist rot."""
-    _ersetze(projekt, wv.BELEG_MANIFEST, alt, neu)
-    meldungen = wv.pruefe(projekt)
-    assert any(meldung in m for m in meldungen), meldungen
-    assert all(m.startswith(wv.BELEG_MANIFEST) for m in meldungen), meldungen
-
-
-def test_manifest_frist_genau_60_s_unter_dem_schritt_ist_gruen(projekt):
-    _ersetze(projekt, wv.BELEG_MANIFEST, "GESAMT_FRIST_S = 200", "GESAMT_FRIST_S = 240")
-    assert wv.pruefe(projekt) == []
-
-
-def test_belegjob_ohne_puffer_ist_rot(projekt):
-    """Nach JOB_FRIST_S 1800 bleiben 600 s; 2100 liessen nur 300 (= ein Aufruf)."""
-    _ersetze(projekt, wv.BELEG_SKRIPT, "- ZEIT_JE_AUFRUF_S", "")
-    meldungen = wv.pruefe(projekt)
-    assert len(meldungen) == 1 and "nach JOB_FRIST_S bleiben nur 300 s" in meldungen[0]
-
-
-def test_belegjob_mit_genau_dem_puffer_ist_gruen(projekt):
-    _ersetze(projekt, wv.BELEG_SKRIPT, "PUFFER_S = 300", "PUFFER_S = 300")
-    assert wv.pruefe(projekt) == []
-
-
-def test_belegjob_ohne_fristkuerzung_ist_rot(projekt):
-    _ersetze(projekt, wv.BELEG_SKRIPT, "def wirksame_frist", "def andere_frist")
-    meldungen = wv.pruefe(projekt)
-    assert any("wirksame_frist fehlt" in m for m in meldungen), meldungen
-
-
-def test_belegvertrag_verlangt_nichts_von_den_workflows(projekt):
-    """Ohne geraete.yml-Schritt und ohne klick.yml bleibt die Belegregel grün."""
-    assert not (projekt / ".github/workflows/klick.yml").exists()
-    assert wv.pruefe(projekt) == []
-
-
 def test_doppelter_schrittname_ist_nicht_pruefbar_und_rot(projekt):
-    _ersetze(projekt, wv.GERAETE, "- name: Render site", "- name: Commit state")
+    _ersetze(projekt, wv.GERAETE, "- name: Seite bauen", "- name: Daten committen")
     meldungen = wv.pruefe(projekt)
-    assert any("'Commit state' 2-mal" in m for m in meldungen), meldungen
+    assert any("'Daten committen' 2-mal" in m for m in meldungen), meldungen
 
 
 @pytest.mark.parametrize(
@@ -369,11 +267,11 @@ def test_render_hook_mit_continue_on_error_ist_rot(projekt):
     _ersetze(
         projekt,
         wv.GERAETE,
-        "      - name: Trigger Render deploy\n",
-        "      - name: Trigger Render deploy\n        continue-on-error: true\n",
+        "      - name: Ausliefern und live prüfen\n",
+        "      - name: Ausliefern und live prüfen\n        continue-on-error: true\n",
     )
     assert wv.pruefe(projekt) == [
-        ".github/workflows/geraete.yml: der Render-Hook schluckt Fehler"
+        ".github/workflows/geraete-methode.yml: der Render-Hook schluckt Fehler"
     ]
 
 
@@ -393,96 +291,14 @@ def test_ein_pfad_der_site_nur_enthaelt_bleibt_gruen(projekt):
     assert wv.pruefe(projekt) == []
 
 
-@pytest.mark.parametrize(
-    ("pfad", "alt", "neu", "art"),
-    [
-        (wv.GERAETE, "|| 1500 }}", "|| 1800 }}", "Cron-Rückfall 1800.0"),
-        (wv.GERAETE, 'default: "1500"', 'default: "1200"', "workflow_dispatch-Vorgabe"),
-        (
-            wv.GERAETE_PIPELINE,
-            "FRIST_TAGESLAUF = 1500.0",
-            "FRIST_TAGESLAUF = 900.0",
-            "",
-        ),
-    ],
-)
-def test_frist_an_zwei_stellen_ist_rot(projekt, pfad, alt, neu, art):
-    _ersetze(projekt, pfad, alt, neu)
-    meldungen = wv.pruefe(projekt)
-    assert meldungen and all("FRIST_TAGESLAUF" in m for m in meldungen), meldungen
-    assert any(art in m for m in meldungen), meldungen
-
-
-def test_fehlender_cron_rueckfall_ist_rot(projekt):
-    _ersetze(
-        projekt, wv.GERAETE, '--frist "${{ github.event.inputs.frist || 1500 }}"', ""
-    )
-    assert wv.pruefe(projekt) == [
-        ".github/workflows/geraete.yml: Cron-Rückfall None ≠ FRIST_TAGESLAUF 1500.0"
-    ]
-
-
-def test_buendelwaechter_nicht_zuletzt_ist_rot(projekt):
-    _ersetze(
-        projekt,
-        wv.GERAETE,
-        "geraete_abdeckungswaechter.py\n",
-        "geraete_abdeckungswaechter.py\n      - name: Danach\n"
-        "        if: steps.heute.outputs.fertig != 'true'\n        run: echo\n",
-    )
-    meldungen = wv.pruefe(projekt)
-    assert any(
-        "letzter Schritt ist nicht 'Buendelabdeckung pruefen'" in m for m in meldungen
-    )
-
-
-def test_buendelwaechter_mit_maildaten_ist_rot(projekt):
-    _ersetze(
-        projekt,
-        wv.GERAETE,
-        "geraete_abdeckungswaechter.py\n",
-        "geraete_abdeckungswaechter.py\n        env:\n          SMTP_HOST: x\n",
-    )
-    assert wv.pruefe(projekt) == [
-        ".github/workflows/geraete.yml: der Bündelwächter bekommt Mail-Zugangsdaten"
-    ]
-
-
-def test_buendelwaechter_nur_bei_erfolg_ist_rot(projekt):
-    _ersetze(projekt, wv.GERAETE, "if: always() && ", "if: ")
-    assert wv.pruefe(projekt) == [
-        ".github/workflows/geraete.yml: der Bündelwächter läuft nicht immer"
-    ]
-
-
-def test_zwei_termine_sind_zu_wenig(projekt):
-    _ersetze(projekt, wv.GERAETE, '    - cron: "47 15 * * *"\n', "")
-    assert wv.pruefe(projekt) == [
-        ".github/workflows/geraete.yml: 2 Termine, mindestens 3"
-    ]
-
-
-def test_schritt_ohne_heute_bedingung_ist_rot(projekt):
-    _ersetze(
-        projekt,
-        wv.GERAETE,
-        "      - name: Render site\n        if: steps.heute.outputs.fertig != 'true'\n",
-        "      - name: Render site\n",
-    )
-    assert wv.pruefe(projekt) == [
-        ".github/workflows/geraete.yml: Schritt 'Render site' läuft auch, wenn heute"
-        " schon gemessen ist"
-    ]
-
-
 def test_fehlender_workflow_ist_rot(projekt):
-    """Ohne geraete.yml bleiben Radar-Frist, Belegregel und site-Regel grün."""
+    """Ohne den Geräte-Workflow bleiben Radar-Frist und site-Regel grün."""
     (projekt / wv.GERAETE).unlink()
     meldungen = wv.pruefe(projekt)
     assert meldungen and all("nicht prüfbar" in m for m in meldungen)
-    assert len(meldungen) == len(wv.REGELN) - 3
+    assert len(meldungen) == len(wv.REGELN) - 2
 
 
 def test_fehlende_ordner_claude_md_ist_rot(projekt):
-    (projekt / wv.waechter_claude.ORDNER_CLAUDE_MD[2] / "CLAUDE.md").unlink()
+    (projekt / wv.waechter_claude.ORDNER_CLAUDE_MD[1] / "CLAUDE.md").unlink()
     assert wv.pruefe(projekt) == ["src/telco_radar/report/CLAUDE.md fehlt"]

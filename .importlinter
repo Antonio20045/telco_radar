@@ -22,15 +22,11 @@ source_modules =
     telco_radar.tco_model
     telco_radar.geraete_model
     telco_radar.tarif_model
-    telco_radar.geraete_config
-    telco_radar.tarif_bezug
 forbidden_modules =
     telco_radar.collect
     telco_radar.analyze
     telco_radar.report
 ignore_imports =
-    telco_radar.geraete_config -> telco_radar.collect.geraete.autoerkennung
-    telco_radar.tarif_bezug -> telco_radar.collect.tarif_crawler
 
 [importlinter:contract:report-rechnet-nur]
 name = Report laedt nichts und ruft kein Netz
@@ -40,15 +36,10 @@ source_modules =
 forbidden_modules =
     telco_radar.collect
     telco_radar.analyze.promo_store
-    telco_radar.analyze.tco_store
-    telco_radar.analyze.geraete_store
     telco_radar.analyze.diff_curator
     httpx
     requests
 ignore_imports =
-    telco_radar.report.html -> telco_radar.geraete_config
-    telco_radar.report.geraete_bewegung -> telco_radar.geraete_config
-    telco_radar.report.geraete_view -> telco_radar.tarif_bezug
     telco_radar.report.html -> telco_radar.promo_bilder
     telco_radar.report.bilder -> httpx
     telco_radar.report.diff_bilder -> httpx
@@ -56,25 +47,7 @@ ignore_imports =
     telco_radar.report.html -> telco_radar.collect.tarif_crawler
     telco_radar.report.html -> telco_radar.analyze.diff_curator
     telco_radar.report.lieferzeit_view -> telco_radar.collect.lieferzeit
-    telco_radar.report.geraete_view -> telco_radar.analyze.tco_store
-    telco_radar.report.geraete_view -> telco_radar.analyze.geraete_store
-    telco_radar.report.geraete_view -> telco_radar.analyze.geraete_lifecycle
-    telco_radar.report.geraete_view -> telco_radar.collect.geraete.strukturdaten
-    telco_radar.report.geraete_zeitreihe -> telco_radar.analyze.tco_store
     telco_radar.report.promo -> telco_radar.analyze.promo_store
-
-[importlinter:contract:adapter-unabhaengig]
-name = Geraeteadapter kennen einander nicht
-type = independence
-modules =
-    telco_radar.collect.geraete.vodafone
-    telco_radar.collect.geraete.o2
-    telco_radar.collect.geraete.telekom
-    telco_radar.collect.geraete.congstar
-    telco_radar.collect.geraete.einsundeins
-    telco_radar.collect.geraete.saturn
-
-ignore_imports =
 
 [importlinter:contract:orakel]
 name = Orakel rechnen ohne den Code, den sie pruefen
@@ -85,10 +58,7 @@ forbidden_modules =
     telco_radar.analyze
     telco_radar.collect
     telco_radar.dedupe
-    telco_radar.geraete_config
-    telco_radar.geraete_fragment
     telco_radar.geraete_model
-    telco_radar.geraete_pipeline
     telco_radar.models
     telco_radar.newsletter
     telco_radar.pipeline
@@ -96,7 +66,6 @@ forbidden_modules =
     telco_radar.promo_config
     telco_radar.promo_pipeline
     telco_radar.quellen_register
-    telco_radar.tarif_bezug
     telco_radar.tarif_model
     telco_radar.tco_model
     telco_radar.textwerkzeug

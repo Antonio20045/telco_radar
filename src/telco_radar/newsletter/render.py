@@ -138,94 +138,10 @@ def _abstand(betrag: float, texte: dict) -> str:
 
 
 def bewegung_kontext(block: dict | None, basis: str, chrome: dict) -> dict | None:
-    """Der Geraeteblock fuer die Vorlage - oder None, wenn er fehlt.
-
-    Kein Block, wenn der Bericht keinen traegt (Berichte vor P4) oder er
-    nicht in DIESE Ausgabe gehoert (`im_newsletter`: nur die erste Ausgabe
-    der Woche). Ein AUSFALL ist dagegen ein Block: er sagt den Grund,
-    statt „keine Bewegung" vorzutaeuschen (Regel 9).
-    """
-    if not block or not block.get("im_newsletter"):
-        return None
-    from ..report.geraete_bewegung import (
-        AUSFALL_AUFBEREITUNG,
-        BEWEGUNG_EURO,
-        BEWEGUNG_PROZENT,
-    )
-
-    texte = chrome["bewegung"]
-    basis = (basis or "").rstrip("/")
-    seite = f"{basis}/geraete.html" if basis else "geraete.html"
-    aus = {
-        "titel": texte["titel"],
-        "zeitraum": "",
-        "zeilen": [],
-        "leer": "",
-        "ausfall": "",
-        "weitere": "",
-        "seite": seite,
-    }
-    try:
-        von, bis = block["vergleichstag"], block["stichtag"]
-        zeilen = list(block["zeilen"])
-        geprueft = int(block["geprueft"])
-        ohne = sum((block.get("ohne_aussage") or {}).values())
-    except (KeyError, TypeError, ValueError):
-        if not block.get("error"):
-            block = dict(block, error=AUSFALL_AUFBEREITUNG)
-    if block.get("error"):
-        aus["ausfall"] = texte["ausfall"].replace("{grund}", block["error"])
-        return aus
-    aus["zeitraum"] = (
-        texte["zeitraum"].replace("{von}", _tag(von)).replace("{bis}", _tag(bis))
-    )
-    for z in zeilen:
-        if round(z["fremd_delta"]) and round(z["eigen_delta"]):
-            bewegt = texte["bewegt_beide"]
-        elif round(z["eigen_delta"]):
-            bewegt = texte["bewegt_eigen"]
-        else:
-            bewegt = texte["bewegt_fremd"].replace("{anbieter}", z["anbieter"])
-        aus["zeilen"].append(
-            {
-                "betrag": _euro(z["delta"], cent=abs(z["delta"]) < BEWEGUNG_EURO + 1),
-                "richtung": texte["zugunsten"].replace(
-                    "{anbieter}", z["anbieter"] if z["delta"] < 0 else "Vodafone"
-                ),
-                "anbieter": z["anbieter"],
-                "farbe": farbe_fuer(z["anbieter"]),
-                "geraet": z["geraet"],
-                "band": z["band_label"],
-                "vorher": texte["vorher"].replace(
-                    "{abstand}", _abstand(z["abstand_vorher"], texte)
-                ),
-                "jetzt": texte["jetzt"].replace(
-                    "{abstand}", _abstand(z["abstand_jetzt"], texte)
-                ),
-                "bewegt": bewegt,
-                "link": f"{basis}/{z['link']}" if basis else z["link"],
-                "quelle": z["quelle_url"],
-                "quelle_text": texte["link_angebot"].replace(
-                    "{anbieter}", z["anbieter"]
-                ),
-                "eigen_quelle": z["eigen_quelle_url"],
-                "eigen_quelle_text": texte["link_angebot"].replace(
-                    "{anbieter}", "Vodafone"
-                ),
-            }
-        )
-    if not aus["zeilen"]:
-        aus["leer"] = (
-            texte["leer"]
-            .replace("{von}", _tag(von))
-            .replace("{euro}", _euro(BEWEGUNG_EURO))
-            .replace("{prozent}", f"{BEWEGUNG_PROZENT:g} %")
-            .replace("{geprueft}", str(geprueft))
-            .replace("{gesamt}", str(geprueft + ohne))
-        )
-    if block.get("weitere"):
-        aus["weitere"] = texte["weitere"].replace("{n}", str(block["weitere"]))
-    return aus
+    """Der frühere Geräteblock (Preisbewegungen der Woche) entfällt seit dem
+    04.12.2026: die Geräteseite entsteht aus der einen Methode und hat (noch)
+    keine Wochenbewegung. Kein Block statt eines erfundenen."""
+    return None
 
 
 def betreff(datum_de: str, treffer: list[Treffer], chrome: dict) -> str:

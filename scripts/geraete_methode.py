@@ -23,7 +23,6 @@ Stichprobe der Kombinationen, sodass über die Tage alles drankommt.
 from __future__ import annotations
 
 import argparse
-import contextlib
 import hashlib
 import itertools
 import json
@@ -31,10 +30,9 @@ import random
 import re
 import sys
 import time
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urlsplit
-from urllib.robotparser import RobotFileParser
 from zoneinfo import ZoneInfo
 
 import yaml
@@ -42,15 +40,18 @@ from playwright.sync_api import Error as PlaywrightFehler
 from playwright.sync_api import sync_playwright
 
 from telco_radar.analyze import llm, llm_frei
-from telco_radar.collect.geraete.klickproben import einwilligungsknopf
+from telco_radar.collect.eine_methode import (
+    Browser,
+    als_zahl,
+    bericht,
+    json_aus,
+    liste,
+    steht_da,
+    waehle_geraete,
+)
 from telco_radar.config import load_config
 
-KENNUNG = "TelcoRadar/1.0 (Wettbewerbsbeobachtung; ehrlicher Browser)"
-PAUSE_S = 2.0  # Abstand zwischen zwei Seitenaufrufen
-ELEMENTE = 150  # höchstens so viele Elemente gehen in eine Frage
-TEXT = 3000  # Zeichen Preistext je Frage
-SCHRITTE = 3  # höchstens so viele Fenster-Schritte nach einem Klick
-DIALOG = "[role=dialog]:visible, [aria-modal=true]:visible"
+SCHRITTE = 3
 ACHSEN = ("speicher", "tarif", "zahlweise")
 FELDER = {
     "geraet": "Hersteller und Modell, nur wenn wörtlich im Text",
@@ -66,55 +67,6 @@ FELDER = {
     "rueckgabe_rabatt_eur": "Rabatt nur bei Rückgabe eines Altgeräts",
 }
 ZAHLEN = [f for f in FELDER if f not in ("geraet", "tarif")]
-
-# Sichtbare, bedienbare Elemente unter einer Wurzel, mit eindeutigem Pfad.
-_ELEMENTE_JS = r"""
-(wurzel) => {
-  const sichtbar = (e) => {
-    const r = e.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== "hidden";
-  };
-  // Bei verschachtelten Fenstern das äußerste nehmen, damit der Fußbereich dabei ist
-  const kandidaten = wurzel
-    ? [...document.querySelectorAll(wurzel)].filter(sichtbar) : [document.body];
-  const root = kandidaten.find(
-    (e) => !kandidaten.some((o) => o !== e && o.contains(e)));
-  if (!root) return [];
-  const pfad = (e) => {
-    const t = [];
-    for (let k = e; k && k !== document.body; k = k.parentElement) {
-      // Zufalls-ids (Ziffern, react, ":") wechseln beim Neuladen: nicht nutzen
-      if (k.id && !/\d{3}|react|:/i.test(k.id)
-          && document.querySelectorAll("#" + CSS.escape(k.id)).length === 1) {
-        t.unshift("#" + CSS.escape(k.id)); return t.join(" > ");
-      }
-      let n = 1;
-      for (let s = k.previousElementSibling; s; s = s.previousElementSibling)
-        if (s.tagName === k.tagName) n++;
-      t.unshift(k.tagName.toLowerCase() + ":nth-of-type(" + n + ")");
-    }
-    return "body > " + t.join(" > ");
-  };
-  // Text des nächsten Vorfahren mit Text, für Eingaben ohne eigene Beschriftung
-  const umgebung = (e) => {
-    for (let k = e.parentElement, i = 0; k && i < 4; k = k.parentElement, i++)
-      if ((k.innerText || "").trim()) return k.innerText;
-    return "";
-  };
-  const sel = "button, a[href], input[type=radio], label, select, [role=button], "
-    + "[role=radio], [role=tab], [role=option], [aria-pressed], [aria-checked]";
-  return [...root.querySelectorAll(sel)]
-    .filter((e) => sichtbar(e) && !e.disabled).map((e) => ({
-    text: (e.innerText || (e.labels && e.labels[0] && e.labels[0].innerText)
-      || e.getAttribute("aria-label")
-      || umgebung(e) || e.value || "")
-      .replace(/[\s­]+/g, " ").trim().slice(0, 80),
-    markiert: e.checked === true || ["aria-pressed", "aria-checked", "aria-selected"]
-      .some((a) => e.getAttribute(a) === "true"),
-    pfad: pfad(e),
-  })).filter((e) => e.text);
-}
-"""
 
 
 class Ki:
@@ -143,110 +95,6 @@ class Ki:
         return json_aus(self.cache[schluessel])
 
 
-def json_aus(text: str) -> object:
-    """Erstes JSON-Objekt oder erste Liste einer Antwort, ohne Denkspur."""
-    text = re.sub(r"<(thought|think)>.*?</\1>|```(?:json)?", "", text, flags=re.S)
-    for a, e in (("{", "}"), ("[", "]")):
-        i, j = text.find(a), text.rfind(e)
-        with contextlib.suppress(json.JSONDecodeError):
-            if -1 < i < j:
-                return json.loads(text[i : j + 1])
-    return None
-
-
-class Browser:
-    """Öffnen (robots.txt, Pause, Cookie-Ablehnung), Elemente lesen, klicken."""
-
-    def __init__(self, pw, start: str, sichtbar: bool) -> None:
-        self.browser = pw.chromium.launch(headless=not sichtbar)
-        self.seite = self.browser.new_page(
-            locale="de-DE", viewport={"width": 1440, "height": 1000}
-        )
-        teile = urlsplit(start)
-        self.robots = RobotFileParser(f"{teile.scheme}://{teile.netloc}/robots.txt")
-        with contextlib.suppress(OSError):
-            self.robots.read()
-        self.zuletzt = 0.0
-
-    def oeffne(self, url: str) -> bool:
-        if not self.robots.can_fetch(KENNUNG, url):
-            print(f"  robots.txt verbietet {url}")
-            return False
-        time.sleep(max(0.0, PAUSE_S - (time.time() - self.zuletzt)))
-        self.zuletzt = time.time()
-        try:
-            self.seite.goto(url, wait_until="domcontentloaded", timeout=45000)
-        except PlaywrightFehler as fehler:
-            print(f"  Laden gescheitert: {str(fehler)[:120]}")
-            return False
-        self.ruhe()
-        knopf = einwilligungsknopf(self.seite)
-        if knopf is not None:
-            with contextlib.suppress(PlaywrightFehler):
-                knopf.click(timeout=5000)
-                self.ruhe()
-        return True
-
-    def ruhe(self) -> None:
-        with contextlib.suppress(PlaywrightFehler):
-            self.seite.wait_for_load_state("networkidle", timeout=10000)
-        time.sleep(1.0)
-
-    def fenster(self) -> str | None:
-        """CSS-Auswahl des offenen Fensters, sonst None."""
-        with contextlib.suppress(PlaywrightFehler):
-            if self.seite.locator(DIALOG).count():
-                return "[role=dialog], [aria-modal=true]"
-        return None
-
-    def elemente(self, wurzel: str | None = None) -> list[dict]:
-        return self.seite.evaluate(_ELEMENTE_JS, wurzel)[:ELEMENTE]
-
-    def klicke(self, element: dict) -> bool:
-        """Klickt das Element: am gemerkten Pfad, wenn dort sichtbar dasselbe steht,
-        sonst den ersten SICHTBAREN Treffer mit demselben Text (Menüs und mobile
-        Varianten enthalten oft unsichtbare Doppelgänger)."""
-        ort = self.seite.locator(element["pfad"]).first
-        # Die ersten Wörter genügen; Kacheltexte sind oft lange Verkettungen
-        kurz = " ".join(element["text"].split()[:3])
-        with contextlib.suppress(PlaywrightFehler):
-            if not (ort.is_visible() and kurz in " ".join(ort.inner_text().split())):
-                treffer = self.seite.get_by_text(kurz)
-                for i in range(min(treffer.count(), 10)):
-                    if treffer.nth(i).is_visible():
-                        ort = treffer.nth(i)
-                        break
-        try:
-            ort.click(timeout=8000)
-        except PlaywrightFehler as fehler:
-            try:
-                ort.click(timeout=5000, force=True)
-            except PlaywrightFehler:
-                grund = [z for z in str(fehler).splitlines() if z.strip()][:6]
-                print("    Klick gescheitert: " + " | ".join(grund)[:400])
-                return False
-        self.ruhe()
-        return True
-
-    def preistext(self) -> str:
-        """Zeilen mit € oder GB, jeweils mit der Zeile davor (ihrer Beschriftung)."""
-        zeilen = [z.strip() for z in self.seite.inner_text("body").splitlines()]
-        zeilen = [z for z in zeilen if z]
-        auswahl = [
-            f"{zeilen[i - 1]} {z}" if i else z
-            for i, z in enumerate(zeilen)
-            if "€" in z or "GB" in z
-        ]
-        return "\n".join(dict.fromkeys(auswahl))[:TEXT]
-
-
-def liste(elemente: list[dict]) -> str:
-    return "\n".join(
-        f"{i}: {e['text']}{' [markiert]' if e['markiert'] else ''}"
-        for i, e in enumerate(elemente)
-    )
-
-
 def entdecke(b: Browser, ki: Ki, start: str) -> list[str]:
     """Schritt 1: die KI wählt aus allen Links die Geräteseiten."""
     if not b.oeffne(start):
@@ -257,11 +105,11 @@ def entdecke(b: Browser, ki: Ki, start: str) -> list[str]:
     links = b.seite.eval_on_selector_all(
         "a[href]", "els => els.map(e => [e.href, (e.innerText||'').trim().slice(0,40)])"
     )
-    host = urlsplit(start).netloc
+    domain = ".".join(urlsplit(start).netloc.split(".")[-2:])
     pfade = {}
     for href, text in links:
         t = urlsplit(href)
-        if t.netloc == host:
+        if t.netloc == domain or t.netloc.endswith("." + domain):
             pfade.setdefault(t.path, (f"{t.scheme}://{t.netloc}{t.path}", text))
     antwort = ki.frage(
         "Liste (Pfad | Linktext) eines Handyshops. Nenne als JSON-Liste die Pfade, "
@@ -274,9 +122,14 @@ def entdecke(b: Browser, ki: Ki, start: str) -> list[str]:
     return sorted(dict.fromkeys(treffer))
 
 
+def heute() -> date:
+    """Heutiges Datum in Berlin; danach heißen die Datenordner."""
+    return datetime.now(ZoneInfo("Europe/Berlin")).date()
+
+
 def waehle(b: Browser, ki: Ki, ziel: str) -> bool:
     """Frage B: Ist nach einem Klick ein Fenster offen, sagt die KI, was weiterführt."""
-    geklickt: list[str] = []  # was in diesem Fenster schon geklickt wurde
+    geklickt: list[str] = []
     for _ in range(SCHRITTE):
         wurzel = b.fenster()
         if wurzel is None:
@@ -331,7 +184,8 @@ def achsen(b: Browser, ki: Ki) -> dict[str, list[dict]]:
             "Elemente einer Smartphone-Produktseite (Nummer: Text). Antworte "
             '{"speicher": [Nummern], "tarif": [Nummern], "zahlweise": [Nummern], '
             '"erst_klicken": Nummer|null}. Nur Elemente, die eine Wahl sind; '
-            "zahlweise = Einmalkauf oder Ratenpläne. Ist eine Wahl erst nach einem "
+            "zahlweise = Einmalkauf oder Ratenpläne; Kundenart (Neu- oder "
+            "Bestandskunde) ist keine Wahl. Ist eine Wahl erst nach einem "
             "Klick sichtbar (etwa „Tarif ändern“), nenne dieses Element in "
             "erst_klicken.",
             liste(elemente),
@@ -383,7 +237,6 @@ def lies(b: Browser, ki: Ki) -> dict:
     ganz = " ".join(kasten.split())
     belegt = teile and (all(t in seite for t in teile) or ganz in seite)
     falsch = [] if belegt else ["kasten"]
-    # Geldbeträge müssen im Zitat stehen; Speicher, Laufzeit und 0 nicht
     falsch += [
         f
         for f in ZAHLEN
@@ -396,25 +249,6 @@ def lies(b: Browser, ki: Ki) -> dict:
         "nicht_belegt": falsch,
         "belegt": bool(werte) and not falsch,
     }
-
-
-def als_zahl(wert: object) -> float | None:
-    with contextlib.suppress(TypeError, ValueError):
-        return float(str(wert).replace(",", "."))
-    return None
-
-
-def steht_da(wert: object, text: str) -> bool:
-    """Wahr, wenn die Zahl in einer üblichen Schreibweise im Text steht."""
-    try:
-        z = float(str(wert).replace(",", "."))
-    except ValueError:
-        return False
-    deutsch = f"{z:,.2f}".replace(",", " ").replace(".", ",").replace(" ", ".")
-    formen = {f"{z:.2f}".replace(".", ","), deutsch}
-    if z == int(z):
-        formen |= {str(int(z)), f"{int(z):,}".replace(",", "."), f"{int(z)},-"}
-    return any(re.search(rf"(?<![\d,.]){re.escape(f)}(?![\d])", text) for f in formen)
 
 
 def geraet(
@@ -432,7 +266,6 @@ def geraet(
         "achsen": {a: [o["text"] for o in v] for a, v in gefunden.items()},
         "kombinationen": [],
     }
-    # Startwert wechselt täglich, damit über die Tage alle Kombinationen drankommen
     zufall = random.Random(f"{tag}{url}")
     auswahl = sorted(zufall.sample(range(len(alle)), min(grenze, len(alle))))
     for nr, kombi in enumerate(alle[i] for i in auswahl):
@@ -450,41 +283,6 @@ def geraet(
         ergebnis["kombinationen"].append(x)
         print(f"  {nr}: geklickt={ok} belegt={x['belegt']} {x['werte']}")
     return ergebnis
-
-
-def bericht(ergebnisse: list[dict], ki: Ki, dauer: float) -> str:
-    m = ki.messung
-    z = [
-        "# Gerätepreise, eine Methode",
-        "",
-        f"Modell {ki.modell}; {len(m)} KI-Aufrufe, Eingabe ca. "
-        f"{sum(t for t, _ in m)} Token, größter {max((t for t, _ in m), default=0)}, "
-        f"längster {max((s for _, s in m), default=0):.0f} s; "
-        f"Dauer {dauer / 60:.1f} min",
-        "",
-        "| Gerät | Achsen | Soll | geklickt | belegt |",
-        "|---|---|---|---|---|",
-    ]
-    for e in ergebnisse:
-        k = e["kombinationen"]
-        z.append(
-            f"| {e['url']} | {e.get('achsen', e.get('fehler'))} | {e['soll']} | "
-            f"{sum(x['geklickt'] for x in k)}/{len(k)} | "
-            f"{sum(x['belegt'] for x in k)} |"
-        )
-    return "\n".join(z) + "\n"
-
-
-def heute():
-    return datetime.now(ZoneInfo("Europe/Berlin")).date()
-
-
-def waehle_geraete(urls: list[str], anzahl: int, tag: int) -> list[str]:
-    """Jeden Tag die nächsten ``anzahl`` Geräte, damit über die Tage alle drankommen."""
-    if len(urls) <= anzahl:
-        return urls
-    start = (tag * anzahl) % len(urls)
-    return (urls[start:] + urls[:start])[:anzahl]
 
 
 def ein_anbieter(pw, ki: Ki, name: str, start: str, args, aus: Path) -> dict:
@@ -549,7 +347,15 @@ def main() -> int:
             print(f"=== {name}: {start}")
             try:
                 lauf = ein_anbieter(pw, ki, name, start, args, aus)
-            except Exception as fehler:  # noqa: BLE001 - ein Anbieter darf nicht alle kosten
+            except (
+                PlaywrightFehler,
+                llm.LLMAnfrageZuGross,
+                OSError,
+                RuntimeError,
+                ValueError,
+                KeyError,
+                TypeError,
+            ) as fehler:
                 print(
                     f"  Anbieter abgebrochen: {type(fehler).__name__}: {fehler}"[:300]
                 )
