@@ -1,0 +1,76 @@
+name: Gerätemethode Probe (Server)
+
+# Probe: Läuft die eine Methode auf dem GitHub-Server, mit echtem Chromium und
+# ehrlicher Kennung? Ergebnis (Bericht, Daten, Startbilder) wird auf den
+# Probezweig committet, damit es ohne Actions-Zugriff lesbar ist.
+
+on:
+  push:
+    branches: [probe/geraete-methode]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geraete-methode-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+      - name: Welche KI-Schlüssel sind gesetzt (nur ja/nein)
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          mkdir -p outputs/probe
+          for n in LLM_API_KEY GEMINI_API_KEY MISTRAL_API_KEY GROQ_API_KEY OPENROUTER_API_KEY; do
+            if [ -n "${!n}" ]; then echo "$n=ja"; else echo "$n=nein"; fi
+          done | tee outputs/probe/schluessel.txt
+          case "$LLM_API_KEY" in nvapi-*) echo "LLM_API_KEY ist NVIDIA" | tee -a outputs/probe/schluessel.txt;; esac
+      - name: Methode gegen alle Anbieter
+        env:
+          PYTHONPATH: src
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          LLM_HTTP_TIMEOUT: "900"
+          LLM_CALL_BUDGET: "2400"
+        run: |
+          MODELL=""
+          case "$LLM_API_KEY" in nvapi-*)
+            export LLM_API_BASE=https://integrate.api.nvidia.com/v1
+            MODELL="--modell moonshotai/kimi-k3.1-pro";;
+          esac
+          set +e
+          timeout 8400 python scripts/geraete_methode.py --anbieter config/geraete_methode.yaml \
+            --geraete 1 --kombis 2 --rpm 10 $MODELL \
+            --aus outputs/probe/lauf --ziel outputs/probe/daten 2>&1 | tee outputs/probe/protokoll.txt
+          echo "exit=${PIPESTATUS[0]}" | tee -a outputs/probe/protokoll.txt
+          exit 0
+      - name: Ergebnis auf den Probezweig
+        if: always()
+        run: |
+          find outputs/probe -name 'ki_cache.json' -delete
+          git config user.name "telco-radar-bot"
+          git config user.email "telco-radar-bot@users.noreply.github.com"
+          git add -f outputs/probe
+          git commit -m "probe: Gerätemethode auf dem Server" || exit 0
+          git push origin HEAD:probe/geraete-methode
