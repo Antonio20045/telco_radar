@@ -487,6 +487,7 @@ def ein_anbieter(pw, ki: Ki, name: str, start: str, args, aus: Path) -> dict:
     b = Browser(pw, start, args.sichtbar)
     try:
         alle = entdecke(b, ki, start)
+        b.seite.screenshot(path=str(aus / "start.png"))
         urls = waehle_geraete(alle, args.geraete, tag)
         ergebnisse = [geraet(b, ki, u, aus, args.kombis, tag) for u in urls]
     finally:
