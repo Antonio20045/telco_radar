@@ -10,7 +10,7 @@ src/telco_radar/analyze/ctm.py zeilen 406
 src/telco_radar/analyze/editor.py zeilen 717
 src/telco_radar/analyze/geraete_lifecycle.py zeilen 736
 src/telco_radar/analyze/geraete_store.py zeilen 1177
-src/telco_radar/analyze/highlight_topics.py zeilen 946
+src/telco_radar/analyze/highlight_topics.py zeilen 945
 src/telco_radar/analyze/llm.py zeilen 583
 src/telco_radar/analyze/promo_ranker.py zeilen 559
 src/telco_radar/analyze/tco_store.py zeilen 474
@@ -42,7 +42,7 @@ src/telco_radar/report/geraete_tco_karten.py zeilen 1471
 src/telco_radar/report/geraete_tco_view.py zeilen 420
 src/telco_radar/report/geraete_view.py zeilen 1683
 src/telco_radar/report/geraete_zeitreihe.py zeilen 1051
-src/telco_radar/report/html.py zeilen 1850
+src/telco_radar/report/html.py zeilen 1839
 src/telco_radar/report/promo.py zeilen 499
 src/telco_radar/report/wettbewerb.py zeilen 424
 src/telco_radar/tarif_bezug.py zeilen 483

@@ -426,22 +426,16 @@ def _tag_tech(text):
 
 RESSORTS: list[tuple[str, str, set[str]]] = [
     ("netz", "Netz & Technik", {"Netz/Technologie"}),
-    ("tarife", "Tarife & Angebote", {"Tarif/Pricing", "Produktlaunch", "Kampagne"}),
+    ("tarife", "Tarife & Angebote", {"Tarif/Pricing", "Kampagne"}),
+    ("produkte", "Produkte & Dienste", {"Produktlaunch"}),
     ("regulierung", "Regulierung & Politik", {"Regulierung"}),
     ("geld", "Geld & Übernahmen", {"Finanzen", "M&A"}),
     ("partner", "Partnerschaften", {"Partnerschaft"}),
     ("vermischt", "Vermischtes", {"Sonstiges"}),
 ]
 _SATELLIT = ("satellit", "Satellit & Direct-to-Cell")
-_RESSORT_REIHENFOLGE = [
-    "netz",
-    "tarife",
-    _SATELLIT[0],
-    "regulierung",
-    "geld",
-    "partner",
-    "vermischt",
-]
+_RESSORT_REIHENFOLGE = [k for k, _l, _k in RESSORTS]
+_RESSORT_REIHENFOLGE.insert(3, _SATELLIT[0])
 _RESSORT_LABEL = dict([(k, l) for k, l, _ in RESSORTS] + [_SATELLIT])
 
 
@@ -1407,14 +1401,9 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
         env.get_template("meldungen.html.j2").render(
             prefix="",
             archive=archive,
-            num_operators=num_operators,
             date_de=(latest_ctx or {}).get("date_de", ""),
             redaktion_ausfall=(latest_ctx or {}).get("redaktion_ausfall"),
-            highlights=(latest_ctx or {}).get("highlights", []),
             ausgabe=meldungen_seite.ausgabe(latest_ctx, cfg, wochen),
-            explorer_json=(latest_ctx or {}).get("explorer_json", "[]"),
-            regions=(latest_ctx or {}).get("regions", []),
-            categories=(latest_ctx or {}).get("categories", []),
         ),
         encoding="utf-8",
     )

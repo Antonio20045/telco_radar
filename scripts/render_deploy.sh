@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 set -u
 seite="${1:?Seite fehlt (z. B. index.html)}"
-runden="${PRUEFE_RUNDEN:-10}"
+# Render baut site/ seit 04.12.2026 selbst; nach einem Radarlauf dauert das
+# rund 9 min (04.12.: Hook 21:02, live 21:11). 48 x 15 s = 12 min.
+runden="${PRUEFE_RUNDEN:-48}"
 pause="${PRUEFE_PAUSE:-15}"
 frist="${CURL_FRIST:-10}"
 basis="${LIVE_BASIS:-https://telco-radar.onrender.com}"

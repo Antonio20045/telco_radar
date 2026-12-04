@@ -1,8 +1,10 @@
 """Die KI-Seite (Pitch 9, Entwurf 10, Schnitt 1).
 
 KI-Meldung ist, was in der Themenregion der KI-Anbieter steht
-(``cfg.theme_names["thema:ki"]``) oder in Titel und Kurztext das Technikthema
-„KI / AI“ trägt. Gelesen werden alle Berichte, jede URL einmal, die neueste
+(``cfg.theme_names["thema:ki"]``) oder in Originaltitel oder Schlagzeile das
+Technikthema „KI / AI“ trägt; ein „KI-“ irgendwo im Kurztext reicht nicht
+(04.12.2026: das zog Smartphone-Absatzzahlen auf die Seite). Gelesen werden
+alle Berichte, jede URL einmal, die neueste
 Meldung zuerst; innerhalb eines Tages entscheidet die Priorität. Die Seite
 zeigt die neuesten Meldungen wie die Meldungen-Seite in drei Spalten, aber
 ohne fremde Fotos, darunter das übrige Blatt in Ressort-Kapiteln mit eigenen
@@ -33,7 +35,6 @@ from datetime import date
 from ..analyze import ki_blatt, ki_modelle, ki_videos
 from . import ki_kapitel, ki_kapitel2, ki_kapitel3, ki_kapitel4, meldungen_seite
 
-KI_THEMA = "thema:ki"
 KI_TAG = "KI / AI"
 LINKS = 2
 RECHTS = 5
@@ -66,18 +67,14 @@ STATIONEN = (
 )
 
 
-def ki_region(cfg) -> str | None:
-    """Der Name der Themenregion „KI-Anbieter“; None ohne Konfiguration."""
-    if cfg is None:
-        return None
-    return cfg.theme_names.get(KI_THEMA)
+ki_region = meldungen_seite.ki_region
 
 
 def ist_ki(h: dict, region: str | None, tag_tech: Callable[[str], list[str]]) -> bool:
     """Steht die Meldung bei den KI-Anbietern oder handelt sie von KI?"""
     if region is not None and h.get("region") == region:
         return True
-    return KI_TAG in tag_tech(f"{h.get('title', '')} {h.get('summary', '')}")
+    return KI_TAG in tag_tech(f"{h.get('title', '')} {h.get('headline', '')}")
 
 
 def ki_meldungen(

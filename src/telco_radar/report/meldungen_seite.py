@@ -4,21 +4,23 @@ Vorbild ist die Weltseite von The Atlantic: oben drei Spalten mit dem
 Aufmacher in der Mitte, darunter eine Bildreihe, ein farbiger Schwerpunkt
 je Thema, die uebrigen Meldungen als ruhige Liste und am Ende Deutschland.
 
-Die Seite fuehrt wie eine Zeitung (Antonio, 13.10.2026): sie sammelt die
-Meldungen aller Laeufe, je Rubrik bis `HOECHSTZAHL`; erst was darueber
-hinausgeht oder aelter als `HOECHSTALTER_TAGE` ist, geht ins Archiv.
-Neue Meldungen des letzten Laufs bleiben immer sichtbar und fuehren oben.
+Die Seite zeigt die wichtigsten Meldungen der letzten `FENSTER_TAGE` Tage,
+egal aus welchem Lauf (Antonio, 04.12.2026: ein Lauf darf Wichtiges nicht
+wegschieben). Reihenfolge: Dringlichkeit, dann Zahl der Quellen, dann
+Bezug zu uns, dann Datum. Aelteres steht in den frueheren Ausgaben
+(Liste am Seitenende). Meldungen der KI-Anbieter stehen nur auf der KI-Seite.
 
-Jede Meldung steht genau einmal im Lauf der Seite. Der Schwerpunkt
-verweist nur auf Meldungen, die weiter oben oder unten vollstaendig
-stehen; er zeigt keine eigene. Die Reihenfolge innerhalb jeder Position
-ist die Dringlichkeit, die `_flatten()` gesetzt hat - hier wird nichts
-neu bewertet, nur verteilt.
+Deutschland heisst: der Betreiber steht in der Watchlist mit Land DE, und
+die Meldung nennt nicht "T-Mobile" - die Marke fuehrt die Telekom in
+Deutschland nicht, gemeint ist dann immer eine Auslandstochter.
+
+Jede Meldung steht genau einmal auf der Seite. Der Schwerpunkt verweist
+nur auf Meldungen, die weiter oben oder unten vollstaendig stehen.
 """
 
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date
 
 from ..models import normalize_url
 from .bilder import MIND_BREITE_GROSS
@@ -32,16 +34,8 @@ SCHWERPUNKT_MIND = 3
 STROM_SICHTBAR = 18
 MIND_BREITE_SPALTE = 400
 DEUTSCHLAND = "DE"
-HOECHSTZAHL = {
-    "tarife": 40,
-    "netz": 30,
-    "satellit": 15,
-    "regulierung": 15,
-    "geld": 15,
-    "partner": 15,
-    "vermischt": 10,
-}
-HOECHSTALTER_TAGE = 60
+FENSTER_TAGE = 7
+AUSLANDSMARKE = "t-mobile"
 
 
 def _breite(h: dict) -> int:
@@ -112,63 +106,82 @@ def _tag(h: dict, ersatz: str | None) -> date | None:
     return None
 
 
-def zeitung(wochen: list[dict]) -> tuple[list[dict], list[dict]]:
-    """Sichtbare Meldungen und Archiv aus allen Ausgaben, neueste zuerst.
+def rang(h: dict) -> tuple:
+    """Dringlichkeit, Zahl der Quellen, Bezug zu uns, Datum - hoechstes zuerst."""
+    return (
+        int(h.get("relevance") or 0),
+        int(h.get("quellenzahl") or 1),
+        int(h.get("ctm_bezug") or 0),
+        str(_tag(h, h.get("lauf")) or ""),
+    )
+
+
+def zeitung(wochen: list[dict], ohne_region: str | None = None) -> list[dict]:
+    """Die Meldungen der letzten `FENSTER_TAGE` Tage aus allen Ausgaben.
 
     `wochen` ist `[{"date", "highlights"}]` mit der neuesten Ausgabe vorn.
-    Steht eine Adresse in mehreren Ausgaben, gilt die neueste. Sichtbar
-    sind zuerst die Meldungen des letzten Laufs in ihrer Rangfolge, dann
-    die aelteren nach Datum.
+    Steht eine Adresse in mehreren Ausgaben, gilt die neueste. Das Fenster
+    zaehlt nach dem Lauf, der die Meldung brachte, nicht nach ihrem
+    Erscheinungstag: nach einer Pause holt ein Lauf auch Aelteres nach
+    (`dedupe.rueckschau_tage`), und das ist dann neu fuer uns. Sortiert nach
+    `rang`; `ohne_region` faellt ganz weg.
     """
     if not wochen:
-        return [], []
+        return []
     stichtag = _tag({}, wochen[0].get("date"))
-    grenze = stichtag - timedelta(days=HOECHSTALTER_TAGE) if stichtag else None
     gesehen: set[str] = set()
-    neu: list[dict] = []
-    alt: list[dict] = []
-    for i, woche in enumerate(wochen):
+    sichtbar: list[dict] = []
+    for woche in wochen:
         for h in woche.get("highlights") or []:
             schluessel = normalize_url(h.get("url") or "") or str(id(h))
             if schluessel in gesehen:
                 continue
             gesehen.add(schluessel)
-            (neu if i == 0 else alt).append(dict(h, lauf=woche.get("date")))
-    alt.sort(key=lambda h: str(_tag(h, h["lauf"]) or ""), reverse=True)
-    sichtbar = list(neu)
-    archiv: list[dict] = []
-    belegt: dict[str, int] = {}
-    for h in neu:
-        belegt[h.get("ressort") or "vermischt"] = (
-            belegt.get(h.get("ressort") or "vermischt", 0) + 1
-        )
-    for h in alt:
-        ressort = h.get("ressort") or "vermischt"
-        tag = _tag(h, h["lauf"])
-        zu_alt = grenze is not None and (tag is None or tag < grenze)
-        if zu_alt or belegt.get(ressort, 0) >= HOECHSTZAHL.get(ressort, 10):
-            archiv.append(h)
-            continue
-        belegt[ressort] = belegt.get(ressort, 0) + 1
-        sichtbar.append(h)
-    return sichtbar, archiv
+            if ohne_region is not None and h.get("region") == ohne_region:
+                continue
+            h = dict(h, lauf=woche.get("date"))
+            tag = _tag({}, h["lauf"])
+            if stichtag is None or tag is None or (stichtag - tag).days <= FENSTER_TAGE:
+                sichtbar.append(h)
+    sichtbar.sort(key=rang, reverse=True)
+    return sichtbar
+
+
+def ist_deutschland(h: dict, de: set[str]) -> bool:
+    """Ob der Markt der Meldung Deutschland ist (siehe Moduldoku)."""
+    text = " ".join(
+        str(h.get(k) or "") for k in ("title", "headline", "schlagzeile")
+    ).lower()
+    return h.get("operator") in de and AUSLANDSMARKE not in text
+
+
+KI_THEMA = "thema:ki"
+
+
+def ki_region(cfg) -> str | None:
+    """Der Name der Themenregion „KI-Anbieter“; None ohne Konfiguration."""
+    return (getattr(cfg, "theme_names", None) or {}).get(KI_THEMA)
 
 
 def ausgabe(kontext: dict | None, cfg, wochen: list[dict] | None = None) -> dict:
     """Verteilt die Meldungen auf die Positionen der Seite.
 
     Mit `wochen` sammelt die Seite ueber alle Laeufe (`zeitung()`), nicht
-    nur aus der letzten Ausgabe.
+    nur aus der letzten Ausgabe. Die KI-Anbieter stehen auf der KI-Seite.
     """
     kontext = kontext or {}
-    archiv: list[dict] = []
+    ohne_region = ki_region(cfg)
     if wochen is None:
-        alle = list(kontext.get("highlights") or [])
+        alle = [
+            h
+            for h in kontext.get("highlights") or []
+            if ohne_region is None or h.get("region") != ohne_region
+        ]
     else:
-        alle, archiv = zeitung(wochen)
+        alle = zeitung(wochen, ohne_region)
     de = deutsche_anbieter(cfg)
-    deutschland = [h for h in alle if h.get("operator") in de]
-    frei = [h for h in alle if h.get("operator") not in de]
+    deutschland = [h for h in alle if ist_deutschland(h, de)]
+    frei = [h for h in alle if not ist_deutschland(h, de)]
     vergeben: set[int] = set()
 
     def nimm(n: int, passt=lambda h: True) -> list[dict]:
@@ -194,5 +207,4 @@ def ausgabe(kontext: dict | None, cfg, wochen: list[dict] | None = None) -> dict
         "strom": strom,
         "strom_sichtbar": STROM_SICHTBAR,
         "deutschland": deutschland,
-        "archiv": archiv,
     }

@@ -168,3 +168,23 @@ def filter_fresh(items: list[Item], lookback_days: int, jetzt: datetime) -> list
         if age is None or (-1.0 <= age <= lookback_days):
             out.append(item)
     return out
+
+
+RUECKSCHAU_HOECHSTENS = 21
+
+
+def rueckschau_tage(sammlung, jetzt: datetime, mindestens: int) -> int:
+    """Wie weit der Lauf zurueckschaut: mindestens `mindestens` Tage, nach
+    einer Pause bis zum letzten Bericht plus einen Tag (hoechstens
+    `RUECKSCHAU_HOECHSTENS`). Sonst verliert eine Pause still alles, was
+    zwischen letztem Bericht und Fensteranfang erschien (24.-26.11.2026)."""
+    berichte = Path(sammlung.state_dir).parent / "reports"
+    heute = jetzt.date().isoformat()
+    daten = sorted(
+        f.stem for f in berichte.glob("*.json") if len(f.stem) == 10 and f.stem < heute
+    )
+    try:
+        pause = (jetzt.date() - datetime.fromisoformat(daten[-1]).date()).days + 1
+    except (IndexError, ValueError):
+        return mindestens
+    return max(mindestens, min(pause, RUECKSCHAU_HOECHSTENS))

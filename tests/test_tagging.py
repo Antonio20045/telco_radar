@@ -133,3 +133,45 @@ def test_unbekannte_vorgabe_region_wird_verworfen(tmp_path):
     )
     cfg = load_config(tmp_path)
     assert cfg.news_sources[0].region == ""
+
+
+def _t_mobile_ops():
+    return [
+        Operator(
+            name="Deutsche Telekom",
+            region_key="europe",
+            region_name="Europa",
+            aliases=["Telekom", "T-Mobile"],
+        ),
+        Operator(
+            name="T-Mobile US",
+            region_key="north_america",
+            region_name="Nordamerika",
+            aliases=["T-Mobile"],
+        ),
+    ]
+
+
+def test_t_mobile_allein_ist_t_mobile_us():
+    for quellregion in ("global", "europe"):
+        item = Item(
+            title="T-Mobile launches T-Mix plans nationwide",
+            url=f"https://news.example/tmix-{quellregion}",
+            source_name="n",
+            origin="industry_news",
+            region=quellregion,
+        )
+        tag_news_regions([item], _t_mobile_ops())
+        assert item.operator == "T-Mobile US"
+        assert item.region == "north_america"
+
+
+def test_telekom_bleibt_telekom():
+    item = Item(
+        title="Telekom erweitert 5G in Bayern",
+        url="https://news.example/telekom",
+        source_name="n",
+        origin="industry_news",
+    )
+    tag_news_regions([item], _t_mobile_ops())
+    assert item.operator == "Deutsche Telekom"

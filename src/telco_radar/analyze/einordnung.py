@@ -8,9 +8,9 @@ from pathlib import Path
 
 from ..config import Config
 from ..models import Item
+from . import anlaesse, diff_curator, faithfulness, highlight_topics
 from . import competitors as competitor_mod
 from . import ctm as ctm_mod
-from . import diff_curator, faithfulness, highlight_topics
 from .takt import Takt, protokoll
 
 log = logging.getLogger(__name__)
@@ -150,7 +150,14 @@ def themen_und_moves(
             len(diff_store),
         )
 
+    def _anlaesse() -> None:
+        bilanz = anlaesse.pflege(
+            state_dir, reports_dir, cfg.root, today_iso, alle_highlights
+        )
+        log.info("Anlass-Seiten: %s", bilanz or "keine")
+
     takt.abgesichert(_themen, protokoll("Highlight-Themen uebersprungen: %s", None))
+    takt.abgesichert(_anlaesse, protokoll("Anlass-Seiten uebersprungen: %s", None))
     takt.abgesichert(
         _moves, protokoll("Differenzierungs-Kurator uebersprungen: %s", None)
     )

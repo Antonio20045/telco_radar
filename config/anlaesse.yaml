@@ -1,0 +1,48 @@
+# =============================================================================
+# TELCO RADAR - Anlaesse (feste Themenseiten fuer bekannte grosse Ereignisse)
+# =============================================================================
+# Antonio, 04.12.2026: Bei grossen Ereignissen wie Black Week oder neuen
+# Apple-Produkten soll automatisch eine Themenseite mit allen Meldungen
+# entstehen. Die Wortsuche ueber seltene Woerter (highlight_topics.py) ist
+# fuer genau diese Faelle blind: je groesser das Ereignis, desto haeufiger
+# sein Wort, und haeufige Woerter wirft sie weg. Deshalb hier eine kurze,
+# feste Liste. Ein Anlass wird zur Seite, sobald mindestens `mindestens`
+# bewertete Meldungen eines seiner Suchwoerter in Schlagzeile, Titel oder
+# Kurztext tragen - ohne Modell, auch wenn die KI ausfaellt.
+#
+#   zeitraum   Monat-Tag von/bis je Jahr; die Seite bleibt bis 14 Tage
+#              nach dem Ende stehen. Ohne zeitraum: laufend, gezaehlt wird
+#              in den letzten 14 Tagen.
+#   suchwoerter  Bindestriche zaehlen wie Leerzeichen ("Black-Friday-Aktion"
+#              trifft "black friday"). Gross/klein egal, Wortgrenzen gelten.
+# Ein Anlass mehr = ein Eintrag hier.
+# =============================================================================
+anlaesse:
+  - slug: black-week
+    titel: "Black Week und Black Friday"
+    leitsatz: "Rabattwochen rund um Black Friday und Cyber Monday: welche Netzbetreiber, Händler und Dienste welche Angebote machen, in Deutschland und im Ausland."
+    zeitraum: {von: "10-25", bis: "12-05"}
+    mindestens: 4
+    suchwoerter: ["black friday", "black week", "black weeks", "black weekend", "black november", "blackweek", "blackfriday", "cyber monday", "cyber week", "cyberweek", "black days"]
+  - slug: neue-apple-produkte
+    titel: "Neue Apple-Produkte"
+    leitsatz: "Was Apple neu vorstellt und in den Handel bringt, und wie Netzbetreiber und Händler die Geräte vermarkten."
+    mindestens: 4
+    suchwoerter: ["iphone", "ipad", "macbook", "apple watch", "airpods", "vision pro", "homepod", "apple intelligence", "ios 27", "ios 28"]
+  - slug: neue-samsung-geraete
+    titel: "Neue Samsung-Geräte"
+    leitsatz: "Neue Galaxy-Smartphones, Falt-Handys und Tablets von Samsung und wie sie in den Markt kommen."
+    mindestens: 4
+    suchwoerter: ["galaxy s26", "galaxy s27", "galaxy z fold", "galaxy z flip", "galaxy unpacked", "unpacked", "galaxy tab"]
+  - slug: mwc
+    titel: "Mobile World Congress"
+    leitsatz: "Die größte Mobilfunkmesse der Welt in Barcelona: was Netzbetreiber, Ausrüster und Gerätehersteller dort zeigen."
+    zeitraum: {von: "02-15", bis: "03-12"}
+    mindestens: 4
+    suchwoerter: ["mwc", "mobile world congress"]
+  - slug: ifa
+    titel: "IFA Berlin"
+    leitsatz: "Die Elektronikmesse in Berlin: neue Geräte und Angebote rund um die Messe."
+    zeitraum: {von: "08-20", bis: "09-15"}
+    mindestens: 4
+    suchwoerter: ["ifa"]

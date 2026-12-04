@@ -8,11 +8,13 @@ from __future__ import annotations
 
 import json
 import logging
+from datetime import date
 from pathlib import Path
 
 log = logging.getLogger(__name__)
 
 STORE_NAME = "highlight_topics.json"
+RUHE_TAGE = 14
 
 
 def store_pfad(state_dir: Path) -> Path:
@@ -58,3 +60,14 @@ def aktive_themen(store: dict) -> list[dict]:
 def lade_themen(state_dir: Path) -> list[dict]:
     """Die aktiven Themen zum Rendern. Einziger Einstieg fuer report/."""
     return aktive_themen(lade_store(state_dir))
+
+
+def ruht(thema: dict, heute: str) -> bool:
+    """Ob ein Thema seit `RUHE_TAGE` Kalendertagen nichts Neues bekam. Bei
+    taeglichem Lauf sind vier Laeufe ohne Zuwachs nur vier Tage; so
+    verschwanden Themen, bevor das Echo kam (BT/TalkTalk 09.-12.10.2026)."""
+    try:
+        seit = date.fromisoformat(str(thema.get("last_active") or heute))
+        return (date.fromisoformat(heute) - seit).days >= RUHE_TAGE
+    except ValueError:
+        return True
