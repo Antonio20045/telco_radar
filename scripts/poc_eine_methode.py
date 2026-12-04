@@ -53,6 +53,7 @@ ANTWORT_KLEIN = 600  # max_tokens für Gruppenwahl
 ANTWORT_MITTEL = 1200  # max_tokens für Auslesen
 ANTWORT_LINKS = 2500  # max_tokens für die Linkauswahl
 AKTION = re.compile(r"ändern|entfernen|wechseln|bearbeiten|auswählen|anpassen", re.I)
+DIALOG = "[role=dialog]:visible, [aria-modal=true]:visible"
 INFO = re.compile(r"informationsblatt|details|mehr erfahren|\binfo\b|pdf|hinweis", re.I)
 OEFFNEN = re.compile(r"ändern|wechseln|auswählen|anpassen", re.I)
 
@@ -211,13 +212,31 @@ class Besuch:
                 return glieder[element["_stelle"]]
         return element
 
-    def schliesse_dialog(self) -> None:
-        """Ein noch offener Dialog (role=dialog, aria-modal) wird mit Escape zu."""
-        offen = self.seite.locator("[role=dialog]:visible, [aria-modal=true]:visible")
+    def dialog_offen(self) -> bool:
+        """Wahr, wenn ein Dialog (role=dialog oder aria-modal) sichtbar ist."""
         with contextlib.suppress(PlaywrightFehler):
-            if offen.count():
-                self.seite.keyboard.press("Escape")
-                self.ruhe()
+            return self.seite.locator(DIALOG).count() > 0
+        return False
+
+    def schliesse_dialog(self) -> bool:
+        """Schließt einen offenen Dialog: Escape, sonst sein Schließen-Knopf.
+
+        Wahr, wenn danach kein Dialog mehr offen ist."""
+        if not self.dialog_offen():
+            return True
+        with contextlib.suppress(PlaywrightFehler):
+            self.seite.keyboard.press("Escape")
+            self.ruhe()
+        if self.dialog_offen():
+            knopf = self.seite.locator(DIALOG).locator(
+                "[aria-label*=chlie], [aria-label*=lose], [title*=chlie], "
+                "button:has-text('×'), button:has-text('Schließen')"
+            )
+            with contextlib.suppress(PlaywrightFehler):
+                if knopf.count():
+                    knopf.first.click(timeout=5000)
+                    self.ruhe()
+        return not self.dialog_offen()
 
     def preistext(self) -> str:
         """Sichtbare Preise mit Kontext und die Überschrift, gekürzt."""
@@ -353,7 +372,12 @@ def erkenne(besuch: Besuch, ki: Ki) -> dict[str, list[dict]]:
         nr = antwort.get(art)
         if isinstance(nr, int) and nr in nach_nr:
             wahl[art] = nach_nr[nr]
-    aktionen = {a: v for a, v in wahl.items() if len(echte_optionen(v)) < 2}
+    # eine Tarif-„Gruppe“ mit nur einem echten Eintrag kann ein Dialog-Öffner sein
+    aktionen = {
+        a: v
+        for a, v in wahl.items()
+        if len(echte_optionen(v)) < (1 if a == "tarif" else 2)
+    }
     for art in aktionen:
         del wahl[art]
     if "tarif" not in wahl:
@@ -385,6 +409,7 @@ def erkenne(besuch: Besuch, ki: Ki) -> dict[str, list[dict]]:
             if not wahl["tarif"]:
                 del wahl["tarif"]
     oeffner = antwort.get("tarif_oeffner")
+    wahl = pruefe_auf_dialog(besuch, ki, wahl)
     if "tarif" not in wahl and isinstance(oeffner, int) and 0 <= oeffner < len(knoepfe):
         wahl["tarif"] = tarif_im_dialog(besuch, ki, knoepfe[oeffner])
         if not wahl["tarif"]:
@@ -397,12 +422,38 @@ def erkenne(besuch: Besuch, ki: Ki) -> dict[str, list[dict]]:
     return wahl
 
 
+def pruefe_auf_dialog(besuch: Besuch, ki: Ki, wahl: dict) -> dict:
+    """Öffnet der Klick auf eine Option einen Dialog, ist die Gruppe keine Achse:
+    beim Tarif wird der Dialog selbst die Achse, sonst fällt die Gruppe weg."""
+    adresse = besuch.seite.url
+    for art in list(wahl):
+        probe = (echte_optionen(wahl[art]) or wahl[art])[0]
+        besuch.klicke(probe)
+        offen = besuch.dialog_offen()
+        besuch.oeffne(adresse)
+        if not offen:
+            if len(echte_optionen(wahl[art])) < 2:
+                del wahl[art]
+            continue
+        wahl[art] = [probe]
+        oeffner = wahl.pop(art)[0]
+        if art == "tarif":
+            optionen = tarif_im_dialog(besuch, ki, oeffner)
+            besuch.oeffne(adresse)
+            if optionen:
+                wahl["tarif"] = optionen
+    return wahl
+
+
 def echte_optionen(glieder: list[dict]) -> list[dict]:
     """Glieder, die eine Wahl sind: keine Aktionsknöpfe, keine Info-Links."""
+
+    def rein(e: dict) -> str:
+        # weiche Trennstriche und Leerraum entfernen („Produkt­informations­blatt“)
+        return re.sub(r"[\u00ad\u200b\s]+", "", e["text"] or "")
+
     return [
-        e
-        for e in glieder
-        if not AKTION.search(e["text"] or "") and not INFO.search(e["text"] or "")
+        e for e in glieder if not AKTION.search(rein(e)) and not INFO.search(rein(e))
     ]
 
 
@@ -444,7 +495,7 @@ def lies_aus(ki: Ki, text: str, gewaehlt: dict) -> dict:
         "einen solchen Rabatt nur in rueckgabe_rabatt_eur nennen. "
         "Erfinde nichts: was nicht im Text steht, "
         "ist null.",
-        f"Gewählt: {json.dumps(gewaehlt, ensure_ascii=False)}\n\nSeitentext:\n{text}",
+        f"Seitentext:\n{text}",
         max_tokens=ANTWORT_MITTEL,
     )
     werte = {
@@ -454,8 +505,7 @@ def lies_aus(ki: Ki, text: str, gewaehlt: dict) -> dict:
     falsch = [
         f
         for f in ZAHLFELDER
-        if werte.get(f) is not None
-        and not zahl_steht_da(werte[f], text + json.dumps(gewaehlt))
+        if werte.get(f) is not None and not zahl_steht_da(werte[f], text)
     ]
     return {
         "werte": werte,
@@ -542,9 +592,24 @@ def geraet(besuch: Besuch, ki: Ki, url: str, aus: Path, grenze: int) -> dict:
         for art, element in kombi:
             ok = besuch.klicke(element) and ok
             gewaehlt[art] = besuch.zuletzt_geklickt
+        ok = besuch.schliesse_dialog() and ok
         text = besuch.preistext()
         bild = aus / f"{hashlib.md5((url + str(nr)).encode()).hexdigest()[:10]}.png"
         besuch.seite.screenshot(path=str(bild), full_page=False)
+        if not ok:
+            ergebnis["kombinationen"].append(
+                {
+                    "werte": {},
+                    "nicht_belegt": [],
+                    "belegt": False,
+                    "gewaehlt": gewaehlt,
+                    "klicks_ok": False,
+                    "bild": bild.name,
+                    "gesamtkosten": None,
+                }
+            )
+            print(f"  {gewaehlt} -> NICHT geklickt, nicht ausgelesen")
+            continue
         auslese = lies_aus(ki, text, gewaehlt)
         auslese.update(
             gewaehlt=gewaehlt,
