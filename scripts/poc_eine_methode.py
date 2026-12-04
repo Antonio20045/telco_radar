@@ -53,16 +53,19 @@ ANTWORT_KLEIN = 600  # max_tokens für Gruppenwahl
 ANTWORT_MITTEL = 1200  # max_tokens für Auslesen
 ANTWORT_LINKS = 2500  # max_tokens für die Linkauswahl
 AKTION = re.compile(r"ändern|entfernen|wechseln|bearbeiten|auswählen|anpassen", re.I)
+HOECHSTE_PROBEN = 6  # Optionen je Gruppe, die auf Dialoge geprüft werden
 DIALOG = "[role=dialog]:visible, [aria-modal=true]:visible"
 INFO = re.compile(r"informationsblatt|details|mehr erfahren|\binfo\b|pdf|hinweis", re.I)
 OEFFNEN = re.compile(r"ändern|wechseln|auswählen|anpassen", re.I)
 
 SCHEMA = {
-    "geraet": "Herstellername und Modell, wie auf der Seite",
+    "geraet": "Hersteller und Modell, nur wenn wörtlich im Text, sonst null",
     "speicher_gb": "Zahl oder null",
-    "tarif": "Tarifname, wie auf der Seite, oder null ohne Tarif",
+    "tarif": "Tarifname, nur wenn wörtlich im Text, sonst null",
     "laufzeit_monate": "Mindestlaufzeit des Tarifs in Monaten oder null",
-    "einmalpreis_eur": "Einmalzahlung/Anzahlung für das Gerät, Zahl",
+    "einmalpreis_eur": "heute fällige Zahlung für das Gerät im MARKIERTEN Angebot "
+    "(Anzahlung bei Ratenkauf, Kaufpreis nur wenn Einmalzahlung markiert ist)",
+    "einmalig_gesamt_eur": "angezeigte einmalige Gesamtsumme (Gerät plus Anschluss)",
     "geraet_monatsrate_eur": "monatliche Geräterate oder null",
     "raten_anzahl": "Zahl der Raten oder null",
     "tarif_monatspreis_eur": "regulärer Monatspreis des Tarifs oder null",
@@ -211,6 +214,16 @@ class Besuch:
             if element["_stelle"] < len(glieder):
                 return glieder[element["_stelle"]]
         return element
+
+    def markiert(self) -> list[str]:
+        """Texte der Bedienelemente, die die Seite selbst als gewählt markiert."""
+        inv = lies_inventar(self.seite)
+        texte = [
+            (e["text"] or "")[:60]
+            for e in inv.elemente
+            if e["gewaehlt"] and e["sichtbar"] and (e["text"] or "").strip()
+        ]
+        return list(dict.fromkeys(texte))[:20]
 
     def dialog_offen(self) -> bool:
         """Wahr, wenn ein Dialog (role=dialog oder aria-modal) sichtbar ist."""
@@ -423,25 +436,28 @@ def erkenne(besuch: Besuch, ki: Ki) -> dict[str, list[dict]]:
 
 
 def pruefe_auf_dialog(besuch: Besuch, ki: Ki, wahl: dict) -> dict:
-    """Öffnet der Klick auf eine Option einen Dialog, ist die Gruppe keine Achse:
-    beim Tarif wird der Dialog selbst die Achse, sonst fällt die Gruppe weg."""
+    """Klickt jede Option einmal. Optionen, die einen Dialog öffnen (Info-Fenster,
+    Tarifwahl), sind keine Wahl und fallen einzeln heraus; eine Gruppe bleibt Achse,
+    solange mindestens zwei Optionen ohne Dialog übrig sind. Beim Tarif wird ein
+    Dialog-Öffner selbst zur Achse (Öffner, Option, Bestätigen)."""
     adresse = besuch.seite.url
     for art in list(wahl):
-        probe = (echte_optionen(wahl[art]) or wahl[art])[0]
-        besuch.klicke(probe)
-        offen = besuch.dialog_offen()
-        besuch.oeffne(adresse)
-        if not offen:
-            if len(echte_optionen(wahl[art])) < 2:
-                del wahl[art]
+        ohne, mit = [], []
+        for option in (echte_optionen(wahl[art]) or wahl[art])[:HOECHSTE_PROBEN]:
+            besuch.klicke(option)
+            (mit if besuch.dialog_offen() else ohne).append(option)
+            besuch.oeffne(adresse)
+        if len(ohne) >= 2:
+            wahl[art] = ohne
             continue
-        wahl[art] = [probe]
-        oeffner = wahl.pop(art)[0]
-        if art == "tarif":
-            optionen = tarif_im_dialog(besuch, ki, oeffner)
+        del wahl[art]
+        if art == "tarif" and mit:
+            optionen = tarif_im_dialog(besuch, ki, mit[0])
             besuch.oeffne(adresse)
             if optionen:
                 wahl["tarif"] = optionen
+            else:
+                print("  Tarifdialog: keine Tarife gefunden")
     return wahl
 
 
@@ -459,7 +475,12 @@ def echte_optionen(glieder: list[dict]) -> list[dict]:
 
 def tarif_im_dialog(besuch: Besuch, ki: Ki, oeffner: dict) -> list[dict]:
     """Öffnet die Tarifwahl; jede Option wird eine Klickfolge."""
-    if not besuch.klicke(oeffner):
+    for _ in range(2):
+        besuch.klicke(oeffner)
+        if besuch.dialog_offen():
+            break
+    else:
+        print("  Tarifdialog: Öffner öffnet keinen Dialog")
         return []
     gruppen, knoepfe = gruppen_von(besuch)
     antwort = frage_gruppen(
@@ -486,17 +507,18 @@ def tarif_im_dialog(besuch: Besuch, ki: Ki, oeffner: dict) -> list[dict]:
     ]
 
 
-def lies_aus(ki: Ki, text: str, gewaehlt: dict) -> dict:
+def lies_aus(ki: Ki, text: str, markiert: list[str]) -> dict:
     """Schritt 4: die KI füllt das Schema, der Code prüft jede Zahl."""
     antwort = ki.frage(
         "Lies aus dem Seitentext eines Handyshops das Angebot, das gerade gewählt "
-        "ist. Antworte nur mit JSON mit genau diesen Feldern: "
+        "ist (siehe „markiert“; andere Optionen im Text sind NICHT gewählt). "
+        "Antworte nur mit JSON mit genau diesen Feldern: "
         + json.dumps(SCHEMA, ensure_ascii=False)
         + ". Beträge als Zahl mit Punkt. Preise immer OHNE Rückgabe-/Trade-in-Rabatt; "
         "einen solchen Rabatt nur in rueckgabe_rabatt_eur nennen. "
         "Erfinde nichts: was nicht im Text steht, "
         "ist null.",
-        f"Seitentext:\n{text}",
+        f"Auf der Seite markiert: {markiert}\n\nSeitentext:\n{text}",
         max_tokens=ANTWORT_MITTEL,
     )
     werte = {
@@ -508,11 +530,41 @@ def lies_aus(ki: Ki, text: str, gewaehlt: dict) -> dict:
         for f in ZAHLFELDER
         if werte.get(f) is not None and not zahl_steht_da(werte[f], text)
     ]
+    falsch += summen_fehler(werte)
     return {
         "werte": werte,
         "nicht_belegt": falsch,
         "belegt": bool(werte) and not falsch,
     }
+
+
+def summen_fehler(w: dict) -> list[str]:
+    """Rate + Tarif muss die Monatssumme ergeben, Anzahlung + Anschluss die
+    einmalige Summe (je auf 2 Cent), sofern die Seite die Summe zeigt."""
+
+    def z(f: str) -> float:
+        return w.get(f) or 0.0
+
+    fehler = []
+    if (
+        w.get("monatlich_gesamt_eur") is not None
+        and abs(
+            z("geraet_monatsrate_eur")
+            + z("tarif_monatspreis_eur")
+            - z("monatlich_gesamt_eur")
+        )
+        > 0.02
+    ):
+        fehler.append("summe_monatlich")
+    if (
+        w.get("einmalig_gesamt_eur") is not None
+        and abs(
+            z("einmalpreis_eur") + z("anschlusspreis_eur") - z("einmalig_gesamt_eur")
+        )
+        > 0.02
+    ):
+        fehler.append("summe_einmalig")
+    return fehler
 
 
 def als_zahl(wert: object) -> float | None:
@@ -611,7 +663,7 @@ def geraet(besuch: Besuch, ki: Ki, url: str, aus: Path, grenze: int) -> dict:
             )
             print(f"  {gewaehlt} -> NICHT geklickt, nicht ausgelesen")
             continue
-        auslese = lies_aus(ki, text, gewaehlt)
+        auslese = lies_aus(ki, text, besuch.markiert())
         auslese.update(
             gewaehlt=gewaehlt,
             klicks_ok=ok,
