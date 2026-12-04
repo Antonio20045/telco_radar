@@ -86,7 +86,9 @@ _ELEMENTE_JS = r"""
     + "[role=radio], [role=tab], [role=option], [aria-pressed], [aria-checked]";
   return [...root.querySelectorAll(sel)]
     .filter((e) => sichtbar(e) && !e.disabled).map((e) => ({
-    text: (e.innerText || e.value || e.getAttribute("aria-label") || "")
+    text: (e.innerText || (e.labels && e.labels[0] && e.labels[0].innerText)
+      || e.getAttribute("aria-label")
+      || (e.closest("li, [role=radio], div") || {}).innerText || e.value || "")
       .replace(/[\s­]+/g, " ").trim().slice(0, 80),
     markiert: e.checked === true || ["aria-pressed", "aria-checked", "aria-selected"]
       .some((a) => e.getAttribute(a) === "true"),
@@ -182,17 +184,29 @@ class Browser:
         return self.seite.evaluate(_ELEMENTE_JS, wurzel)[:ELEMENTE]
 
     def klicke(self, pfad: str) -> bool:
+        ort = self.seite.locator(pfad).first
         try:
-            self.seite.locator(pfad).first.click(timeout=8000)
-        except PlaywrightFehler:
-            return False
+            ort.click(timeout=8000)
+        except PlaywrightFehler as fehler:
+            # verdeckte oder unsichtbare Eingabe (etwa ein Radio unter einer Karte)
+            try:
+                ort.click(timeout=5000, force=True)
+            except PlaywrightFehler:
+                print(f"    Klick gescheitert: {str(fehler).splitlines()[0][:140]}")
+                return False
         self.ruhe()
         return True
 
     def preistext(self) -> str:
-        text = self.seite.inner_text("body")
-        zeilen = [z.strip() for z in text.splitlines() if "€" in z or "GB" in z]
-        return "\n".join(dict.fromkeys(zeilen))[:TEXT]
+        """Zeilen mit € oder GB, jeweils mit der Zeile davor (ihrer Beschriftung)."""
+        zeilen = [z.strip() for z in self.seite.inner_text("body").splitlines()]
+        zeilen = [z for z in zeilen if z]
+        auswahl = [
+            f"{zeilen[i - 1]} {z}" if i else z
+            for i, z in enumerate(zeilen)
+            if "€" in z or "GB" in z
+        ]
+        return "\n".join(dict.fromkeys(auswahl))[:TEXT]
 
 
 def liste(elemente: list[dict]) -> str:
@@ -294,20 +308,27 @@ def waehle_option(b: Browser, ki: Ki, option: dict) -> bool:
 
 
 def lies(b: Browser, ki: Ki) -> dict:
-    """Frage C und die einzige Prüfung: jede Zahl steht im Seitentext."""
+    """Frage C. Die KI zitiert den Kostenkasten des gewählten Angebots wörtlich;
+    geprüft wird nur: das Zitat steht im Seitentext, jede Zahl steht im Zitat.
+    So zählen Preise anderer Tarife oder Varianten auf derselben Seite nicht."""
     text = b.preistext()
     markiert = [e["text"] for e in b.elemente() if e["markiert"]][:20]
     antwort = ki.frage(
         "Seitentext eines Handyshops. Lies das Angebot, das gerade gewählt ist "
         "(markierte Elemente; andere Optionen im Text sind nicht gewählt). Felder: "
         + json.dumps(FELDER, ensure_ascii=False)
-        + ". Beträge als Zahl, Fehlendes null, nichts erfinden.",
+        + ". Zusätzlich Feld kasten: der wörtlich kopierte Textausschnitt mit den "
+        "Kosten des gewählten Angebots (Zusammenfassung). Alle Zahlen nur aus "
+        "diesem Ausschnitt. Beträge als Zahl, Fehlendes null, nichts erfinden.",
         f"Markiert: {markiert}\n\n{text}",
         800,
     )
     werte = antwort if isinstance(antwort, dict) else {}
-    falsch = [
-        f for f in ZAHLEN if werte.get(f) is not None and not steht_da(werte[f], text)
+    kasten = str(werte.get("kasten") or "")
+    echt = bool(kasten) and " ".join(kasten.split()) in " ".join(text.split())
+    falsch = [] if echt else ["kasten"]
+    falsch += [
+        f for f in ZAHLEN if werte.get(f) is not None and not steht_da(werte[f], kasten)
     ]
     return {
         "werte": werte,
