@@ -467,8 +467,8 @@ def tarif_im_dialog(besuch: Besuch, ki: Ki, oeffner: dict) -> list[dict]:
         gruppen,
         knoepfe,
         "Gerade ist die Tarifauswahl geöffnet. Antworte nur mit JSON "
-        '{"tarif": nr|null, "bestaetigen": index|null}. tarif = Gruppe, in der '
-        "man den Mobilfunktarif wählt; bestaetigen = Knopf, der die Wahl übernimmt, "
+        '{"tarif": nr|null, "bestaetigen": index|null}. tarif = Gruppe, deren Optionen '
+        "Tarifnamen sind (nicht Bestätigen/Schließen); bestaetigen = Knopf, der die Wahl übernimmt, "
         "falls nötig.",
     )
     antwort = antwort if isinstance(antwort, dict) else {}
