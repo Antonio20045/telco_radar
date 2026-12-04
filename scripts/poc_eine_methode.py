@@ -68,7 +68,7 @@ SCHEMA = {
     "tarif_aktionspreis_eur": "Aktionspreis der ersten Monate oder null",
     "tarif_aktionsmonate": "wie viele Monate der Aktionspreis gilt, oder null",
     "anschlusspreis_eur": "einmaliger Anschluss-/Bereitstellungspreis oder null",
-    "rueckgabe_rabatt_eur": "Rabatt nur bei Rückgabe eines Altgeräts, falls sichtbar, sonst null",
+    "rueckgabe_rabatt_eur": "Rabatt nur bei Altgerät-Rückgabe, sonst null",
     "schlussrate_eur": "letzte (Ballon-)Rate des Geräts oder null",
     "monatlich_gesamt_eur": "angezeigte Monatssumme Gerät plus Tarif oder null",
 }
@@ -441,7 +441,8 @@ def lies_aus(ki: Ki, text: str, gewaehlt: dict) -> dict:
         "ist. Antworte nur mit JSON mit genau diesen Feldern: "
         + json.dumps(SCHEMA, ensure_ascii=False)
         + ". Beträge als Zahl mit Punkt. Preise immer OHNE Rückgabe-/Trade-in-Rabatt; "
-        "einen solchen Rabatt nur in rueckgabe_rabatt_eur nennen. Erfinde nichts: was nicht im Text steht, "
+        "einen solchen Rabatt nur in rueckgabe_rabatt_eur nennen. "
+        "Erfinde nichts: was nicht im Text steht, "
         "ist null.",
         f"Gewählt: {json.dumps(gewaehlt, ensure_ascii=False)}\n\nSeitentext:\n{text}",
         max_tokens=ANTWORT_MITTEL,
