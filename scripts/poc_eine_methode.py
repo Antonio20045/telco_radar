@@ -23,6 +23,7 @@ import contextlib
 import hashlib
 import itertools
 import json
+import random
 import re
 import sys
 import time
@@ -66,8 +67,11 @@ _ELEMENTE_JS = r"""
     const r = e.getBoundingClientRect();
     return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== "hidden";
   };
-  const root = wurzel
-    ? [...document.querySelectorAll(wurzel)].find(sichtbar) : document.body;
+  // Bei verschachtelten Fenstern das äußerste nehmen, damit der Fußbereich dabei ist
+  const kandidaten = wurzel
+    ? [...document.querySelectorAll(wurzel)].filter(sichtbar) : [document.body];
+  const root = kandidaten.find(
+    (e) => !kandidaten.some((o) => o !== e && o.contains(e)));
   if (!root) return [];
   const pfad = (e) => {
     const t = [];
@@ -285,6 +289,8 @@ def waehle(b: Browser, ki: Ki, ziel: str) -> bool:
                 _fenster_offen(f"KI-Antwort {antwort!r}, Escape half nicht", elemente)
                 return False
             return True
+        wahl = elemente[nr]["text"][:60]
+        print(f"    Fenster: {len(elemente)} Elemente, KI wählt {nr}: {wahl}")
         if not b.klicke(elemente[nr]):
             _fenster_offen(f"Klick auf Nr. {nr} gescheitert", elemente)
     if b.fenster() is not None:
@@ -294,8 +300,12 @@ def waehle(b: Browser, ki: Ki, ziel: str) -> bool:
 
 
 def _fenster_offen(grund: str, elemente: list[dict]) -> None:
-    angebot = " | ".join(e["text"][:40] for e in elemente[:12])
-    print(f"    Fenster bleibt offen ({grund}). Angeboten: {angebot}"[:600])
+    angebot = " | ".join(e["text"][:30] for e in elemente)
+    print(
+        f"    Fenster bleibt offen ({grund}). {len(elemente)} angeboten: {angebot}"[
+            :3000
+        ]
+    )
 
 
 def achsen(b: Browser, ki: Ki) -> dict[str, list[dict]]:
@@ -409,7 +419,9 @@ def geraet(b: Browser, ki: Ki, url: str, aus: Path, grenze: int) -> dict:
         "achsen": {a: [o["text"] for o in v] for a, v in gefunden.items()},
         "kombinationen": [],
     }
-    for nr, kombi in enumerate(alle[:: max(1, len(alle) // grenze)][:grenze]):
+    # Zufällig mit festem Startwert, damit jede Achse streut; Reihenfolge bleibt
+    auswahl = sorted(random.Random(0).sample(range(len(alle)), min(grenze, len(alle))))
+    for nr, kombi in enumerate(alle[i] for i in auswahl):
         if nr and not b.oeffne(url):
             break
         reihe = sorted(kombi, key=lambda o: -len(o["weg"]))
