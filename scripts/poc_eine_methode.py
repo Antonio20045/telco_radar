@@ -61,6 +61,8 @@ SCHEMA = {
     "tarif_aktionspreis_eur": "Aktionspreis der ersten Monate oder null",
     "tarif_aktionsmonate": "wie viele Monate der Aktionspreis gilt, oder null",
     "anschlusspreis_eur": "einmaliger Anschluss-/Bereitstellungspreis oder null",
+    "schlussrate_eur": "letzte (Ballon-)Rate des Geräts oder null",
+    "monatlich_gesamt_eur": "angezeigte Monatssumme Gerät plus Tarif oder null",
 }
 ZAHLFELDER = [k for k in SCHEMA if k.endswith(("_eur", "_gb", "_monate", "_anzahl"))]
 
@@ -81,7 +83,7 @@ class Ki:
         self.cache: dict = json.loads(ablage.read_text()) if ablage.exists() else {}
         self.aufrufe = 0
 
-    def frage(self, system: str, nutzer: str, max_tokens: int = 2000) -> object:
+    def frage(self, system: str, nutzer: str, max_tokens: int = 8000) -> object:
         schluessel = hashlib.sha256((system + "\n" + nutzer).encode()).hexdigest()
         if schluessel not in self.cache:
             self.aufrufe += 1
@@ -149,6 +151,11 @@ class Besuch:
         time.sleep(1.0)
 
     def klicke(self, element: dict) -> bool:
+        if "_folge" in element:
+            return all(
+                self.klicke({k: v for k, v in e.items() if k != "_folge"})
+                for e in element["_folge"]
+            )
         ort = self.seite.locator(element["pfad"]).first
         try:
             if ort.count() == 0 and element.get("text"):
@@ -199,7 +206,7 @@ def entdecke(besuch: Besuch, ki: Ki, start: str, anzahl: int) -> list[str]:
         "führen (keine Kategorien, Filter, Zubehör, Tarifseiten). Jedes Modell nur "
         "einmal.",
         liste,
-        max_tokens=4000,
+        max_tokens=12000,
     )
     geraete = (
         [u for u in antwort if isinstance(u, str)] if isinstance(antwort, list) else []
@@ -208,8 +215,8 @@ def entdecke(besuch: Besuch, ki: Ki, start: str, anzahl: int) -> list[str]:
     return geraete[:anzahl]
 
 
-def erkenne(besuch: Besuch, ki: Ki) -> dict[str, list[dict]]:
-    """Schritt 2: Knopfgruppen, die KI benennt Speicher, Tarif, Laufzeit."""
+def gruppen_von(besuch: Besuch) -> tuple[list[dict], list[dict]]:
+    """Knopfgruppen (2 bis 30 sichtbare Glieder) und einzelne kurze Knöpfe."""
     inv = lies_inventar(besuch.seite)
     gruppen = []
     for g in inv.gruppen:
@@ -228,31 +235,96 @@ def erkenne(besuch: Besuch, ki: Ki) -> dict[str, list[dict]]:
                     "_glieder": glieder,
                 }
             )
+    knoepfe = [
+        e
+        for e in inv.elemente
+        if e["sichtbar"] and not e["deaktiviert"] and 0 < len(e["text"] or "") <= 40
+    ][:200]
+    return gruppen, knoepfe
+
+
+def frage_gruppen(ki: Ki, gruppen: list[dict], knoepfe: list[dict], zusatz: str):
     beschreibung = json.dumps(
-        [{k: v for k, v in g.items() if k != "_glieder"} for g in gruppen],
+        {
+            "gruppen": [
+                {k: v for k, v in g.items() if k != "_glieder"} for g in gruppen
+            ],
+            "knoepfe": [[i, e["text"]] for i, e in enumerate(knoepfe)],
+        },
         ensure_ascii=False,
     )
-    antwort = ki.frage(
-        "Du siehst die Knopfgruppen einer Smartphone-Produktseite (nr, name, "
-        'vorschlag, optionen). Antworte nur mit JSON {"speicher": nr|null, '
-        '"tarif": nr|null, "laufzeit": nr|null}. speicher = Wahl der '
+    return ki.frage(
+        "Du siehst die Knopfgruppen (nr, name, vorschlag, optionen) und einzelne "
+        "Knöpfe [index, text] einer Smartphone-Produktseite. " + zusatz,
+        beschreibung[: TEXT_GRENZE * 2],
+    )
+
+
+def erkenne(besuch: Besuch, ki: Ki) -> dict[str, list[dict]]:
+    """Schritt 2: Knopfgruppen, die KI benennt Speicher, Tarif, Laufzeit.
+
+    Gibt es keine Tarifgruppe, aber einen Knopf, der die Tarifwahl öffnet (Dialog),
+    öffnet der Code ihn, und die KI benennt die Tarifgruppe und den Bestätigen-Knopf
+    darin. Jede Tarifoption wird dann eine Folge: öffnen, wählen, bestätigen.
+    """
+    gruppen, knoepfe = gruppen_von(besuch)
+    antwort = frage_gruppen(
+        ki,
+        gruppen,
+        knoepfe,
+        'Antworte nur mit JSON {"speicher": nr|null, "tarif": nr|null, '
+        '"laufzeit": nr|null, "tarif_oeffner": index|null}. speicher = Wahl der '
         "Speichergröße, tarif = Wahl des Mobilfunktarifs, laufzeit = Wahl der "
-        "Ratenzahl oder Vertragslaufzeit. Farbe, Navigation, Filter zählen nicht.",
-        beschreibung[:TEXT_GRENZE],
+        "Ratenzahl, Zahlweise oder Vertragslaufzeit. tarif_oeffner = Knopf, der eine "
+        "Tarifauswahl öffnet, nur wenn es keine Tarifgruppe gibt. Farbe, "
+        "Navigation, Filter, Zusatzoptionen zählen nicht.",
     )
     nach_nr = {g["nr"]: g["_glieder"] for g in gruppen}
-    wahl = {}
-    if isinstance(antwort, dict):
-        for art in ("speicher", "tarif", "laufzeit"):
-            nr = antwort.get(art)
-            if isinstance(nr, int) and nr in nach_nr:
-                wahl[art] = nach_nr[nr]
+    wahl: dict[str, list[dict]] = {}
+    antwort = antwort if isinstance(antwort, dict) else {}
+    for art in ("speicher", "tarif", "laufzeit"):
+        nr = antwort.get(art)
+        if isinstance(nr, int) and nr in nach_nr:
+            wahl[art] = nach_nr[nr]
+    oeffner = antwort.get("tarif_oeffner")
+    if "tarif" not in wahl and isinstance(oeffner, int) and 0 <= oeffner < len(knoepfe):
+        wahl["tarif"] = tarif_im_dialog(besuch, ki, knoepfe[oeffner])
+        if not wahl["tarif"]:
+            del wahl["tarif"]
     print(
         "  Schritt 2: "
         + ", ".join(f"{a} {len(v)} Optionen" for a, v in wahl.items())
         + f" (von {len(gruppen)} Gruppen)"
     )
     return wahl
+
+
+def tarif_im_dialog(besuch: Besuch, ki: Ki, oeffner: dict) -> list[dict]:
+    """Öffnet die Tarifwahl; jede Option wird eine Klickfolge."""
+    if not besuch.klicke(oeffner):
+        return []
+    gruppen, knoepfe = gruppen_von(besuch)
+    antwort = frage_gruppen(
+        ki,
+        gruppen,
+        knoepfe,
+        "Gerade ist die Tarifauswahl geöffnet. Antworte nur mit JSON "
+        '{"tarif": nr|null, "bestaetigen": index|null}. tarif = Gruppe, in der '
+        "man den Mobilfunktarif wählt; bestaetigen = Knopf, der die Wahl übernimmt, "
+        "falls nötig.",
+    )
+    antwort = antwort if isinstance(antwort, dict) else {}
+    nach_nr = {g["nr"]: g["_glieder"] for g in gruppen}
+    nr, ok = antwort.get("tarif"), antwort.get("bestaetigen")
+    if not (isinstance(nr, int) and nr in nach_nr):
+        return []
+    bestaetigen = (
+        knoepfe[ok] if isinstance(ok, int) and 0 <= ok < len(knoepfe) else None
+    )
+    return [
+        {**e, "_folge": [x for x in (oeffner, e, bestaetigen) if x]}
+        for e in nach_nr[nr]
+    ]
 
 
 def lies_aus(ki: Ki, text: str, gewaehlt: dict) -> dict:
@@ -314,6 +386,7 @@ def gesamtkosten(w: dict) -> float | None:
         n("einmalpreis_eur")
         + n("anschlusspreis_eur")
         + raten * n("geraet_monatsrate_eur")
+        + n("schlussrate_eur")
         + tarifsumme,
         2,
     )
@@ -326,7 +399,7 @@ def geraet(besuch: Besuch, ki: Ki, url: str, aus: Path, grenze: int) -> dict:
         ergebnis["fehler"] = "nicht geladen"
         return ergebnis
     wahl = erkenne(besuch, ki)
-    achsen = [(a, wahl[a]) for a in ("speicher", "tarif", "laufzeit") if a in wahl]
+    achsen = [(a, wahl[a]) for a in ("tarif", "speicher", "laufzeit") if a in wahl]
     alle = list(itertools.product(*[[(a, e) for e in v] for a, v in achsen]))
     ergebnis["soll"] = len(alle) if achsen else 1
     ergebnis["gruppen"] = {a: [e["text"] for e in v] for a, v in achsen}
