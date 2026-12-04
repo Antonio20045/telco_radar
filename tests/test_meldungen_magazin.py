@@ -229,3 +229,11 @@ def test_jede_meldung_nennt_ihr_datum(tmp_path):
     soup = BeautifulSoup(html, "html.parser")
     wer = soup.select("article.meldung .mg-wer")
     assert wer and all("5. August 2026" in w.get_text() for w in wer)
+
+
+def test_das_fenster_zaehlt_nach_dem_lauf_nicht_nach_dem_erscheinungstag():
+    """Nach einer Pause holt ein Lauf Meldungen nach, die schon Wochen alt
+    sind; fuer uns sind sie neu und gehoeren auf die Seite."""
+    nachgeholt = dict(_h(1, 4), date="2026-08-28")
+    sichtbar = meldungen_seite.zeitung([_w("2026-10-02", [nachgeholt])])
+    assert [h["url"] for h in sichtbar] == ["https://example.com/1"]

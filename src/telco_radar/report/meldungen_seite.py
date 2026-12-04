@@ -122,7 +122,10 @@ def zeitung(wochen: list[dict], ohne_region: str | None = None) -> list[dict]:
     """Die Meldungen der letzten `FENSTER_TAGE` Tage aus allen Ausgaben.
 
     `wochen` ist `[{"date", "highlights"}]` mit der neuesten Ausgabe vorn.
-    Steht eine Adresse in mehreren Ausgaben, gilt die neueste. Sortiert nach
+    Steht eine Adresse in mehreren Ausgaben, gilt die neueste. Das Fenster
+    zaehlt nach dem Lauf, der die Meldung brachte, nicht nach ihrem
+    Erscheinungstag: nach einer Pause holt ein Lauf auch Aelteres nach
+    (`dedupe.rueckschau_tage`), und das ist dann neu fuer uns. Sortiert nach
     `rang`; `ohne_region` faellt ganz weg.
     """
     if not wochen:
@@ -139,7 +142,7 @@ def zeitung(wochen: list[dict], ohne_region: str | None = None) -> list[dict]:
             if ohne_region is not None and h.get("region") == ohne_region:
                 continue
             h = dict(h, lauf=woche.get("date"))
-            tag = _tag(h, h["lauf"])
+            tag = _tag({}, h["lauf"])
             if stichtag is None or tag is None or (stichtag - tag).days <= FENSTER_TAGE:
                 sichtbar.append(h)
     sichtbar.sort(key=rang, reverse=True)
