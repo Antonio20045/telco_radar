@@ -1,7 +1,7 @@
 {
  "anbieter": "vodafone-auto",
- "datum": "2026-11-24",
- "dauer_sekunden": 777.3,
+ "datum": "2026-12-04",
+ "dauer_sekunden": 823.1,
  "format": 1,
  "frischegrenze_tage": 3,
  "grund": null,
@@ -13,12 +13,12 @@
   {
    "adresse": "https://www.vodafone.de/privat/handys/iphone-duo.html",
    "geraet": "apple-iphone-duo",
-   "gescheitert": 1,
+   "gescheitert": 0,
    "grund": null,
    "http_status": 200,
    "kombinationen": [
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
      "auswahl": {
       "laufzeit": "36",
       "speicher": "256 GB",
@@ -26,31 +26,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "cf18cbcd5f2b90440f09c7ce2265cebf56c059446f2e2ffcdd1bee0246acd407",
+      "beleg_id": "d41b8da403cddaf0502045ee6184e7106ed0f4e081f23e2e6879177063e3b636",
       "bildfolge": [
        {
-        "ansicht": "333791242cb0",
+        "ansicht": "3eb27becee45",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
        },
        {
-        "ansicht": "28fbdf33d645",
+        "ansicht": "4fae73ad1b83",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil XS"
        },
        {
-        "ansicht": "6b4d636ae1eb",
+        "ansicht": "aff0e0fd7812",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 36 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 75,45 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
+        "text": "Im Bild: monatlich 76,95 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:09:55Z"
+      "zeitpunkt": "2026-12-04T11:43:31Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -63,6 +63,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil XS"
      },
      "status": "erfasst",
@@ -81,14 +82,14 @@
        [
         1,
         24,
-        19.95
+        21.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
      "auswahl": {
       "laufzeit": "36",
       "speicher": "256 GB",
@@ -96,31 +97,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "411163b549ad0da68994d9398d6364386c32d6309ef55110d96fa023594396c5",
+      "beleg_id": "63b4a732a4741959b6515b8a8ec91d2c97111aa9e3afe5efb970b48d7be1e560",
       "bildfolge": [
        {
-        "ansicht": "333791242cb0",
+        "ansicht": "3eb27becee45",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
        },
        {
-        "ansicht": "dc187a99d5ff",
+        "ansicht": "47fd1820fa5b",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil S"
        },
        {
-        "ansicht": "6b4d636ae1eb",
+        "ansicht": "aff0e0fd7812",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 36 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 80,45 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
+        "text": "Im Bild: monatlich 86,95 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:09:57Z"
+      "zeitpunkt": "2026-12-04T11:43:33Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -133,6 +134,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil S"
      },
      "status": "erfasst",
@@ -151,46 +153,46 @@
        [
         1,
         24,
-        24.95
+        31.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
      "auswahl": {
       "laufzeit": "36",
       "speicher": "256 GB",
-      "tarif": "271"
+      "tarif": "269"
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "690897c9445d81a46a201be127b28665f02d38ccd5025ead89e8eb6faccb82e7",
+      "beleg_id": "09597279aeb67415255fdbdb0b5cfc07c091f4d166a3cb7105174b429b183fe0",
       "bildfolge": [
        {
-        "ansicht": "333791242cb0",
+        "ansicht": "3eb27becee45",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
        },
        {
-        "ansicht": "7eaa845a1f27",
+        "ansicht": "650f9dcbf510",
         "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
+        "text": "Tarif gewählt: Mobil M"
        },
        {
-        "ansicht": "6b4d636ae1eb",
+        "ansicht": "aff0e0fd7812",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 36 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 87,45 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
+        "text": "Im Bild: monatlich 85,85 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:09:59Z"
+      "zeitpunkt": "2026-12-04T11:43:34Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -203,6 +205,149 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
+      "tarifname": "Mobil M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256 GB",
+      "tarif": "269"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 289.0,
+      "rate": 55.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        30.35
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256 GB",
+      "tarif": "270"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "92fffed987150dcffa9fbeda87853b42826f0c078781739191f0e11249635443",
+      "bildfolge": [
+       {
+        "ansicht": "3eb27becee45",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
+       },
+       {
+        "ansicht": "f9949a85cecb",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil L"
+       },
+       {
+        "ansicht": "aff0e0fd7812",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 92,35 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:43:36Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
+      "tarifname": "Mobil L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256 GB",
+      "tarif": "270"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 289.0,
+      "rate": 55.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        36.85
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256 GB",
+      "tarif": "271"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "a9790b5082ce6992aad104bfbf1229bb0dcf6c5613e08bfe3cb26814041b9d86",
+      "bildfolge": [
+       {
+        "ansicht": "3eb27becee45",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
+       },
+       {
+        "ansicht": "029dd6f5cae3",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "aff0e0fd7812",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 104,85 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:43:38Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil XL"
      },
      "status": "erfasst",
@@ -221,14 +366,14 @@
        [
         1,
         24,
-        31.95
+        49.35
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
      "auswahl": {
       "laufzeit": "24",
       "speicher": "256 GB",
@@ -236,31 +381,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "dcef1f19113539d1db05cdca759fb06283b3462a4b6d5b198ffc2a2b5cbb53fb",
+      "beleg_id": "ef9c5bc73308f56bb49d78971950337ae2fa6094775aa3df330ead9f9a61012b",
       "bildfolge": [
        {
-        "ansicht": "e64e6abe000b",
+        "ansicht": "afbb2aa77844",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
        },
        {
-        "ansicht": "9afa4b65a5c3",
+        "ansicht": "260acc10c3d8",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil XS"
        },
        {
-        "ansicht": "b968a6ea3c1e",
+        "ansicht": "bbe31e8da514",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 24 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 103,20 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
+        "text": "Im Bild: monatlich 104,70 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:10:59Z"
+      "zeitpunkt": "2026-12-04T11:44:35Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -273,6 +418,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil XS"
      },
      "status": "erfasst",
@@ -291,14 +437,14 @@
        [
         1,
         24,
-        19.95
+        21.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
      "auswahl": {
       "laufzeit": "24",
       "speicher": "256 GB",
@@ -306,31 +452,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "95b464af1251d083882bc603499557d0637513da96d8c496d88c3090c7df4073",
+      "beleg_id": "5a018be80045e6aea637767f26283638aee62025702dd0a798711a11f486ebbe",
       "bildfolge": [
        {
-        "ansicht": "e64e6abe000b",
+        "ansicht": "afbb2aa77844",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
        },
        {
-        "ansicht": "2ac5caa27618",
+        "ansicht": "2e8b318dc44c",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil S"
        },
        {
-        "ansicht": "b968a6ea3c1e",
+        "ansicht": "bbe31e8da514",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 24 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 108,20 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
+        "text": "Im Bild: monatlich 114,70 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:11:01Z"
+      "zeitpunkt": "2026-12-04T11:44:37Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -343,6 +489,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil S"
      },
      "status": "erfasst",
@@ -361,46 +508,46 @@
        [
         1,
         24,
-        24.95
+        31.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
      "auswahl": {
       "laufzeit": "24",
       "speicher": "256 GB",
-      "tarif": "271"
+      "tarif": "269"
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "ba22465beef8a965ce2781481a89ee60ae9c7de7759160b798f9b9eaf0061dac",
+      "beleg_id": "8251895c287c1c9d5663f581c98c64c3066ff5737a6fcceca2885c57a72657b6",
       "bildfolge": [
        {
-        "ansicht": "e64e6abe000b",
+        "ansicht": "afbb2aa77844",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
        },
        {
-        "ansicht": "a250ce67d6eb",
+        "ansicht": "bea0ad41e0f2",
         "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
+        "text": "Tarif gewählt: Mobil M"
        },
        {
-        "ansicht": "b968a6ea3c1e",
+        "ansicht": "bbe31e8da514",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 24 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 113,70 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
+        "text": "Im Bild: monatlich 113,10 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:11:02Z"
+      "zeitpunkt": "2026-12-04T11:44:39Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -413,6 +560,149 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
+      "tarifname": "Mobil M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256 GB",
+      "tarif": "269"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 289.0,
+      "rate": 83.25,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        29.85
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256 GB",
+      "tarif": "270"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "652d25a60f8573aedcd08636179c329cb14e75a6806f9deceaac12069c048239",
+      "bildfolge": [
+       {
+        "ansicht": "afbb2aa77844",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
+       },
+       {
+        "ansicht": "2d61d99fc681",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil L"
+       },
+       {
+        "ansicht": "bbe31e8da514",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 119,35 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:44:41Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
+      "tarifname": "Mobil L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256 GB",
+      "tarif": "270"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 289.0,
+      "rate": 83.25,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        36.1
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256 GB",
+      "tarif": "271"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "a884b10777ebdb85a5e730c94ea3616233ba03f0b88b33a8f68608567e0c4cab",
+      "bildfolge": [
+       {
+        "ansicht": "afbb2aa77844",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
+       },
+       {
+        "ansicht": "422504fa8f7d",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "bbe31e8da514",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 131,10 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:44:43Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil XL"
      },
      "status": "erfasst",
@@ -431,14 +721,14 @@
        [
         1,
         24,
-        30.45
+        47.85
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
      "auswahl": {
       "laufzeit": "12",
       "speicher": "256 GB",
@@ -446,31 +736,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "3a00a9769aaddbced650e39d741291387a79e13245c60cbeeb051beb20dba30a",
+      "beleg_id": "0f8082f824b5d03c614d9ee625d65b8a72b5ed01d2984088a75fdc7aca4605e9",
       "bildfolge": [
        {
-        "ansicht": "bb83f91ff490",
+        "ansicht": "2405e033ef70",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
        },
        {
-        "ansicht": "57597d117e61",
+        "ansicht": "86139435c0b3",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil XS"
        },
        {
-        "ansicht": "33f70ede1248",
+        "ansicht": "6cb0822ec4f4",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 12 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 186,45 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
+        "text": "Im Bild: monatlich 187,95 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:11:59Z"
+      "zeitpunkt": "2026-12-04T11:45:36Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -483,6 +773,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil XS"
      },
      "status": "erfasst",
@@ -501,14 +792,14 @@
        [
         1,
         24,
-        19.95
+        21.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
      "auswahl": {
       "laufzeit": "12",
       "speicher": "256 GB",
@@ -516,31 +807,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "aea6a2070aab6092dbd1e001bdb9fb60aeb0ab3c0ad1bbf80cf1a502d916571c",
+      "beleg_id": "0b7be6128ccc0890fe553531740ad3ce28df62807bb7e1283b143399adf77ddf",
       "bildfolge": [
        {
-        "ansicht": "bb83f91ff490",
+        "ansicht": "2405e033ef70",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
        },
        {
-        "ansicht": "d6af48f8c8b7",
+        "ansicht": "0a7fd04ef5d7",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil S"
        },
        {
-        "ansicht": "33f70ede1248",
+        "ansicht": "6cb0822ec4f4",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 12 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 191,45 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
+        "text": "Im Bild: monatlich 197,95 € (Gerät und Tarif zusammen) · Zuzahlung 289,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:12:01Z"
+      "zeitpunkt": "2026-12-04T11:45:38Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -553,6 +844,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil S"
      },
      "status": "erfasst",
@@ -571,18 +863,18 @@
        [
         1,
         24,
-        24.95
+        31.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
      "auswahl": {
       "laufzeit": "12",
       "speicher": "256 GB",
-      "tarif": "271"
+      "tarif": "269"
      },
      "befunde": [
       {
@@ -591,24 +883,24 @@
       },
       {
        "feld": "tarifphasen",
-       "grund": "fehlt im Text, Antwort Monat 1–12: 25,95; Monat 13–24: 34,95"
+       "grund": "fehlt im Text, Antwort Monat 1–12: 28,35; Monat 13–24: 31,35"
       }
      ],
      "beleg": {
-      "beleg_id": "600a72ae97e3489394eea658435d087ec2fcdc925002ebc249c2312f6a8d2b79",
+      "beleg_id": "c1db49615712c672df5c39682d2991c69c5434329d1b67387c5b24ee8bef9572",
       "bildfolge": [
        {
-        "ansicht": "bb83f91ff490",
+        "ansicht": "2405e033ef70",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
        },
        {
-        "ansicht": "fa07584b3858",
+        "ansicht": "fcc8671e54d1",
         "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
+        "text": "Tarif gewählt: Mobil M"
        },
        {
-        "ansicht": "33f70ede1248",
+        "ansicht": "6cb0822ec4f4",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 12 Monate"
        },
@@ -619,7 +911,147 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:12:02Z"
+      "zeitpunkt": "2026-12-04T11:45:39Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": "fehlt im Text, Antwort 166,50",
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "status": "befund",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "256 GB",
+      "tarif": "269"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 289.0,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "256 GB",
+      "tarif": "270"
+     },
+     "befunde": [
+      {
+       "feld": "rate",
+       "grund": "fehlt im Text, Antwort 166,50"
+      },
+      {
+       "feld": "tarifphasen",
+       "grund": "fehlt im Text, Antwort Monat 1–12: 33,85; Monat 13–24: 38,35"
+      }
+     ],
+     "beleg": {
+      "beleg_id": "69156c3cd3d7dec5e7089699c66b1c85e449cdcb60026889e27e5650054fcacd",
+      "bildfolge": [
+       {
+        "ansicht": "2405e033ef70",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
+       },
+       {
+        "ansicht": "6d41ddaff673",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil L"
+       },
+       {
+        "ansicht": "6cb0822ec4f4",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: Zuzahlung 289,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:45:41Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": "fehlt im Text, Antwort 166,50",
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "status": "befund",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "256 GB",
+      "tarif": "270"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 289.0,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58205&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "256 GB",
+      "tarif": "271"
+     },
+     "befunde": [
+      {
+       "feld": "rate",
+       "grund": "fehlt im Text, Antwort 166,50"
+      },
+      {
+       "feld": "tarifphasen",
+       "grund": "fehlt im Text, Antwort Monat 1–12: 43,35; Monat 13–24: 52,35"
+      }
+     ],
+     "beleg": {
+      "beleg_id": "974807db153d3a82d99c9298ed12b97eac6a29d6921263ea7b3f57014896494b",
+      "bildfolge": [
+       {
+        "ansicht": "2405e033ef70",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 256 GB"
+       },
+       {
+        "ansicht": "60faad6a1148",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "6cb0822ec4f4",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: Zuzahlung 289,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:45:43Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -648,7 +1080,7 @@
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
      "auswahl": {
       "laufzeit": "36",
       "speicher": "512 GB",
@@ -656,31 +1088,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "cd3ad8295880cf64d14ed575d1b1f4d515eecf3730dd44acb0bf8d328ccd050b",
+      "beleg_id": "d5a9c311f33bc0a13fc01ad9f8ffc71b70b1b5ac10ed7c3c91d1885cb84d4609",
       "bildfolge": [
        {
-        "ansicht": "a9196dc6e565",
+        "ansicht": "0b71ddf9d890",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
        },
        {
-        "ansicht": "d9f0554b40ae",
+        "ansicht": "191f43f2b411",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil XS"
        },
        {
-        "ansicht": "820fba5fe876",
+        "ansicht": "1a27a3b3891f",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 36 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 75,45 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
+        "text": "Im Bild: monatlich 76,95 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:12:59Z"
+      "zeitpunkt": "2026-12-04T11:46:40Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -693,6 +1125,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil XS"
      },
      "status": "erfasst",
@@ -711,14 +1144,14 @@
        [
         1,
         24,
-        19.95
+        21.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
      "auswahl": {
       "laufzeit": "36",
       "speicher": "512 GB",
@@ -726,31 +1159,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "9ff4cd4ecd1eb53a826f2c2af5c666ca787df5fad09d4a7ded2499e12801d320",
+      "beleg_id": "9c7aaa4e73079010e99e1709e5ab5841806c7a32daf3a0802ab1647fc0b12ea2",
       "bildfolge": [
        {
-        "ansicht": "a9196dc6e565",
+        "ansicht": "0b71ddf9d890",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
        },
        {
-        "ansicht": "b9ca4b1a19d4",
+        "ansicht": "a20eecebae0a",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil S"
        },
        {
-        "ansicht": "820fba5fe876",
+        "ansicht": "1a27a3b3891f",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 36 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 80,45 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
+        "text": "Im Bild: monatlich 86,95 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:13:01Z"
+      "zeitpunkt": "2026-12-04T11:46:42Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -763,6 +1196,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil S"
      },
      "status": "erfasst",
@@ -781,46 +1215,46 @@
        [
         1,
         24,
-        24.95
+        31.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
      "auswahl": {
       "laufzeit": "36",
       "speicher": "512 GB",
-      "tarif": "271"
+      "tarif": "269"
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "0df57be1b44c71d4626f127c4afb7f856529de15dafaa5b233b317d03c67a473",
+      "beleg_id": "fa5b7233354bf203ff68848e5ce13efb4e28026e1a24054995f9850845a22cbb",
       "bildfolge": [
        {
-        "ansicht": "a9196dc6e565",
+        "ansicht": "0b71ddf9d890",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
        },
        {
-        "ansicht": "81f5585573bb",
+        "ansicht": "8ab085d01744",
         "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
+        "text": "Tarif gewählt: Mobil M"
        },
        {
-        "ansicht": "820fba5fe876",
+        "ansicht": "1a27a3b3891f",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 36 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 87,45 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
+        "text": "Im Bild: monatlich 85,85 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:13:02Z"
+      "zeitpunkt": "2026-12-04T11:46:43Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -833,6 +1267,149 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
+      "tarifname": "Mobil M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "512 GB",
+      "tarif": "269"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 541.0,
+      "rate": 55.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        30.35
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "512 GB",
+      "tarif": "270"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "1ecf2fbfa1e56d1addbc574b08b102463d35255fe6c9b3d45b59382ee5c0f5d4",
+      "bildfolge": [
+       {
+        "ansicht": "0b71ddf9d890",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
+       },
+       {
+        "ansicht": "56feba056eeb",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil L"
+       },
+       {
+        "ansicht": "1a27a3b3891f",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 92,35 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:46:45Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
+      "tarifname": "Mobil L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "512 GB",
+      "tarif": "270"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 541.0,
+      "rate": 55.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        36.85
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "512 GB",
+      "tarif": "271"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "795c963ab394410c35344b0ef225a6a291ae92c092decbbfbb1b4ca40b26d4c1",
+      "bildfolge": [
+       {
+        "ansicht": "0b71ddf9d890",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
+       },
+       {
+        "ansicht": "b1089b8aecaf",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "1a27a3b3891f",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 104,85 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:46:47Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil XL"
      },
      "status": "erfasst",
@@ -851,14 +1428,14 @@
        [
         1,
         24,
-        31.95
+        49.35
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
      "auswahl": {
       "laufzeit": "24",
       "speicher": "512 GB",
@@ -866,31 +1443,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "4679282175767828abf8b28caccbf3c6891f1a2477847a8f168ae0702d1a0f57",
+      "beleg_id": "8485314ec98e975beab37e51ae6c1055baa46b9367c52801bdc8ca257c4369a5",
       "bildfolge": [
        {
-        "ansicht": "cb8667869866",
+        "ansicht": "074a185678a1",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
        },
        {
-        "ansicht": "52d9c4d42a61",
+        "ansicht": "bd9ecfe81d0c",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil XS"
        },
        {
-        "ansicht": "9d76c84a3828",
+        "ansicht": "0df9146c87b1",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 24 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 103,20 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
+        "text": "Im Bild: monatlich 104,70 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:14:06Z"
+      "zeitpunkt": "2026-12-04T11:47:48Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -903,6 +1480,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil XS"
      },
      "status": "erfasst",
@@ -921,14 +1499,14 @@
        [
         1,
         24,
-        19.95
+        21.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
      "auswahl": {
       "laufzeit": "24",
       "speicher": "512 GB",
@@ -936,31 +1514,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "0c9d94aa7621e41c57987c710028c82448678d34ad007df93510015d3633a15c",
+      "beleg_id": "d218eea8e9d42bcf749bc1a8d01938c63b332a0bf5d5e551f76c58397513b539",
       "bildfolge": [
        {
-        "ansicht": "cb8667869866",
+        "ansicht": "074a185678a1",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
        },
        {
-        "ansicht": "763ca9f35d69",
+        "ansicht": "e59e9261402b",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil S"
        },
        {
-        "ansicht": "9d76c84a3828",
+        "ansicht": "0df9146c87b1",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 24 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 108,20 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
+        "text": "Im Bild: monatlich 114,70 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:14:07Z"
+      "zeitpunkt": "2026-12-04T11:47:50Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -973,6 +1551,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil S"
      },
      "status": "erfasst",
@@ -991,46 +1570,46 @@
        [
         1,
         24,
-        24.95
+        31.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
      "auswahl": {
       "laufzeit": "24",
       "speicher": "512 GB",
-      "tarif": "271"
+      "tarif": "269"
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "c5c8ba871733c02dcbf1b002b13929b1315b280df16cd20d1f22cac81492a1d9",
+      "beleg_id": "e77476b61da72cdf90b4186d035afc18a2ede9808daac8d3622e19644ccfe2f1",
       "bildfolge": [
        {
-        "ansicht": "cb8667869866",
+        "ansicht": "074a185678a1",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
        },
        {
-        "ansicht": "4fef683db622",
+        "ansicht": "e2d87ed48809",
         "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
+        "text": "Tarif gewählt: Mobil M"
        },
        {
-        "ansicht": "9d76c84a3828",
+        "ansicht": "0df9146c87b1",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 24 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 113,70 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
+        "text": "Im Bild: monatlich 113,10 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:14:09Z"
+      "zeitpunkt": "2026-12-04T11:47:52Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1043,6 +1622,149 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
+      "tarifname": "Mobil M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512 GB",
+      "tarif": "269"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 541.0,
+      "rate": 83.25,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        29.85
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512 GB",
+      "tarif": "270"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "47d36264885e475c8811d06729769821f4aad67ea2730b583d711de139f13413",
+      "bildfolge": [
+       {
+        "ansicht": "074a185678a1",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
+       },
+       {
+        "ansicht": "bd7d87ce462d",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil L"
+       },
+       {
+        "ansicht": "0df9146c87b1",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 119,35 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:47:53Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
+      "tarifname": "Mobil L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512 GB",
+      "tarif": "270"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 541.0,
+      "rate": 83.25,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        36.1
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512 GB",
+      "tarif": "271"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "a9c4274f0529d1f0f1bad18e309637b9071aa1fbbe2913eb3664c18058bf37b8",
+      "bildfolge": [
+       {
+        "ansicht": "074a185678a1",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
+       },
+       {
+        "ansicht": "9ba682593d84",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "0df9146c87b1",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 131,10 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:47:55Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil XL"
      },
      "status": "erfasst",
@@ -1061,14 +1783,14 @@
        [
         1,
         24,
-        30.45
+        47.85
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
      "auswahl": {
       "laufzeit": "12",
       "speicher": "512 GB",
@@ -1076,31 +1798,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "a57b20d0b82ff0513901d906b336b75dc7ad1213c418a5dc5d2c6a0b02efa538",
+      "beleg_id": "e2e29f59fb38f6edc36cb44d92f28073e7f23033aeb04d2cab6c6f55d3f6c975",
       "bildfolge": [
        {
-        "ansicht": "b5f32cff67ac",
+        "ansicht": "8536af20aa33",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
        },
        {
-        "ansicht": "b96c4129ab22",
+        "ansicht": "59e620cd7bcf",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil XS"
        },
        {
-        "ansicht": "04c459a9b38a",
+        "ansicht": "94c357fd97fd",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 12 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 186,45 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
+        "text": "Im Bild: monatlich 187,95 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:15:10Z"
+      "zeitpunkt": "2026-12-04T11:49:04Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1113,6 +1835,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil XS"
      },
      "status": "erfasst",
@@ -1131,14 +1854,14 @@
        [
         1,
         24,
-        19.95
+        21.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
      "auswahl": {
       "laufzeit": "12",
       "speicher": "512 GB",
@@ -1146,31 +1869,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "4556dabe6353ab510a4f781df0336c551711b2807727a655f821893dc32b8704",
+      "beleg_id": "64406ff898edb748812a9d6e19e0ca64e29b62e53389be5ae559313ddf9ba8c8",
       "bildfolge": [
        {
-        "ansicht": "b5f32cff67ac",
+        "ansicht": "8536af20aa33",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
        },
        {
-        "ansicht": "9966a8a54193",
+        "ansicht": "332734bec6ad",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil S"
        },
        {
-        "ansicht": "04c459a9b38a",
+        "ansicht": "94c357fd97fd",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 12 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 191,45 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
+        "text": "Im Bild: monatlich 197,95 € (Gerät und Tarif zusammen) · Zuzahlung 541,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:15:12Z"
+      "zeitpunkt": "2026-12-04T11:49:05Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1183,6 +1906,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil S"
      },
      "status": "erfasst",
@@ -1201,18 +1925,18 @@
        [
         1,
         24,
-        24.95
+        31.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
      "auswahl": {
       "laufzeit": "12",
       "speicher": "512 GB",
-      "tarif": "271"
+      "tarif": "269"
      },
      "befunde": [
       {
@@ -1221,24 +1945,24 @@
       },
       {
        "feld": "tarifphasen",
-       "grund": "fehlt im Text, Antwort Monat 1–12: 25,95; Monat 13–24: 34,95"
+       "grund": "fehlt im Text, Antwort Monat 1–12: 28,35; Monat 13–24: 31,35"
       }
      ],
      "beleg": {
-      "beleg_id": "1166ed580ce53d36c80bd3025e880ea78ff7dd34dec11f7c0a309b3c21c070b0",
+      "beleg_id": "eccdf5b6ced0e0313d132fdd0330df019087f8c0e9c1ab8f1b3d03a2f71099ee",
       "bildfolge": [
        {
-        "ansicht": "b5f32cff67ac",
+        "ansicht": "8536af20aa33",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
        },
        {
-        "ansicht": "4414d9c4ccc8",
+        "ansicht": "5cd54c43e023",
         "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
+        "text": "Tarif gewählt: Mobil M"
        },
        {
-        "ansicht": "04c459a9b38a",
+        "ansicht": "94c357fd97fd",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 12 Monate"
        },
@@ -1249,7 +1973,147 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:15:13Z"
+      "zeitpunkt": "2026-12-04T11:49:07Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": "fehlt im Text, Antwort 166,50",
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "status": "befund",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "512 GB",
+      "tarif": "269"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 541.0,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "512 GB",
+      "tarif": "270"
+     },
+     "befunde": [
+      {
+       "feld": "rate",
+       "grund": "fehlt im Text, Antwort 166,50"
+      },
+      {
+       "feld": "tarifphasen",
+       "grund": "fehlt im Text, Antwort Monat 1–12: 33,85; Monat 13–24: 38,35"
+      }
+     ],
+     "beleg": {
+      "beleg_id": "80d6b091c32a5c4d59a662f1f2da332c2c11b0364277521afbbc32378c133cce",
+      "bildfolge": [
+       {
+        "ansicht": "8536af20aa33",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
+       },
+       {
+        "ansicht": "595cdb88d5cb",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil L"
+       },
+       {
+        "ansicht": "94c357fd97fd",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: Zuzahlung 541,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:49:09Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": "fehlt im Text, Antwort 166,50",
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "status": "befund",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "512 GB",
+      "tarif": "270"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 541.0,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58202&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "512 GB",
+      "tarif": "271"
+     },
+     "befunde": [
+      {
+       "feld": "rate",
+       "grund": "fehlt im Text, Antwort 166,50"
+      },
+      {
+       "feld": "tarifphasen",
+       "grund": "fehlt im Text, Antwort Monat 1–12: 43,35; Monat 13–24: 52,35"
+      }
+     ],
+     "beleg": {
+      "beleg_id": "b5ea9bdc831f75d39fb5f8039d92121b6afc14e33d96281a05fab055ee57b743",
+      "bildfolge": [
+       {
+        "ansicht": "8536af20aa33",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 512 GB"
+       },
+       {
+        "ansicht": "1fca2deac965",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "94c357fd97fd",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: Zuzahlung 541,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:49:11Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1278,7 +2142,7 @@
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
      "auswahl": {
       "laufzeit": "36",
       "speicher": "1 TB",
@@ -1286,31 +2150,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "4a40774cec80cc00cc55cee01072832e0ce2ca77a2862e961fa2c70bc1b45906",
+      "beleg_id": "4299e38148089d150981e28a2f3721475507750b74b1f72bfb0dcc25aa9c2c7a",
       "bildfolge": [
        {
-        "ansicht": "3b8ab28b8f43",
+        "ansicht": "6d0c7c386713",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
        },
        {
-        "ansicht": "dc3688b44b6b",
+        "ansicht": "d4da659d2711",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil XS"
        },
        {
-        "ansicht": "635b2c236941",
+        "ansicht": "0ee083c92bc0",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 36 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 75,45 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
+        "text": "Im Bild: monatlich 76,95 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:16:14Z"
+      "zeitpunkt": "2026-12-04T11:50:10Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1323,6 +2187,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil XS"
      },
      "status": "erfasst",
@@ -1341,14 +2206,14 @@
        [
         1,
         24,
-        19.95
+        21.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
      "auswahl": {
       "laufzeit": "36",
       "speicher": "1 TB",
@@ -1356,31 +2221,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "2692c6aa41b79ba3ec965a178ca5fb1763a4aa6a09aac4bec0d1ee74d0a62113",
+      "beleg_id": "81a3873564885c0b3aa6c74ed62a376b22459782277a528bbd589e028a4ecfbd",
       "bildfolge": [
        {
-        "ansicht": "3b8ab28b8f43",
+        "ansicht": "6d0c7c386713",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
        },
        {
-        "ansicht": "87d9c2aea4b9",
+        "ansicht": "4d008ccc7bf3",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil S"
        },
        {
-        "ansicht": "635b2c236941",
+        "ansicht": "0ee083c92bc0",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 36 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 80,45 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
+        "text": "Im Bild: monatlich 86,95 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:16:16Z"
+      "zeitpunkt": "2026-12-04T11:50:11Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1393,6 +2258,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil S"
      },
      "status": "erfasst",
@@ -1411,46 +2277,46 @@
        [
         1,
         24,
-        24.95
+        31.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
      "auswahl": {
       "laufzeit": "36",
       "speicher": "1 TB",
-      "tarif": "271"
+      "tarif": "269"
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "f110e92917de74ba01262504cfd1d31852d5c9386674be39ca2d77659e7a120e",
+      "beleg_id": "451864be963fbdd69697f9c798ecae6f8d401eae577610d940e13df2db505678",
       "bildfolge": [
        {
-        "ansicht": "3b8ab28b8f43",
+        "ansicht": "6d0c7c386713",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
        },
        {
-        "ansicht": "297c6f88a810",
+        "ansicht": "0bda1c428a8d",
         "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
+        "text": "Tarif gewählt: Mobil M"
        },
        {
-        "ansicht": "635b2c236941",
+        "ansicht": "0ee083c92bc0",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 36 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 87,45 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
+        "text": "Im Bild: monatlich 85,85 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:16:18Z"
+      "zeitpunkt": "2026-12-04T11:50:13Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1463,6 +2329,149 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
+      "tarifname": "Mobil M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "1 TB",
+      "tarif": "269"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1027.0,
+      "rate": 55.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        30.35
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "1 TB",
+      "tarif": "270"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "b7fdd99a5807246c7f55e30f61baab9554a91445963d9ebd833d0942392e9f1f",
+      "bildfolge": [
+       {
+        "ansicht": "6d0c7c386713",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
+       },
+       {
+        "ansicht": "4208b7f50868",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil L"
+       },
+       {
+        "ansicht": "0ee083c92bc0",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 92,35 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:50:15Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
+      "tarifname": "Mobil L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "1 TB",
+      "tarif": "270"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1027.0,
+      "rate": 55.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        36.85
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "1 TB",
+      "tarif": "271"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "bf24f4bc96ca1dc3b1ff45e0547a6c7d3c8c3c5efa1fe8ced594d2976b419c89",
+      "bildfolge": [
+       {
+        "ansicht": "6d0c7c386713",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
+       },
+       {
+        "ansicht": "05666101eb41",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "0ee083c92bc0",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 104,85 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:50:17Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil XL"
      },
      "status": "erfasst",
@@ -1481,14 +2490,14 @@
        [
         1,
         24,
-        31.95
+        49.35
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
      "auswahl": {
       "laufzeit": "24",
       "speicher": "1 TB",
@@ -1496,31 +2505,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "54c1859df4de99b9a7ce7be80bdb2005506ed8641b2f8194947fcb5e345d3149",
+      "beleg_id": "d553a481f7e2e817395e77e15765b1058b9d4ac8b6f268d36baae4ca5b3e455a",
       "bildfolge": [
        {
-        "ansicht": "4e2cba7e2798",
+        "ansicht": "186f01c14873",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
        },
        {
-        "ansicht": "dcca08281bdd",
+        "ansicht": "d320dd70a5e7",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil XS"
        },
        {
-        "ansicht": "a64ab0894ec0",
+        "ansicht": "8de3977c0cf4",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 24 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 103,20 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
+        "text": "Im Bild: monatlich 104,70 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:17:15Z"
+      "zeitpunkt": "2026-12-04T11:51:22Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1533,6 +2542,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil XS"
      },
      "status": "erfasst",
@@ -1551,14 +2561,14 @@
        [
         1,
         24,
-        19.95
+        21.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
      "auswahl": {
       "laufzeit": "24",
       "speicher": "1 TB",
@@ -1566,31 +2576,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "d44f360390a39c630c01b20d7c9580356d489f3c53e3b4a28426ecf4b441d55b",
+      "beleg_id": "8ee852619cbe17115b59591f1e63c8f2f221c393f9b869a7506fe14702968d1f",
       "bildfolge": [
        {
-        "ansicht": "4e2cba7e2798",
+        "ansicht": "186f01c14873",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
        },
        {
-        "ansicht": "b2653e305ad6",
+        "ansicht": "33d693397b53",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil S"
        },
        {
-        "ansicht": "a64ab0894ec0",
+        "ansicht": "8de3977c0cf4",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 24 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 108,20 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
+        "text": "Im Bild: monatlich 114,70 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:17:17Z"
+      "zeitpunkt": "2026-12-04T11:51:23Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1603,6 +2613,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil S"
      },
      "status": "erfasst",
@@ -1621,46 +2632,46 @@
        [
         1,
         24,
-        24.95
+        31.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
      "auswahl": {
       "laufzeit": "24",
       "speicher": "1 TB",
-      "tarif": "271"
+      "tarif": "269"
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "d072995ba46a249217e281f657676602b39983a5f09dedaa221d64912ef85f70",
+      "beleg_id": "ff4e77600f89c58d955ece066e11f0260463605ea9e8d539cfefba1ae25e7f74",
       "bildfolge": [
        {
-        "ansicht": "4e2cba7e2798",
+        "ansicht": "186f01c14873",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
        },
        {
-        "ansicht": "0d072141e34e",
+        "ansicht": "63a6f77d09c2",
         "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
+        "text": "Tarif gewählt: Mobil M"
        },
        {
-        "ansicht": "a64ab0894ec0",
+        "ansicht": "8de3977c0cf4",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 24 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 113,70 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
+        "text": "Im Bild: monatlich 113,10 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:17:18Z"
+      "zeitpunkt": "2026-12-04T11:51:25Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1673,6 +2684,149 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
+      "tarifname": "Mobil M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "1 TB",
+      "tarif": "269"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1027.0,
+      "rate": 83.25,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        29.85
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "1 TB",
+      "tarif": "270"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "ef23695fc9cd17cd610568953d537f39989c92e7eb857ad6eda4c11113aa11c5",
+      "bildfolge": [
+       {
+        "ansicht": "186f01c14873",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
+       },
+       {
+        "ansicht": "6dd34891fd84",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil L"
+       },
+       {
+        "ansicht": "8de3977c0cf4",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 119,35 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:51:27Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
+      "tarifname": "Mobil L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "1 TB",
+      "tarif": "270"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1027.0,
+      "rate": 83.25,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        36.1
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "1 TB",
+      "tarif": "271"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "8620bd5b6f65fb2f3962f032679860869f7a0faaf5549a7d1e04b148a2f1f808",
+      "bildfolge": [
+       {
+        "ansicht": "186f01c14873",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
+       },
+       {
+        "ansicht": "744b71cf96de",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "8de3977c0cf4",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 131,10 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:51:29Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil XL"
      },
      "status": "erfasst",
@@ -1691,14 +2845,14 @@
        [
         1,
         24,
-        30.45
+        47.85
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
      "auswahl": {
       "laufzeit": "12",
       "speicher": "1 TB",
@@ -1706,31 +2860,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "ba418145c8e7e232e42c5b0b6b9268646d8f1df2074d2797a3c4f052522473cd",
+      "beleg_id": "45140a091589d48582307e9962a831ff9e7b84264f653eb7d8048663365a3cff",
       "bildfolge": [
        {
-        "ansicht": "ec6507f23702",
+        "ansicht": "f1a0e81bc696",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
        },
        {
-        "ansicht": "e10de2f0968b",
+        "ansicht": "5977ce11d59f",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil XS"
        },
        {
-        "ansicht": "03128320486e",
+        "ansicht": "fd3fc9afa1ce",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 12 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 186,45 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
+        "text": "Im Bild: monatlich 187,95 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:18:17Z"
+      "zeitpunkt": "2026-12-04T11:52:28Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1743,6 +2897,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil XS"
      },
      "status": "erfasst",
@@ -1761,14 +2916,14 @@
        [
         1,
         24,
-        19.95
+        21.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
      "auswahl": {
       "laufzeit": "12",
       "speicher": "1 TB",
@@ -1776,31 +2931,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "5a1837250a25f3dfd250a4079ffe154eee5bd0510b908dae112d198ff89885d0",
+      "beleg_id": "692194bf02f5b6eb8ebbfce66a603b7de84e8f3e31b7f2a3b346cd8a80d457e2",
       "bildfolge": [
        {
-        "ansicht": "ec6507f23702",
+        "ansicht": "f1a0e81bc696",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
        },
        {
-        "ansicht": "1bb7942e6a35",
+        "ansicht": "2a49445a4f85",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil S"
        },
        {
-        "ansicht": "03128320486e",
+        "ansicht": "fd3fc9afa1ce",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 12 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 191,45 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
+        "text": "Im Bild: monatlich 197,95 € (Gerät und Tarif zusammen) · Zuzahlung 1.027,00 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:18:18Z"
+      "zeitpunkt": "2026-12-04T11:52:30Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1813,6 +2968,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil S"
      },
      "status": "erfasst",
@@ -1831,14 +2987,154 @@
        [
         1,
         24,
-        24.95
+        31.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "1 TB",
+      "tarif": "269"
+     },
+     "befunde": [
+      {
+       "feld": "rate",
+       "grund": "fehlt im Text, Antwort 166,50"
+      },
+      {
+       "feld": "tarifphasen",
+       "grund": "fehlt im Text, Antwort Monat 1–12: 28,35; Monat 13–24: 31,35"
+      }
+     ],
+     "beleg": {
+      "beleg_id": "2cd3db825c868479eb640897a0c2bc28363351adfbec7b7447020ff7f62e62cb",
+      "bildfolge": [
+       {
+        "ansicht": "f1a0e81bc696",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
+       },
+       {
+        "ansicht": "87045af2dbcf",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil M"
+       },
+       {
+        "ansicht": "fd3fc9afa1ce",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: Zuzahlung 1.027,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:52:32Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": "fehlt im Text, Antwort 166,50",
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "status": "befund",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "1 TB",
+      "tarif": "269"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1027.0,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "1 TB",
+      "tarif": "270"
+     },
+     "befunde": [
+      {
+       "feld": "rate",
+       "grund": "fehlt im Text, Antwort 166,50"
+      },
+      {
+       "feld": "tarifphasen",
+       "grund": "fehlt im Text, Antwort Monat 1–12: 33,85; Monat 13–24: 38,35"
+      }
+     ],
+     "beleg": {
+      "beleg_id": "3ef106ebad521eea1a9f4c9d4be284bedf717dcb3aabfccb39ae6403205fa4c1",
+      "bildfolge": [
+       {
+        "ansicht": "f1a0e81bc696",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
+       },
+       {
+        "ansicht": "f7a467cd7ef2",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil L"
+       },
+       {
+        "ansicht": "fd3fc9afa1ce",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: Zuzahlung 1.027,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:52:34Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": "fehlt im Text, Antwort 166,50",
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "status": "befund",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "1 TB",
+      "tarif": "270"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1027.0,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58206&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
      "auswahl": {
       "laufzeit": "12",
       "speicher": "1 TB",
@@ -1851,24 +3147,24 @@
       },
       {
        "feld": "tarifphasen",
-       "grund": "fehlt im Text, Antwort Monat 1–12: 25,95; Monat 13–24: 34,95"
+       "grund": "fehlt im Text, Antwort Monat 1–12: 43,35; Monat 13–24: 52,35"
       }
      ],
      "beleg": {
-      "beleg_id": "8ebb8c8486c5f955c8483f539d093aab9b9e11c3ac7d0536afe143894b62535b",
+      "beleg_id": "a37e49132ef541076358d2312797fcf5fe98b8c32d559b34a71ca6a8ade9310b",
       "bildfolge": [
        {
-        "ansicht": "ec6507f23702",
+        "ansicht": "f1a0e81bc696",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 1 TB"
        },
        {
-        "ansicht": "7b3928c2db5e",
+        "ansicht": "895b4a9a250b",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil XL"
        },
        {
-        "ansicht": "03128320486e",
+        "ansicht": "fd3fc9afa1ce",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 12 Monate"
        },
@@ -1879,7 +3175,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:18:20Z"
+      "zeitpunkt": "2026-12-04T11:52:36Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1908,7 +3204,7 @@
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
      "auswahl": {
       "laufzeit": "36",
       "speicher": "2 TB",
@@ -1916,31 +3212,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "6024c6eec805cb74e745e4681257e1ee37a1a34afc152b38dd1cd6169b15f052",
+      "beleg_id": "4faf0fabbafdcdabef8788debf3832d477e0450e24b83115086cbc4508cee8d6",
       "bildfolge": [
        {
-        "ansicht": "ab767c9c437e",
+        "ansicht": "7065584f9d8d",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
        },
        {
-        "ansicht": "c747760d16e5",
+        "ansicht": "37fb7a61ddb3",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil XS"
        },
        {
-        "ansicht": "addc936f0575",
+        "ansicht": "6fbcb4da5a53",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 36 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 75,45 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
+        "text": "Im Bild: monatlich 76,95 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:19:22Z"
+      "zeitpunkt": "2026-12-04T11:53:36Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1953,6 +3249,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil XS"
      },
      "status": "erfasst",
@@ -1971,14 +3268,14 @@
        [
         1,
         24,
-        19.95
+        21.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
      "auswahl": {
       "laufzeit": "36",
       "speicher": "2 TB",
@@ -1986,31 +3283,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "81455879b4bbf22c9937bd2a353e05213218cd91998b6868c4f6bca04dbae20d",
+      "beleg_id": "9db0d1afa3ce04135a1bb6846761616c7eaa0360a070640add8c8378c660c1a5",
       "bildfolge": [
        {
-        "ansicht": "ab767c9c437e",
+        "ansicht": "7065584f9d8d",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
        },
        {
-        "ansicht": "d07b8db69eb4",
+        "ansicht": "8b554ec38e55",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil S"
        },
        {
-        "ansicht": "addc936f0575",
+        "ansicht": "6fbcb4da5a53",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 36 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 80,45 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
+        "text": "Im Bild: monatlich 86,95 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:19:23Z"
+      "zeitpunkt": "2026-12-04T11:53:38Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2023,6 +3320,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil S"
      },
      "status": "erfasst",
@@ -2041,46 +3339,46 @@
        [
         1,
         24,
-        24.95
+        31.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=36",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
      "auswahl": {
       "laufzeit": "36",
       "speicher": "2 TB",
-      "tarif": "271"
+      "tarif": "269"
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "5cacd75760ecc0a954cdc42672a03262447571bb8fc80098c40c279fe427b5e1",
+      "beleg_id": "3f2d6b9e345b827baaa20b347e8bcab771ecea77ca6d266ef96601a3ccb09f00",
       "bildfolge": [
        {
-        "ansicht": "ab767c9c437e",
+        "ansicht": "7065584f9d8d",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
        },
        {
-        "ansicht": "175865aa02a3",
+        "ansicht": "0b25829f86a1",
         "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
+        "text": "Tarif gewählt: Mobil M"
        },
        {
-        "ansicht": "addc936f0575",
+        "ansicht": "6fbcb4da5a53",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 36 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 87,45 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
+        "text": "Im Bild: monatlich 85,85 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:19:25Z"
+      "zeitpunkt": "2026-12-04T11:53:40Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2093,6 +3391,149 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
+      "tarifname": "Mobil M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "2 TB",
+      "tarif": "269"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1764.99,
+      "rate": 55.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        30.35
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "2 TB",
+      "tarif": "270"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "e0211d968ad0cc61265f8e87076c63b72261155004943508495e79a8d8294d39",
+      "bildfolge": [
+       {
+        "ansicht": "7065584f9d8d",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
+       },
+       {
+        "ansicht": "052295f9cb9a",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil L"
+       },
+       {
+        "ansicht": "6fbcb4da5a53",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 92,35 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:53:42Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
+      "tarifname": "Mobil L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "2 TB",
+      "tarif": "270"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1764.99,
+      "rate": 55.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        36.85
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "2 TB",
+      "tarif": "271"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "4c6c1502e4bc1096bcd4b9f549773de975766e20a171bd9aa644370efebcfaea",
+      "bildfolge": [
+       {
+        "ansicht": "7065584f9d8d",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
+       },
+       {
+        "ansicht": "430db5c060ed",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "6fbcb4da5a53",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 104,85 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:53:44Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil XL"
      },
      "status": "erfasst",
@@ -2111,14 +3552,14 @@
        [
         1,
         24,
-        31.95
+        49.35
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
      "auswahl": {
       "laufzeit": "24",
       "speicher": "2 TB",
@@ -2126,31 +3567,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "8af726732093657c13d44f26d73132cf32223dbb8c124204c0266517858ccc50",
+      "beleg_id": "4dbb97379cd6b8c95b23d6f0aeb003cdeb16850f317c29dffa95ada931397348",
       "bildfolge": [
        {
-        "ansicht": "d0ef1f691913",
+        "ansicht": "7bfce7d5c891",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
        },
        {
-        "ansicht": "0d434354389d",
+        "ansicht": "02a2e1e560e7",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil XS"
        },
        {
-        "ansicht": "c4dfea71e5bd",
+        "ansicht": "524f5572807a",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 24 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 103,20 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
+        "text": "Im Bild: monatlich 104,70 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:20:28Z"
+      "zeitpunkt": "2026-12-04T11:54:42Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2163,6 +3604,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil XS"
      },
      "status": "erfasst",
@@ -2181,14 +3623,14 @@
        [
         1,
         24,
-        19.95
+        21.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
      "auswahl": {
       "laufzeit": "24",
       "speicher": "2 TB",
@@ -2196,31 +3638,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "cfe95f9844506d51365eb3ee1743ed7014b45890c3292f6e40809bd109182311",
+      "beleg_id": "eeb5f4730d39affeed72a25dfdcfcd4b8e7037ac934e264fc3b8b5c3cea22b3d",
       "bildfolge": [
        {
-        "ansicht": "d0ef1f691913",
+        "ansicht": "7bfce7d5c891",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
        },
        {
-        "ansicht": "c32055e96f6a",
+        "ansicht": "2333a945be7b",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil S"
        },
        {
-        "ansicht": "c4dfea71e5bd",
+        "ansicht": "524f5572807a",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 24 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 108,20 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
+        "text": "Im Bild: monatlich 114,70 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:20:30Z"
+      "zeitpunkt": "2026-12-04T11:54:44Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2233,6 +3675,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil S"
      },
      "status": "erfasst",
@@ -2251,46 +3694,46 @@
        [
         1,
         24,
-        24.95
+        31.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=24",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
      "auswahl": {
       "laufzeit": "24",
       "speicher": "2 TB",
-      "tarif": "271"
+      "tarif": "269"
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "71821dee4ad99be30674534badeac2b0aec0e642062f5abe991d0265cb2dfa60",
+      "beleg_id": "81f889f81bed23457790e244d0c3c6db83e415da8bd260b0d0ae9321a239f7c5",
       "bildfolge": [
        {
-        "ansicht": "d0ef1f691913",
+        "ansicht": "7bfce7d5c891",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
        },
        {
-        "ansicht": "c7220860d199",
+        "ansicht": "bbb99935132c",
         "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
+        "text": "Tarif gewählt: Mobil M"
        },
        {
-        "ansicht": "c4dfea71e5bd",
+        "ansicht": "524f5572807a",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 24 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 113,70 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
+        "text": "Im Bild: monatlich 113,10 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:20:32Z"
+      "zeitpunkt": "2026-12-04T11:54:46Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2303,6 +3746,149 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
+      "tarifname": "Mobil M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "2 TB",
+      "tarif": "269"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1764.99,
+      "rate": 83.25,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        29.85
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "2 TB",
+      "tarif": "270"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "1068fcc26846f3ad95195db19199bdda3485e1e95682e5667117f8e8bb626afa",
+      "bildfolge": [
+       {
+        "ansicht": "7bfce7d5c891",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
+       },
+       {
+        "ansicht": "b667f375565a",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil L"
+       },
+       {
+        "ansicht": "524f5572807a",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 119,35 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:54:48Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
+      "tarifname": "Mobil L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "2 TB",
+      "tarif": "270"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1764.99,
+      "rate": 83.25,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        36.1
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "2 TB",
+      "tarif": "271"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "ba864b8e1e3da0b48acfbf852ec6bec9155f42f1ad1423c0f021564b3f40a55f",
+      "bildfolge": [
+       {
+        "ansicht": "7bfce7d5c891",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
+       },
+       {
+        "ansicht": "6ef7d0220947",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "524f5572807a",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 131,10 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:54:50Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil XL"
      },
      "status": "erfasst",
@@ -2321,14 +3907,14 @@
        [
         1,
         24,
-        30.45
+        47.85
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
      "auswahl": {
       "laufzeit": "12",
       "speicher": "2 TB",
@@ -2336,31 +3922,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "6374ee395dd0e5b8a2dc692455bf8b4ee8c511e04716987762dd7f98665bdb07",
+      "beleg_id": "43d186a58b4de0e24f168b85d9e9723e85a45c8bded7cad18e441265c3585cc3",
       "bildfolge": [
        {
-        "ansicht": "6b062918b095",
+        "ansicht": "7d9d72e1a3ea",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
        },
        {
-        "ansicht": "348ac131482c",
+        "ansicht": "410dd40401a1",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil XS"
        },
        {
-        "ansicht": "84dceff9656b",
+        "ansicht": "4e2a617587eb",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 12 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 186,45 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
+        "text": "Im Bild: monatlich 187,95 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:21:33Z"
+      "zeitpunkt": "2026-12-04T11:55:47Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2373,6 +3959,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil XS"
      },
      "status": "erfasst",
@@ -2391,14 +3978,14 @@
        [
         1,
         24,
-        19.95
+        21.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
      "auswahl": {
       "laufzeit": "12",
       "speicher": "2 TB",
@@ -2406,31 +3993,31 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "4a9a3a28fcff850a9499f6369dae61452a7b41078005275f4e41caeafe7b0774",
+      "beleg_id": "d96a441b101b70a82c4947acddc42fd267a3656a29b37b0bc1087b5046d01613",
       "bildfolge": [
        {
-        "ansicht": "6b062918b095",
+        "ansicht": "7d9d72e1a3ea",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
        },
        {
-        "ansicht": "45d1d00df4bf",
+        "ansicht": "fd2d8a64215a",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil S"
        },
        {
-        "ansicht": "84dceff9656b",
+        "ansicht": "4e2a617587eb",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 12 Monate"
        },
        {
         "schritt": "preis",
-        "text": "Im Bild: monatlich 191,45 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
+        "text": "Im Bild: monatlich 197,95 € (Gerät und Tarif zusammen) · Zuzahlung 1.764,99 €"
        }
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:21:35Z"
+      "zeitpunkt": "2026-12-04T11:55:49Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2443,6 +4030,7 @@
       "einmalzahlung"
      ],
      "nachweise": {
+      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
       "tarifname": "Mobil S"
      },
      "status": "erfasst",
@@ -2461,14 +4049,154 @@
        [
         1,
         24,
-        24.95
+        31.45
        ]
       ],
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=271&financingType=rate&financingDuration=12",
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "2 TB",
+      "tarif": "269"
+     },
+     "befunde": [
+      {
+       "feld": "rate",
+       "grund": "fehlt im Text, Antwort 166,50"
+      },
+      {
+       "feld": "tarifphasen",
+       "grund": "fehlt im Text, Antwort Monat 1–12: 28,35; Monat 13–24: 31,35"
+      }
+     ],
+     "beleg": {
+      "beleg_id": "c7b8233fc26e25101e7996a8e52b5ccbe748a6179c4e6507af37788381eb2afc",
+      "bildfolge": [
+       {
+        "ansicht": "7d9d72e1a3ea",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
+       },
+       {
+        "ansicht": "757b0a22c756",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil M"
+       },
+       {
+        "ansicht": "4e2a617587eb",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: Zuzahlung 1.764,99 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:55:51Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": "fehlt im Text, Antwort 166,50",
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "status": "befund",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "2 TB",
+      "tarif": "269"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1764.99,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "2 TB",
+      "tarif": "270"
+     },
+     "befunde": [
+      {
+       "feld": "rate",
+       "grund": "fehlt im Text, Antwort 166,50"
+      },
+      {
+       "feld": "tarifphasen",
+       "grund": "fehlt im Text, Antwort Monat 1–12: 33,85; Monat 13–24: 38,35"
+      }
+     ],
+     "beleg": {
+      "beleg_id": "1baa259adfa27034ae9c0f9fe7395cbd0a333edad0a743885729924d89d7f5bd",
+      "bildfolge": [
+       {
+        "ansicht": "7d9d72e1a3ea",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
+       },
+       {
+        "ansicht": "1cfa641a2e5d",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil L"
+       },
+       {
+        "ansicht": "4e2a617587eb",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: Zuzahlung 1.764,99 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-04T11:55:53Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": "fehlt im Text, Antwort 166,50",
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "status": "befund",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "2 TB",
+      "tarif": "270"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1764.99,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58204&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
      "auswahl": {
       "laufzeit": "12",
       "speicher": "2 TB",
@@ -2481,24 +4209,24 @@
       },
       {
        "feld": "tarifphasen",
-       "grund": "fehlt im Text, Antwort Monat 1–12: 25,95; Monat 13–24: 34,95"
+       "grund": "fehlt im Text, Antwort Monat 1–12: 43,35; Monat 13–24: 52,35"
       }
      ],
      "beleg": {
-      "beleg_id": "4d8e229be11092d4f2b73cc09361d2091145ea4174d20f1a17422ef726175673",
+      "beleg_id": "1300ee0a877d0a733e7a496a227325d6d34363316353f578f02c82798e230b09",
       "bildfolge": [
        {
-        "ansicht": "6b062918b095",
+        "ansicht": "7d9d72e1a3ea",
         "schritt": "geraet_speicher",
         "text": "Gerät und Speicher gewählt: iPhone Duo · 2 TB"
        },
        {
-        "ansicht": "90e83c1fcaf4",
+        "ansicht": "d5cbaed4146e",
         "schritt": "tarif",
         "text": "Tarif gewählt: Mobil XL"
        },
        {
-        "ansicht": "84dceff9656b",
+        "ansicht": "4e2a617587eb",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 12 Monate"
        },
@@ -2509,7 +4237,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-11-24T00:21:36Z"
+      "zeitpunkt": "2026-12-04T11:55:55Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2540,8 +4268,8 @@
    ],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 157,
-    "beendet": 156,
+    "anfragen": 156,
+    "beendet": 155,
     "dokument": "complete",
     "geladen": true,
     "offen": {
@@ -2550,8 +4278,8 @@
      "tags.vodafone.de": 1
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 20.9,
-    "takte_ms": 17900,
+    "sekunden": 17.1,
+    "takte_ms": 14200,
     "wartet_auf": "load"
    },
    "speicher_gb": 256,
@@ -2561,12 +4289,12 @@
    "struktur": {
     "anteil_felder": 0.14285714285714285,
     "anteil_knoepfe": 1.0,
-    "felder_gefunden": 36,
-    "felder_gesucht": 252,
-    "knoepfe_gefunden": 74,
-    "knoepfe_gesucht": 74
+    "felder_gefunden": 60,
+    "felder_gesucht": 420,
+    "knoepfe_gefunden": 98,
+    "knoepfe_gesucht": 98
    },
-   "verworfen": 60,
+   "verworfen": 61,
    "zustand": "neu"
   }
  ],
@@ -2575,5 +4303,5 @@
  "ueberfaellig": [],
  "uebersichten": [],
  "vertragsform": "tarif_plus_ratenkauf",
- "zeitbudget_sekunden": 10219
+ "zeitbudget_sekunden": 10274
 }
