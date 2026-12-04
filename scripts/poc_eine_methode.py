@@ -396,7 +396,10 @@ def lies_aus(ki: Ki, text: str, gewaehlt: dict) -> dict:
         f"Gewählt: {json.dumps(gewaehlt, ensure_ascii=False)}\n\nSeitentext:\n{text}",
         max_tokens=ANTWORT_MITTEL,
     )
-    werte = antwort if isinstance(antwort, dict) else {}
+    werte = {
+        k: als_zahl(v) if k in ZAHLFELDER else v
+        for k, v in (antwort if isinstance(antwort, dict) else {}).items()
+    }
     falsch = [
         f
         for f in ZAHLFELDER
@@ -408,6 +411,21 @@ def lies_aus(ki: Ki, text: str, gewaehlt: dict) -> dict:
         "nicht_belegt": falsch,
         "belegt": bool(werte) and not falsch,
     }
+
+
+def als_zahl(wert: object) -> float | None:
+    """Zahl aus einer KI-Antwort; "null", "" und Unlesbares werden None."""
+    if isinstance(wert, bool) or wert is None:
+        return None
+    if isinstance(wert, (int, float)):
+        return float(wert)
+    text = str(wert).strip().replace("€", "").replace(" ", "")
+    if "," in text:
+        text = text.replace(".", "").replace(",", ".")
+    try:
+        return float(text)
+    except ValueError:
+        return None
 
 
 def zahl_steht_da(wert: object, text: str) -> bool:
