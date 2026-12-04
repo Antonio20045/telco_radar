@@ -5949,12 +5949,38 @@ grFilterleiste('wr-abweichung', 'gr-wmehr');
    und Videobilder beim Bau von ihrer Quelle; sperrt eine Quelle den Abruf (am
    04.12. lieferte mobile.1und1.de Render 23 Bilder nicht), fehlt die Datei. Die
    Karte nimmt dann die Form an, die der Server ohne Bild gebaut haette: die
-   Flaeche mit `data-bild-ersatz` weicht dem Inhalt ihres <template> (oder
-   verschwindet), die Karte bekommt die genannte Klasse, und was nur mit Bild
-   Sinn ergibt (`data-nur-mit-bild`), geht mit. Nie ein kaputtes Bild. error
+   Flaeche mit `data-bild-ersatz` weicht der Schriftkachel aus ihren
+   `data-ersatz-*` (oder verschwindet), die Karte bekommt die genannte Klasse,
+   und was nur mit Bild Sinn ergibt (`data-nur-mit-bild`), geht mit. Die Kachel
+   steht nicht als zweites HTML in der Seite, damit jede Pruefung am HTML nur
+   sieht, was der Besucher sieht. Nie ein kaputtes Bild. error
    bubbelt nicht - deshalb Capture; was schon vor diesem Skript scheiterte,
    findet der Durchgang beim Laden. */
 (function () {
+  function teil(klasse, text) {
+    var s = document.createElement('span');
+    s.className = klasse;
+    if (text) s.textContent = text;
+    return s;
+  }
+  function kachel(flaeche) {
+    var typo = flaeche.getAttribute('data-ersatz-typo');
+    if (typo) {
+      var t = teil('pk-bild pk-bild--typo' +
+        (flaeche.hasAttribute('data-ersatz-klein') ? ' pk-bild--typo-klein' : ''));
+      t.appendChild(teil('pk-typo-zahl', typo));
+      var mechanik = flaeche.getAttribute('data-ersatz-mechanik');
+      if (mechanik) t.appendChild(teil('pk-typo-mechanik', mechanik));
+      return t;
+    }
+    var wort = flaeche.getAttribute('data-ersatz-kachel');
+    if (wort) {
+      var m = teil('dzk-motiv');
+      m.appendChild(teil('dzk-kachel', wort));
+      return m;
+    }
+    return null;
+  }
   function ersetze(bild) {
     var flaeche = bild.closest('[data-bild-ersatz]');
     if (!flaeche || !flaeche.parentNode) return;
@@ -5965,8 +5991,8 @@ grFilterleiste('wr-abweichung', 'gr-wmehr');
       var weg = karte.querySelectorAll('[data-nur-mit-bild]');
       for (var i = 0; i < weg.length; i++) weg[i].remove();
     }
-    var vorlage = flaeche.querySelector('template');
-    if (vorlage) flaeche.replaceWith(vorlage.content.cloneNode(true));
+    var neu = kachel(flaeche);
+    if (neu) flaeche.replaceWith(neu);
     else flaeche.remove();
   }
   document.addEventListener('error', function (ev) {

@@ -83,14 +83,6 @@
 {%- endif -%}
 {{ ns.wahl }}
 {%- endmacro %}
-{% macro typo(k, gross) %}
-<span class="pk-bild pk-bild--typo{% if not gross %} pk-bild--typo-klein{% endif %}">
-  <span class="pk-typo-zahl">{{ k.kachel }}</span>
-  {# Die Mechanik nur, wenn die Kachel nicht ohnehin schon sie ist - sonst
-     steht dasselbe Wort zweimal untereinander. #}
-  {% if k.mechanic and k.mechanic != k.kachel %}<span class="pk-typo-mechanik">{{ k.mechanic }}</span>{% endif %}
-</span>
-{%- endmacro %}
 {% macro motiv(k, gross, foto='') %}
 {%- if foto %}
 {%- set klein = (bilder_klein or {}).get(foto) %}
@@ -100,11 +92,10 @@
    sie fuellen kann. Der Aufmacher (579 px) verlangt dafuer
    promo.LEAD_MIND_BREITE, jede kleine Karte (277 px) die Mindestbreite des
    Bildholers - beides mit Reserve ueber dem, was Kriterium 6 verbietet. #}
-<span class="pk-bild{% if k.bild_panorama %} pk-bild--banner{% endif %}" data-bild-ersatz=""><img src="{{ k.bild }}" alt=""
+{# Laedt das Bild nicht, baut app.js aus data-ersatz-* die Schriftkachel. #}
+<span class="pk-bild{% if k.bild_panorama %} pk-bild--banner{% endif %}" data-bild-ersatz="" data-ersatz-typo="{{ k.kachel }}"{% if k.mechanic and k.mechanic != k.kachel %} data-ersatz-mechanik="{{ k.mechanic }}"{% endif %}{% if not gross %} data-ersatz-klein{% endif %}><img src="{{ k.bild }}" alt=""
   {% if k.bild_w %}width="{{ k.bild_w }}" height="{{ k.bild_h }}"{% endif %}
   loading="lazy">
-{# Laedt das Bild nicht, tauscht app.js die Flaeche gegen die Schriftkachel. #}
-<template>{{ typo(k, gross) }}</template>
 </span>
 {%- if k.bild_ist_motiv and gross %}
 {# Stufe 4 der Zuordnung: das Buehnenbild der Aktionsseite. Es belegt,
@@ -115,7 +106,12 @@
 <span class="pk-bildquelle" data-nur-mit-bild>Motiv der Aktionsseite</span>
 {%- endif %}
 {%- else %}
-{{ typo(k, gross) }}
+<span class="pk-bild pk-bild--typo{% if not gross %} pk-bild--typo-klein{% endif %}">
+  <span class="pk-typo-zahl">{{ k.kachel }}</span>
+  {# Die Mechanik nur, wenn die Kachel nicht ohnehin schon sie ist - sonst
+     steht dasselbe Wort zweimal untereinander. #}
+  {% if k.mechanic and k.mechanic != k.kachel %}<span class="pk-typo-mechanik">{{ k.mechanic }}</span>{% endif %}
+</span>
 {%- endif %}
 {% endmacro %}
 
