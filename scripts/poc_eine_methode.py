@@ -47,7 +47,11 @@ from telco_radar.config import load_config
 
 KENNUNG = "TelcoRadar-PoC/0.1 (Wettbewerbsbeobachtung; ehrlicher Browser)"
 PAUSE_S = 2.0
-TEXT_GRENZE = 9000
+TEXT_GRENZE = 3000  # Zeichen Seitentext je Ausleseaufruf (~1.000 Token)
+GRUPPEN_GRENZE = 6000  # Zeichen für Gruppen und Knöpfe (~2.000 Token)
+ANTWORT_KLEIN = 600  # max_tokens für Gruppenwahl
+ANTWORT_MITTEL = 1200  # max_tokens für Auslesen
+ANTWORT_LINKS = 2500  # max_tokens für die Linkauswahl
 AKTION = re.compile(r"ändern|entfernen|wechseln|bearbeiten|auswählen|anpassen", re.I)
 OEFFNEN = re.compile(r"ändern|wechseln|auswählen|anpassen", re.I)
 
@@ -73,7 +77,8 @@ ZAHLFELDER = [k for k in SCHEMA if k.endswith(("_eur", "_gb", "_monate", "_anzah
 class Ki:
     """Ein Modell, ein Zwischenspeicher je Fingerabdruck der Frage."""
 
-    def __init__(self, modell: str | None, ablage: Path) -> None:
+    def __init__(self, modell: str | None, ablage: Path, rpm: float) -> None:
+        self.rpm, self.zuletzt, self.messung = rpm, 0.0, []
         settings = load_config(Path(".")).settings
         if modell:
             self.modell = modell
@@ -85,11 +90,24 @@ class Ki:
         self.cache: dict = json.loads(ablage.read_text()) if ablage.exists() else {}
         self.aufrufe = 0
 
-    def frage(self, system: str, nutzer: str, max_tokens: int = 8000) -> object:
+    def frage(self, system: str, nutzer: str, max_tokens: int) -> object:
         schluessel = hashlib.sha256((system + "\n" + nutzer).encode()).hexdigest()
         if schluessel not in self.cache:
             self.aufrufe += 1
+            warte = 60 / self.rpm - (time.time() - self.zuletzt)
+            if warte > 0:
+                time.sleep(warte)
+            beginn = self.zuletzt = time.time()
             text = llm.complete(system, nutzer, self.modell, max_tokens=max_tokens)
+            self.messung.append(
+                {
+                    "ein_zeichen": len(system) + len(nutzer),
+                    "ein_token_ca": (len(system) + len(nutzer)) // 3,
+                    "max_tokens": max_tokens,
+                    "aus_zeichen": len(text),
+                    "sekunden": round(time.time() - beginn, 1),
+                }
+            )
             self.cache[schluessel] = text
             self.ablage.write_text(json.dumps(self.cache, ensure_ascii=False))
         return json_aus(self.cache[schluessel])
@@ -212,17 +230,23 @@ def entdecke(besuch: Besuch, ki: Ki, start: str, anzahl: int) -> list[str]:
     for href, text in links:
         if urlsplit(href).netloc == host and href not in eindeutig:
             eindeutig[href.split("#")[0]] = text.replace("\n", " ")
-    liste = "\n".join(f"{u} | {t}" for u, t in list(eindeutig.items())[:600])
+    pfade: dict[str, str] = {}
+    for u in eindeutig:
+        pfade.setdefault(urlsplit(u).path, u)
+    texte = {urlsplit(u).path: t for u, t in eindeutig.items()}
+    liste = "\n".join(f"{p} | {texte.get(p, '')[:40]}" for p in list(pfade)[:300])
     antwort = ki.frage(
-        "Du bekommst Links einer Shopseite (Adresse | Linktext). Antworte nur mit "
-        "einer JSON-Liste der Adressen, die auf die Produktseite EINES Smartphones "
+        "Du bekommst Links einer Shopseite (Pfad | Linktext). Antworte nur mit "
+        "einer JSON-Liste der Pfade, die auf die Produktseite EINES Smartphones "
         "führen (keine Kategorien, Filter, Zubehör, Tarifseiten). Jedes Modell nur "
         "einmal.",
         liste,
-        max_tokens=12000,
+        max_tokens=ANTWORT_LINKS,
     )
     geraete = (
-        [u for u in antwort if isinstance(u, str)] if isinstance(antwort, list) else []
+        [pfade[u] for u in antwort if isinstance(u, str) and u in pfade]
+        if isinstance(antwort, list)
+        else []
     )
     print(f"Schritt 1: {len(eindeutig)} Links, davon {len(geraete)} Geräteseiten (KI)")
     return geraete[:anzahl]
@@ -244,7 +268,7 @@ def gruppen_von(besuch: Besuch) -> tuple[list[dict], list[dict]]:
                     "nr": g.nummer,
                     "name": g.name,
                     "vorschlag": g.art,
-                    "optionen": texte[:15],
+                    "optionen": texte[:8],
                     "_glieder": glieder,
                 }
             )
@@ -252,7 +276,7 @@ def gruppen_von(besuch: Besuch) -> tuple[list[dict], list[dict]]:
         e
         for e in inv.elemente
         if e["sichtbar"] and not e["deaktiviert"] and 0 < len(e["text"] or "") <= 40
-    ][:200]
+    ][:80]
     return gruppen, knoepfe
 
 
@@ -269,7 +293,8 @@ def frage_gruppen(ki: Ki, gruppen: list[dict], knoepfe: list[dict], zusatz: str)
     return ki.frage(
         "Du siehst die Knopfgruppen (nr, name, vorschlag, optionen) und einzelne "
         "Knöpfe [index, text] einer Smartphone-Produktseite. " + zusatz,
-        beschreibung[: TEXT_GRENZE * 2],
+        beschreibung[:GRUPPEN_GRENZE],
+        max_tokens=ANTWORT_KLEIN,
     )
 
 
@@ -369,6 +394,7 @@ def lies_aus(ki: Ki, text: str, gewaehlt: dict) -> dict:
         + ". Beträge als Zahl mit Punkt. Erfinde nichts: was nicht im Text steht, "
         "ist null.",
         f"Gewählt: {json.dumps(gewaehlt, ensure_ascii=False)}\n\nSeitentext:\n{text}",
+        max_tokens=ANTWORT_MITTEL,
     )
     werte = antwort if isinstance(antwort, dict) else {}
     falsch = [
@@ -464,11 +490,35 @@ def geraet(besuch: Besuch, ki: Ki, url: str, aus: Path, grenze: int) -> dict:
     return ergebnis
 
 
+def groessen(ki: Ki) -> str:
+    """Größe und Dauer jedes KI-Aufrufs dieses Laufs (Token grob: Zeichen / 3)."""
+    m = ki.messung
+    if not m:
+        return "Keine neuen KI-Aufrufe (alles aus dem Zwischenspeicher)."
+    ein = sum(x["ein_token_ca"] for x in m)
+    zeilen = [
+        f"KI-Last: {len(m)} Aufrufe, Eingabe ca. {ein} Token, "
+        f"größter Aufruf ca. {max(x['ein_token_ca'] for x in m)} Token, "
+        f"max_tokens höchstens {max(x['max_tokens'] for x in m)}.",
+        "",
+        "| Aufruf | Eingabe (Token ca.) | max_tokens | Antwort (Zeichen) | Sekunden |",
+        "|---|---|---|---|---|",
+    ]
+    for i, x in enumerate(m, 1):
+        zeilen.append(
+            f"| {i} | {x['ein_token_ca']} | {x['max_tokens']} | "
+            f"{x['aus_zeichen']} | {x['sekunden']} |"
+        )
+    return "\n".join(zeilen)
+
+
 def bericht(ergebnisse: list[dict], ki: Ki, dauer: float) -> str:
     zeilen = [
         "# PoC „Eine Methode“: Ergebnis",
         "",
         f"Modell: {ki.modell}, KI-Aufrufe: {ki.aufrufe}, Dauer: {dauer / 60:.1f} min",
+        "",
+        groessen(ki),
         "",
         "| Gerät | Soll | geklickt | belegt | Gruppen |",
         "|---|---|---|---|---|",
@@ -497,11 +547,12 @@ def main() -> int:
     ap.add_argument("--kombis", type=int, default=12, help="höchstens je Gerät")
     ap.add_argument("--modell", default=None)
     ap.add_argument("--aus", default="outputs/poc")
+    ap.add_argument("--rpm", type=float, default=10, help="KI-Aufrufe je Minute")
     ap.add_argument("--sichtbar", action="store_true", help="Browserfenster zeigen")
     args = ap.parse_args()
     aus = Path(args.aus) / urlsplit(args.start).netloc
     aus.mkdir(parents=True, exist_ok=True)
-    ki = Ki(args.modell, aus / "ki_cache.json")
+    ki = Ki(args.modell, aus / "ki_cache.json", args.rpm)
     beginn = time.time()
     with sync_playwright() as pw:
         besuch = Besuch(pw, args.start, args.sichtbar)
