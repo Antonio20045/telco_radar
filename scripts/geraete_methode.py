@@ -1,4 +1,4 @@
-"""Proof of Concept „Eine Methode für alle Anbieter“ (04.12.2026, nur zum Ausprobieren).
+"""Gerätepreise aller Anbieter mit einer einzigen Methode (seit 04.12.2026).
 
 Grundsatz: Der Code kann nur öffnen, klicken und prüfen. Alles, was eine Seite
 besonders macht, entscheidet die KI, immer mit denselben drei Fragen:
@@ -6,14 +6,18 @@ besonders macht, entscheidet die KI, immer mit denselben drei Fragen:
   A. Welche Wahlmöglichkeiten (Speicher, Tarif, Zahlweise) gibt es hier?
      Die KI darf stattdessen sagen „erst dieses Element klicken“, um mehr zu sehen.
   B. Nach einem Klick ist ein Fenster offen: welches Element führt weiter?
-  C. Was kostet das, was gerade gewählt ist?
+  C. Was kostet das, was gerade gewählt ist? (wörtliches Zitat des Kostenkastens)
 
-Der Code prüft danach nur: Jede Zahl der Antwort steht wörtlich im Seitentext.
-Es gibt keine Regeln für einzelne Anbieter, Knopftexte oder Seitenaufbauten.
-Schreibt nie nach ``data/`` oder ``site/``, nur in ``--aus``.
+Der Code prüft danach nur: Das Zitat steht im Seitentext, jeder Betrag im Zitat.
+Es gibt keine Regeln für einzelne Anbieter, Knopftexte oder Seitenaufbauten; je
+Anbieter ist nur die Startseite bekannt (``config/geraete_methode.yaml``).
+Jeder Lauf nimmt je Anbieter die nächsten Geräte und eine täglich wechselnde
+Stichprobe der Kombinationen, sodass über die Tage alles drankommt.
 
-    PYTHONPATH=src .venv/bin/python scripts/poc_eine_methode.py \
-        --start https://www.congstar.de/handys/ --geraete 2 --modell <id>
+    PYTHONPATH=src .venv/bin/python scripts/geraete_methode.py \
+        --anbieter config/geraete_methode.yaml --ziel data/state/geraete_methode
+    PYTHONPATH=src .venv/bin/python scripts/geraete_methode.py \
+        --start https://www.congstar.de/geraete/ --geraete 2   # ein Anbieter zur Probe
 """
 
 from __future__ import annotations
@@ -27,10 +31,13 @@ import random
 import re
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.robotparser import RobotFileParser
+from zoneinfo import ZoneInfo
 
+import yaml
 from playwright.sync_api import Error as PlaywrightFehler
 from playwright.sync_api import sync_playwright
 
@@ -38,7 +45,7 @@ from telco_radar.analyze import llm, llm_frei
 from telco_radar.collect.geraete.klickproben import einwilligungsknopf
 from telco_radar.config import load_config
 
-KENNUNG = "TelcoRadar-PoC/0.2 (Wettbewerbsbeobachtung; ehrlicher Browser)"
+KENNUNG = "TelcoRadar/1.0 (Wettbewerbsbeobachtung; ehrlicher Browser)"
 PAUSE_S = 2.0  # Abstand zwischen zwei Seitenaufrufen
 ELEMENTE = 150  # höchstens so viele Elemente gehen in eine Frage
 TEXT = 3000  # Zeichen Preistext je Frage
@@ -240,7 +247,7 @@ def liste(elemente: list[dict]) -> str:
     )
 
 
-def entdecke(b: Browser, ki: Ki, start: str, anzahl: int) -> list[str]:
+def entdecke(b: Browser, ki: Ki, start: str) -> list[str]:
     """Schritt 1: die KI wählt aus allen Links die Geräteseiten."""
     if not b.oeffne(start):
         return []
@@ -264,20 +271,23 @@ def entdecke(b: Browser, ki: Ki, start: str, anzahl: int) -> list[str]:
     )
     treffer = [pfade[p][0] for p in antwort or [] if isinstance(p, str) and p in pfade]
     print(f"Schritt 1: {len(pfade)} Links, davon {len(treffer)} Geräteseiten")
-    return treffer[:anzahl]
+    return sorted(dict.fromkeys(treffer))
 
 
 def waehle(b: Browser, ki: Ki, ziel: str) -> bool:
     """Frage B: Ist nach einem Klick ein Fenster offen, sagt die KI, was weiterführt."""
+    geklickt: list[str] = []  # was in diesem Fenster schon geklickt wurde
     for _ in range(SCHRITTE):
         wurzel = b.fenster()
         if wurzel is None:
             return True
         elemente = b.elemente(wurzel)
+        schon = f" Schon geklickt: {' / '.join(geklickt)}." if geklickt else ""
         antwort = ki.frage(
             f"Auf einer Handy-Shopseite ist ein Fenster offen. Ziel: „{ziel}“ wählen "
-            'und weiter. Antworte {"klicke": Nummer} für das nächste Element, oder '
-            '{"klicke": null}, wenn das Fenster nur geschlossen werden soll.',
+            f"und das Fenster damit bestätigen.{schon} Antworte "
+            '{"klicke": Nummer} für das nächste Element, oder {"klicke": null}, '
+            "wenn das Fenster nur geschlossen werden soll.",
             liste(elemente),
             200,
         )
@@ -291,6 +301,7 @@ def waehle(b: Browser, ki: Ki, ziel: str) -> bool:
             return True
         wahl = elemente[nr]["text"][:60]
         print(f"    Fenster: {len(elemente)} Elemente, KI wählt {nr}: {wahl}")
+        geklickt.append(f"„{wahl}“")
         if not b.klicke(elemente[nr]):
             _fenster_offen(f"Klick auf Nr. {nr} gescheitert", elemente)
     if b.fenster() is not None:
@@ -406,7 +417,7 @@ def steht_da(wert: object, text: str) -> bool:
     return any(re.search(rf"(?<![\d,.]){re.escape(f)}(?![\d])", text) for f in formen)
 
 
-def geraet(b: Browser, ki: Ki, url: str, aus: Path, grenze: int) -> dict:
+def geraet(b: Browser, ki: Ki, url: str, aus: Path, grenze: int, tag: int) -> dict:
     print(f"Gerät: {url}")
     if not b.oeffne(url):
         return {"url": url, "soll": 0, "kombinationen": [], "fehler": "nicht geladen"}
@@ -419,8 +430,9 @@ def geraet(b: Browser, ki: Ki, url: str, aus: Path, grenze: int) -> dict:
         "achsen": {a: [o["text"] for o in v] for a, v in gefunden.items()},
         "kombinationen": [],
     }
-    # Zufällig mit festem Startwert, damit jede Achse streut; Reihenfolge bleibt
-    auswahl = sorted(random.Random(0).sample(range(len(alle)), min(grenze, len(alle))))
+    # Startwert wechselt täglich, damit über die Tage alle Kombinationen drankommen
+    zufall = random.Random(f"{tag}{url}")
+    auswahl = sorted(zufall.sample(range(len(alle)), min(grenze, len(alle))))
     for nr, kombi in enumerate(alle[i] for i in auswahl):
         if nr and not b.oeffne(url):
             break
@@ -438,7 +450,7 @@ def geraet(b: Browser, ki: Ki, url: str, aus: Path, grenze: int) -> dict:
 def bericht(ergebnisse: list[dict], ki: Ki, dauer: float) -> str:
     m = ki.messung
     z = [
-        "# PoC „Eine Methode“, einfache Fassung",
+        "# Gerätepreise, eine Methode",
         "",
         f"Modell {ki.modell}; {len(m)} KI-Aufrufe, Eingabe ca. "
         f"{sum(t for t, _ in m)} Token, größter {max((t for t, _ in m), default=0)}, "
@@ -458,32 +470,99 @@ def bericht(ergebnisse: list[dict], ki: Ki, dauer: float) -> str:
     return "\n".join(z) + "\n"
 
 
+def heute():
+    return datetime.now(ZoneInfo("Europe/Berlin")).date()
+
+
+def waehle_geraete(urls: list[str], anzahl: int, tag: int) -> list[str]:
+    """Jeden Tag die nächsten ``anzahl`` Geräte, damit über die Tage alle drankommen."""
+    if len(urls) <= anzahl:
+        return urls
+    start = (tag * anzahl) % len(urls)
+    return (urls[start:] + urls[:start])[:anzahl]
+
+
+def ein_anbieter(pw, ki: Ki, name: str, start: str, args, aus: Path) -> dict:
+    tag = heute().toordinal()
+    b = Browser(pw, start, args.sichtbar)
+    try:
+        alle = entdecke(b, ki, start)
+        urls = waehle_geraete(alle, args.geraete, tag)
+        ergebnisse = [geraet(b, ki, u, aus, args.kombis, tag) for u in urls]
+    finally:
+        b.browser.close()
+    return {
+        "anbieter": name,
+        "start": start,
+        "datum": heute().isoformat(),
+        "modell": ki.modell,
+        "geraete_gefunden": len(alle),
+        "geraete": ergebnisse,
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--start", required=True, help="Übersichtsseite der Smartphones")
-    ap.add_argument("--geraete", type=int, default=2)
+    ap.add_argument("--start", help="Übersichtsseite der Smartphones (ein Anbieter)")
+    ap.add_argument("--anbieter", help="YAML mit Anbietern und Startseiten")
+    ap.add_argument("--nur", nargs="*", help="nur diese Anbieter aus --anbieter")
+    ap.add_argument(
+        "--geraete", type=int, default=2, help="Geräte je Anbieter und Lauf"
+    )
     ap.add_argument("--kombis", type=int, default=12, help="höchstens je Gerät")
     ap.add_argument("--modell", default=None)
     ap.add_argument("--rpm", type=float, default=10, help="KI-Aufrufe je Minute")
-    ap.add_argument("--aus", default="outputs/poc")
+    ap.add_argument("--aus", default="outputs/geraete_methode", help="Bilder, Bericht")
+    ap.add_argument(
+        "--ziel", help="Ordner für die Ergebnisdaten (eine Datei je Anbieter)"
+    )
     ap.add_argument("--sichtbar", action="store_true")
     args = ap.parse_args()
-    aus = Path(args.aus) / urlsplit(args.start).netloc
-    aus.mkdir(parents=True, exist_ok=True)
-    ki = Ki(args.modell, aus / "ki_cache.json", args.rpm)
+    if args.anbieter:
+        liste_ = yaml.safe_load(Path(args.anbieter).read_text())["anbieter"]
+        ziele = [(a["name"], a["start"]) for a in liste_ if a.get("start")]
+        if args.nur:
+            ziele = [z for z in ziele if z[0] in args.nur]
+    elif args.start:
+        ziele = [(urlsplit(args.start).netloc, args.start)]
+    else:
+        ap.error("--start oder --anbieter angeben")
     beginn = time.time()
+    laeufe = []
     with sync_playwright() as pw:
-        b = Browser(pw, args.start, args.sichtbar)
-        urls = entdecke(b, ki, args.start, args.geraete)
-        ergebnisse = [geraet(b, ki, u, aus, args.kombis) for u in urls]
-        b.browser.close()
-    (aus / "ergebnis.json").write_text(
-        json.dumps(ergebnisse, ensure_ascii=False, indent=1)
-    )
-    text = bericht(ergebnisse, ki, time.time() - beginn)
-    (aus / "bericht.md").write_text(text)
-    print("\n" + text)
-    return 0 if urls else 1
+        for name, start in ziele:
+            aus = Path(args.aus) / urlsplit(start).netloc
+            aus.mkdir(parents=True, exist_ok=True)
+            ki = Ki(args.modell, aus / "ki_cache.json", args.rpm)
+            print(f"=== {name}: {start}")
+            try:
+                lauf = ein_anbieter(pw, ki, name, start, args, aus)
+            except Exception as fehler:  # noqa: BLE001 - ein Anbieter darf nicht alle kosten
+                print(
+                    f"  Anbieter abgebrochen: {type(fehler).__name__}: {fehler}"[:300]
+                )
+                lauf = {
+                    "anbieter": name,
+                    "start": start,
+                    "geraete": [],
+                    "datum": heute().isoformat(),
+                    "fehler": str(fehler)[:300],
+                }
+            (aus / "ergebnis.json").write_text(
+                json.dumps(lauf, ensure_ascii=False, indent=1)
+            )
+            if args.ziel:
+                ordner = Path(args.ziel) / lauf["datum"]
+                ordner.mkdir(parents=True, exist_ok=True)
+                slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+                (ordner / f"{slug}.json").write_text(
+                    json.dumps(lauf, ensure_ascii=False, indent=1) + "\n"
+                )
+            text = bericht(lauf["geraete"], ki, time.time() - beginn)
+            (aus / "bericht.md").write_text(text)
+            print("\n" + text)
+            laeufe.append(lauf)
+    return 0 if any(lauf["geraete"] for lauf in laeufe) else 1
 
 
 if __name__ == "__main__":
