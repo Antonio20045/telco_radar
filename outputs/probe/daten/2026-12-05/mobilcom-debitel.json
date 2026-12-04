@@ -1,0 +1,26 @@
+{
+ "anbieter": "mobilcom-debitel",
+ "start": "https://www.freenet.de/handys-smartphones/handys-mit-vertrag/",
+ "datum": "2026-12-05",
+ "modell": "mistral:mistral-medium-latest",
+ "geraete_gefunden": 2,
+ "geraete": [
+  {
+   "url": "https://www.freenet.de/handys-smartphones/samsung/samsung-galaxy-z-flip8-mit-vertrag/b/tariffs_postpaid_voice/P-M-4599813",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "444071f757.png",
+     "gewaehlt": []
+    }
+   ]
+  }
+ ]
+}

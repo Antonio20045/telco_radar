@@ -1,0 +1,69 @@
+{
+ "anbieter": "Telekom",
+ "start": "https://www.telekom.de/shop/geraete/smartphones",
+ "datum": "2026-12-04",
+ "modell": "mistral:mistral-medium-latest",
+ "geraete_gefunden": 23,
+ "geraete": [
+  {
+   "url": "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-5g/black-128-gb",
+   "soll": 36,
+   "achsen": {
+    "zahlweise": [
+     "349 € Einmalpreis",
+     "7 € mtl. x 12 +1 € Anzahlung",
+     "14,50 € mtl. x 6 +1 € Anzahlung"
+    ],
+    "tarif": [
+     "Unlimited",
+     "Unlimited",
+     "Unlimited",
+     "Unlimited",
+     "Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB Datenvolumen und 240",
+     "TOP-DEAL Unlimited",
+     "TOP-DEAL Unlimited",
+     "TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ statt 50 GB Datenvolumen",
+     "90 GB Datenvolumen",
+     "90 GB Datenvolumen",
+     "60 GB Datenvolumen",
+     "60 GB Datenvolumen"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "64e70e0f02.png",
+     "gewaehlt": [
+      "7 € mtl. x 12 +1 € Anzahlung",
+      "90 GB Datenvolumen"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "efaa4235c5.png",
+     "gewaehlt": [
+      "14,50 € mtl. x 6 +1 € Anzahlung",
+      "TOP-DEAL Unlimited"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "ab397e2d48.png",
+     "gewaehlt": [
+      "14,50 € mtl. x 6 +1 € Anzahlung",
+      "60 GB Datenvolumen"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "anbieter": "otelo",
+ "start": "https://www.otelo.de/handy-mit-vertrag",
+ "datum": "2026-12-05",
+ "modell": "mistral:mistral-medium-latest",
+ "geraete_gefunden": 11,
+ "geraete": [
+  {
+   "url": "https://www.otelo.de/handy-mit-vertrag/samsung/galaxy-s26",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "6304210b42.png",
+     "gewaehlt": []
+    }
+   ]
+  }
+ ]
+}
