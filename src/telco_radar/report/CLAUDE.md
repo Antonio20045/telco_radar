@@ -3,7 +3,7 @@
 - `render_site()` gibt die nicht gebauten Teile zurück; die Seite nennt den Ausfall sichtbar. Gerätezahlen rechnet nur `tco_model.py`, `report/` rechnet nichts nach und importiert weder `collect` noch Stores (Vertrag `report-rechnet-nur`).
 - Sichtbarkeit und Farbe werden im Browser gemessen (computed `display`, Boxhöhe, computed color), nie am Attribut: eine `display`-Regel übersteuert `[hidden]`.
 - Eine Rechnung, die im Browser läuft, wird im echten Chromium getestet, nicht in Python nachgebaut.
-- Wer oberhalb der Falz etwas einfügt, prüft `scripts/pruefe_portal.py` Kriterium 1. Nach einem `--no-llm`-Lauf fällt Kriterium 4 durch; vorher `git restore site data`.
+- Wer oberhalb der Falz etwas einfügt, prüft `scripts/pruefe_portal.py` Kriterium 1. Nach einem `--no-llm`-Lauf fällt Kriterium 4 durch; vorher `git restore data` und `python -m telco_radar.report.bauen --root .`.
 - Seitenhöhen strukturell begrenzen (Zeilendeckel im Modul, zugeklappte `<details>`), sonst kippt der Höhentest mit dem Bestand.
 - In der Cloud laden Google Fonts nicht; Layout-Tests prüfen Eigenschaften (kein Überlauf bei verbreitertem Text), keine Pixelbreiten.
 - Der niedrigste Preis ist der wahrscheinlichste Fehler: `geraete_pruefung.py` sortiert Selbstwidersprüche aus; Ausreißer gegen den Markt werden gemeldet, nicht gelöscht.

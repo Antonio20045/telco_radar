@@ -6,9 +6,7 @@ nennt; fehlt die Datei unter ``site/``, wird sie geholt und wie in der Pipeline
 heruntergerechnet. Ergebnis steht in ``site/bilder-bilanz.json``. Exit 1, wenn
 gebrauchte Bilder fehlen und kein einziges zu holen war (Netz weg), sonst 0.
 
-Render-Einstellung: Build Command
-``pip install -q -r requirements.txt && PYTHONPATH=src python scripts/bilder_holen.py``,
-Publish Directory ``site``.
+Render ruft es über ``scripts/render_bau.py`` gleich nach dem Seitenbau.
 """
 
 from __future__ import annotations
