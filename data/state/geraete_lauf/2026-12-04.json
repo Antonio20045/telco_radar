@@ -2781,6 +2781,1431 @@
      "sekunden": 517.9,
      "abdeckung_alarme": []
     }
+   },
+   {
+    "anbieter": [
+     "1&1"
+    ],
+    "um": "2026-12-04T18:25:11+00:00",
+    "bilanz": {
+     "status": "ok",
+     "anbieter": [
+      {
+       "anbieter": "1&1",
+       "status": "uebersprungen",
+       "grund": "Preise misst seit 20.11.2026 nur der Klick-Lauf (Tarifauswahl im Bestellweg, alle Tarife je Speicher und Laufzeit); der Gerätelauf ruft 1&1 nicht ab.",
+       "listungen": 0,
+       "neu": 0,
+       "seiten": 0,
+       "gelesen": 0,
+       "produkte_abgerufen": 0,
+       "rohsaetze": 0,
+       "proben": {},
+       "gedeckelt": [],
+       "vollstaendig": false,
+       "nicht_verlinkt": [],
+       "produkte_versucht": null,
+       "tote_adressen": null
+      }
+     ],
+     "abgefragt": 0,
+     "listungen": 0,
+     "neu": 0,
+     "gealtert": 0,
+     "preispunkte": 0,
+     "bestand": 891,
+     "unbekannte_titel": [],
+     "unbekannte_titel_gesamt": 0,
+     "unbekannte_farben": [],
+     "rohbuendel": 0,
+     "buendel": 0,
+     "buendel_neu": 0,
+     "buendel_ohne_tarif": 0,
+     "sichtbarkeit_nicht_geprueft": [],
+     "regel_36_raten_nicht_belegt": [],
+     "klick": {
+      "dateien": [
+       {
+        "anbieter": "1&1",
+        "datum": "2026-12-04",
+        "alter_tage": 0,
+        "laufstatus": "nicht_gelesen",
+        "grund": "robots.txt nicht lesbar (HTTP 403)",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://mobile.1und1.de/iphone-17",
+         "https://mobile.1und1.de/iphone-17-pro-max",
+         "https://mobile.1und1.de/iphone-18-pro",
+         "https://mobile.1und1.de/iphone-air",
+         "https://mobile.1und1.de/fairphone-6",
+         "https://mobile.1und1.de/google-pixel-11",
+         "https://mobile.1und1.de/google-pixel-11-pro-fold",
+         "https://mobile.1und1.de/honor-600",
+         "https://mobile.1und1.de/honor-magic8-lite",
+         "https://mobile.1und1.de/nothing-phone-3",
+         "https://mobile.1und1.de/samsung-galaxy-a17-5g",
+         "https://mobile.1und1.de/samsung-galaxy-a57",
+         "https://mobile.1und1.de/samsung-galaxy-s26",
+         "https://mobile.1und1.de/samsung-galaxy-s26-plus",
+         "https://mobile.1und1.de/samsung-galaxy-z-flip8",
+         "https://mobile.1und1.de/samsung-galaxy-z-fold8-ultra",
+         "https://mobile.1und1.de/xiaomi-17t",
+         "https://mobile.1und1.de/xiaomi-18-pro",
+         "https://mobile.1und1.de/xiaomi-redmi-17c-5g",
+         "https://mobile.1und1.de/xiaomi-redmi-note-17-pro-5g"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Lauf nicht_gelesen: robots.txt nicht lesbar (HTTP 403)"
+       },
+       {
+        "anbieter": "1&1",
+        "datum": "2026-11-22",
+        "alter_tage": 12,
+        "laufstatus": "gelesen",
+        "grund": null,
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-11-22, älter als 3 Tage"
+       },
+       {
+        "anbieter": "1&1",
+        "datum": "2026-12-04",
+        "alter_tage": 0,
+        "laufstatus": "nicht_gelesen",
+        "grund": "robots.txt nicht lesbar (HTTP 403)",
+        "seitengrund": "41 Seiten aus den Übersichten (Übersicht https://mobile.1und1.de/smartphones am 04.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 All-Net-Flat S am 04.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 All-Net-Flat M am 04.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 All-Net-Flat L am 04.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited on demand S am 04.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited on demand M am 04.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited on demand L am 04.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited XL am 04.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; keine Kachel, 41 Seiten des Laufs vom 04.12.2026)",
+        "seitenstand": {
+         "datei": "2026-12-04",
+         "liste": "2026-12-04"
+        },
+        "ueberfaellig": [
+         "https://mobile.1und1.de/iphone-16",
+         "https://mobile.1und1.de/iphone-17e",
+         "https://mobile.1und1.de/iphone-duo",
+         "https://mobile.1und1.de/google-pixel-11-pro",
+         "https://mobile.1und1.de/honor-magic-v6",
+         "https://mobile.1und1.de/nothing-phone-4a-pro",
+         "https://mobile.1und1.de/samsung-galaxy-s25-edge",
+         "https://mobile.1und1.de/samsung-galaxy-s26-ultra",
+         "https://mobile.1und1.de/xiaomi-17-ultra",
+         "https://mobile.1und1.de/xiaomi-18-pro-max",
+         "https://mobile.1und1.de/xiaomi-redmi-note-17-pro-max-5g",
+         "https://mobile.1und1.de/iphone-17-pro-max",
+         "https://mobile.1und1.de/iphone-air",
+         "https://mobile.1und1.de/google-pixel-11",
+         "https://mobile.1und1.de/honor-600",
+         "https://mobile.1und1.de/nothing-phone-3",
+         "https://mobile.1und1.de/samsung-galaxy-a57",
+         "https://mobile.1und1.de/samsung-galaxy-s26-plus",
+         "https://mobile.1und1.de/samsung-galaxy-z-fold8-ultra",
+         "https://mobile.1und1.de/xiaomi-18-pro",
+         "https://mobile.1und1.de/xiaomi-redmi-note-17-pro-5g"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Lauf nicht_gelesen: robots.txt nicht lesbar (HTTP 403)"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-04",
+        "alter_tage": 0,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [],
+        "verwendet": false,
+        "warum_nicht": "Lauf leer: keine Kombination erfasst"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-04",
+        "alter_tage": 0,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [],
+        "verwendet": false,
+        "warum_nicht": "Lauf leer: keine Kombination erfasst"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-04",
+        "alter_tage": 0,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a27-5g/black-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17791&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a56-5g/awesome-graphite-128-gb-ee?sortBy=popularityIndex&currentPage=3&tariffId=MF_17743&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a57-5g/awesome-navy-128-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17803&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/jetblack-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17779&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s26-fe/enterprise-edition-graphite-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17731&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s26plus/white-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17785&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-xcover7-enterprise-edition/black-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17737&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-flip8/pink-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17731&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-fold7/silver-shadow-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17797&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-fold8-ultra/violet-shadow-256-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17749&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/telekom/telekom-t-phone-3-pro/graphite-gray-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17785&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-17t/violet-256-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17749&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-18-pro/black-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17737&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-18-pro-max/velvet-red-256-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17803&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-pro-5g/black-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17737&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-pro-max-5g/black-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17791&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Lauf leer: keine Kombination erfasst"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-04",
+        "alter_tage": 0,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [],
+        "verwendet": false,
+        "warum_nicht": "Lauf leer: keine Kombination erfasst"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-04",
+        "alter_tage": 0,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [],
+        "verwendet": false,
+        "warum_nicht": "Lauf leer: keine Kombination erfasst"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-04",
+        "alter_tage": 0,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17737&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/jetblack-128-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17803&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s26-fe/enterprise-edition-graphite-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17779&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s26-ultra/sky-blue-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17731&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-xcover7-enterprise-edition/black-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17791&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-flip8/pink-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17779&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-fold8/cream-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17743&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-fold8-ultra/violet-shadow-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17797&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-17-ultra/starlit-green-512-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17743&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-17t-pro/black-512-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17731&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-18-pro/black-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17785&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-17-5g/deep-blue-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17785&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-pro-5g/black-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17785&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Lauf leer: keine Kombination erfasst"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-04",
+        "alter_tage": 0,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17743&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s26/cobalt-violet-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17731&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s26-fe/enterprise-edition-graphite-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17785&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s26-ultra/sky-blue-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17737&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-xcover7-enterprise-edition/black-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17797&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-flip8/pink-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17785&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-fold8/cream-256-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17749&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-fold8-ultra/violet-shadow-256-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17803&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-17-ultra/starlit-green-512-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17749&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-17t-pro/black-512-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17737&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-18-pro/black-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17791&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-17-5g/deep-blue-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17791&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-pro-5g/black-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17791&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Lauf leer: keine Kombination erfasst"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-04",
+        "alter_tage": 0,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17749&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/google/google-pixel-10a/lavender-128-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17749&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Lauf leer: keine Kombination erfasst"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-04",
+        "alter_tage": 0,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17779&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s26-ultra/sky-blue-256-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17749&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-xcover7-pro-enterprise-edition/black-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17737&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-flip8/pink-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17797&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-fold8/cream-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17785&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/telekom/telekom-t-phone-3/icy-silver-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17737&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-17-ultra/starlit-green-512-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17785&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-17t-pro/black-512-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17749&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-18-pro/black-256-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17803&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-5g/black-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17737&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-pro-5g/black-256-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17803&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Lauf leer: keine Kombination erfasst"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-04",
+        "alter_tage": 0,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17785&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Lauf leer: keine Kombination erfasst"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-04",
+        "alter_tage": 0,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17791&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Lauf leer: keine Kombination erfasst"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-04",
+        "alter_tage": 0,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17797&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Lauf leer: keine Kombination erfasst"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-04",
+        "alter_tage": 0,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17803&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/google/google-pixel-10a/lavender-128-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17803&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-5g/black-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17791&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-pro-max-5g/black-256-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17749&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Lauf leer: keine Kombination erfasst"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-11-20",
+        "alter_tage": 14,
+        "laufstatus": "gelesen",
+        "grund": null,
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-11-20, älter als 3 Tage"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-04",
+        "alter_tage": 0,
+        "laufstatus": "gelesen",
+        "grund": null,
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17731&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-flip8/pink-256-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17749&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-fold8/cream-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17737&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-fold8-ultra/violet-shadow-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17791&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-17-ultra/starlit-green-512-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17737&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-17t/violet-256-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17803&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-18-pro/black-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17779&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-17-5g/deep-blue-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17779&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false",
+         "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-pro-5g/black-256-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17779&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false"
+        ],
+        "verwendet": true,
+        "warum_nicht": null,
+        "rohsaetze": 237,
+        "luecken": {
+         "befund": 66,
+         "nicht_angeboten": 14,
+         "seite_nicht_gelesen": 9,
+         "geraet_unbekannt": 9,
+         "kundengruppe_nur_aus_der_seite": 192
+        },
+        "angeboten": [
+         "apple-iphone-14",
+         "apple-iphone-15",
+         "apple-iphone-16",
+         "apple-iphone-16-plus",
+         "apple-iphone-17",
+         "apple-iphone-17-pro",
+         "apple-iphone-17-pro-max",
+         "apple-iphone-17e",
+         "apple-iphone-18-pro",
+         "apple-iphone-18-pro-max",
+         "apple-iphone-air",
+         "apple-iphone-duo",
+         "fairphone-6",
+         "fairphone-6-plus",
+         "google-pixel-10a",
+         "google-pixel-11",
+         "google-pixel-11-pro",
+         "google-pixel-11-pro-fold",
+         "google-pixel-11-pro-xl",
+         "motorola-edge-70-fusion",
+         "motorola-moto-g37",
+         "motorola-signature",
+         "nothing-phone-4a-pro",
+         "samsung-galaxy-a17",
+         "samsung-galaxy-a26",
+         "samsung-galaxy-a27",
+         "samsung-galaxy-a37",
+         "samsung-galaxy-a57",
+         "samsung-galaxy-s25",
+         "samsung-galaxy-s25-fe",
+         "samsung-galaxy-s26",
+         "samsung-galaxy-s26-fe",
+         "samsung-galaxy-s26-plus",
+         "samsung-galaxy-s26-ultra",
+         "samsung-galaxy-xcover-7-ee",
+         "samsung-galaxy-xcover7-pro-ee",
+         "samsung-galaxy-z-flip8",
+         "samsung-galaxy-z-fold-7",
+         "samsung-galaxy-z-fold8",
+         "samsung-galaxy-z-fold8-ultra",
+         "telekom-t-phone-3",
+         "telekom-t-phone-3-pro",
+         "xiaomi-17-ultra",
+         "xiaomi-17t",
+         "xiaomi-17t-pro",
+         "xiaomi-18-pro",
+         "xiaomi-18-pro-max",
+         "xiaomi-redmi-17",
+         "xiaomi-redmi-note-17",
+         "xiaomi-redmi-note-17-pro",
+         "xiaomi-redmi-note-17-pro-max"
+        ],
+        "nicht_im_angebot": [
+         "apple-airpods-5",
+         "apple-ipad-2025",
+         "apple-ipad-pro-11-2024",
+         "apple-ipad-pro-11-2025",
+         "apple-ipad-pro-13-2025",
+         "apple-iphone-14-pro",
+         "apple-iphone-14-pro-max",
+         "apple-iphone-15-plus",
+         "apple-iphone-15-pro",
+         "apple-iphone-15-pro-max",
+         "apple-iphone-16-pro",
+         "apple-iphone-16-pro-max",
+         "apple-iphone-16e",
+         "apple-watch-s12-gps-42-mm-aluminium",
+         "apple-watch-s12-gps-46-mm-aluminium",
+         "apple-watch-se-3",
+         "apple-watch-series-12-42-aluminium",
+         "apple-watch-series-12-46-aluminium",
+         "apple-watch-series-12-46-aluminium-milanese",
+         "apple-watch-ultra-4-black",
+         "apple-watch-ultra-4-natur",
+         "google-pixel-10",
+         "google-pixel-10-pro",
+         "google-pixel-10-pro-fold",
+         "google-pixel-10-pro-xl",
+         "google-pixel-9",
+         "google-pixel-9-pro",
+         "google-pixel-9-pro-xl",
+         "google-pixel-buds-pro-2",
+         "hmd-fusion-x1",
+         "honor-200-pro",
+         "honor-600",
+         "honor-magic-v6",
+         "honor-magic6-pro",
+         "honor-magic7-pro",
+         "honor-magic8-lite",
+         "motorola-edge-50-pro",
+         "motorola-edge-60-neo",
+         "motorola-edge-60-pro",
+         "motorola-edge-70",
+         "motorola-edge-70-fusion-fifa-edition",
+         "motorola-moto-g77",
+         "motorola-moto-g85",
+         "motorola-razr-70",
+         "motorola-razr-fold",
+         "motorola-razr-fold-fifa-edition",
+         "nothing-phone-2a",
+         "nothing-phone-3",
+         "nothing-phone-3a",
+         "nothing-phone-4a",
+         "oneplus-12",
+         "oneplus-13",
+         "oneplus-13r",
+         "realme-gt-6",
+         "realme-gt-7-pro",
+         "samsung-galaxy-a36",
+         "samsung-galaxy-a56",
+         "samsung-galaxy-a56-ee",
+         "samsung-galaxy-s23",
+         "samsung-galaxy-s24",
+         "samsung-galaxy-s24-ultra",
+         "samsung-galaxy-s25-edge",
+         "samsung-galaxy-s25-plus",
+         "samsung-galaxy-s25-ultra",
+         "samsung-galaxy-s26-enterprise-edition",
+         "samsung-galaxy-tab-a11",
+         "samsung-galaxy-tab-s10-fe",
+         "samsung-galaxy-tab-s11-ultra",
+         "samsung-galaxy-xcover7-pro-ee-enterprise-edition",
+         "samsung-galaxy-z-flip-6",
+         "samsung-galaxy-z-flip-7",
+         "samsung-galaxy-z-fold-6",
+         "xiaomi-14",
+         "xiaomi-15",
+         "xiaomi-15-ultra",
+         "xiaomi-15t",
+         "xiaomi-17",
+         "xiaomi-redmi-17c",
+         "xiaomi-redmi-note-14-pro",
+         "xiaomi-redmi-note-15",
+         "xiaomi-redmi-note-15-pro",
+         "xiaomi-redmi-note-15-pro-plus"
+        ],
+        "seiten_verwendet": 22,
+        "speicher_gelesen": {
+         "apple-iphone-18-pro": [
+          256
+         ],
+         "samsung-galaxy-s26-ultra": [
+          256
+         ],
+         "xiaomi-18-pro": [
+          256
+         ],
+         "google-pixel-10a": [
+          128
+         ],
+         "apple-iphone-18-pro-max": [
+          256
+         ],
+         "google-pixel-11": [
+          256
+         ],
+         "google-pixel-11-pro": [
+          256
+         ],
+         "apple-iphone-duo": [
+          256
+         ],
+         "motorola-signature": [
+          512
+         ],
+         "xiaomi-17t-pro": [
+          512
+         ],
+         "fairphone-6": [
+          256
+         ],
+         "apple-iphone-14": [
+          128
+         ],
+         "samsung-galaxy-s26-plus": [
+          256
+         ],
+         "samsung-galaxy-s26-fe": [
+          128
+         ],
+         "xiaomi-redmi-note-17-pro-max": [
+          256
+         ],
+         "samsung-galaxy-a17": [
+          128
+         ],
+         "apple-iphone-17-pro-max": [
+          256
+         ],
+         "apple-iphone-17e": [
+          256
+         ],
+         "motorola-moto-g37": [
+          128
+         ],
+         "nothing-phone-4a-pro": [
+          256
+         ],
+         "xiaomi-redmi-note-17": [
+          128
+         ],
+         "samsung-galaxy-a37": [
+          128
+         ],
+         "xiaomi-17t": [
+          256
+         ],
+         "fairphone-6-plus": [
+          256
+         ],
+         "samsung-galaxy-a27": [
+          128
+         ],
+         "telekom-t-phone-3": [
+          128
+         ],
+         "xiaomi-17-ultra": [
+          512
+         ],
+         "samsung-galaxy-z-fold8": [
+          256
+         ],
+         "xiaomi-redmi-note-17-pro": [
+          256
+         ],
+         "google-pixel-11-pro-fold": [
+          256
+         ],
+         "apple-iphone-air": [
+          256
+         ],
+         "google-pixel-11-pro-xl": [
+          256
+         ],
+         "motorola-edge-70-fusion": [
+          256
+         ],
+         "apple-iphone-15": [
+          128
+         ],
+         "telekom-t-phone-3-pro": [
+          256
+         ],
+         "apple-iphone-16": [
+          128
+         ],
+         "samsung-galaxy-s25-fe": [
+          128
+         ],
+         "samsung-galaxy-xcover-7-ee": [
+          128
+         ],
+         "apple-iphone-17": [
+          256
+         ],
+         "xiaomi-redmi-17": [
+          128
+         ],
+         "samsung-galaxy-xcover7-pro-ee": [
+          128
+         ],
+         "samsung-galaxy-s25": [
+          128
+         ],
+         "samsung-galaxy-z-fold-7": [
+          256
+         ],
+         "samsung-galaxy-a57": [
+          128
+         ],
+         "samsung-galaxy-s26": [
+          256
+         ],
+         "apple-iphone-17-pro": [
+          256
+         ],
+         "samsung-galaxy-z-flip8": [
+          256
+         ],
+         "apple-iphone-16-plus": [
+          128
+         ],
+         "samsung-galaxy-a26": [
+          128
+         ],
+         "xiaomi-18-pro-max": [
+          256
+         ],
+         "samsung-galaxy-z-fold8-ultra": [
+          256
+         ]
+        },
+        "speicher_seite": {
+         "apple-iphone-17": {
+          "gesperrt": [],
+          "offen": [
+           256,
+           512
+          ]
+         },
+         "google-pixel-11-pro-xl": {
+          "gesperrt": [],
+          "offen": [
+           256,
+           512
+          ]
+         },
+         "google-pixel-10a": {
+          "gesperrt": [
+           256
+          ],
+          "offen": [
+           128
+          ]
+         },
+         "apple-iphone-16-plus": {
+          "gesperrt": [],
+          "offen": [
+           128
+          ]
+         },
+         "apple-iphone-17-pro-max": {
+          "gesperrt": [
+           512
+          ],
+          "offen": [
+           256,
+           1024,
+           2048
+          ]
+         },
+         "apple-iphone-17e": {
+          "gesperrt": [
+           512
+          ],
+          "offen": [
+           256
+          ]
+         },
+         "apple-iphone-18-pro-max": {
+          "gesperrt": [],
+          "offen": [
+           256,
+           512,
+           1024,
+           2048
+          ]
+         },
+         "apple-iphone-air": {
+          "gesperrt": [
+           1024
+          ],
+          "offen": [
+           256,
+           512
+          ]
+         },
+         "fairphone-6": {
+          "gesperrt": [],
+          "offen": [
+           256
+          ]
+         },
+         "google-pixel-11": {
+          "gesperrt": [
+           512
+          ],
+          "offen": [
+           256
+          ]
+         },
+         "google-pixel-11-pro-fold": {
+          "gesperrt": [],
+          "offen": [
+           256
+          ]
+         },
+         "motorola-moto-g37": {
+          "gesperrt": [],
+          "offen": [
+           128
+          ]
+         },
+         "nothing-phone-4a-pro": {
+          "gesperrt": [],
+          "offen": [
+           256
+          ]
+         },
+         "samsung-galaxy-a26": {
+          "gesperrt": [],
+          "offen": [
+           128
+          ]
+         },
+         "samsung-galaxy-a37": {
+          "gesperrt": [],
+          "offen": [
+           128,
+           256
+          ]
+         },
+         "samsung-galaxy-a56-ee": {
+          "gesperrt": [],
+          "offen": [
+           128
+          ]
+         },
+         "samsung-galaxy-s25": {
+          "gesperrt": [],
+          "offen": [
+           128,
+           256
+          ]
+         },
+         "samsung-galaxy-s25-fe": {
+          "gesperrt": [
+           256
+          ],
+          "offen": [
+           128
+          ]
+         },
+         "samsung-galaxy-s26-fe": {
+          "gesperrt": [
+           256
+          ],
+          "offen": [
+           128
+          ]
+         },
+         "samsung-galaxy-s26-plus": {
+          "gesperrt": [],
+          "offen": [
+           256,
+           512
+          ]
+         },
+         "samsung-galaxy-xcover-7-ee": {
+          "gesperrt": [],
+          "offen": [
+           128
+          ]
+         }
+        }
+       },
+       {
+        "anbieter": "Vodafone",
+        "datum": "2026-12-04",
+        "alter_tage": 0,
+        "laufstatus": "gelesen",
+        "grund": null,
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.vodafone.de/privat/handys/google-pixel-10.html",
+         "https://www.vodafone.de/privat/handys/google-pixel-10-pro.html",
+         "https://www.vodafone.de/privat/handys/google-pixel-10-pro-xl.html",
+         "https://www.vodafone.de/privat/handys/samsung-galaxy-z-flip7.html"
+        ],
+        "verwendet": true,
+        "warum_nicht": null,
+        "rohsaetze": 167,
+        "luecken": {
+         "befund": 43,
+         "nicht_erfasst": 12,
+         "seite_nicht_gelesen": 4
+        },
+        "angeboten": [],
+        "nicht_im_angebot": null,
+        "seiten_verwendet": 10,
+        "speicher_gelesen": {
+         "google-pixel-10a": [
+          128
+         ],
+         "samsung-galaxy-s26-plus": [
+          256
+         ],
+         "samsung-galaxy-s26-ultra": [
+          256,
+          512
+         ],
+         "google-pixel-11": [
+          256
+         ],
+         "google-pixel-11-pro": [
+          256
+         ],
+         "google-pixel-11-pro-fold": [
+          256
+         ],
+         "google-pixel-11-pro-xl": [
+          256,
+          512
+         ],
+         "samsung-galaxy-z-flip8": [
+          256,
+          512
+         ],
+         "samsung-galaxy-z-fold-7": [
+          256
+         ],
+         "samsung-galaxy-z-fold8": [
+          256,
+          512
+         ]
+        },
+        "speicher_seite": {
+         "google-pixel-10a": {
+          "gesperrt": [],
+          "offen": [
+           128,
+           256
+          ]
+         },
+         "samsung-galaxy-s26-plus": {
+          "gesperrt": [],
+          "offen": [
+           256
+          ]
+         },
+         "samsung-galaxy-s26-ultra": {
+          "gesperrt": [],
+          "offen": [
+           256,
+           512,
+           1024
+          ]
+         },
+         "google-pixel-11": {
+          "gesperrt": [],
+          "offen": [
+           256,
+           512
+          ]
+         },
+         "google-pixel-11-pro": {
+          "gesperrt": [],
+          "offen": [
+           256,
+           512
+          ]
+         },
+         "google-pixel-11-pro-fold": {
+          "gesperrt": [],
+          "offen": [
+           256
+          ]
+         },
+         "google-pixel-11-pro-xl": {
+          "gesperrt": [],
+          "offen": [
+           256,
+           512
+          ]
+         },
+         "samsung-galaxy-z-flip8": {
+          "gesperrt": [],
+          "offen": [
+           256,
+           512
+          ]
+         },
+         "samsung-galaxy-z-fold-7": {
+          "gesperrt": [],
+          "offen": [
+           256
+          ]
+         },
+         "samsung-galaxy-z-fold8": {
+          "gesperrt": [],
+          "offen": [
+           256,
+           512
+          ]
+         }
+        }
+       },
+       {
+        "anbieter": "Vodafone",
+        "datum": "2026-12-04",
+        "alter_tage": 0,
+        "laufstatus": "gelesen",
+        "grund": null,
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.vodafone.de/privat/handys/xiaomi-redmi-note-15-5g.html"
+        ],
+        "verwendet": true,
+        "warum_nicht": null,
+        "rohsaetze": 173,
+        "luecken": {
+         "befund": 52,
+         "seite_nicht_gelesen": 1
+        },
+        "angeboten": [],
+        "nicht_im_angebot": null,
+        "seiten_verwendet": 13,
+        "speicher_gelesen": {
+         "samsung-galaxy-z-fold8-ultra": [
+          256,
+          512
+         ],
+         "apple-iphone-air": [
+          256,
+          1024
+         ],
+         "samsung-galaxy-a17": [
+          128
+         ],
+         "samsung-galaxy-a37": [
+          128
+         ],
+         "samsung-galaxy-a57": [
+          256
+         ],
+         "xiaomi-17": [
+          512
+         ],
+         "xiaomi-17-ultra": [
+          512
+         ],
+         "xiaomi-17t": [
+          256
+         ],
+         "xiaomi-17t-pro": [
+          512
+         ],
+         "xiaomi-redmi-17": [
+          128
+         ],
+         "xiaomi-redmi-note-17": [
+          128
+         ],
+         "xiaomi-redmi-note-17-pro": [
+          256
+         ],
+         "fairphone-6": [
+          256
+         ]
+        },
+        "speicher_seite": {
+         "samsung-galaxy-z-fold8-ultra": {
+          "gesperrt": [],
+          "offen": [
+           256,
+           512
+          ]
+         },
+         "apple-iphone-air": {
+          "gesperrt": [],
+          "offen": [
+           256,
+           1024
+          ]
+         },
+         "samsung-galaxy-a17": {
+          "gesperrt": [],
+          "offen": [
+           128
+          ]
+         },
+         "samsung-galaxy-a37": {
+          "gesperrt": [],
+          "offen": [
+           128
+          ]
+         },
+         "samsung-galaxy-a57": {
+          "gesperrt": [],
+          "offen": [
+           256
+          ]
+         },
+         "xiaomi-17": {
+          "gesperrt": [],
+          "offen": [
+           512
+          ]
+         },
+         "xiaomi-17-ultra": {
+          "gesperrt": [],
+          "offen": [
+           512
+          ]
+         },
+         "xiaomi-17t": {
+          "gesperrt": [],
+          "offen": [
+           256
+          ]
+         },
+         "xiaomi-17t-pro": {
+          "gesperrt": [],
+          "offen": [
+           512
+          ]
+         },
+         "xiaomi-redmi-17": {
+          "gesperrt": [],
+          "offen": [
+           128
+          ]
+         },
+         "xiaomi-redmi-note-17": {
+          "gesperrt": [],
+          "offen": [
+           128
+          ]
+         },
+         "xiaomi-redmi-note-17-pro": {
+          "gesperrt": [],
+          "offen": [
+           256
+          ]
+         },
+         "fairphone-6": {
+          "gesperrt": [],
+          "offen": [
+           256
+          ]
+         }
+        }
+       },
+       {
+        "anbieter": "Vodafone",
+        "datum": "2026-12-04",
+        "alter_tage": 0,
+        "laufstatus": "gelesen",
+        "grund": null,
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [],
+        "verwendet": true,
+        "warum_nicht": null,
+        "rohsaetze": 48,
+        "luecken": {
+         "befund": 12
+        },
+        "angeboten": [],
+        "nicht_im_angebot": null,
+        "seiten_verwendet": 1,
+        "speicher_gelesen": {
+         "apple-iphone-duo": [
+          256,
+          512,
+          1024,
+          2048
+         ]
+        },
+        "speicher_seite": {
+         "apple-iphone-duo": {
+          "gesperrt": [],
+          "offen": [
+           256,
+           512,
+           1024,
+           2048
+          ]
+         }
+        }
+       },
+       {
+        "anbieter": "Vodafone",
+        "datum": "2026-12-04",
+        "alter_tage": 0,
+        "laufstatus": "gelesen",
+        "grund": null,
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.vodafone.de/privat/handys/iphone-15.html",
+         "https://www.vodafone.de/privat/handys/iphone-16-plus.html"
+        ],
+        "verwendet": true,
+        "warum_nicht": null,
+        "rohsaetze": 249,
+        "luecken": {
+         "befund": 66,
+         "seite_nicht_gelesen": 2,
+         "nicht_erfasst": 3
+        },
+        "angeboten": [],
+        "nicht_im_angebot": null,
+        "seiten_verwendet": 12,
+        "speicher_gelesen": {
+         "apple-iphone-17-pro": [
+          256
+         ],
+         "samsung-galaxy-s26": [
+          256,
+          512
+         ],
+         "apple-iphone-16": [
+          128
+         ],
+         "apple-iphone-16e": [
+          128
+         ],
+         "apple-iphone-17": [
+          256
+         ],
+         "apple-iphone-17-pro-max": [
+          512
+         ],
+         "apple-iphone-17e": [
+          256,
+          512
+         ],
+         "apple-iphone-18-pro": [
+          256,
+          512,
+          1024,
+          2048
+         ],
+         "apple-iphone-18-pro-max": [
+          256,
+          512,
+          1024,
+          2048
+         ],
+         "samsung-galaxy-s25": [
+          128
+         ],
+         "samsung-galaxy-s25-fe": [
+          128
+         ],
+         "samsung-galaxy-s26-fe": [
+          128,
+          256
+         ]
+        },
+        "speicher_seite": {
+         "apple-iphone-17-pro": {
+          "gesperrt": [],
+          "offen": [
+           256
+          ]
+         },
+         "samsung-galaxy-s26": {
+          "gesperrt": [],
+          "offen": [
+           256,
+           512
+          ]
+         },
+         "apple-iphone-16": {
+          "gesperrt": [],
+          "offen": [
+           128
+          ]
+         },
+         "apple-iphone-16e": {
+          "gesperrt": [],
+          "offen": [
+           128
+          ]
+         },
+         "apple-iphone-17": {
+          "gesperrt": [],
+          "offen": [
+           256,
+           512
+          ]
+         },
+         "apple-iphone-17-pro-max": {
+          "gesperrt": [],
+          "offen": [
+           512
+          ]
+         },
+         "apple-iphone-17e": {
+          "gesperrt": [],
+          "offen": [
+           256,
+           512
+          ]
+         },
+         "apple-iphone-18-pro": {
+          "gesperrt": [],
+          "offen": [
+           256,
+           512,
+           1024,
+           2048
+          ]
+         },
+         "apple-iphone-18-pro-max": {
+          "gesperrt": [],
+          "offen": [
+           256,
+           512,
+           1024,
+           2048
+          ]
+         },
+         "samsung-galaxy-s25": {
+          "gesperrt": [],
+          "offen": [
+           128
+          ]
+         },
+         "samsung-galaxy-s25-fe": {
+          "gesperrt": [],
+          "offen": [
+           128
+          ]
+         },
+         "samsung-galaxy-s26-fe": {
+          "gesperrt": [],
+          "offen": [
+           128,
+           256
+          ]
+         }
+        }
+       }
+      ],
+      "unlesbar": [],
+      "geplant": [
+       "Vodafone",
+       "Vodafone",
+       "Vodafone",
+       "1&1",
+       "1&1",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom"
+      ],
+      "fehlt": [],
+      "klick_rohsaetze": 874,
+      "ersetzt": 0,
+      "unvollstaendig": {
+       "nicht_ersetzt": 0,
+       "felder": {}
+      },
+      "mehrdeutig": [],
+      "ohne_gegenstueck": 874,
+      "je_anbieter": {
+       "Telekom": {
+        "saetze": 237,
+        "ersetzt": 0,
+        "unvollstaendig": 0,
+        "felder": {},
+        "ohne_gegenstueck": 237
+       },
+       "Vodafone": {
+        "saetze": 637,
+        "ersetzt": 0,
+        "unvollstaendig": 0,
+        "felder": {},
+        "ohne_gegenstueck": 637
+       }
+      },
+      "klick_vorrang": 0,
+      "beleg_bindung": {
+       "gebunden": 0,
+       "abweichend": 0,
+       "unvergleichbar": 0,
+       "mehrdeutig": 0,
+       "felder": {},
+       "beispiele": []
+      },
+      "gegenprobe": {
+       "gleich": 0,
+       "abweichend": 0,
+       "ohne_vergleich": 0,
+       "felder": {},
+       "beispiele": []
+      },
+      "gegenprobe_geraet": {
+       "gleich": 0,
+       "abweichend": 0,
+       "ohne_gegenstueck": 0,
+       "ohne_ratenzahl": 0,
+       "beispiele": []
+      },
+      "nachholen": {
+       "veraltet_vorher": [
+        "1&1",
+        "Telekom"
+       ],
+       "veraltet": [
+        "1&1",
+        "Telekom"
+       ],
+       "abrufe": 2,
+       "gewartet_s": 78.8,
+       "klicklauf": "fertig",
+       "grund": null,
+       "erneut": {
+        "1&1": {
+         "versuche": 1,
+         "gelesen": true,
+         "grund": null
+        }
+       }
+      }
+     },
+     "tarifwelt": {
+      "status": "nicht_nachgeholt",
+      "grund": "Nachhollauf: Händler werden am selben Tag nicht zweimal gemessen"
+     },
+     "nicht_mehr_im_angebot": {},
+     "kollisionen": 0,
+     "auto_neu": 0,
+     "auto_eintraege": 22,
+     "sim_only_referenzen": 47,
+     "nur": [
+      "1&1"
+     ],
+     "nachholen": [
+      "1&1"
+     ],
+     "tarife_im_bestand": 66,
+     "sekunden": 93.6,
+     "abdeckung_alarme": []
+    }
    }
   ]
  },
@@ -2997,7 +4422,7 @@
      "art": "uebersichtsseite",
      "quelle": "https://mobile.1und1.de/smartphones",
      "gleiche_quelle_wie_sammler": true,
-     "gezaehlt_um": "2026-12-04T13:52:00+00:00"
+     "gezaehlt_um": "2026-12-04T18:25:10+00:00"
     },
     "ist": {
      "buendel": 0,
@@ -3008,7 +4433,7 @@
      "laufzeiten": 0,
      "kombinationen": 0
     },
-    "ausfall": null,
+    "ausfall": "1&1: Übersicht heute gestört",
     "ebenen": {
      "modelle": {
       "soll": null,
@@ -3297,7 +4722,7 @@
    "anbieter": [
     "1&1"
    ],
-   "gezaehlt_um": "2026-12-04T13:52:01+00:00"
+   "gezaehlt_um": "2026-12-04T18:25:10+00:00"
   }
  }
 }
