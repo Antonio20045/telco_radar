@@ -3,8 +3,11 @@
 Die Bilder liegen nicht im Repo, nur ihre Quellen (``telco_radar.bild_quellen``).
 Gesucht wird jeder Dateiname aus einer Quellenliste, den eine Seite unter ``site/``
 nennt; fehlt die Datei unter ``site/``, wird sie geholt und wie in der Pipeline
-heruntergerechnet. Ergebnis steht in ``site/bilder-bilanz.json``. Exit 1, wenn
-gebrauchte Bilder fehlen und kein einziges zu holen war (Netz weg), sonst 0.
+heruntergerechnet. Was scheitert, kommt danach einmal langsam nacheinander dran
+(am 04.12.2026 lieferte mobile.1und1.de dem Render-Bau 23 Bilder nicht, die von
+anderswo kamen; gleiche Kennung, keine Tarnung, CLAUDE.md Regel 4). Ergebnis
+steht in ``site/bilder-bilanz.json``. Exit 1, wenn gebrauchte Bilder fehlen und kein
+einziges zu holen war (Netz weg), sonst 0.
 
 Render ruft es über ``scripts/render_bau.py`` gleich nach dem Seitenbau.
 """
@@ -15,6 +18,7 @@ import argparse
 import json
 import re
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -28,6 +32,7 @@ ZIELE = (
     ("data/state/ki_videos", "images/ki-videos"),
 )
 GLEICHZEITIG = 12
+NACHVERSUCH_PAUSE_S = 1.0
 _NAME = re.compile(rb"[A-Za-z0-9_.-]+\.jpg")
 _TEXTE = ("*.html", "*.json", "*.js")
 
@@ -85,7 +90,12 @@ def hole_alle(liste: list[tuple[Path, dict]]) -> dict:
             return None
 
         with ThreadPoolExecutor(max_workers=GLEICHZEITIG) as pool:
-            fehlend = [f for f in pool.map(eins, liste) if f]
+            ergebnisse = list(pool.map(eins, liste))
+        for nr, fehler in enumerate(ergebnisse):
+            if fehler:
+                time.sleep(NACHVERSUCH_PAUSE_S)
+                ergebnisse[nr] = eins(liste[nr])
+        fehlend = [f for f in ergebnisse if f]
     return {
         "gebraucht": len(liste),
         "geholt": len(liste) - len(fehlend),

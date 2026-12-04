@@ -82,7 +82,7 @@
       <a class="fenster fenster--meldung" href="{{ prefix }}meldungen.html">
         <span class="fenster-kopf"><span class="fenster-art">Meldung der Woche</span></span>
         <span class="fenster-koerper">
-          {% if h.image %}<span class="fenster-bild"><img src="{{ prefix }}images/{{ h.image }}" alt=""
+          {% if h.image %}<span class="fenster-bild" data-bild-ersatz=""><img src="{{ prefix }}images/{{ h.image }}" alt=""
             {% if h.image_w %}width="{{ h.image_w }}" height="{{ h.image_h }}"{% endif %} loading="eager" decoding="async"></span>{% endif %}
           <span class="fenster-titel szl">{{ h.schlagzeile }}</span>
         </span>

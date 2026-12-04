@@ -19,7 +19,7 @@
 
 {% macro detail(h) %}
 <div class="mw-detail" hidden>
-  {% if h.image %}<figure class="lp-bild"><img src="{{ prefix }}images/{{ h.image }}" alt=""
+  {% if h.image %}<figure class="lp-bild" data-bild-ersatz=""><img src="{{ prefix }}images/{{ h.image }}" alt=""
     {% if h.image_w %}width="{{ h.image_w }}" height="{{ h.image_h }}"{% endif %} loading="lazy" decoding="async"></figure>{% endif %}
   <p class="lp-kicker">{{ h.ressort_label }}{% if h.region %} · {{ h.region }}{% endif %}</p>
   <h2 class="lp-titel">{{ h.schlagzeile }}</h2>
@@ -47,7 +47,7 @@
 <article class="mg mg--{{ art }} meldung{% if not (bild and h.image) %} mg--ohne-bild{% endif %} {{ klasse }}" id="{{ meldung_id(h) }}"
          data-ressort="{{ h.ressort }}" data-region="{{ h.region }}" data-auftritt>
   <a class="mw-link mg-link" href="{{ h.url }}" target="_blank" rel="noopener" data-panel>
-    {% if bild and h.image %}<span class="mg-bild"><img src="{{ prefix }}images/{{ h.image }}" alt=""
+    {% if bild and h.image %}<span class="mg-bild" data-bild-ersatz="mg--ohne-bild"><img src="{{ prefix }}images/{{ h.image }}" alt=""
       {% if h.image_w %}width="{{ h.image_w }}" height="{{ h.image_h }}"{% endif %}
       loading="{{ 'eager' if art == 'aufmacher' else 'lazy' }}" decoding="async"></span>{% endif %}
     <span class="mg-text">
@@ -123,7 +123,7 @@
     <div class="mg-sp-tafel" data-thema="{{ s.key }}"{% if not loop.first %} hidden{% endif %}>
       <div class="mg-sp-kopf">
         <h2 class="mg-sp-titel">{{ s.label }}</h2>
-        {% if s.bild %}<figure class="mg-sp-bild"><img src="{{ prefix }}images/{{ s.bild.image }}" alt=""
+        {% if s.bild %}<figure class="mg-sp-bild" data-bild-ersatz=""><img src="{{ prefix }}images/{{ s.bild.image }}" alt=""
           {% if s.bild.image_w %}width="{{ s.bild.image_w }}" height="{{ s.bild.image_h }}"{% endif %} loading="lazy" decoding="async"></figure>{% endif %}
       </div>
       <ol class="mg-sp-liste">

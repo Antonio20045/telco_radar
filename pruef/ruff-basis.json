@@ -473,8 +473,7 @@
   "UP045": 1
  },
  "src/telco_radar/report/geraete_export.py": {
-  "D103": 1,
-  "F401": 1
+  "D103": 1
  },
  "src/telco_radar/report/geraete_pruefung.py": {
   "B905": 1
@@ -496,8 +495,7 @@
  },
  "src/telco_radar/report/geraete_tco_karten.py": {
   "C901": 1,
-  "E741": 2,
-  "UP045": 22
+  "E741": 2
  },
  "src/telco_radar/report/geraete_vergleich.py": {
   "UP045": 6
@@ -560,13 +558,10 @@
   "UP045": 8
  },
  "src/telco_radar/tarif_model.py": {
-  "D102": 3,
-  "I001": 1,
-  "UP045": 17
+  "D102": 3
  },
  "src/telco_radar/tco_model.py": {
-  "D102": 2,
-  "UP045": 28
+  "D102": 2
  },
  "src/telco_radar/uebersetzung/__init__.py": {
   "I001": 1

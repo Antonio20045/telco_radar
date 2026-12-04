@@ -92,7 +92,8 @@
    sie fuellen kann. Der Aufmacher (579 px) verlangt dafuer
    promo.LEAD_MIND_BREITE, jede kleine Karte (277 px) die Mindestbreite des
    Bildholers - beides mit Reserve ueber dem, was Kriterium 6 verbietet. #}
-<span class="pk-bild{% if k.bild_panorama %} pk-bild--banner{% endif %}"><img src="{{ k.bild }}" alt=""
+{# Laedt das Bild nicht, baut app.js aus data-ersatz-* die Schriftkachel. #}
+<span class="pk-bild{% if k.bild_panorama %} pk-bild--banner{% endif %}" data-bild-ersatz="" data-ersatz-typo="{{ k.kachel }}"{% if k.mechanic and k.mechanic != k.kachel %} data-ersatz-mechanik="{{ k.mechanic }}"{% endif %}{% if not gross %} data-ersatz-klein{% endif %}><img src="{{ k.bild }}" alt=""
   {% if k.bild_w %}width="{{ k.bild_w }}" height="{{ k.bild_h }}"{% endif %}
   loading="lazy">
 </span>
@@ -102,7 +103,7 @@
    zeigt. Ohne diese Zeile behauptet die Kachel mehr, als belegt ist.
    Steht ausserhalb der Bildflaeche: in ihr wuerde sie das Motiv
    beschneiden, seit die Flaeche fest ist. #}
-<span class="pk-bildquelle">Motiv der Aktionsseite</span>
+<span class="pk-bildquelle" data-nur-mit-bild>Motiv der Aktionsseite</span>
 {%- endif %}
 {%- else %}
 <span class="pk-bild pk-bild--typo{% if not gross %} pk-bild--typo-klein{% endif %}">
@@ -121,7 +122,7 @@
   <a class="pk-flaeche" href="{{ k.offer.url }}" target="_blank" rel="noopener">
     {%- set foto = foto_waehlen(k) | trim %}
     {{ motiv(k, gross, foto) }}
-    {% if k.bild or foto %}<span class="pk-zahl">{{ k.kachel }}</span>{% endif %}
+    {% if k.bild or foto %}<span class="pk-zahl"{% if not foto %} data-nur-mit-bild{% endif %}>{{ k.kachel }}</span>{% endif %}
     <span class="pk-titel szl">{{ k.offer.headline }}</span>
     {% if gross and k.offer.description %}<span class="pk-text">{{ k.offer.description }}</span>{% endif %}
   </a>
@@ -170,7 +171,7 @@
       <div class="pw-wand" aria-hidden="true">
         {% for r in range(4) %}{% set reihe = motive[r::4] %}
         <div class="pw-reihe" style="--d:{{ 70 + r * 9 }}s;--r:{{ 'reverse' if r % 2 else 'normal' }}"><div class="pw-band">
-          {% for _ in range(2) %}{% for src in reihe %}<img src="{{ src }}" alt="" decoding="async">{% endfor %}{% endfor %}
+          {% for _ in range(2) %}{% for src in reihe %}<img src="{{ src }}" alt="" decoding="async" data-bild-ersatz="">{% endfor %}{% endfor %}
         </div></div>
         {% endfor %}
       </div>
