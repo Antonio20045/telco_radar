@@ -53,6 +53,7 @@ ANTWORT_KLEIN = 600  # max_tokens für Gruppenwahl
 ANTWORT_MITTEL = 1200  # max_tokens für Auslesen
 ANTWORT_LINKS = 2500  # max_tokens für die Linkauswahl
 AKTION = re.compile(r"ändern|entfernen|wechseln|bearbeiten|auswählen|anpassen", re.I)
+INFO = re.compile(r"informationsblatt|details|mehr erfahren|\binfo\b|pdf|hinweis", re.I)
 OEFFNEN = re.compile(r"ändern|wechseln|auswählen|anpassen", re.I)
 
 SCHEMA = {
@@ -144,6 +145,7 @@ class Besuch:
         except OSError:
             self.robots = None
         self.zuletzt = 0.0
+        self.zuletzt_geklickt: str | None = None
 
     def oeffne(self, url: str) -> bool:
         if self.robots is not None and not self.robots.can_fetch(KENNUNG, url):
@@ -178,7 +180,10 @@ class Besuch:
                 for e in element["_folge"]
             )
             self.schliesse_dialog()
+            self.zuletzt_geklickt = element.get("text")
             return ok
+        element = self.an_stelle(element)
+        self.zuletzt_geklickt = element.get("text")
         ort = self.seite.locator(element["pfad"]).first
         try:
             if ort.count() == 0 and element.get("text"):
@@ -189,6 +194,21 @@ class Besuch:
             return False
         self.ruhe()
         return True
+
+    def an_stelle(self, element: dict) -> dict:
+        """Dieselbe Stelle in derselben Gruppe, frisch gelesen: Texte können sich
+        ändern (etwa Raten nach einem Speicherwechsel), die Position nicht."""
+        if "_gruppe" not in element:
+            return element
+        inv = lies_inventar(self.seite)
+        for g in inv.gruppen:
+            if g.pfad != element["_gruppe"]:
+                continue
+            glieder = [inv.elemente[i] for i in g.elemente]
+            glieder = [e for e in glieder if e["sichtbar"] and not e["deaktiviert"]]
+            if element["_stelle"] < len(glieder):
+                return glieder[element["_stelle"]]
+        return element
 
     def schliesse_dialog(self) -> None:
         """Ein noch offener Dialog (role=dialog, aria-modal) wird mit Escape zu."""
@@ -258,7 +278,12 @@ def gruppen_von(besuch: Besuch) -> tuple[list[dict], list[dict]]:
     gruppen = []
     for g in inv.gruppen:
         glieder = [inv.elemente[i] for i in g.elemente]
-        glieder = [e for e in glieder if e["sichtbar"] and not e["deaktiviert"]]
+        glieder = [
+            {**e, "_gruppe": g.pfad, "_stelle": i}
+            for i, e in enumerate(
+                e for e in glieder if e["sichtbar"] and not e["deaktiviert"]
+            )
+        ]
         if 2 <= len(glieder) <= 30:
             texte = [
                 (e["text"] or e["aria"].get("aria-label", ""))[:60] for e in glieder
@@ -325,9 +350,7 @@ def erkenne(besuch: Besuch, ki: Ki) -> dict[str, list[dict]]:
         nr = antwort.get(art)
         if isinstance(nr, int) and nr in nach_nr:
             wahl[art] = nach_nr[nr]
-    aktionen = {
-        a: v for a, v in wahl.items() if all(AKTION.search(e["text"] or "") for e in v)
-    }
+    aktionen = {a: v for a, v in wahl.items() if len(echte_optionen(v)) < 2}
     for art in aktionen:
         del wahl[art]
     if "tarif" not in wahl:
@@ -337,6 +360,20 @@ def erkenne(besuch: Besuch, ki: Ki) -> dict[str, list[dict]]:
                 for v in aktionen.values()
                 for e in v
                 if OEFFNEN.search(e["text"] or "")
+            ),
+            None,
+        )
+        if knopf is not None:
+            wahl["tarif"] = tarif_im_dialog(besuch, ki, knopf)
+            if not wahl["tarif"]:
+                del wahl["tarif"]
+    if "tarif" not in wahl:
+        knopf = next(
+            (
+                e
+                for e in knoepfe
+                if re.search("tarif", e["text"] or "", re.I)
+                and OEFFNEN.search(e["text"] or "")
             ),
             None,
         )
@@ -355,6 +392,15 @@ def erkenne(besuch: Besuch, ki: Ki) -> dict[str, list[dict]]:
         + f" (von {len(gruppen)} Gruppen)"
     )
     return wahl
+
+
+def echte_optionen(glieder: list[dict]) -> list[dict]:
+    """Glieder, die eine Wahl sind: keine Aktionsknöpfe, keine Info-Links."""
+    return [
+        e
+        for e in glieder
+        if not AKTION.search(e["text"] or "") and not INFO.search(e["text"] or "")
+    ]
 
 
 def tarif_im_dialog(besuch: Besuch, ki: Ki, oeffner: dict) -> list[dict]:
@@ -482,13 +528,15 @@ def geraet(besuch: Besuch, ki: Ki, url: str, aus: Path, grenze: int) -> dict:
     alle = list(itertools.product(*[[(a, e) for e in v] for a, v in achsen]))
     ergebnis["soll"] = len(alle) if achsen else 1
     ergebnis["gruppen"] = {a: [e["text"] for e in v] for a, v in achsen}
-    for nr, kombi in enumerate(alle[:grenze] if achsen else [()]):
+    for nr, kombi in enumerate(
+        alle[:: max(1, len(alle) // grenze)][:grenze] if achsen else [()]
+    ):
         if nr and not besuch.oeffne(url):
             break
         gewaehlt, ok = {}, True
         for art, element in kombi:
             ok = besuch.klicke(element) and ok
-            gewaehlt[art] = element["text"]
+            gewaehlt[art] = besuch.zuletzt_geklickt
         text = besuch.preistext()
         bild = aus / f"{hashlib.md5((url + str(nr)).encode()).hexdigest()[:10]}.png"
         besuch.seite.screenshot(path=str(bild), full_page=False)
