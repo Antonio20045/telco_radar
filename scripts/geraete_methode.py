@@ -417,7 +417,9 @@ def steht_da(wert: object, text: str) -> bool:
     return any(re.search(rf"(?<![\d,.]){re.escape(f)}(?![\d])", text) for f in formen)
 
 
-def geraet(b: Browser, ki: Ki, url: str, aus: Path, grenze: int, tag: int) -> dict:
+def geraet(
+    b: Browser, ki: Ki, url: str, aus: Path, grenze: int, tag: int, ende: float
+) -> dict:
     print(f"Gerät: {url}")
     if not b.oeffne(url):
         return {"url": url, "soll": 0, "kombinationen": [], "fehler": "nicht geladen"}
@@ -434,6 +436,9 @@ def geraet(b: Browser, ki: Ki, url: str, aus: Path, grenze: int, tag: int) -> di
     zufall = random.Random(f"{tag}{url}")
     auswahl = sorted(zufall.sample(range(len(alle)), min(grenze, len(alle))))
     for nr, kombi in enumerate(alle[i] for i in auswahl):
+        if time.time() > ende:
+            print("  Zeit für diesen Anbieter um")
+            break
         if nr and not b.oeffne(url):
             break
         reihe = sorted(kombi, key=lambda o: -len(o["weg"]))
@@ -489,7 +494,12 @@ def ein_anbieter(pw, ki: Ki, name: str, start: str, args, aus: Path) -> dict:
         alle = entdecke(b, ki, start)
         b.seite.screenshot(path=str(aus / "start.png"))
         urls = waehle_geraete(alle, args.geraete, tag)
-        ergebnisse = [geraet(b, ki, u, aus, args.kombis, tag) for u in urls]
+        ende = time.time() + args.minuten * 60
+        ergebnisse = [
+            geraet(b, ki, u, aus, args.kombis, tag, ende)
+            for u in urls
+            if time.time() < ende
+        ]
     finally:
         b.browser.close()
     return {
@@ -517,6 +527,7 @@ def main() -> int:
     ap.add_argument(
         "--ziel", help="Ordner für die Ergebnisdaten (eine Datei je Anbieter)"
     )
+    ap.add_argument("--minuten", type=float, default=30, help="Zeit je Anbieter")
     ap.add_argument("--sichtbar", action="store_true")
     args = ap.parse_args()
     if args.anbieter:
