@@ -68,6 +68,7 @@ SCHEMA = {
     "tarif_aktionspreis_eur": "Aktionspreis der ersten Monate oder null",
     "tarif_aktionsmonate": "wie viele Monate der Aktionspreis gilt, oder null",
     "anschlusspreis_eur": "einmaliger Anschluss-/Bereitstellungspreis oder null",
+    "rueckgabe_rabatt_eur": "Rabatt nur bei Rückgabe eines Altgeräts, falls sichtbar, sonst null",
     "schlussrate_eur": "letzte (Ballon-)Rate des Geräts oder null",
     "monatlich_gesamt_eur": "angezeigte Monatssumme Gerät plus Tarif oder null",
 }
@@ -252,7 +253,9 @@ def entdecke(besuch: Besuch, ki: Ki, start: str, anzahl: int) -> list[str]:
             eindeutig[href.split("#")[0]] = text.replace("\n", " ")
     pfade: dict[str, str] = {}
     for u in eindeutig:
-        pfade.setdefault(urlsplit(u).path, u)
+        teile = urlsplit(u)
+        # ohne Abfrageteil: keine vorgewählten Tarife oder Rückgabe-Rabatte
+        pfade.setdefault(teile.path, f"{teile.scheme}://{teile.netloc}{teile.path}")
     texte = {urlsplit(u).path: t for u, t in eindeutig.items()}
     liste = "\n".join(f"{p} | {texte.get(p, '')[:40]}" for p in list(pfade)[:300])
     antwort = ki.frage(
@@ -437,7 +440,8 @@ def lies_aus(ki: Ki, text: str, gewaehlt: dict) -> dict:
         "Lies aus dem Seitentext eines Handyshops das Angebot, das gerade gewählt "
         "ist. Antworte nur mit JSON mit genau diesen Feldern: "
         + json.dumps(SCHEMA, ensure_ascii=False)
-        + ". Beträge als Zahl mit Punkt. Erfinde nichts: was nicht im Text steht, "
+        + ". Beträge als Zahl mit Punkt. Preise immer OHNE Rückgabe-/Trade-in-Rabatt; "
+        "einen solchen Rabatt nur in rueckgabe_rabatt_eur nennen. Erfinde nichts: was nicht im Text steht, "
         "ist null.",
         f"Gewählt: {json.dumps(gewaehlt, ensure_ascii=False)}\n\nSeitentext:\n{text}",
         max_tokens=ANTWORT_MITTEL,
