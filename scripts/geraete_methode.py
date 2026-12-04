@@ -73,11 +73,9 @@ class Ki:
     """Ein Modell, Zwischenspeicher je Frage, Taktung, Messung jedes Aufrufs."""
 
     def __init__(self, modell: str | None, ablage: Path, rpm: float) -> None:
-        if modell:
-            self.modell = modell
-        else:
-            s = load_config(Path(".")).settings
-            self.modell, _ = llm_frei.einrichten(s, llm.set_model_chain, s["model"])
+        s = load_config(Path(".")).settings
+        kette, _ = llm_frei.einrichten(s, llm.set_model_chain, s["model"])
+        self.modell = modell or kette
         self.ablage, self.rpm, self.zuletzt, self.messung = ablage, rpm, 0.0, []
         self.cache: dict = json.loads(ablage.read_text()) if ablage.exists() else {}
 

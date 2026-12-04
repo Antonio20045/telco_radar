@@ -55,14 +55,16 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           LLM_HTTP_TIMEOUT: "900"
-          LLM_CALL_BUDGET: "2400"
+          LLM_CALL_BUDGET: "600"
           NUR: ${{ github.event.inputs.nur }}
         run: |
           MODELL=""
+          [ -n "$MISTRAL_API_KEY" ] && MODELL="--modell mistral:mistral-medium-latest"
           case "$LLM_API_KEY" in nvapi-*)
             export LLM_API_BASE=https://integrate.api.nvidia.com/v1
             MODELL="--modell moonshotai/kimi-k3.1-pro";;
           esac
+          echo "KI: ${MODELL:-freie Kette}"
           set +e
           timeout 17400 python scripts/geraete_methode.py \
             --anbieter config/geraete_methode.yaml ${NUR:+--nur $NUR} \
