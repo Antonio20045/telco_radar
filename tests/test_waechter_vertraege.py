@@ -47,21 +47,12 @@ jobs:
             data/state/geraete_tco.json data/state/geraete_tco_historie.jsonl
       - name: Render site
         if: steps.heute.outputs.fertig != 'true'
+        id: render
         run: python -m render
-      - name: Commit site
-        id: commit_site
-        if: steps.heute.outputs.fertig != 'true'
-        run: |
-          git push || {
-            git reset --hard origin/main
-            python -m render || exit 1
-            git push || echo "Seite konnte nicht gepusht werden"
-          }
-          echo "fertig"
       - name: Trigger Render deploy
         if: >-
           steps.heute.outputs.fertig != 'true' &&
-          steps.commit_site.outcome == 'success'
+          steps.render.outputs.gerendert == 'true'
         run: bash scripts/render_deploy.sh geraete.html
       - name: Buendelabdeckung pruefen
         if: always() && steps.heute.outputs.fertig != 'true'
@@ -284,7 +275,7 @@ def test_fehlende_zustandsdatei_im_commit_ist_rot(projekt):
     ]
 
 
-@pytest.mark.parametrize("schritt", ["Commit state", "Render site", "Commit site"])
+@pytest.mark.parametrize("schritt", ["Commit state", "Render site"])
 def test_seitenbau_mit_continue_on_error_ist_rot(projekt, schritt):
     _ersetze(
         projekt,
@@ -358,8 +349,8 @@ def test_doppelter_schrittname_ist_nicht_pruefbar_und_rot(projekt):
     [
         (
             wv.GERAETE,
-            "steps.commit_site.outcome == 'success'",
-            "steps.commit_site.outcome != 'skipped'",
+            "steps.render.outputs.gerendert == 'true'",
+            "steps.render.outcome != 'skipped'",
             "der Render-Hook läuft auch ohne gebaute Seite",
         ),
         (wv.GERAETE, "render_deploy.sh geraete.html", "render_deploy.sh", "live"),
@@ -387,19 +378,19 @@ def test_render_hook_mit_continue_on_error_ist_rot(projekt):
 
 
 @pytest.mark.parametrize(
-    ("alt", "neu", "meldung"),
-    [
-        ("git reset --hard origin/main", "git fetch", "der Wiederholungsweg ist weg"),
-        ("|| exit 1", "|| exit 0", "verschluckt einen Renderfehler"),
-        ("Seite konnte nicht gepusht werden", "x", "meldet sich nicht"),
-        ('echo "fertig"', "exit 1", "endet nicht grün"),
-    ],
+    "zeile", ["git add data/ site/", "git add site", "git add -f site/x"]
 )
-def test_commit_site_ohne_lauten_abbruch_ist_rot(projekt, alt, neu, meldung):
-    _ersetze(projekt, wv.GERAETE, alt, neu)
-    meldungen = wv.pruefe(projekt)
-    assert meldungen and all("Commit site" in m for m in meldungen), meldungen
-    assert any(meldung in m for m in meldungen), meldungen
+def test_workflow_der_site_committet_ist_rot(projekt, zeile):
+    """Seit 04.12.2026 baut Render die Seite; ein Commit von site/ ist rot."""
+    _schreibe(projekt, ".github/workflows/x.yml", f"jobs:\n  x:\n    run: {zeile}\n")
+    assert wv.pruefe(projekt) == [
+        ".github/workflows/x.yml:3: committet site/ (Render baut die Seite)"
+    ]
+
+
+def test_ein_pfad_der_site_nur_enthaelt_bleibt_gruen(projekt):
+    _schreibe(projekt, ".github/workflows/x.yml", "run: git add data/state/site_a\n")
+    assert wv.pruefe(projekt) == []
 
 
 @pytest.mark.parametrize(
@@ -485,11 +476,11 @@ def test_schritt_ohne_heute_bedingung_ist_rot(projekt):
 
 
 def test_fehlender_workflow_ist_rot(projekt):
-    """Ohne geraete.yml bleiben Radar-Frist und Belegregel (nur Python) grün."""
+    """Ohne geraete.yml bleiben Radar-Frist, Belegregel und site-Regel grün."""
     (projekt / wv.GERAETE).unlink()
     meldungen = wv.pruefe(projekt)
     assert meldungen and all("nicht prüfbar" in m for m in meldungen)
-    assert len(meldungen) == len(wv.REGELN) - 2
+    assert len(meldungen) == len(wv.REGELN) - 3
 
 
 def test_fehlende_ordner_claude_md_ist_rot(projekt):

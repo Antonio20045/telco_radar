@@ -224,13 +224,14 @@ jobs:
           path: pipeline.log
           if-no-files-found: warn
 
-      - name: Commit state, report and site
+      - name: Commit state and report
         id: commit
         if: ${{ !cancelled() && (success() || steps.pipeline.outputs.render_ausfall == 'true') && github.event.inputs.sources_only != 'true' && github.event.inputs.inspect_sources == '' }}
         run: |
           git config user.name "telco-radar-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/ site/
+          # Ohne site/: Render baut die Seite beim Deploy selbst (04.12.2026).
+          git add data/
           python scripts/waechter_leck.py
           if git diff --staged --quiet; then
             echo "No changes to commit"

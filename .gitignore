@@ -49,6 +49,11 @@ site/static/geraete/
 site/bilder-bilanz.json
 src/telco_radar/report/templates/static/geraete/
 abnahme/
+
+# Seit 04.12.2026 baut Render die Seite beim Deploy selbst aus data/ und Code
+# (scripts/render_bau.py). site/ ist Ausgabe, kein Quelltext: im Repo wuchs sie
+# je Lauf um 25-30 MB Geschichte. Actions bauen sie weiter, aber nur zur Probe.
+site/
 docs/archiv/**/*.png
 docs/archiv/**/*.jpg
 docs/entwuerfe/**/*.png

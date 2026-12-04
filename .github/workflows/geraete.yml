@@ -343,50 +343,11 @@ jobs:
           PYTHONPATH: src
         run: python -m telco_radar.report.bauen --root .
 
-      - name: Commit site
-        id: commit_site
-        if: ${{ !cancelled() && steps.heute.outputs.fertig != 'true' && steps.render.outputs.gerendert == 'true' }}
-        env:
-          PYTHONPATH: src
-        run: |
-          git config user.name "telco-radar-bot"
-          git config user.email "actions@users.noreply.github.com"
-          neu_bauen() {
-            out=$(mktemp)
-            GITHUB_OUTPUT="$out" python -m telco_radar.report.bauen --root . || true
-            grep -qx 'gerendert=true' "$out"
-          }
-          git add site
-          python scripts/waechter_leck.py
-          if git diff --cached --quiet; then
-            echo "Keine Aenderung an der Seite."
-            exit 0
-          fi
-          git commit -m "geraeteradar: Seite neu gebaut $(date -u +%Y-%m-%d)"
-          BRANCH="${GITHUB_REF_NAME}"
-          # Bei einem Rebase-Konflikt auf generiertem HTML wird NICHT
-          # zusammengefuehrt, sondern neu gebaut: `site/` ist Ausgabe, kein
-          # Quelltext, und "ours"/"theirs" waere hier eine halbe Seite aus
-          # zwei Laeufen. Der Rebase wird abgebrochen und der Versuch mit dem
-          # frischen Stand wiederholt.
-          for i in 1 2 3; do
-            if git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
-              exit 0
-            fi
-            git rebase --abort || true
-            git reset --hard "origin/$BRANCH"
-            neu_bauen || { echo "Neuaufbau nach dem Zuruecksetzen gescheitert"; exit 1; }
-            git add site
-            python scripts/waechter_leck.py
-            git diff --cached --quiet && exit 0
-            git commit -m "geraeteradar: Seite neu gebaut $(date -u +%Y-%m-%d)"
-            echo "Push fehlgeschlagen, Versuch $i - Seite neu gebaut"
-            sleep $((2 ** i))
-          done
-          echo "Seite konnte nicht gepusht werden; der Bestand ist oben gesichert."
-
+      # Seit 04.12.2026 liegt `site/` nicht im Repo: Render baut die Seite beim
+      # Deploy selbst (scripts/render_bau.py). Der Bau oben ist die Probe, gegen
+      # die render_deploy.sh den Live-Stand Byte fuer Byte vergleicht.
       - name: Trigger Render deploy
-        if: ${{ !cancelled() && steps.heute.outputs.fertig != 'true' && steps.commit_site.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.heute.outputs.fertig != 'true' && steps.render.outputs.gerendert == 'true' }}
         env:
           HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
         run: scripts/render_deploy.sh geraete.html

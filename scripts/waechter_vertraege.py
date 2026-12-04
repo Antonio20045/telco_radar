@@ -58,7 +58,9 @@ ZUSTANDSDATEIEN = (
     "geraete_tco.json",
     "geraete_tco_historie.jsonl",
 )
-OHNE_FEHLERSCHLUCKEN = ("Commit state", "Render site", "Commit site")
+OHNE_FEHLERSCHLUCKEN = ("Commit state", "Render site")
+WORKFLOWS = ".github/workflows"
+_SITE_ADD = re.compile(r"git add\b[^\n]*?(?<![\w./-])site(?:/|\s|$)")
 MINDEST_TERMINE = 3
 HEUTE_GEMESSEN = "Heute schon gemessen?"
 HEUTE_BEDINGUNG = "steps.heute.outputs.fertig != 'true'"
@@ -290,7 +292,7 @@ def render_hook_prueft_live(wurzel: Path) -> list[str]:
     pruefungen = [
         (not _schluckt(hook), "der Render-Hook schluckt Fehler"),
         (
-            "steps.commit_site.outcome == 'success'" in hook.get("if", ""),
+            "steps.render.outputs.gerendert == 'true'" in hook.get("if", ""),
             "der Render-Hook läuft auch ohne gebaute Seite",
         ),
         (
@@ -307,22 +309,14 @@ def render_hook_prueft_live(wurzel: Path) -> list[str]:
     return [f"{GERAETE}: {text}" for gilt, text in pruefungen if not gilt]
 
 
-def commit_site_bricht_laut_ab(wurzel: Path) -> list[str]:
-    rumpf = _schritt(wurzel, "Commit site")["run"]
-    pruefungen = [
-        ("reset --hard" in rumpf, "der Wiederholungsweg ist weg"),
-        ("|| exit 0" not in rumpf, "der Neuaufbau verschluckt einen Renderfehler"),
-        ("exit 1" in rumpf, "der Neuaufbau bricht nicht laut ab"),
-        (
-            "Seite konnte nicht gepusht werden" in rumpf,
-            "das verlorene Push-Rennen meldet sich nicht",
-        ),
-        (
-            rumpf.rstrip().splitlines()[-1].strip().startswith("echo "),
-            "das verlorene Push-Rennen endet nicht grün",
-        ),
+def site_bleibt_aus_dem_repo(wurzel: Path) -> list[str]:
+    """Kein Workflow committet ``site/``: Render baut die Seite selbst (04.12.2026)."""
+    return [
+        f"{datei.relative_to(wurzel)}:{nr}: committet site/ (Render baut die Seite)"
+        for datei in sorted((wurzel / WORKFLOWS).glob("*.yml"))
+        for nr, zeile in enumerate(datei.read_text(encoding="utf-8").splitlines(), 1)
+        if _SITE_ADD.search(zeile)
     ]
-    return [f"{GERAETE}: Commit site: {text}" for gilt, text in pruefungen if not gilt]
 
 
 def frist_ist_eine(wurzel: Path) -> list[str]:
@@ -392,7 +386,7 @@ REGELN: tuple[Callable[[Path], list[str]], ...] = (
     nachtlauf_committet_zustand,
     seitenbau_schluckt_nichts,
     render_hook_prueft_live,
-    commit_site_bricht_laut_ab,
+    site_bleibt_aus_dem_repo,
     frist_ist_eine,
     buendelwaechter_zuletzt,
     ein_crawl_je_tag,

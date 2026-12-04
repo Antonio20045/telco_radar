@@ -44,35 +44,9 @@ jobs:
         env:
           PYTHONPATH: src
         run: python -m telco_radar.report.bauen --root .
-      - name: Commit generated website
-        env:
-          PYTHONPATH: src
-        run: |
-          git config user.name "telco-radar-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add site
-          python scripts/waechter_leck.py
-          if git diff --cached --quiet; then
-            echo "No site changes."
-            exit 0
-          fi
-          git commit -m "site: rebuild from updated presentation code"
-          for retry in 1 2 3; do
-            if git pull --rebase origin main && git push origin HEAD:main; then
-              exit 0
-            fi
-            if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
-              git rebase --abort
-            fi
-            git fetch origin main
-            git reset --hard origin/main
-            PYTHONPATH=src python -m telco_radar.report.bauen --root .
-            git add site
-            python scripts/waechter_leck.py
-            if git diff --cached --quiet; then exit 0; fi
-            git commit -m "site: rebuild from updated presentation code"
-          done
-          exit 1
+      # Seit 04.12.2026 liegt `site/` nicht im Repo: Render baut die Seite beim
+      # Deploy selbst (scripts/render_bau.py). Der Bau oben ist die Probe, gegen
+      # die render_deploy.sh den Live-Stand Byte fuer Byte vergleicht.
       - name: Deploy and confirm live HTML
         env:
           HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
