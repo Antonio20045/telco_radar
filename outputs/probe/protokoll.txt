@@ -1,0 +1,339 @@
+LLM call failed (attempt 1, busy after 0.5s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 1s (2399s budget left)
+Model google:gemini-3.5-flash-lite did not answer (daily token quota exhausted: [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For m)
+Falling back to google:gemini-3.1-flash-lite
+Model google:gemini-3.1-flash-lite did not answer (daily token quota exhausted: [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For m)
+Falling back to google:gemma-4-31b-it
+LLM call failed (attempt 1, busy after 38.6s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 1s (2361s budget left)
+LLM call failed (attempt 2, busy after 36.5s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 2s (2324s budget left)
+LLM call failed (attempt 1, busy after 37.0s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 1s (2363s budget left)
+LLM call failed (attempt 2, busy after 69.2s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 2s (2293s budget left)
+LLM call failed (attempt 3, busy after 17.6s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 3s (2273s budget left)
+LLM call failed (attempt 1, busy after 1.0s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 1s (2399s budget left)
+LLM call failed (attempt 2, busy after 5.3s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 2s (2393s budget left)
+LLM call failed (attempt 3, busy after 0.6s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 3s (2390s budget left)
+LLM call failed (attempt 1, busy after 55.3s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 1s (2345s budget left)
+LLM call failed (attempt 1, busy after 0.6s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 1s (2399s budget left)
+LLM call failed (attempt 2, busy after 0.5s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 2s (2398s budget left)
+LLM call failed (attempt 3, busy after 24.8s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 3s (2371s budget left)
+LLM call failed (attempt 4, busy after 32.0s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 5s (2336s budget left)
+LLM call failed (attempt 1, busy after 0.2s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 1s (2400s budget left)
+LLM call failed (attempt 2, busy after 0.2s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 2s (2399s budget left)
+LLM call failed (attempt 3, busy after 0.3s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 3s (2396s budget left)
+LLM call failed (attempt 4, busy after 26.9s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 5s (2366s budget left)
+LLM call failed (attempt 5, busy after 0.3s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 5s (2361s budget left)
+LLM call failed (attempt 1, busy after 17.7s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 1s (2382s budget left)
+LLM call failed (attempt 2, busy after 0.2s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 2s (2381s budget left)
+LLM call failed (attempt 1, busy after 33.9s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 1s (2366s budget left)
+LLM call failed (attempt 2, busy after 0.5s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 2s (2365s budget left)
+LLM call failed (attempt 3, busy after 0.6s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 3s (2362s budget left)
+LLM call failed (attempt 4, busy after 31.4s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 5s (2328s budget left)
+LLM call failed (attempt 5, busy after 75.1s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 5s (2247s budget left)
+LLM call failed (attempt 6, busy after 44.0s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 8s (2198s budget left)
+LLM call failed (attempt 1, busy after 17.9s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 1s (2382s budget left)
+LLM call failed (attempt 2, busy after 0.5s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 2s (2381s budget left)
+LLM call failed (attempt 3, busy after 26.7s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 3s (2352s budget left)
+LLM call failed (attempt 4, busy after 27.8s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 5s (2321s budget left)
+LLM call failed (attempt 5, busy after 23.3s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 5s (2293s budget left)
+LLM call failed (attempt 6, busy after 24.2s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 8s (2264s budget left)
+LLM call failed (attempt 7, busy after 54.1s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 8s (2201s budget left)
+LLM call failed (attempt 8, busy after 48.9s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 10s (2145s budget left)
+LLM call failed (attempt 9, busy after 0.5s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 10s (2134s budget left)
+LLM call failed (attempt 10, busy after 0.4s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 10s (2124s budget left)
+LLM call failed (attempt 1, busy after 0.6s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 1s (2399s budget left)
+LLM call failed (attempt 1, busy after 37.9s): retryable status 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand ar - retrying in 1s (2362s budget left)
+=== Telekom: https://www.telekom.de/shop/geraete/smartphones
+Schritt 1: 135 Links, davon 23 Geräteseiten
+Gerät: https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-5g/black-128-gb
+  Wahl: zahlweise 3, tarif 12
+    Fenster: 46 Elemente, KI wählt 31: 90 GB Datenvolumen
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+  0: geklickt=True belegt=False {'geraet': 'Redmi Note 17 5G', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': 0, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 5, 'raten': 36, 'schlussrate_eur': 0, 'tarif_eur': 39.95, 'rueckgabe_rabatt_eur': 0, 'kasten': '5 € mtl. x 36 +1 € Anzahlung'}
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+  1: geklickt=True belegt=False {'geraet': 'Redmi Note 17 5G', 'speicher_gb': 128, 'tarif': '60 GB', 'laufzeit_monate': 0, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 7.5, 'raten': 24, 'schlussrate_eur': 0, 'tarif_eur': 29.95, 'rueckgabe_rabatt_eur': 0, 'kasten': '7,50 € mtl. x 24 +1 € Anzahlung'}
+
+# Gerätepreise, eine Methode
+
+Modell google:gemini-3.5-flash-lite; 8 KI-Aufrufe, Eingabe ca. 6442 Token, größter 2194, längster 10 s; Dauer 2.7 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+| https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-5g/black-128-gb | {'zahlweise': ['349 € Einmalpreis', '7 € mtl. x 12 +1 € Anzahlung', '14,50 € mtl. x 6 +1 € Anzahlung'], 'tarif': ['Unlimited', 'Unlimited', 'Unlimited', 'Unlimited', 'Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB Datenvolumen und 240', 'TOP-DEAL Unlimited', 'TOP-DEAL Unlimited', 'TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ statt 50 GB Datenvolumen', '90 GB Datenvolumen', '90 GB Datenvolumen', '60 GB Datenvolumen', '60 GB Datenvolumen']} | 36 | 2/2 | 0 |
+
+=== Vodafone: https://www.vodafone.de/privat/handys-tablets-tarife/smartphones.html
+Schritt 1: 119 Links, davon 12 Geräteseiten
+Gerät: https://www.vodafone.de/privat/handys/samsung-galaxy-s26.html
+  Wahl: 
+  0: geklickt=True belegt=False {}
+
+# Gerätepreise, eine Methode
+
+Modell google:gemini-3.5-flash-lite; 3 KI-Aufrufe, Eingabe ca. 3943 Token, größter 1871, längster 131 s; Dauer 7.0 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+| https://www.vodafone.de/privat/handys/samsung-galaxy-s26.html | {} | 1 | 1/1 | 0 |
+
+=== o2: https://www.o2online.de/handys/
+Schritt 1: 171 Links, davon 0 Geräteseiten
+
+# Gerätepreise, eine Methode
+
+Modell google:gemini-3.5-flash-lite; 1 KI-Aufrufe, Eingabe ca. 3536 Token, größter 3536, längster 211 s; Dauer 10.8 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+
+=== 1&1: https://mobile.1und1.de/handys
+  robots.txt verbietet https://mobile.1und1.de/handys
+
+# Gerätepreise, eine Methode
+
+Modell google:gemini-3.5-flash-lite; 0 KI-Aufrufe, Eingabe ca. 0 Token, größter 0, längster 0 s; Dauer 10.8 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+
+=== congstar: https://www.congstar.de/geraete/
+Schritt 1: 180 Links, davon 35 Geräteseiten
+Gerät: https://www.congstar.de/geraete/samsung/samsung-galaxy-s26-ultra/
+  Wahl: 
+  0: geklickt=True belegt=False {}
+
+# Gerätepreise, eine Methode
+
+Modell google:gemini-3.5-flash-lite; 3 KI-Aufrufe, Eingabe ca. 4615 Token, größter 2492, längster 116 s; Dauer 16.0 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+| https://www.congstar.de/geraete/samsung/samsung-galaxy-s26-ultra/ | {} | 1 | 1/1 | 0 |
+
+=== mobilcom-debitel: https://www.freenet.de/handys/
+Schritt 1: 103 Links, davon 0 Geräteseiten
+
+# Gerätepreise, eine Methode
+
+Modell google:gemini-3.5-flash-lite; 1 KI-Aufrufe, Eingabe ca. 1714 Token, größter 1714, längster 142 s; Dauer 18.5 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+
+=== Blau: https://www.blau.de/e-shop/neue-handys
+Schritt 1: 131 Links, davon 0 Geräteseiten
+
+# Gerätepreise, eine Methode
+
+Modell google:gemini-3.5-flash-lite; 1 KI-Aufrufe, Eingabe ca. 2651 Token, größter 2651, längster 118 s; Dauer 20.8 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+
+=== otelo: https://www.otelo.de/handy-mit-vertrag
+Schritt 1: 53 Links, davon 11 Geräteseiten
+Gerät: https://www.otelo.de/handy-mit-vertrag/samsung/galaxy-s25
+  Wahl: 
+  0: geklickt=True belegt=False {}
+
+# Gerätepreise, eine Methode
+
+Modell google:gemini-3.5-flash-lite; 3 KI-Aufrufe, Eingabe ca. 2113 Token, größter 828, längster 75 s; Dauer 24.5 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+| https://www.otelo.de/handy-mit-vertrag/samsung/galaxy-s25 | {} | 1 | 1/1 | 0 |
+
+=== ALDI TALK: https://www.alditalk.de/smartphones
+Schritt 1: 98 Links, davon 11 Geräteseiten
+Gerät: https://www.alditalk.de/p/oneplus-oneplus-12-europe-512-gb-silky-black-30041897A1
+  Wahl: 
+  0: geklickt=True belegt=False {}
+
+# Gerätepreise, eine Methode
+
+Modell google:gemini-3.5-flash-lite; 3 KI-Aufrufe, Eingabe ca. 3167 Token, größter 1375, längster 294 s; Dauer 31.2 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+| https://www.alditalk.de/p/oneplus-oneplus-12-europe-512-gb-silky-black-30041897A1 | {} | 1 | 1/1 | 0 |
+
+=== klarmobil: https://www.klarmobil.de/handys
+  robots.txt verbietet https://www.klarmobil.de/handys
+
+# Gerätepreise, eine Methode
+
+Modell google:gemini-3.5-flash-lite; 0 KI-Aufrufe, Eingabe ca. 0 Token, größter 0, längster 0 s; Dauer 31.2 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+
+=== smartmobil: https://www.smartmobil.de/handys
+Schritt 1: 70 Links, davon 13 Geräteseiten
+Gerät: https://www.smartmobil.de/handys/samsung/galaxy-s26
+  Wahl: 
+  0: geklickt=True belegt=False {}
+
+# Gerätepreise, eine Methode
+
+Modell google:gemini-3.5-flash-lite; 3 KI-Aufrufe, Eingabe ca. 1765 Token, größter 731, längster 332 s; Dauer 39.1 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+| https://www.smartmobil.de/handys/samsung/galaxy-s26 | {} | 1 | 1/1 | 0 |
+
+=== WinSIM: https://www.winsim.de/handys
+Schritt 1: 72 Links, davon 12 Geräteseiten
+Gerät: https://www.winsim.de/handys/xiaomi/18-pro-max
+  Wahl: 
+  0: geklickt=True belegt=False {}
+
+# Gerätepreise, eine Methode
+
+Modell google:gemini-3.5-flash-lite; 3 KI-Aufrufe, Eingabe ca. 1946 Token, größter 737, längster 79 s; Dauer 42.8 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+| https://www.winsim.de/handys/xiaomi/18-pro-max | {} | 1 | 1/1 | 0 |
+
+=== MediaMarkt: https://www.mediamarkt.de/de/category/smartphones-276.html
+  robots.txt verbietet https://www.mediamarkt.de/de/category/smartphones-276.html
+
+# Gerätepreise, eine Methode
+
+Modell google:gemini-3.5-flash-lite; 0 KI-Aufrufe, Eingabe ca. 0 Token, größter 0, längster 0 s; Dauer 42.8 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+
+=== Saturn: https://www.saturn.de/de/category/smartphones-276.html
+  robots.txt verbietet https://www.saturn.de/de/category/smartphones-276.html
+
+# Gerätepreise, eine Methode
+
+Modell google:gemini-3.5-flash-lite; 0 KI-Aufrufe, Eingabe ca. 0 Token, größter 0, längster 0 s; Dauer 42.8 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+
+exit=0

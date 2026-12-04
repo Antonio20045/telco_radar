@@ -1,0 +1,26 @@
+{
+ "anbieter": "congstar",
+ "start": "https://www.congstar.de/geraete/",
+ "datum": "2026-12-04",
+ "modell": "google:gemini-3.5-flash-lite",
+ "geraete_gefunden": 35,
+ "geraete": [
+  {
+   "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-s26-ultra/",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "7dd9717e04.png",
+     "gewaehlt": []
+    }
+   ]
+  }
+ ]
+}

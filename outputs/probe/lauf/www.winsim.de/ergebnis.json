@@ -1,0 +1,26 @@
+{
+ "anbieter": "WinSIM",
+ "start": "https://www.winsim.de/handys",
+ "datum": "2026-12-04",
+ "modell": "google:gemini-3.5-flash-lite",
+ "geraete_gefunden": 12,
+ "geraete": [
+  {
+   "url": "https://www.winsim.de/handys/xiaomi/18-pro-max",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "fc19351f0f.png",
+     "gewaehlt": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "anbieter": "smartmobil",
+ "start": "https://www.smartmobil.de/handys",
+ "datum": "2026-12-04",
+ "modell": "google:gemini-3.5-flash-lite",
+ "geraete_gefunden": 13,
+ "geraete": [
+  {
+   "url": "https://www.smartmobil.de/handys/samsung/galaxy-s26",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "12e7e16769.png",
+     "gewaehlt": []
+    }
+   ]
+  }
+ ]
+}
