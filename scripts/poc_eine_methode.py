@@ -48,6 +48,8 @@ from telco_radar.config import load_config
 KENNUNG = "TelcoRadar-PoC/0.1 (Wettbewerbsbeobachtung; ehrlicher Browser)"
 PAUSE_S = 2.0
 TEXT_GRENZE = 9000
+AKTION = re.compile(r"ändern|entfernen|wechseln|bearbeiten|auswählen|anpassen", re.I)
+OEFFNEN = re.compile(r"ändern|wechseln|auswählen|anpassen", re.I)
 
 SCHEMA = {
     "geraet": "Herstellername und Modell, wie auf der Seite",
@@ -95,6 +97,7 @@ class Ki:
 
 def json_aus(text: str) -> object:
     """Das erste JSON-Objekt oder die erste Liste in einer KI-Antwort."""
+    text = re.sub(r"<(thought|think)>.*?</\1>", "", text, flags=re.S)
     text = re.sub(r"```(?:json)?", "", text)
     for anfang, ende in (("{", "}"), ("[", "]")):
         a, e = text.find(anfang), text.rfind(ende)
@@ -152,10 +155,12 @@ class Besuch:
 
     def klicke(self, element: dict) -> bool:
         if "_folge" in element:
-            return all(
+            ok = all(
                 self.klicke({k: v for k, v in e.items() if k != "_folge"})
                 for e in element["_folge"]
             )
+            self.schliesse_dialog()
+            return ok
         ort = self.seite.locator(element["pfad"]).first
         try:
             if ort.count() == 0 and element.get("text"):
@@ -166,6 +171,14 @@ class Besuch:
             return False
         self.ruhe()
         return True
+
+    def schliesse_dialog(self) -> None:
+        """Ein noch offener Dialog (role=dialog, aria-modal) wird mit Escape zu."""
+        offen = self.seite.locator("[role=dialog]:visible, [aria-modal=true]:visible")
+        with contextlib.suppress(PlaywrightFehler):
+            if offen.count():
+                self.seite.keyboard.press("Escape")
+                self.ruhe()
 
     def preistext(self) -> str:
         """Sichtbare Preise mit Kontext und die Überschrift, gekürzt."""
@@ -274,7 +287,8 @@ def erkenne(besuch: Besuch, ki: Ki) -> dict[str, list[dict]]:
         knoepfe,
         'Antworte nur mit JSON {"speicher": nr|null, "tarif": nr|null, '
         '"laufzeit": nr|null, "tarif_oeffner": index|null}. speicher = Wahl der '
-        "Speichergröße, tarif = Wahl des Mobilfunktarifs, laufzeit = Wahl der "
+        "Speichergröße, tarif = Gruppe, deren Optionen Tarifnamen sind (nicht "
+        "Aktionsknöpfe wie ändern/entfernen), laufzeit = Wahl der "
         "Ratenzahl, Zahlweise oder Vertragslaufzeit. tarif_oeffner = Knopf, der eine "
         "Tarifauswahl öffnet, nur wenn es keine Tarifgruppe gibt. Farbe, "
         "Navigation, Filter, Zusatzoptionen zählen nicht.",
@@ -286,6 +300,25 @@ def erkenne(besuch: Besuch, ki: Ki) -> dict[str, list[dict]]:
         nr = antwort.get(art)
         if isinstance(nr, int) and nr in nach_nr:
             wahl[art] = nach_nr[nr]
+    aktionen = {
+        a: v for a, v in wahl.items() if all(AKTION.search(e["text"] or "") for e in v)
+    }
+    for art in aktionen:
+        del wahl[art]
+    if "tarif" not in wahl:
+        knopf = next(
+            (
+                e
+                for v in aktionen.values()
+                for e in v
+                if OEFFNEN.search(e["text"] or "")
+            ),
+            None,
+        )
+        if knopf is not None:
+            wahl["tarif"] = tarif_im_dialog(besuch, ki, knopf)
+            if not wahl["tarif"]:
+                del wahl["tarif"]
     oeffner = antwort.get("tarif_oeffner")
     if "tarif" not in wahl and isinstance(oeffner, int) and 0 <= oeffner < len(knoepfe):
         wahl["tarif"] = tarif_im_dialog(besuch, ki, knoepfe[oeffner])
@@ -360,6 +393,8 @@ def zahl_steht_da(wert: object, text: str) -> bool:
     kandidaten = {f"{z:.2f}".replace(".", ","), f"{z:.2f}"}
     if z == int(z):
         kandidaten |= {str(int(z)), f"{int(z)},-", f"{int(z)},–"}
+    if z >= 1000 and z == int(z):
+        kandidaten.add(f"{int(z):,}".replace(",", "."))
     if z >= 1000:
         kandidaten.add(
             f"{z:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
