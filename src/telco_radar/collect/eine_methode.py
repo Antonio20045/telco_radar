@@ -85,6 +85,7 @@ _ELEMENTE_JS = r"""
       .replace(/[\s­]+/g, " ").trim().slice(0, 80),
     markiert: zustand(e),
     pfad: pfad(e),
+    href: e.tagName === "A" && e.href ? e.href : null,
     y: Math.round(e.getBoundingClientRect().top + window.scrollY),
   })).filter((e) => e.text);
 }
@@ -176,9 +177,11 @@ class Browser:
                 return "[role=dialog], [aria-modal=true]"
         return None
 
-    def elemente(self, wurzel: str | None = None) -> list[dict]:
-        """Sichtbare, klickbare Elemente (im offenen Fenster, sonst der Seite)."""
-        return self.seite.evaluate(_ELEMENTE_JS, wurzel)[:ELEMENTE]
+    def elemente(self, wurzel: str | None = None, ende: bool = False) -> list[dict]:
+        """Sichtbare, klickbare Elemente (im offenen Fenster, sonst der Seite);
+        mit ``ende`` die letzten statt der ersten, etwa für „mehr laden“ unten."""
+        alle = self.seite.evaluate(_ELEMENTE_JS, wurzel)
+        return alle[-ELEMENTE:] if ende else alle[:ELEMENTE]
 
     def klicke(self, element: dict) -> bool:
         """Klickt das Element am gemerkten Pfad. Gibt es den Pfad nicht mehr, den
