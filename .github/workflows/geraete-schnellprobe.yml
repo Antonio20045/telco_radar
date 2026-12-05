@@ -20,8 +20,29 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       namen: ${{ steps.n.outputs.namen }}
+      schluessel: ${{ steps.k.outputs.schluessel }}
     steps:
       - uses: actions/checkout@v4
+      - id: k
+        name: NVIDIA-Schlüssel prüfen (nur Statuscodes)
+        env:
+          K1: ${{ secrets.LLM_API_KEY }}
+          K2: ${{ secrets.LLM_API_KEY_2 }}
+        run: |
+          zeile=""
+          for n in 1 2; do
+            v="K$n"; key="${!v}"
+            if [ -z "$key" ]; then zeile="$zeile Konto $n: leer;"; continue; fi
+            h=$(printf %s "$key" | sha256sum | cut -c1-8)
+            m=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $key" https://integrate.api.nvidia.com/v1/models)
+            c=$(curl -s -o /tmp/antwort -w '%{http_code}' -H "Authorization: Bearer $key" -H 'Content-Type: application/json' \
+              -d '{"model":"moonshotai/kimi-k3.1-pro","messages":[{"role":"user","content":"Sag ok"}],"max_tokens":5,"chat_template_kwargs":{"thinking":false}}' \
+              https://integrate.api.nvidia.com/v1/chat/completions)
+            fehler=$(head -c 160 /tmp/antwort | tr -d '\n|' )
+            [ "$c" = "200" ] && fehler=""
+            zeile="$zeile Konto $n (Kennung $h): Modelle $m, Kimi $c $fehler;"
+          done
+          echo "schluessel=$zeile" >> "$GITHUB_OUTPUT"
       - id: n
         run: |
           python3 -c "import yaml,json;print('namen='+json.dumps([a['name'] for a in yaml.safe_load(open('config/geraete_methode.yaml'))['anbieter']]))" >> "$GITHUB_OUTPUT"
@@ -31,7 +52,7 @@ jobs:
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 6
       matrix:
         name: ${{ fromJson(needs.liste.outputs.namen) }}
     steps:
@@ -63,7 +84,7 @@ jobs:
           ORDNER="outputs/schnell/$(echo "$NAME" | tr -c 'A-Za-z0-9\n' '-')"
           mkdir -p "$ORDNER"
           timeout 900 python scripts/geraete_methode.py --anbieter config/geraete_methode.yaml \
-            --nur "$NAME" --geraete 1 --kombis 3 --minuten 10 --rpm 6 \
+            --nur "$NAME" --geraete 1 --kombis 3 --minuten 10 --rpm 4 \
             --modell nvidia:moonshotai/kimi-k3.1-pro \
             --aus "$ORDNER/lauf" --ziel "$ORDNER/daten" 2>&1 | tee "$ORDNER/protokoll.txt"
           find "$ORDNER" -name 'ki_cache.json' -delete
@@ -75,7 +96,7 @@ jobs:
           path: outputs/schnell
           retention-days: 7
   tabelle:
-    needs: anbieter
+    needs: [liste, anbieter]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -86,11 +107,12 @@ jobs:
           merge-multiple: true
       - name: Tabelle und Ergebnis auf den Probezweig
         run: |
+          echo "NVIDIA: ${{ needs.liste.outputs.schluessel }}" > outputs/schnell/SCHLUESSEL.txt
           python3 - <<'PY' | tee outputs/schnell/TABELLE.md
           import json, pathlib
           print("| Anbieter | Geräte gefunden | Wahl erkannt | Kombis | geklickt | belegt | Fehler |")
           print("|---|---|---|---|---|---|---|")
-          for d in sorted(pathlib.Path("outputs/schnell").iterdir()):
+          for d in sorted(p for p in pathlib.Path("outputs/schnell").iterdir() if p.is_dir()):
               f = list(d.glob("lauf/*/ergebnis.json"))
               if not f:
                   print(f"| {d.name} | – | – | – | – | – | kein Ergebnis |"); continue
