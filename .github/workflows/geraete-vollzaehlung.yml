@@ -1,8 +1,8 @@
-name: Gerätemethode Vollzählung (Server)
+name: Gerätemethode Volllauf (Server)
 
-# Jedes Gerät eines Anbieters in jeder Kombination, verteilt auf 8 parallele
-# Teile. Ergebnis: je Teil Bericht und Daten, zusammengeführt mit der Quote
-# „x von y Kombinationen mit belegtem Preis“ auf diesem Probezweig.
+# Alle Anbieter, alle Geräte, alle Kombinationen. Je Anbieter ein Job, höchstens
+# 3 gleichzeitig (NVIDIA-Takt), Code von claude/geraete-wurzel. Ergebnis mit der
+# Quote „x von y Kombinationen belegt“ je Anbieter auf diesem Probezweig.
 
 on:
   push:
@@ -11,19 +11,33 @@ on:
 permissions:
   contents: write
 
-env:
-  ANBIETER: Telekom
+concurrency:
+  group: geraete-vollzaehlung
+  cancel-in-progress: true
 
 jobs:
-  teil:
+  liste:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
-    strategy:
-      fail-fast: false
-      matrix:
-        teil: [0, 1, 2, 3, 4, 5, 6, 7]
+    outputs:
+      namen: ${{ steps.n.outputs.namen }}
     steps:
       - uses: actions/checkout@v4
+      - run: git fetch origin claude/geraete-wurzel && git checkout FETCH_HEAD -- config
+      - id: n
+        run: |
+          python3 -c "import yaml,json;print('namen='+json.dumps([a['name'] for a in yaml.safe_load(open('config/geraete_methode.yaml'))['anbieter']]))" >> "$GITHUB_OUTPUT"
+  anbieter:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        name: ${{ fromJson(needs.liste.outputs.namen) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch origin claude/geraete-wurzel && git checkout FETCH_HEAD -- scripts src config && git rev-parse --short FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version-file: .python-version
@@ -32,47 +46,66 @@ jobs:
         run: |
           pip install -r requirements.txt
           playwright install --with-deps chromium
-      - name: Zählen
+      - name: Volllauf
         env:
           PYTHONPATH: src
+          PYTHONUNBUFFERED: "1"
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_API_KEY_2: ${{ secrets.LLM_API_KEY_2 }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          LLM_HTTP_TIMEOUT: "900"
-          LLM_CALL_BUDGET: "600"
+          LLM_HTTP_TIMEOUT: "300"
+          LLM_CALL_BUDGET: "300"
+          NAME: ${{ matrix.name }}
         run: |
           set +e
-          timeout 20400 python scripts/geraete_methode.py --anbieter config/geraete_methode.yaml \
-            --nur "$ANBIETER" --teil ${{ matrix.teil }}/8 --geraete 999 --kombis 999 \
-            --minuten 335 --rpm 8 --modell nvidia:moonshotai/kimi-k3.1-pro \
-            --aus outputs/voll/teil${{ matrix.teil }} --ziel outputs/voll/daten${{ matrix.teil }} \
-            2>&1 | tee outputs_protokoll.txt
-          mkdir -p outputs/voll/teil${{ matrix.teil }}
-          mv outputs_protokoll.txt outputs/voll/teil${{ matrix.teil }}/protokoll.txt
-          find outputs/voll -name 'ki_cache.json' -delete
+          ORDNER="outputs/voll/$(echo "$NAME" | tr -c 'A-Za-z0-9\n' '-')"
+          mkdir -p "$ORDNER"
+          timeout 3900 python scripts/geraete_methode.py --anbieter config/geraete_methode.yaml \
+            --nur "$NAME" --geraete 999 --kombis 999 --minuten 60 --rpm 7 \
+            --modell nvidia2:moonshotai/kimi-k3.1-pro \
+            --aus "$ORDNER/lauf" --ziel "$ORDNER/daten" 2>&1 | tee "$ORDNER/protokoll.txt"
+          find "$ORDNER" -name 'ki_cache.json' -delete
+          find "$ORDNER" -name '*.png' -delete
           exit 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: voll-${{ matrix.teil }}
+          name: voll-${{ strategy.job-index }}
           path: outputs/voll
           retention-days: 14
-  zusammen:
-    needs: teil
+  tabelle:
+    needs: anbieter
     if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: git rm -rq --ignore-unmatch outputs/voll && rm -rf outputs/voll
       - uses: actions/download-artifact@v4
         with:
           path: outputs/voll
           merge-multiple: true
-      - name: Quote und Ergebnis auf den Probezweig
+      - name: Quote je Anbieter auf den Probezweig
         run: |
-          grep -h "^Quote:" outputs/voll/teil*/*/bericht.md | tee outputs/voll/quoten.txt
-          awk '{b+=$2; s+=$4} END {print "Gesamt: " b " von " s " Kombinationen mit belegtem Preis"}' outputs/voll/quoten.txt | tee -a outputs/voll/quoten.txt
+          mkdir -p outputs/voll
+          python3 - <<'PY' > outputs/voll/QUOTE.md || echo "Tabelle fehlgeschlagen" >> outputs/voll/QUOTE.md
+          import json, pathlib
+          print("| Anbieter | Geräte gefunden | Geräte durchgeklickt | Kombinationen möglich | geklickt | belegt |")
+          print("|---|---|---|---|---|---|")
+          for d in sorted(p for p in pathlib.Path("outputs/voll").iterdir() if p.is_dir()):
+              f = list(d.glob("**/ergebnis.json"))
+              if not f:
+                  print(f"| {d.name} | – | – | – | – | – |"); continue
+              try:
+                  e = json.loads(f[0].read_text())
+              except Exception as x:
+                  print(f"| {d.name} | {type(x).__name__} | | | | |"); continue
+              g = e.get("geraete", [])
+              k = [x for y in g for x in y.get("kombinationen", [])]
+              print(f"| {e.get('anbieter')} | {e.get('geraete_gefunden', 0)} | {len(g)} | {sum(y.get('soll', 0) for y in g)} | "
+                    f"{sum(bool(x.get('geklickt')) for x in k)} | {sum(bool(x.get('belegt')) for x in k)} |")
+          PY
           git config user.name "telco-radar-bot"
           git config user.email "telco-radar-bot@users.noreply.github.com"
           git add -f outputs/voll
-          git commit -m "probe: Vollzählung $ANBIETER" || exit 0
+          git commit -m "probe: Volllauf $(date -u +%F)" || exit 0
           git push origin HEAD:probe/vollzaehlung
