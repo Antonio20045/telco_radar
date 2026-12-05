@@ -1,0 +1,107 @@
+name: Gerätemethode Schnellprobe (Server)
+
+# Schnelle Schleife: jeder Anbieter ein eigener paralleler Job, 1 Gerät x 3
+# Kombinationen, höchstens 12 Minuten. Optional wird vorher der neueste Stand
+# von claude/geraete-wurzel hereingeholt. Ergebnis-Tabelle auf probe/schnell.
+
+on:
+  push:
+    branches: [probe/schnell]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geraete-schnellprobe
+  cancel-in-progress: true
+
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs:
+      namen: ${{ steps.n.outputs.namen }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: n
+        run: |
+          python3 -c "import yaml,json;print('namen='+json.dumps([a['name'] for a in yaml.safe_load(open('config/geraete_methode.yaml'))['anbieter']]))" >> "$GITHUB_OUTPUT"
+  anbieter:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        name: ${{ fromJson(needs.liste.outputs.namen) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Neuesten Wurzel-Stand holen
+        run: |
+          git fetch origin claude/geraete-wurzel 2>/dev/null && \
+            git checkout FETCH_HEAD -- scripts/geraete_methode.py src/telco_radar/collect/eine_methode.py \
+            && echo "Code von claude/geraete-wurzel $(git rev-parse --short FETCH_HEAD)" || echo "Code vom Probezweig"
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+      - name: Probe
+        env:
+          PYTHONPATH: src
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_API_KEY_2: ${{ secrets.LLM_API_KEY_2 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_HTTP_TIMEOUT: "300"
+          LLM_CALL_BUDGET: "300"
+          NAME: ${{ matrix.name }}
+        run: |
+          set +e
+          ORDNER="outputs/schnell/$(echo "$NAME" | tr -c 'A-Za-z0-9\n' '-')"
+          mkdir -p "$ORDNER"
+          timeout 900 python scripts/geraete_methode.py --anbieter config/geraete_methode.yaml \
+            --nur "$NAME" --geraete 1 --kombis 3 --minuten 10 --rpm 6 \
+            --modell nvidia:moonshotai/kimi-k3.1-pro \
+            --aus "$ORDNER/lauf" --ziel "$ORDNER/daten" 2>&1 | tee "$ORDNER/protokoll.txt"
+          find "$ORDNER" -name 'ki_cache.json' -delete
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: schnell-${{ strategy.job-index }}
+          path: outputs/schnell
+          retention-days: 7
+  tabelle:
+    needs: anbieter
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: outputs/schnell
+          merge-multiple: true
+      - name: Tabelle und Ergebnis auf den Probezweig
+        run: |
+          python3 - <<'PY' | tee outputs/schnell/TABELLE.md
+          import json, pathlib
+          print("| Anbieter | Geräte gefunden | Wahl erkannt | Kombis | geklickt | belegt | Fehler |")
+          print("|---|---|---|---|---|---|---|")
+          for d in sorted(pathlib.Path("outputs/schnell").iterdir()):
+              f = list(d.glob("lauf/*/ergebnis.json"))
+              if not f:
+                  print(f"| {d.name} | – | – | – | – | – | kein Ergebnis |"); continue
+              e = json.loads(f[0].read_text())
+              k = [x for g in e.get("geraete", []) for x in g.get("kombinationen", [])]
+              wahl = "; ".join(f"{a} {len(v)}" for g in e.get("geraete", []) for a, v in g.get("achsen", {}).items())
+              print(f"| {e.get('anbieter')} | {e.get('geraete_gefunden', 0)} | {wahl or '–'} | {len(k)} | "
+                    f"{sum(x['geklickt'] for x in k)} | {sum(x['belegt'] for x in k)} | {e.get('fehler', '')[:60]} |")
+          PY
+          git config user.name "telco-radar-bot"
+          git config user.email "telco-radar-bot@users.noreply.github.com"
+          git add -f outputs/schnell
+          git commit -m "probe: Schnellprobe $(date -u +%H:%M)" || exit 0
+          git push origin HEAD:probe/schnell
