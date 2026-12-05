@@ -75,7 +75,9 @@ jobs:
           PYTHONPATH: src
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_API_KEY_2: ${{ secrets.LLM_API_KEY_2 }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PYTHONUNBUFFERED: "1"
           LLM_HTTP_TIMEOUT: "300"
           LLM_CALL_BUDGET: "300"
           NAME: ${{ matrix.name }}
@@ -84,8 +86,8 @@ jobs:
           ORDNER="outputs/schnell/$(echo "$NAME" | tr -c 'A-Za-z0-9\n' '-')"
           mkdir -p "$ORDNER"
           timeout 900 python scripts/geraete_methode.py --anbieter config/geraete_methode.yaml \
-            --nur "$NAME" --geraete 1 --kombis 3 --minuten 10 --rpm 4 \
-            --modell nvidia2:moonshotai/kimi-k3.1-pro \
+            --nur "$NAME" --geraete 1 --kombis 3 --minuten 10 --rpm 10 \
+            --modell nvidia:moonshotai/kimi-k3.1-pro \
             --aus "$ORDNER/lauf" --ziel "$ORDNER/daten" 2>&1 | tee "$ORDNER/protokoll.txt"
           find "$ORDNER" -name 'ki_cache.json' -delete
           exit 0
