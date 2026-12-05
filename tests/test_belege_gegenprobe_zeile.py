@@ -648,8 +648,6 @@ def _pruefe_gegenprobe(chromium, adresse: str, breite: int) -> list[str]:
         assert kopf.bounding_box()["height"] > 0
         kopf.click()
         offen = "#gr-bnd-gruppe .gr-belege--zeile[open] img"
-        # Erst sichtbar, wenn das Bild geladen ist: vorher hat es 0 px Hoehe,
-        # und is_visible() fiel in CI je nach Tempo mal so, mal so aus.
         s.wait_for_function(
             f"(() => {{ const i = document.querySelector('{offen}');"
             " return !!i && i.complete && i.naturalWidth > 0; })()"
