@@ -1,0 +1,155 @@
+{
+ "anbieter": "Vodafone",
+ "start": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-smartphones.html",
+ "datum": "2026-12-05",
+ "modell": "moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 16,
+ "geraete": [
+  {
+   "url": "https://www.vodafone.de/privat/handys/iphone-18-pro-max.html",
+   "soll": 80,
+   "achsen": {
+    "speicher": [
+     "256 GB 1 € einmal",
+     "512 GB 1 € einmal",
+     "1 TB 306,99 € einmal",
+     "2 TB 1045 € einmal"
+    ],
+    "zahlweise": [
+     "36 Raten 44 €",
+     "24 Raten 66 €",
+     "12 Raten 132 €",
+     "Einmal 1599,90 €"
+    ],
+    "tarif": [
+     "18 GB",
+     "35 GB",
+     "Beliebt 60 GB",
+     "120 GB",
+     "Unbegrenzt"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "d29e3751ce.png",
+     "gewaehlt": [
+      "1 TB 306,99 € einmal",
+      "Einmal 1599,90 €",
+      "120 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "2269b8232d.png",
+     "gewaehlt": [
+      "2 TB 1045 € einmal",
+      "Einmal 1599,90 €",
+      "Beliebt 60 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "ab4a63a254.png",
+     "gewaehlt": [
+      "2 TB 1045 € einmal",
+      "Einmal 1599,90 €",
+      "120 GB"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.vodafone.de/privat/handys/iphone-18-pro.html",
+   "soll": 80,
+   "achsen": {
+    "speicher": [
+     "256 GB 0,99 € einmal",
+     "512 GB 1 € einmal",
+     "1 TB 145 € einmal",
+     "2 TB 829 € einmal"
+    ],
+    "tarif": [
+     "18 GB Mobil XS",
+     "35 GB Mobil S",
+     "60 GB Mobil M",
+     "120 GB Mobil L",
+     "Unbegrenzt Mobil XL"
+    ],
+    "zahlweise": [
+     "36 Raten 40 €",
+     "24 Raten 60 €",
+     "12 Raten 120 €",
+     "Einmal 1449,90 €"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "iPhone 18 Pro",
+      "speicher_gb": 256,
+      "tarif": "Mobil M",
+      "laufzeit_monate": 36,
+      "heute_eur": 0.99,
+      "anschluss_eur": null,
+      "rate_eur": 40,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 70.35,
+      "rueckgabe_rabatt_eur": null,
+      "kasten": "iPhone 18 Pro Mobil M mit 60 GB\nEinmal 0,99 € einmal\n0,99 € einmal 0,99 €\nPro Monat Standardpreis 91,95 € – Angebotspreis 70,35 € pro Monat\nStandardpreis 91,95 € – Angebotspreis 70,35 € pro Monat 91,95 €\n91,95 € 70,35 €\n70,35 € Standard-Versand\t9,98 €"
+     },
+     "nicht_belegt": [
+      "rate_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "973d16e854.png",
+     "gewaehlt": [
+      "256 GB 0,99 € einmal",
+      "60 GB Mobil M",
+      "36 Raten 40 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 18 Pro",
+      "speicher_gb": 256,
+      "tarif": "Mobil XL",
+      "laufzeit_monate": 36,
+      "heute_eur": 0.99,
+      "anschluss_eur": null,
+      "rate_eur": 40,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 89.35,
+      "rueckgabe_rabatt_eur": null,
+      "kasten": "iPhone 18 Pro Mobil XL mit unbegrenzten GB\nEinmal 0,99 € einmal\n0,99 € einmal 0,99 €\nPro Monat Standardpreis 121,95 € – Angebotspreis 89,35 € pro Monat\nStandardpreis 121,95 € – Angebotspreis 89,35 € pro Monat 121,95 €\n121,95 € 89,35 €\n89,35 € Standard-Versand\t9,98 €"
+     },
+     "nicht_belegt": [
+      "rate_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "df8138ee12.png",
+     "gewaehlt": [
+      "256 GB 0,99 € einmal",
+      "Unbegrenzt Mobil XL",
+      "36 Raten 40 €"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "anbieter": "Telekom",
+ "start": "https://www.telekom.de/shop/geraete/smartphones",
+ "datum": "2026-12-05",
+ "modell": "moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 24,
+ "geraete": [
+  {
+   "url": "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-5g/black-128-gb",
+   "soll": 30,
+   "achsen": {
+    "zahlweise": [
+     "349 € Einmalpreis",
+     "7 € mtl. x 12 +1 € Anzahlung",
+     "14,50 € mtl. x 6 +1 € Anzahlung"
+    ],
+    "tarif": [
+     "Unlimited",
+     "Unlimited",
+     "Unlimited",
+     "Unlimited",
+     "TOP-DEAL Unlimited",
+     "TOP-DEAL Unlimited",
+     "90 GB Datenvolumen",
+     "90 GB Datenvolumen",
+     "60 GB Datenvolumen",
+     "60 GB Datenvolumen"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Redmi Note 17 5G",
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 349,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "rueckgabe_rabatt_eur": null,
+      "kasten": "Speichergröße 128 GB\ninkl. MwSt. 349 €\nEINMALIGE ZAHLUNG 349 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "64e70e0f02.png",
+     "gewaehlt": [
+      "349 € Einmalpreis",
+      "Unlimited"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Redmi Note 17 5G",
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": 39.95,
+      "rate_eur": 14.5,
+      "raten": 6,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 64.45,
+      "rueckgabe_rabatt_eur": null,
+      "kasten": "14,50 € mtl. x 6 +1 € Anzahlung\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 64,45 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "efaa4235c5.png",
+     "gewaehlt": [
+      "14,50 € mtl. x 6 +1 € Anzahlung",
+      "Unlimited"
+     ]
+    }
+   ]
+  }
+ ]
+}
