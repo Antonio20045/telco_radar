@@ -47,6 +47,8 @@ jobs:
       - name: Gerätepreise lesen
         env:
           PYTHONPATH: src
+          # sonst bleibt das Protokoll im Puffer und geht bei Abbruch verloren
+          PYTHONUNBUFFERED: "1"
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_API_KEY_2: ${{ secrets.LLM_API_KEY_2 }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

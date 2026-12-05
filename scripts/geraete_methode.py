@@ -48,10 +48,16 @@ from telco_radar.collect.eine_methode import (
     liste,
     steht_da,
     waehle_geraete,
+    zitat_belegt,
+)
+from telco_radar.collect.eine_methode_schritte import (
+    SCHRITTE,
+    entdecke,
+    uebernommen,
+    waehle,
 )
 from telco_radar.config import load_config
 
-SCHRITTE = 3
 ACHSEN = ("speicher", "tarif", "zahlweise")
 FELDER = {
     "geraet": "Hersteller und Modell, nur wenn wörtlich im Text",
@@ -94,81 +100,9 @@ class Ki:
         return json_aus(self.cache[schluessel])
 
 
-def entdecke(b: Browser, ki: Ki, start: str) -> list[str]:
-    """Schritt 1: die KI wählt aus allen Links die Geräteseiten."""
-    if not b.oeffne(start):
-        return []
-    for _ in range(6):
-        b.seite.mouse.wheel(0, 4000)
-        b.ruhe()
-    links = b.seite.eval_on_selector_all(
-        "a[href]", "els => els.map(e => [e.href, (e.innerText||'').trim().slice(0,40)])"
-    )
-    domain = ".".join(urlsplit(start).netloc.split(".")[-2:])
-    pfade = {}
-    for href, text in links:
-        t = urlsplit(href)
-        if t.netloc == domain or t.netloc.endswith("." + domain):
-            pfade.setdefault(t.path, (f"{t.scheme}://{t.netloc}{t.path}", text))
-    antwort = ki.frage(
-        "Liste (Pfad | Linktext) eines Handyshops. Nenne als JSON-Liste die Pfade, "
-        "die zur Produktseite genau eines Smartphones führen, jedes Modell einmal.",
-        "\n".join(f"{p} | {t}" for p, (_, t) in list(pfade.items())[:300]),
-        2500,
-    )
-    treffer = [pfade[p][0] for p in antwort or [] if isinstance(p, str) and p in pfade]
-    print(f"Schritt 1: {len(pfade)} Links, davon {len(treffer)} Geräteseiten")
-    return sorted(dict.fromkeys(treffer))
-
-
 def heute() -> date:
     """Heutiges Datum in Berlin; danach heißen die Datenordner."""
     return datetime.now(ZoneInfo("Europe/Berlin")).date()
-
-
-def waehle(b: Browser, ki: Ki, ziel: str) -> bool:
-    """Frage B: Ist nach einem Klick ein Fenster offen, sagt die KI, was weiterführt."""
-    geklickt: list[str] = []
-    for _ in range(SCHRITTE):
-        wurzel = b.fenster()
-        if wurzel is None:
-            return True
-        elemente = b.elemente(wurzel)
-        schon = f" Schon geklickt: {' / '.join(geklickt)}." if geklickt else ""
-        antwort = ki.frage(
-            f"Auf einer Handy-Shopseite ist ein Fenster offen. Ziel: „{ziel}“ wählen "
-            f"und das Fenster damit bestätigen.{schon} Antworte "
-            '{"klicke": Nummer} für das nächste Element, oder {"klicke": null}, '
-            "wenn das Fenster nur geschlossen werden soll.",
-            liste(elemente),
-            200,
-        )
-        nr = antwort.get("klicke") if isinstance(antwort, dict) else None
-        if not isinstance(nr, int) or not 0 <= nr < len(elemente):
-            b.seite.keyboard.press("Escape")
-            b.ruhe()
-            if b.fenster() is not None:
-                _fenster_offen(f"KI-Antwort {antwort!r}, Escape half nicht", elemente)
-                return False
-            return True
-        wahl = elemente[nr]["text"][:60]
-        print(f"    Fenster: {len(elemente)} Elemente, KI wählt {nr}: {wahl}")
-        geklickt.append(f"„{wahl}“")
-        if not b.klicke(elemente[nr]):
-            _fenster_offen(f"Klick auf Nr. {nr} gescheitert", elemente)
-    if b.fenster() is not None:
-        _fenster_offen(f"nach {SCHRITTE} Schritten", b.elemente(b.fenster()))
-        return False
-    return True
-
-
-def _fenster_offen(grund: str, elemente: list[dict]) -> None:
-    angebot = " | ".join(e["text"][:30] for e in elemente)
-    print(
-        f"    Fenster bleibt offen ({grund}). {len(elemente)} angeboten: {angebot}"[
-            :3000
-        ]
-    )
 
 
 def achsen(b: Browser, ki: Ki) -> dict[str, list[dict]]:
@@ -193,18 +127,24 @@ def achsen(b: Browser, ki: Ki) -> dict[str, list[dict]]:
         if not isinstance(antwort, dict):
             break
         for a in ACHSEN:
-            optionen = [
-                {"weg": [*weg, elemente[n]], "text": elemente[n]["text"]}
-                for n in antwort.get(a) or []
-                if isinstance(n, int) and 0 <= n < len(elemente)
-            ]
+            optionen: dict[str, dict] = {}
+            for n in antwort.get(a) or []:
+                if isinstance(n, int) and 0 <= n < len(elemente):
+                    optionen.setdefault(
+                        elemente[n]["text"],
+                        {"weg": [*weg, elemente[n]], "text": elemente[n]["text"]},
+                    )
             if len(optionen) >= 2 and a not in gefunden:
-                gefunden[a] = optionen
+                gefunden[a] = list(optionen.values())
         nr = antwort.get("erst_klicken")
         if not isinstance(nr, int) or not 0 <= nr < len(elemente):
             break
+        vorher = urlsplit(b.seite.url).path
+        b.klicke(elemente[nr])
+        if urlsplit(b.seite.url).path != vorher:
+            print(f"  „{elemente[nr]['text'][:40]}“ verlässt die Geräteseite")
+            break
         weg = [*weg, elemente[nr]]
-        b.klicke(weg[-1])
     return gefunden
 
 
@@ -231,17 +171,15 @@ def lies(b: Browser, ki: Ki) -> dict:
     )
     werte = antwort if isinstance(antwort, dict) else {}
     kasten = str(werte.get("kasten") or "")
-    seite = " ".join(text.split())
-    teile = [" ".join(t.split()) for t in re.split(r"\n| / ", kasten) if t.strip()]
-    ganz = " ".join(kasten.split())
-    belegt = teile and (all(t in seite for t in teile) or ganz in seite)
-    falsch = [] if belegt else ["kasten"]
+    seite = " ".join(b.seite.inner_text("body").split())
+    falsch = [] if zitat_belegt(kasten, seite) else ["kasten"]
+    quelle = kasten + "\n" + "\n".join(markiert)
     falsch += [
         f
         for f in ZAHLEN
         if f.endswith("_eur")
         and als_zahl(werte.get(f))
-        and not steht_da(werte[f], kasten)
+        and not steht_da(werte[f], quelle)
     ]
     return {
         "werte": werte,
@@ -271,10 +209,10 @@ def geraet(
         if time.time() > ende:
             print("  Zeit für diesen Anbieter um")
             break
-        if nr and not b.oeffne(url):
+        if not b.oeffne(url):
             break
         reihe = sorted(kombi, key=lambda o: -len(o["weg"]))
-        ok = all(waehle_option(b, ki, o) for o in reihe)
+        ok = all(waehle_option(b, ki, o) for o in reihe) and uebernommen(b, kombi)
         bild = aus / f"{hashlib.md5(f'{url}{nr}'.encode()).hexdigest()[:10]}.png"
         b.seite.screenshot(path=str(bild))
         x = lies(b, ki) if ok else {"werte": {}, "nicht_belegt": [], "belegt": False}

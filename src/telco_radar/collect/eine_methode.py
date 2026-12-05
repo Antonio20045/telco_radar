@@ -22,6 +22,9 @@ EINWILLIGUNG_AB = re.compile(
     r"|verweigern|^\s*reject",
     re.I,
 )
+BOT_RAHMEN = re.compile(
+    r"challenges\.cloudflare\.com|/cdn-cgi/challenge|captcha|perimeterx|datadome", re.I
+)
 KENNUNG = "TelcoRadar/1.0 (Wettbewerbsbeobachtung; ehrlicher Browser)"
 PAUSE_S = 2.0
 ELEMENTE = 150
@@ -63,14 +66,24 @@ _ELEMENTE_JS = r"""
   };
   const sel = "button, a[href], input[type=radio], label, select, [role=button], "
     + "[role=radio], [role=tab], [role=option], [aria-pressed], [aria-checked]";
+  // Ein Eingabefeld mit sichtbarer Beschriftung nicht doppelt aufnehmen: geklickt
+  // wird wie von einem Menschen die Beschriftung (das Feld selbst ist oft 1×1 Pixel
+  // groß und verdeckt). Die Beschriftung erbt dafür den Zustand ihres Feldes.
+  const doppelt = (e) => e.tagName === "INPUT" && e.labels
+    && [...e.labels].some((l) => sichtbar(l) && (l.innerText || "").trim());
+  const zustand = (e) => {
+    const feld = e.tagName === "LABEL" ? e.control : e;
+    return (feld && feld.checked === true)
+      || ["aria-pressed", "aria-checked", "aria-selected"]
+        .some((a) => e.getAttribute(a) === "true");
+  };
   return [...root.querySelectorAll(sel)]
-    .filter((e) => sichtbar(e) && !e.disabled).map((e) => ({
+    .filter((e) => sichtbar(e) && !e.disabled && !doppelt(e)).map((e) => ({
     text: (e.innerText || (e.labels && e.labels[0] && e.labels[0].innerText)
       || e.getAttribute("aria-label")
       || umgebung(e) || e.value || "")
       .replace(/[\s­]+/g, " ").trim().slice(0, 80),
-    markiert: e.checked === true || ["aria-pressed", "aria-checked", "aria-selected"]
-      .some((a) => e.getAttribute(a) === "true"),
+    markiert: zustand(e),
     pfad: pfad(e),
     y: Math.round(e.getBoundingClientRect().top + window.scrollY),
   })).filter((e) => e.text);
@@ -126,6 +139,9 @@ class Browser:
             print(f"  Laden gescheitert: {str(fehler)[:120]}")
             return False
         self.ruhe()
+        if self.bot_schutz():
+            print(f"  Bot-Schutz auf {url}: übersprungen, wird nicht umgangen")
+            return False
         with contextlib.suppress(PlaywrightFehler):
             knoepfe = self.seite.get_by_role("button", name=EINWILLIGUNG_AB)
             for i in range(min(knoepfe.count(), 5)):
@@ -134,6 +150,18 @@ class Browser:
                     self.ruhe()
                     break
         return True
+
+    def bot_schutz(self) -> bool:
+        """Wahr, wenn statt der Seite eine Prüfung „Sind Sie ein Mensch?“ steht
+        (Captcha- oder Challenge-Rahmen). Solche Seiten werden nie umgangen."""
+        for f in self.seite.frames[1:]:
+            if not BOT_RAHMEN.search(f.url):
+                continue
+            with contextlib.suppress(PlaywrightFehler):
+                box = f.frame_element().bounding_box()
+                if box and box["width"] > 50 and box["height"] > 30:
+                    return True
+        return False
 
     def ruhe(self) -> None:
         """Wartet, bis die Seite nach einem Klick zur Ruhe kommt."""
@@ -226,6 +254,27 @@ def steht_da(wert: object, text: str) -> bool:
     if z == int(z):
         formen |= {str(int(z)), f"{int(z):,}".replace(",", "."), f"{int(z)},-"}
     return any(re.search(rf"(?<![\d,.]){re.escape(f)}(?![\d])", text) for f in formen)
+
+
+def zitat_belegt(zitat: str, seite: str, mindest: int = 3) -> bool:
+    """Wahr, wenn das Zitat aus Stücken des Seitentexts besteht. Die KI darf Zeilen
+    aus mehreren Stellen (gewählte Kachel, Kostenkasten) aneinanderreihen; jedes
+    Stück muss aber wörtlich auf der Seite stehen und mindestens ``mindest`` Wörter
+    lang sein, damit kein Zitat aus Einzelwörtern zusammengesetzt wird."""
+    woerter = zitat.split()
+    if not woerter:
+        return False
+    i = 0
+    while i < len(woerter):
+        laenge = 0
+        for j in range(len(woerter), i, -1):
+            if " ".join(woerter[i:j]) in seite:
+                laenge = j - i
+                break
+        if laenge == 0 or (laenge < mindest and i + laenge < len(woerter)):
+            return False
+        i += laenge
+    return True
 
 
 def json_aus(text: str) -> object:

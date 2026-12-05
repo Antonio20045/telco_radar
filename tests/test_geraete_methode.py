@@ -120,3 +120,17 @@ def test_gesamtkosten_mit_monatspreis_fuer_geraet_und_tarif_zusammen():
         "laufzeit_monate": 36,
     }
     assert gm.gesamtkosten(w) == round(1 + 52.99 * 36, 2)
+
+
+def test_zitat_aus_mehreren_stellen_ist_belegt():
+    from telco_radar.collect.eine_methode import zitat_belegt
+
+    seite = (
+        "Zahlungsoptionen 55,50 € mtl. x 24 +299 € Anzahlung Gesamtpreis "
+        "EINMALIGE ZAHLUNG 338,95 € inkl. Bereitstellung 39,95 € "
+        "GESAMTPREIS MONATLICH 95,45 € Monatlich"
+    )
+    zitat = "55,50 € mtl. x 24 +299 € Anzahlung EINMALIGE ZAHLUNG 338,95 €"
+    assert zitat_belegt(zitat, seite)
+    assert not zitat_belegt("Rate 19,00 € mtl. x 36", seite)
+    assert not zitat_belegt("", seite)
