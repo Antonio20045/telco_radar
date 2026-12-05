@@ -1,8 +1,7 @@
 {
  "anbieter": "Telekom",
  "start": "https://www.telekom.de/shop/geraete/smartphones",
+ "geraete": [],
  "datum": "2026-12-05",
- "modell": "nvidia:moonshotai/kimi-k3.1-pro",
- "geraete_gefunden": 0,
- "geraete": []
+ "fehler": "Modell ovh:gpt-oss-120b lieferte KEINE Antwort, nur 8107 Zeichen Denkspur (finish_reason=length, max_tokens=2500). Das Token-Budget dieser Stufe reicht fuer dieses Modell nicht - erhoehen, nicht wiederholen."
 }

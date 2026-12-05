@@ -10,7 +10,7 @@
 | Medimax | 0 | – | 0 | 0 | 0 |  |
 | Norma-Connect | – | – | – | – | – | kein Ergebnis |
 | Saturn | 0 | – | 0 | 0 | 0 |  |
-| Telekom | 0 | – | 0 | 0 | 0 |  |
+| Telekom | 0 | – | 0 | 0 | 0 | Modell ovh:gpt-oss-120b lieferte KEINE Antwort, nur 8107 Zei |
 | Vodafone | 0 | – | 0 | 0 | 0 | Modell ovh:gpt-oss-120b lieferte KEINE Antwort, nur 2296 Zei |
 | WinSIM | 12 | zahlweise 3 | 3 | 3 | 3 |  |
 | congstar | 0 | – | 0 | 0 | 0 | Modell ovh:gpt-oss-120b lieferte KEINE Antwort, nur 2335 Zei |
