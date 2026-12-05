@@ -231,3 +231,10 @@ def test_das_fenster_zaehlt_nach_dem_lauf_nicht_nach_dem_erscheinungstag():
     nachgeholt = dict(_h(1, 4), date="2026-08-28")
     sichtbar = meldungen_seite.zeitung([_w("2026-10-02", [nachgeholt])])
     assert [h["url"] for h in sichtbar] == ["https://example.com/1"]
+
+
+def test_eine_uebernahme_zaehlt_nicht_als_ausgabe():
+    kopie = dict(_w("2026-12-04", [_h(1, 3)]), ausfall=True)
+    echt = _w("2026-11-24", [_h(2, 3)])
+    sichtbar = meldungen_seite.zeitung([kopie, echt])
+    assert [h["url"] for h in sichtbar] == ["https://example.com/2"]

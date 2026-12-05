@@ -92,6 +92,33 @@ def letzte_gueltige_redaktion(reports_dir: Path, vor_datum: str) -> dict | None:
     return None
 
 
+def mit_heutigem(regional: dict, reports_dir: Path, heute: str) -> dict:
+    """Ein zweiter Lauf am selben Tag ergaenzt den Bericht des Tages, statt
+    ihn zu ersetzen: dessen bewertete Meldungen bleiben, die neuen gehen vor.
+
+    04.12.2026: der Lauf um 21 Uhr ersetzte die 90 Meldungen vom Vormittag
+    durch 13, der Nachlauf mit leerem Kontingent diese durch eine Kopie vom
+    24.11. Eine Uebernahme (`redaktion_ausfall`) traegt nichts Eigenes bei.
+    """
+    pfad = reports_dir / f"{heute}.json"
+    try:
+        alt = json.loads(pfad.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return regional
+    if alt.get("redaktion_ausfall"):
+        return regional
+    neu = {k: dict(v or {}) for k, v in regional.items()}
+    for region, bereich in (alt.get("regions") or {}).items():
+        ziel = neu.setdefault(region, dict(bereich or {}, highlights=[]))
+        liste = list(ziel.get("highlights") or [])
+        da = {h.get("url") for h in liste}
+        liste += [
+            h for h in (bereich or {}).get("highlights") or [] if h.get("url") not in da
+        ]
+        ziel["highlights"] = liste
+    return neu
+
+
 def uebernehmen(
     regional: dict,
     body: str,
