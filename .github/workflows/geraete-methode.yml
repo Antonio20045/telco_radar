@@ -1,0 +1,109 @@
+name: Gerätepreise (eine Methode)
+
+# Täglich: die eine Methode (scripts/geraete_methode.py) liest je Anbieter aus
+# config/geraete_methode.yaml die nächsten Geräte und eine wechselnde
+# Stichprobe ihrer Kombinationen, im echten Chromium mit ehrlicher Kennung.
+# Ergebnis: data/state/geraete_methode/<datum>/<anbieter>.json, daraus baut
+# render_site die Geräteseite. Bot-Schutz (403, Captcha) wird nicht umgangen;
+# ein gesperrter Anbieter steht mit 0 Geräten auf der Seite.
+
+on:
+  schedule:
+    - cron: "23 3 * * *"
+  # Neue Methode oder neuer Anbieter: sofort ein Lauf, nicht erst nachts
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/geraete_methode.py'
+      - 'config/geraete_methode.yaml'
+  workflow_dispatch:
+    inputs:
+      nur:
+        description: "Nur diese Anbieter (Leerzeichen-getrennt, optional)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geraete-methode
+  cancel-in-progress: false
+
+jobs:
+  lauf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+      - name: Gerätepreise lesen
+        env:
+          PYTHONPATH: src
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_API_KEY_2: ${{ secrets.LLM_API_KEY_2 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          LLM_HTTP_TIMEOUT: "900"
+          LLM_CALL_BUDGET: "600"
+          NUR: ${{ github.event.inputs.nur }}
+        run: |
+          a=$(printf %s "$LLM_API_KEY" | sha256sum | cut -c1-12)
+          b=$(printf %s "$LLM_API_KEY_2" | sha256sum | cut -c1-12)
+          echo "NVIDIA-Konto 1: ${LLM_API_KEY:+gesetzt}, Konto 2: ${LLM_API_KEY_2:+gesetzt}, verschieden: $([ "$a" != "$b" ] && echo ja || echo nein)"
+          MODELL=""
+          [ -n "$LLM_API_KEY$LLM_API_KEY_2" ] && MODELL="--modell nvidia:moonshotai/kimi-k3.1-pro"
+          [ -z "$LLM_API_KEY" ] && [ -n "$LLM_API_KEY_2" ] && MODELL="--modell nvidia2:moonshotai/kimi-k3.1-pro"
+          echo "KI: ${MODELL:-freie Kette}"
+          set +e
+          timeout 17400 python scripts/geraete_methode.py \
+            --anbieter config/geraete_methode.yaml ${NUR:+--nur $NUR} \
+            --geraete 3 --kombis 5 --minuten 22 --rpm 10 $MODELL \
+            --aus outputs/geraete_methode --ziel data/state/geraete_methode \
+            2>&1 | tee geraete_methode.log
+          echo "Methode beendet mit ${PIPESTATUS[0]}"
+      - name: Protokoll und Bilder
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: geraete-methode-${{ github.run_id }}
+          path: |
+            geraete_methode.log
+            outputs/geraete_methode/**/*.png
+            outputs/geraete_methode/**/bericht.md
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Daten committen
+        run: |
+          git config user.name "telco-radar-bot"
+          git config user.email "actions@users.noreply.github.com"
+          [ -d data/state/geraete_methode ] && git add data/state/geraete_methode
+          python scripts/waechter_leck.py
+          if git diff --cached --quiet; then echo "Keine neuen Daten."; exit 0; fi
+          git commit -m "geraete-methode: Stand $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((2 ** i))
+          done
+          exit 1
+      - name: Seite bauen
+        id: render
+        env:
+          PYTHONPATH: src
+        run: python -m telco_radar.report.bauen --root .
+      - name: Ausliefern und live prüfen
+        if: ${{ !cancelled() && steps.render.outputs.gerendert == 'true' }}
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: scripts/render_deploy.sh geraete.html

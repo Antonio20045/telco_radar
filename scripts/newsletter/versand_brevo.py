@@ -34,7 +34,6 @@ from telco_radar.newsletter.filters import Filtersatz, waehle
 from telco_radar.newsletter.quelle import aus_bericht, aus_promo
 from telco_radar.newsletter.segments import bilde_segmente
 from telco_radar.newsletter.transport import BrevoTransport, Trockenlauf
-from telco_radar.report import geraete_bewegung
 from telco_radar.report.html import MONTHS_DE
 
 WURZEL = Path(__file__).resolve().parents[2]
@@ -114,14 +113,9 @@ def testausgabe(bericht, datum, eintraege, katalog, basis, *, trocken) -> int:
         return 2
     if adresse:
         print(f"::add-mask::{adresse}", flush=True)
-    block = bericht.get("geraete_bewegung")
-    if block is None:
-        block = geraete_bewegung.fuer_bericht(
-            WURZEL, date.fromisoformat(datum), WURZEL / "data" / "reports"
-        )
     nachricht = _ausgabe(
         waehle(eintraege, Filtersatz(), katalog),
-        dict(block, im_newsletter=True),
+        None,
         datum,
         basis,
         seit=datum,

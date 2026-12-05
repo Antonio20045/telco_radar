@@ -1,0 +1,25 @@
+# Anbieter für scripts/geraete_methode.py (eine Methode für alle Anbieter).
+# Je Anbieter steht hier NUR die Übersichtsseite der Smartphones. Alles andere
+# (welche Geräte, welche Wahlmöglichkeiten, welche Preise) findet die Methode
+# selbst. Ein neuer Anbieter ist eine neue Zeile.
+anbieter:
+  - {name: Telekom, start: "https://www.telekom.de/shop/geraete/smartphones"}
+  - {name: Vodafone, start: "https://www.vodafone.de/privat/handys-tablets-tarife/alle-smartphones.html"}
+  - {name: o2, start: "https://www.o2online.de/handys/"}
+  - {name: 1&1, start: "https://www.1und1.de/handy/"}
+  - {name: congstar, start: "https://www.congstar.de/geraete/"}
+  - {name: mobilcom-debitel, start: "https://www.freenet.de/handys-smartphones/handys-mit-vertrag/"}
+  - {name: Blau, start: "https://www.blau.de/e-shop/neue-handys"}
+  - {name: otelo, start: "https://www.otelo.de/handy-mit-vertrag"}
+  - {name: ALDI TALK, start: "https://www.alditalk.de/smartphones"}
+  - {name: klarmobil, start: "https://www.klarmobil.de/handys-mit-vertrag/"}
+  - {name: smartmobil, start: "https://www.smartmobil.de/handys"}
+  - {name: WinSIM, start: "https://www.winsim.de/handys"}
+  - {name: MediaMarkt, start: "https://www.mediamarkt.de/de/category/smartphone-tarife-577.html"}
+  - {name: Saturn, start: "https://www.saturn.de/de/category/smartphones-tarife-467.html"}
+  - {name: Coolblue, start: "https://www.coolblue.de/handys"}
+  - {name: expert, start: "https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones"}
+  - {name: Medimax, start: "https://www.medimax.de/c/116/telefon-navi/handy-smartphone/smartphones"}
+  - {name: ElectronicPartner, start: "https://www.ep.de/c/116/telefon-navi/handy-smartphone/smartphones"}
+  - {name: Edeka smart, start: "https://bestellung.edeka-smart.de/collections/all"}
+  - {name: Norma Connect, start: "https://bestellung.norma-connect.de/collections/all"}
