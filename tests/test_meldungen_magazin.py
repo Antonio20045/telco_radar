@@ -131,23 +131,20 @@ def test_ein_neuer_lauf_schiebt_wichtiges_der_woche_nicht_weg():
 
 
 def test_aelter_als_das_fenster_steht_nur_in_frueheren_ausgaben():
-    from datetime import date, timedelta
+    n = meldungen_seite.FENSTER_AUSGABEN
+    wochen = [_w(f"2026-10-{30 - i:02d}", [_h(i, 3)]) for i in range(n + 1)]
+    sichtbar = meldungen_seite.zeitung(wochen)
+    assert len(sichtbar) == n
+    assert f"https://example.com/{n}" not in {h["url"] for h in sichtbar}
 
-    stichtag = date(2026, 10, 12)
-    tage = meldungen_seite.FENSTER_TAGE
-    drin = (stichtag - timedelta(days=tage)).isoformat()
-    raus = (stichtag - timedelta(days=tage + 1)).isoformat()
-    sichtbar = meldungen_seite.zeitung(
-        [
-            _w(stichtag.isoformat(), [_h(1, 2)]),
-            _w(drin, [_h(2, 5)]),
-            _w(raus, [_h(3, 5)]),
-        ]
-    )
-    assert [h["url"] for h in sichtbar] == [
-        "https://example.com/2",
-        "https://example.com/1",
-    ]
+
+def test_nach_einer_pause_bleibt_die_seite_voll():
+    """04.12.2026: der erste Lauf nach zehn Tagen Stillstand brachte 13
+    Meldungen; nach Kalendertagen stand die Seite fast leer da."""
+    duenn = _w("2026-12-04", [_h(1, 4)])
+    vorher = _w("2026-11-24", [_h(i, 3) for i in range(2, 40)])
+    sichtbar = meldungen_seite.zeitung([duenn, vorher])
+    assert len(sichtbar) == 39 and sichtbar[0]["url"] == "https://example.com/1"
 
 
 def test_ki_anbieter_stehen_nicht_auf_der_meldungsseite():
@@ -234,3 +231,10 @@ def test_das_fenster_zaehlt_nach_dem_lauf_nicht_nach_dem_erscheinungstag():
     nachgeholt = dict(_h(1, 4), date="2026-08-28")
     sichtbar = meldungen_seite.zeitung([_w("2026-10-02", [nachgeholt])])
     assert [h["url"] for h in sichtbar] == ["https://example.com/1"]
+
+
+def test_eine_uebernahme_zaehlt_nicht_als_ausgabe():
+    kopie = dict(_w("2026-12-04", [_h(1, 3)]), ausfall=True)
+    echt = _w("2026-11-24", [_h(2, 3)])
+    sichtbar = meldungen_seite.zeitung([kopie, echt])
+    assert [h["url"] for h in sichtbar] == ["https://example.com/2"]

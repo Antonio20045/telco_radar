@@ -3,29 +3,29 @@
   "congstar": {
    "abweichend": 0,
    "angezeigt": 800,
-   "anteil_bestaetigt": 0.6207,
-   "anteil_im_fenster": 0.6207,
+   "anteil_bestaetigt": 0.6316,
+   "anteil_im_fenster": 0.6316,
    "ausfall": [],
    "bestaetigt": 360,
-   "besuche": 590,
-   "buendel_besucht": 590,
+   "besuche": 600,
+   "buendel_besucht": 600,
    "buendel_je_besuch": 1.0,
    "erfassungsluecke": 0,
    "gruende": {
-    "Auswahl nicht gefunden": 220
+    "Auswahl nicht gefunden": 230
    },
    "heute_geprueft": 360,
    "im_fenster": 360,
    "messung_fehlt": null,
    "mit_bild": 328,
    "name": "congstar",
-   "nicht_pruefbar": 220,
-   "pruefbar": 580,
-   "sekunden": 10057.6,
+   "nicht_pruefbar": 230,
+   "pruefbar": 570,
+   "sekunden": 10215.0,
    "sekunden_je_besuch": 17.0,
    "teilweise": 0,
    "ueberfaellig": 440,
-   "zurueckgestellt": 920
+   "zurueckgestellt": 1130
   },
   "o2": {
    "abweichend": 11,
@@ -355,22 +355,32 @@
    "lauf_id": "e7d9f3e03a02",
    "sekunden": 118.4,
    "zurueckgestellt": 220
+  },
+  {
+   "anbieter": "congstar",
+   "ausfall": null,
+   "besuche": 10,
+   "buendel": 10,
+   "datum": "2026-12-04",
+   "lauf_id": "fd9437d2e704",
+   "sekunden": 157.4,
+   "zurueckgestellt": 210
   }
  ],
  "summe": {
   "abweichend": 11,
   "angezeigt": 7026,
-  "anteil_bestaetigt": 0.7008,
-  "anteil_im_fenster": 0.953,
+  "anteil_bestaetigt": 0.7023,
+  "anteil_im_fenster": 0.9551,
   "ausfall": [],
   "bestaetigt": 3282,
-  "besuche": 2239,
-  "buendel_besucht": 6816,
+  "besuche": 2249,
+  "buendel_besucht": 6826,
   "buendel_je_besuch": 3.04,
   "erfassungsluecke": 1170,
   "gruende": {
    "Auswahl auf der Seite gesperrt": 156,
-   "Auswahl nicht gefunden": 224,
+   "Auswahl nicht gefunden": 234,
    "Browser": 1,
    "Die Seite zeigt einen anderen Tarif": 30,
    "Die Seite übernimmt # Monate nicht": 34,
@@ -384,12 +394,12 @@
   "im_fenster": 4463,
   "messung_fehlt": null,
   "mit_bild": 3108,
-  "nicht_pruefbar": 2343,
-  "pruefbar": 4683,
-  "sekunden": 48055.9,
-  "sekunden_je_besuch": 21.5,
+  "nicht_pruefbar": 2353,
+  "pruefbar": 4673,
+  "sekunden": 48213.3,
+  "sekunden_je_besuch": 21.4,
   "teilweise": 0,
   "ueberfaellig": 2563,
-  "zurueckgestellt": 920
+  "zurueckgestellt": 1130
  }
 }

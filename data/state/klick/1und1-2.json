@@ -1,7 +1,7 @@
 {
  "anbieter": "1und1-2",
- "datum": "2026-12-04",
- "dauer_sekunden": 61.2,
+ "datum": "2026-12-05",
+ "dauer_sekunden": 33.9,
  "format": 1,
  "frischegrenze_tage": 3,
  "grund": "robots.txt nicht lesbar (HTTP 403)",
@@ -11,8 +11,8 @@
  "name": "1&1",
  "seiten": [
   {
-   "adresse": "https://mobile.1und1.de/iphone-17",
-   "geraet": "apple-iphone-17",
+   "adresse": "https://mobile.1und1.de/iphone-17-pro",
+   "geraet": "apple-iphone-17-pro",
    "gescheitert": 0,
    "grund": "robots.txt nicht lesbar (HTTP 403)",
    "http_status": null,
@@ -34,8 +34,215 @@
    "zustand": "neu"
   },
   {
-   "adresse": "https://mobile.1und1.de/iphone-17-pro-max",
-   "geraet": "apple-iphone-17-pro-max",
+   "adresse": "https://mobile.1und1.de/iphone-18-pro-max",
+   "geraet": "apple-iphone-18-pro-max",
+   "gescheitert": 0,
+   "grund": "robots.txt nicht lesbar (HTTP 403)",
+   "http_status": null,
+   "kombinationen": [],
+   "ladung": null,
+   "speicher_gb": null,
+   "sperre": null,
+   "status": "gesperrt",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": null,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 0,
+    "knoepfe_gesucht": 0
+   },
+   "verworfen": 0,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://mobile.1und1.de/google-pixel-10a",
+   "geraet": "google-pixel-10a",
+   "gescheitert": 0,
+   "grund": "robots.txt nicht lesbar (HTTP 403)",
+   "http_status": null,
+   "kombinationen": [],
+   "ladung": null,
+   "speicher_gb": null,
+   "sperre": null,
+   "status": "gesperrt",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": null,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 0,
+    "knoepfe_gesucht": 0
+   },
+   "verworfen": 0,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://mobile.1und1.de/google-pixel-11-pro-xl",
+   "geraet": "google-pixel-11-pro-xl",
+   "gescheitert": 0,
+   "grund": "robots.txt nicht lesbar (HTTP 403)",
+   "http_status": null,
+   "kombinationen": [],
+   "ladung": null,
+   "speicher_gb": null,
+   "sperre": null,
+   "status": "gesperrt",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": null,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 0,
+    "knoepfe_gesucht": 0
+   },
+   "verworfen": 0,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://mobile.1und1.de/motorola-razr-70",
+   "geraet": "motorola-razr-70",
+   "gescheitert": 0,
+   "grund": "robots.txt nicht lesbar (HTTP 403)",
+   "http_status": null,
+   "kombinationen": [],
+   "ladung": null,
+   "speicher_gb": null,
+   "sperre": null,
+   "status": "gesperrt",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": null,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 0,
+    "knoepfe_gesucht": 0
+   },
+   "verworfen": 0,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://mobile.1und1.de/samsung-galaxy-a27-5g",
+   "geraet": "samsung-galaxy-a27",
+   "gescheitert": 0,
+   "grund": "robots.txt nicht lesbar (HTTP 403)",
+   "http_status": null,
+   "kombinationen": [],
+   "ladung": null,
+   "speicher_gb": null,
+   "sperre": null,
+   "status": "gesperrt",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": null,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 0,
+    "knoepfe_gesucht": 0
+   },
+   "verworfen": 0,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://mobile.1und1.de/samsung-galaxy-s26-fe",
+   "geraet": "samsung-galaxy-s26-fe",
+   "gescheitert": 0,
+   "grund": "robots.txt nicht lesbar (HTTP 403)",
+   "http_status": null,
+   "kombinationen": [],
+   "ladung": null,
+   "speicher_gb": null,
+   "sperre": null,
+   "status": "gesperrt",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": null,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 0,
+    "knoepfe_gesucht": 0
+   },
+   "verworfen": 0,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://mobile.1und1.de/samsung-galaxy-z-fold8",
+   "geraet": "samsung-galaxy-z-fold8",
+   "gescheitert": 0,
+   "grund": "robots.txt nicht lesbar (HTTP 403)",
+   "http_status": null,
+   "kombinationen": [],
+   "ladung": null,
+   "speicher_gb": null,
+   "sperre": null,
+   "status": "gesperrt",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": null,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 0,
+    "knoepfe_gesucht": 0
+   },
+   "verworfen": 0,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://mobile.1und1.de/xiaomi-17t-pro",
+   "geraet": "xiaomi-17t-pro",
+   "gescheitert": 0,
+   "grund": "robots.txt nicht lesbar (HTTP 403)",
+   "http_status": null,
+   "kombinationen": [],
+   "ladung": null,
+   "speicher_gb": null,
+   "sperre": null,
+   "status": "gesperrt",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": null,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 0,
+    "knoepfe_gesucht": 0
+   },
+   "verworfen": 0,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://mobile.1und1.de/xiaomi-redmi-note-17-5g",
+   "geraet": "xiaomi-redmi-note-17",
+   "gescheitert": 0,
+   "grund": "robots.txt nicht lesbar (HTTP 403)",
+   "http_status": null,
+   "kombinationen": [],
+   "ladung": null,
+   "speicher_gb": null,
+   "sperre": null,
+   "status": "gesperrt",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": null,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 0,
+    "knoepfe_gesucht": 0
+   },
+   "verworfen": 0,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://mobile.1und1.de/iphone-17",
+   "geraet": "apple-iphone-17",
    "gescheitert": 0,
    "grund": "robots.txt nicht lesbar (HTTP 403)",
    "http_status": null,
@@ -80,54 +287,8 @@
    "zustand": "neu"
   },
   {
-   "adresse": "https://mobile.1und1.de/iphone-air",
-   "geraet": "apple-iphone-air",
-   "gescheitert": 0,
-   "grund": "robots.txt nicht lesbar (HTTP 403)",
-   "http_status": null,
-   "kombinationen": [],
-   "ladung": null,
-   "speicher_gb": null,
-   "sperre": null,
-   "status": "gesperrt",
-   "stoerung": null,
-   "struktur": {
-    "anteil_felder": null,
-    "anteil_knoepfe": null,
-    "felder_gefunden": 0,
-    "felder_gesucht": 0,
-    "knoepfe_gefunden": 0,
-    "knoepfe_gesucht": 0
-   },
-   "verworfen": 0,
-   "zustand": "neu"
-  },
-  {
    "adresse": "https://mobile.1und1.de/fairphone-6",
    "geraet": "fairphone-6",
-   "gescheitert": 0,
-   "grund": "robots.txt nicht lesbar (HTTP 403)",
-   "http_status": null,
-   "kombinationen": [],
-   "ladung": null,
-   "speicher_gb": null,
-   "sperre": null,
-   "status": "gesperrt",
-   "stoerung": null,
-   "struktur": {
-    "anteil_felder": null,
-    "anteil_knoepfe": null,
-    "felder_gefunden": 0,
-    "felder_gesucht": 0,
-    "knoepfe_gefunden": 0,
-    "knoepfe_gesucht": 0
-   },
-   "verworfen": 0,
-   "zustand": "neu"
-  },
-  {
-   "adresse": "https://mobile.1und1.de/google-pixel-11",
-   "geraet": "google-pixel-11",
    "gescheitert": 0,
    "grund": "robots.txt nicht lesbar (HTTP 403)",
    "http_status": null,
@@ -172,54 +333,8 @@
    "zustand": "neu"
   },
   {
-   "adresse": "https://mobile.1und1.de/honor-600",
-   "geraet": "honor-600",
-   "gescheitert": 0,
-   "grund": "robots.txt nicht lesbar (HTTP 403)",
-   "http_status": null,
-   "kombinationen": [],
-   "ladung": null,
-   "speicher_gb": null,
-   "sperre": null,
-   "status": "gesperrt",
-   "stoerung": null,
-   "struktur": {
-    "anteil_felder": null,
-    "anteil_knoepfe": null,
-    "felder_gefunden": 0,
-    "felder_gesucht": 0,
-    "knoepfe_gefunden": 0,
-    "knoepfe_gesucht": 0
-   },
-   "verworfen": 0,
-   "zustand": "neu"
-  },
-  {
    "adresse": "https://mobile.1und1.de/honor-magic8-lite",
    "geraet": "honor-magic8-lite",
-   "gescheitert": 0,
-   "grund": "robots.txt nicht lesbar (HTTP 403)",
-   "http_status": null,
-   "kombinationen": [],
-   "ladung": null,
-   "speicher_gb": null,
-   "sperre": null,
-   "status": "gesperrt",
-   "stoerung": null,
-   "struktur": {
-    "anteil_felder": null,
-    "anteil_knoepfe": null,
-    "felder_gefunden": 0,
-    "felder_gesucht": 0,
-    "knoepfe_gefunden": 0,
-    "knoepfe_gesucht": 0
-   },
-   "verworfen": 0,
-   "zustand": "neu"
-  },
-  {
-   "adresse": "https://mobile.1und1.de/nothing-phone-3",
-   "geraet": "nothing-phone-3",
    "gescheitert": 0,
    "grund": "robots.txt nicht lesbar (HTTP 403)",
    "http_status": null,
@@ -264,54 +379,8 @@
    "zustand": "neu"
   },
   {
-   "adresse": "https://mobile.1und1.de/samsung-galaxy-a57",
-   "geraet": "samsung-galaxy-a57",
-   "gescheitert": 0,
-   "grund": "robots.txt nicht lesbar (HTTP 403)",
-   "http_status": null,
-   "kombinationen": [],
-   "ladung": null,
-   "speicher_gb": null,
-   "sperre": null,
-   "status": "gesperrt",
-   "stoerung": null,
-   "struktur": {
-    "anteil_felder": null,
-    "anteil_knoepfe": null,
-    "felder_gefunden": 0,
-    "felder_gesucht": 0,
-    "knoepfe_gefunden": 0,
-    "knoepfe_gesucht": 0
-   },
-   "verworfen": 0,
-   "zustand": "neu"
-  },
-  {
    "adresse": "https://mobile.1und1.de/samsung-galaxy-s26",
    "geraet": "samsung-galaxy-s26",
-   "gescheitert": 0,
-   "grund": "robots.txt nicht lesbar (HTTP 403)",
-   "http_status": null,
-   "kombinationen": [],
-   "ladung": null,
-   "speicher_gb": null,
-   "sperre": null,
-   "status": "gesperrt",
-   "stoerung": null,
-   "struktur": {
-    "anteil_felder": null,
-    "anteil_knoepfe": null,
-    "felder_gefunden": 0,
-    "felder_gesucht": 0,
-    "knoepfe_gefunden": 0,
-    "knoepfe_gesucht": 0
-   },
-   "verworfen": 0,
-   "zustand": "neu"
-  },
-  {
-   "adresse": "https://mobile.1und1.de/samsung-galaxy-s26-plus",
-   "geraet": "samsung-galaxy-s26-plus",
    "gescheitert": 0,
    "grund": "robots.txt nicht lesbar (HTTP 403)",
    "http_status": null,
@@ -356,54 +425,8 @@
    "zustand": "neu"
   },
   {
-   "adresse": "https://mobile.1und1.de/samsung-galaxy-z-fold8-ultra",
-   "geraet": "samsung-galaxy-z-fold8-ultra",
-   "gescheitert": 0,
-   "grund": "robots.txt nicht lesbar (HTTP 403)",
-   "http_status": null,
-   "kombinationen": [],
-   "ladung": null,
-   "speicher_gb": null,
-   "sperre": null,
-   "status": "gesperrt",
-   "stoerung": null,
-   "struktur": {
-    "anteil_felder": null,
-    "anteil_knoepfe": null,
-    "felder_gefunden": 0,
-    "felder_gesucht": 0,
-    "knoepfe_gefunden": 0,
-    "knoepfe_gesucht": 0
-   },
-   "verworfen": 0,
-   "zustand": "neu"
-  },
-  {
    "adresse": "https://mobile.1und1.de/xiaomi-17t",
    "geraet": "xiaomi-17t",
-   "gescheitert": 0,
-   "grund": "robots.txt nicht lesbar (HTTP 403)",
-   "http_status": null,
-   "kombinationen": [],
-   "ladung": null,
-   "speicher_gb": null,
-   "sperre": null,
-   "status": "gesperrt",
-   "stoerung": null,
-   "struktur": {
-    "anteil_felder": null,
-    "anteil_knoepfe": null,
-    "felder_gefunden": 0,
-    "felder_gesucht": 0,
-    "knoepfe_gefunden": 0,
-    "knoepfe_gesucht": 0
-   },
-   "verworfen": 0,
-   "zustand": "neu"
-  },
-  {
-   "adresse": "https://mobile.1und1.de/xiaomi-18-pro",
-   "geraet": "xiaomi-18-pro",
    "gescheitert": 0,
    "grund": "robots.txt nicht lesbar (HTTP 403)",
    "http_status": null,
@@ -446,61 +469,41 @@
    },
    "verworfen": 0,
    "zustand": "neu"
-  },
-  {
-   "adresse": "https://mobile.1und1.de/xiaomi-redmi-note-17-pro-5g",
-   "geraet": "xiaomi-redmi-note-17-pro",
-   "gescheitert": 0,
-   "grund": "robots.txt nicht lesbar (HTTP 403)",
-   "http_status": null,
-   "kombinationen": [],
-   "ladung": null,
-   "speicher_gb": null,
-   "sperre": null,
-   "status": "gesperrt",
-   "stoerung": null,
-   "struktur": {
-    "anteil_felder": null,
-    "anteil_knoepfe": null,
-    "felder_gefunden": 0,
-    "felder_gesucht": 0,
-    "knoepfe_gefunden": 0,
-    "knoepfe_gesucht": 0
-   },
-   "verworfen": 0,
-   "zustand": "neu"
   }
  ],
- "seitengrund": null,
- "seitenstand": null,
+ "seitengrund": "41 Seiten aus den Übersichten (Übersicht https://mobile.1und1.de/smartphones am 04.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 All-Net-Flat S am 04.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 All-Net-Flat M am 04.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 All-Net-Flat L am 04.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited on demand S am 04.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited on demand M am 04.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited on demand L am 04.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited XL am 04.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; keine Kachel, 41 Seiten des Laufs vom 04.12.2026)",
+ "seitenstand": {
+  "datei": "2026-12-04",
+  "liste": "2026-12-04"
+ },
  "ueberfaellig": [
+  "https://mobile.1und1.de/iphone-17-pro",
+  "https://mobile.1und1.de/iphone-18-pro-max",
+  "https://mobile.1und1.de/google-pixel-10a",
+  "https://mobile.1und1.de/google-pixel-11-pro-xl",
+  "https://mobile.1und1.de/motorola-razr-70",
+  "https://mobile.1und1.de/samsung-galaxy-a27-5g",
+  "https://mobile.1und1.de/samsung-galaxy-s26-fe",
+  "https://mobile.1und1.de/samsung-galaxy-z-fold8",
+  "https://mobile.1und1.de/xiaomi-17t-pro",
+  "https://mobile.1und1.de/xiaomi-redmi-note-17-5g",
   "https://mobile.1und1.de/iphone-17",
-  "https://mobile.1und1.de/iphone-17-pro-max",
   "https://mobile.1und1.de/iphone-18-pro",
-  "https://mobile.1und1.de/iphone-air",
   "https://mobile.1und1.de/fairphone-6",
-  "https://mobile.1und1.de/google-pixel-11",
   "https://mobile.1und1.de/google-pixel-11-pro-fold",
-  "https://mobile.1und1.de/honor-600",
   "https://mobile.1und1.de/honor-magic8-lite",
-  "https://mobile.1und1.de/nothing-phone-3",
   "https://mobile.1und1.de/samsung-galaxy-a17-5g",
-  "https://mobile.1und1.de/samsung-galaxy-a57",
   "https://mobile.1und1.de/samsung-galaxy-s26",
-  "https://mobile.1und1.de/samsung-galaxy-s26-plus",
   "https://mobile.1und1.de/samsung-galaxy-z-flip8",
-  "https://mobile.1und1.de/samsung-galaxy-z-fold8-ultra",
   "https://mobile.1und1.de/xiaomi-17t",
-  "https://mobile.1und1.de/xiaomi-18-pro",
-  "https://mobile.1und1.de/xiaomi-redmi-17c-5g",
-  "https://mobile.1und1.de/xiaomi-redmi-note-17-pro-5g"
+  "https://mobile.1und1.de/xiaomi-redmi-17c-5g"
  ],
  "uebersichten": [
   {
    "adresse": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-s-mvl&chosenNet=1u1&lightbox=true&bk=false",
    "beleg": {
     "seite": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-s-mvl&chosenNet=1u1&lightbox=true&bk=false",
-    "zeitpunkt": "2026-12-04T12:27:20Z"
+    "zeitpunkt": "2026-12-05T06:21:47Z"
    },
    "grund": "robots.txt nicht lesbar (HTTP 403)",
    "http_status": null,
@@ -521,7 +524,7 @@
      "adresse": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-s-mvl&chosenNet=1u1&lightbox=true&bk=false",
      "beleg": {
       "seite": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-s-mvl&chosenNet=1u1&lightbox=true&bk=false",
-      "zeitpunkt": "2026-12-04T12:27:20Z"
+      "zeitpunkt": "2026-12-05T06:21:47Z"
      },
      "grund": "robots.txt nicht lesbar (HTTP 403)",
      "http_status": null,
@@ -539,7 +542,7 @@
    "adresse": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-m-mvl&chosenNet=1u1&lightbox=true&bk=false",
    "beleg": {
     "seite": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-m-mvl&chosenNet=1u1&lightbox=true&bk=false",
-    "zeitpunkt": "2026-12-04T12:27:23Z"
+    "zeitpunkt": "2026-12-05T06:21:49Z"
    },
    "grund": "robots.txt nicht lesbar (HTTP 403)",
    "http_status": null,
@@ -560,7 +563,7 @@
      "adresse": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-m-mvl&chosenNet=1u1&lightbox=true&bk=false",
      "beleg": {
       "seite": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-m-mvl&chosenNet=1u1&lightbox=true&bk=false",
-      "zeitpunkt": "2026-12-04T12:27:23Z"
+      "zeitpunkt": "2026-12-05T06:21:49Z"
      },
      "grund": "robots.txt nicht lesbar (HTTP 403)",
      "http_status": null,
@@ -578,7 +581,7 @@
    "adresse": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-l-mvl&chosenNet=1u1&lightbox=true&bk=false",
    "beleg": {
     "seite": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-l-mvl&chosenNet=1u1&lightbox=true&bk=false",
-    "zeitpunkt": "2026-12-04T12:27:25Z"
+    "zeitpunkt": "2026-12-05T06:21:50Z"
    },
    "grund": "robots.txt nicht lesbar (HTTP 403)",
    "http_status": null,
@@ -599,7 +602,7 @@
      "adresse": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-l-mvl&chosenNet=1u1&lightbox=true&bk=false",
      "beleg": {
       "seite": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-l-mvl&chosenNet=1u1&lightbox=true&bk=false",
-      "zeitpunkt": "2026-12-04T12:27:25Z"
+      "zeitpunkt": "2026-12-05T06:21:50Z"
      },
      "grund": "robots.txt nicht lesbar (HTTP 403)",
      "http_status": null,
@@ -617,7 +620,7 @@
    "adresse": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-s-mvl&chosenNet=1u1&lightbox=true&bk=false",
    "beleg": {
     "seite": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-s-mvl&chosenNet=1u1&lightbox=true&bk=false",
-    "zeitpunkt": "2026-12-04T12:27:27Z"
+    "zeitpunkt": "2026-12-05T06:21:51Z"
    },
    "grund": "robots.txt nicht lesbar (HTTP 403)",
    "http_status": null,
@@ -638,7 +641,7 @@
      "adresse": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-s-mvl&chosenNet=1u1&lightbox=true&bk=false",
      "beleg": {
       "seite": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-s-mvl&chosenNet=1u1&lightbox=true&bk=false",
-      "zeitpunkt": "2026-12-04T12:27:27Z"
+      "zeitpunkt": "2026-12-05T06:21:51Z"
      },
      "grund": "robots.txt nicht lesbar (HTTP 403)",
      "http_status": null,
@@ -656,7 +659,7 @@
    "adresse": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-m-mvl&chosenNet=1u1&lightbox=true&bk=false",
    "beleg": {
     "seite": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-m-mvl&chosenNet=1u1&lightbox=true&bk=false",
-    "zeitpunkt": "2026-12-04T12:27:29Z"
+    "zeitpunkt": "2026-12-05T06:21:52Z"
    },
    "grund": "robots.txt nicht lesbar (HTTP 403)",
    "http_status": null,
@@ -677,7 +680,7 @@
      "adresse": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-m-mvl&chosenNet=1u1&lightbox=true&bk=false",
      "beleg": {
       "seite": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-m-mvl&chosenNet=1u1&lightbox=true&bk=false",
-      "zeitpunkt": "2026-12-04T12:27:29Z"
+      "zeitpunkt": "2026-12-05T06:21:52Z"
      },
      "grund": "robots.txt nicht lesbar (HTTP 403)",
      "http_status": null,
@@ -695,7 +698,7 @@
    "adresse": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-l-mvl&chosenNet=1u1&lightbox=true&bk=false",
    "beleg": {
     "seite": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-l-mvl&chosenNet=1u1&lightbox=true&bk=false",
-    "zeitpunkt": "2026-12-04T12:27:32Z"
+    "zeitpunkt": "2026-12-05T06:21:54Z"
    },
    "grund": "robots.txt nicht lesbar (HTTP 403)",
    "http_status": null,
@@ -716,7 +719,7 @@
      "adresse": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-l-mvl&chosenNet=1u1&lightbox=true&bk=false",
      "beleg": {
       "seite": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-l-mvl&chosenNet=1u1&lightbox=true&bk=false",
-      "zeitpunkt": "2026-12-04T12:27:32Z"
+      "zeitpunkt": "2026-12-05T06:21:54Z"
      },
      "grund": "robots.txt nicht lesbar (HTTP 403)",
      "http_status": null,
@@ -734,7 +737,7 @@
    "adresse": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-xl-ovl&chosenNet=1u1&lightbox=true&bk=false",
    "beleg": {
     "seite": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-xl-ovl&chosenNet=1u1&lightbox=true&bk=false",
-    "zeitpunkt": "2026-12-04T12:27:34Z"
+    "zeitpunkt": "2026-12-05T06:21:55Z"
    },
    "grund": "robots.txt nicht lesbar (HTTP 403)",
    "http_status": null,
@@ -755,7 +758,7 @@
      "adresse": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-xl-ovl&chosenNet=1u1&lightbox=true&bk=false",
      "beleg": {
       "seite": "https://mobile.1und1.de/details-all-net-flat-preisliste?chosenTariff=tariff-anf-xxl-unlimited-xl-ovl&chosenNet=1u1&lightbox=true&bk=false",
-      "zeitpunkt": "2026-12-04T12:27:34Z"
+      "zeitpunkt": "2026-12-05T06:21:55Z"
      },
      "grund": "robots.txt nicht lesbar (HTTP 403)",
      "http_status": null,
@@ -771,5 +774,5 @@
   }
  ],
  "vertragsform": "ein_vertrag",
- "zeitbudget_sekunden": 10270
+ "zeitbudget_sekunden": 10272
 }

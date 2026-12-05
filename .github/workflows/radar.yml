@@ -16,9 +16,9 @@ on:
   workflow_dispatch:
     inputs:
       lookback_days:
-        description: "Only consider items newer than N days"
+        description: "Only consider items newer than N days (empty: 8, after a pause back to the last report, max 21)"
         required: false
-        default: "8"
+        default: ""
       sources_only:
         description: "Diagnostic only: run validate_sources.py + rescue_sources.py, no LLM/commit/deploy"
         required: false
@@ -162,6 +162,7 @@ jobs:
           # If MOONSHOT_API_KEY is set, the pipeline uses Moonshot/Kimi
           # (OpenAI-compatible) automatically; otherwise it falls back to Anthropic.
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_API_KEY_2: ${{ secrets.LLM_API_KEY_2 }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' && secrets.ANTHROPIC_API_KEY || secrets.ANTHROPIC }}
           BRAVE_API_KEY: ${{ secrets.BRAVE_API_KEY }}
           # Kostenlose KI-Anbieter (llm_provider: frei, config/settings.yaml
@@ -190,7 +191,7 @@ jobs:
           set -o pipefail
           rc=0
           python -m telco_radar.pipeline --root . \
-            --lookback-days "${{ github.event.inputs.lookback_days || 8 }}" \
+            --lookback-days "${{ github.event.inputs.lookback_days || 0 }}" \
             2>&1 | tee pipeline.log || rc=$?
           if [ "$rc" -eq 3 ]; then echo "render_ausfall=true" >> "$GITHUB_OUTPUT"; fi
           exit "$rc"

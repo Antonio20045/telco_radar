@@ -4,7 +4,7 @@ Vorbild ist die Weltseite von The Atlantic: oben drei Spalten mit dem
 Aufmacher in der Mitte, darunter eine Bildreihe, ein farbiger Schwerpunkt
 je Thema, die uebrigen Meldungen als ruhige Liste und am Ende Deutschland.
 
-Die Seite zeigt die wichtigsten Meldungen der letzten `FENSTER_TAGE` Tage,
+Die Seite zeigt die wichtigsten Meldungen der letzten `FENSTER_AUSGABEN` Ausgaben,
 egal aus welchem Lauf (Antonio, 04.12.2026: ein Lauf darf Wichtiges nicht
 wegschieben). Reihenfolge: Dringlichkeit, dann Zahl der Quellen, dann
 Bezug zu uns, dann Datum. Aelteres steht in den frueheren Ausgaben
@@ -34,7 +34,7 @@ SCHWERPUNKT_MIND = 3
 STROM_SICHTBAR = 18
 MIND_BREITE_SPALTE = 400
 DEUTSCHLAND = "DE"
-FENSTER_TAGE = 7
+FENSTER_AUSGABEN = 7
 AUSLANDSMARKE = "t-mobile"
 
 
@@ -117,32 +117,28 @@ def rang(h: dict) -> tuple:
 
 
 def zeitung(wochen: list[dict], ohne_region: str | None = None) -> list[dict]:
-    """Die Meldungen der letzten `FENSTER_TAGE` Tage aus allen Ausgaben.
+    """Die Meldungen der letzten `FENSTER_AUSGABEN` Ausgaben.
 
     `wochen` ist `[{"date", "highlights"}]` mit der neuesten Ausgabe vorn.
-    Steht eine Adresse in mehreren Ausgaben, gilt die neueste. Das Fenster
-    zaehlt nach dem Lauf, der die Meldung brachte, nicht nach ihrem
-    Erscheinungstag: nach einer Pause holt ein Lauf auch Aelteres nach
-    (`dedupe.rueckschau_tage`), und das ist dann neu fuer uns. Sortiert nach
-    `rang`; `ohne_region` faellt ganz weg.
+    Steht eine Adresse in mehreren Ausgaben, gilt die neueste. Gezaehlt wird
+    nach Ausgaben, nicht nach Kalendertagen: nach einer Pause oder einem
+    duennen Lauf (04.12.2026: 13 Meldungen nach zehn Tagen Stillstand) bleibt
+    die Seite so voll wie eine Woche taeglicher Laeufe. Sortiert nach
+    `rang`; `ohne_region` faellt ganz weg. Eine Uebernahme (Lauf ohne
+    Bewertung, `ausfall`) ist eine Kopie einer aelteren Ausgabe und zaehlt
+    nicht mit, solange es eine echte Ausgabe gibt.
     """
-    if not wochen:
-        return []
-    stichtag = _tag({}, wochen[0].get("date"))
     gesehen: set[str] = set()
     sichtbar: list[dict] = []
-    for woche in wochen:
+    echte = [w for w in wochen or [] if not w.get("ausfall")] or wochen or []
+    for woche in echte[:FENSTER_AUSGABEN]:
         for h in woche.get("highlights") or []:
             schluessel = normalize_url(h.get("url") or "") or str(id(h))
             if schluessel in gesehen:
                 continue
             gesehen.add(schluessel)
-            if ohne_region is not None and h.get("region") == ohne_region:
-                continue
-            h = dict(h, lauf=woche.get("date"))
-            tag = _tag({}, h["lauf"])
-            if stichtag is None or tag is None or (stichtag - tag).days <= FENSTER_TAGE:
-                sichtbar.append(h)
+            if ohne_region is None or h.get("region") != ohne_region:
+                sichtbar.append(dict(h, lauf=woche.get("date")))
     sichtbar.sort(key=rang, reverse=True)
     return sichtbar
 

@@ -367,3 +367,18 @@ def test_pipeline_behaelt_redaktion_bei_leerer_quellenliste(
     assert "Testbetreiber senkt Preis" in html
     assert "Diese Woche keine priorisierte Meldung" not in html
     assert "Roh-Digest" not in html
+
+
+def test_zweiter_lauf_am_selben_tag_ersetzt_den_bericht_nicht(tmp_path):
+    """04.12.2026: der Nachlauf mit leerem Kontingent ersetzte die bewerteten
+    Meldungen des Tages durch eine Kopie vom 24.11."""
+    from telco_radar.analyze.redaktion_kontinuitaet import mit_heutigem
+
+    vormittag = _bericht("2026-12-04")
+    (tmp_path / "2026-12-04.json").write_text(json.dumps(vormittag), encoding="utf-8")
+    leer = {k: dict(v, highlights=[]) for k, v in vormittag["regions"].items()}
+    zusammen = mit_heutigem(leer, tmp_path, "2026-12-04")
+    assert rk.bewertete_meldungen({"regions": zusammen}) == rk.bewertete_meldungen(
+        vormittag
+    )
+    assert mit_heutigem(leer, tmp_path, "2026-12-05") == leer
