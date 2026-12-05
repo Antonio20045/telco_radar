@@ -1,0 +1,7 @@
+{
+ "anbieter": "otelo",
+ "start": "https://www.otelo.de/handy-mit-vertrag",
+ "geraete": [],
+ "datum": "2026-12-05",
+ "fehler": "LLM call failed after 33 attempts / 300s budget: retryable status 429: {\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"7e0b735f9b88765804552d3236ff4d6a\"\n}"
+}

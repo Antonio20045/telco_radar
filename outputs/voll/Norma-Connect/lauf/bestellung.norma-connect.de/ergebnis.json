@@ -1,0 +1,37 @@
+{
+ "anbieter": "Norma Connect",
+ "start": "https://bestellung.norma-connect.de/collections/all",
+ "datum": "2026-12-06",
+ "modell": "nvidia:moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 1,
+ "geraete": [
+  {
+   "url": "https://bestellung.norma-connect.de/products/bundle",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 64,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 99.99,
+      "anschluss_eur": 9.95,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Normaler Preis 139,80 €\nVerkaufspreis 99,99 €Sale\neinmaliger Kartenpreis: nur 9,95€ (inklusive 10€ Startguthaben)"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "2444d7b485.png",
+     "gewaehlt": []
+    }
+   ]
+  }
+ ]
+}

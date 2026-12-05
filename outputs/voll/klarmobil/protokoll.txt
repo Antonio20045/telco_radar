@@ -1,0 +1,135 @@
+=== klarmobil: https://www.klarmobil.de/handys-mit-vertrag/
+Schritt 1: https://www.klarmobil.de/handys-mit-vertrag/: 53 Links, 6 Geräteseiten
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (293s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (288s budget left)
+LLM call failed (attempt 6, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (283s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (275s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (267s budget left)
+LLM call failed (attempt 9, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (257s budget left)
+LLM call failed (attempt 10, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (231s budget left)
+LLM call failed (attempt 11, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (221s budget left)
+LLM call failed (attempt 12, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (211s budget left)
+LLM call failed (attempt 13, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15004, limit=15000)","type":"Over - retrying in 10s (186s budget left)
+LLM call failed (attempt 14, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (176s budget left)
+LLM call failed (attempt 15, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (166s budget left)
+LLM call failed (attempt 16, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (156s budget left)
+LLM call failed (attempt 17, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (145s budget left)
+LLM call failed (attempt 18, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (135s budget left)
+LLM call failed (attempt 19, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (110s budget left)
+LLM call failed (attempt 20, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (85s budget left)
+LLM call failed (attempt 21, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (60s budget left)
+LLM call failed (attempt 22, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (50s budget left)
+LLM call failed (attempt 23, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (25s budget left)
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (278s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (273s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (268s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (260s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (252s budget left)
+LLM call failed (attempt 9, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (242s budget left)
+LLM call failed (attempt 10, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (232s budget left)
+LLM call failed (attempt 11, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (206s budget left)
+LLM call failed (attempt 12, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (181s budget left)
+LLM call failed (attempt 13, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (171s budget left)
+LLM call failed (attempt 14, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (146s budget left)
+LLM call failed (attempt 15, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (136s budget left)
+LLM call failed (attempt 16, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (111s budget left)
+  weitere Produkte: 4 neue Links, 4 Geräteseiten
+LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (278s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (273s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (268s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (260s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (252s budget left)
+LLM call failed (attempt 9, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (227s budget left)
+LLM call failed (attempt 10, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (217s budget left)
+LLM call failed (attempt 11, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (207s budget left)
+Gerät: https://www.klarmobil.de/handys-mit-vertrag/apple/iphone-17/P-M-4234655/
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
+  Wahl: 
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (267s budget left)
+LLM call failed (attempt 4, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (263s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (258s budget left)
+LLM call failed (attempt 6, busy after 19.6s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (234s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Apple iPhone 17', 'speicher_gb': 256, 'tarif': 'Login 50 GB', 'laufzeit_monate': 24, 'heute_eur': 199.99, 'anschluss_eur': 0.0, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 39.99, 'monat_gesamt_eur': None, 'kasten': 'Mtl. nur 39,99 € Handy einmalig 199,99 € IN DEN WARENKORB 24 Monate Laufzeit, Anschlusspreis 0 €'}
+Gerät: https://www.klarmobil.de/handys-mit-vertrag/apple/iphone-18-pro/P-M-4671712/
+  Wahl: 
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (281s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (278s budget left)
+LLM call failed (attempt 5, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (273s budget left)
+LLM call failed (attempt 6, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (253s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Apple iPhone 18 Pro', 'speicher_gb': 256, 'tarif': 'Login 50 GB', 'laufzeit_monate': 24, 'heute_eur': 199.99, 'anschluss_eur': 0, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 54.99, 'monat_gesamt_eur': None, 'kasten': 'Mtl. nur 54,99 €\nHandy einmalig 199,99 €\nIN DEN WARENKORB 24 Monate Laufzeit, Anschlusspreis 0 €,'}
+Gerät: https://www.klarmobil.de/handys-mit-vertrag/google/google-pixel-11-pro/P-M-4622780/
+  Wahl: 
+  0: geklickt=True belegt=True {'geraet': 'Google Pixel 11 Pro 256 GB Obsidian', 'speicher_gb': 256, 'tarif': 'Allnet Flat 50 GB', 'laufzeit_monate': 24, 'heute_eur': 99.99, 'anschluss_eur': 0.0, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 29.99, 'monat_gesamt_eur': 29.99, 'kasten': 'Mtl. nur 29,99 €\nHandy einmalig 99,99 €\nIN DEN WARENKORB 24 Monate Laufzeit, Anschlusspreis 0 €,\nÜber diesen Tarif: Flat Internet 50 GB 5G mit bis zu 50 Mbit/s\nMACH DEN NETZCHECK Google Pixel 11 Pro 256 GB Obsidian + Allnet Flat 50 GB\nEinmalig 99,99 €\n99,99 € + Anschlusspreis 0 €\nTarif 29,99 €\nZuzahlung 0,00 €\nUnterm Strich 29,99 €\nAnschlusspreis 0,00 €\nEinmalig Google Pixel 11 Pro 256 GB Obsidian\nGoogle Pixel 11 Pro 256 GB Obsidian 99,99 €\nUnterm Strich 99,99 €'}
+Gerät: https://www.klarmobil.de/handys-mit-vertrag/google/google-pixel-11/P-M-4622777/
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (278s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (273s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Google Pixel 11', 'speicher_gb': 256, 'tarif': 'Login 50 GB', 'laufzeit_monate': 24, 'heute_eur': 99.99, 'anschluss_eur': 0, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 24.99, 'monat_gesamt_eur': 24.99, 'kasten': 'Mtl. nur 24,99 €\nHandy einmalig 99,99 €\nIN DEN WARENKORB 24 Monate Laufzeit, Anschlusspreis 0 €,\nÜber diesen Tarif: Flat Internet 50 GB 5G mit bis zu 50 Mbit/s\nMACH DEN NETZCHECK Google Pixel 11 256 GB Frost + Allnet Flat 50 GB\nEinmalig 99,99 €\n99,99 € + Anschlusspreis 0 €\nTarif 24,99 €\nZuzahlung 0,00 €\nUnterm Strich 24,99 €\nAnschlusspreis 0,00 €\nEinmalig Google Pixel 11 256 GB Frost\nGoogle Pixel 11 256 GB Frost 99,99 €\nUnterm Strich 99,99 €'}
+Gerät: https://www.klarmobil.de/handys-mit-vertrag/samsung/samsung-galaxy-a17-5g/P-M-4230290/
+  Wahl: 
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (269s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy A17 5G', 'speicher_gb': 128, 'tarif': 'Login 50 GB', 'laufzeit_monate': 24, 'heute_eur': 19.99, 'anschluss_eur': 0, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 14.99, 'monat_gesamt_eur': 14.99, 'kasten': '24 Monate Laufzeit, Anschlusspreis 0 € Einmalig 19,99 € 19,99 € + Anschlusspreis 0 € Tarif 14,99 € Zuzahlung 0,00 € Unterm Strich 14,99 € Anschlusspreis 0,00 € Einmalig Samsung Galaxy A17 5G 128 GB Black Samsung Galaxy A17 5G 128 GB Black 19,99 € Unterm Strich 19,99 €'}
+Gerät: https://www.klarmobil.de/handys-mit-vertrag/samsung/samsung-galaxy-a37-5g/P-M-4511848/
+  Wahl: 
+  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy A37 5G', 'speicher_gb': 128, 'tarif': 'Allnet Flat 50 GB', 'laufzeit_monate': 24, 'heute_eur': 9.99, 'anschluss_eur': 0, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 19.99, 'monat_gesamt_eur': None, 'kasten': 'Mtl. nur 19,99 €\nHandy einmalig 9,99 €\nIN DEN WARENKORB 24 Monate Laufzeit, Anschlusspreis 0 €,\nÜber diesen Tarif: Flat Internet 50 GB 5G mit bis zu 50 Mbit/s\nMACH DEN NETZCHECK Samsung Galaxy A37 5G 128 GB Awesome Charcoal + Allnet Flat 50 GB\nEinmalig 9,99 €\n9,99 € + Anschlusspreis 0 €\nTarif 19,99 €\nZuzahlung 0,00 €\nUnterm Strich 19,99 €\nAnschlusspreis 0,00 €\nEinmalig Samsung Galaxy A37 5G 128 GB Awesome Charcoal\nSamsung Galaxy A37 5G 128 GB Awesome Charcoal 9,99 €\nUnterm Strich 9,99 €'}
+Gerät: https://www.klarmobil.de/handys-mit-vertrag/samsung/samsung-galaxy-a57-5g/P-M-4511851/
+  Wahl: 
+  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy A57 5G', 'speicher_gb': 128, 'tarif': 'Allnet Flat 50 GB', 'laufzeit_monate': 24, 'heute_eur': 99.99, 'anschluss_eur': 0, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 19.99, 'monat_gesamt_eur': None, 'kasten': 'Mtl. nur 19,99 €\nHandy einmalig 99,99 €\nIN DEN WARENKORB 24 Monate Laufzeit, Anschlusspreis 0 €,\nÜber diesen Tarif: Flat Internet 50 GB 5G mit bis zu 50 Mbit/s\nMACH DEN NETZCHECK Samsung Galaxy A57 5G 128 GB Awesome Gray + Allnet Flat 50 GB\nEinmalig 99,99 €\n99,99 € + Anschlusspreis 0 €\nTarif 19,99 €\nZuzahlung 0,00 €\nUnterm Strich 19,99 €\nAnschlusspreis 0,00 €\nEinmalig Samsung Galaxy A57 5G 128 GB Awesome Gray\nSamsung Galaxy A57 5G 128 GB Awesome Gray 99,99 €\nUnterm Strich 99,99 €\n99,99 €'}
+Gerät: https://www.klarmobil.de/handys-mit-vertrag/samsung/samsung-galaxy-s26-fe/P-M-4655675/
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (284s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (281s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy S26 FE', 'speicher_gb': 128, 'tarif': 'Login 50 GB', 'laufzeit_monate': 24, 'heute_eur': 99.99, 'anschluss_eur': 0, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 24.99, 'monat_gesamt_eur': None, 'kasten': '24 Monate Laufzeit, Anschlusspreis 0 €,\nÜber diesen Tarif: Flat Internet 50 GB 5G mit bis zu 50 Mbit/s\nMACH DEN NETZCHECK Samsung Galaxy S26 FE 128 GB Graphite + Allnet Flat 50 GB\nEinmalig 99,99 €\n99,99 € + Anschlusspreis 0 €\nTarif 24,99 €\nZuzahlung 0,00 €\nUnterm Strich 24,99 €\nAnschlusspreis 0,00 €\nEinmalig Samsung Galaxy S26 FE 128 GB Graphite\nSamsung Galaxy S26 FE 128 GB Graphite 99,99 €\nUnterm Strich 99,99 €'}
+Gerät: https://www.klarmobil.de/handys-mit-vertrag/samsung/samsung-galaxy-s26/P-M-4466891/
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (293s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy S26', 'speicher_gb': 256, 'tarif': 'Allnet Flat 50 GB', 'laufzeit_monate': 24, 'heute_eur': 99.99, 'anschluss_eur': 0.0, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 29.99, 'monat_gesamt_eur': 29.99, 'kasten': '24 Monate Laufzeit, Anschlusspreis 0 €, Über diesen Tarif: Flat Internet 50 GB 5G mit bis zu 50 Mbit/s MACH DEN NETZCHECK Samsung Galaxy S26 256 GB Black + Allnet Flat 50 GB Einmalig 99,99 € 99,99 € + Anschlusspreis 0 € Tarif 29,99 € Zuzahlung 0,00 € Unterm Strich 29,99 € Anschlusspreis 0,00 € Einmalig Samsung Galaxy S26 256 GB Black Samsung Galaxy S26 256 GB Black 99,99 € Unterm Strich 99,99 €'}
+Gerät: https://www.klarmobil.de/handys-mit-vertrag/xiaomi/xiaomi-redmi-note-17-pro-5g/P-M-4655678/
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Xiaomi REDMI Note 17 Pro 5G', 'speicher_gb': 256, 'tarif': 'Allnet Flat 50 GB', 'laufzeit_monate': 24, 'heute_eur': 49.99, 'anschluss_eur': 0, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 14.99, 'monat_gesamt_eur': None, 'kasten': 'Mtl. nur 14,99 € Handy einmalig 49,99 € 24 Monate Laufzeit, Anschlusspreis 0 €, Einmalig 49,99 € 49,99 € + Anschlusspreis 0 € Tarif 14,99 € Zuzahlung 0,00 € Unterm Strich 14,99 € Anschlusspreis 0,00 € Einmalig Xiaomi REDMI Note 17 Pro 5G 256 GB Black Xiaomi REDMI Note 17 Pro 5G 256 GB Black 49,99 € Unterm Strich 49,99 €'}
+
+# Gerätepreise, eine Methode
+
+Modell nvidia:moonshotai/kimi-k3.1-pro; 16 KI-Aufrufe, Eingabe ca. 10156 Token, größter 1223, längster 288 s; Dauer 22.5 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+| https://www.klarmobil.de/handys-mit-vertrag/apple/iphone-17/P-M-4234655/ | {} | 1 | 1/1 | 1 |
+| https://www.klarmobil.de/handys-mit-vertrag/apple/iphone-18-pro/P-M-4671712/ | {} | 1 | 1/1 | 1 |
+| https://www.klarmobil.de/handys-mit-vertrag/google/google-pixel-11-pro/P-M-4622780/ | {} | 1 | 1/1 | 1 |
+| https://www.klarmobil.de/handys-mit-vertrag/google/google-pixel-11/P-M-4622777/ | {} | 1 | 1/1 | 1 |
+| https://www.klarmobil.de/handys-mit-vertrag/samsung/samsung-galaxy-a17-5g/P-M-4230290/ | {} | 1 | 1/1 | 1 |
+| https://www.klarmobil.de/handys-mit-vertrag/samsung/samsung-galaxy-a37-5g/P-M-4511848/ | {} | 1 | 1/1 | 1 |
+| https://www.klarmobil.de/handys-mit-vertrag/samsung/samsung-galaxy-a57-5g/P-M-4511851/ | {} | 1 | 1/1 | 1 |
+| https://www.klarmobil.de/handys-mit-vertrag/samsung/samsung-galaxy-s26-fe/P-M-4655675/ | {} | 1 | 1/1 | 1 |
+| https://www.klarmobil.de/handys-mit-vertrag/samsung/samsung-galaxy-s26/P-M-4466891/ | {} | 1 | 1/1 | 1 |
+| https://www.klarmobil.de/handys-mit-vertrag/xiaomi/xiaomi-redmi-note-17-pro-5g/P-M-4655678/ | {} | 1 | 1/1 | 1 |
+
+Quote: 10 von 10 Kombinationen mit belegtem Preis
+

@@ -1,0 +1,148 @@
+=== Coolblue: https://www.coolblue.de/handys
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (269s budget left)
+Schritt 1: https://www.coolblue.de/handys: 13 Links, 0 Geräteseiten
+  kaum Links, weiter zur Hauptseite: https://www.coolblue.de/
+Schritt 1: https://www.coolblue.de/: 458 Links, 0 Geräteseiten
+LLM call failed (attempt 1, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (268s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (266s budget left)
+LLM call failed (attempt 4, busy after 0.3s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (263s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (243s budget left)
+LLM call failed (attempt 6, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (238s budget left)
+  weiter zur Übersicht: https://www.coolblue.de/handys/smartphones
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (278s budget left)
+Schritt 1: https://www.coolblue.de/handys/smartphones: 170 Links, 13 Geräteseiten
+LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
+LLM call failed (attempt 4, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (278s budget left)
+LLM call failed (attempt 5, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (273s budget left)
+LLM call failed (attempt 6, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (253s budget left)
+LLM call failed (attempt 7, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (230s budget left)
+LLM call failed (attempt 8, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (222s budget left)
+LLM call failed (attempt 9, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (211s budget left)
+Gerät: https://www.coolblue.de/produkt/934542/refurbished-iphone-14-128gb-schwarz-wie-neu.html
+  Wahl: speicher 2
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (269s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (266s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Refurbished iPhone 14 128GB Schwarz (Wie neu)', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 429, 'anschluss_eur': None, 'rate_eur': 37.24, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': '€ 24,99 € 429,-\nim Wert von € 94,99\nOder € 37,24\nGesamtbetrag € 446,94'}
+    Wahl nicht übernommen: „256 GB“
+  1: geklickt=False belegt=False {}
+Gerät: https://www.coolblue.de/produkt/945079/refurbished-iphone-15-pro-256gb-titan-schwarz-sehr-gut.html
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+  Wahl: speicher 2
+    Wahl nicht übernommen: „128 GB“
+  0: geklickt=False belegt=False {}
+  1: geklickt=True belegt=False {'geraet': 'Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut)', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 749, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut) Main Image Farbe: Schwarz 256 GB Sehr gut 128 GB 256 GB Ladegerät 20 W Weiß € 24,99 € 24,99 € 749,- im Wert von € 94,99 Oder € 65,03 Gesamtbetrag € 780,32 Aktuelles Produkt Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut) Lade dein Smartphone ohne Kabelsalat auf. € 59,- € 59,- € 56,64 Schließe mit einem Kabeladapter andere Geräte an dein iPhone an. € 15,99 € 15,99 € 15,51 Gesamtpreis € 823,99 € 823,99 € 821,15 Speicherkapazität 256 GB 2 Jahre Schutzpaket mit Diebstahlversicherung € 349,- 3 Jahre Schutzpaket mit Diebstahlversicherung € 524,- Herstellercode 15 Pro-256GBBlack-B Interner Arbeitsspeicher (RAM) 8 GB Ja, ich will Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut) 1 Bewertung € 749,-'}
+Gerät: https://www.coolblue.de/produkt/955458/refurbished-iphone-15-pro-max-256gb-titan-schwarz-wie-neu.html
+  Wahl: speicher 2
+  0: geklickt=True belegt=True {'geraet': 'Refurbished iPhone 15 Pro Max 256GB Titan Schwarz (Wie neu)', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 699, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP€ 849,- € 699,- im Wert von € 94,99 Oder € 60,69 Gesamtbetrag € 728,23 Aktuelles Produkt Refurbished iPhone 15 Pro Max 256GB Titan Schwarz (Wie neu) Lade dein Smartphone ohne Kabelsalat auf. € 59,- € 59,- € 56,64 Schließe mit einem Kabeladapter andere Geräte an dein iPhone an. € 15,99 € 15,99 € 15,51 Gesamtpreis € 773,99 € 773,99 € 771,15'}
+    Wahl nicht übernommen: „512 GB“
+  1: geklickt=False belegt=False {}
+Gerät: https://www.coolblue.de/produkt/960969/samsung-galaxy-a56-128gb-schwarz-5g-enterprise-edition.html
+  Wahl: 
+  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy A56 128GB Schwarz 5G Enterprise Edition', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 333.99, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP € 489,-\n€ 489,- € 333,99\nim Wert von € 94,99\nOder € 29,-\nGesamtbetrag € 347,95'}
+Gerät: https://www.coolblue.de/produkt/968961/apple-iphone-17-256gb-schwarz.html
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+  Wahl: speicher 2
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Apple iPhone 17 256GB Schwarz', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1009.0, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Apple iPhone 17 iPhone 17 256GB Schwarz\niPhone 17 als Zweite Chance Apple iPhone 17 256GB Schwarz\nApple Business Bis zu 535 € Eintauschrabatt\niPhone-Speicherkapazität 256 GB\n256 GB 512 GB\nLadegerät 20 W Weiß € 24,99\n€ 24,99 UVP€ 1.099,-\nUVP€ 1.099,- € 1.009,-\nOder € 87,60\nGesamtbetrag € 1.051,19'}
+    Wahl nicht übernommen: „512 GB“
+  1: geklickt=False belegt=False {}
+Gerät: https://www.coolblue.de/produkt/975453/samsung-galaxy-s26-256gb-schwarz-5g.html
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+  Wahl: speicher 2
+  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy S26 256GB Schwarz 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 689, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP€ 1.099,- € 689,- Oder € 59,82 Gesamtbetrag € 717,81'}
+    Wahl nicht übernommen: „512 GB“
+  1: geklickt=False belegt=False {}
+Gerät: https://www.coolblue.de/produkt/975479/samsung-galaxy-s26-ultra-512gb-hellblau-5g.html
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (269s budget left)
+  Wahl: speicher 2
+    Wahl nicht übernommen: „256 GB“
+  0: geklickt=False belegt=False {}
+  1: geklickt=True belegt=True {'geraet': 'Samsung Galaxy S26 Ultra', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1182, 'anschluss_eur': None, 'rate_eur': 102.62, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP € 1.749,-\n€ 1.749,- € 1.182,-\nim Wert von € 94,99\nOder € 102,62\nGesamtbetrag € 1.231,42'}
+Gerät: https://www.coolblue.de/produkt/976543/samsung-galaxy-a57-256gb-dunkelblau-5g.html
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (282s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (279s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (258s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (253s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (245s budget left)
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': 'Samsung Galaxy A57 256GB Dunkelblau 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': ''}
+Gerät: https://www.coolblue.de/produkt/978880/refurbished-iphone-16-pro-max-256gb-titan-schwarz-wie-neu.html
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+  Wahl: 
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
+  0: geklickt=True belegt=False {'geraet': 'Refurbished iPhone 16 Pro Max 256GB Titan Schwarz (Wie neu)', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': 76.31, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP€ 1.199,-\nUVP€ 1.199,- € 879,-\nim Wert von € 94,99\nOder € 76,31\nGesamtbetrag € 915,75\nAktuelles Produkt Refurbished iPhone 16 Pro Max 256GB Titan Schwarz (Wie neu)'}
+Gerät: https://www.coolblue.de/produkt/978896/refurbished-iphone-16-128gb-schwarz-sehr-gut.html
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (284s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (282s budget left)
+  Wahl: speicher 2
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (269s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (266s budget left)
+  0: geklickt=True belegt=False {'geraet': 'Refurbished iPhone 16 128GB Schwarz (Sehr gut)', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 599, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Refurbished iPhone 16 128GB Schwarz (Sehr gut) Main Image Farbe: Schwarz 128 GB Sehr gut Produkt ohne Mehrwertsteuer (keine MwSt.) UVP€ 669,- € 599,-'}
+    Wahl nicht übernommen: „256 GB“
+  1: geklickt=False belegt=False {}
+Gerät: https://www.coolblue.de/produkt/984425/samsung-galaxy-s26-fe-256gb-gruen-5g.html
+  Wahl: speicher 2
+    Wahl nicht übernommen: „128 GB“
+  0: geklickt=False belegt=False {}
+LLM call failed (attempt 1, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+  1: geklickt=True belegt=True {'geraet': 'Samsung Galaxy S26 FE 256GB Grün 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 619.0, 'anschluss_eur': None, 'rate_eur': 53.74, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP€ 899,- € 619,- Oder € 53,74 Gesamtbetrag € 644,88'}
+Gerät: https://www.coolblue.de/produkt/986122/apple-iphone-18-pro-256gb-schwarz.html
+LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (269s budget left)
+  Wahl: speicher 4
+    Wahl nicht übernommen: „1 TB“
+  0: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „2 TB“
+  1: geklickt=False belegt=False {}
+  2: geklickt=True belegt=True {'geraet': 'Apple iPhone 18 Pro 256GB Schwarz', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1421, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP € 1.449,-\n€ 1.449,- € 1.421,-\nOder € 123,37\nGesamtbetrag € 1.480,41'}
+    Wahl nicht übernommen: „512 GB“
+  3: geklickt=False belegt=False {}
+Gerät: https://www.coolblue.de/produkt/986148/apple-iphone-18-pro-max-256gb-bordeauxrot.html
+  Wahl: speicher 4
+    Wahl nicht übernommen: „1 TB“
+  0: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „2 TB“
+  1: geklickt=False belegt=False {}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
+  2: geklickt=True belegt=False {'geraet': 'Apple iPhone 18 Pro Max 256GB Bordeauxrot', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1549, 'anschluss_eur': None, 'rate_eur': 134.48, 'raten': 12, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP€ 1.599,-\nUVP€ 1.599,- € 1.549,-\nOder € 134,48\nGesamtbetrag € 1.613,76'}
+    Wahl nicht übernommen: „512 GB“
+  3: geklickt=False belegt=False {}
+
+# Gerätepreise, eine Methode
+
+Modell nvidia:moonshotai/kimi-k3.1-pro; 34 KI-Aufrufe, Eingabe ca. 63369 Token, größter 4291, längster 136 s; Dauer 32.2 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+| https://www.coolblue.de/produkt/934542/refurbished-iphone-14-128gb-schwarz-wie-neu.html | {'speicher': ['128 GB', '256 GB']} | 2 | 1/2 | 1 |
+| https://www.coolblue.de/produkt/945079/refurbished-iphone-15-pro-256gb-titan-schwarz-sehr-gut.html | {'speicher': ['128 GB', '256 GB']} | 2 | 1/2 | 0 |
+| https://www.coolblue.de/produkt/955458/refurbished-iphone-15-pro-max-256gb-titan-schwarz-wie-neu.html | {'speicher': ['256 GB', '512 GB']} | 2 | 1/2 | 1 |
+| https://www.coolblue.de/produkt/960969/samsung-galaxy-a56-128gb-schwarz-5g-enterprise-edition.html | {} | 1 | 1/1 | 1 |
+| https://www.coolblue.de/produkt/968961/apple-iphone-17-256gb-schwarz.html | {'speicher': ['256 GB', '512 GB']} | 2 | 1/2 | 1 |
+| https://www.coolblue.de/produkt/975453/samsung-galaxy-s26-256gb-schwarz-5g.html | {'speicher': ['256 GB', '512 GB']} | 2 | 1/2 | 1 |
+| https://www.coolblue.de/produkt/975479/samsung-galaxy-s26-ultra-512gb-hellblau-5g.html | {'speicher': ['256 GB', '512 GB']} | 2 | 1/2 | 1 |
+| https://www.coolblue.de/produkt/976543/samsung-galaxy-a57-256gb-dunkelblau-5g.html | {} | 1 | 1/1 | 0 |
+| https://www.coolblue.de/produkt/978880/refurbished-iphone-16-pro-max-256gb-titan-schwarz-wie-neu.html | {} | 1 | 1/1 | 0 |
+| https://www.coolblue.de/produkt/978896/refurbished-iphone-16-128gb-schwarz-sehr-gut.html | {'speicher': ['128 GB', '256 GB']} | 2 | 1/2 | 0 |
+| https://www.coolblue.de/produkt/984425/samsung-galaxy-s26-fe-256gb-gruen-5g.html | {'speicher': ['128 GB', '256 GB']} | 2 | 1/2 | 1 |
+| https://www.coolblue.de/produkt/986122/apple-iphone-18-pro-256gb-schwarz.html | {'speicher': ['1 TB', '2 TB', '256 GB', '512 GB']} | 4 | 1/4 | 1 |
+| https://www.coolblue.de/produkt/986148/apple-iphone-18-pro-max-256gb-bordeauxrot.html | {'speicher': ['1 TB', '2 TB', '256 GB', '512 GB']} | 4 | 1/4 | 0 |
+
+Quote: 8 von 27 Kombinationen mit belegtem Preis
+

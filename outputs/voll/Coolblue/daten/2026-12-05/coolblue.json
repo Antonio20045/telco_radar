@@ -1,0 +1,597 @@
+{
+ "anbieter": "Coolblue",
+ "start": "https://www.coolblue.de/handys",
+ "datum": "2026-12-05",
+ "modell": "nvidia:moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 13,
+ "geraete": [
+  {
+   "url": "https://www.coolblue.de/produkt/934542/refurbished-iphone-14-128gb-schwarz-wie-neu.html",
+   "soll": 2,
+   "achsen": {
+    "speicher": [
+     "128 GB",
+     "256 GB"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Refurbished iPhone 14 128GB Schwarz (Wie neu)",
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 429,
+      "anschluss_eur": null,
+      "rate_eur": 37.24,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "€ 24,99 € 429,-\nim Wert von € 94,99\nOder € 37,24\nGesamtbetrag € 446,94"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "654247b11b.png",
+     "gewaehlt": [
+      "128 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "327180e576.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/945079/refurbished-iphone-15-pro-256gb-titan-schwarz-sehr-gut.html",
+   "soll": 2,
+   "achsen": {
+    "speicher": [
+     "128 GB",
+     "256 GB"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "6208829151.png",
+     "gewaehlt": [
+      "128 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut)",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 749,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut) Main Image Farbe: Schwarz 256 GB Sehr gut 128 GB 256 GB Ladegerät 20 W Weiß € 24,99 € 24,99 € 749,- im Wert von € 94,99 Oder € 65,03 Gesamtbetrag € 780,32 Aktuelles Produkt Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut) Lade dein Smartphone ohne Kabelsalat auf. € 59,- € 59,- € 56,64 Schließe mit einem Kabeladapter andere Geräte an dein iPhone an. € 15,99 € 15,99 € 15,51 Gesamtpreis € 823,99 € 823,99 € 821,15 Speicherkapazität 256 GB 2 Jahre Schutzpaket mit Diebstahlversicherung € 349,- 3 Jahre Schutzpaket mit Diebstahlversicherung € 524,- Herstellercode 15 Pro-256GBBlack-B Interner Arbeitsspeicher (RAM) 8 GB Ja, ich will Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut) 1 Bewertung € 749,-"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "d6e44d5b4a.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/955458/refurbished-iphone-15-pro-max-256gb-titan-schwarz-wie-neu.html",
+   "soll": 2,
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Refurbished iPhone 15 Pro Max 256GB Titan Schwarz (Wie neu)",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 699,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "UVP€ 849,- € 699,- im Wert von € 94,99 Oder € 60,69 Gesamtbetrag € 728,23 Aktuelles Produkt Refurbished iPhone 15 Pro Max 256GB Titan Schwarz (Wie neu) Lade dein Smartphone ohne Kabelsalat auf. € 59,- € 59,- € 56,64 Schließe mit einem Kabeladapter andere Geräte an dein iPhone an. € 15,99 € 15,99 € 15,51 Gesamtpreis € 773,99 € 773,99 € 771,15"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "8c65429a39.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "fb188ebb36.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/960969/samsung-galaxy-a56-128gb-schwarz-5g-enterprise-edition.html",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Samsung Galaxy A56 128GB Schwarz 5G Enterprise Edition",
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 333.99,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "UVP € 489,-\n€ 489,- € 333,99\nim Wert von € 94,99\nOder € 29,-\nGesamtbetrag € 347,95"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "0f8d8faf48.png",
+     "gewaehlt": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/968961/apple-iphone-17-256gb-schwarz.html",
+   "soll": 2,
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Apple iPhone 17 256GB Schwarz",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1009.0,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Apple iPhone 17 iPhone 17 256GB Schwarz\niPhone 17 als Zweite Chance Apple iPhone 17 256GB Schwarz\nApple Business Bis zu 535 € Eintauschrabatt\niPhone-Speicherkapazität 256 GB\n256 GB 512 GB\nLadegerät 20 W Weiß € 24,99\n€ 24,99 UVP€ 1.099,-\nUVP€ 1.099,- € 1.009,-\nOder € 87,60\nGesamtbetrag € 1.051,19"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "5d0dfd8889.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "672ee9d22a.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/975453/samsung-galaxy-s26-256gb-schwarz-5g.html",
+   "soll": 2,
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Samsung Galaxy S26 256GB Schwarz 5G",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 689,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "UVP€ 1.099,- € 689,- Oder € 59,82 Gesamtbetrag € 717,81"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "0e8d22f6c4.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "178ea442aa.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/975479/samsung-galaxy-s26-ultra-512gb-hellblau-5g.html",
+   "soll": 2,
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "8a453622d5.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Samsung Galaxy S26 Ultra",
+      "speicher_gb": 512,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1182,
+      "anschluss_eur": null,
+      "rate_eur": 102.62,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "UVP € 1.749,-\n€ 1.749,- € 1.182,-\nim Wert von € 94,99\nOder € 102,62\nGesamtbetrag € 1.231,42"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "a26584de6b.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/976543/samsung-galaxy-a57-256gb-dunkelblau-5g.html",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Samsung Galaxy A57 256GB Dunkelblau 5G",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "9b8cdf4e1a.png",
+     "gewaehlt": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/978880/refurbished-iphone-16-pro-max-256gb-titan-schwarz-wie-neu.html",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Refurbished iPhone 16 Pro Max 256GB Titan Schwarz (Wie neu)",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": 76.31,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "UVP€ 1.199,-\nUVP€ 1.199,- € 879,-\nim Wert von € 94,99\nOder € 76,31\nGesamtbetrag € 915,75\nAktuelles Produkt Refurbished iPhone 16 Pro Max 256GB Titan Schwarz (Wie neu)"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "1690c08d20.png",
+     "gewaehlt": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/978896/refurbished-iphone-16-128gb-schwarz-sehr-gut.html",
+   "soll": 2,
+   "achsen": {
+    "speicher": [
+     "128 GB",
+     "256 GB"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Refurbished iPhone 16 128GB Schwarz (Sehr gut)",
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 599,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Refurbished iPhone 16 128GB Schwarz (Sehr gut) Main Image Farbe: Schwarz 128 GB Sehr gut Produkt ohne Mehrwertsteuer (keine MwSt.) UVP€ 669,- € 599,-"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "5267c53f7d.png",
+     "gewaehlt": [
+      "128 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "f81cf84ba9.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/984425/samsung-galaxy-s26-fe-256gb-gruen-5g.html",
+   "soll": 2,
+   "achsen": {
+    "speicher": [
+     "128 GB",
+     "256 GB"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "52cdc51d60.png",
+     "gewaehlt": [
+      "128 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Samsung Galaxy S26 FE 256GB Grün 5G",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 619.0,
+      "anschluss_eur": null,
+      "rate_eur": 53.74,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "UVP€ 899,- € 619,- Oder € 53,74 Gesamtbetrag € 644,88"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ea28456d02.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/986122/apple-iphone-18-pro-256gb-schwarz.html",
+   "soll": 4,
+   "achsen": {
+    "speicher": [
+     "1 TB",
+     "2 TB",
+     "256 GB",
+     "512 GB"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "32d34de9f2.png",
+     "gewaehlt": [
+      "1 TB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "6724e3dbc6.png",
+     "gewaehlt": [
+      "2 TB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 18 Pro 256GB Schwarz",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1421,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "UVP € 1.449,-\n€ 1.449,- € 1.421,-\nOder € 123,37\nGesamtbetrag € 1.480,41"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "0d89fdf609.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "e732cd9fc9.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/986148/apple-iphone-18-pro-max-256gb-bordeauxrot.html",
+   "soll": 4,
+   "achsen": {
+    "speicher": [
+     "1 TB",
+     "2 TB",
+     "256 GB",
+     "512 GB"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "d46c864936.png",
+     "gewaehlt": [
+      "1 TB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "75c9682325.png",
+     "gewaehlt": [
+      "2 TB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 18 Pro Max 256GB Bordeauxrot",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1549,
+      "anschluss_eur": null,
+      "rate_eur": 134.48,
+      "raten": 12,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "UVP€ 1.599,-\nUVP€ 1.599,- € 1.549,-\nOder € 134,48\nGesamtbetrag € 1.613,76"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "35f88cf73d.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "a7cf2cfdc2.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ]
+  }
+ ]
+}
