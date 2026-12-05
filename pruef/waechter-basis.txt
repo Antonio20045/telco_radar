@@ -1,4 +1,3 @@
-.github/workflows/geraete.yml oder-true 1
 .github/workflows/llm-probe.yml oder-true 1
 .github/workflows/newsletter_stats.yml continue-on-error 1
 .github/workflows/newsletter_stats.yml oder-true 1
@@ -11,9 +10,6 @@ scripts/finde_promo_seiten.py noqa:BLE001 3
 scripts/finde_promo_seiten.py noqa:E402 3
 scripts/finde_quellen.py noqa:BLE001 4
 scripts/finde_quellen.py noqa:E402 3
-scripts/geraete_abdeckung_mail.py noqa:E402 4
-scripts/geraete_abdeckungswaechter.py noqa:E402 1
-scripts/geraete_fragment_wachstum.py noqa:E402 1
 scripts/heile_ausgefallene_redaktion.py noqa:E402 2
 scripts/inspect_dom.py noqa:BLE001 2
 scripts/inspect_dom.py noqa:E402 4
@@ -66,12 +62,6 @@ src/telco_radar/collect/aenderungen.py breite-ausnahme 1
 src/telco_radar/collect/aenderungen.py noqa:BLE001 1
 src/telco_radar/collect/ct_log.py breite-ausnahme 1
 src/telco_radar/collect/ct_log.py noqa:BLE001 1
-src/telco_radar/collect/geraete/__init__.py breite-ausnahme 3
-src/telco_radar/collect/geraete/__init__.py noqa:BLE001 3
-src/telco_radar/collect/geraete/o2.py breite-ausnahme 1
-src/telco_radar/collect/geraete/o2.py noqa:BLE001 1
-src/telco_radar/collect/geraete/vodafone.py breite-ausnahme 1
-src/telco_radar/collect/geraete/vodafone.py noqa:BLE001 1
 src/telco_radar/collect/lieferzeit.py breite-ausnahme 1
 src/telco_radar/collect/lieferzeit.py noqa:BLE001 1
 src/telco_radar/collect/newsroom_js.py breite-ausnahme 1
@@ -82,10 +72,6 @@ src/telco_radar/collect/robots_waechter.py breite-ausnahme 1
 src/telco_radar/collect/robots_waechter.py noqa:BLE001 1
 src/telco_radar/collect/tarif_crawler.py breite-ausnahme 3
 src/telco_radar/collect/tarif_crawler.py noqa:BLE001 3
-src/telco_radar/collect/tarif_einsundeins_simonly.py breite-ausnahme 2
-src/telco_radar/collect/tarif_einsundeins_simonly.py noqa:BLE001 2
-src/telco_radar/geraete_pipeline.py breite-ausnahme 3
-src/telco_radar/geraete_pipeline.py noqa:BLE001 3
 src/telco_radar/pipeline.py breite-ausnahme 5
 src/telco_radar/pipeline.py noqa:BLE001 5
 src/telco_radar/promo_bilder.py breite-ausnahme 1
@@ -100,15 +86,9 @@ src/telco_radar/report/diff_bilder.py breite-ausnahme 1
 src/telco_radar/report/diff_bilder.py dateizugriff 3
 src/telco_radar/report/diff_bilder.py noqa:BLE001 1
 src/telco_radar/report/fruehwarnung.py dateizugriff 1
-src/telco_radar/report/geraete_bewegung.py breite-ausnahme 1
-src/telco_radar/report/geraete_bewegung.py noqa:BLE001 1
-src/telco_radar/report/geraete_export.py dateizugriff 1
-src/telco_radar/report/geraete_view.py breite-ausnahme 1
-src/telco_radar/report/geraete_view.py noqa:BLE001 1
-src/telco_radar/report/geraete_zeitreihe.py dateizugriff 1
-src/telco_radar/report/html.py breite-ausnahme 5
-src/telco_radar/report/html.py dateizugriff 33
-src/telco_radar/report/html.py noqa:BLE001 5
+src/telco_radar/report/html.py breite-ausnahme 2
+src/telco_radar/report/html.py dateizugriff 31
+src/telco_radar/report/html.py noqa:BLE001 2
 src/telco_radar/report/luecken.py dateizugriff 1
 src/telco_radar/report/newsletter_protokoll.py dateizugriff 2
 src/telco_radar/report/rechtstexte.py dateizugriff 2
@@ -125,7 +105,6 @@ tests/test_diff_bilder.py noqa:ANN002 1
 tests/test_diff_bilder.py noqa:ANN003 1
 tests/test_differentiation_editor.py noqa:B018 1
 tests/test_differentiation_editor.py noqa:BLE001 3
-tests/test_geraete_besuchsfenster.py noqa:BLE001 1
 tests/test_seen_store_format.py noqa:E402 1
 tests/test_signup_service.py noqa:E402 4
 tests/test_trefferquote.py noqa:E402 1

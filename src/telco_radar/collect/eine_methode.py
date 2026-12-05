@@ -118,9 +118,9 @@ class Browser:
             if antwort.ok:
                 regeln.parse(antwort.text().splitlines())
             elif antwort.status in (401, 403):
-                regeln.disallow_all = True
+                regeln.parse(["User-agent: *", "Disallow: /"])
             elif 400 <= antwort.status < 500:
-                regeln.allow_all = True
+                regeln.parse([])
             regeln.modified()
         except PlaywrightFehler:
             pass

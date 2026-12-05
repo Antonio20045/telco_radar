@@ -78,7 +78,8 @@ def entdecke(b: Browser, ki: Any, start: str) -> list[str]:
     Einige Teaser auf der Hauptseite sind noch keine Übersicht: unter VIELE Geräten
     geht es weiter, und es zählt die Seite mit den meisten Geräten. Auf ihr lädt
     ``weitere`` die übrigen Produkte (nächste Seite, „mehr laden“)."""
-    adresse, besucht, beste, beste_adresse = start, set(), [], start
+    beste: list[str] = []
+    adresse, besucht, beste_adresse = start, set(), start
     for _ in range(UEBERSICHT + 1):
         besucht.add(adresse)
         if not b.oeffne(adresse):

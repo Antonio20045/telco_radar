@@ -40,17 +40,18 @@ solchen Anbieters gar nicht erst ueber das Fensterende hinaus plant.
 
 from __future__ import annotations
 
+import contextlib
 import logging
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Callable, Optional
 from urllib.parse import urlparse
-
 
 
 class AnbieterWartung(Exception):
     """Der Abruf landet auf einer Wartungsseite: der Anbieter ist heute nicht lesbar."""
+
 
 log = logging.getLogger(__name__)
 
@@ -62,6 +63,7 @@ _MINUTEN_JE_TAG = 24 * _MINUTEN_JE_STUNDE
 
 
 def host_von(url: str) -> str:
+    """Host einer Adresse in Kleinbuchstaben, ohne führendes ``www.``."""
     netloc = urlparse(url).netloc.lower()
     if netloc.startswith("www."):
         netloc = netloc[4:]
@@ -96,9 +98,9 @@ class Regelwerk:
 
     disallow: list = field(default_factory=list)
     allow: list = field(default_factory=list)
-    crawl_delay: Optional[float] = None
-    visit_von: Optional[int] = None
-    visit_bis: Optional[int] = None
+    crawl_delay: float | None = None
+    visit_von: int | None = None
+    visit_bis: int | None = None
     abrufbar: bool = True
     fehler: str = ""
     status: int | None = None
@@ -120,6 +122,7 @@ class Regelwerk:
         return laengstes_allow >= laengstes_disallow
 
     def im_fenster(self, jetzt: datetime) -> bool:
+        """Wahr, wenn ``jetzt`` im Besuchsfenster liegt (ohne Fenster immer)."""
         if self.visit_von is None or self.visit_bis is None:
             return True
         minute = jetzt.hour * _MINUTEN_JE_STUNDE + jetzt.minute
@@ -127,7 +130,7 @@ class Regelwerk:
             return self.visit_von <= minute < self.visit_bis
         return minute >= self.visit_von or minute < self.visit_bis
 
-    def restzeit_im_fenster(self, jetzt: datetime) -> Optional[float]:
+    def restzeit_im_fenster(self, jetzt: datetime) -> float | None:
         """Wie viele Sekunden das Besuchsfenster von `jetzt` an noch offen ist.
 
         DREI ANTWORTEN, UND ZWEI DAVON WERDEN GERN VERWECHSELT (Clean Code 3
@@ -159,12 +162,38 @@ class Regelwerk:
 
     @property
     def fenster_text(self) -> str:
+        """Besuchsfenster als Text „HH:MM-HH:MM UTC“, leer ohne Fenster."""
         if self.visit_von is None or self.visit_bis is None:
             return ""
         return (
             f"{self.visit_von // 60:02d}:{self.visit_von % 60:02d}-"
             f"{self.visit_bis // 60:02d}:{self.visit_bis % 60:02d} UTC"
         )
+
+
+def _feld_lesen(regeln: Regelwerk, feld: str, wert: str) -> None:
+    """Übernimmt eine Zeile des für uns geltenden Blocks in ``regeln``."""
+    if feld == "disallow":
+        if wert:
+            regeln.disallow.append(wert)
+    elif feld == "allow":
+        if wert:
+            regeln.allow.append(wert)
+    elif feld == "crawl-delay":
+        with contextlib.suppress(ValueError):
+            regeln.crawl_delay = float(wert.replace(",", "."))
+    elif feld == "request-rate":
+        m = re.match(r"^\s*(\d+)\s*/\s*(\d+)", wert)
+        if m and int(m.group(1)) > 0:
+            abstand = float(m.group(2)) / float(m.group(1))
+            if regeln.crawl_delay is None or abstand > regeln.crawl_delay:
+                regeln.crawl_delay = abstand
+    elif feld == "visit-time":
+        m = _VISIT_RE.match(wert)
+        if m:
+            von, bis = m.group(1), m.group(2)
+            regeln.visit_von = int(von[:2]) * 60 + int(von[2:])
+            regeln.visit_bis = int(bis[:2]) * 60 + int(bis[2:])
 
 
 def lies_robots(text: str) -> Regelwerk:
@@ -195,29 +224,7 @@ def lies_robots(text: str) -> Regelwerk:
         gruppenkopf = False
         if not trifft_uns:
             continue
-        if feld == "disallow":
-            if wert:
-                regeln.disallow.append(wert)
-        elif feld == "allow":
-            if wert:
-                regeln.allow.append(wert)
-        elif feld == "crawl-delay":
-            try:
-                regeln.crawl_delay = float(wert.replace(",", "."))
-            except ValueError:
-                pass
-        elif feld == "request-rate":
-            m = re.match(r"^\s*(\d+)\s*/\s*(\d+)", wert)
-            if m and int(m.group(1)) > 0:
-                abstand = float(m.group(2)) / float(m.group(1))
-                if regeln.crawl_delay is None or abstand > regeln.crawl_delay:
-                    regeln.crawl_delay = abstand
-        elif feld == "visit-time":
-            m = _VISIT_RE.match(wert)
-            if m:
-                von, bis = m.group(1), m.group(2)
-                regeln.visit_von = int(von[:2]) * 60 + int(von[2:])
-                regeln.visit_bis = int(bis[:2]) * 60 + int(bis[2:])
+        _feld_lesen(regeln, feld, wert)
     return regeln
 
 
@@ -235,6 +242,7 @@ class RobotsWaechter:
         self._cache: dict[str, Regelwerk] = {}
 
     def regeln(self, url: str) -> Regelwerk:
+        """Regeln des Hosts von ``url``, einmal geholt und danach aus dem Cache."""
         host = host_von(url)
         if host in self._cache:
             return self._cache[host]
@@ -288,7 +296,7 @@ class RobotsWaechter:
             )
         return (True, "")
 
-    def restzeit_im_fenster(self, url: str, jetzt: datetime) -> Optional[float]:
+    def restzeit_im_fenster(self, url: str, jetzt: datetime) -> float | None:
         """Restzeit des Besuchsfensters dieses Hosts - `None` ohne Fenster.
 
         Der Collector fragt den Waechter und nicht das Regelwerk hinter ihm
