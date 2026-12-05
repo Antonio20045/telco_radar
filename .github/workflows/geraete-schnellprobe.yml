@@ -60,7 +60,7 @@ jobs:
       - name: Neuesten Wurzel-Stand holen
         run: |
           git fetch origin claude/geraete-wurzel 2>/dev/null && \
-            git checkout FETCH_HEAD -- scripts/geraete_methode.py src/telco_radar/collect/eine_methode.py \
+            git checkout FETCH_HEAD -- scripts src config \
             && echo "Code von claude/geraete-wurzel $(git rev-parse --short FETCH_HEAD)" || echo "Code vom Probezweig"
       - uses: actions/setup-python@v5
         with:
