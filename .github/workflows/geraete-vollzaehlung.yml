@@ -62,7 +62,7 @@ jobs:
           mkdir -p "$ORDNER"
           timeout 3900 python scripts/geraete_methode.py --anbieter config/geraete_methode.yaml \
             --nur "$NAME" --geraete 999 --kombis 999 --minuten 60 --rpm 7 \
-            --modell nvidia2:moonshotai/kimi-k3.1-pro \
+            --modell nvidia:moonshotai/kimi-k3.1-pro \
             --aus "$ORDNER/lauf" --ziel "$ORDNER/daten" 2>&1 | tee "$ORDNER/protokoll.txt"
           find "$ORDNER" -name 'ki_cache.json' -delete
           find "$ORDNER" -name '*.png' -delete
