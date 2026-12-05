@@ -44,6 +44,9 @@ def bericht_schreiben(
     """Übernimmt bei Redaktionsausfall den letzten Stand, schreibt Markdown und JSON."""
     regional, body, competitor_profiles = inhalt
     reports_dir = root / "data" / "reports"
+    regional = redaktion_kontinuitaet.mit_heutigem(
+        regional, reports_dir, heute.isoformat()
+    )
     stats["bewertete"] = redaktion_kontinuitaet.bewertete_meldungen(
         {"regions": regional}
     )
