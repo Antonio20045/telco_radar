@@ -101,26 +101,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Alte Ergebnisse entfernen
+        run: git rm -rq --ignore-unmatch outputs/schnell && rm -rf outputs/schnell
       - uses: actions/download-artifact@v4
         with:
           path: outputs/schnell
           merge-multiple: true
       - name: Tabelle und Ergebnis auf den Probezweig
+        env:
+          SCHLUESSEL: ${{ needs.liste.outputs.schluessel }}
         run: |
-          echo "NVIDIA: ${{ needs.liste.outputs.schluessel }}" > outputs/schnell/SCHLUESSEL.txt
-          python3 - <<'PY' | tee outputs/schnell/TABELLE.md
+          mkdir -p outputs/schnell
+          printf 'NVIDIA: %s\n' "$SCHLUESSEL" > outputs/schnell/SCHLUESSEL.txt
+          python3 - <<'PY' > outputs/schnell/TABELLE.md || echo "Tabelle fehlgeschlagen" >> outputs/schnell/TABELLE.md
           import json, pathlib
           print("| Anbieter | Geräte gefunden | Wahl erkannt | Kombis | geklickt | belegt | Fehler |")
           print("|---|---|---|---|---|---|---|")
           for d in sorted(p for p in pathlib.Path("outputs/schnell").iterdir() if p.is_dir()):
-              f = list(d.glob("lauf/*/ergebnis.json"))
+              f = list(d.glob("**/ergebnis.json"))
               if not f:
                   print(f"| {d.name} | – | – | – | – | – | kein Ergebnis |"); continue
-              e = json.loads(f[0].read_text())
+              try:
+                  e = json.loads(f[0].read_text())
+              except Exception as x:
+                  print(f"| {d.name} | – | – | – | – | – | {type(x).__name__} |"); continue
               k = [x for g in e.get("geraete", []) for x in g.get("kombinationen", [])]
               wahl = "; ".join(f"{a} {len(v)}" for g in e.get("geraete", []) for a, v in g.get("achsen", {}).items())
               print(f"| {e.get('anbieter')} | {e.get('geraete_gefunden', 0)} | {wahl or '–'} | {len(k)} | "
-                    f"{sum(x['geklickt'] for x in k)} | {sum(x['belegt'] for x in k)} | {e.get('fehler', '')[:60]} |")
+                    f"{sum(bool(x.get('geklickt')) for x in k)} | {sum(bool(x.get('belegt')) for x in k)} | {str(e.get('fehler') or '')[:60]} |")
           PY
           git config user.name "telco-radar-bot"
           git config user.email "telco-radar-bot@users.noreply.github.com"
