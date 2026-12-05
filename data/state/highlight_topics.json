@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "topics": [
   {
    "slug": "apples-iphone-event-am-9-september",
@@ -1104,7 +1104,7 @@
     "black days"
    ],
    "first_seen": "2026-11-02",
-   "last_active": "2026-12-04",
+   "last_active": "2026-12-05",
    "status": "aktiv",
    "runs_ohne_zuwachs": 0,
    "items": [
@@ -1739,6 +1739,91 @@
      "date": "",
      "week": "2026-11-02",
      "relevance": 3
+    }
+   ]
+  },
+  {
+   "slug": "neue-apple-produkte",
+   "art": "anlass",
+   "title": "Neue Apple-Produkte",
+   "description": "Was Apple neu vorstellt und in den Handel bringt, und wie Netzbetreiber und Händler die Geräte vermarkten.",
+   "keywords": [
+    "iphone",
+    "ipad",
+    "macbook",
+    "apple watch",
+    "airpods",
+    "vision pro",
+    "homepod",
+    "apple intelligence",
+    "ios 27",
+    "ios 28"
+   ],
+   "first_seen": "2026-11-21",
+   "last_active": "2026-12-05",
+   "status": "aktiv",
+   "runs_ohne_zuwachs": 0,
+   "items": [
+    {
+     "url": "https://www.telepolis.pl/tech/sprzet/motorola-razr-flex-wyglad-specyfikacja-cena-nieoficjalnie",
+     "title": "iPhone Duo będzie mieć kolejnego rywala. Ma być tańszy",
+     "headline": "Motorola bereitet günstiges Foldable namens RAZR Flex vor",
+     "summary": "Motorola plant das Modell RAZR Flex, ein faltbares Smartphone, das preislich mit Modellen wie dem iPhone Duo konkurrieren soll.",
+     "operator": "Motorola",
+     "source": "Telepolis (Polen)",
+     "date": "2026-12-04",
+     "week": "2026-12-05",
+     "relevance": 3,
+     "image": "ca60593c564aba1a-800.jpg",
+     "image_w": 800,
+     "image_h": 480
+    },
+    {
+     "url": "https://www.heise.de/news/Siri-AI-Apple-plant-offenbar-sehr-strenge-Limits-fuer-Nichtzahler-11546937.html?wt_mc=rss.red.ho.themen.k%C3%BCnstliche+intelligenz.beitrag.beitrag",
+     "title": "Siri AI: Apple plant offenbar (sehr) strenge Limits für Nichtzahler",
+     "headline": "Apple plant strenge KI-Limits für Gratis-Nutzer",
+     "summary": "Im Code von iOS 27 Beta 3 wurden strikte Nutzungsgrenzen für Anwender ohne kostenpflichtiges Abonnement entdeckt.",
+     "operator": "heise KI",
+     "source": "heise KI",
+     "date": "2026-12-03",
+     "week": "2026-12-04",
+     "relevance": 5
+    },
+    {
+     "url": "https://www.mobileworldlive.com/5g/apple-c2-modem-speeds-weak-5g-drives-upgrades/",
+     "title": "Apple C2 modem speeds weak 5G, drives upgrades",
+     "headline": "Apple C2 Modem steigert 5G-Geschwindigkeit bei älteren Geräten",
+     "summary": "Ookla-Daten aus 11 Ländern zeigen, dass das im September 2026 eingeführte Apple C2 Modem im iPhone 18 Pro die Download-Geschwindigkeiten auf langsamen Verbindungen um 59,3 Prozent erhöht und Upstream-Latenzen um bis zu 53,1 Prozent senkt.",
+     "operator": "Apple",
+     "source": "Mobile World Live",
+     "date": "2026-11-24",
+     "week": "2026-11-24",
+     "relevance": 3
+    },
+    {
+     "url": "https://telecomlead.com/smart-phone/apple-iphone-18-pro-delivers-38-faster-5g-downloads-c2-modem-cuts-upload-latency-by-49-ookla-report-128800",
+     "title": "Apple iPhone 18 Pro Delivers 38% Faster 5G Downloads, C2 Modem Cuts Upload Latency by 49%: Ookla Report",
+     "headline": "Ookla-Bericht: iPhone 18 Pro mit C2-Modem",
+     "summary": "Laut einem Ookla-Bericht vom September bis November 2026 bietet das iPhone 18 Pro 38,2 Prozent schnellere 5G-Downloads und eine um 48,9 Prozent reduzierte Upload-Latenz dank des neuen C2-Modems.",
+     "operator": "",
+     "source": "TelecomLead (Indien)",
+     "date": "2026-11-23",
+     "week": "2026-11-23",
+     "relevance": 4
+    },
+    {
+     "url": "https://www.teltarif.de/nr0/ios28-siri-apple-ki-agent-appleintelligence-iphone/news/107818.html",
+     "title": "iOS 28: Siri soll mit KI-Agenten selbstständig Aufgaben erledigen",
+     "headline": "Apple plant autonome KI-Agenten für Siri in iOS 28",
+     "summary": "Apple entwickelt einen neuen KI-Agenten, der mit iOS 28 auf das iPhone kommen und eigenständig Aufgaben über Apple Intelligence ausführen soll.",
+     "operator": "Apple",
+     "source": "teltarif",
+     "date": "2026-11-21",
+     "week": "2026-11-21",
+     "relevance": 4,
+     "image": "af52009178296c26-1280.jpg",
+     "image_w": 1200,
+     "image_h": 900
     }
    ]
   }
