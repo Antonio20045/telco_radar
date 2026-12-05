@@ -48,6 +48,7 @@ jobs:
         env:
           PYTHONPATH: src
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_API_KEY_2: ${{ secrets.LLM_API_KEY_2 }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -58,12 +59,12 @@ jobs:
           LLM_CALL_BUDGET: "600"
           NUR: ${{ github.event.inputs.nur }}
         run: |
+          a=$(printf %s "$LLM_API_KEY" | sha256sum | cut -c1-12)
+          b=$(printf %s "$LLM_API_KEY_2" | sha256sum | cut -c1-12)
+          echo "NVIDIA-Konto 1: ${LLM_API_KEY:+gesetzt}, Konto 2: ${LLM_API_KEY_2:+gesetzt}, verschieden: $([ "$a" != "$b" ] && echo ja || echo nein)"
           MODELL=""
-          [ -n "$MISTRAL_API_KEY" ] && MODELL="--modell mistral:mistral-medium-latest"
-          case "$LLM_API_KEY" in nvapi-*)
-            export LLM_API_BASE=https://integrate.api.nvidia.com/v1
-            MODELL="--modell moonshotai/kimi-k3.1-pro";;
-          esac
+          [ -n "$LLM_API_KEY$LLM_API_KEY_2" ] && MODELL="--modell nvidia:moonshotai/kimi-k3.1-pro"
+          [ -z "$LLM_API_KEY" ] && [ -n "$LLM_API_KEY_2" ] && MODELL="--modell nvidia2:moonshotai/kimi-k3.1-pro"
           echo "KI: ${MODELL:-freie Kette}"
           set +e
           timeout 17400 python scripts/geraete_methode.py \
