@@ -1,0 +1,78 @@
+name: Gerätemethode Vollzählung (Server)
+
+# Jedes Gerät eines Anbieters in jeder Kombination, verteilt auf 8 parallele
+# Teile. Ergebnis: je Teil Bericht und Daten, zusammengeführt mit der Quote
+# „x von y Kombinationen mit belegtem Preis“ auf diesem Probezweig.
+
+on:
+  push:
+    branches: [probe/vollzaehlung]
+
+permissions:
+  contents: write
+
+env:
+  ANBIETER: Telekom
+
+jobs:
+  teil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        teil: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+      - name: Zählen
+        env:
+          PYTHONPATH: src
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_API_KEY_2: ${{ secrets.LLM_API_KEY_2 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_HTTP_TIMEOUT: "900"
+          LLM_CALL_BUDGET: "600"
+        run: |
+          set +e
+          timeout 20400 python scripts/geraete_methode.py --anbieter config/geraete_methode.yaml \
+            --nur "$ANBIETER" --teil ${{ matrix.teil }}/8 --geraete 999 --kombis 999 \
+            --minuten 335 --rpm 8 --modell nvidia:moonshotai/kimi-k3.1-pro \
+            --aus outputs/voll/teil${{ matrix.teil }} --ziel outputs/voll/daten${{ matrix.teil }} \
+            2>&1 | tee outputs_protokoll.txt
+          mkdir -p outputs/voll/teil${{ matrix.teil }}
+          mv outputs_protokoll.txt outputs/voll/teil${{ matrix.teil }}/protokoll.txt
+          find outputs/voll -name 'ki_cache.json' -delete
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voll-${{ matrix.teil }}
+          path: outputs/voll
+          retention-days: 14
+  zusammen:
+    needs: teil
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: outputs/voll
+          merge-multiple: true
+      - name: Quote und Ergebnis auf den Probezweig
+        run: |
+          grep -h "^Quote:" outputs/voll/teil*/*/bericht.md | tee outputs/voll/quoten.txt
+          awk '{b+=$2; s+=$4} END {print "Gesamt: " b " von " s " Kombinationen mit belegtem Preis"}' outputs/voll/quoten.txt | tee -a outputs/voll/quoten.txt
+          git config user.name "telco-radar-bot"
+          git config user.email "telco-radar-bot@users.noreply.github.com"
+          git add -f outputs/voll
+          git commit -m "probe: Vollzählung $ANBIETER" || exit 0
+          git push origin HEAD:probe/vollzaehlung
