@@ -126,11 +126,11 @@ def zeitung(wochen: list[dict], ohne_region: str | None = None) -> list[dict]:
     die Seite so voll wie eine Woche taeglicher Laeufe. Sortiert nach
     `rang`; `ohne_region` faellt ganz weg. Eine Uebernahme (Lauf ohne
     Bewertung, `ausfall`) ist eine Kopie einer aelteren Ausgabe und zaehlt
-    nicht mit.
+    nicht mit, solange es eine echte Ausgabe gibt.
     """
     gesehen: set[str] = set()
     sichtbar: list[dict] = []
-    echte = [w for w in wochen or [] if not w.get("ausfall")]
+    echte = [w for w in wochen or [] if not w.get("ausfall")] or wochen or []
     for woche in echte[:FENSTER_AUSGABEN]:
         for h in woche.get("highlights") or []:
             schluessel = normalize_url(h.get("url") or "") or str(id(h))
