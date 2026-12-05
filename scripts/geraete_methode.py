@@ -290,7 +290,8 @@ def ein_anbieter(pw, ki: Ki, name: str, start: str, args, aus: Path) -> dict:
     try:
         alle = entdecke(b, ki, start)
         b.seite.screenshot(path=str(aus / "start.png"))
-        urls = waehle_geraete(alle, args.geraete, tag)
+        teil, teile = (int(x) for x in args.teil.split("/"))
+        urls = waehle_geraete(alle[teil::teile], args.geraete, tag)
         ende = time.time() + args.minuten * 60
         ergebnisse = [
             geraet(b, ki, u, aus, args.kombis, tag, ende)
@@ -325,6 +326,7 @@ def main() -> int:
         "--ziel", help="Ordner für die Ergebnisdaten (eine Datei je Anbieter)"
     )
     ap.add_argument("--minuten", type=float, default=30, help="Zeit je Anbieter")
+    ap.add_argument("--teil", default="0/1", help="i/n: nur jedes n-te Gerät ab i")
     ap.add_argument("--sichtbar", action="store_true")
     args = ap.parse_args()
     if args.anbieter:

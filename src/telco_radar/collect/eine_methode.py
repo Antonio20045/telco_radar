@@ -260,6 +260,9 @@ def bericht(ergebnisse: list[dict], ki: Any, dauer: float) -> str:
             f"{sum(x['geklickt'] for x in k)}/{len(k)} | "
             f"{sum(x['belegt'] for x in k)} |"
         )
+    soll = sum(e["soll"] for e in ergebnisse)
+    belegt = sum(x["belegt"] for e in ergebnisse for x in e["kombinationen"])
+    z.append(f"\nQuote: {belegt} von {soll} Kombinationen mit belegtem Preis")
     return "\n".join(z) + "\n"
 
 
