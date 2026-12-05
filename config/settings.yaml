@@ -37,6 +37,8 @@ llm_provider: "frei"
 # Modell tauschen = eine Zeile hier. Google nennt die echten Gratis-Limits nur
 # im AI Studio (Projekt -> Rate limits).
 frei_anbieter:
+  nvidia: {base_url: "https://integrate.api.nvidia.com/v1", key_env: LLM_API_KEY, rpm: 40}
+  nvidia2: {base_url: "https://integrate.api.nvidia.com/v1", key_env: LLM_API_KEY_2, rpm: 40}
   google: {base_url: "https://generativelanguage.googleapis.com/v1beta/openai", key_env: GEMINI_API_KEY}
   groq: {base_url: "https://api.groq.com/openai/v1", key_env: GROQ_API_KEY}
   mistral: {base_url: "https://api.mistral.ai/v1", key_env: MISTRAL_API_KEY, rpm: 50}
@@ -54,6 +56,8 @@ frei_endpunkte:
   - {anbieter: google, modell: gemini-3.1-flash-lite, stufen: [mechanik], rpm: 15}
   - {anbieter: google, modell: gemma-4-31b-it, stufen: [mechanik], rpm: 30, system_im_user: true}
   - {anbieter: google, modell: gemma-4-26b-a4b-it, stufen: [mechanik], rpm: 30, system_im_user: true}
+  - {anbieter: nvidia, modell: moonshotai/kimi-k3.1-pro, stufen: [mechanik], rpm: 30, params: {chat_template_kwargs: {thinking: false}}}
+  - {anbieter: nvidia2, modell: moonshotai/kimi-k3.1-pro, stufen: [mechanik], rpm: 30, params: {chat_template_kwargs: {thinking: false}}}
   - {anbieter: groq, modell: openai/gpt-oss-120b, stufen: [mechanik, redaktion], rpm: 30, max_output: 3000, params: {reasoning_effort: low}}
   - {anbieter: groq, modell: qwen/qwen3.8-27b, stufen: [mechanik], rpm: 30, max_output: 3000}
   - {anbieter: mistral, modell: mistral-small-latest, stufen: [mechanik], rpm: 30}
