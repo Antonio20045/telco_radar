@@ -1,44 +1,53 @@
+=== o2: https://www.o2online.de/handys/
+LLM call failed (attempt 1, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (281s budget left)
+Schritt 1: https://www.o2online.de/handys/: 178 Links, 26 Geräteseiten
 LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
-LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
-LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
-LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (294s budget left)
-LLM call failed (attempt 5, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (288s budget left)
-LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (283s budget left)
-LLM call failed (attempt 7, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (275s budget left)
-LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (267s budget left)
-LLM call failed (attempt 9, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (257s budget left)
-LLM call failed (attempt 10, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (247s budget left)
-LLM call failed (attempt 11, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (237s budget left)
-LLM call failed (attempt 12, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (227s budget left)
-LLM call failed (attempt 13, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (217s budget left)
-LLM call failed (attempt 14, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (206s budget left)
-LLM call failed (attempt 15, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (196s budget left)
-LLM call failed (attempt 16, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (186s budget left)
-LLM call failed (attempt 17, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (176s budget left)
-LLM call failed (attempt 18, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (166s budget left)
-LLM call failed (attempt 19, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (156s budget left)
-LLM call failed (attempt 20, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (146s budget left)
-LLM call failed (attempt 21, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (136s budget left)
-LLM call failed (attempt 22, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (126s budget left)
-LLM call failed (attempt 23, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (116s budget left)
-LLM call failed (attempt 24, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (105s budget left)
-LLM call failed (attempt 25, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (95s budget left)
-LLM call failed (attempt 26, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (85s budget left)
-LLM call failed (attempt 27, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (75s budget left)
-LLM call failed (attempt 28, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (65s budget left)
-LLM call failed (attempt 29, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (55s budget left)
-LLM call failed (attempt 30, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (45s budget left)
-LLM call failed (attempt 31, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (35s budget left)
-LLM call failed (attempt 32, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (25s budget left)
-LLM call failed (attempt 33, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (15s budget left)
-Model nvidia:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 34 attempts / 300s budget: retryable status 429: {"status":429,"title":"Too Many Requests"})
-Falling back to nvidia2:moonshotai/kimi-k3.1-pro
-Model nvidia2:moonshotai/kimi-k3.1-pro is not usable on this account - skipping it for the rest of this run
+LLM call failed (attempt 2, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (296s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (293s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (273s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (268s budget left)
+  weiter zur Übersicht: https://www.o2online.de/geraete/
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (282s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (278s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (273s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (268s budget left)
+LLM call failed (attempt 7, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (260s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (252s budget left)
+LLM call failed (attempt 9, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (242s budget left)
+LLM call failed (attempt 10, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (232s budget left)
+LLM call failed (attempt 11, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (221s budget left)
+LLM call failed (attempt 12, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (211s budget left)
+LLM call failed (attempt 13, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (201s budget left)
+LLM call failed (attempt 14, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (191s budget left)
+LLM call failed (attempt 15, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (181s budget left)
+LLM call failed (attempt 16, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (171s budget left)
+LLM call failed (attempt 17, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (161s budget left)
+LLM call failed (attempt 18, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (151s budget left)
+LLM call failed (attempt 19, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (140s budget left)
+LLM call failed (attempt 20, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (130s budget left)
+LLM call failed (attempt 21, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (105s budget left)
+LLM call failed (attempt 22, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (95s budget left)
+LLM call failed (attempt 23, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (85s budget left)
+LLM call failed (attempt 24, busy after 0.2s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 10s (75s budget left)
+LLM call failed (attempt 25, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (50s budget left)
+LLM call failed (attempt 26, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (39s budget left)
+LLM call failed (attempt 27, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (29s budget left)
+LLM call failed (attempt 28, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (19s budget left)
+Model nvidia:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 29 attempts / 300s budget: retryable status 429: {"status":429,"title":"Too Many Requests"})
+Falling back to nvidia2:mistralai/mistral-large-4-1t-a52b
+Model nvidia2:mistralai/mistral-large-4-1t-a52b is not usable on this account - skipping it for the rest of this run
 Falling back to groq:openai/gpt-oss-120b
 Model groq:openai/gpt-oss-120b is not usable on this account - skipping it for the rest of this run
 Falling back to groq:qwen/qwen3.8-27b
 Model groq:qwen/qwen3.8-27b is not usable on this account - skipping it for the rest of this run
 Falling back to mistral:mistral-small-latest
+LLM call fatal (no retry): HTTP 401: {"detail":"Invalid API Key"}
+
 Model mistral:mistral-small-latest is not usable on this account - skipping it for the rest of this run
 Falling back to cloudflare:@cf/zai-org/glm-4.7-flash
 Model cloudflare:@cf/zai-org/glm-4.7-flash is not usable on this account - skipping it for the rest of this run
@@ -47,12 +56,11 @@ Model cloudflare:@cf/google/gemma-4-26b-a4b-it is not usable on this account - s
 Falling back to groq:openai/gpt-oss-20b
 Model groq:openai/gpt-oss-20b is not usable on this account - skipping it for the rest of this run
 Falling back to ovh:gpt-oss-120b
-=== o2: https://www.o2online.de/handys/
-  Anbieter abgebrochen: ValueError: Modell ovh:gpt-oss-120b lieferte KEINE Antwort, nur 8708 Zeichen Denkspur (finish_reason=length, max_tokens=2500). Das Token-Budget dieser Stufe reicht fuer dieses Modell nicht - erhoehen, nicht wiederholen.
+  Anbieter abgebrochen: ValueError: Modell ovh:gpt-oss-120b lieferte KEINE Antwort, nur 9596 Zeichen Denkspur (finish_reason=length, max_tokens=2500). Das Token-Budget dieser Stufe reicht fuer dieses Modell nicht - erhoehen, nicht wiederholen.
 
 # Gerätepreise, eine Methode
 
-Modell nvidia:moonshotai/kimi-k3.1-pro; 0 KI-Aufrufe, Eingabe ca. 0 Token, größter 0, längster 0 s; Dauer 5.7 min
+Modell nvidia:moonshotai/kimi-k3.1-pro; 2 KI-Aufrufe, Eingabe ca. 7760 Token, größter 3889, längster 69 s; Dauer 7.8 min
 
 | Gerät | Achsen | Soll | geklickt | belegt |
 |---|---|---|---|---|
