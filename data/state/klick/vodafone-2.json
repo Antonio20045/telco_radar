@@ -1,7 +1,7 @@
 {
  "anbieter": "vodafone-2",
- "datum": "2026-12-04",
- "dauer_sekunden": 3017.7,
+ "datum": "2026-12-05",
+ "dauer_sekunden": 3257.2,
  "format": 1,
  "frischegrenze_tage": 3,
  "grund": null,
@@ -10,1193 +10,6 @@
  "lesefrist_tage": 1,
  "name": "Vodafone",
  "seiten": [
-  {
-   "adresse": "https://www.vodafone.de/privat/handys/google-pixel-10a.html",
-   "geraet": "google-pixel-10a",
-   "gescheitert": 0,
-   "grund": null,
-   "http_status": 200,
-   "kombinationen": [
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "128 GB",
-      "tarif": "267"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "77123117bf25895ed414bc504dae9353aea23010aa0a697f1eb6758628627cec",
-      "bildfolge": [
-       {
-        "ansicht": "dd24957db10b",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
-       },
-       {
-        "ansicht": "a884abb4914a",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XS"
-       },
-       {
-        "ansicht": "2fcbb91c621b",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 35,95 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:43:11Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil XS"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "128 GB",
-      "tarif": "267"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 14.5,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        21.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "128 GB",
-      "tarif": "268"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "dfce7f1d52b9198028a2c4e4875623e32df0e1552d913a6859a4ae7665d68c0a",
-      "bildfolge": [
-       {
-        "ansicht": "dd24957db10b",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
-       },
-       {
-        "ansicht": "6f726b380024",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil S"
-       },
-       {
-        "ansicht": "2fcbb91c621b",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 44,95 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:43:12Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil S"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "128 GB",
-      "tarif": "268"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 14.5,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        30.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "128 GB",
-      "tarif": "269"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "ce1da56280c12485273203aa9218d547b5f788f1d768c913c696acec5bb45985",
-      "bildfolge": [
-       {
-        "ansicht": "dd24957db10b",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
-       },
-       {
-        "ansicht": "5ba4896ec55e",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil M"
-       },
-       {
-        "ansicht": "2fcbb91c621b",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 44,85 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:43:14Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil M"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "128 GB",
-      "tarif": "269"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 14.5,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        30.35
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "128 GB",
-      "tarif": "270"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "aa508358789228e1a79220ba37cfea3c8ced146014145e5ca043e2daee7f6cd7",
-      "bildfolge": [
-       {
-        "ansicht": "dd24957db10b",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
-       },
-       {
-        "ansicht": "72c84495e731",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil L"
-       },
-       {
-        "ansicht": "2fcbb91c621b",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 51,35 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:43:16Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil L"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "128 GB",
-      "tarif": "270"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 14.5,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        36.85
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "128 GB",
-      "tarif": "271"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "a9cb91cc6b55b60fc0269135b576f6a4c4fc6a79a7408307c752b97bac720a8e",
-      "bildfolge": [
-       {
-        "ansicht": "dd24957db10b",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
-       },
-       {
-        "ansicht": "26f25b6a83b2",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
-       },
-       {
-        "ansicht": "2fcbb91c621b",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 63,85 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:43:18Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil XL"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "128 GB",
-      "tarif": "271"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 14.5,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        49.35
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "128 GB",
-      "tarif": "267"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "de980c94de0fafb12da94a15619e0dc18687394a6f087a23d2be6909eedf1892",
-      "bildfolge": [
-       {
-        "ansicht": "d6f5c9fee2a4",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
-       },
-       {
-        "ansicht": "65b5614cc0c0",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XS"
-       },
-       {
-        "ansicht": "bf4623a14794",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 43,20 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:44:07Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil XS"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "128 GB",
-      "tarif": "267"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 21.75,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        21.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "128 GB",
-      "tarif": "268"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "3e8023e0e9bbaa88de6e05f52562b92e94ff6f315cd428e91c682b520926306a",
-      "bildfolge": [
-       {
-        "ansicht": "d6f5c9fee2a4",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
-       },
-       {
-        "ansicht": "9fa2f1eec462",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil S"
-       },
-       {
-        "ansicht": "bf4623a14794",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 51,70 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:44:09Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil S"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "128 GB",
-      "tarif": "268"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 21.75,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        29.95
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "128 GB",
-      "tarif": "269"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "dd24d2ae75606619e63eefed6bc4654716f8028b3271f48981c7a3eacc65a552",
-      "bildfolge": [
-       {
-        "ansicht": "d6f5c9fee2a4",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
-       },
-       {
-        "ansicht": "18127d7ad3f6",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil M"
-       },
-       {
-        "ansicht": "bf4623a14794",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 51,60 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:44:11Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil M"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "128 GB",
-      "tarif": "269"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 21.75,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        29.85
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "128 GB",
-      "tarif": "270"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "17c0b5b640cdd30ba6832e43c8f3a19f419e29939a7b2f656dfa00099bf5197b",
-      "bildfolge": [
-       {
-        "ansicht": "d6f5c9fee2a4",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
-       },
-       {
-        "ansicht": "c08cf0d190e2",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil L"
-       },
-       {
-        "ansicht": "bf4623a14794",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 57,85 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:44:13Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil L"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "128 GB",
-      "tarif": "270"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 21.75,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        36.1
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "128 GB",
-      "tarif": "271"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "257b46a5f3586169c8bccc19b087ea055dd47724b1e1b1cbd40ba75511d4cf57",
-      "bildfolge": [
-       {
-        "ansicht": "d6f5c9fee2a4",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
-       },
-       {
-        "ansicht": "713f6bda73f3",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
-       },
-       {
-        "ansicht": "bf4623a14794",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 69,60 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:44:15Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil XL"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "128 GB",
-      "tarif": "271"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 21.75,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        47.85
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
-     "auswahl": {
-      "laufzeit": "12",
-      "speicher": "128 GB",
-      "tarif": "267"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "adec40a3e89a67b51c0f55855d806a82d609f02ec5a0b0b668c1a0a51518f7fa",
-      "bildfolge": [
-       {
-        "ansicht": "820607faabf2",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
-       },
-       {
-        "ansicht": "bb490d761e96",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XS"
-       },
-       {
-        "ansicht": "ebaa8a3f323a",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 12 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 64,95 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:45:05Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil XS"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 12,
-      "speicher": "128 GB",
-      "tarif": "267"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 43.5,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        21.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
-     "auswahl": {
-      "laufzeit": "12",
-      "speicher": "128 GB",
-      "tarif": "268"
-     },
-     "befunde": [
-      {
-       "feld": "rate",
-       "grund": "fehlt im Text, Antwort 43,50"
-      },
-      {
-       "feld": "tarifphasen",
-       "grund": "fehlt im Text, Antwort Monat 1–12: 28,45; Monat 13–24: 31,45"
-      }
-     ],
-     "beleg": {
-      "beleg_id": "a0f72c5003a4e0898301f9ef49dd6957d7819853ecbb9342f58d5ad1d3cd9e2d",
-      "bildfolge": [
-       {
-        "ansicht": "820607faabf2",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
-       },
-       {
-        "ansicht": "a32e9d83a212",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil S"
-       },
-       {
-        "ansicht": "ebaa8a3f323a",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 12 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:45:07Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": "fehlt im Text, Antwort 43,50",
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "status": "befund",
-     "variante": {
-      "laufzeit": 12,
-      "speicher": "128 GB",
-      "tarif": "268"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": null,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": null,
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
-     "auswahl": {
-      "laufzeit": "12",
-      "speicher": "128 GB",
-      "tarif": "269"
-     },
-     "befunde": [
-      {
-       "feld": "rate",
-       "grund": "fehlt im Text, Antwort 43,50"
-      },
-      {
-       "feld": "tarifphasen",
-       "grund": "fehlt im Text, Antwort Monat 1–12: 28,35; Monat 13–24: 31,35"
-      }
-     ],
-     "beleg": {
-      "beleg_id": "804c3ebd951b833471c285bfcd68226881ab81f616a2c3fd1ff9509247029b89",
-      "bildfolge": [
-       {
-        "ansicht": "820607faabf2",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
-       },
-       {
-        "ansicht": "fe1c9e492dbf",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil M"
-       },
-       {
-        "ansicht": "ebaa8a3f323a",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 12 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:45:09Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": "fehlt im Text, Antwort 43,50",
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "status": "befund",
-     "variante": {
-      "laufzeit": 12,
-      "speicher": "128 GB",
-      "tarif": "269"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": null,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": null,
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
-     "auswahl": {
-      "laufzeit": "12",
-      "speicher": "128 GB",
-      "tarif": "270"
-     },
-     "befunde": [
-      {
-       "feld": "rate",
-       "grund": "fehlt im Text, Antwort 43,50"
-      },
-      {
-       "feld": "tarifphasen",
-       "grund": "fehlt im Text, Antwort Monat 1–12: 33,85; Monat 13–24: 38,35"
-      }
-     ],
-     "beleg": {
-      "beleg_id": "1230b3de69bf5119c8ae4419a692268bbe6fd7b153314c79c7e133a3224ccf37",
-      "bildfolge": [
-       {
-        "ansicht": "820607faabf2",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
-       },
-       {
-        "ansicht": "4007aa071d66",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil L"
-       },
-       {
-        "ansicht": "ebaa8a3f323a",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 12 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:45:10Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": "fehlt im Text, Antwort 43,50",
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "status": "befund",
-     "variante": {
-      "laufzeit": 12,
-      "speicher": "128 GB",
-      "tarif": "270"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": null,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": null,
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
-     "auswahl": {
-      "laufzeit": "12",
-      "speicher": "128 GB",
-      "tarif": "271"
-     },
-     "befunde": [
-      {
-       "feld": "rate",
-       "grund": "fehlt im Text, Antwort 43,50"
-      },
-      {
-       "feld": "tarifphasen",
-       "grund": "fehlt im Text, Antwort Monat 1–12: 43,35; Monat 13–24: 52,35"
-      }
-     ],
-     "beleg": {
-      "beleg_id": "f7ff53c725872d4857f4659e580b162e3bfe23446dbc9462005436ed7d472b59",
-      "bildfolge": [
-       {
-        "ansicht": "820607faabf2",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
-       },
-       {
-        "ansicht": "9a3f1d0b6dbd",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
-       },
-       {
-        "ansicht": "ebaa8a3f323a",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 12 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:45:12Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": "fehlt im Text, Antwort 43,50",
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "status": "befund",
-     "variante": {
-      "laufzeit": 12,
-      "speicher": "128 GB",
-      "tarif": "271"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": null,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": null,
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": null,
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "256 GB",
-      "tarif": null
-     },
-     "befunde": [],
-     "beleg": null,
-     "beleg_status": "ohne_wert",
-     "buendel": null,
-     "grund": "Knopf für speicher nicht klickbar: Locator.click: Timeout 15000ms exceeded.",
-     "luecken": [],
-     "status": "nicht_erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "256 GB",
-      "tarif": null
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": null,
-      "rate": null,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": null,
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": null,
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "256 GB",
-      "tarif": null
-     },
-     "befunde": [],
-     "beleg": null,
-     "beleg_status": "ohne_wert",
-     "buendel": null,
-     "grund": "Knopf für speicher nicht klickbar: Locator.click: Timeout 15000ms exceeded.",
-     "luecken": [],
-     "status": "nicht_erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "256 GB",
-      "tarif": null
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": null,
-      "rate": null,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": null,
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": null,
-     "auswahl": {
-      "laufzeit": "12",
-      "speicher": "256 GB",
-      "tarif": null
-     },
-     "befunde": [],
-     "beleg": null,
-     "beleg_status": "ohne_wert",
-     "buendel": null,
-     "grund": "Knopf für speicher nicht klickbar: Locator.click: Timeout 15000ms exceeded.",
-     "luecken": [],
-     "status": "nicht_erfasst",
-     "variante": {
-      "laufzeit": 12,
-      "speicher": "256 GB",
-      "tarif": null
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": null,
-      "rate": null,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": null,
-      "volumen_gb": null
-     }
-    }
-   ],
-   "ladung": {
-    "abstand_s": 2.0,
-    "anfragen": 209,
-    "beendet": 208,
-    "dokument": "complete",
-    "geladen": true,
-    "offen": {
-     "cdn.dimml.io": 1,
-     "collect.vodafone.de": 1,
-     "tags.vodafone.de": 1
-    },
-    "ohne_antwort_ms": 0,
-    "sekunden": 17.1,
-    "takte_ms": 15100,
-    "wartet_auf": "load"
-   },
-   "speicher_gb": 128,
-   "sperre": null,
-   "status": "gelesen",
-   "stoerung": null,
-   "struktur": {
-    "anteil_felder": 0.14285714285714285,
-    "anteil_knoepfe": 1.0,
-    "felder_gefunden": 15,
-    "felder_gesucht": 105,
-    "knoepfe_gefunden": 29,
-    "knoepfe_gesucht": 29
-   },
-   "verworfen": 21,
-   "zustand": "neu"
-  },
   {
    "adresse": "https://www.vodafone.de/privat/handys/samsung-galaxy-s26-plus.html",
    "geraet": "samsung-galaxy-s26-plus",
@@ -1213,7 +26,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "ffab749808e802ec960f043a8a134b6d3720c80935a08ec5345c3a0bf0ac9c58",
+      "beleg_id": "e9986735d3630f2a577ee8222185ef371161588a13d43139656e75cbc1953163",
       "bildfolge": [
        {
         "ansicht": "bf74681093e5",
@@ -1237,7 +50,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:48:14Z"
+      "zeitpunkt": "2026-12-05T06:22:21Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1284,7 +97,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "6189614d6e1370b85f6ec93285768fa4aad9d6a27daf6a29152511e23ae8065d",
+      "beleg_id": "45ec7ff966e5de854b930624bc09b573bf19182e389e77f39d6c244b465e81d5",
       "bildfolge": [
        {
         "ansicht": "bf74681093e5",
@@ -1308,7 +121,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:48:16Z"
+      "zeitpunkt": "2026-12-05T06:22:23Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1355,7 +168,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "1366932e7b87d628d7cf681bcf98f780272d13f88b9da6ffa1fa81e90f9aead0",
+      "beleg_id": "8a572153578b96f913acd581adddd2272ddab1c94b018d383eec62fa7a07c32f",
       "bildfolge": [
        {
         "ansicht": "bf74681093e5",
@@ -1379,7 +192,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:48:18Z"
+      "zeitpunkt": "2026-12-05T06:22:25Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1426,7 +239,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "7975e9cb1ad7880d4e2705c82e7d5d2b72c821cb38c84ce0291fe342c719cb00",
+      "beleg_id": "fb226f0e9d4fa04df5fc8f90cf79280f3725155fa0cb9ab8f8835c5da41b5d40",
       "bildfolge": [
        {
         "ansicht": "bf74681093e5",
@@ -1450,7 +263,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:48:19Z"
+      "zeitpunkt": "2026-12-05T06:22:27Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1497,7 +310,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "62dbbb12aa5cfdba8de012a22cf49ce752840bab0555ba0d0c8aee0c9f742733",
+      "beleg_id": "5312c4a9578b49bdc66febbf5c4d11dda2356877bac6b570278effced669e243",
       "bildfolge": [
        {
         "ansicht": "bf74681093e5",
@@ -1521,7 +334,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:48:21Z"
+      "zeitpunkt": "2026-12-05T06:22:29Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1568,7 +381,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "f33b4034613e2b88e284548566f1d8ed9634d45e56f24a8d9252de61f3755920",
+      "beleg_id": "b5f9db14d86a06a28db7594ace8ec7764bdb177b2256096dfcf727fc5f512442",
       "bildfolge": [
        {
         "ansicht": "8a09e8e21d45",
@@ -1592,7 +405,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:49:08Z"
+      "zeitpunkt": "2026-12-05T06:23:21Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1639,7 +452,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "db8434c36964e94aa1d328e2f71143e575ede4bb62dbf4f7a1420d65c1847825",
+      "beleg_id": "e09a6cdccfc248205d49cab93608da1dd320536f8eca24488eb7f7733ab1dc6c",
       "bildfolge": [
        {
         "ansicht": "8a09e8e21d45",
@@ -1663,7 +476,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:49:10Z"
+      "zeitpunkt": "2026-12-05T06:23:22Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1710,7 +523,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "f33ecad699e55b117f12b579d5a2dbab10a0f13b35edd62dc0aed5c5c7e841b6",
+      "beleg_id": "50580f4b7b88f5be729668bbcf63c251cab9c3ff07072b8b47e2af19f62e2e94",
       "bildfolge": [
        {
         "ansicht": "8a09e8e21d45",
@@ -1734,7 +547,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:49:11Z"
+      "zeitpunkt": "2026-12-05T06:23:24Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1781,7 +594,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "eed214ec9dd9494ab76f4b37b79de96135407d6ef68204c561a3d8b3e07b1c01",
+      "beleg_id": "b04b5717e62331c2cec7b2088b7156ad94174acda0816b3c01031aa50df3d930",
       "bildfolge": [
        {
         "ansicht": "8a09e8e21d45",
@@ -1805,7 +618,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:49:13Z"
+      "zeitpunkt": "2026-12-05T06:23:26Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1852,7 +665,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "8f669d15360c83b45dd5adbe7aec682482505c94c756fbd6b60b80efc5a81d1b",
+      "beleg_id": "9b6bdc1da85b48de7ec2096b42d717bc8f21b864b7986410b05c489a844d55e2",
       "bildfolge": [
        {
         "ansicht": "8a09e8e21d45",
@@ -1876,7 +689,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:49:15Z"
+      "zeitpunkt": "2026-12-05T06:23:28Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1923,7 +736,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "4328b66640ba55315840e8cfb169e2e977c2fe5aee572394cab3abdb2d85f602",
+      "beleg_id": "81d805d916f62067c4185992d22e6366d4ee77f9a19b00e0146b923d794534a5",
       "bildfolge": [
        {
         "ansicht": "34c7c1ccf964",
@@ -1947,7 +760,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:50:04Z"
+      "zeitpunkt": "2026-12-05T06:24:21Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1994,7 +807,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "700690500814f3a5cecb88625907c5fd1392ebb07a5037ddabf3eb7c7678e0be",
+      "beleg_id": "52459dd4bbafad90c7ffd1c2f2cee537be99516abdc77a223c4356a39a297e77",
       "bildfolge": [
        {
         "ansicht": "34c7c1ccf964",
@@ -2018,7 +831,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:50:05Z"
+      "zeitpunkt": "2026-12-05T06:24:23Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2074,7 +887,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "93f38eb63f78cdb3531762520ac4442418ff204d99bbe5a3ee893aaa3a8ad8be",
+      "beleg_id": "3f5a7b11e56f3797eef0563ddf570a4469cca73331fbeabd7a1ed06c4ef5d7fb",
       "bildfolge": [
        {
         "ansicht": "34c7c1ccf964",
@@ -2098,7 +911,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:50:07Z"
+      "zeitpunkt": "2026-12-05T06:24:24Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2144,7 +957,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "101174afb3a6f39bb4b77d00d2a570d3b50e39b0ac2c78753d1b39bfd3c7e287",
+      "beleg_id": "093574bc96bc43ad5c088b434fd62989440c7cb46733743b2bc61d0d7ba3864a",
       "bildfolge": [
        {
         "ansicht": "34c7c1ccf964",
@@ -2168,7 +981,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:50:09Z"
+      "zeitpunkt": "2026-12-05T06:24:26Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2214,7 +1027,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "8f8123742e478560f935444aff9fb7ae5e70ee9ac8b0f8199ba2e15a723cef99",
+      "beleg_id": "b545b14524a082a9064f2b67b3a3eac25d2e84f87be19ec9a5af997fca86ca98",
       "bildfolge": [
        {
         "ansicht": "34c7c1ccf964",
@@ -2238,7 +1051,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:50:11Z"
+      "zeitpunkt": "2026-12-05T06:24:28Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2269,16 +1082,16 @@
    ],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 210,
-    "beendet": 210,
+    "anfragen": 206,
+    "beendet": 205,
     "dokument": "complete",
     "geladen": true,
     "offen": {
-     "collect.vodafone.de": 1
+     "tags.vodafone.de": 1
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 14.6,
-    "takte_ms": 12300,
+    "sekunden": 15.5,
+    "takte_ms": 13150,
     "wartet_auf": "load"
    },
    "speicher_gb": 256,
@@ -2312,7 +1125,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "6750f8bd1f8803ff3897044f7368f88e88645e9cffb818d32c632e0d08f9163c",
+      "beleg_id": "62fe37f67dc390080dbbd2b84dca85f6e6d6fb3283f30dab1505072be4e9fde5",
       "bildfolge": [
        {
         "ansicht": "578a14356072",
@@ -2336,7 +1149,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:50:59Z"
+      "zeitpunkt": "2026-12-05T06:25:24Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2383,7 +1196,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "4f8b2ae67186c33b5b386ad43b4446a654d8777bf1837487ab0cb01c4e99a488",
+      "beleg_id": "03e8d738dd12c74f21cad7e6d0059ed6798b52affdc071f4ad68cb0fb79e5477",
       "bildfolge": [
        {
         "ansicht": "578a14356072",
@@ -2407,7 +1220,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:51:01Z"
+      "zeitpunkt": "2026-12-05T06:25:26Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2454,7 +1267,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "17c1d70b61c77f43b9d69e3d8bec278a0d43eaaee42245bb2c7c6605cc0846a0",
+      "beleg_id": "f1eb85e806420327fe343063dc0b359fb02ed7d0ed347065b4c279ca6c6d2b4e",
       "bildfolge": [
        {
         "ansicht": "578a14356072",
@@ -2478,7 +1291,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:51:03Z"
+      "zeitpunkt": "2026-12-05T06:25:27Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2525,7 +1338,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "9312847e4f5c786be1e82f279b11b04ce73f6937c3c72223a5915b59bcc2bbfb",
+      "beleg_id": "ddec832a5635a75d0833b0ac6bd96e564bb32727accdeb604f929940c188b1c4",
       "bildfolge": [
        {
         "ansicht": "578a14356072",
@@ -2549,7 +1362,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:51:05Z"
+      "zeitpunkt": "2026-12-05T06:25:29Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2596,7 +1409,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "ad2f5a003c5b223650dad3a5beb8120cb90aa11bddde5c0930c2e0e47582e821",
+      "beleg_id": "5e8e7eb151abefddb1713afaeeaa0301637b410b7b5603772e3c012f0c69d50a",
       "bildfolge": [
        {
         "ansicht": "578a14356072",
@@ -2620,7 +1433,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:51:06Z"
+      "zeitpunkt": "2026-12-05T06:25:31Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2667,7 +1480,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "d5c72fbe363b6bc7101807357315279e4ac351d4ccfe28f7f3c60adcb4affcda",
+      "beleg_id": "07f5890515f1ebd8a48d8a03159836f344c0a18b4b7f5a2ad82480fe945f435d",
       "bildfolge": [
        {
         "ansicht": "229f459c7511",
@@ -2691,7 +1504,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:51:53Z"
+      "zeitpunkt": "2026-12-05T06:26:23Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2738,7 +1551,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "70090865fda2405d60962acdf63502dc60efd6ffbd9fdc583228a88db24887da",
+      "beleg_id": "35a59bc53a3e0e2767db6bf9ba384bf372158549e249e0264fa5e46023d6ae2f",
       "bildfolge": [
        {
         "ansicht": "229f459c7511",
@@ -2762,7 +1575,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:51:55Z"
+      "zeitpunkt": "2026-12-05T06:26:25Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2809,7 +1622,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "a4922e4f5a62661e9f90df8d4cc719f983fedc0f1aeb00db308f2ee0027bf051",
+      "beleg_id": "78626b5fad3e8e0819ee06523ee1cd929ee325e638c49797c97b456b7c3feab1",
       "bildfolge": [
        {
         "ansicht": "229f459c7511",
@@ -2833,7 +1646,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:51:56Z"
+      "zeitpunkt": "2026-12-05T06:26:26Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2880,7 +1693,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "ce956bbbef7d2e32d9bfc80b967754837f3818805ac263128dc44277f97d91e5",
+      "beleg_id": "a72b9a703fee0959bf95296419a66028669d6416ecb7b9ba0e1a3746a31a340a",
       "bildfolge": [
        {
         "ansicht": "229f459c7511",
@@ -2904,7 +1717,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:51:58Z"
+      "zeitpunkt": "2026-12-05T06:26:28Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2951,7 +1764,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "cce2d64930704cc23e29858b556866860f0ef09415220b3e731c6534a916dd2f",
+      "beleg_id": "298ad8655434726ad4655c89dafcda109c887857835608d1de7bb2fc2dde7f59",
       "bildfolge": [
        {
         "ansicht": "229f459c7511",
@@ -2975,7 +1788,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:52:00Z"
+      "zeitpunkt": "2026-12-05T06:26:30Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -3022,7 +1835,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "bd8d26c8ab00be09058f1cf63af5df176b586057c214dd56cd00e0437e87b17e",
+      "beleg_id": "462aaf6b32511f35a25403464e3763d4bf5de8081b8216c8ba15903c85ec7ae6",
       "bildfolge": [
        {
         "ansicht": "7e9f45607184",
@@ -3046,7 +1859,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:52:48Z"
+      "zeitpunkt": "2026-12-05T06:27:24Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -3093,7 +1906,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "0c859130f6ead3f6f1e474c61fccec9571eacdafe4c3749e4867d81f50de4963",
+      "beleg_id": "a1379bd2a4fc40ab409c6576138f8fbfcf5d4eec31234d1c89818d7523984655",
       "bildfolge": [
        {
         "ansicht": "7e9f45607184",
@@ -3117,7 +1930,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:52:49Z"
+      "zeitpunkt": "2026-12-05T06:27:26Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -3173,7 +1986,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "e3bd36b4bf0941a1165cb8a707e6d7b8ea227106471b92e4808cf65b02a9a4d1",
+      "beleg_id": "e746e13f0e4bfb30343d73d7e1b3e212e6f3b16cba28b76e3b2916ab82172f00",
       "bildfolge": [
        {
         "ansicht": "7e9f45607184",
@@ -3197,7 +2010,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:52:51Z"
+      "zeitpunkt": "2026-12-05T06:27:28Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -3243,7 +2056,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "4286e89771bd4d067586f1c358a916dd604fe643dfd2c582c7faf575759cd154",
+      "beleg_id": "9290a6deae6e8f9462648fe917ebdefca4948381a70be584140a78397e6cf914",
       "bildfolge": [
        {
         "ansicht": "7e9f45607184",
@@ -3267,7 +2080,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:52:53Z"
+      "zeitpunkt": "2026-12-05T06:27:30Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -3313,7 +2126,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "1816b03b19d53c4a3c03169bedefd4885fbd5e3a4d5fa37fabe9c47ed37d984f",
+      "beleg_id": "22b9f53e0d94726dc1e7882ad2aacca4e2ad7951981121d4eaea03bfdc08a303",
       "bildfolge": [
        {
         "ansicht": "7e9f45607184",
@@ -3337,7 +2150,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:52:55Z"
+      "zeitpunkt": "2026-12-05T06:27:32Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -3374,7 +2187,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "53194657da6c764721e0235909cdc93c04909a26be0283a15e662b983f51609c",
+      "beleg_id": "6743dc29afe492e671c4d41406dfb4ef1b4305517e21fd0a52e22faf943a4469",
       "bildfolge": [
        {
         "ansicht": "4a245c638112",
@@ -3398,7 +2211,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:53:42Z"
+      "zeitpunkt": "2026-12-05T06:28:24Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -3445,7 +2258,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "7a9d4d0b486d5e464fc63ce6d09e04d6b4a936a6a20b7c82d191def21de84186",
+      "beleg_id": "78b717be000ec3ca291a9cebed7d61bebca52133c40e53fa175c382a9a80d4f6",
       "bildfolge": [
        {
         "ansicht": "4a245c638112",
@@ -3469,7 +2282,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:53:43Z"
+      "zeitpunkt": "2026-12-05T06:28:26Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -3516,7 +2329,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "6ffa193c54c99d82897ab4a83e91be782ffaf34c9529f86c10cc1f25e95bd40e",
+      "beleg_id": "0e1b529f17719cf86d8d0c558c87bd9907a6b8a1338dd8c2e92202c2ff8eab61",
       "bildfolge": [
        {
         "ansicht": "4a245c638112",
@@ -3540,7 +2353,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:53:45Z"
+      "zeitpunkt": "2026-12-05T06:28:28Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -3587,7 +2400,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "b997a028fa173307c4a664c3b29d32e5a54b7028f3ff3177ce26473132332c7e",
+      "beleg_id": "106b1946a1804101d716edc4908a7b9584c1b742e31778dc6f9726bcd8fd0e7a",
       "bildfolge": [
        {
         "ansicht": "4a245c638112",
@@ -3611,7 +2424,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:53:47Z"
+      "zeitpunkt": "2026-12-05T06:28:30Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -3658,7 +2471,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "474a17969b027c5a450c759052adc16badc8b85672c04a39f90531bb0bca7d60",
+      "beleg_id": "69ad8e4d7b982e6b86038a9f831a005294fd0a3ac091836b6f8af576fe37b6f0",
       "bildfolge": [
        {
         "ansicht": "4a245c638112",
@@ -3682,7 +2495,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:53:49Z"
+      "zeitpunkt": "2026-12-05T06:28:32Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -3729,7 +2542,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "89000ee90f521e87e6d7fa1f2ffe7b8aea6b2f456d2ccaca3125b9b80d5448a8",
+      "beleg_id": "a285a51aec1a853ede284321a3ff3caf3f35def98549d0c523c27278c9a0762c",
       "bildfolge": [
        {
         "ansicht": "3a202dc0c53f",
@@ -3753,7 +2566,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:54:43Z"
+      "zeitpunkt": "2026-12-05T06:29:29Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -3800,7 +2613,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "10a8e9c47b7863f9026cee0f893f6e721f72b5a9675bd5cc563038a786acfa7f",
+      "beleg_id": "d9317b8dd29e34065531c68f9703374b0ba59e6528a6c518878111863a3c1a9e",
       "bildfolge": [
        {
         "ansicht": "3a202dc0c53f",
@@ -3824,7 +2637,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:54:45Z"
+      "zeitpunkt": "2026-12-05T06:29:30Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -3871,7 +2684,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "c5474424bb4057a4d6234030c70d39e7dbad785eddd53c8f50e75bd2397d3f79",
+      "beleg_id": "dc438be2e42a23bde1b4c380b43c2910f68e7a95c30e8ecbdf99c34ad8393cfb",
       "bildfolge": [
        {
         "ansicht": "3a202dc0c53f",
@@ -3895,7 +2708,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:54:47Z"
+      "zeitpunkt": "2026-12-05T06:29:32Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -3942,7 +2755,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "d67456fda68ce0a3c07e4cd24176b777dfa865fa053a794891f49e2357d894da",
+      "beleg_id": "e36d73b4480cbeb015aedce8e6edb1b801407f1c60ee471362ac479f42c301ea",
       "bildfolge": [
        {
         "ansicht": "3a202dc0c53f",
@@ -3966,7 +2779,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:54:49Z"
+      "zeitpunkt": "2026-12-05T06:29:34Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -4013,7 +2826,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "4d40a6e01f04c22dd53a09163d0d14a68ad06f40708bd2755e6e3fc305c92338",
+      "beleg_id": "06e1e797bd2551f176ce96ed7a13590a457916d345bd986f2f8efcc7588e1ea4",
       "bildfolge": [
        {
         "ansicht": "3a202dc0c53f",
@@ -4037,7 +2850,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:54:50Z"
+      "zeitpunkt": "2026-12-05T06:29:36Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -4084,7 +2897,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "fe76f0efa1ffa78757c0b8f1c2290abccb401c65839b593fd5e90fddb9311cd8",
+      "beleg_id": "24c371cdb5a2a031b8ce26e36f9013d2c4d173666f1bf22e407ec717a870534d",
       "bildfolge": [
        {
         "ansicht": "bbc4d310d1ba",
@@ -4108,7 +2921,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:55:49Z"
+      "zeitpunkt": "2026-12-05T06:30:31Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -4155,7 +2968,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "56d4708d7c2931a8024db599646acf19bd2021d9b3cdd9bba446e65ffe6ee50a",
+      "beleg_id": "c79a0762f69657e8ccb7cd336cdecc5baa9518b09746ccb542bf30bd7dcc9d4b",
       "bildfolge": [
        {
         "ansicht": "bbc4d310d1ba",
@@ -4179,7 +2992,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:55:51Z"
+      "zeitpunkt": "2026-12-05T06:30:33Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -4235,7 +3048,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "b0e0e138220d605b7a6987f50feb77a837b45be20f30f8beabda6155a919e5b4",
+      "beleg_id": "4fce7e1ee23289c2977ebf788750ce34d60890d7d7babff8aec74e9d14b366e4",
       "bildfolge": [
        {
         "ansicht": "bbc4d310d1ba",
@@ -4259,7 +3072,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:55:53Z"
+      "zeitpunkt": "2026-12-05T06:30:35Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -4305,7 +3118,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "e19154bc4e48c760b155a55ff016f35c6ec0b217055bdd6d13c011f04b514784",
+      "beleg_id": "d196a9381f3426cc664445b0f1ff3acdfa036908a4e70733345c2045756445d6",
       "bildfolge": [
        {
         "ansicht": "bbc4d310d1ba",
@@ -4329,7 +3142,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:55:55Z"
+      "zeitpunkt": "2026-12-05T06:30:37Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -4375,7 +3188,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "a88b141e13e5acb626743063a8e6bf184476732f3f397965ae60d5064123bcce",
+      "beleg_id": "5ac85225f09cc7f242f196378ddc51c455e65c42aa5f58829e009be85f9f7df4",
       "bildfolge": [
        {
         "ansicht": "bbc4d310d1ba",
@@ -4399,7 +3212,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T11:55:57Z"
+      "zeitpunkt": "2026-12-05T06:30:39Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -4522,13 +3335,11 @@
     "dokument": "complete",
     "geladen": true,
     "offen": {
-     "cdn.dimml.io": 1,
-     "collect.vodafone.de": 1,
-     "tags.vodafone.de": 1
+     "www.vodafone.de": 1
     },
-    "ohne_antwort_ms": 100,
-    "sekunden": 13.9,
-    "takte_ms": 12100,
+    "ohne_antwort_ms": 0,
+    "sekunden": 15.3,
+    "takte_ms": 13050,
     "wartet_auf": "load"
    },
    "speicher_gb": 256,
@@ -4555,16 +3366,18 @@
    "kombinationen": [],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 112,
-    "beendet": 110,
+    "anfragen": 104,
+    "beendet": 103,
     "dokument": "complete",
     "geladen": true,
     "offen": {
-     "www.vodafone.de": 3
+     "cdn.dimml.io": 1,
+     "collect.vodafone.de": 1,
+     "tags.vodafone.de": 1
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 9.5,
-    "takte_ms": 6550,
+    "sekunden": 11.0,
+    "takte_ms": 7900,
     "wartet_auf": "load"
    },
    "speicher_gb": 128,
@@ -4591,16 +3404,14 @@
    "kombinationen": [],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 111,
-    "beendet": 111,
+    "anfragen": 112,
+    "beendet": 113,
     "dokument": "complete",
     "geladen": true,
-    "offen": {
-     "tags.vodafone.de": 1
-    },
+    "offen": {},
     "ohne_antwort_ms": 0,
-    "sekunden": 10.4,
-    "takte_ms": 7450,
+    "sekunden": 12.7,
+    "takte_ms": 9550,
     "wartet_auf": "load"
    },
    "speicher_gb": 128,
@@ -4627,18 +3438,16 @@
    "kombinationen": [],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 111,
-    "beendet": 106,
+    "anfragen": 115,
+    "beendet": 115,
     "dokument": "complete",
     "geladen": true,
     "offen": {
-     "collect.vodafone.de": 1,
-     "tags.vodafone.de": 1,
-     "www.vodafone.de": 4
+     "collect.vodafone.de": 1
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 11.3,
-    "takte_ms": 8300,
+    "sekunden": 12.7,
+    "takte_ms": 9550,
     "wartet_auf": "load"
    },
    "speicher_gb": 256,
@@ -4657,6 +3466,1191 @@
    "zustand": "neu"
   },
   {
+   "adresse": "https://www.vodafone.de/privat/handys/google-pixel-10a.html",
+   "geraet": "google-pixel-10a",
+   "gescheitert": 0,
+   "grund": null,
+   "http_status": 200,
+   "kombinationen": [
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "128 GB",
+      "tarif": "267"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "9f9decc0f38f20b9726f942c5f21ecc0ff210fb58d74b63f71582b05bf2b74a4",
+      "bildfolge": [
+       {
+        "ansicht": "613f74c5ccbe",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
+       },
+       {
+        "ansicht": "a884abb4914a",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XS"
+       },
+       {
+        "ansicht": "2fcbb91c621b",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 35,95 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-05T06:35:28Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
+      "tarifname": "Mobil XS"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "128 GB",
+      "tarif": "267"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": 14.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        21.45
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "128 GB",
+      "tarif": "268"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "2d9fcda6b7c0dbfb60aee184c9e4aa615e67ee259af45dcfd8df7784f8bc7585",
+      "bildfolge": [
+       {
+        "ansicht": "613f74c5ccbe",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
+       },
+       {
+        "ansicht": "6f726b380024",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil S"
+       },
+       {
+        "ansicht": "2fcbb91c621b",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 44,95 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-05T06:35:29Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
+      "tarifname": "Mobil S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "128 GB",
+      "tarif": "268"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": 14.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        30.45
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "128 GB",
+      "tarif": "269"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "9a40793aba8ae3cf61e4467d1bfcb6fc7d21aa6f690fb9a67215fca8a6f44e6b",
+      "bildfolge": [
+       {
+        "ansicht": "613f74c5ccbe",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
+       },
+       {
+        "ansicht": "5ba4896ec55e",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil M"
+       },
+       {
+        "ansicht": "2fcbb91c621b",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 44,85 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-05T06:35:31Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
+      "tarifname": "Mobil M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "128 GB",
+      "tarif": "269"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": 14.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        30.35
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "128 GB",
+      "tarif": "270"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "544453bc3979ff6981ec8037c83946d827340cec93ba9ad6b765cab181b45958",
+      "bildfolge": [
+       {
+        "ansicht": "613f74c5ccbe",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
+       },
+       {
+        "ansicht": "72c84495e731",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil L"
+       },
+       {
+        "ansicht": "2fcbb91c621b",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 51,35 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-05T06:35:33Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
+      "tarifname": "Mobil L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "128 GB",
+      "tarif": "270"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": 14.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        36.85
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "128 GB",
+      "tarif": "271"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "5a79b08d9ce465c49a96335b13b33d657a6217087415a2d37459ec99df5227a2",
+      "bildfolge": [
+       {
+        "ansicht": "613f74c5ccbe",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
+       },
+       {
+        "ansicht": "26f25b6a83b2",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "2fcbb91c621b",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 36 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 63,85 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-05T06:35:35Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
+      "tarifname": "Mobil XL"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "128 GB",
+      "tarif": "271"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": 14.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        49.35
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "128 GB",
+      "tarif": "267"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "925b3497a4078438b9cd03c9f99d8ef9262b6c0b42ac878ebe688a6cac12f6f0",
+      "bildfolge": [
+       {
+        "ansicht": "d6f5c9fee2a4",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
+       },
+       {
+        "ansicht": "65b5614cc0c0",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XS"
+       },
+       {
+        "ansicht": "bf4623a14794",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 43,20 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-05T06:36:27Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
+      "tarifname": "Mobil XS"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "128 GB",
+      "tarif": "267"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": 21.75,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        21.45
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "128 GB",
+      "tarif": "268"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "63d2c8b11fe140b8a7d77a120e07d4b8a7996e72f2bb72800dd2d053939135d9",
+      "bildfolge": [
+       {
+        "ansicht": "d6f5c9fee2a4",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
+       },
+       {
+        "ansicht": "9fa2f1eec462",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil S"
+       },
+       {
+        "ansicht": "bf4623a14794",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 51,70 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-05T06:36:29Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
+      "tarifname": "Mobil S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "128 GB",
+      "tarif": "268"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": 21.75,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        29.95
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "128 GB",
+      "tarif": "269"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "f01cf6edc4da1216d692a8ec8df80e3575f0733761e33792d969ac8635cea8d8",
+      "bildfolge": [
+       {
+        "ansicht": "d6f5c9fee2a4",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
+       },
+       {
+        "ansicht": "18127d7ad3f6",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil M"
+       },
+       {
+        "ansicht": "bf4623a14794",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 51,60 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-05T06:36:31Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
+      "tarifname": "Mobil M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "128 GB",
+      "tarif": "269"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": 21.75,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        29.85
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "128 GB",
+      "tarif": "270"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "ec74945b6879a16acffa03e1811e7de54fe6bf9348a6888fc6ba18f79c03cbee",
+      "bildfolge": [
+       {
+        "ansicht": "d6f5c9fee2a4",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
+       },
+       {
+        "ansicht": "c08cf0d190e2",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil L"
+       },
+       {
+        "ansicht": "bf4623a14794",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 57,85 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-05T06:36:33Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
+      "tarifname": "Mobil L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "128 GB",
+      "tarif": "270"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": 21.75,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        36.1
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "128 GB",
+      "tarif": "271"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "531e468c2d6a3952a57c09c850faf5a813522710700b396e0b0c9fd24a873d81",
+      "bildfolge": [
+       {
+        "ansicht": "d6f5c9fee2a4",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
+       },
+       {
+        "ansicht": "713f6bda73f3",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "bf4623a14794",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 69,60 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-05T06:36:34Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
+      "tarifname": "Mobil XL"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "128 GB",
+      "tarif": "271"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": 21.75,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        47.85
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "128 GB",
+      "tarif": "267"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "0be046f7b8dd070ba05eb9670b1a2f163c25b6c6509ad4e5b6c3298fd3ec4c30",
+      "bildfolge": [
+       {
+        "ansicht": "820607faabf2",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
+       },
+       {
+        "ansicht": "bb490d761e96",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XS"
+       },
+       {
+        "ansicht": "ebaa8a3f323a",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 64,95 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-05T06:37:27Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 60 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
+      "tarifname": "Mobil XS"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "128 GB",
+      "tarif": "267"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": 43.5,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        21.45
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "128 GB",
+      "tarif": "268"
+     },
+     "befunde": [
+      {
+       "feld": "rate",
+       "grund": "fehlt im Text, Antwort 43,50"
+      },
+      {
+       "feld": "tarifphasen",
+       "grund": "fehlt im Text, Antwort Monat 1–12: 28,45; Monat 13–24: 31,45"
+      }
+     ],
+     "beleg": {
+      "beleg_id": "48c6ad86a30e376e0754eff515b86a41acaeaf8cad441eaf63e9053ffd067b31",
+      "bildfolge": [
+       {
+        "ansicht": "820607faabf2",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
+       },
+       {
+        "ansicht": "a32e9d83a212",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil S"
+       },
+       {
+        "ansicht": "ebaa8a3f323a",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-05T06:37:29Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": "fehlt im Text, Antwort 43,50",
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "status": "befund",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "128 GB",
+      "tarif": "268"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "128 GB",
+      "tarif": "269"
+     },
+     "befunde": [
+      {
+       "feld": "rate",
+       "grund": "fehlt im Text, Antwort 43,50"
+      },
+      {
+       "feld": "tarifphasen",
+       "grund": "fehlt im Text, Antwort Monat 1–12: 28,35; Monat 13–24: 31,35"
+      }
+     ],
+     "beleg": {
+      "beleg_id": "32105d0301934a90b48d47f03782f84e5402cc0cf555ebff8cc621db88bae549",
+      "bildfolge": [
+       {
+        "ansicht": "820607faabf2",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
+       },
+       {
+        "ansicht": "fe1c9e492dbf",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil M"
+       },
+       {
+        "ansicht": "ebaa8a3f323a",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-05T06:37:31Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": "fehlt im Text, Antwort 43,50",
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "status": "befund",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "128 GB",
+      "tarif": "269"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "128 GB",
+      "tarif": "270"
+     },
+     "befunde": [
+      {
+       "feld": "rate",
+       "grund": "fehlt im Text, Antwort 43,50"
+      },
+      {
+       "feld": "tarifphasen",
+       "grund": "fehlt im Text, Antwort Monat 1–12: 33,85; Monat 13–24: 38,35"
+      }
+     ],
+     "beleg": {
+      "beleg_id": "5b0aca308b979ecd56edd327ddf579030ff513b8b3af141b2fd5d3fe79b6e7a4",
+      "bildfolge": [
+       {
+        "ansicht": "820607faabf2",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
+       },
+       {
+        "ansicht": "4007aa071d66",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil L"
+       },
+       {
+        "ansicht": "ebaa8a3f323a",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-05T06:37:32Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": "fehlt im Text, Antwort 43,50",
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "status": "befund",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "128 GB",
+      "tarif": "270"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57759&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "128 GB",
+      "tarif": "271"
+     },
+     "befunde": [
+      {
+       "feld": "rate",
+       "grund": "fehlt im Text, Antwort 43,50"
+      },
+      {
+       "feld": "tarifphasen",
+       "grund": "fehlt im Text, Antwort Monat 1–12: 43,35; Monat 13–24: 52,35"
+      }
+     ],
+     "beleg": {
+      "beleg_id": "1e2d903edec097a43860de033a86d11fe7eab0ca8ee30caab06278429bc5b234",
+      "bildfolge": [
+       {
+        "ansicht": "820607faabf2",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Pixel 10a · 128 GB"
+       },
+       {
+        "ansicht": "9a3f1d0b6dbd",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "ebaa8a3f323a",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-05T06:37:34Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": "fehlt im Text, Antwort 43,50",
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "status": "befund",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "128 GB",
+      "tarif": "271"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knopf für speicher nicht klickbar: Locator.click: Timeout 15000ms exceeded.",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knopf für speicher nicht klickbar: Locator.click: Timeout 15000ms exceeded.",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knopf für speicher nicht klickbar: Locator.click: Timeout 15000ms exceeded.",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    }
+   ],
+   "ladung": {
+    "abstand_s": 2.0,
+    "anfragen": 209,
+    "beendet": 208,
+    "dokument": "complete",
+    "geladen": true,
+    "offen": {
+     "tags.vodafone.de": 1
+    },
+    "ohne_antwort_ms": 0,
+    "sekunden": 15.6,
+    "takte_ms": 13550,
+    "wartet_auf": "load"
+   },
+   "speicher_gb": 128,
+   "sperre": null,
+   "status": "gelesen",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": 0.14285714285714285,
+    "anteil_knoepfe": 1.0,
+    "felder_gefunden": 15,
+    "felder_gesucht": 105,
+    "knoepfe_gefunden": 29,
+    "knoepfe_gesucht": 29
+   },
+   "verworfen": 22,
+   "zustand": "neu"
+  },
+  {
    "adresse": "https://www.vodafone.de/privat/handys/google-pixel-11.html",
    "geraet": "google-pixel-11",
    "gescheitert": 0,
@@ -4672,7 +4666,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "6ff16650f3fc9b01fd6bdc25b280a9139e17dfb28280c81371c5b3b92d040925",
+      "beleg_id": "9c3d7694609a28c88bb8e87a071fe8c4a57e6003dd8e38b538edea7e41e1bcf6",
       "bildfolge": [
        {
         "ansicht": "b258f277afed",
@@ -4696,7 +4690,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:00:26Z"
+      "zeitpunkt": "2026-12-05T06:40:45Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -4743,7 +4737,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "7d13da5cd3d6f9393cd4e4c66ae66de6eb3435425c1c31150a9e302196fd68f6",
+      "beleg_id": "8ddacc4c5084e916006850f80a00ded55d5267ec1072e2ab294d6c2ed450401d",
       "bildfolge": [
        {
         "ansicht": "b258f277afed",
@@ -4767,7 +4761,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:00:28Z"
+      "zeitpunkt": "2026-12-05T06:40:46Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -4814,7 +4808,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "125a792767ba7ccabd08be2d309bf652e7f6b2c241a0a7dae9732ac8ab273eac",
+      "beleg_id": "b70352ec39c1ce8629f2d589257bb562a6cd1194c68eb0d7da484017e08d772d",
       "bildfolge": [
        {
         "ansicht": "b258f277afed",
@@ -4838,7 +4832,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:00:29Z"
+      "zeitpunkt": "2026-12-05T06:40:48Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -4885,7 +4879,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "1a86901d3e0ac1beeb9cb05f1f9128743603e741f6e1f6e15b7ea008946d5210",
+      "beleg_id": "3b35c3859e5b7fa22d3dcd912d916e700ecd3aa9d62c629aee9012edc8c3d156",
       "bildfolge": [
        {
         "ansicht": "b258f277afed",
@@ -4909,7 +4903,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:00:31Z"
+      "zeitpunkt": "2026-12-05T06:40:50Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -4956,7 +4950,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "a3f17174333cba322474bdb8e6daae7de210e97fbc5d51b4e5ee4508890dd949",
+      "beleg_id": "7e8e45ce11dd26d43161ce2d6e4034a610beebe137f5ef9e259a5bfca88371fa",
       "bildfolge": [
        {
         "ansicht": "b258f277afed",
@@ -4980,7 +4974,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:00:33Z"
+      "zeitpunkt": "2026-12-05T06:40:52Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -5027,7 +5021,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "1b0a877212435a708e2e0b9327504c161a7a2c063a0a4239566063ef886c3357",
+      "beleg_id": "a0b433741cae7cd5907eeab68130ccc22d8a4bb426d3febd83e55f91469d50e1",
       "bildfolge": [
        {
         "ansicht": "045a80a69108",
@@ -5051,7 +5045,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:01:21Z"
+      "zeitpunkt": "2026-12-05T06:41:44Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -5098,7 +5092,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "a3b283b8f01d3e2c940368240c6f5be57cd250256fbc8415e44593dbc5bef061",
+      "beleg_id": "c96f070f48c372ad9b77b002084fda850c93e11194ffb689dc36d92dc806d35d",
       "bildfolge": [
        {
         "ansicht": "045a80a69108",
@@ -5122,7 +5116,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:01:22Z"
+      "zeitpunkt": "2026-12-05T06:41:46Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -5169,7 +5163,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "8736b01741da40718f3b7c8857ec3b2714375a6adc0dd92720121fdb6d5834f8",
+      "beleg_id": "f68e3e7f21cfa7d77369d3175150955396c65e138bb51fd7a7f33d3d5f6040ea",
       "bildfolge": [
        {
         "ansicht": "045a80a69108",
@@ -5193,7 +5187,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:01:24Z"
+      "zeitpunkt": "2026-12-05T06:41:48Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -5240,7 +5234,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "97fbed3abade8ee2aa0126f0d65245c389121b7e75bdd9863f39e340b40dfedb",
+      "beleg_id": "df1cf49b980fa1d7bfe2c020aaac16dccfbf3b8139404c5d66d00776883e6519",
       "bildfolge": [
        {
         "ansicht": "045a80a69108",
@@ -5264,7 +5258,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:01:26Z"
+      "zeitpunkt": "2026-12-05T06:41:50Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -5311,7 +5305,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "7bfb546fae09b4703f23a344f40b41fc35a2f53d07a662b47e3d05c68fab98c8",
+      "beleg_id": "94327e5b39e1bd7baa93d0efc23e49a468016a176e05418026f398c5654b784f",
       "bildfolge": [
        {
         "ansicht": "045a80a69108",
@@ -5335,7 +5329,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:01:28Z"
+      "zeitpunkt": "2026-12-05T06:41:51Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -5382,7 +5376,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "b6554150d24f9f935652984df3f55d3d3a0e6a166ab102f451eef8be64ee1b27",
+      "beleg_id": "90f5d08d309cf260a66c9e668db044c38d37e14ffc78c174531e811979b507e7",
       "bildfolge": [
        {
         "ansicht": "547d3df85f30",
@@ -5406,7 +5400,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:02:15Z"
+      "zeitpunkt": "2026-12-05T06:42:43Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -5453,7 +5447,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "3371c8a5f3b8f3d0f5e77f4ce00be363b44a2f3c2956c6b9dfcf67dd8e1c335c",
+      "beleg_id": "a88a9bce9b0346a9a62c77c81d34c287f6d0e80afd522cbc00373922534bd443",
       "bildfolge": [
        {
         "ansicht": "547d3df85f30",
@@ -5477,7 +5471,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:02:17Z"
+      "zeitpunkt": "2026-12-05T06:42:45Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -5533,7 +5527,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "58099c2851cd931c5815703348763ff8c0b3ea9fd5055a3abf7f8875fe86d073",
+      "beleg_id": "256bef21720a44a3ff5d21f25ea36d334ab15075276225c283d8b1b3f67e359f",
       "bildfolge": [
        {
         "ansicht": "547d3df85f30",
@@ -5557,7 +5551,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:02:19Z"
+      "zeitpunkt": "2026-12-05T06:42:47Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -5603,7 +5597,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "16d5aebe63022d996c2266f45be69f3f368230602d820f03195488644f3ce42d",
+      "beleg_id": "7f21a22857097fef16d018d427a3619f9cc1881d04c89754c5fb10e934756d8d",
       "bildfolge": [
        {
         "ansicht": "547d3df85f30",
@@ -5627,7 +5621,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:02:20Z"
+      "zeitpunkt": "2026-12-05T06:42:48Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -5673,7 +5667,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "db64b7470c0cd190e2af083ce01a5a516b83e8c0d262ac3b6a3d0d187dcdff5e",
+      "beleg_id": "0b0f037466db668c85014ab55532b5f8bce023063ee486a5746d3ce4164d1851",
       "bildfolge": [
        {
         "ansicht": "547d3df85f30",
@@ -5697,7 +5691,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:02:22Z"
+      "zeitpunkt": "2026-12-05T06:42:50Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -5815,8 +5809,8 @@
    ],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 186,
-    "beendet": 185,
+    "anfragen": 189,
+    "beendet": 188,
     "dokument": "complete",
     "geladen": true,
     "offen": {
@@ -5825,8 +5819,8 @@
      "tags.vodafone.de": 1
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 12.9,
-    "takte_ms": 10950,
+    "sekunden": 15.9,
+    "takte_ms": 13850,
     "wartet_auf": "load"
    },
    "speicher_gb": 256,
@@ -5860,7 +5854,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "9c77110611ef73fc0fed75479d14cccb9882d735b4883bd239ca8eb1d0fcb9ab",
+      "beleg_id": "674fb5b7b85302f956cdb77cec7e90c618b1e234ec10ace843a4d4d32f1297c2",
       "bildfolge": [
        {
         "ansicht": "c45de59a598e",
@@ -5884,7 +5878,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:05:16Z"
+      "zeitpunkt": "2026-12-05T06:46:05Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -5931,7 +5925,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "20deebb2a1d671e7593d15fee79036beb2917f3c19d7427bffd76faf97975bf1",
+      "beleg_id": "f4d9d0850db4149013699f465ff3e78fe2063a8b2b0b293832559ff83d7fdf84",
       "bildfolge": [
        {
         "ansicht": "c45de59a598e",
@@ -5955,7 +5949,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:05:18Z"
+      "zeitpunkt": "2026-12-05T06:46:07Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -6002,7 +5996,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "61b367ff5334b54d34c9adde90f51af0635c9359d119c88b631f395ef466abc2",
+      "beleg_id": "271f31a813342a22f43d3c184bf3d365cd0f5dd611c2db6e0689dcf6ea91b09e",
       "bildfolge": [
        {
         "ansicht": "c45de59a598e",
@@ -6026,7 +6020,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:05:20Z"
+      "zeitpunkt": "2026-12-05T06:46:09Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -6073,7 +6067,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "570c28f99dd1d6729ac5c5e3bcaa3daba3deae80bc06db7c4555dd1975fb26c8",
+      "beleg_id": "e9d0b6824e6bd316aca4f250711c6c1766c8e851f4feb5c3058dd65b4d96ac93",
       "bildfolge": [
        {
         "ansicht": "c45de59a598e",
@@ -6097,7 +6091,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:05:22Z"
+      "zeitpunkt": "2026-12-05T06:46:10Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -6144,7 +6138,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "8ecc0d4cc4663f07a6be372ea9862529636e9e003fa8338c2938b99282015649",
+      "beleg_id": "6992ece1009eaa55addc9c65a5dc2f3c7306e7cde679ddf6f063c7fd2db28e2c",
       "bildfolge": [
        {
         "ansicht": "c45de59a598e",
@@ -6168,7 +6162,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:05:24Z"
+      "zeitpunkt": "2026-12-05T06:46:12Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -6215,7 +6209,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "b096698213232b4193461f8a8b532a642952e67bec521c662b866644775409fc",
+      "beleg_id": "a48b6a624df6f4cf95d8d6999b97d9ba6690b7dbf32913cad17efa94ebe5373f",
       "bildfolge": [
        {
         "ansicht": "adf61813c6e4",
@@ -6239,7 +6233,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:06:09Z"
+      "zeitpunkt": "2026-12-05T06:47:05Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -6286,7 +6280,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "42353f0ff1e408a09db74875d4b2c96d2f45f94da119d4c8e925a33c05ebc9e9",
+      "beleg_id": "2662fe1d0753422fc99e2b4ad97962683e2fe83f6c0ee488cefc5bbc80c4fb01",
       "bildfolge": [
        {
         "ansicht": "adf61813c6e4",
@@ -6310,7 +6304,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:06:11Z"
+      "zeitpunkt": "2026-12-05T06:47:06Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -6357,7 +6351,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "098b17fd343394b8c71ae58b59bde91927ef04e40210704148300458f0fdb96c",
+      "beleg_id": "aa2aa734dfb0cb0cb5f160b7c8dacdb420582e35721c253246ba60c558d37140",
       "bildfolge": [
        {
         "ansicht": "adf61813c6e4",
@@ -6381,7 +6375,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:06:13Z"
+      "zeitpunkt": "2026-12-05T06:47:08Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -6428,7 +6422,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "e8397e53c8427cd0a8eb5f4268d964a1b4bb9e452649a6883ce513185a141079",
+      "beleg_id": "3fa53ecb753d34a576a22b2b041cd22abb0eca72048475765104cc28ad4d504e",
       "bildfolge": [
        {
         "ansicht": "adf61813c6e4",
@@ -6452,7 +6446,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:06:15Z"
+      "zeitpunkt": "2026-12-05T06:47:10Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -6499,7 +6493,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "9a6f3fe5095bdf69566a988ae46d23a0443ef7a58a69dee9bc8fcf1eb80217a5",
+      "beleg_id": "db1555bd608511516491f1d5ded27e39ec132c99ff9065638d0482a6981a8290",
       "bildfolge": [
        {
         "ansicht": "adf61813c6e4",
@@ -6523,7 +6517,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:06:16Z"
+      "zeitpunkt": "2026-12-05T06:47:12Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -6570,7 +6564,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "e067cfbf5fd93a4e257d93e16bc76a266779ebed055bd7b387233a6443284a64",
+      "beleg_id": "c8466a61bd38e771eddf25fab5735a3537f31fb9afffec956373dbbb05b3d006",
       "bildfolge": [
        {
         "ansicht": "38731121fc87",
@@ -6594,7 +6588,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:07:04Z"
+      "zeitpunkt": "2026-12-05T06:48:05Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -6641,7 +6635,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "0a06243862f140347534b6cf582f60b123dc8e374f09882b281afd7ca058eb52",
+      "beleg_id": "792db87450349a11fc99ec6459ddd8ef215cc003dfde6af08965a64ebe69126a",
       "bildfolge": [
        {
         "ansicht": "38731121fc87",
@@ -6665,7 +6659,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:07:05Z"
+      "zeitpunkt": "2026-12-05T06:48:07Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -6721,7 +6715,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "fcfc8c72c915ba91688c9b7de0470835f5a98e8d811f3f3328a2f1e08d793e4d",
+      "beleg_id": "55467c59d1f4d5f6560eb70f19aef541ee8a93cf3b285d877313b982892a0825",
       "bildfolge": [
        {
         "ansicht": "38731121fc87",
@@ -6745,7 +6739,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:07:07Z"
+      "zeitpunkt": "2026-12-05T06:48:08Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -6791,7 +6785,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "8ce7a45f1e80e6b5e57aa070a40d8bab49a626341d9f3ced2ea48bce4d4252ac",
+      "beleg_id": "137737899283d9e01fda4fe4ee130cd57076158b47cadcf986b1183da3242414",
       "bildfolge": [
        {
         "ansicht": "38731121fc87",
@@ -6815,7 +6809,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:07:09Z"
+      "zeitpunkt": "2026-12-05T06:48:10Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -6861,7 +6855,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "06df7fb9c247b0933cfd9e66237542613f83fa2e3f940b733a67209ce146e4b4",
+      "beleg_id": "1aa40735886c27241fb87c961fa0be917acd45e791d1a2503ce662a8035d21eb",
       "bildfolge": [
        {
         "ansicht": "38731121fc87",
@@ -6885,7 +6879,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:07:11Z"
+      "zeitpunkt": "2026-12-05T06:48:12Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -7003,16 +6997,17 @@
    ],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 191,
-    "beendet": 190,
+    "anfragen": 189,
+    "beendet": 183,
     "dokument": "complete",
     "geladen": true,
     "offen": {
-     "tags.vodafone.de": 1
+     "tags.vodafone.de": 1,
+     "www.vodafone.de": 5
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 12.6,
-    "takte_ms": 10900,
+    "sekunden": 14.9,
+    "takte_ms": 12950,
     "wartet_auf": "load"
    },
    "speicher_gb": 256,
@@ -7046,7 +7041,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "82361f62e55236f0285aed098b2b84c4d7c566b84920fd9cccc19467b9eb525e",
+      "beleg_id": "f1d470a911f96fb3ef5d3c9e3e53648501493c7d22b8989fd75d2054f3a1ba84",
       "bildfolge": [
        {
         "ansicht": "c6c25e6d2c48",
@@ -7070,7 +7065,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:10:16Z"
+      "zeitpunkt": "2026-12-05T06:51:19Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -7117,7 +7112,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "6b82c0008ed64ffb1d822d2d4f40134112a5e29a93aa7cc2950b99094c46cb7b",
+      "beleg_id": "c17deb967663a8e7ee429effb4c391156c7a8d759bc07ebc666b7c2353f68c31",
       "bildfolge": [
        {
         "ansicht": "c6c25e6d2c48",
@@ -7141,7 +7136,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:10:18Z"
+      "zeitpunkt": "2026-12-05T06:51:21Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -7188,7 +7183,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "18c16a6c1eb6e00cb64bf1c5043a8f8c29c570907297fea8ec5b2539cc558d88",
+      "beleg_id": "7b110d298f20105bbd62236e96b2953f372fad4b1f3ad10d97246c7fcabf54c6",
       "bildfolge": [
        {
         "ansicht": "c6c25e6d2c48",
@@ -7212,7 +7207,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:10:19Z"
+      "zeitpunkt": "2026-12-05T06:51:23Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -7259,7 +7254,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "99c367932b5826c33e9c21b7ed10188df7adfb9f0f590822f731c060b1d2cbe8",
+      "beleg_id": "7806bc7272b5a532e4fe2ebafb40b5a17ed71d86771d6c2c37931bb9ebf82a90",
       "bildfolge": [
        {
         "ansicht": "c6c25e6d2c48",
@@ -7283,7 +7278,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:10:21Z"
+      "zeitpunkt": "2026-12-05T06:51:25Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -7330,7 +7325,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "91c34a56a273466254da0634023645a16a82a70a4bd25d0d3264f004d4b4f5aa",
+      "beleg_id": "fd13b71dab6fb270d426973243578d43e91cdd5ebf650c6473df67a3c09d0a9f",
       "bildfolge": [
        {
         "ansicht": "c6c25e6d2c48",
@@ -7354,7 +7349,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:10:23Z"
+      "zeitpunkt": "2026-12-05T06:51:27Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -7401,7 +7396,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "3b012bca4ee13f6820afb08194248fa3b50dfb2c4f65fd8925c25a2c96854bf7",
+      "beleg_id": "d6d144488a7ab4de27bc8aaa20186654b91c05590b235b0a38f9ed9d520da291",
       "bildfolge": [
        {
         "ansicht": "69eb59aeec22",
@@ -7425,7 +7420,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:11:10Z"
+      "zeitpunkt": "2026-12-05T06:52:18Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -7472,7 +7467,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "a6cce0192477e00e4ffaec02ce12ff251dded1696d992e1dc41a6653996b835d",
+      "beleg_id": "561a74f61ddca04156f534fd60374ef7e21a9cd8b8210ef3ff8e4c4a2c821ee1",
       "bildfolge": [
        {
         "ansicht": "69eb59aeec22",
@@ -7496,7 +7491,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:11:12Z"
+      "zeitpunkt": "2026-12-05T06:52:19Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -7543,7 +7538,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "db10f336189e7529373a3595ad7cd708e822cd5b0615ae1af1b3f6865060028f",
+      "beleg_id": "fce262edf32a2398e0df73182f8b382ae0ec3b6bd4e89000be3d68a76d570206",
       "bildfolge": [
        {
         "ansicht": "69eb59aeec22",
@@ -7567,7 +7562,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:11:13Z"
+      "zeitpunkt": "2026-12-05T06:52:21Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -7614,7 +7609,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "7feb33cf10ce38933cb6a442efca33bdee30e9e62544e0e1687f1bd9521a076a",
+      "beleg_id": "9da8380e9384e812166087f8f1167c28c0fa2a8285158b559e88b22d69fad597",
       "bildfolge": [
        {
         "ansicht": "69eb59aeec22",
@@ -7638,7 +7633,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:11:15Z"
+      "zeitpunkt": "2026-12-05T06:52:23Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -7685,7 +7680,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "3e915bff9b6aa7921d93e19777190af42d7584f4100c432ea2e58cddc41db986",
+      "beleg_id": "1daa0e5de7eaed4fce5459be1ea81c65268f71086c07c18c05111f18ebd04f60",
       "bildfolge": [
        {
         "ansicht": "69eb59aeec22",
@@ -7709,7 +7704,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:11:17Z"
+      "zeitpunkt": "2026-12-05T06:52:25Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -7756,7 +7751,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "977a7af10c0ec229752c3f6129c967476e491d7ef1c456be2ece219e70363199",
+      "beleg_id": "56e3b3d38d02dd2b539878720f0358da8e5ebb14c2b314f20ba2b4377c8d89de",
       "bildfolge": [
        {
         "ansicht": "bf823e888682",
@@ -7780,7 +7775,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:12:03Z"
+      "zeitpunkt": "2026-12-05T06:53:18Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -7827,7 +7822,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "86450c53e1e815469af8c143f92047612f18e1e03403d5a162bcdf9180214f62",
+      "beleg_id": "7a269f8b0a87a1766bcbbfc809145867030e5771808cfd69d345d00216f59ee1",
       "bildfolge": [
        {
         "ansicht": "bf823e888682",
@@ -7851,7 +7846,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:12:05Z"
+      "zeitpunkt": "2026-12-05T06:53:19Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -7907,7 +7902,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "55dc7ef0aafb7da6dd368664c6690b371adff4e2dc82e8c1a22724c814739979",
+      "beleg_id": "f4cefdb167cd218c6c55f0cb79226989df0858f676b93d7f758e5a4cd7ae3211",
       "bildfolge": [
        {
         "ansicht": "bf823e888682",
@@ -7931,7 +7926,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:12:07Z"
+      "zeitpunkt": "2026-12-05T06:53:21Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -7977,7 +7972,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "ba75952e015745f37d98e1d4f11c7ecd0fec7d7037981c4650fc4c334ed97ae1",
+      "beleg_id": "a2da333531a0413359ada1bf8ec2f3abc6eaa8408c86041459acf03e7dd3503c",
       "bildfolge": [
        {
         "ansicht": "bf823e888682",
@@ -8001,7 +7996,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:12:09Z"
+      "zeitpunkt": "2026-12-05T06:53:23Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -8047,7 +8042,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "24944353389f89e67c4cd9aaaf5a9792896236c1749b9643d8f048c8ffd9aba5",
+      "beleg_id": "89022f03134b6b89f15a7b8b0771c260d8a6c113b500346d5579b79e4bc9f0ca",
       "bildfolge": [
        {
         "ansicht": "bf823e888682",
@@ -8071,7 +8066,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:12:10Z"
+      "zeitpunkt": "2026-12-05T06:53:25Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -8103,15 +8098,16 @@
    "ladung": {
     "abstand_s": 2.0,
     "anfragen": 137,
-    "beendet": 136,
+    "beendet": 131,
     "dokument": "complete",
     "geladen": true,
     "offen": {
-     "tags.vodafone.de": 1
+     "tags.vodafone.de": 1,
+     "www.vodafone.de": 5
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 12.1,
-    "takte_ms": 10150,
+    "sekunden": 14.3,
+    "takte_ms": 12250,
     "wartet_auf": "load"
    },
    "speicher_gb": 256,
@@ -8145,7 +8141,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "b4bd0238a88a3cdb8ccda41c34571f04d50b43355726a56c6e91a7f4a130ce83",
+      "beleg_id": "e27244cefd7324273f3417e3cebe7fd88f4592cc85ce0384e44786db3ee0c093",
       "bildfolge": [
        {
         "ansicht": "45e40f90c27f",
@@ -8169,7 +8165,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:13:02Z"
+      "zeitpunkt": "2026-12-05T06:54:19Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -8216,7 +8212,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "fd3f186d8c5634089b5011cb624f4aac333e2a7bb07c55526c1ba93364bf457e",
+      "beleg_id": "d9cb9f947c7edee0753c5d66cd9f73c9a519ee05a7e2df9cb126988cdbb7fafa",
       "bildfolge": [
        {
         "ansicht": "45e40f90c27f",
@@ -8240,7 +8236,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:13:03Z"
+      "zeitpunkt": "2026-12-05T06:54:21Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -8287,7 +8283,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "dab29d5b4ff46549256f93c97cdb97cd342766e341301ba1dac4fbd3f9346a23",
+      "beleg_id": "0fb943abba4c5c372850e85cf2fda772014122ee486995d890f132155ed8e520",
       "bildfolge": [
        {
         "ansicht": "45e40f90c27f",
@@ -8311,7 +8307,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:13:05Z"
+      "zeitpunkt": "2026-12-05T06:54:23Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -8358,7 +8354,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "d97df4503231ddab4e2ac40c3216b5aeb0c4eb75db5a099d96ec5d839cabd1ce",
+      "beleg_id": "0abf57eea0e620800646ebc678258ab95d393a413580529706c9619f52074faf",
       "bildfolge": [
        {
         "ansicht": "45e40f90c27f",
@@ -8382,7 +8378,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:13:07Z"
+      "zeitpunkt": "2026-12-05T06:54:25Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -8429,7 +8425,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "142e165b98a19e0063ab9e6c8105f9e3a5f557c9d4e884ec5d3dfb6ea87bd689",
+      "beleg_id": "10fda1cef494f69f13b4bd9b1ee5eda2ec3c38033e486fb3173c974d505c1835",
       "bildfolge": [
        {
         "ansicht": "45e40f90c27f",
@@ -8453,7 +8449,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:13:09Z"
+      "zeitpunkt": "2026-12-05T06:54:26Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -8500,7 +8496,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "5db58d5de1f2110d2f0816b037d68fe6b5013f0dd42ee55ce59afde48a50c85c",
+      "beleg_id": "c9cdfadfd60a1dec21c6038d93f3d7c0047ce9531b1642aeb964c6e27ed979d1",
       "bildfolge": [
        {
         "ansicht": "b7037e2a8a6e",
@@ -8524,7 +8520,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:13:56Z"
+      "zeitpunkt": "2026-12-05T06:55:19Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -8571,7 +8567,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "35b61608d98bb6e0d2de64001218d858e374808b85b3a9530f21058c63e38b5a",
+      "beleg_id": "9ea9bb6ac2604b75bd4c473c1684288700d60a24fea8d886d23fcffae4c774a7",
       "bildfolge": [
        {
         "ansicht": "b7037e2a8a6e",
@@ -8595,7 +8591,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:13:58Z"
+      "zeitpunkt": "2026-12-05T06:55:21Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -8642,7 +8638,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "afbbc9056971f8223be4ce15a24fb0f06e26e5f8823ee01459ecf0da65e69943",
+      "beleg_id": "05c6245909de89a4886e90341884b137f833c6e7587dbe270659c293a47021fc",
       "bildfolge": [
        {
         "ansicht": "b7037e2a8a6e",
@@ -8666,7 +8662,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:13:59Z"
+      "zeitpunkt": "2026-12-05T06:55:23Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -8713,7 +8709,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "692bfbabd97136e22bbccc735763bf4ae2561cabd00302fc34c89023fb50938a",
+      "beleg_id": "069a88d9d8af1f57a2faf1dd05afe5efe615761d0082d85ac56377ed396697bd",
       "bildfolge": [
        {
         "ansicht": "b7037e2a8a6e",
@@ -8737,7 +8733,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:14:01Z"
+      "zeitpunkt": "2026-12-05T06:55:25Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -8784,7 +8780,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "f9a789c0a5ce933748c95a6eb68fabb7b93c09ea070138a3bae8f3fa4006faa0",
+      "beleg_id": "4d82c76fbd937740b7b48ab87258f55e75ee6b58c8e5ca8623987e2edbc998cb",
       "bildfolge": [
        {
         "ansicht": "b7037e2a8a6e",
@@ -8808,7 +8804,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:14:03Z"
+      "zeitpunkt": "2026-12-05T06:55:27Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -8855,7 +8851,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "fea3a33079f0ec5de900edb5557ee543e533362338bc72b189e715dbfc527ae6",
+      "beleg_id": "bbed0d60a66619015331f876fa827f134677f2aa97bc617748c4b28b08a99c20",
       "bildfolge": [
        {
         "ansicht": "91c2d5e2e9e9",
@@ -8879,7 +8875,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:14:51Z"
+      "zeitpunkt": "2026-12-05T06:56:20Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -8926,7 +8922,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "19541565e961e8fc1a9cc965636a33e44c22568df9441faf478a8863cac4f2b1",
+      "beleg_id": "be7fabbf945325da0acacc40fecf4bb2e2345060398f6a5f1af32cb585872b95",
       "bildfolge": [
        {
         "ansicht": "91c2d5e2e9e9",
@@ -8950,7 +8946,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:14:53Z"
+      "zeitpunkt": "2026-12-05T06:56:22Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -9006,7 +9002,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "cc5aea6f1397346b43e9dc5c550e10bf0aa98ab9cf4285858cf29498712707c6",
+      "beleg_id": "9dea7a811e5fc3f71fca171a13c86306c89f17e110469fb4b17f809ca80d0e82",
       "bildfolge": [
        {
         "ansicht": "91c2d5e2e9e9",
@@ -9030,7 +9026,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:14:55Z"
+      "zeitpunkt": "2026-12-05T06:56:24Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -9076,7 +9072,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "5032964fd9644d2c6ca62b4bfaa1cdc72348c56d06731717eda1ae1a80f99059",
+      "beleg_id": "43ef3a10401bf911e30e4696f53772546033fe9ffede01b07105a88270debbf4",
       "bildfolge": [
        {
         "ansicht": "91c2d5e2e9e9",
@@ -9100,7 +9096,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:14:56Z"
+      "zeitpunkt": "2026-12-05T06:56:26Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -9146,7 +9142,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "1fc153978c148dbd4fdc59fad8f8d24018ad7d2f69fc8447a45f271aa4c1a4ff",
+      "beleg_id": "8ac28bf2ce411b0b31e715fa099754bedea21bb25602ab689c3217d9f8cad6c4",
       "bildfolge": [
        {
         "ansicht": "91c2d5e2e9e9",
@@ -9170,7 +9166,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:14:58Z"
+      "zeitpunkt": "2026-12-05T06:56:28Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -9207,7 +9203,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "0134d43f8654b4131f1715d97837d716de75838f13bd2c491017633b78d06b5d",
+      "beleg_id": "6a903edaea1b12aed05c3f8db2a5eb72a103bf85b85dbf909c5c072b71d5dcb3",
       "bildfolge": [
        {
         "ansicht": "6596516b4726",
@@ -9231,7 +9227,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:15:46Z"
+      "zeitpunkt": "2026-12-05T06:57:19Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -9278,7 +9274,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "8c57b7b81402ed3e44098ec2dd3520548578d2b19f8523c41298507e3c3586a0",
+      "beleg_id": "680040eb905bd09e97ba062f388aa6b7932f0937229fc0efd5d6036e623e74c3",
       "bildfolge": [
        {
         "ansicht": "6596516b4726",
@@ -9302,7 +9298,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:15:47Z"
+      "zeitpunkt": "2026-12-05T06:57:21Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -9349,7 +9345,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "2f65586a48daeb37fa0275a9e6d0b26d12900fa5f5d6a6299f0c32cb1e07a0d1",
+      "beleg_id": "040b67a3d14c2fad5b2c4bb240b5deae6be6fcae7ee22af73717f7ef79a15cba",
       "bildfolge": [
        {
         "ansicht": "6596516b4726",
@@ -9373,7 +9369,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:15:49Z"
+      "zeitpunkt": "2026-12-05T06:57:23Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -9420,7 +9416,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "f7539a5d1ed9732c88e24974cebb5f302ca59b3323baef721a3d200b8648865b",
+      "beleg_id": "bd151c431118edf77302efa1d4b6de8c19233315dee45fa6106d453043f1d22e",
       "bildfolge": [
        {
         "ansicht": "6596516b4726",
@@ -9444,7 +9440,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:15:51Z"
+      "zeitpunkt": "2026-12-05T06:57:25Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -9491,7 +9487,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "0db00d42f0d5d3373a77a43d5c7e7d599918bd103f3cc942ba5b46e374d73655",
+      "beleg_id": "00f6f1cc730b50f6d1b33909a60b950ba153fab542e568985856e7dafb90b36a",
       "bildfolge": [
        {
         "ansicht": "6596516b4726",
@@ -9515,7 +9511,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:15:53Z"
+      "zeitpunkt": "2026-12-05T06:57:27Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -9562,7 +9558,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "f55644f8f1e8555019d62b5dac2e506cdbb17fa35507f8e4240e68ef597b3e4f",
+      "beleg_id": "cccad66ef7888dd5298f2470b8ef8fb88262ce2136904cfee6458b5e1593889d",
       "bildfolge": [
        {
         "ansicht": "e0697212287c",
@@ -9586,7 +9582,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:16:43Z"
+      "zeitpunkt": "2026-12-05T06:58:20Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -9633,7 +9629,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "ae7fe1f0efe17859f9906fff898130741edc94e8725a58fad3b79cfde04d34b7",
+      "beleg_id": "1d72d40326a6431a1b029a706d3cd9b43efca4a15c09fceceb74035ed65b39e3",
       "bildfolge": [
        {
         "ansicht": "e0697212287c",
@@ -9657,7 +9653,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:16:44Z"
+      "zeitpunkt": "2026-12-05T06:58:21Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -9704,7 +9700,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "bcf454fd19500389001291897ec86742454e1aace131032fdede069d21fca9d4",
+      "beleg_id": "b339b7345bc9eedc6d6160a3b4b205786aab710c35bab97a28bba80f017c5719",
       "bildfolge": [
        {
         "ansicht": "e0697212287c",
@@ -9728,7 +9724,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:16:46Z"
+      "zeitpunkt": "2026-12-05T06:58:23Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -9775,7 +9771,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "0a8da0445c5bd6b931549be32ced407f7e56583f11fe81ae773a0875d11433a3",
+      "beleg_id": "798386b64d34be5df865f2e84a3c98c53817f9f56643373b40824af658b19a27",
       "bildfolge": [
        {
         "ansicht": "e0697212287c",
@@ -9799,7 +9795,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:16:48Z"
+      "zeitpunkt": "2026-12-05T06:58:25Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -9846,7 +9842,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "c11f0d9100d66343c0a4d9c23188db71c6adf596ce5603d6ec4c573b265e69f5",
+      "beleg_id": "0af2fe40b038ef4ee183fdbe032d31a94aa254974db61a78f21058cf70a7b344",
       "bildfolge": [
        {
         "ansicht": "e0697212287c",
@@ -9870,7 +9866,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:16:50Z"
+      "zeitpunkt": "2026-12-05T06:58:27Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -9917,7 +9913,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "164ff9f130b73e91f9f0e7958683fdfce61b994c2bfeeee7ae0574fa5f5b71f9",
+      "beleg_id": "a5fe66609f7ab794d5c35d3ffb41614e4fa8052db033c8f10299aff1b7b5905d",
       "bildfolge": [
        {
         "ansicht": "58a1be3916ad",
@@ -9941,7 +9937,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:17:45Z"
+      "zeitpunkt": "2026-12-05T06:59:25Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -9988,7 +9984,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "f2b2dc3deb84d78f910fe8e66e11e8df9d1ce2d44554047f003e6efd06947bb9",
+      "beleg_id": "2740c7e691da1653a6a4df18f54a3d873e7972bc3631968a3e500876a6b9cfe0",
       "bildfolge": [
        {
         "ansicht": "58a1be3916ad",
@@ -10012,7 +10008,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:17:47Z"
+      "zeitpunkt": "2026-12-05T06:59:26Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -10068,7 +10064,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "253fd3c38cf8639e3fe0a02ef0b0ab0ddb151da4bef6e13873ab0b6084796100",
+      "beleg_id": "101290db81ee44893dcd5f96a6e97d4d0f4a35c278f647e7afcac9a25f2409bc",
       "bildfolge": [
        {
         "ansicht": "58a1be3916ad",
@@ -10092,7 +10088,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:17:49Z"
+      "zeitpunkt": "2026-12-05T06:59:28Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -10138,7 +10134,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "0ff9f4a9a757b010441fb1ec05dbe9b5812f0a72452215956aad7ecbfb72e2fc",
+      "beleg_id": "4cedd5689727448ce256be8d8bd3666a6af60c4c1249eb03b78a11614825aa61",
       "bildfolge": [
        {
         "ansicht": "58a1be3916ad",
@@ -10162,7 +10158,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:17:50Z"
+      "zeitpunkt": "2026-12-05T06:59:30Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -10208,7 +10204,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "6d8cfdbd57094bbc6b487669c4cb3e224dfc15fb51b64bd3affcce504a3a1fc1",
+      "beleg_id": "861682a23f9cd80e6107d2170f00e6218fd6f0830715d8b46d4439b7feee8c02",
       "bildfolge": [
        {
         "ansicht": "58a1be3916ad",
@@ -10232,7 +10228,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:17:52Z"
+      "zeitpunkt": "2026-12-05T06:59:32Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -10263,18 +10259,18 @@
    ],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 128,
-    "beendet": 126,
+    "anfragen": 135,
+    "beendet": 134,
     "dokument": "complete",
     "geladen": true,
     "offen": {
+     "cdn.dimml.io": 1,
      "collect.vodafone.de": 1,
-     "tags.vodafone.de": 1,
-     "www.vodafone.de": 1
+     "tags.vodafone.de": 1
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 13.9,
-    "takte_ms": 11850,
+    "sekunden": 16.9,
+    "takte_ms": 14450,
     "wartet_auf": "load"
    },
    "speicher_gb": 256,
@@ -10301,14 +10297,16 @@
    "kombinationen": [],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 112,
-    "beendet": 112,
+    "anfragen": 121,
+    "beendet": 121,
     "dokument": "complete",
     "geladen": true,
-    "offen": {},
+    "offen": {
+     "tags.vodafone.de": 1
+    },
     "ohne_antwort_ms": 0,
-    "sekunden": 9.8,
-    "takte_ms": 6850,
+    "sekunden": 12.6,
+    "takte_ms": 9400,
     "wartet_auf": "load"
    },
    "speicher_gb": 256,
@@ -10342,7 +10340,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "31bd8b629f2f8ff03624040a65a42cf3b795a38b85e3eb141d37aff7959a694f",
+      "beleg_id": "8032ba5aa1cd2ff1fdc6a874619ea59a331d571b97127a56369f64e80f64bd5c",
       "bildfolge": [
        {
         "ansicht": "2c0f5d068e39",
@@ -10366,7 +10364,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:19:09Z"
+      "zeitpunkt": "2026-12-05T07:01:02Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -10413,7 +10411,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "3dddcdfa8360a07c7f761df8646d59ad755f66038900fe00d9e50f5179bfb17f",
+      "beleg_id": "25aee99785f7300483c98832c681a84ea5c4f93fb20e7579aa959f96145bdcff",
       "bildfolge": [
        {
         "ansicht": "2c0f5d068e39",
@@ -10437,7 +10435,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:19:11Z"
+      "zeitpunkt": "2026-12-05T07:01:04Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -10484,7 +10482,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "cc88f5065cbdd9b833a236f17cfe1c8bb14e832d1f9ee0add773a7605f4b7611",
+      "beleg_id": "36484aaabe7b2198cc03527ec5e196c6d1bc38c23089031a7d32a448a8105555",
       "bildfolge": [
        {
         "ansicht": "2c0f5d068e39",
@@ -10508,7 +10506,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:19:13Z"
+      "zeitpunkt": "2026-12-05T07:01:06Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -10555,7 +10553,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "11c7f588180ef87f4c2860dc284639f2acbca03844052d95cb1623ac1f9dafb3",
+      "beleg_id": "a81055c3ab2762862a7b327b5c940a720a06665e4f2adf0c85c256dbf504fe1d",
       "bildfolge": [
        {
         "ansicht": "2c0f5d068e39",
@@ -10579,7 +10577,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:19:15Z"
+      "zeitpunkt": "2026-12-05T07:01:08Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -10626,7 +10624,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "b05202a6280b484b1e81dd96bdf0acf7086a426b920b36feeebf8bd83f6aecfb",
+      "beleg_id": "8633f12764b705ef247dff8cb7b2805871d4a74c204da00ce828eb76afa13e1a",
       "bildfolge": [
        {
         "ansicht": "2c0f5d068e39",
@@ -10650,7 +10648,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:19:16Z"
+      "zeitpunkt": "2026-12-05T07:01:10Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -10697,7 +10695,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "eac791a6f6c85679319fd00b3c6d5140a8aa02dec025e41b6063303d7ea56cad",
+      "beleg_id": "4eb2f6eb0b6f7bc7ef86e88bdb2c4a41a31e63992244ed5f3a1b968ff44da312",
       "bildfolge": [
        {
         "ansicht": "044d98ffc22b",
@@ -10721,7 +10719,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:20:08Z"
+      "zeitpunkt": "2026-12-05T07:02:03Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -10768,7 +10766,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "2bf4cb20b92d6de5b096e5d9fa107cd572a26ebf12a575888cf693a59c017a15",
+      "beleg_id": "f636a99855c4f2de8093223e58e4dff1f8cac086bc4a3774899796d9f8acc8fb",
       "bildfolge": [
        {
         "ansicht": "044d98ffc22b",
@@ -10792,7 +10790,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:20:10Z"
+      "zeitpunkt": "2026-12-05T07:02:04Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -10839,7 +10837,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "f9ef3468399ca171570ac8004238fb2e16f6f588bcdc8d8b73c4066fb9e957a0",
+      "beleg_id": "d6a57a22ad8a3fe3159bc2573cef5557d5a2fb23e6c164db8ec938a1e569dd3b",
       "bildfolge": [
        {
         "ansicht": "044d98ffc22b",
@@ -10863,7 +10861,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:20:12Z"
+      "zeitpunkt": "2026-12-05T07:02:06Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -10910,7 +10908,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "60ad729a2697ec45d393c83ddc605177261f5c3d854514ba916fb36058d5270b",
+      "beleg_id": "4da2088d91e529d4c39d93a943d9b869d77650eec34d8260b324ff3642d2a674",
       "bildfolge": [
        {
         "ansicht": "044d98ffc22b",
@@ -10934,7 +10932,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:20:14Z"
+      "zeitpunkt": "2026-12-05T07:02:08Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -10981,7 +10979,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "767c4717486933dc0407d30521a618e13a8e6e2d52bfea1b045dc743298eaa68",
+      "beleg_id": "cb72d68c96ea9f0f22bfddd257158ed8b96738584110ced1e1c8d042a6fc903c",
       "bildfolge": [
        {
         "ansicht": "044d98ffc22b",
@@ -11005,7 +11003,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:20:15Z"
+      "zeitpunkt": "2026-12-05T07:02:10Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -11052,7 +11050,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "6913793a999f0c6629885e9bc43181e65e6a158a5410ddc7ffa48d1293da255d",
+      "beleg_id": "b1f23f5ca53d01cb416842e951814204a7a70b9ef1db8b0bc653bd0adbc39cb2",
       "bildfolge": [
        {
         "ansicht": "90057a9568bb",
@@ -11076,7 +11074,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:21:03Z"
+      "zeitpunkt": "2026-12-05T07:03:02Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -11123,7 +11121,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "81dd8a74606123e7624c4990fa302a444dca384b63906dfee9441144b032042b",
+      "beleg_id": "76ff6f89064523e9ac83558f19e63b3ead3d260c04d61e4cac71069d26123075",
       "bildfolge": [
        {
         "ansicht": "90057a9568bb",
@@ -11147,7 +11145,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:21:05Z"
+      "zeitpunkt": "2026-12-05T07:03:04Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -11203,7 +11201,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "51d768a77c274051f658fc4c566a94cfb007de57122863918746fdfabc5bb546",
+      "beleg_id": "38370c3b8971bd0467f1ab7129efcf154dac6261e2b7856ab1dc467440b2df99",
       "bildfolge": [
        {
         "ansicht": "90057a9568bb",
@@ -11227,7 +11225,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:21:07Z"
+      "zeitpunkt": "2026-12-05T07:03:06Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -11273,7 +11271,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "297833f86eba0c7035753d00d7a63fee942a04bce47ed367239010a924392667",
+      "beleg_id": "523d3f37f30cc129d1e636c44f85378dbb0ae5cf61888435c88b4b232511157f",
       "bildfolge": [
        {
         "ansicht": "90057a9568bb",
@@ -11297,7 +11295,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:21:09Z"
+      "zeitpunkt": "2026-12-05T07:03:08Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -11343,7 +11341,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "3c207d74fcb1be9f8fe5278199ebcf8029a8b382221eba3f657cb009d44488bf",
+      "beleg_id": "5ac73c385fc7f8d35269f5b62122d51c93590c168bbe1e77d5104c126dfad687",
       "bildfolge": [
        {
         "ansicht": "90057a9568bb",
@@ -11367,7 +11365,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:21:10Z"
+      "zeitpunkt": "2026-12-05T07:03:10Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -11404,7 +11402,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "8f684c1e5527311e6a73edb82ae8947162d3b208dbe88c8ad8101185e36539a3",
+      "beleg_id": "1f3c5db524a228cb462ac5d5ffd793a0540fe9e857d2a08d32ef5cbf99389fb4",
       "bildfolge": [
        {
         "ansicht": "94f97228ef3b",
@@ -11428,7 +11426,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:21:57Z"
+      "zeitpunkt": "2026-12-05T07:04:02Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -11475,7 +11473,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "45a8d54ff8b2d91d6f8921a89efaf25f7e8a96313dace8384dda2273b49cf258",
+      "beleg_id": "bd26a7330f461ae57e1c0c05e218c83fb89b322cd49761cc50412efaaf8efd51",
       "bildfolge": [
        {
         "ansicht": "94f97228ef3b",
@@ -11499,7 +11497,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:21:59Z"
+      "zeitpunkt": "2026-12-05T07:04:04Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -11546,7 +11544,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "8c37ceb7d78dae33d6216a5c03490211306cadbf498d3d807fc4298ab51480a9",
+      "beleg_id": "b042c5abaa60879d81172e7bd0e43e051676ace6d25731c411f392ed4e65f66e",
       "bildfolge": [
        {
         "ansicht": "94f97228ef3b",
@@ -11570,7 +11568,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:22:01Z"
+      "zeitpunkt": "2026-12-05T07:04:06Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -11617,7 +11615,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "38cfcdd21851aeb939b95d5afb494dfe139a6411c18f2ca6acaa036a967bc16c",
+      "beleg_id": "a9cf6d254b184cd81744d3bff837a34698d86e40cfe5c4726df7159ca230455c",
       "bildfolge": [
        {
         "ansicht": "94f97228ef3b",
@@ -11641,7 +11639,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:22:02Z"
+      "zeitpunkt": "2026-12-05T07:04:08Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -11688,7 +11686,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "9aa153b40dfca8f446a924386051c05686bec59668ea530ae457a26e369054ac",
+      "beleg_id": "a6f1a71df2f328132dea2519b36e082579720daa3e37698aa4f432e277c9c67d",
       "bildfolge": [
        {
         "ansicht": "94f97228ef3b",
@@ -11712,7 +11710,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:22:04Z"
+      "zeitpunkt": "2026-12-05T07:04:10Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -11759,7 +11757,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "97c1edd4dd52da30d3c5a83471b7643487d0779cac3a4086be7b70b945546a58",
+      "beleg_id": "03bc15eb821c1e8968e04f01e55e1386835135ef86b6602c102999c38dccf64d",
       "bildfolge": [
        {
         "ansicht": "13f8d85bc9f1",
@@ -11783,7 +11781,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:22:54Z"
+      "zeitpunkt": "2026-12-05T07:05:05Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -11830,7 +11828,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "f26d0743337008cb4ca49d8ed18697d633fbe148790be0047f9eb6efc60bff00",
+      "beleg_id": "4fd549208a345a7887d0eea3a7bacc894773fbf731f096526badc3e8db262524",
       "bildfolge": [
        {
         "ansicht": "13f8d85bc9f1",
@@ -11854,7 +11852,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:22:56Z"
+      "zeitpunkt": "2026-12-05T07:05:07Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -11901,7 +11899,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "f7153e036751d93864ff4c2ebb5d9e2199b33eab539ff59789eb46c8ce7fb059",
+      "beleg_id": "cfa272a15a9e57aeb11adbd01b60abc084bc3f59cfc03fe98e14a4f8d8a8e8a4",
       "bildfolge": [
        {
         "ansicht": "13f8d85bc9f1",
@@ -11925,7 +11923,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:22:58Z"
+      "zeitpunkt": "2026-12-05T07:05:09Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -11972,7 +11970,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "d199732d480e9cb293d17c9f27916e16000d1d03e3200ce13e353cfde2cd2d16",
+      "beleg_id": "11cbf9641c8aad84e5f1b34c908841be6dc080cfefe017d77979c88994c12f24",
       "bildfolge": [
        {
         "ansicht": "13f8d85bc9f1",
@@ -11996,7 +11994,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:23:00Z"
+      "zeitpunkt": "2026-12-05T07:05:11Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -12043,7 +12041,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "b0a1a7117a978d11e03c23833753005a101fee29baa37ae8381b547ca018ff14",
+      "beleg_id": "7dd25e9111e628578f8b1dda29931ab901300b62faa9ac0cfaf54182ae3ba7cc",
       "bildfolge": [
        {
         "ansicht": "13f8d85bc9f1",
@@ -12067,7 +12065,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:23:01Z"
+      "zeitpunkt": "2026-12-05T07:05:13Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -12114,7 +12112,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "a013ba537cfc99f0dad0fea8a7faa7fe95db577bcaebd18d7c9bb9d93d028e93",
+      "beleg_id": "bd505e4e04830bb2326348379a9b831a32dc86d14cd6d69223e0df0f4455cee6",
       "bildfolge": [
        {
         "ansicht": "49fbf426dd50",
@@ -12138,7 +12136,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:23:51Z"
+      "zeitpunkt": "2026-12-05T07:06:08Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -12185,7 +12183,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "e88eee9140188fe5ef3fb563c3e15a2f6af5ba191aec3a0a54e6a423fc09d806",
+      "beleg_id": "439c31b141c8c4a862d017b5406e8647dfb6aa42926c8b5d5d677b2c73b9f617",
       "bildfolge": [
        {
         "ansicht": "49fbf426dd50",
@@ -12209,7 +12207,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:23:53Z"
+      "zeitpunkt": "2026-12-05T07:06:09Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -12265,7 +12263,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "cb43983973e4f0c57cc32db22dfabcf0135af9c5c36b91861ccb015710866a45",
+      "beleg_id": "be5b5d4147c26139d6832f36cc792dec92422f40a1d20a9a327142ef084f2818",
       "bildfolge": [
        {
         "ansicht": "49fbf426dd50",
@@ -12289,7 +12287,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:23:55Z"
+      "zeitpunkt": "2026-12-05T07:06:11Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -12335,7 +12333,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "4853c5a86626d03f4418549fc4d58793f5fc708930135d03270ea46aa80d0194",
+      "beleg_id": "e72f5c5c38bd182f697ff8cea5008a9414b82004c55b22142b6909f2362e4d71",
       "bildfolge": [
        {
         "ansicht": "49fbf426dd50",
@@ -12359,7 +12357,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:23:57Z"
+      "zeitpunkt": "2026-12-05T07:06:13Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -12405,7 +12403,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "e6bd482884b52e8cf5e2f57d68090cf032d9ce43280fc8453cb14938755e4aee",
+      "beleg_id": "ae65d4cd5ec6eb1d65ff881f15fadfcdc4043fc7cc8ef6da553cd3f80c602a6d",
       "bildfolge": [
        {
         "ansicht": "49fbf426dd50",
@@ -12429,7 +12427,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:23:59Z"
+      "zeitpunkt": "2026-12-05T07:06:15Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -12460,16 +12458,18 @@
    ],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 221,
-    "beendet": 220,
+    "anfragen": 218,
+    "beendet": 216,
     "dokument": "complete",
     "geladen": true,
     "offen": {
-     "tags.vodafone.de": 1
+     "collect.vodafone.de": 1,
+     "tags.vodafone.de": 1,
+     "www.vodafone.de": 1
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 12.7,
-    "takte_ms": 10400,
+    "sekunden": 15.2,
+    "takte_ms": 12450,
     "wartet_auf": "load"
    },
    "speicher_gb": 256,
@@ -12503,7 +12503,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "06bbeb25ab84754b7da7b74b44ce6a059f04d0a24afc849a475d72fa9f82458b",
+      "beleg_id": "9b48dec37abf3f693c2eeb5ac44d1f3df1b3338cd5216c9d1fd86300d7512aab",
       "bildfolge": [
        {
         "ansicht": "7ccc8d47ee01",
@@ -12527,7 +12527,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:24:51Z"
+      "zeitpunkt": "2026-12-05T07:07:14Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -12574,7 +12574,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "0f20752f314b4ef6fde33f4530b604777783d182f0212be823efe4fe1c067139",
+      "beleg_id": "2872c4da25c3e491196f210887fb431d6d87a4486e8b29a9bd37ebf4a72703d9",
       "bildfolge": [
        {
         "ansicht": "7ccc8d47ee01",
@@ -12598,7 +12598,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:24:53Z"
+      "zeitpunkt": "2026-12-05T07:07:16Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -12645,7 +12645,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "758cde4f1f9e96e6595dd0d087fb91e478aaf050f7897a31b3f7fb45c83bc7c1",
+      "beleg_id": "d321274595e353f170f82625f64ab903f0aab03be49f719c246fd30e9c038896",
       "bildfolge": [
        {
         "ansicht": "7ccc8d47ee01",
@@ -12669,7 +12669,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:24:55Z"
+      "zeitpunkt": "2026-12-05T07:07:18Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -12716,7 +12716,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "4d146aae911915b3a6026ae21f441481e8a5044431ddb444ffb8b80095335799",
+      "beleg_id": "86858422481db3335c2bff44f4ca47035567c90d76df1ecf2267123c01db3b6f",
       "bildfolge": [
        {
         "ansicht": "7ccc8d47ee01",
@@ -12740,7 +12740,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:24:57Z"
+      "zeitpunkt": "2026-12-05T07:07:20Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -12787,7 +12787,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "6c6d87b650e341ab67f0e4dc037f46ebc9041b9f52e4e9f0aae339c84f20949b",
+      "beleg_id": "e45c3aef40dbe15ddc7376344a535a904cf55047979178fe82a833acb897ab63",
       "bildfolge": [
        {
         "ansicht": "7ccc8d47ee01",
@@ -12811,7 +12811,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:24:58Z"
+      "zeitpunkt": "2026-12-05T07:07:21Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -12858,7 +12858,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "9d9b228325cb4628017a1bf1aed80277616470dcb2c8f448e4d9714640135013",
+      "beleg_id": "ea930e108f9d6cf8432012b0b4a03e20c6008ff6074462c611c4fd8eb897e38c",
       "bildfolge": [
        {
         "ansicht": "a8d7fbf80ee0",
@@ -12882,7 +12882,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:25:45Z"
+      "zeitpunkt": "2026-12-05T07:08:13Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -12929,7 +12929,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "6474176a96490b4815c153684f674fe679c42fb21095068c689a085757d7fe73",
+      "beleg_id": "85dabf3267345b308d69356d6c1047c717a850e12f1b8ad6ed8bf7bcb666b1b9",
       "bildfolge": [
        {
         "ansicht": "a8d7fbf80ee0",
@@ -12953,7 +12953,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:25:47Z"
+      "zeitpunkt": "2026-12-05T07:08:15Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -13000,7 +13000,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "7836a7993b7ae0f438f1352e5d01024871dc5bddce0959fec996088404a6c7af",
+      "beleg_id": "2e27b20b4abcca973158f82abe30da1ef650332cbb86cce77f875a48c2cd6308",
       "bildfolge": [
        {
         "ansicht": "a8d7fbf80ee0",
@@ -13024,7 +13024,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:25:49Z"
+      "zeitpunkt": "2026-12-05T07:08:17Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -13071,7 +13071,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "9517526098210557db07dfae0295f27ea101af818dbc0208858bac57dc6dd272",
+      "beleg_id": "0829f0d07e700a7755fb64655fbd9982025932894d81a175d4d3ee3b80c10c7c",
       "bildfolge": [
        {
         "ansicht": "a8d7fbf80ee0",
@@ -13095,7 +13095,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:25:50Z"
+      "zeitpunkt": "2026-12-05T07:08:19Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -13142,7 +13142,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "6b0f0a6af611ae3207cfb19d3acc7d2572c4a8d722287e33c2c0cb5387cc78f9",
+      "beleg_id": "74bda4330f83036440fccb06861a2bdfe40c31d0b359b26b842666e0d39da8c8",
       "bildfolge": [
        {
         "ansicht": "a8d7fbf80ee0",
@@ -13166,7 +13166,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:25:52Z"
+      "zeitpunkt": "2026-12-05T07:08:21Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -13213,7 +13213,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "b38416d9b71c3128d5e0e901ca92bf2464cdb3b91e1f61d7edba0dabfe1ce38e",
+      "beleg_id": "5728571a2dabc3fe6ab6f4d1e4fa0e8f4d3038fed1e89b0932af4fcc65e178ed",
       "bildfolge": [
        {
         "ansicht": "4260c9e646bd",
@@ -13237,7 +13237,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:26:42Z"
+      "zeitpunkt": "2026-12-05T07:09:11Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -13284,7 +13284,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "5ebc8e7f0ffee8e3c317147ca9703391d10ad255ee3521e75c494e9896468cf2",
+      "beleg_id": "03b94fdab9dbb3b43756168c3034980bb3fd131287bd952c99d41436ef08eed5",
       "bildfolge": [
        {
         "ansicht": "4260c9e646bd",
@@ -13308,7 +13308,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:26:44Z"
+      "zeitpunkt": "2026-12-05T07:09:13Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -13364,7 +13364,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "9ce938f70e5d5df29e45664580d4f34db8132b3600d588eb03d5522fcc426cbb",
+      "beleg_id": "418d5d186675dec298a0a93913b47cf8877266ddf0c61c892e08f5b852f26b22",
       "bildfolge": [
        {
         "ansicht": "4260c9e646bd",
@@ -13388,7 +13388,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:26:46Z"
+      "zeitpunkt": "2026-12-05T07:09:15Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -13434,7 +13434,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "15148ea2fe641bd53e63db3c7a68046c70a613a96353ba5fd3383635677c20d3",
+      "beleg_id": "8fac3aec60f72c4592a8168d0858b463a3d5982506dafa233ba47bd177d1d1c3",
       "bildfolge": [
        {
         "ansicht": "4260c9e646bd",
@@ -13458,7 +13458,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:26:48Z"
+      "zeitpunkt": "2026-12-05T07:09:16Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -13504,7 +13504,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "f12e40ccddd29c60a4efd1abecd622cfe6b2b079c128222a0abe5fa72df43b72",
+      "beleg_id": "065f489d36adc7cb7f42670075df5ba2d27df096f39bc8a4bec2ee7904f26b0c",
       "bildfolge": [
        {
         "ansicht": "4260c9e646bd",
@@ -13528,7 +13528,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:26:50Z"
+      "zeitpunkt": "2026-12-05T07:09:18Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -13559,14 +13559,18 @@
    ],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 194,
-    "beendet": 194,
+    "anfragen": 193,
+    "beendet": 187,
     "dokument": "complete",
     "geladen": true,
-    "offen": {},
+    "offen": {
+     "collect.vodafone.de": 1,
+     "tags.vodafone.de": 1,
+     "www.vodafone.de": 5
+    },
     "ohne_antwort_ms": 0,
-    "sekunden": 15.1,
-    "takte_ms": 12250,
+    "sekunden": 14.6,
+    "takte_ms": 12400,
     "wartet_auf": "load"
    },
    "speicher_gb": 256,
@@ -13600,7 +13604,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "d8ca2bed1f68a6a95883a96100775655618871d1428376e729efc086b020e750",
+      "beleg_id": "9a78295c2709ccd275eb28393fdfa57583b5d80b133a2304b601c7b06cfc21e9",
       "bildfolge": [
        {
         "ansicht": "c9511fad3ce2",
@@ -13624,7 +13628,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:27:41Z"
+      "zeitpunkt": "2026-12-05T07:10:13Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -13671,7 +13675,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "84489fbb0d95a6516c51782fca06125240079781844ea24108e09bd0869d0707",
+      "beleg_id": "c53107743b09afa1725ed163549a843fcedda397e228d1e23eeb4f91eb40be56",
       "bildfolge": [
        {
         "ansicht": "c9511fad3ce2",
@@ -13695,7 +13699,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:27:43Z"
+      "zeitpunkt": "2026-12-05T07:10:15Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -13742,7 +13746,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "a3c2711cbc5d63293d818c333cd51a6cc869a5a127b9984635d22bc116f917f8",
+      "beleg_id": "3a2531f741899bc71af06575d721c5df7c3e366e6f19526d1256ca72f5e5cb44",
       "bildfolge": [
        {
         "ansicht": "c9511fad3ce2",
@@ -13766,7 +13770,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:27:45Z"
+      "zeitpunkt": "2026-12-05T07:10:17Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -13813,7 +13817,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "f71003caeabcc88b4cc8c81110431353859d02692acb959f1fee6c3f166320ac",
+      "beleg_id": "f853b2a23ac07c31454ffc68f86fb7ff91e79181e62561304da811fc9a1c9f53",
       "bildfolge": [
        {
         "ansicht": "c9511fad3ce2",
@@ -13837,7 +13841,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:27:47Z"
+      "zeitpunkt": "2026-12-05T07:10:18Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -13884,7 +13888,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "d4e0dede0d334502d77d3192b6ff2c39fb187bec73937e939c6ea51a7f3571a1",
+      "beleg_id": "d345fe7780d968872a66e57ef11754c160b0cd5437e41c1facbe9ed2c73be313",
       "bildfolge": [
        {
         "ansicht": "c9511fad3ce2",
@@ -13908,7 +13912,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:27:48Z"
+      "zeitpunkt": "2026-12-05T07:10:20Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -13955,7 +13959,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "025e35d7840fd624d8f403a0b19868b2faa60e66fcd1d91931a96fd972c8b3a7",
+      "beleg_id": "17009e4df641fa63dab467b2b8f21b55e22c66bb68126225319ea8ba680f8b19",
       "bildfolge": [
        {
         "ansicht": "6bc1ade4beca",
@@ -13979,7 +13983,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:28:38Z"
+      "zeitpunkt": "2026-12-05T07:11:15Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -14026,7 +14030,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "06b15aba7339cbf245dfb3e0f828422f7a9ed420eaf1e54d5f7c947d4bff4046",
+      "beleg_id": "c9c470d2a03bdff33cc46ca43294506e0a599bc1019dfd1c64c7c6cf2a4a2bcb",
       "bildfolge": [
        {
         "ansicht": "6bc1ade4beca",
@@ -14050,7 +14054,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:28:40Z"
+      "zeitpunkt": "2026-12-05T07:11:16Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -14097,7 +14101,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "ea61dda39b7efc96ad5a947341d93e2da9f55281f9cda3682293e3ecada0014b",
+      "beleg_id": "425799ef606726eefa8e78c82e92f43ad42b4fa4e6faf0943f31959c0416b3ac",
       "bildfolge": [
        {
         "ansicht": "6bc1ade4beca",
@@ -14121,7 +14125,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:28:41Z"
+      "zeitpunkt": "2026-12-05T07:11:18Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -14168,7 +14172,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "8f731bbebdb6d048d7d198abdedb0d11c004477474ca6fa96b6c40c33f286bb8",
+      "beleg_id": "f4b6ea088d578680e580d67a6a774b3bf23619b165ab190426654a8d88e010af",
       "bildfolge": [
        {
         "ansicht": "6bc1ade4beca",
@@ -14192,7 +14196,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:28:43Z"
+      "zeitpunkt": "2026-12-05T07:11:20Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -14239,7 +14243,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "1d534063b908b033df3151c6d490b9a0f6eb46f885184e42d72fc92152b4194a",
+      "beleg_id": "09e4433eb5fd80fb6bdc8e0c785e393235d70a6851a138a97408a7bbc244b204",
       "bildfolge": [
        {
         "ansicht": "6bc1ade4beca",
@@ -14263,7 +14267,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:28:45Z"
+      "zeitpunkt": "2026-12-05T07:11:22Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -14310,7 +14314,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "ef63627fed72c1182e6cb8ce105886558bc24e6a752a89bac4d66c317f925f6e",
+      "beleg_id": "eb807a1220d779d085c87a7c6e8eea7363f60a6544aa5ec04a900e85f7e16a75",
       "bildfolge": [
        {
         "ansicht": "116d330fc07b",
@@ -14334,7 +14338,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:29:31Z"
+      "zeitpunkt": "2026-12-05T07:12:14Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -14381,7 +14385,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "6b8a87ddc22b7afb245c4a30e1f37383400a5ab39558553ece812026d91a4467",
+      "beleg_id": "7be29f2649a324ab035163cb8a0c02fb60a02879c459fced98963c4a3d079be5",
       "bildfolge": [
        {
         "ansicht": "116d330fc07b",
@@ -14405,7 +14409,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:29:32Z"
+      "zeitpunkt": "2026-12-05T07:12:15Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -14461,7 +14465,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "d0f24b5e81ceae8c14817c77c4d99a4029e1c16f06439e6d401eb42219432ff9",
+      "beleg_id": "2cf6a47319f8b8988297c10ee014b779277b05253765457023bf4c9cdef1f1f0",
       "bildfolge": [
        {
         "ansicht": "116d330fc07b",
@@ -14485,7 +14489,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:29:34Z"
+      "zeitpunkt": "2026-12-05T07:12:17Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -14531,7 +14535,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "f266a10bf82784c39b2d6e82cd6322cdfe1b36ac515a91fa452015e3ca47802c",
+      "beleg_id": "313fd218e4d0a77cada28c58d028bd39c5ced5b9c5b6cabe1c4f49a3b784cd9f",
       "bildfolge": [
        {
         "ansicht": "116d330fc07b",
@@ -14555,7 +14559,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:29:36Z"
+      "zeitpunkt": "2026-12-05T07:12:19Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -14601,7 +14605,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "309183a193e3d1f2e3a7a91309ab9fa081930d57a7e14fd390a2ad4f39d8095b",
+      "beleg_id": "94172ba1f862839779f2e9dea1e59dd4b358f404f2e5ea5354d05c5dc29d7b17",
       "bildfolge": [
        {
         "ansicht": "116d330fc07b",
@@ -14625,7 +14629,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:29:38Z"
+      "zeitpunkt": "2026-12-05T07:12:21Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -14662,7 +14666,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "2cfb6009553f9decc0e26c3ee8aecaf5a52c7bb456f0eaa3bc16d637be8ab5b9",
+      "beleg_id": "ab1ed608af23299e832fac6db5a73adec952848168405dd959e31ff448ce68ad",
       "bildfolge": [
        {
         "ansicht": "c8e993b512c2",
@@ -14686,7 +14690,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:30:25Z"
+      "zeitpunkt": "2026-12-05T07:13:15Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -14733,7 +14737,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "6a038405a7f977f3019063533f051b5b98794ea1a2d81fb2571350c1bd037803",
+      "beleg_id": "87e073f9d65108b48864d6194f1ad3771d682123f0575487262ebf574d71b52a",
       "bildfolge": [
        {
         "ansicht": "c8e993b512c2",
@@ -14757,7 +14761,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:30:27Z"
+      "zeitpunkt": "2026-12-05T07:13:16Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -14804,7 +14808,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "5c2010768a5afbe2f52a0e9f5dd9d9857f1a9bf090622819d97332c1822b963e",
+      "beleg_id": "8ee5e7a53ce7cedda4b39be6c9bdecfb507fcec9fb09436bb3a530b430605390",
       "bildfolge": [
        {
         "ansicht": "c8e993b512c2",
@@ -14828,7 +14832,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:30:29Z"
+      "zeitpunkt": "2026-12-05T07:13:18Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -14875,7 +14879,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "983e7cf33433fdae04c54ecc12a8516fdc1093f066e5449b57ed03c48f8c6fc8",
+      "beleg_id": "3e6ef6b6ab968ef47ef9bd54953445fb4afd76c8b972824367490e78f91a9b2c",
       "bildfolge": [
        {
         "ansicht": "c8e993b512c2",
@@ -14899,7 +14903,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:30:31Z"
+      "zeitpunkt": "2026-12-05T07:13:20Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -14946,7 +14950,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "938dbe1f60dfe3afff567904a7080a82b4fb5eef8fbbb64f31ccc985fb92e4ad",
+      "beleg_id": "b6e5c7b1fcb54467a33ceb8365289fba47569ff27b70ffb16246d2a0c1b57573",
       "bildfolge": [
        {
         "ansicht": "c8e993b512c2",
@@ -14970,7 +14974,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:30:32Z"
+      "zeitpunkt": "2026-12-05T07:13:22Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -15017,7 +15021,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "7fe58baeed9330db9dede9f1f239a727efaff6508c7dcac98cdc27c656f616ee",
+      "beleg_id": "01f80220e326421f9e3ddcdac01032f42af45781a7e744bc96d0a058058fb115",
       "bildfolge": [
        {
         "ansicht": "aae529aa4296",
@@ -15041,7 +15045,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:31:24Z"
+      "zeitpunkt": "2026-12-05T07:14:18Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -15088,7 +15092,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "f96874beaf2d3e6ff18b3eb29b1a9556dfad3338425519e87ef2304776e6e135",
+      "beleg_id": "43635c738832cbd0df98220cd07c40d21f5bb250843fd89ce824bfabe2139a43",
       "bildfolge": [
        {
         "ansicht": "aae529aa4296",
@@ -15112,7 +15116,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:31:25Z"
+      "zeitpunkt": "2026-12-05T07:14:20Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -15159,7 +15163,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "27171c9a3c1827574c2d59e75b1dc972f0ff3467890574a3304e886ef3178888",
+      "beleg_id": "8b5a500e1f0359378dba759eb223691453f1ab5c62cf186406facfbebba84c73",
       "bildfolge": [
        {
         "ansicht": "aae529aa4296",
@@ -15183,7 +15187,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:31:27Z"
+      "zeitpunkt": "2026-12-05T07:14:22Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -15230,7 +15234,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "52e10c167fa0b0b330d2cb46ceb928f6ce1eafd63660c989145e677e608ca993",
+      "beleg_id": "98a1dda0025d033bdba3d8db6956221df1e8944f01edef4e707710c9bdc4123c",
       "bildfolge": [
        {
         "ansicht": "aae529aa4296",
@@ -15254,7 +15258,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:31:29Z"
+      "zeitpunkt": "2026-12-05T07:14:23Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -15301,7 +15305,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "773319300e36fe162d44cc23349af095d29e869196fbf4ce67b6fd089312a09d",
+      "beleg_id": "1509e9883934c6bb5ace963656da661979a8c6d2ea81dbc7a1464191612d4d31",
       "bildfolge": [
        {
         "ansicht": "aae529aa4296",
@@ -15325,7 +15329,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:31:31Z"
+      "zeitpunkt": "2026-12-05T07:14:25Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -15372,7 +15376,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "378db2bc54a23c9230da39f2a787b4dbf981c816f5e6493464f051c9192b54a8",
+      "beleg_id": "bc8b0afd12aca4e3f239d97514c7d79747c4e42c2968bd8d55b029e407201981",
       "bildfolge": [
        {
         "ansicht": "c5448568fdcd",
@@ -15396,7 +15400,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:32:22Z"
+      "zeitpunkt": "2026-12-05T07:15:20Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -15443,7 +15447,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "c16ff9ddb8ee3b5adaaaa5b78e0c0ac33af8c731f08708cef0c44637a6fb7235",
+      "beleg_id": "70af450ae3ae948643559dcf70736b7313d94e3f8c2cdc17d71e91e64d7f1880",
       "bildfolge": [
        {
         "ansicht": "c5448568fdcd",
@@ -15467,7 +15471,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:32:24Z"
+      "zeitpunkt": "2026-12-05T07:15:22Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -15523,7 +15527,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "0e1f9fa737ee3be6d6c7896b24b69cc3c7568dfe71656ae289932d5f7da1499a",
+      "beleg_id": "30d36dbb98c4accb952f99f9c44e991dfda597b62c72e91a61493690a831cca5",
       "bildfolge": [
        {
         "ansicht": "c5448568fdcd",
@@ -15547,7 +15551,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:32:25Z"
+      "zeitpunkt": "2026-12-05T07:15:24Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -15593,7 +15597,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "8697ce497de97d7c4bcd121d9f761c09f257a4b91a1f0d6e5a158f0a96955240",
+      "beleg_id": "b81588d9b9075153a6d6cbb2510e5e1d1312df438107ecf83955de36d5907b53",
       "bildfolge": [
        {
         "ansicht": "c5448568fdcd",
@@ -15617,7 +15621,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:32:27Z"
+      "zeitpunkt": "2026-12-05T07:15:26Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -15663,7 +15667,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "29321bab14d92b24b25f44d42130a4a479e840ab95b9dd35a17290c761306817",
+      "beleg_id": "a2757dea733f838bb28b93be30f595e710c2a0b0e569ab1fb1bbe6636bbd4e1b",
       "bildfolge": [
        {
         "ansicht": "c5448568fdcd",
@@ -15687,7 +15691,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-04T12:32:29Z"
+      "zeitpunkt": "2026-12-05T07:15:28Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -15718,16 +15722,18 @@
    ],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 215,
-    "beendet": 215,
+    "anfragen": 211,
+    "beendet": 206,
     "dokument": "complete",
     "geladen": true,
     "offen": {
-     "collect.vodafone.de": 1
+     "collect.vodafone.de": 1,
+     "tags.vodafone.de": 1,
+     "www.vodafone.de": 4
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 12.7,
-    "takte_ms": 10400,
+    "sekunden": 14.7,
+    "takte_ms": 12450,
     "wartet_auf": "load"
    },
    "speicher_gb": 256,
@@ -15756,5 +15762,5 @@
  ],
  "uebersichten": [],
  "vertragsform": "tarif_plus_ratenkauf",
- "zeitbudget_sekunden": 10280
+ "zeitbudget_sekunden": 10274
 }
