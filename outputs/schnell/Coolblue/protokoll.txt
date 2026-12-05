@@ -1,0 +1,63 @@
+LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
+LLM call failed (attempt 4, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (293s budget left)
+LLM call failed (attempt 5, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (288s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (283s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (275s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (267s budget left)
+LLM call failed (attempt 9, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (257s budget left)
+LLM call failed (attempt 10, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (247s budget left)
+LLM call failed (attempt 11, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (236s budget left)
+LLM call failed (attempt 12, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (226s budget left)
+LLM call failed (attempt 13, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (216s budget left)
+LLM call failed (attempt 14, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (206s budget left)
+LLM call failed (attempt 15, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (196s budget left)
+LLM call failed (attempt 16, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (186s budget left)
+LLM call failed (attempt 17, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (176s budget left)
+LLM call failed (attempt 18, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (166s budget left)
+LLM call failed (attempt 19, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (155s budget left)
+LLM call failed (attempt 20, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (145s budget left)
+LLM call failed (attempt 21, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (135s budget left)
+LLM call failed (attempt 22, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (125s budget left)
+LLM call failed (attempt 23, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (115s budget left)
+LLM call failed (attempt 24, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (105s budget left)
+LLM call failed (attempt 25, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (95s budget left)
+LLM call failed (attempt 26, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (84s budget left)
+LLM call failed (attempt 27, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (74s budget left)
+LLM call failed (attempt 28, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (64s budget left)
+LLM call failed (attempt 29, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (54s budget left)
+LLM call failed (attempt 30, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (44s budget left)
+LLM call failed (attempt 31, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (34s budget left)
+LLM call failed (attempt 32, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (24s budget left)
+LLM call failed (attempt 33, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (13s budget left)
+Model nvidia:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 34 attempts / 300s budget: retryable status 429: {"status":429,"title":"Too Many Requests"})
+Falling back to nvidia2:moonshotai/kimi-k3.1-pro
+Model nvidia2:moonshotai/kimi-k3.1-pro is not usable on this account - skipping it for the rest of this run
+Falling back to groq:openai/gpt-oss-120b
+Model groq:openai/gpt-oss-120b is not usable on this account - skipping it for the rest of this run
+Falling back to groq:qwen/qwen3.8-27b
+Model groq:qwen/qwen3.8-27b is not usable on this account - skipping it for the rest of this run
+Falling back to mistral:mistral-small-latest
+Model mistral:mistral-small-latest is not usable on this account - skipping it for the rest of this run
+Falling back to cloudflare:@cf/zai-org/glm-4.7-flash
+Model cloudflare:@cf/zai-org/glm-4.7-flash is not usable on this account - skipping it for the rest of this run
+Falling back to cloudflare:@cf/google/gemma-4-26b-a4b-it
+Model cloudflare:@cf/google/gemma-4-26b-a4b-it is not usable on this account - skipping it for the rest of this run
+Falling back to groq:openai/gpt-oss-20b
+Model groq:openai/gpt-oss-20b is not usable on this account - skipping it for the rest of this run
+Falling back to ovh:gpt-oss-120b
+=== Coolblue: https://www.coolblue.de/handys
+Schritt 1: 100 Links, davon 4 Geräteseiten
+Gerät: https://www.coolblue.de/produkt/986122/apple-iphone-18-pro-256gb-schwarz.html
+  Anbieter abgebrochen: ValueError: Modell ovh:gpt-oss-120b lieferte KEINE Antwort, nur 2362 Zeichen Denkspur (finish_reason=length, max_tokens=600). Das Token-Budget dieser Stufe reicht fuer dieses Modell nicht - erhoehen, nicht wiederholen.
+
+# Gerätepreise, eine Methode
+
+Modell nvidia:moonshotai/kimi-k3.1-pro; 2 KI-Aufrufe, Eingabe ca. 3710 Token, größter 1945, längster 10 s; Dauer 5.7 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+
+Quote: 0 von 0 Kombinationen mit belegtem Preis
+

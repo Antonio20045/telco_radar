@@ -1,0 +1,39 @@
+LLM call failed (attempt 1, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15008, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (281s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (278s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (273s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (268s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (260s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (252s budget left)
+LLM call failed (attempt 9, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (242s budget left)
+LLM call failed (attempt 10, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (231s budget left)
+LLM call failed (attempt 11, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (206s budget left)
+LLM call failed (attempt 12, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (196s budget left)
+LLM call failed (attempt 13, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (186s budget left)
+LLM call failed (attempt 14, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (176s budget left)
+LLM call failed (attempt 15, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (166s budget left)
+LLM call failed (attempt 16, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (156s budget left)
+LLM call failed (attempt 1, busy after 15.4s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (293s budget left)
+=== WinSIM: https://www.winsim.de/handys
+Schritt 1: 75 Links, davon 12 Geräteseiten
+Gerät: https://www.winsim.de/handys/xiaomi/redmi-note-17-pro-5g
+  Wahl: zahlweise 3
+  0: geklickt=True belegt=True {'geraet': 'REDMI Note 17 Pro 5G', 'speicher_gb': 256, 'tarif': 'Allnet Flat 10 GB', 'laufzeit_monate': 36, 'heute_eur': 49.99, 'anschluss_eur': 29.99, 'rate_eur': 8.0, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 6.99, 'monat_gesamt_eur': 11.99, 'rueckgabe_rabatt_eur': None, 'kasten': '11,99 € mtl. REDMI Note 17 Pro 5G 8,00 € mtl. 8,00 € mtl. Allnet Flat 10 GB Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 79,98 € REDMI Note 17 Pro 5G 49,99 € Bereitstellungspreis 29,99 €'}
+  1: geklickt=True belegt=True {'geraet': 'REDMI Note 17 Pro 5G', 'speicher_gb': 256, 'tarif': 'Allnet Flat 10 GB', 'laufzeit_monate': 24, 'heute_eur': 49.99, 'anschluss_eur': 29.99, 'rate_eur': 12.0, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 6.99, 'monat_gesamt_eur': 15.99, 'rueckgabe_rabatt_eur': None, 'kasten': '15,99 € mtl.\nREDMI Note 17 Pro 5G 12,00 € mtl.\n12,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\nREDMI Note 17 Pro 5G 49,99 €\nBereitstellungspreis 29,99 €'}
+  2: geklickt=True belegt=True {'geraet': 'REDMI Note 17 Pro 5G', 'speicher_gb': 256, 'tarif': 'Allnet Flat 10 GB', 'laufzeit_monate': None, 'heute_eur': 337.99, 'anschluss_eur': 29.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 6.99, 'monat_gesamt_eur': 3.99, 'rueckgabe_rabatt_eur': None, 'kasten': 'Einmaliger Gerätepreis 337,99 €\n3,99 € mtl.\nMonatlicher Gesamtpreis Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 367,98 €\nREDMI Note 17 Pro 5G 337,99 €\nBereitstellungspreis 29,99 €'}
+
+# Gerätepreise, eine Methode
+
+Modell nvidia:moonshotai/kimi-k3.1-pro; 5 KI-Aufrufe, Eingabe ca. 3018 Token, größter 787, längster 185 s; Dauer 6.0 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+| https://www.winsim.de/handys/xiaomi/redmi-note-17-pro-5g | {'zahlweise': ['36 Monate', '24 Monate', 'Sofort']} | 3 | 3/3 | 3 |
+
+Quote: 3 von 3 Kombinationen mit belegtem Preis
+

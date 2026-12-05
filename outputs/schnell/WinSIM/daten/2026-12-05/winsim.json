@@ -1,0 +1,94 @@
+{
+ "anbieter": "WinSIM",
+ "start": "https://www.winsim.de/handys",
+ "datum": "2026-12-05",
+ "modell": "nvidia:moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 12,
+ "geraete": [
+  {
+   "url": "https://www.winsim.de/handys/xiaomi/redmi-note-17-pro-5g",
+   "soll": 3,
+   "achsen": {
+    "zahlweise": [
+     "36 Monate",
+     "24 Monate",
+     "Sofort"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro 5G",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 8.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 11.99,
+      "rueckgabe_rabatt_eur": null,
+      "kasten": "11,99 € mtl. REDMI Note 17 Pro 5G 8,00 € mtl. 8,00 € mtl. Allnet Flat 10 GB Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 79,98 € REDMI Note 17 Pro 5G 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "a30f733d4f.png",
+     "gewaehlt": [
+      "36 Monate"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro 5G",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 12.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 15.99,
+      "rueckgabe_rabatt_eur": null,
+      "kasten": "15,99 € mtl.\nREDMI Note 17 Pro 5G 12,00 € mtl.\n12,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\nREDMI Note 17 Pro 5G 49,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ba1a428531.png",
+     "gewaehlt": [
+      "24 Monate"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro 5G",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 337.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 3.99,
+      "rueckgabe_rabatt_eur": null,
+      "kasten": "Einmaliger Gerätepreis 337,99 €\n3,99 € mtl.\nMonatlicher Gesamtpreis Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 367,98 €\nREDMI Note 17 Pro 5G 337,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "bc78505549.png",
+     "gewaehlt": [
+      "Sofort"
+     ]
+    }
+   ]
+  }
+ ]
+}
