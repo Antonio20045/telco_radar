@@ -35,7 +35,7 @@ WURZEL = Path(__file__).resolve().parents[1]
 RIESEN_BASIS = "pruef/riesendateien.txt"
 PRIVAT_BASIS = "pruef/privat-basis.txt"
 WAECHTER_BASIS = "pruef/waechter-basis.txt"
-ANKER = "475345c524d40252cc35ece6311c95bef4642924"
+ANKER = "392902a8734fcfb6f72304098398ee323b422790"
 WAECHTER = "scripts/waechter.py"
 ABGESCHAFFT = ("pruef/tests-mit-bestand.txt", "pruef/rot-bekannt.txt")
 
