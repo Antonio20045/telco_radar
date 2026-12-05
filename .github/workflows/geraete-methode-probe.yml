@@ -63,7 +63,7 @@ jobs:
           set +e
           timeout 8400 python scripts/geraete_methode.py --anbieter config/geraete_methode.yaml \
             --nur Telekom Vodafone o2 congstar mobilcom-debitel Blau otelo "ALDI TALK" klarmobil smartmobil WinSIM \
-            --geraete 1 --kombis 3 --minuten 9 --rpm 15 $MODELL \
+            --geraete 2 --kombis 3 --minuten 10 --rpm 20 $MODELL \
             --aus outputs/probe/lauf --ziel outputs/probe/daten 2>&1 | tee outputs/probe/protokoll.txt
           echo "exit=${PIPESTATUS[0]}" | tee -a outputs/probe/protokoll.txt
           exit 0
