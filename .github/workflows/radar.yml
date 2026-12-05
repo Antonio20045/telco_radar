@@ -162,6 +162,7 @@ jobs:
           # If MOONSHOT_API_KEY is set, the pipeline uses Moonshot/Kimi
           # (OpenAI-compatible) automatically; otherwise it falls back to Anthropic.
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_API_KEY_2: ${{ secrets.LLM_API_KEY_2 }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' && secrets.ANTHROPIC_API_KEY || secrets.ANTHROPIC }}
           BRAVE_API_KEY: ${{ secrets.BRAVE_API_KEY }}
           # Kostenlose KI-Anbieter (llm_provider: frei, config/settings.yaml
