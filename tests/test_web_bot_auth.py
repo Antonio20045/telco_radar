@@ -29,13 +29,15 @@ def test_keyid_ist_jwk_thumbprint_aus_rfc(schluessel):
 
 def test_ohne_schluessel_keine_kopfzeilen(monkeypatch):
     monkeypatch.delenv(w.UMGEBUNG, raising=False)
-    assert w.kopfzeilen("https://mobile.1und1.de/") == {}
+    assert w.kopfzeilen("https://mobile.1und1.de/", 1) == {}
 
 
 def test_kopfzeilen_und_unterschrift(schluessel):
     kopf = w.kopfzeilen(
-        "https://Mobile.1und1.de:443/smartphones?x=1", schluessel,
-        "https://agent.test", jetzt=1000,
+        "https://Mobile.1und1.de:443/smartphones?x=1",
+        1000,
+        schluessel,
+        "https://agent.test",
     )
     assert kopf["Signature-Agent"] == '"https://agent.test"'
     params = kopf["Signature-Input"].removeprefix("sig1=")
@@ -53,7 +55,7 @@ def test_kopfzeilen_und_unterschrift(schluessel):
 
 
 def test_verzeichnis_ohne_privaten_teil(schluessel):
-    inhalt, kopf = w.verzeichnis("telco-radar-signup.onrender.com", schluessel, jetzt=5)
+    inhalt, kopf = w.verzeichnis("telco-radar-signup.onrender.com", schluessel, 5)
     assert '"d"' not in inhalt and TESTSCHLUESSEL not in inhalt
     assert kopf["Content-Type"] == w.VERZEICHNIS_TYP
     assert 'tag="http-message-signatures-directory"' in kopf["Signature-Input"]
@@ -69,7 +71,8 @@ def test_pem_wird_gelesen(schluessel):
     from cryptography.hazmat.primitives import serialization
 
     pem = schluessel.private_bytes(
-        serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8,
+        serialization.Encoding.PEM,
+        serialization.PrivateFormat.PKCS8,
         serialization.NoEncryption(),
     ).decode()
     assert w.keyid(w.lade_schluessel(pem)) == w.keyid(schluessel)
@@ -85,7 +88,9 @@ def test_dienst_liefert_verzeichnis(monkeypatch):
     monkeypatch.delenv(w.UMGEBUNG, raising=False)
     assert client.get(w.VERZEICHNIS_PFAD).status_code == 404
     monkeypatch.setenv(w.UMGEBUNG, TESTSCHLUESSEL)
-    antwort = client.get(w.VERZEICHNIS_PFAD, headers={"host": "telco-radar-signup.onrender.com"})
+    antwort = client.get(
+        w.VERZEICHNIS_PFAD, headers={"host": "telco-radar-signup.onrender.com"}
+    )
     assert antwort.status_code == 200
     assert antwort.headers["content-type"].startswith(w.VERZEICHNIS_TYP)
     assert antwort.json() == {"keys": [w.jwk(w.lade_schluessel(TESTSCHLUESSEL))]}
@@ -103,7 +108,7 @@ def test_httpx_hook_unterschreibt_je_host(monkeypatch):
         return httpx.Response(200)
 
     client = httpx.Client(transport=httpx.MockTransport(antwort))
-    assert w.httpx_unterschreiben(client)
+    assert w.httpx_unterschreiben(client, lambda: 1000.0)
     client.get("https://mobile.1und1.de/robots.txt")
     assert gesehen[0].headers["signature-agent"] == f'"{w.AGENT_URL}"'
     assert gesehen[0].headers["signature"].startswith("sig1=:")

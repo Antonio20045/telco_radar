@@ -22,7 +22,7 @@ import hashlib
 import json
 import os
 import secrets
-import time
+from collections.abc import Callable
 from urllib.parse import urlsplit
 
 from cryptography.hazmat.primitives import serialization
@@ -47,6 +47,7 @@ def _b64url_dekodieren(text: str) -> bytes:
 
 
 def lade_schluessel(roh: str | None = None) -> Ed25519PrivateKey | None:
+    """Privater Schluessel aus `roh` oder der Umgebung; None, wenn keiner da ist."""
     roh = (os.environ.get(UMGEBUNG, "") if roh is None else roh).strip()
     if not roh:
         return None
@@ -59,6 +60,7 @@ def lade_schluessel(roh: str | None = None) -> Ed25519PrivateKey | None:
 
 
 def oeffentlich_x(schluessel: Ed25519PrivateKey) -> str:
+    """Oeffentlicher Schluessel als base64url ohne Auffuellung (JWK `x`)."""
     roh = schluessel.public_key().public_bytes(
         serialization.Encoding.Raw, serialization.PublicFormat.Raw
     )
@@ -66,6 +68,7 @@ def oeffentlich_x(schluessel: Ed25519PrivateKey) -> str:
 
 
 def jwk(schluessel: Ed25519PrivateKey) -> dict:
+    """Der oeffentliche Schluessel als JWK, ohne privaten Teil `d`."""
     return {"kty": "OKP", "crv": "Ed25519", "x": oeffentlich_x(schluessel)}
 
 
@@ -80,6 +83,7 @@ def keyid(schluessel: Ed25519PrivateKey) -> str:
 
 
 def authority(url: str) -> str:
+    """`@authority` nach RFC 9421: Host klein, Standardport weggelassen."""
     teile = urlsplit(url)
     host = (teile.hostname or "").lower()
     port = teile.port
@@ -95,9 +99,9 @@ def _parameter(
     komponenten: str, schluessel: Ed25519PrivateKey, tag: str, jetzt: int, dauer: int
 ) -> str:
     return (
-        f"({komponenten});created={jetzt};keyid=\"{keyid(schluessel)}\""
-        f";alg=\"ed25519\";expires={jetzt + dauer}"
-        f";nonce=\"{base64.b64encode(secrets.token_bytes(64)).decode()}\";tag=\"{tag}\""
+        f'({komponenten});created={jetzt};keyid="{keyid(schluessel)}"'
+        f';alg="ed25519";expires={jetzt + dauer}'
+        f';nonce="{base64.b64encode(secrets.token_bytes(64)).decode()}";tag="{tag}"'
     )
 
 
@@ -107,18 +111,21 @@ def _unterschreiben(schluessel: Ed25519PrivateKey, basis: str) -> str:
 
 def kopfzeilen(
     url: str,
+    jetzt: int,
     schluessel: Ed25519PrivateKey | None = None,
     agent_url: str = AGENT_URL,
-    jetzt: int | None = None,
 ) -> dict[str, str]:
-    """Die drei Kopfzeilen fuer EINE Anfrage an `url`. Leer ohne Schluessel."""
+    """Die drei Kopfzeilen fuer EINE Anfrage an `url` zur Unix-Zeit `jetzt`
+    (die Uhr reicht der Aufrufer herein). Leer ohne Schluessel."""
     schluessel = schluessel or lade_schluessel()
     if schluessel is None:
         return {}
-    jetzt = int(time.time()) if jetzt is None else jetzt
     agent = f'"{agent_url}"'
     params = _parameter(
-        '"@authority" "signature-agent"', schluessel, "web-bot-auth", jetzt,
+        '"@authority" "signature-agent"',
+        schluessel,
+        "web-bot-auth",
+        jetzt,
         GUELTIG_SEKUNDEN,
     )
     basis = (
@@ -134,16 +141,18 @@ def kopfzeilen(
 
 
 def verzeichnis(
-    host: str, schluessel: Ed25519PrivateKey, jetzt: int | None = None
+    host: str, schluessel: Ed25519PrivateKey, jetzt: int
 ) -> tuple[str, dict[str, str]]:
     """Antwort fuer `/.well-known/http-message-signatures-directory`: Inhalt
     (JWKS ohne privaten Teil) und Kopfzeilen samt Unterschrift ueber den Host
     der Anfrage (`"@authority";req`)."""
-    jetzt = int(time.time()) if jetzt is None else jetzt
     inhalt = json.dumps({"keys": [jwk(schluessel)]})
     params = _parameter(
-        '"@authority";req', schluessel, "http-message-signatures-directory",
-        jetzt, 300,
+        '"@authority";req',
+        schluessel,
+        "http-message-signatures-directory",
+        jetzt,
+        300,
     )
     basis = f'"@authority";req: {host.lower()}\n"@signature-params": {params}'
     return inhalt, {
@@ -164,30 +173,31 @@ def neuer_schluessel() -> str:
     return _b64url(roh)
 
 
-async def browser_unterschreiben(kontext) -> bool:
+async def browser_unterschreiben(kontext, uhr: Callable[[], float]) -> bool:
     """Haengt an JEDE Anfrage eines Playwright-Browserkontexts die drei
     Kopfzeilen, je Anfrage frisch fuer ihren Host. Ohne Schluessel tut es
-    nichts und gibt False zurueck. Aufruf einmal nach `new_context()`."""
+    nichts und gibt False zurueck. Aufruf einmal nach `new_context()`,
+    `uhr` z. B. `time.time`."""
     schluessel = lade_schluessel()
     if schluessel is None:
         return False
 
     async def _weiter(route, anfrage):
-        kopf = {**anfrage.headers, **kopfzeilen(anfrage.url, schluessel)}
+        kopf = {**anfrage.headers, **kopfzeilen(anfrage.url, int(uhr()), schluessel)}
         await route.continue_(headers=kopf)
 
     await kontext.route("**/*", _weiter)
     return True
 
 
-def httpx_unterschreiben(client) -> bool:
+def httpx_unterschreiben(client, uhr: Callable[[], float]) -> bool:
     """Dasselbe fuer einen `httpx.Client`: ein Request-Hook je Anfrage."""
     schluessel = lade_schluessel()
     if schluessel is None:
         return False
 
     def _hook(anfrage):
-        anfrage.headers.update(kopfzeilen(str(anfrage.url), schluessel))
+        anfrage.headers.update(kopfzeilen(str(anfrage.url), int(uhr()), schluessel))
 
     client.event_hooks.setdefault("request", []).append(_hook)
     return True

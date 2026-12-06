@@ -16,7 +16,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version-file: .python-version
-      - run: pip install -q httpx cryptography
-      - run: python scripts/web_bot_auth_probe.py
+      - run: pip install -q cryptography
+      - name: Pruefstelle fragen
         env:
           WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
+          PYTHONPATH: src
+        run: |
+          frage() {
+            args=()
+            while IFS= read -r zeile; do args+=(-H "$zeile"); done < <(python scripts/web_bot_auth_probe.py "$1")
+            code=$(curl -s -o antwort.txt -w "%{http_code}" -A "TelcoRadar/1.0" "${args[@]}" https://crawltest.com/cdn-cgi/web-bot-auth)
+            echo "$1: HTTP $code $(head -c 200 antwort.txt)"
+          }
+          frage test
+          if [ -n "$WEB_BOT_AUTH_KEY" ]; then frage eigen; fi

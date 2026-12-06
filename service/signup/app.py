@@ -2,10 +2,9 @@
 
 Seit 11.10.2026 (Antonio: ein Repo, Verteiler bei Brevo) laeuft mit
 `BREVO_API_KEY` alles direkt ueber Brevo (`telco_radar.newsletter.anmeldung`):
-Bestaetigungsmail, Kontakt anlegen, Kontakt loeschen. Ohne den Schluessel
-gilt bis zum Abbau der alte Weg ueber das leere Inbox-Repo (`_dispatch`).
-Der Schluessel liegt damit auf einer oeffentlich erreichbaren Instanz; er
-ist ein eigener, einzeln widerrufbarer Brevo-Schluessel.
+Bestaetigungsmail, Kontakt anlegen, Kontakt loeschen; ohne ihn bis zum Abbau
+der alte Weg ueber das leere Inbox-Repo (`_dispatch`). Der Schluessel ist ein
+eigener, einzeln widerrufbarer Brevo-Schluessel auf einer oeffentlichen Instanz.
 
 Die Regeln, die bleiben:
 
@@ -37,7 +36,7 @@ from telco_radar.newsletter.config import lade_katalog  # noqa: E402
 from telco_radar.newsletter import anmeldung, subscription as sub  # noqa: E402
 from telco_radar.report import rechtstexte  # noqa: E402
 
-from . import tokens  # noqa: E402
+from . import schluessel, tokens  # noqa: E402
 from .ratelimit import IPBremse  # noqa: E402
 
 log = logging.getLogger("signup")
@@ -91,6 +90,7 @@ class Einstellungen:
 app = FastAPI(title="Telco Radar - Anmeldung", docs_url=None, redoc_url=None)
 einstellungen = Einstellungen()
 bremse = IPBremse()
+app.include_router(schluessel.router)
 katalog = lade_katalog(WURZEL)
 
 ERLAUBTE_HERKUENFTE = sorted(
@@ -160,22 +160,6 @@ def _dispatch(ereignis: str, nutzlast: dict) -> bool:
 
 def _seite(titel: str, text: str, *, ziel: str = "") -> HTMLResponse:
     return HTMLResponse(anmeldung.antwortseite(titel, text, ziel=ziel))
-
-
-@app.get("/.well-known/http-message-signatures-directory")
-def schluesselverzeichnis(anfrage: Request) -> Response:
-    """Der oeffentliche Schluessel von Telco Radar fuer Web Bot Auth
-    (`telco_radar.web_bot_auth`). Cloudflare holt ihn hier ab und prueft
-    damit die Unterschrift jeder Anfrage. Die Antwort ist selbst
-    unterschrieben, wie Cloudflare es verlangt. Ohne `WEB_BOT_AUTH_KEY`: 404."""
-    from telco_radar import web_bot_auth
-
-    schluessel = web_bot_auth.lade_schluessel()
-    if schluessel is None:
-        return Response(status_code=404)
-    host = anfrage.headers.get("host", "").split(",")[0].strip()
-    inhalt, kopf = web_bot_auth.verzeichnis(host, schluessel)
-    return Response(content=inhalt, headers=kopf, media_type=kopf["Content-Type"])
 
 
 @app.get("/gesund")
