@@ -135,6 +135,10 @@ class LLMAnfrageZuGross(Exception):
     """HTTP 413: nur DIESE Anfrage ist zu groß; das Modell bleibt lebendig."""
 
 
+class LLMNurDenkspur(ValueError):
+    """content leer, nur Denkspur: max_tokens zu knapp (Reasoning-Modelle)."""
+
+
 class LLMFatalError(RuntimeError):
     """The provider rejected the request itself (bad key, model or payload).
 
@@ -419,16 +423,11 @@ def _openai_parser(model: str, max_tokens: int):
         )
         grund = data["choices"][0].get("finish_reason", "?")
         if denkspur:
-            raise ValueError(
-                f"Modell {model} lieferte KEINE Antwort, nur {len(denkspur)} "
-                f"Zeichen Denkspur (finish_reason={grund}, max_tokens="
-                f"{max_tokens}). Das Token-Budget dieser Stufe reicht fuer "
-                f"dieses Modell nicht - erhoehen, nicht wiederholen."
+            raise LLMNurDenkspur(
+                f"Modell {model}: KEINE Antwort, nur {len(denkspur)} Zeichen Denkspur "
+                f"(finish_reason={grund}, max_tokens={max_tokens}) - erhoehen."
             )
-        raise ValueError(
-            f"Modell {model} lieferte eine leere Antwort "
-            f"(finish_reason={grund}, max_tokens={max_tokens})."
-        )
+        raise ValueError(f"Modell {model}: leere Antwort ({grund}, {max_tokens=}).")
 
     return parse
 
