@@ -1,8 +1,16 @@
 # Gerätepreise, eine Methode
 
-Modell nvidia:moonshotai/kimi-k3.1-pro; 0 KI-Aufrufe, Eingabe ca. 0 Token, größter 0, längster 0 s; Dauer 5.5 min
+Modell nvidia:moonshotai/kimi-k3.1-pro; 31 KI-Aufrufe, Eingabe ca. 36219 Token, größter 2744, längster 1209 s; Dauer 64.9 min
 
 | Gerät | Achsen | Soll | geklickt | belegt |
 |---|---|---|---|---|
+| https://www.blau.de/e-shop/apple/apple-iphone-16-details | {'tarif': ['20 GB monatlich ab33,99 €für Gerät & Tarif', '40 GB monatlich ab34,99 €für Gerät & Tarif', '60 GB monatlich ab35,99 €für Gerät & Tarif', '80 GB monatlich ab39,99 €für Gerät & Tarif'], 'zahlweise': ['36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich34,99 €', '24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich49,99 €', 'Einmalzahlung Gerät Gerät einmalig: 1.099,00 € Tarif monatlich4,49 €']} | 12 | 12/12 | 11 |
+| https://www.blau.de/e-shop/apple/apple-iphone-16e-details | {'tarif': ['20 GB monatlich ab23,99 €für Gerät & Tarif', '40 GB monatlich ab24,99 €für Gerät & Tarif', '60 GB monatlich ab26,99 €für Gerät & Tarif', '80 GB monatlich ab30,99 €für Gerät & Tarif'], 'zahlweise': ['36 Monate Gerät einmalig: 13,00 € Gerät & Tarif monatlich24,99 €', '24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich36,99 €', 'Einmalzahlung Gerät Gerät einmalig: 751,00 € Tarif monatlich5,99 €']} | 12 | 12/12 | 11 |
+| https://www.blau.de/e-shop/apple/apple-iphone-17-details | {} | 1 | 1/1 | 1 |
+| https://www.blau.de/e-shop/apple/apple-iphone-17-pro-details | {} | 1 | 1/1 | 1 |
+| https://www.blau.de/e-shop/apple/apple-iphone-18-pro-details | {'tarif': ['20 GB monatlich ab51,99 €für Gerät & Tarif', '40 GB monatlich ab52,99 €für Gerät & Tarif', '60 GB monatlich ab54,99 €für Gerät & Tarif', '80 GB monatlich ab58,99 €für Gerät & Tarif'], 'zahlweise': ['36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich52,99 €', '24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich75,99 €', 'Einmalzahlung Gerät Gerät einmalig: 1.567,00 € Tarif monatlich10,99 €']} | 12 | 11/12 | 11 |
+| https://www.blau.de/e-shop/apple/apple-iphone-air-details | {'tarif': ['20 GB monatlich ab32,99 €für Gerät & Tarif', '40 GB monatlich ab33,99 €für Gerät & Tarif', '60 GB monatlich ab34,99 €für Gerät & Tarif', '80 GB monatlich ab38,99 €für Gerät & Tarif'], 'zahlweise': ['36 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich33,99 €', '24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich47,99 €', 'Einmalzahlung Gerät Gerät einmalig: 1.033,00 € Tarif monatlich4,99 €']} | 12 | 12/12 | 12 |
+| https://www.blau.de/e-shop/google/google-pixel-10-128gb-obsidian-details | {'tarif': ['20 GB monatlich ab26,49 €für Gerät & Tarif', '40 GB monatlich ab27,49 €für Gerät & Tarif', '60 GB monatlich ab29,49 €für Gerät & Tarif', '80 GB monatlich ab33,49 €für Gerät & Tarif'], 'zahlweise': ['36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich27,49 €', '24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich35,49 €', 'Einmalzahlung Gerät Gerät einmalig: 703,00 € Tarif monatlich6,49 €']} | 12 | 12/12 | 12 |
+| https://www.blau.de/e-shop/google/google-pixel-10-pro-128gb-obsidian-details | {'speicher': ['128 GB', '256 GB'], 'tarif': ['20 GB monatlich ab33,99 €für Gerät & Tarif', '40 GB monatlich ab34,99 €für Gerät & Tarif', '60 GB monatlich ab36,99 €für Gerät & Tarif', '80 GB monatlich ab40,99 €für Gerät & Tarif'], 'zahlweise': ['36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich34,99 €', '24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich48,99 €', 'Einmalzahlung Gerät Gerät einmalig: 973,00 € Tarif monatlich8,49 €']} | 24 | 0/0 | 0 |
 
-Quote: 0 von 0 Kombinationen mit belegtem Preis
+Quote: 59 von 86 Kombinationen mit belegtem Preis

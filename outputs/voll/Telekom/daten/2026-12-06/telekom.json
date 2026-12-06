@@ -126,12 +126,12 @@
       "laufzeit_monate": null,
       "heute_eur": 1,
       "anschluss_eur": 39.95,
-      "rate_eur": 19.5,
+      "rate_eur": 17,
       "raten": 36,
       "schlussrate_eur": null,
-      "tarif_eur": 59.95,
-      "monat_gesamt_eur": 79.45,
-      "kasten": "Flexibel bezahlen mit 0 % Zinsen: Anzahlung und bis zu 36 monatliche Raten 919 € Einmalpreis 19,50 € mtl. x 36 19,50 € mtl. x 36 +1 € Anzahlung +1 € Anzahlung 29,50 € mtl. x 24 29,50 € mtl. x 24 +1 € Anzahlung inkl. MwSt. 240 € Cashback in der MeinMagenta App einlösen 240 € Cashback in der MeinMagenta App einlösen -200 € RABATT ABGEZOGEN -200 € RABATT ABGEZOGEN 703 € Details 8 € Details 10 € Produktinformationsblatt 59,95 € 59,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 79,45 € ANGEWENDET -200 € In der MeinMagenta App einlösen 240 €"
+      "tarif_eur": 84.95,
+      "monat_gesamt_eur": 101.95,
+      "kasten": "17 € mtl. x 36 +1 € Anzahlung 84,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 101,95 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -148,14 +148,14 @@
       "speicher_gb": 128,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": 1,
+      "heute_eur": 1.0,
       "anschluss_eur": 39.95,
       "rate_eur": 22.5,
       "raten": 36,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 72.45,
-      "kasten": "22,50 € mtl. x 36 +1 € Anzahlung\n49,95 €\n49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 72,45 €"
+      "kasten": "22,50 € mtl. x 36 +1 € Anzahlung 49,95 € 49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 72,45 €"
      },
      "nicht_belegt": [
       "kasten"
@@ -172,7 +172,7 @@
      "werte": {
       "geraet": null,
       "speicher_gb": 128,
-      "tarif": "90 GB",
+      "tarif": null,
       "laufzeit_monate": null,
       "heute_eur": 138.95,
       "anschluss_eur": 39.95,
@@ -196,7 +196,7 @@
      "werte": {
       "geraet": null,
       "speicher_gb": 128,
-      "tarif": null,
+      "tarif": "60 GB",
       "laufzeit_monate": null,
       "heute_eur": 138.95,
       "anschluss_eur": 39.95,
@@ -205,7 +205,7 @@
       "schlussrate_eur": null,
       "tarif_eur": 29.95,
       "monat_gesamt_eur": 52.45,
-      "kasten": "22,50 € mtl. x 36 +99 € Anzahlung\n29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 138,95 €\n138,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 52,45 €"
+      "kasten": "22,50 € mtl. x 36 +99 € Anzahlung\nAUSGEWÄHLTER TARIF 60 GB\nProduktinformationsblatt 29,95 €\n29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 138,95 €\n138,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 52,45 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -224,15 +224,17 @@
       "laufzeit_monate": null,
       "heute_eur": 1,
       "anschluss_eur": 39.95,
-      "rate_eur": 29.5,
+      "rate_eur": 25.5,
       "raten": 24,
       "schlussrate_eur": null,
-      "tarif_eur": 59.95,
-      "monat_gesamt_eur": 89.45,
-      "kasten": "29,50 € mtl. x 24 +1 € Anzahlung 59,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 89,45 €"
+      "tarif_eur": 84.95,
+      "monat_gesamt_eur": 110.45,
+      "kasten": "25,50 € mtl. x 24 +1 € Anzahlung 84,95 € 84,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 110,45 €"
      },
-     "nicht_belegt": [],
-     "belegt": true,
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
      "geklickt": true,
      "bild": "634ee40881.png",
      "gewaehlt": [
@@ -245,15 +247,15 @@
       "geraet": null,
       "speicher_gb": 128,
       "tarif": null,
-      "laufzeit_monate": 24,
+      "laufzeit_monate": null,
       "heute_eur": 1,
       "anschluss_eur": 39.95,
       "rate_eur": 34,
       "raten": 24,
       "schlussrate_eur": null,
-      "tarif_eur": 49.95,
+      "tarif_eur": null,
       "monat_gesamt_eur": 83.95,
-      "kasten": "34 € mtl. x 24 +1 € Anzahlung 49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 83,95 €"
+      "kasten": "34 € mtl. x 24 +1 € Anzahlung\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 83,95 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -301,12 +303,10 @@
       "schlussrate_eur": null,
       "tarif_eur": 29.95,
       "monat_gesamt_eur": 63.95,
-      "kasten": "34 € mtl. x 24 +99 € Anzahlung 29,95 € 29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 138,95 € 138,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 63,95 €"
+      "kasten": "34 € mtl. x 24 +99 € Anzahlung\nAUSGEWÄHLTER TARIF 60 GB\nProduktinformationsblatt 29,95 €\n29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 138,95 €\n138,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 63,95 €"
      },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
+     "nicht_belegt": [],
+     "belegt": true,
      "geklickt": true,
      "bild": "7ac78ed681.png",
      "gewaehlt": [
@@ -346,7 +346,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Speichergröße 128 GB\n128 GB\ninkl. MwSt. 969 €\nEINMALIGE ZAHLUNG 969 €"
+      "kasten": "128 GB\ninkl. MwSt. 969 €\nEINMALIGE ZAHLUNG 969 €"
      },
      "nicht_belegt": [
       "kasten"
@@ -372,7 +372,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Speichergröße 128 GB\n128 GB\ninkl. MwSt. 969 €\nEINMALIGE ZAHLUNG 969 €"
+      "kasten": "128 GB\ninkl. MwSt. 969 €\nEINMALIGE ZAHLUNG 969 €"
      },
      "nicht_belegt": [
       "kasten"
@@ -398,7 +398,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Speichergröße 128 GB\n128 GB\ninkl. MwSt. 969 €\nEINMALIGE ZAHLUNG 969 €"
+      "kasten": "128 GB\ninkl. MwSt. 969 €\nEINMALIGE ZAHLUNG 969 €"
      },
      "nicht_belegt": [
       "kasten"
@@ -424,7 +424,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Speichergröße 128 GB\n128 GB\ninkl. MwSt. 969 €\nEINMALIGE ZAHLUNG 969 €"
+      "kasten": "128 GB\ninkl. MwSt. 969 €\nEINMALIGE ZAHLUNG 969 €"
      },
      "nicht_belegt": [
       "kasten"
@@ -445,15 +445,15 @@
       "laufzeit_monate": null,
       "heute_eur": 1,
       "anschluss_eur": 39.95,
-      "rate_eur": 21,
+      "rate_eur": 18.5,
       "raten": 36,
       "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": 80.95,
-      "kasten": "21 € mtl. x 36 +1 € Anzahlung 757 € Details 8 € Details 10 € Produktinformationsblatt 59,95 € 59,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 80,95 €"
+      "tarif_eur": 84.95,
+      "monat_gesamt_eur": 103.45,
+      "kasten": "EINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 103,45 €"
      },
      "nicht_belegt": [
-      "kasten"
+      "tarif_eur"
      ],
      "belegt": false,
      "geklickt": true,
@@ -476,12 +476,10 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 73.95,
-      "kasten": "24 € mtl. x 36 +1 € Anzahlung 49,95 € 49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 73,95 € ANGEWENDET -100 € In der MeinMagenta App einlösen 240 €"
+      "kasten": "Speichergröße 128 GB\nFlexibel bezahlen mit 0 % Zinsen: Anzahlung und bis zu 36 monatliche Raten 969 €\nEinmalpreis 24 € mtl. x 36\n24 € mtl. x 36 +1 € Anzahlung\n+1 € Anzahlung 36 € mtl. x 24\n36 € mtl. x 24 +1 € Anzahlung\ninkl. MwSt. 240 € Cashback in der MeinMagenta App einlösen\n240 € Cashback in der MeinMagenta App einlösen -100 € RABATT ABGEZOGEN\n-100 € RABATT ABGEZOGEN 865 €\nDetails 8 €\nDetails 10 €\nProduktinformationsblatt 49,95 €\n49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 73,95 €\nANGEWENDET -100 €\nIn der MeinMagenta App einlösen 240 €"
      },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
+     "nicht_belegt": [],
+     "belegt": true,
      "geklickt": true,
      "bild": "47642b7fa4.png",
      "gewaehlt": [
@@ -495,14 +493,14 @@
       "speicher_gb": 128,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": 138.95,
+      "heute_eur": 99,
       "anschluss_eur": 39.95,
-      "rate_eur": 24.0,
+      "rate_eur": 24,
       "raten": 36,
       "schlussrate_eur": null,
       "tarif_eur": 39.95,
       "monat_gesamt_eur": 63.95,
-      "kasten": "24 € mtl. x 36 +99 € Anzahlung AUSGEWÄHLTER TARIF 90 GB Produktinformationsblatt 39,95 € 39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 138,95 € 138,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 63,95 €"
+      "kasten": "Speichergröße 128 GB\nFlexibel bezahlen mit 0 % Zinsen: Anzahlung und bis zu 36 monatliche Raten 969 €\nEinmalpreis 24 € mtl. x 36\n24 € mtl. x 36 +99 € Anzahlung\n+99 € Anzahlung 36 € mtl. x 24\n36 € mtl. x 24 +99 € Anzahlung\ninkl. MwSt. 240 € Cashback in der MeinMagenta App einlösen\n240 € Cashback in der MeinMagenta App einlösen 963 €\nDetails 8 €\nDetails 10 €\nAUSGEWÄHLTER TARIF 90 GB\nProduktinformationsblatt 39,95 €\n39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 138,95 €\n138,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 63,95 €\nIn der MeinMagenta App einlösen 240 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -526,7 +524,7 @@
       "schlussrate_eur": null,
       "tarif_eur": 29.95,
       "monat_gesamt_eur": 53.95,
-      "kasten": "24 € mtl. x 36 +99 € Anzahlung\n29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 138,95 €\n138,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 53,95 €"
+      "kasten": "24 € mtl. x 36 +99 € Anzahlung 29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 138,95 € 138,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 53,95 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -542,15 +540,15 @@
       "geraet": null,
       "speicher_gb": 128,
       "tarif": null,
-      "laufzeit_monate": 24,
-      "heute_eur": 40.95,
+      "laufzeit_monate": null,
+      "heute_eur": 1,
       "anschluss_eur": 39.95,
-      "rate_eur": 32,
+      "rate_eur": 27.5,
       "raten": 24,
       "schlussrate_eur": null,
-      "tarif_eur": 59.95,
-      "monat_gesamt_eur": 91.95,
-      "kasten": "32 € mtl. x 24 +1 € Anzahlung 59,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 91,95 €"
+      "tarif_eur": 84.95,
+      "monat_gesamt_eur": 112.45,
+      "kasten": "27,50 € mtl. x 24 +1 € Anzahlung\nProduktinformationsblatt 84,95 €\n84,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 112,45 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -574,10 +572,12 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 85.95,
-      "kasten": "36 € mtl. x 24 +1 € Anzahlung 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 85,95 €"
+      "kasten": "Speichergröße 128 GB\n36 € mtl. x 24 +1 € Anzahlung\n865 €\n49,95 €\n49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 85,95 €"
      },
-     "nicht_belegt": [],
-     "belegt": true,
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
      "geklickt": true,
      "bild": "1ac3224704.png",
      "gewaehlt": [
@@ -589,16 +589,16 @@
      "werte": {
       "geraet": null,
       "speicher_gb": 128,
-      "tarif": null,
+      "tarif": "90 GB",
       "laufzeit_monate": null,
       "heute_eur": 138.95,
       "anschluss_eur": 39.95,
-      "rate_eur": 36.0,
+      "rate_eur": 36,
       "raten": 24,
       "schlussrate_eur": null,
       "tarif_eur": 39.95,
       "monat_gesamt_eur": 75.95,
-      "kasten": "EINMALIGE ZAHLUNG 138,95 €\n138,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 75,95 €"
+      "kasten": "36 € mtl. x 24 +99 € Anzahlung AUSGEWÄHLTER TARIF 90 GB Produktinformationsblatt 39,95 € 39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 138,95 € 138,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 75,95 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -622,7 +622,7 @@
       "schlussrate_eur": null,
       "tarif_eur": 29.95,
       "monat_gesamt_eur": 65.95,
-      "kasten": "36 € mtl. x 24 +99 € Anzahlung 29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 138,95 € 138,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 65,95 €"
+      "kasten": "36 € mtl. x 24 +99 € Anzahlung AUSGEWÄHLTER TARIF 60 GB Produktinformationsblatt 29,95 € 29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 138,95 € 138,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 65,95 €"
      },
      "nicht_belegt": [],
      "belegt": true,

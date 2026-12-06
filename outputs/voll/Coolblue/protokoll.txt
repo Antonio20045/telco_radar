@@ -1,152 +1,399 @@
 === Coolblue: https://www.coolblue.de/handys
-LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
-LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (269s budget left)
-Schritt 1: https://www.coolblue.de/handys: 13 Links, 0 Geräteseiten
-  kaum Links, weiter zur Hauptseite: https://www.coolblue.de/
-Schritt 1: https://www.coolblue.de/: 458 Links, 0 Geräteseiten
-LLM call failed (attempt 1, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
-LLM call failed (attempt 2, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (268s budget left)
-LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (266s budget left)
-LLM call failed (attempt 4, busy after 0.3s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (263s budget left)
-LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (243s budget left)
-LLM call failed (attempt 6, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (238s budget left)
-  weiter zur Übersicht: https://www.coolblue.de/handys/smartphones
-LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
-LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
-LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
-LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (278s budget left)
-Schritt 1: https://www.coolblue.de/handys/smartphones: 170 Links, 13 Geräteseiten
-LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
-LLM call failed (attempt 2, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
-LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
-LLM call failed (attempt 4, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (278s budget left)
-LLM call failed (attempt 5, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (273s budget left)
-LLM call failed (attempt 6, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (253s budget left)
-LLM call failed (attempt 7, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (230s budget left)
-LLM call failed (attempt 8, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (222s budget left)
-LLM call failed (attempt 9, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (211s budget left)
-Gerät: https://www.coolblue.de/produkt/934542/refurbished-iphone-14-128gb-schwarz-wie-neu.html
-  Wahl: speicher 2
 LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
-LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (269s budget left)
-LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (266s budget left)
-  0: geklickt=True belegt=True {'geraet': 'Refurbished iPhone 14 128GB Schwarz (Wie neu)', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 429, 'anschluss_eur': None, 'rate_eur': 37.24, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': '€ 24,99 € 429,-\nim Wert von € 94,99\nOder € 37,24\nGesamtbetrag € 446,94'}
-    Wahl nicht übernommen: „256 GB“
-  1: geklickt=False belegt=False {}
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
+Schritt 1: https://www.coolblue.de/handys: 100 Links, 4 Geräteseiten
+  weiter zur Übersicht: https://www.coolblue.de/handys/smartphones
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+Schritt 1: https://www.coolblue.de/handys/smartphones: 171 Links, 12 Geräteseiten
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (269s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (267s budget left)
+LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (264s budget left)
+LLM call failed (attempt 5, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (259s budget left)
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (284s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (282s budget left)
+LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (279s budget left)
+LLM call failed (attempt 5, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (274s budget left)
+LLM call failed (attempt 6, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (254s budget left)
+LLM call failed (attempt 7, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (246s budget left)
+LLM call failed (attempt 8, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (238s budget left)
+LLM call failed (attempt 9, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (228s budget left)
+LLM call failed (attempt 10, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (203s budget left)
 Gerät: https://www.coolblue.de/produkt/945079/refurbished-iphone-15-pro-256gb-titan-schwarz-sehr-gut.html
-LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
   Wahl: speicher 2
     Wahl nicht übernommen: „128 GB“
   0: geklickt=False belegt=False {}
-  1: geklickt=True belegt=False {'geraet': 'Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut)', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 749, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut) Main Image Farbe: Schwarz 256 GB Sehr gut 128 GB 256 GB Ladegerät 20 W Weiß € 24,99 € 24,99 € 749,- im Wert von € 94,99 Oder € 65,03 Gesamtbetrag € 780,32 Aktuelles Produkt Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut) Lade dein Smartphone ohne Kabelsalat auf. € 59,- € 59,- € 56,64 Schließe mit einem Kabeladapter andere Geräte an dein iPhone an. € 15,99 € 15,99 € 15,51 Gesamtpreis € 823,99 € 823,99 € 821,15 Speicherkapazität 256 GB 2 Jahre Schutzpaket mit Diebstahlversicherung € 349,- 3 Jahre Schutzpaket mit Diebstahlversicherung € 524,- Herstellercode 15 Pro-256GBBlack-B Interner Arbeitsspeicher (RAM) 8 GB Ja, ich will Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut) 1 Bewertung € 749,-'}
+  1: geklickt=True belegt=True {'geraet': 'Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut)', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 749.0, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Refurb iPhone 15 Pro 256GB Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut)\nSpeicherkapazität 128 GB\n128 GB 256 GB\nLadegerät 20 W Weiß € 24,99\n€ 24,99 € 749,-\nim Wert von € 94,99\nOder € 65,03\nGesamtbetrag € 780,32\nAktuelles Produkt Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut)\nLade dein Smartphone ohne Kabelsalat auf. € 59,-\n€ 59,- € 56,64\nSchließe mit einem Kabeladapter andere Geräte an dein iPhone an. € 15,99\n€ 15,99 € 15,51\nGesamtpreis € 823,99\n€ 823,99 € 821,15'}
 Gerät: https://www.coolblue.de/produkt/955458/refurbished-iphone-15-pro-max-256gb-titan-schwarz-wie-neu.html
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (267s budget left)
   Wahl: speicher 2
-  0: geklickt=True belegt=True {'geraet': 'Refurbished iPhone 15 Pro Max 256GB Titan Schwarz (Wie neu)', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 699, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP€ 849,- € 699,- im Wert von € 94,99 Oder € 60,69 Gesamtbetrag € 728,23 Aktuelles Produkt Refurbished iPhone 15 Pro Max 256GB Titan Schwarz (Wie neu) Lade dein Smartphone ohne Kabelsalat auf. € 59,- € 59,- € 56,64 Schließe mit einem Kabeladapter andere Geräte an dein iPhone an. € 15,99 € 15,99 € 15,51 Gesamtpreis € 773,99 € 773,99 € 771,15'}
+LLM call failed (attempt 1, busy after 13.4s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 1s (287s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (286s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (268s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (250s budget left)
+LLM call failed (attempt 5, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (245s budget left)
+LLM call failed (attempt 6, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (240s budget left)
+LLM call failed (attempt 7, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (232s budget left)
+LLM call failed (attempt 8, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (224s budget left)
+LLM call failed (attempt 9, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (214s budget left)
+LLM call failed (attempt 10, busy after 0.1s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 10s (204s budget left)
+LLM call failed (attempt 11, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (194s budget left)
+LLM call failed (attempt 12, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (184s budget left)
+LLM call failed (attempt 13, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (159s budget left)
+LLM call failed (attempt 14, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (149s budget left)
+LLM call failed (attempt 15, busy after 0.1s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 10s (139s budget left)
+LLM call failed (attempt 16, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (129s budget left)
+LLM call failed (attempt 17, busy after 0.1s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 10s (119s budget left)
+LLM call failed (attempt 18, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (109s budget left)
+LLM call failed (attempt 19, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (99s budget left)
+LLM call failed (attempt 20, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (89s budget left)
+LLM call failed (attempt 21, busy after 0.2s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 10s (79s budget left)
+LLM call failed (attempt 22, busy after 0.1s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 10s (68s budget left)
+LLM call failed (attempt 23, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (43s budget left)
+LLM call failed (attempt 24, busy after 0.1s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 10s (33s budget left)
+LLM call failed (attempt 25, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (23s budget left)
+LLM call failed (attempt 26, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (13s budget left)
+Model nvidia:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 27 attempts / 300s budget: retryable status 429: {"status":429,"title":"Too Many Requests"})
+Falling back to nvidia2:mistralai/mistral-large-4-1t-a52b
+Model nvidia2:mistralai/mistral-large-4-1t-a52b is not usable on this account - skipping it for the rest of this run
+Falling back to groq:openai/gpt-oss-120b
+Model groq:openai/gpt-oss-120b is not usable on this account - skipping it for the rest of this run
+Falling back to groq:qwen/qwen3.8-27b
+Model groq:qwen/qwen3.8-27b is not usable on this account - skipping it for the rest of this run
+Falling back to mistral:mistral-small-latest
+Model mistral:mistral-small-latest is not usable on this account - skipping it for the rest of this run
+Falling back to cloudflare:@cf/zai-org/glm-4.7-flash
+Model cloudflare:@cf/zai-org/glm-4.7-flash is not usable on this account - skipping it for the rest of this run
+Falling back to cloudflare:@cf/google/gemma-4-26b-a4b-it
+Model cloudflare:@cf/google/gemma-4-26b-a4b-it is not usable on this account - skipping it for the rest of this run
+Falling back to groq:openai/gpt-oss-20b
+Model groq:openai/gpt-oss-20b is not usable on this account - skipping it for the rest of this run
+Falling back to ovh:gpt-oss-120b
+LLM call failed (attempt 1, busy after 0.5s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"fe78675a07d0c9576a733b275c3b7b73"
+} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"5f0c9e06b30e2e1d9c212c5429ebac61"
+} - retrying in 2s (298s budget left)
+LLM call failed (attempt 3, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"1191292c5f6be213977bbb5f3f6f737b"
+} - retrying in 3s (296s budget left)
+LLM call failed (attempt 4, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"43d2a9448fe4bd733f8aee586e11576e"
+} - retrying in 5s (293s budget left)
+LLM call failed (attempt 5, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"db76d46c13cde81b8b2c3b79c594f96e"
+} - retrying in 5s (287s budget left)
+LLM call failed (attempt 6, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"d0885d71193cc22d6cf6022abf003465"
+} - retrying in 8s (282s budget left)
+LLM call failed (attempt 7, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"e13980192533654533b03d139b897b19"
+} - retrying in 8s (274s budget left)
+LLM call failed (attempt 8, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"bacfd3508cca4541b65882613dae8537"
+} - retrying in 10s (265s budget left)
+LLM call failed (attempt 9, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"8b7bca053ea7c1678735cb043e5de862"
+} - retrying in 10s (255s budget left)
+LLM call failed (attempt 10, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"785824309fbf2342ef76e1720da4a03c"
+} - retrying in 10s (245s budget left)
+LLM call failed (attempt 11, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"52da3e5db2cbe41676c65f1160df5522"
+} - retrying in 10s (234s budget left)
+LLM call failed (attempt 12, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"be74635f25de761ae154c357b31f5d34"
+} - retrying in 10s (224s budget left)
+LLM call failed (attempt 13, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"f5b5c4460ca9dc622b8b6a0d37aa3b00"
+} - retrying in 10s (214s budget left)
+LLM call failed (attempt 14, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"be48420a27d3b45419cbfb4bfc85ac35"
+} - retrying in 10s (204s budget left)
+LLM call failed (attempt 15, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"b05e91226911fe3f72cb753724506d37"
+} - retrying in 10s (193s budget left)
+LLM call failed (attempt 16, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"8b6b6c327e32935c4d914460faf3b279"
+} - retrying in 10s (183s budget left)
+LLM call failed (attempt 17, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"7e31ff653cf3601946012e06c26e4067"
+} - retrying in 10s (173s budget left)
+LLM call failed (attempt 18, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"bc81cc6441d83b567f19e0113918f44d"
+} - retrying in 10s (162s budget left)
+LLM call failed (attempt 19, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"77e772160c686c4aeb6f7648da7fc85a"
+} - retrying in 10s (152s budget left)
+LLM call failed (attempt 20, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"ab6efd76c207aa3f9b98bb1c2365fc08"
+} - retrying in 10s (142s budget left)
+LLM call failed (attempt 21, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"e163286f8710fb76a983935a801f8e5a"
+} - retrying in 10s (131s budget left)
+LLM call failed (attempt 22, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"a538f41ba0d32a13acd2146d97c32649"
+} - retrying in 10s (121s budget left)
+LLM call failed (attempt 23, busy after 0.5s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"627fc43cdb49976a8fab6e67bd571f4e"
+} - retrying in 10s (111s budget left)
+LLM call failed (attempt 24, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"366dbf29f0934677cc25f672c2bb2d66"
+} - retrying in 10s (100s budget left)
+LLM call failed (attempt 25, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"6a82dd2f5276dc311c5f365d057b9071"
+} - retrying in 10s (90s budget left)
+LLM call failed (attempt 26, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"e83a774ecd15b12e5806ba489ac17637"
+} - retrying in 10s (80s budget left)
+LLM call failed (attempt 27, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"6620693f218d7578290ce535cf9a3a4e"
+} - retrying in 10s (70s budget left)
+LLM call failed (attempt 28, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"d601046dae529334a93d100a1e727508"
+} - retrying in 10s (59s budget left)
+LLM call failed (attempt 29, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"3ca2e94c889efc486a709a79736f895a"
+} - retrying in 10s (49s budget left)
+LLM call failed (attempt 30, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"03e6ac13064eb95f5c88e043278b637c"
+} - retrying in 10s (39s budget left)
+LLM call failed (attempt 31, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"9844bc3908bc544996bd963f7ca15a77"
+} - retrying in 10s (28s budget left)
+LLM call failed (attempt 32, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"ef147f5a085b5845b7e31c3cd7e4c270"
+} - retrying in 10s (18s budget left)
+Model ovh:gpt-oss-120b did not answer (LLM call failed after 33 attempts / 300s budget: retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"1e8d175a2481cb255044b16ba99cf87b)
+Falling back to ovh:qwen3.5-397b-a17b
+LLM call failed (attempt 1, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"c1728b6a11b1d9433738c3720c5ab961"
+} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"9ef2416472896501ac56ae2cb83ef927"
+} - retrying in 2s (298s budget left)
+LLM call failed (attempt 3, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"dee5681c1873fd3cf39c7764144d2919"
+} - retrying in 3s (296s budget left)
+LLM call failed (attempt 4, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"0bc332352f94e244fd0c110fd89d9b51"
+} - retrying in 5s (293s budget left)
+LLM call failed (attempt 5, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"411ed74cfbbd3207fe09d9400a5c033b"
+} - retrying in 5s (287s budget left)
+LLM call failed (attempt 6, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"2023db70cfb27760b429ca2114960b11"
+} - retrying in 8s (282s budget left)
+LLM call failed (attempt 7, busy after 0.5s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"30229f683382234a949b7a1ebb89993b"
+} - retrying in 8s (274s budget left)
+LLM call failed (attempt 8, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"dea0cb7872e1ed1a4b706b21c3974965"
+} - retrying in 10s (265s budget left)
+LLM call failed (attempt 9, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"be4fb323bf75de049b28273a3b7e890b"
+} - retrying in 10s (255s budget left)
+LLM call failed (attempt 10, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"1b190022f97ab212cbf9c23da4cd480f"
+} - retrying in 10s (245s budget left)
+LLM call failed (attempt 11, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"dee9b90455c2e86de75bbc1dc6e91772"
+} - retrying in 10s (235s budget left)
+LLM call failed (attempt 12, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"5e5f0979e162f80e62e7ad13e253086e"
+} - retrying in 10s (224s budget left)
+LLM call failed (attempt 13, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"2bbc8974ae163b02b5e08949f6a0fd34"
+} - retrying in 10s (214s budget left)
+LLM call failed (attempt 14, busy after 0.5s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"797cfa1020dd2d286361111d51796128"
+} - retrying in 10s (204s budget left)
+LLM call failed (attempt 15, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"f828c824bf7ffc5c616b384dc8b8e025"
+} - retrying in 10s (193s budget left)
+LLM call failed (attempt 16, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"1a79c24c6f9f654154aaf05ae329521e"
+} - retrying in 10s (183s budget left)
+LLM call failed (attempt 17, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"89d53f0040745441e8e96a489baef315"
+} - retrying in 10s (173s budget left)
+LLM call failed (attempt 18, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"d9b94e1098924865832f984aaf50c15e"
+} - retrying in 10s (162s budget left)
+LLM call failed (attempt 19, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"77ed633ed70da4293771a547d0ca8926"
+} - retrying in 10s (152s budget left)
+LLM call failed (attempt 20, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"d5e5c73c44f1f3587365172c58a71d4f"
+} - retrying in 10s (142s budget left)
+LLM call failed (attempt 21, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"7a104b3a873cd22108ff715b38e19618"
+} - retrying in 10s (131s budget left)
+LLM call failed (attempt 22, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"e5a37c76cfc85f32656f702d1daf467d"
+} - retrying in 10s (121s budget left)
+LLM call failed (attempt 23, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"1241cb2b237f22618fed203aa7aa4656"
+} - retrying in 10s (111s budget left)
+LLM call failed (attempt 24, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"edb107419779381793eaee177dbd9b78"
+} - retrying in 10s (101s budget left)
+LLM call failed (attempt 25, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"9d67110b4ed53d2d6741d34d905ad163"
+} - retrying in 10s (90s budget left)
+LLM call failed (attempt 26, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"a17a86499cf9e37d59e4c377383f4f39"
+} - retrying in 10s (80s budget left)
+LLM call failed (attempt 27, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"2fe7fc6e23934d64b90e86644531495a"
+} - retrying in 10s (70s budget left)
+LLM call failed (attempt 28, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"dd7ed10300b9dd2d350d2f02e189b56d"
+} - retrying in 10s (59s budget left)
+LLM call failed (attempt 29, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"4f146f4960c1600b7d77da0b94503149"
+} - retrying in 10s (49s budget left)
+LLM call failed (attempt 30, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"acea083dd640af008f5c1978ca2f767d"
+} - retrying in 10s (39s budget left)
+LLM call failed (attempt 31, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"728af50f845f54206d2b766aa0880642"
+} - retrying in 10s (28s budget left)
+LLM call failed (attempt 32, busy after 0.5s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"812fb210002ecb71aa996f129282945e"
+} - retrying in 10s (18s budget left)
+Model ovh:qwen3.5-397b-a17b did not answer (LLM call failed after 33 attempts / 300s budget: retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"c1a51d6b39aac933dd38b77b811be248)
+  KI besetzt (RuntimeError), warte 90 s
+  0: geklickt=True belegt=True {'geraet': 'Refurbished iPhone 15 Pro Max 256GB Titan Schwarz (Wie neu)', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP€ 849,- € 699,- im Wert von € 94,99 Oder € 60,69 Gesamtbetrag € 728,23'}
     Wahl nicht übernommen: „512 GB“
   1: geklickt=False belegt=False {}
 Gerät: https://www.coolblue.de/produkt/960969/samsung-galaxy-a56-128gb-schwarz-5g-enterprise-edition.html
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (269s budget left)
   Wahl: 
-  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy A56 128GB Schwarz 5G Enterprise Edition', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 333.99, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP € 489,-\n€ 489,- € 333,99\nim Wert von € 94,99\nOder € 29,-\nGesamtbetrag € 347,95'}
+LLM call failed (attempt 1, busy after 15.0s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (269s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (267s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy A56 128GB Schwarz 5G Enterprise Edition', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP € 489,- € 489,- € 333,99 im Wert von € 94,99 Oder € 29,- Gesamtbetrag € 347,95'}
 Gerät: https://www.coolblue.de/produkt/968961/apple-iphone-17-256gb-schwarz.html
-LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (284s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (282s budget left)
+LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (279s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (259s budget left)
+LLM call failed (attempt 6, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (254s budget left)
   Wahl: speicher 2
-LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
-  0: geklickt=True belegt=True {'geraet': 'Apple iPhone 17 256GB Schwarz', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1009.0, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Apple iPhone 17 iPhone 17 256GB Schwarz\niPhone 17 als Zweite Chance Apple iPhone 17 256GB Schwarz\nApple Business Bis zu 535 € Eintauschrabatt\niPhone-Speicherkapazität 256 GB\n256 GB 512 GB\nLadegerät 20 W Weiß € 24,99\n€ 24,99 UVP€ 1.099,-\nUVP€ 1.099,- € 1.009,-\nOder € 87,60\nGesamtbetrag € 1.051,19'}
+  0: geklickt=True belegt=True {'geraet': 'Apple iPhone 17 256GB Schwarz', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1009, 'anschluss_eur': None, 'rate_eur': 87.6, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP€ 1.099,- € 1.009,- Oder € 87,60 Gesamtbetrag € 1.051,19'}
     Wahl nicht übernommen: „512 GB“
   1: geklickt=False belegt=False {}
 Gerät: https://www.coolblue.de/produkt/975453/samsung-galaxy-s26-256gb-schwarz-5g.html
 LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
   Wahl: speicher 2
-  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy S26 256GB Schwarz 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 689, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP€ 1.099,- € 689,- Oder € 59,82 Gesamtbetrag € 717,81'}
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy S26 256GB Schwarz 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 689, 'anschluss_eur': None, 'rate_eur': 59.82, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP€ 1.099,- € 689,-\nim Wert von € 94,99\nOder € 59,82\nGesamtbetrag € 717,81'}
     Wahl nicht übernommen: „512 GB“
   1: geklickt=False belegt=False {}
 Gerät: https://www.coolblue.de/produkt/975479/samsung-galaxy-s26-ultra-512gb-hellblau-5g.html
-LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
-LLM call failed (attempt 2, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (269s budget left)
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (282s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (264s budget left)
+LLM call failed (attempt 5, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (259s budget left)
   Wahl: speicher 2
     Wahl nicht übernommen: „256 GB“
   0: geklickt=False belegt=False {}
-  1: geklickt=True belegt=True {'geraet': 'Samsung Galaxy S26 Ultra', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1182, 'anschluss_eur': None, 'rate_eur': 102.62, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP € 1.749,-\n€ 1.749,- € 1.182,-\nim Wert von € 94,99\nOder € 102,62\nGesamtbetrag € 1.231,42'}
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+  1: geklickt=True belegt=True {'geraet': 'Samsung Galaxy S26 Ultra 512GB Hellblau 5G', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1182, 'anschluss_eur': None, 'rate_eur': 102.62, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP € 1.749,-\n€ 1.749,- € 1.182,-\nim Wert von € 94,99\nOder € 102,62\nGesamtbetrag € 1.231,42'}
 Gerät: https://www.coolblue.de/produkt/976543/samsung-galaxy-a57-256gb-dunkelblau-5g.html
-LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
-LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
-LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (282s budget left)
-LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (279s budget left)
-LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (258s budget left)
-LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (253s budget left)
-LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (245s budget left)
   Wahl: 
-  0: geklickt=True belegt=False {'geraet': 'Samsung Galaxy A57 256GB Dunkelblau 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': ''}
-Gerät: https://www.coolblue.de/produkt/978880/refurbished-iphone-16-pro-max-256gb-titan-schwarz-wie-neu.html
-LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
-  Wahl: 
-LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
-LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
-  0: geklickt=True belegt=False {'geraet': 'Refurbished iPhone 16 Pro Max 256GB Titan Schwarz (Wie neu)', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': 76.31, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP€ 1.199,-\nUVP€ 1.199,- € 879,-\nim Wert von € 94,99\nOder € 76,31\nGesamtbetrag € 915,75\nAktuelles Produkt Refurbished iPhone 16 Pro Max 256GB Titan Schwarz (Wie neu)'}
-Gerät: https://www.coolblue.de/produkt/978896/refurbished-iphone-16-128gb-schwarz-sehr-gut.html
-LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
-LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (284s budget left)
-LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (282s budget left)
-  Wahl: speicher 2
-LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
-LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (269s budget left)
-LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (266s budget left)
-  0: geklickt=True belegt=False {'geraet': 'Refurbished iPhone 16 128GB Schwarz (Sehr gut)', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 599, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Refurbished iPhone 16 128GB Schwarz (Sehr gut) Main Image Farbe: Schwarz 128 GB Sehr gut Produkt ohne Mehrwertsteuer (keine MwSt.) UVP€ 669,- € 599,-'}
-    Wahl nicht übernommen: „256 GB“
-  1: geklickt=False belegt=False {}
-Gerät: https://www.coolblue.de/produkt/984425/samsung-galaxy-s26-fe-256gb-gruen-5g.html
-  Wahl: speicher 2
-    Wahl nicht übernommen: „128 GB“
-  0: geklickt=False belegt=False {}
-LLM call failed (attempt 1, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
-  1: geklickt=True belegt=True {'geraet': 'Samsung Galaxy S26 FE 256GB Grün 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 619.0, 'anschluss_eur': None, 'rate_eur': 53.74, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP€ 899,- € 619,- Oder € 53,74 Gesamtbetrag € 644,88'}
-Gerät: https://www.coolblue.de/produkt/986122/apple-iphone-18-pro-256gb-schwarz.html
-LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
-LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
-LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (269s budget left)
-  Wahl: speicher 4
-    Wahl nicht übernommen: „1 TB“
-  0: geklickt=False belegt=False {}
-    Wahl nicht übernommen: „2 TB“
-  1: geklickt=False belegt=False {}
-  2: geklickt=True belegt=True {'geraet': 'Apple iPhone 18 Pro 256GB Schwarz', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1421, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP € 1.449,-\n€ 1.449,- € 1.421,-\nOder € 123,37\nGesamtbetrag € 1.480,41'}
-    Wahl nicht übernommen: „512 GB“
-  3: geklickt=False belegt=False {}
-Gerät: https://www.coolblue.de/produkt/986148/apple-iphone-18-pro-max-256gb-bordeauxrot.html
-  Wahl: speicher 4
-    Wahl nicht übernommen: „1 TB“
-  0: geklickt=False belegt=False {}
-    Wahl nicht übernommen: „2 TB“
-  1: geklickt=False belegt=False {}
-LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
-LLM call failed (attempt 2, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
-  2: geklickt=True belegt=False {'geraet': 'Apple iPhone 18 Pro Max 256GB Bordeauxrot', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1549, 'anschluss_eur': None, 'rate_eur': 134.48, 'raten': 12, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP€ 1.599,-\nUVP€ 1.599,- € 1.549,-\nOder € 134,48\nGesamtbetrag € 1.613,76'}
-    Wahl nicht übernommen: „512 GB“
-  3: geklickt=False belegt=False {}
-
-# Gerätepreise, eine Methode
-
-Modell nvidia:moonshotai/kimi-k3.1-pro; 34 KI-Aufrufe, Eingabe ca. 63369 Token, größter 4291, längster 136 s; Dauer 32.2 min
-
-| Gerät | Achsen | Soll | geklickt | belegt |
-|---|---|---|---|---|
-| https://www.coolblue.de/produkt/934542/refurbished-iphone-14-128gb-schwarz-wie-neu.html | {'speicher': ['128 GB', '256 GB']} | 2 | 1/2 | 1 |
-| https://www.coolblue.de/produkt/945079/refurbished-iphone-15-pro-256gb-titan-schwarz-sehr-gut.html | {'speicher': ['128 GB', '256 GB']} | 2 | 1/2 | 0 |
-| https://www.coolblue.de/produkt/955458/refurbished-iphone-15-pro-max-256gb-titan-schwarz-wie-neu.html | {'speicher': ['256 GB', '512 GB']} | 2 | 1/2 | 1 |
-| https://www.coolblue.de/produkt/960969/samsung-galaxy-a56-128gb-schwarz-5g-enterprise-edition.html | {} | 1 | 1/1 | 1 |
-| https://www.coolblue.de/produkt/968961/apple-iphone-17-256gb-schwarz.html | {'speicher': ['256 GB', '512 GB']} | 2 | 1/2 | 1 |
-| https://www.coolblue.de/produkt/975453/samsung-galaxy-s26-256gb-schwarz-5g.html | {'speicher': ['256 GB', '512 GB']} | 2 | 1/2 | 1 |
-| https://www.coolblue.de/produkt/975479/samsung-galaxy-s26-ultra-512gb-hellblau-5g.html | {'speicher': ['256 GB', '512 GB']} | 2 | 1/2 | 1 |
-| https://www.coolblue.de/produkt/976543/samsung-galaxy-a57-256gb-dunkelblau-5g.html | {} | 1 | 1/1 | 0 |
-| https://www.coolblue.de/produkt/978880/refurbished-iphone-16-pro-max-256gb-titan-schwarz-wie-neu.html | {} | 1 | 1/1 | 0 |
-| https://www.coolblue.de/produkt/978896/refurbished-iphone-16-128gb-schwarz-sehr-gut.html | {'speicher': ['128 GB', '256 GB']} | 2 | 1/2 | 0 |
-| https://www.coolblue.de/produkt/984425/samsung-galaxy-s26-fe-256gb-gruen-5g.html | {'speicher': ['128 GB', '256 GB']} | 2 | 1/2 | 1 |
-| https://www.coolblue.de/produkt/986122/apple-iphone-18-pro-256gb-schwarz.html | {'speicher': ['1 TB', '2 TB', '256 GB', '512 GB']} | 4 | 1/4 | 1 |
-| https://www.coolblue.de/produkt/986148/apple-iphone-18-pro-max-256gb-bordeauxrot.html | {'speicher': ['1 TB', '2 TB', '256 GB', '512 GB']} | 4 | 1/4 | 0 |
-
-Quote: 8 von 27 Kombinationen mit belegtem Preis
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        mpt 14, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (207s budget left)
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 3s (297s budget left)
+LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (294s budget left)
+LLM call failed (attempt 5, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (289s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 8s (284s budget left)
+LLM call failed (attempt 7, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (276s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 10s (268s budget left)
+LLM call failed (attempt 9, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (258s budget left)
+LLM call failed (attempt 10, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (248s budget left)
+LLM call failed (attempt 11, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (238s budget left)
+LLM call failed (attempt 12, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (228s budget left)
+LLM call failed (attempt 13, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (217s budget left)
+LLM call failed (attempt 14, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (207s budget left)
 LLM call failed (attempt 15, busy after 2.2s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 10s (195s budget left)
 LLM call failed (attempt 16, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (185s budget left)
 LLM call failed (attempt 17, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (175s budget left)

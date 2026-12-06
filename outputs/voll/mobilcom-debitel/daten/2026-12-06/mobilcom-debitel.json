@@ -3,10 +3,10 @@
  "start": "https://www.freenet.de/handys-smartphones/handys-mit-vertrag/",
  "datum": "2026-12-06",
  "modell": "nvidia:moonshotai/kimi-k3.1-pro",
- "geraete_gefunden": 32,
+ "geraete_gefunden": 10,
  "geraete": [
   {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-3925066",
+   "url": "https://www.freenet.de/p/P-M-4019765",
    "soll": 1,
    "achsen": {},
    "kombinationen": [
@@ -23,27 +23,27 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": null
+      "kasten": "00 €\nSpeicherplatz 8 GB"
      },
      "nicht_belegt": [
       "kasten"
      ],
      "belegt": false,
      "geklickt": true,
-     "bild": "6486a0c262.png",
+     "bild": "89f9ce043b.png",
      "gewaehlt": []
     }
    ]
   },
   {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-3945206",
+   "url": "https://www.freenet.de/p/P-M-4019771",
    "soll": 1,
    "achsen": {},
    "kombinationen": [
     {
      "werte": {
       "geraet": null,
-      "speicher_gb": null,
+      "speicher_gb": 8,
       "tarif": null,
       "laufzeit_monate": null,
       "heute_eur": null,
@@ -53,50 +53,20 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": ""
+      "kasten": "00 €\nSpeicherplatz 8 GB"
      },
      "nicht_belegt": [
       "kasten"
      ],
      "belegt": false,
      "geklickt": true,
-     "bild": "052370e096.png",
+     "bild": "03901732ac.png",
      "gewaehlt": []
     }
    ]
   },
   {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4019792",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": ""
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "c23e0aa31b.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4172358",
+   "url": "https://www.freenet.de/p/P-M-4172355",
    "soll": 1,
    "achsen": {},
    "kombinationen": [
@@ -120,108 +90,20 @@
      ],
      "belegt": false,
      "geklickt": true,
-     "bild": "05aa154abc.png",
+     "bild": "e7b5ef4548.png",
      "gewaehlt": []
     }
    ]
   },
   {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4206120",
+   "url": "https://www.freenet.de/p/P-M-4234664",
    "soll": 1,
    "achsen": {},
    "kombinationen": [
     {
      "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": ""
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "9e266b180d.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4230290",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": ""
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "21397529f8.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4234577",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
+      "geraet": "iPhone 16 Pro",
       "speicher_gb": 256,
-      "tarif": "Allnet Flat 50 GB",
-      "laufzeit_monate": 24,
-      "heute_eur": null,
-      "anschluss_eur": 39.99,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": 34.99,
-      "monat_gesamt_eur": null,
-      "kasten": "Mindestvertragslaufzeit 24 Monate, Kündigungsfrist 1 Monat zum Laufzeitende. Danach unbefristet und jederzeit mit einer Frist von einem Monat kündbar. Monatlicher Paketpreis 34,99 EUR, Anschlusspreis 39,99 EUR. Eine einmalige Zuzahlung für ein Endgerät fällt ggf. zusätzlich an."
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "d90951dca7.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4234655",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
       "tarif": null,
       "laufzeit_monate": null,
       "heute_eur": null,
@@ -231,273 +113,20 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": ""
+      "kasten": "00 €\nSpeicherplatz 256 GB\n256 GB Standardkonfiguration, perfekt für große Dateien, wichtige Business Apps und mehr. Doppelt so viel Speicher in der Standardkonfiguration wie beim iPhone 16 Pro."
      },
      "nicht_belegt": [
       "kasten"
      ],
      "belegt": false,
      "geklickt": true,
-     "bild": "442aa22d38.png",
+     "bild": "df5bd1c76a.png",
      "gewaehlt": []
     }
    ]
   },
   {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4234658",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": null
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "26c94ff877.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4234664",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": ""
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "3db8f42839.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4259693",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {},
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "44a864c68b.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4466891",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": null
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "dab7a5e4ca.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4466900",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": ""
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "cc061c5ab1.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4475373",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": ""
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "2aa7399591.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4506544",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": 256,
-      "tarif": "Magenta Mobil M Young 5G",
-      "laufzeit_monate": 24,
-      "heute_eur": null,
-      "anschluss_eur": 39.99,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": 49.95,
-      "monat_gesamt_eur": null,
-      "kasten": "Gilt bei Abschluss eines freenet Mobilfunkvertrags im Tarif Magenta Mobil M Young 5G mit Smartphone 10 im Netz der Telekom. Mindestvertragslaufzeit 24 Monate, Kündigungsfrist 1 Monat zum Laufzeitende. Danach unbefristet und jederzeit mit einer Frist von einem Monat kündbar. Monatlicher Paketpreis 49,95 EUR, Anschlusspreis 39,99 EUR. Eine einmalige Zuzahlung für ein Endgerät fällt ggf. zusätzlich an."
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "cc1f88c2ee.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4538352",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": "Allnet Flat 10 GB",
-      "laufzeit_monate": 24,
-      "heute_eur": null,
-      "anschluss_eur": 39.99,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": 21.99,
-      "monat_gesamt_eur": null,
-      "kasten": "Gilt bei Abschluss eines freenet Mobilfunkvertrags im Tarif Allnet Flat 10 GB im Netz der Telekom. Mindestvertragslaufzeit 24 Monate, Kündigungsfrist 1 Monat zum Laufzeitende. Danach unbefristet und jederzeit mit einer Frist von einem Monat kündbar. Monatlicher Paketpreis 21,99 EUR, Anschlusspreis 39,99 EUR. Eine einmalige Zuzahlung für ein Endgerät fällt ggf. zusätzlich an."
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "ef8bb4e82a.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4544391",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": ""
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "d7be51cf6e.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4544397",
+   "url": "https://www.freenet.de/p/P-M-4234679",
    "soll": 1,
    "achsen": {},
    "kombinationen": [
@@ -506,33 +135,123 @@
       "geraet": null,
       "speicher_gb": 256,
       "tarif": null,
-      "laufzeit_monate": 24,
+      "laufzeit_monate": null,
       "heute_eur": null,
-      "anschluss_eur": 39.99,
+      "anschluss_eur": null,
       "rate_eur": null,
       "raten": null,
       "schlussrate_eur": null,
-      "tarif_eur": 39.95,
+      "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Mindestvertragslaufzeit 24 Monate, Kündigungsfrist 1 Monat zum Laufzeitende. Danach unbefristet und jederzeit mit einer Frist von einem Monat kündbar. Monatlicher Paketpreis 39,95 EUR, Anschlusspreis 39,99 EUR. Eine einmalige Zuzahlung für ein Endgerät fällt ggf. zusätzlich an."
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "f69f6056cf.png",
+     "gewaehlt": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.freenet.de/p/P-M-4467263",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 0,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "00 €\nSpeicherplatz 0 GB"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "bb696fe6ff.png",
+     "gewaehlt": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.freenet.de/p/P-M-4511848",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "964e67dbb2.png",
+     "gewaehlt": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.freenet.de/p/P-M-4511851",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Speicherplatz 128 GB"
      },
      "nicht_belegt": [],
      "belegt": true,
      "geklickt": true,
-     "bild": "b672c4f8ea.png",
+     "bild": "886d28a504.png",
      "gewaehlt": []
     }
    ]
   },
   {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4548846",
+   "url": "https://www.freenet.de/p/P-M-4655675",
    "soll": 1,
    "achsen": {},
    "kombinationen": [
     {
      "werte": {
       "geraet": null,
-      "speicher_gb": null,
+      "speicher_gb": 128,
       "tarif": null,
       "laufzeit_monate": null,
       "heute_eur": null,
@@ -542,78 +261,18 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": ""
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "bb0557f821.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4555591",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": "Allnet Flat 50 GB",
-      "laufzeit_monate": 24,
-      "heute_eur": null,
-      "anschluss_eur": 39.99,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": 34.99,
-      "monat_gesamt_eur": null,
-      "kasten": "1 Gilt bei Abschluss eines freenet Mobilfunkvertrags im Tarif Allnet Flat 50 GB im Netz der Telekom. Mindestvertragslaufzeit 24 Monate, Kündigungsfrist 1 Monat zum Laufzeitende. Danach unbefristet und jederzeit mit einer Frist von einem Monat kündbar. Monatlicher Paketpreis 34,99 EUR, Anschlusspreis 39,99 EUR. Eine einmalige Zuzahlung für ein Endgerät fällt ggf. zusätzlich an. Die inkludierte Internet Flat gilt für nationalen Datenverkehr im Mobilfunknetz der Telekom. Bis zu einem Datenvolumen von 50 GB in einem Abrechnungszeitraum steht eine max. erreichbare Geschwindigkeit von 50 Mbit/s im Download und 10 Mbit/s im Upload unter optimalen Bedingungen bereit, danach wird die Geschwindigkeit im jew. Monat auf max. 64 kbit/s (Download)/ 64 kbit/s (Upload) beschränkt. Ihre individuell erreichbare Geschwindigkeit ist u.a. abhängig von Ihrem Endgerät und Ihrem Standort. Nähere Infos dazu finden Sie im Dokument „Informationen zu Ihrem Mobilfunknetz“. Standard-Inlandsgespräche in alle deutschen Netze, Rufumleitung, Mailbox-Weiterverbindungen bzw. Call Return sind inklusive. Ausgenommen sind bspw. Service- und Sondernummern und alle Rufnummern, auf die eine Weiterleitung durch einen externen Dienstleister erfolgt, bspw. Callthrough-Dienste, sowie Videotelefonate und Datenanrufe. Taktung 60/60 Sek. In der SMS Allnet Flat ist der kostenlose Versand inländischer Standard-SMS (maximal 160 Zeichen) in alle deutschen Netze enthalten. Das Angebot gilt nicht für den Massenversand von SMS. Dieser Tarif bietet die Möglichkeit ein kostenloses Datendepot zu buchen. Dafür ist es notwendig die Datendepot-Option über die App oder im Online-Service zu buchen und anschließend über pass.telekom.de zu aktivieren. Weitere Informationen zum Datendepot finden Sie im Optionsflyer. Ab dem 01.12.2026 ist für alle Neukunden und für ab d"
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "c9498f1865.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4555609",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": "Allnet Flat 50 GB",
-      "laufzeit_monate": 24,
-      "heute_eur": null,
-      "anschluss_eur": 39.99,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": 34.99,
-      "monat_gesamt_eur": null,
-      "kasten": "1 Gilt bei Abschluss eines freenet Mobilfunkvertrags im Tarif Allnet Flat 50 GB im Netz der Telekom. Mindestvertragslaufzeit 24 Monate, Kündigungsfrist 1 Monat zum Laufzeitende. Danach unbefristet und jederzeit mit einer Frist von einem Monat kündbar. Monatlicher Paketpreis 34,99 EUR, Anschlusspreis 39,99 EUR. Eine einmalige Zuzahlung für ein Endgerät fällt ggf. zusätzlich an. Die inkludierte Internet Flat gilt für nationalen Datenverkehr im Mobilfunknetz der Telekom. Bis zu einem Datenvolumen von 50 GB in einem Abrechnungszeitraum steht eine max. erreichbare Geschwindigkeit von 50 Mbit/s im Download und 10 Mbit/s im Upload unter optimalen Bedingungen bereit, danach wird die Geschwindigkeit im jew. Monat auf max. 64 kbit/s (Download)/ 64 kbit/s (Upload) beschränkt. Ihre individuell erreichbare Geschwindigkeit ist u.a. abhängig von Ihrem Endgerät und Ihrem Standort. Nähere Infos dazu finden Sie im Dokument „Informationen zu Ihrem Mobilfunknetz“. Standard-Inlandsgespräche in alle deutschen Netze, Rufumleitung, Mailbox-Weiterverbindungen bzw. Call Return sind inklusive. Ausgenommen sind bspw. Service- und Sondernummern und alle Rufnummern, auf die eine Weiterleitung durch einen externen Dienstleister erfolgt, z.B. Callthrough-Dienste, sowie Videotelefonate und Datenanrufe. Taktung 60/60 Sek. In der SMS Allnet Flat ist der kostenlose Versand inländischer Standard-SMS (maximal 160 Zeichen) in alle deutschen Netze enthalten. Das Angebot gilt nicht für den Massenversand von SMS. Dieser Tarif bietet die Möglichkeit ein kostenloses Datendepot zu buchen. Dafür ist es notwendig die Datendepot-Option über die App oder im Online-Service zu buchen und anschließend über pass.telekom.de zu aktivieren. Weitere"
+      "kasten": "Speicherplatz 128 GB"
      },
      "nicht_belegt": [],
      "belegt": true,
      "geklickt": true,
-     "bild": "079b764169.png",
+     "bild": "7b69d5ff0b.png",
      "gewaehlt": []
     }
    ]
   },
   {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4556090",
+   "url": "https://www.freenet.de/p/P-M-4770064",
    "soll": 1,
    "achsen": {},
    "kombinationen": [
@@ -637,299 +296,7 @@
      ],
      "belegt": false,
      "geklickt": true,
-     "bild": "0d50edf114.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4599858",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": 32,
-      "tarif": "Allnet Flat 50 GB",
-      "laufzeit_monate": 24,
-      "heute_eur": null,
-      "anschluss_eur": 39.99,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": 34.99,
-      "monat_gesamt_eur": null,
-      "kasten": "Gilt bei Abschluss eines freenet Mobilfunkvertrags im Tarif Allnet Flat 50 GB im Netz der Telekom. Mindestvertragslaufzeit 24 Monate, Kündigungsfrist 1 Monat zum Laufzeitende. Danach unbefristet und jederzeit mit einer Frist von einem Monat kündbar. Monatlicher Paketpreis 34,99 EUR, Anschlusspreis 39,99 EUR. Eine einmalige Zuzahlung für ein Endgerät fällt ggf. zusätzlich an."
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "fd2e9b5c1a.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4599864",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": "Allnet Flat 50 GB",
-      "laufzeit_monate": 24,
-      "heute_eur": null,
-      "anschluss_eur": 39.99,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": 34.99,
-      "monat_gesamt_eur": null,
-      "kasten": "1 Gilt bei Abschluss eines freenet Mobilfunkvertrags im Tarif Allnet Flat 50 GB im Netz der Telekom. Mindestvertragslaufzeit 24 Monate, Kündigungsfrist 1 Monat zum Laufzeitende. Danach unbefristet und jederzeit mit einer Frist von einem Monat kündbar. Monatlicher Paketpreis 34,99 EUR, Anschlusspreis 39,99 EUR. Eine einmalige Zuzahlung für ein Endgerät fällt ggf. zusätzlich an. Die inkludierte Internet Flat gilt für nationalen Datenverkehr im Mobilfunknetz der Telekom. Bis zu einem Datenvolumen von 50 GB in einem Abrechnungszeitraum steht eine max. erreichbare Geschwindigkeit von 50 Mbit/s im Download und 10 Mbit/s im Upload unter optimalen Bedingungen bereit, danach wird die Geschwindigkeit im jew. Monat auf max. 64 kbit/s (Download)/ 64 kbit/s (Upload) beschränkt. Ihre individuell erreichbare Geschwindigkeit ist u.a. abhängig von Ihrem Endgerät und Ihrem Standort. Nähere Infos dazu finden Sie im Dokument „Informationen zu Ihrem Mobilfunknetz“. Standard-Inlandsgespräche in alle deutschen Netze, Rufumleitung, Mailbox-Weiterverbindungen bzw. Call Return sind inklusive. Ausgenommen sind bspw. Service- und Sondernummern und alle Rufnummern, auf die eine Weiterleitung durch einen externen Dienstleister erfolgt, bspw. Callthrough-Dienste, sowie Videotelefonate und Datenanrufe. Taktung 60/60 Sek. In der SMS Allnet Flat ist der kostenlose Versand inländischer Standard-SMS (maximal 160 Zeichen) in alle deutschen Netze enthalten. Das Angebot gilt nicht für den Massenversand von SMS. Dieser Tarif bietet die Möglichkeit ein kostenloses Datendepot zu buchen. Dafür ist es notwendig die Datendepot-Option über die App oder im Online-Service zu buchen und anschließend über pass.telekom.de zu"
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "f08983c7b7.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4655681",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": 256,
-      "tarif": "Allnet Flat 50 GB",
-      "laufzeit_monate": 24,
-      "heute_eur": null,
-      "anschluss_eur": 39.99,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": 34.99,
-      "monat_gesamt_eur": null,
-      "kasten": "Mindestvertragslaufzeit 24 Monate, Kündigungsfrist 1 Monat zum Laufzeitende. Danach unbefristet und jederzeit mit einer Frist von einem Monat kündbar. Monatlicher Paketpreis 34,99 EUR, Anschlusspreis 39,99 EUR. Eine einmalige Zuzahlung für ein Endgerät fällt ggf. zusätzlich an."
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "3cc554a960.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4671712",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": ""
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "a359a760fc.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4671859",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": "Allnet Flat 50 GB",
-      "laufzeit_monate": 24,
-      "heute_eur": null,
-      "anschluss_eur": 39.99,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": 34.99,
-      "monat_gesamt_eur": null,
-      "kasten": "1 Gilt bei Abschluss eines freenet Mobilfunkvertrags im Tarif Allnet Flat 50 GB im Netz der Telekom. Mindestvertragslaufzeit 24 Monate, Kündigungsfrist 1 Monat zum Laufzeitende. Danach unbefristet und jederzeit mit einer Frist von einem Monat kündbar. Monatlicher Paketpreis 34,99 EUR, Anschlusspreis 39,99 EUR. Eine einmalige Zuzahlung für ein Endgerät fällt ggf. zusätzlich an. Die inkludierte Internet Flat gilt für nationalen Datenverkehr im Mobilfunknetz der Telekom. Bis zu einem Datenvolumen von 50 GB in einem Abrechnungszeitraum steht eine max. erreichbare Geschwindigkeit von 50 Mbit/s im Download und 10 Mbit/s im Upload unter optimalen Bedingungen bereit, danach wird die Geschwindigkeit im jew. Monat auf max. 64 kbit/s (Download)/ 64 kbit/s (Upload) beschränkt. Ihre individuell erreichbare Geschwindigkeit ist u.a. abhängig von Ihrem Endgerät und Ihrem Standort. Nähere Infos dazu finden Sie im Dokument „Informationen zu Ihrem Mobilfunknetz“. Standard-Inlandsgespräche in alle deutschen Netze, Rufumleitung, Mailbox-Weiterverbindungen bzw. Call Return sind inklusive. Ausgenommen sind bspw. Service- und Sondernummern und alle Rufnummern, auf die eine Weiterleitung durch einen externen Dienstleister erfolgt, z.B. Callthrough-Dienste, sowie Videotelefonate und Datenanrufe. Taktung 60/60 Sek. In der SMS Allnet Flat ist der kostenlose Versand inländischer Standard-SMS (maximal 160 Zeichen) in alle deutschen Netze enthalten. Das Angebot gilt nicht für den Massenversand von SMS. Dieser Tarif bietet die Möglichkeit ein kostenloses Datendepot zu buchen. Dafür ist es notwendig die Datendepot-Option über die App oder im Online-Service zu buchen und anschließend über pass.telekom.de zu aktivieren. Weitere Informationen zum Datendepot finden Sie im Optionsflyer. Ab dem 01.12.2026 ist für alle Neukunden und für ab diesem Zeitpunkt neu beauftragte Tarifwechsel das Produkt waipu.tv Comfort kostenlos im Tarif inkludiert. Detaillierte Preisinform"
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "e583dfc48f.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4671862",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": ""
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "1d9eca098a.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4702240",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": "Allnet Flat 50 GB",
-      "laufzeit_monate": 24,
-      "heute_eur": null,
-      "anschluss_eur": 39.99,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": 34.99,
-      "monat_gesamt_eur": null,
-      "kasten": "1 Gilt bei Abschluss eines freenet Mobilfunkvertrags im Tarif Allnet Flat 50 GB im Netz der Telekom. Mindestvertragslaufzeit 24 Monate, Kündigungsfrist 1 Monat zum Laufzeitende. Danach unbefristet und jederzeit mit einer Frist von einem Monat kündbar. Monatlicher Paketpreis 34,99 EUR, Anschlusspreis 39,99 EUR. Eine einmalige Zuzahlung für ein Endgerät fällt ggf. zusätzlich an. Die inkludierte Internet Flat gilt für nationalen Datenverkehr im Mobilfunknetz der Telekom. Bis zu einem Datenvolumen von 50 GB in einem Abrechnungszeitraum steht eine max. erreichbare Geschwindigkeit von 50 Mbit/s im Download und 10 Mbit/s im Upload unter optimalen Bedingungen bereit, danach wird die Geschwindigkeit im jew. Monat auf max. 64 kbit/s (Download)/ 64 kbit/s (Upload) beschränkt. Ihre individuell erreichbare Geschwindigkeit ist u.a. abhängig von Ihrem Endgerät und Ihrem Standort. Nähere Infos dazu finden Sie im Dokument „Informationen zu Ihrem Mobilfunknetz“. Standard-Inlandsgespräche in alle deutschen Netze, Rufumleitung, Mailbox-Weiterverbindungen bzw. Call Return sind inklusive. Ausgenommen sind bspw. Service- und Sondernummern und alle Rufnummern, auf die eine Weiterleitung durch einen externen Dienstleister erfolgt, z.B. Callthrough-Dienste, sowie Videotelefonate und Datenanrufe. Taktung 60/60 Sek. In der SMS Allnet Flat ist der kostenlose Versand inländischer Standard-SMS (maximal 160 Zeichen) in alle deutschen Netze enthalten. Das Angebot gilt nicht für den Massenversand von SMS. Dieser Tarif bietet die Möglichkeit ein kostenloses Datendepot zu buchen. Dafür ist es notwendig die Datendepot-Option über die App oder im Online-Service zu buchen und anschließend über pass.telekom.de zu aktivieren. Weitere Informationen zum Datendepot finden Sie im Optionsflyer. Ab dem 01.12.2026 ist für alle Neukunden und für ab diesem Zeitpunkt neu beauftragte Tarifwechsel das Produkt waipu.tv Comfort kostenlos im Tarif inkludiert. Detaillierte Preisinform"
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "81153b1d3c.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4770064",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": ""
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "4c782c7f51.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/handys-smartphones/apple/iphone-18-pro-mit-vertrag/b/tariffs_postpaid_voice/P-M-4671712",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": ""
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "f45521080a.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.freenet.de/handys-smartphones/samsung/samsung-galaxy-z-flip8-mit-vertrag/b/tariffs_postpaid_voice/P-M-4599813",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": ""
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "444071f757.png",
+     "bild": "5cc197300e.png",
      "gewaehlt": []
     }
    ]

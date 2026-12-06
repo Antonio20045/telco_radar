@@ -3,7 +3,7 @@
  "start": "https://www.ep.de/c/116/telefon-navi/handy-smartphone/smartphones",
  "datum": "2026-12-06",
  "modell": "nvidia:moonshotai/kimi-k3.1-pro",
- "geraete_gefunden": 63,
+ "geraete_gefunden": 60,
  "geraete": [
   {
    "url": "https://www.ep.de/p/1288461/galaxy-a51-dual-sim-a515f-128gb",
@@ -23,7 +23,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "369,- €*"
+      "kasten": "Gesamtbewertung 4,33 von 5 Sternen 369,- €*"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -44,7 +44,7 @@
       "speicher_gb": 128,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": 549.0,
+      "heute_eur": 549,
       "anschluss_eur": null,
       "rate_eur": null,
       "raten": null,
@@ -72,7 +72,7 @@
       "speicher_gb": 64,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": 249.0,
+      "heute_eur": 249,
       "anschluss_eur": null,
       "rate_eur": null,
       "raten": null,
@@ -107,7 +107,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Empfehlung für kluge Kaufentscheidungen iPhone 12 64GB Premium Refurbished - Schwarz\nProduktansicht drucken 329,- €*"
+      "kasten": "Smartphones iPhone 12 64GB Premium Refurbished\nEmpfehlung für kluge Kaufentscheidungen iPhone 12 64GB Premium Refurbished - Schwarz\nProduktansicht drucken 329,- €*"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -124,8 +124,8 @@
    "kombinationen": [
     {
      "werte": {
-      "geraet": "iPhone SE (2022) 64GB Premium Refurbished",
-      "speicher_gb": 64,
+      "geraet": null,
+      "speicher_gb": null,
       "tarif": null,
       "laufzeit_monate": null,
       "heute_eur": null,
@@ -154,7 +154,7 @@
    "kombinationen": [
     {
      "werte": {
-      "geraet": "#GOECO iPhone SE 2022 128GB Premium Refurbished",
+      "geraet": "iPhone SE 2022 128GB Premium Refurbished",
       "speicher_gb": 128,
       "tarif": null,
       "laufzeit_monate": null,
@@ -165,7 +165,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Empfehlung für kluge Kaufentscheidungen iPhone SE 2022 128GB Premium Refurbished - Midnight Produktansicht drucken 279,- €*"
+      "kasten": "iPhone SE 2022 128GB Premium Refurbished - Midnight\nProduktansicht drucken 279,- €*"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -182,7 +182,7 @@
    "kombinationen": [
     {
      "werte": {
-      "geraet": "iPhone SE (2. gen) 64GB (Apple Refurbished)",
+      "geraet": "iPhone SE (2. gen) 64GB",
       "speicher_gb": 64,
       "tarif": null,
       "laufzeit_monate": null,
@@ -221,10 +221,12 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Smartphones Galaxy S22 5G (Single-Sim) 128GB Premium Refurbished\nEmpfehlung für kluge Kaufentscheidungen Galaxy S22 5G (Single-Sim) 128GB Premium Refurbished - Phantom Black\nProduktansicht drucken 349,- €*"
+      "kasten": null
      },
-     "nicht_belegt": [],
-     "belegt": true,
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
      "geklickt": true,
      "bild": "b3a973363a.png",
      "gewaehlt": []
@@ -242,7 +244,7 @@
       "speicher_gb": 128,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": null,
+      "heute_eur": 999,
       "anschluss_eur": null,
       "rate_eur": null,
       "raten": null,
@@ -270,14 +272,14 @@
       "speicher_gb": 128,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": null,
+      "heute_eur": 999.0,
       "anschluss_eur": null,
       "rate_eur": null,
       "raten": null,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Apple iPhone 16 128GB\nMehr erfahren iPhone 16 128GB - Ultramarin\nProduktdatenblatt (PDF) 999,- €*\nHerstellerinformationen Entdecken Sie das neue Apple Smartphone iPhone 16 mit 128GB in der eleganten Farbe Ultramarin!"
+      "kasten": "Apple iPhone 16 128GB\nMehr erfahren iPhone 16 128GB - Ultramarin\nProduktdatenblatt (PDF) 999,- €*"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -298,14 +300,14 @@
       "speicher_gb": 128,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": 999,
+      "heute_eur": 999.0,
       "anschluss_eur": null,
       "rate_eur": null,
       "raten": null,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Apple iPhone 16 128GB Mehr erfahren iPhone 16 128GB - Blaugrün Produktdatenblatt (PDF) 999,- €*"
+      "kasten": "Apple iPhone 16 128GB\nMehr erfahren iPhone 16 128GB - Blaugrün\nProduktdatenblatt (PDF) 999,- €*"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -333,10 +335,12 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Bewertungen für Galaxy S25 Ultra S938B 512GB\nGesamtbewertung 4,68 von 5 Sternen 1.569,- €*"
+      "kasten": ""
      },
-     "nicht_belegt": [],
-     "belegt": true,
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
      "geklickt": true,
      "bild": "3088dd69fc.png",
      "gewaehlt": []
@@ -354,7 +358,7 @@
       "speicher_gb": 128,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": 479,
+      "heute_eur": null,
       "anschluss_eur": null,
       "rate_eur": null,
       "raten": null,
@@ -410,14 +414,14 @@
       "speicher_gb": 256,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": 1059.0,
+      "heute_eur": 1059,
       "anschluss_eur": null,
       "rate_eur": null,
       "raten": null,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Smartphones Galaxy Z Flip7 FE F761B 256GB\nMehr erfahren Galaxy Z Flip7 FE F761B 256GB - White\nProduktdatenblatt (PDF) Bewertungen für Galaxy Z Flip7 FE F761B 256GB\nGesamtbewertung 4,54 von 5 Sternen 1.059,- €*"
+      "kasten": "Smartphones Galaxy Z Flip7 FE F761B 256GB Mehr erfahren Galaxy Z Flip7 FE F761B 256GB - White Produktdatenblatt (PDF) Bewertungen für Galaxy Z Flip7 FE F761B 256GB Gesamtbewertung 4,54 von 5 Sternen 1.059,- €*"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -445,12 +449,10 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Samsung Galaxy A17 5G A176B 128GB ... 209,- €* ... 209,- €* UVP 299,- € ... Herstellerinformationen Samsung Galaxy A17 5G (A176B) – 128 GB · Light Blue ... Farbe: Light Blue Speicher: ca. 128 GB interner Speicher, erweiterbar per microSD bis zu 2 TB"
+      "kasten": "209,- €* UVP  299,- €"
      },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
+     "nicht_belegt": [],
+     "belegt": true,
      "geklickt": true,
      "bild": "150373a13c.png",
      "gewaehlt": []
@@ -481,378 +483,6 @@
      "belegt": true,
      "geklickt": true,
      "bild": "b2e8aa8287.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.ep.de/p/1498965/iphone-17-256gb",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": "iPhone 17 256GB",
-      "speicher_gb": null,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": "iPhone 17 256GB - Salbei\nProduktdatenblatt (PDF) 1.099,- €*"
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "d867a2a93e.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.ep.de/p/1498969/iphone-17-512gb",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": "iPhone 17 512GB",
-      "speicher_gb": 512,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": "iPhone 17 512GB - Lavendel\nProduktdatenblatt (PDF) 1.349,- €*"
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "455f54405c.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.ep.de/p/1498973/iphone-17-pro-256gb",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": "iPhone 17 Pro 256GB",
-      "speicher_gb": 256,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": "iPhone 17 Pro 256GB - Tiefblau Produktdatenblatt (PDF) 1.299,- €*"
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "ab796457f7.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.ep.de/p/1498975/iphone-17-pro-512gb",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": "iPhone 17 Pro 512GB",
-      "speicher_gb": 512,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": "iPhone 17 Pro 512GB - Cosmic Orange Produktdatenblatt (PDF) 1.549,- €*"
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "8bf12f8515.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.ep.de/p/1498981/iphone-17-pro-max-256gb",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": "iPhone 17 Pro Max 256GB",
-      "speicher_gb": 256,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": ""
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "9fbdabab01.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.ep.de/p/1498982/iphone-17-pro-max-256gb",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": "iPhone 17 Pro Max 256GB",
-      "speicher_gb": 256,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": 1449.0,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": "iPhone 17 Pro Max 256GB - Tiefblau Produktdatenblatt (PDF) 1.449,- €*"
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "fde4ff8122.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.ep.de/p/1498984/iphone-17-pro-max-512gb",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": "Apple iPhone 17 Pro Max 512GB - Cosmic Orange",
-      "speicher_gb": 512,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": 1699.0,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": "iPhone 17 Pro Max 512GB - Cosmic Orange Produktdatenblatt (PDF) 1.699,- €*"
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "0c50f78dff.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.ep.de/p/1499000/iphone-air-1tb",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": ""
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "a9be87a5a5.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.ep.de/p/1499003/iphone-air-1tb",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": ""
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "8e122fe711.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.ep.de/p/1504812/galaxy-a17-a175f-128gb",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": "Samsung Galaxy A17 A175F 128GB",
-      "speicher_gb": 128,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": 189.99,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": "189,99 €* 189,99 €* UVP  249,- €"
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "4548257854.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.ep.de/p/1507504/redmi-note-15-pro-5g-256gb",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": "Xiaomi Redmi Note 15 Pro+ 5G 256GB - Black",
-      "speicher_gb": 256,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": 449,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": "Xiaomi Redmi Note 15 Pro+ 5G 256GB\nMehr erfahren Redmi Note 15 Pro+ 5G 256GB - Black\nProduktdatenblatt (PDF) 449,- €*"
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "2eddca73cc.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.ep.de/p/1507518/redmi-note-15-pro-5g-512gb",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": "Xiaomi Redmi Note 15 Pro+ 5G 512GB - Glacier Blue",
-      "speicher_gb": 512,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": 479.0,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": "Smartphones Redmi Note 15 Pro+ 5G 512GB Mehr erfahren Redmi Note 15 Pro+ 5G 512GB - Glacier Blue Produktdatenblatt (PDF) 479,- €* Herstellerinformationen Smartphone, 5G, Quadband, LTE, UMTS, Dual-Sim, Kamera, 200 Megapixel, optischer Bildstabilisator, zweite Hauptkamera, 8 Megapixel Auflösung, Ultra-Weitwinkel, Frontkamera, 32 Megapixel Auflösung, Videoaufnahme-Funktion, 4K Ultra-HD Video, Farbdisplay, 17,35 cm, 6,83 Zoll, 120 Hz Bildwiederholungsrate, Auflösung: 2.772x1.280 Pixel, High Dynamic Range (HDR 10+), Dolby Vision, OLED-Technologie, kratzfest, Gorillaglas, Gesichtserkennung (Zugriff), Fingerabdrucksensor, ca. 512 GB interner Speicher, KI (AI)-Funktionen, HyperOS-Betriebssystem, Version 2, Octa-core Prozessor, 12 GB Arbeitsspeicher, Go Green Vertriebskennzeichen"
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "014c2ae1aa.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.ep.de/p/1514138/galaxy-s26-s942b-256gb",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": "Samsung Galaxy S26 S942B 256GB",
-      "speicher_gb": 256,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": 829,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": "Samsung Galaxy S26 S942B 256GB\nMehr erfahren Galaxy S26 S942B 256GB - Sky Blue\nProduktdatenblatt (PDF) Bewertungen für Galaxy S26 S942B 256GB\nGesamtbewertung 4,56 von 5 Sternen 829,- €*\n829,- €* UVP  1.099,- €"
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "4866ad7624.png",
      "gewaehlt": []
     }
    ]

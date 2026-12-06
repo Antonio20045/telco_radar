@@ -1,135 +1,39 @@
 === o2: https://www.o2online.de/handys/
-LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
-LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (269s budget left)
-LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (252s budget left)
-LLM call failed (attempt 4, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (233s budget left)
 Schritt 1: https://www.o2online.de/handys/: 178 Links, 26 Geräteseiten
-LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
   weiter zur Übersicht: https://www.o2online.de/geraete/
-Schritt 1: https://www.o2online.de/geraete/: 142 Links, 12 Geräteseiten
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15002, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+Schritt 1: https://www.o2online.de/geraete/: 142 Links, 16 Geräteseiten
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15005, limit=15000)","type":"Over - retrying in 3s (282s budget left)
   weiter zur Übersicht: https://www.o2online.de/e-shop/
 Schritt 1: https://www.o2online.de/e-shop/: 178 Links, 26 Geräteseiten
-LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
-LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
-LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (282s budget left)
-LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (279s budget left)
-LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (259s budget left)
-LLM call failed (attempt 6, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (238s budget left)
-LLM call failed (attempt 7, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (230s budget left)
-LLM call failed (attempt 8, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (222s budget left)
-LLM call failed (attempt 9, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (197s budget left)
-Gerät: https://www.o2online.de/e-shop/apple/apple-iphone-17-256gb-schwarz-details
-LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
-LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
-LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (282s budget left)
-LLM call failed (attempt 4, busy after 16.5s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (262s budget left)
-LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15002, limit=15000)","type":"Over - retrying in 5s (242s budget left)
-LLM call failed (attempt 6, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (237s budget left)
-LLM call failed (attempt 7, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (229s budget left)
-LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (221s budget left)
-  Wahl: 
-LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
-LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
-LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (282s budget left)
-  0: geklickt=True belegt=True {'geraet': 'Apple iPhone 17', 'speicher_gb': 256, 'tarif': 'O2 Mobile on Demand M Plus mit 50 GB+', 'laufzeit_monate': 36, 'heute_eur': 7, 'anschluss_eur': 39.99, 'rate_eur': 33.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 14.99, 'monat_gesamt_eur': 48.49, 'kasten': 'Gerät monatlich: 33,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.213,00 €\nTarif monatlich: 14,99 €\nmonatlich gesamt: 48,49 €\nGerät Anzahlung: 7,00 €\neinmaliger Anschlusspreis 39,99 €\nVersandkosten: 6,99 €\neinmalig gesamt: 53,98 €'}
-Gerät: https://www.o2online.de/e-shop/apple/apple-iphone-17-pro-256gb-cosmic-orange-details
 LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
-LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
-LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (282s budget left)
-LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (279s budget left)
-LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (274s budget left)
-  Wahl: speicher 2, tarif 3
-LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
-LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
-LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
-LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (294s budget left)
-LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (289s budget left)
-LLM call failed (attempt 6, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (284s budget left)
-LLM call failed (attempt 7, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (276s budget left)
-LLM call failed (attempt 8, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (268s budget left)
-LLM call failed (attempt 9, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (257s budget left)
-LLM call failed (attempt 10, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (247s budget left)
-LLM call failed (attempt 11, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (222s budget left)
-  0: geklickt=True belegt=False {'geraet': 'Apple iPhone 17 Pro', 'speicher_gb': 256, 'tarif': 'Unlimited 300 MBit/s', 'laufzeit_monate': 36, 'heute_eur': 1.0, 'anschluss_eur': 39.99, 'rate_eur': 36.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 14.99, 'monat_gesamt_eur': 51.49, 'kasten': 'Gerät monatlich: 36,50\xa0€\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.315,00\xa0€\nTarif monatlich: 14,99\xa0€\nmonatlich gesamt: 51,49\xa0€\nGerät Anzahlung: 1,00\xa0€\neinmaliger Anschlusspreis 39,99\xa0€\nVersandkosten: 6,99\xa0€\neinmalig gesamt: 47,98\xa0€'}
-LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
-LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
-LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (282s budget left)
-LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (279s budget left)
-LLM call failed (attempt 5, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (274s budget left)
-LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (269s budget left)
-LLM call failed (attempt 7, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (261s budget left)
-LLM call failed (attempt 8, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (253s budget left)
-LLM call failed (attempt 9, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (243s budget left)
-LLM call failed (attempt 10, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (232s budget left)
-  1: geklickt=True belegt=False {'geraet': 'Apple iPhone 17 Pro', 'speicher_gb': 256, 'tarif': 'Unlimited 100 MBit/s', 'laufzeit_monate': 36, 'heute_eur': 1.0, 'anschluss_eur': 39.99, 'rate_eur': 36.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 14.99, 'monat_gesamt_eur': 51.49, 'kasten': 'Gerät monatlich: 36,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.315,00 €\nTarif monatlich: 14,99 €\nmonatlich gesamt: 51,49 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 39,99 €\nVersandkosten: 6,99 €\neinmalig gesamt: 47,98 €'}
-LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
-LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
-LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
-LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (294s budget left)
-LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (289s budget left)
-LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (284s budget left)
-LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (275s budget left)
-LLM call failed (attempt 8, busy after 1.5s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 10s (266s budget left)
-LLM call failed (attempt 9, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (256s budget left)
-LLM call failed (attempt 10, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (246s budget left)
-LLM call failed (attempt 11, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (236s budget left)
-LLM call failed (attempt 12, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (226s budget left)
-LLM call failed (attempt 13, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (216s budget left)
-LLM call failed (attempt 14, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (206s budget left)
-LLM call failed (attempt 15, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (196s budget left)
-  2: geklickt=True belegt=False {'geraet': 'Apple iPhone 17 Pro', 'speicher_gb': 256, 'tarif': '150 GB+', 'laufzeit_monate': 36, 'heute_eur': 1.0, 'anschluss_eur': 39.99, 'rate_eur': 36.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 14.99, 'monat_gesamt_eur': 51.49, 'kasten': 'Gerät monatlich: 36,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.315,00 €\nTarif monatlich: 14,99 €\nmonatlich gesamt: 51,49 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 39,99 €\nVersandkosten: 6,99 €\neinmalig gesamt: 47,98 €'}
-    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > tef-step-card:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > tef-item-stepper:nth-of-type(1) > tef-choice-panel:nth-of-type(1)
-  3: geklickt=False belegt=False {}
-    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > tef-step-card:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > tef-item-stepper:nth-of-type(1) > tef-choice-panel:nth-of-type(2)
-  4: geklickt=False belegt=False {}
-    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#content > section:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > tef-step-card:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > tef-item-stepper:nth-of-type(1) > tef-choice-panel:nth-of-type(3)
-  5: geklickt=False belegt=False {}
-Gerät: https://www.o2online.de/e-shop/apple/apple-iphone-17-pro-max-256gb-cosmic-orange-details
-LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
-LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
-  Wahl: speicher 2, tarif 4, zahlweise 2
-LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
-LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
-LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
-LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (279s budget left)
-LLM call failed (attempt 5, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (274s budget left)
-LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (269s budget left)
-LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (260s budget left)
-LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (252s budget left)
-  0: geklickt=True belegt=True {'geraet': 'Apple iPhone 17 Pro Max', 'speicher_gb': 256, 'tarif': 'Unlimited 300 MBit/s', 'laufzeit_monate': 36, 'heute_eur': 1, 'anschluss_eur': 0, 'rate_eur': 40.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 29.99, 'monat_gesamt_eur': 70.49, 'kasten': 'Gerät monatlich: 40,50\xa0€\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.459,00\xa0€\nTarif monatlich: 29,99\xa0€\nmonatlich gesamt: 70,49\xa0€\nGerät Anzahlung: 1,00\xa0€\neinmaliger Anschlusspreis 0,00\xa0€\nVersandkosten: 6,99\xa0€\neinmalig gesamt: 7,99\xa0€'}
-LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
-LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
-LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
-LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (294s budget left)
-LLM call failed (attempt 5, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (289s budget left)
-LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (284s budget left)
-LLM call failed (attempt 7, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (276s budget left)
-LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (268s budget left)
-LLM call failed (attempt 9, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (258s budget left)
-LLM call failed (attempt 10, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (248s budget left)
-LLM call failed (attempt 11, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (237s budget left)
-LLM call failed (attempt 12, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (227s budget left)
-LLM call failed (attempt 13, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (217s budget left)
-LLM call failed (attempt 14, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (207s budget left)
-LLM call failed (attempt 15, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (197s budget left)
-LLM call failed (attempt 16, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (187s budget left)
-LLM call failed (attempt 17, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (162s budget left)
-LLM call failed (attempt 18, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (152s budget left)
-LLM call failed (attempt 19, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (142s budget left)
-LLM call failed (attempt 20, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (132s budget left)
-LLM call failed (attempt 21, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (122s budget left)
-LLM call failed (attempt 22, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (112s budget left)
-LLM call failed (attempt 23, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (102s budget left)
-LLM call failed (attempt 24, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (92s budget left)
-LLM call failed (attempt 25, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15002, limit=15000)","type":"Over - retrying in 10s (67s budget left)
-LLM call failed (attempt 26, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (57s budget left)
-LLM call failed (attempt 27, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (47s budget left)
-LLM call failed (attempt 28, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (37s budget left)
-LLM call failed (attempt 29, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (27s budget left)
-LLM call failed (attempt 30, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (17s budget left)
-Model nvidia:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 31 attempts / 300s budget: retryable status 429: {"status":429,"title":"Too Many Requests"})
-Falling back to nvidia2:moonshotai/kimi-k3.1-pro
-Model nvidia2:moonshotai/kimi-k3.1-pro is not usable on this account - skipping it for the rest of this run
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (269s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (267s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (264s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (259s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (253s budget left)
+LLM call failed (attempt 7, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (245s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (237s budget left)
+LLM call failed (attempt 9, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (227s budget left)
+LLM call failed (attempt 10, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (217s budget left)
+LLM call failed (attempt 11, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (207s budget left)
+LLM call failed (attempt 12, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (197s budget left)
+LLM call failed (attempt 13, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (172s budget left)
+LLM call failed (attempt 14, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (147s budget left)
+LLM call failed (attempt 15, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (122s budget left)
+LLM call failed (attempt 16, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (112s budget left)
+LLM call failed (attempt 17, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (102s budget left)
+LLM call failed (attempt 18, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (76s budget left)
+LLM call failed (attempt 19, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (66s budget left)
+LLM call failed (attempt 20, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (56s budget left)
+LLM call failed (attempt 21, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (46s budget left)
+LLM call failed (attempt 22, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (36s budget left)
+LLM call failed (attempt 23, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (11s budget left)
+Model nvidia:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 24 attempts / 300s budget: retryable status 429: {"status":429,"title":"Too Many Requests"})
+Falling back to nvidia2:mistralai/mistral-large-4-1t-a52b
+Model nvidia2:mistralai/mistral-large-4-1t-a52b is not usable on this account - skipping it for the rest of this run
 Falling back to groq:openai/gpt-oss-120b
 Model groq:openai/gpt-oss-120b is not usable on this account - skipping it for the rest of this run
 Falling back to groq:qwen/qwen3.8-27b
@@ -143,14 +47,458 @@ Model cloudflare:@cf/google/gemma-4-26b-a4b-it is not usable on this account - s
 Falling back to groq:openai/gpt-oss-20b
 Model groq:openai/gpt-oss-20b is not usable on this account - skipping it for the rest of this run
 Falling back to ovh:gpt-oss-120b
-  Anbieter abgebrochen: ValueError: Modell ovh:gpt-oss-120b lieferte KEINE Antwort, nur 2876 Zeichen Denkspur (finish_reason=length, max_tokens=800). Das Token-Budget dieser Stufe reicht fuer dieses Modell nicht - erhoehen, nicht wiederholen.
-
-# Gerätepreise, eine Methode
-
-Modell nvidia:moonshotai/kimi-k3.1-pro; 13 KI-Aufrufe, Eingabe ca. 24141 Token, größter 3889, längster 178 s; Dauer 27.6 min
-
-| Gerät | Achsen | Soll | geklickt | belegt |
-|---|---|---|---|---|
-
-Quote: 0 von 0 Kombinationen mit belegtem Preis
-
+  KI besetzt (ValueError), warte 90 s
+LLM call failed (attempt 1, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"1214037b270a1b356d01632f9e424a1e"
+} - retrying in 1s (299s budget left)
+LLM call failed (attempt 2, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"a7c609110f6a4551498e49054ef90121"
+} - retrying in 2s (298s budget left)
+LLM call failed (attempt 3, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"cf4c2f4ea9a137171549df4a4b25f95b"
+} - retrying in 3s (295s budget left)
+LLM call failed (attempt 4, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"1b96b47e9c541837c0cfee46d3aa0138"
+} - retrying in 5s (292s budget left)
+LLM call failed (attempt 5, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"da0e990b38df720773d7e01d77a03156"
+} - retrying in 5s (286s budget left)
+LLM call failed (attempt 6, busy after 0.5s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"187f5e721132a50b7b1c300f36423169"
+} - retrying in 8s (281s budget left)
+LLM call failed (attempt 7, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"c384976b58ecbd2f682f6e7928d29b2b"
+} - retrying in 8s (272s budget left)
+LLM call failed (attempt 8, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"17265d5ba6ac2931abd2500c253a2b01"
+} - retrying in 10s (264s budget left)
+LLM call failed (attempt 9, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"e7c1197b629c6451d3259e0a18932858"
+} - retrying in 10s (253s budget left)
+LLM call failed (attempt 10, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"87ddc63bcac6fa27d796c063d72f8d41"
+} - retrying in 10s (243s budget left)
+LLM call failed (attempt 11, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"222de9030665c403e44fed2d650f1f38"
+} - retrying in 10s (232s budget left)
+LLM call failed (attempt 12, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"7c71ea475ea2b74ca39a2345b9706737"
+} - retrying in 10s (222s budget left)
+LLM call failed (attempt 13, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"c67cf53fe15c5f085363e16ce1773c50"
+} - retrying in 10s (211s budget left)
+LLM call failed (attempt 14, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"cd5aa848ae74662a114f2f1fb7eec11e"
+} - retrying in 10s (201s budget left)
+LLM call failed (attempt 15, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"3b2f4505d82f342ea9076b75ee94891f"
+} - retrying in 10s (190s budget left)
+LLM call failed (attempt 16, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"4fc54914e9b4a52bfb62c26b7fb04646"
+} - retrying in 10s (180s budget left)
+LLM call failed (attempt 17, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"d0c78e71b08125362df66a000448d136"
+} - retrying in 10s (169s budget left)
+LLM call failed (attempt 18, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"2b709d7aa29cb5437f965e67722b5404"
+} - retrying in 10s (159s budget left)
+LLM call failed (attempt 19, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"5d2c23681197a05f1a8af039d44ab94e"
+} - retrying in 10s (148s budget left)
+LLM call failed (attempt 20, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"126bdf183ddc4b2471354c76ef46ce66"
+} - retrying in 10s (137s budget left)
+LLM call failed (attempt 21, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"466525231cb1327d6a895c4af890785e"
+} - retrying in 10s (127s budget left)
+LLM call failed (attempt 22, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"8bdc7f5b6431f57ae184532b51ce4662"
+} - retrying in 10s (117s budget left)
+LLM call failed (attempt 23, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"ad393f03151f22695a7f1e33d220eb7e"
+} - retrying in 10s (106s budget left)
+LLM call failed (attempt 24, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"d6f0723c40697e4d7afd4265551dfb06"
+} - retrying in 10s (95s budget left)
+LLM call failed (attempt 25, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"ba5cdb28f31bdf3612b5eb2e19b30522"
+} - retrying in 10s (85s budget left)
+LLM call failed (attempt 26, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"9ade8f34270bb847f2c7137d6d856e08"
+} - retrying in 10s (74s budget left)
+LLM call failed (attempt 27, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"1b98ac193dac906c310c09400240bd4c"
+} - retrying in 10s (64s budget left)
+LLM call failed (attempt 28, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"1139540224bb4a544977b40ddf27a44d"
+} - retrying in 10s (53s budget left)
+LLM call failed (attempt 29, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"b2b502673dfc262ad605a80ec6565353"
+} - retrying in 10s (43s budget left)
+LLM call failed (attempt 30, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"a74d633e172a465b1e8fe129ed722c08"
+} - retrying in 10s (33s budget left)
+LLM call failed (attempt 31, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"62449548ef564035f0121b786e380837"
+} - retrying in 10s (22s budget left)
+LLM call failed (attempt 32, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"522b6d1ddfefc959d2362c0b25d87d45"
+} - retrying in 10s (12s budget left)
+Model ovh:gpt-oss-120b did not answer (LLM call failed after 33 attempts / 300s budget: retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"26a86f116b5f9005b8f70f3a4d21866d)
+Falling back to ovh:qwen3.5-397b-a17b
+  KI besetzt (ValueError), warte 90 s
+LLM call failed (attempt 1, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"4e322c00a66a45155204f612c00c7262"
+} - retrying in 1s (299s budget left)
+LLM call failed (attempt 2, busy after 0.5s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"fce2a816d1b652087447645170c69f23"
+} - retrying in 2s (298s budget left)
+LLM call failed (attempt 3, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"8e503e3bdb2ee974bb7e55043479d138"
+} - retrying in 3s (295s budget left)
+LLM call failed (attempt 4, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"f3ae5c065d4e06267322a5130cb6dd23"
+} - retrying in 5s (292s budget left)
+LLM call failed (attempt 5, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"eee5a54a57e5935089ffdd3e03a95572"
+} - retrying in 5s (286s budget left)
+LLM call failed (attempt 6, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"964f8a77c368243ac954020faeb0b960"
+} - retrying in 8s (281s budget left)
+LLM call failed (attempt 7, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"7d92af755cc3d57a797a32588d7f3647"
+} - retrying in 8s (272s budget left)
+LLM call failed (attempt 8, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"40aab00f43b61f476dc93475e2fb352f"
+} - retrying in 10s (264s budget left)
+LLM call failed (attempt 9, busy after 0.5s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"dcc1bc38cdabec1e2a58452f94caa63f"
+} - retrying in 10s (253s budget left)
+LLM call failed (attempt 10, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"71106b7bbbd232273949b47a77252918"
+} - retrying in 10s (243s budget left)
+LLM call failed (attempt 11, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"631b7733e282c3486bc05818f1017a2f"
+} - retrying in 10s (232s budget left)
+LLM call failed (attempt 12, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"6e51c1531ccf613a33be3361918cdb6f"
+} - retrying in 10s (222s budget left)
+LLM call failed (attempt 13, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"449fc14ab25f6b00cac6ed0de0993a57"
+} - retrying in 10s (211s budget left)
+LLM call failed (attempt 14, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"bba27729be475e7d52d58e5388b4f865"
+} - retrying in 10s (201s budget left)
+LLM call failed (attempt 15, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"6f733945d29632535a423337bbec5f16"
+} - retrying in 10s (190s budget left)
+LLM call failed (attempt 16, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"1e0f2f414966b57a8dfe472773bb5a71"
+} - retrying in 10s (180s budget left)
+LLM call failed (attempt 17, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"0f1ecd4ce7a2a71105d21b22d7663115"
+} - retrying in 10s (169s budget left)
+LLM call failed (attempt 18, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"ced1bc276208be17d6cf876cf272ad7a"
+} - retrying in 10s (159s budget left)
+LLM call failed (attempt 19, busy after 0.5s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"af8e873440a4bf0e86ffa765c7e23a51"
+} - retrying in 10s (148s budget left)
+LLM call failed (attempt 20, busy after 0.3s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"52da1e11b014c44684c0ab6acacf4e07"
+} - retrying in 10s (138s budget left)
+LLM call failed (attempt 21, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"f2eed374a30733329029525827b66949"
+} - retrying in 10s (127s budget left)
+LLM call failed (attempt 22, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"55c7543f0a2ca612d966655ecfb29b4a"
+} - retrying in 10s (117s budget left)
+LLM call failed (attempt 23, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"f9278b208a0aa047698aeb5f3cad3e51"
+} - retrying in 10s (107s budget left)
+LLM call failed (attempt 24, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"c6179c1106e12e14e636840258ed7a21"
+} - retrying in 10s (96s budget left)
+LLM call failed (attempt 25, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"b2ac270f761bfa1a9e25026f0f43b55b"
+} - retrying in 10s (86s budget left)
+LLM call failed (attempt 26, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"c75751382a143c3c9027613c14e8d477"
+} - retrying in 10s (75s budget left)
+LLM call failed (attempt 27, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"16e100736920624c0e62fb789e63e739"
+} - retrying in 10s (65s budget left)
+LLM call failed (attempt 28, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"6f376811e892aa53a870876c13ae1a3f"
+} - retrying in 10s (54s budget left)
+LLM call failed (attempt 29, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"5d71032f41a26442544c046104b1a829"
+} - retrying in 10s (43s budget left)
+LLM call failed (attempt 30, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"5c6c1d37898dfa3cf5ca3a1f5a7ae373"
+} - retrying in 10s (33s budget left)
+LLM call failed (attempt 31, busy after 0.5s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"42761b3146dce479ee395c329b2d3c6b"
+} - retrying in 10s (22s budget left)
+LLM call failed (attempt 32, busy after 0.4s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"79255f239316d325b5b5c4501753113f"
+} - retrying in 10s (12s budget left)
+Model ovh:qwen3.5-397b-a17b did not answer (LLM call failed after 33 attempts / 300s budget: retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"8b61ee48455c221532687a4dffff695e)
+  KI besetzt (RuntimeError), warte 90 s
+Gerät: https://www.o2online.de/e-shop/apple/apple-iphone-17-details
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (269s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (252s budget left)
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (282s budget left)
+LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (279s budget left)
+LLM call failed (attempt 5, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (274s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Apple iPhone 17', 'speicher_gb': 256, 'tarif': 'O2 Mobile on Demand M Plus mit 50 GB+', 'laufzeit_monate': 36, 'heute_eur': 7.0, 'anschluss_eur': 39.99, 'rate_eur': 33.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 14.99, 'monat_gesamt_eur': 48.49, 'kasten': 'Gerät monatlich: 33,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.213,00 €\nTarif monatlich: 14,99 €\nmonatlich gesamt: 48,49 €\nGerät Anzahlung: 7,00 €\neinmaliger Anschlusspreis 39,99 €\nVersandkosten: 6,99 €\neinmalig gesamt: 53,98 €'}
+Gerät: https://www.o2online.de/e-shop/apple/apple-iphone-17-pro-details
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (279s budget left)
+LLM call failed (attempt 5, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (274s budget left)
+LLM call failed (attempt 6, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (269s budget left)
+LLM call failed (attempt 7, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (246s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (238s budget left)
+LLM call failed (attempt 9, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (212s budget left)
+LLM call failed (attempt 10, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (187s budget left)
+LLM call failed (attempt 11, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (177s budget left)
+LLM call failed (attempt 12, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (152s budget left)
+LLM call failed (attempt 13, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (142s budget left)
+LLM call failed (attempt 14, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (132s budget left)
+LLM call failed (attempt 15, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (122s budget left)
+LLM call failed (attempt 16, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (97s budget left)
+LLM call failed (attempt 17, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (87s budget left)
+LLM call failed (attempt 18, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (77s budget left)
+LLM call failed (attempt 19, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (67s budget left)
+  Wahl: tarif 3
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+  0: geklickt=True belegt=False {'geraet': 'Apple iPhone 17 Pro', 'speicher_gb': 256, 'tarif': 'O2 Mobile on Demand M Plus mit 50 GB+', 'laufzeit_monate': 36, 'heute_eur': 1, 'anschluss_eur': 39.99, 'rate_eur': 36.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 14.99, 'monat_gesamt_eur': 51.49, 'kasten': 'Gerät monatlich: 36,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.315,00 €\nTarif monatlich: 14,99 €\nmonatlich gesamt: 51,49 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 39,99 €\nVersandkosten: 6,99 €\neinmalig gesamt: 47,98 €'}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 502: {"type":"about:blank","title":"Bad Gateway","status":502,"detail":"Upstream request failed."}
+ - retrying in 2s (284s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (282s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (279s budget left)
+  1: geklickt=True belegt=False {'geraet': 'Apple iPhone 17 Pro', 'speicher_gb': 256, 'tarif': 'Unlimited 100 MBit/s', 'laufzeit_monate': 36, 'heute_eur': 1.0, 'anschluss_eur': 39.99, 'rate_eur': 36.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 14.99, 'monat_gesamt_eur': 51.49, 'kasten': 'Gerät monatlich: 36,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.315,00 €\nTarif monatlich: 14,99 €\nmonatlich gesamt: 51,49 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 39,99 €\nVersandkosten: 6,99 €\neinmalig gesamt: 47,98 €'}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+  2: geklickt=True belegt=False {'geraet': 'Apple iPhone 17 Pro', 'speicher_gb': 256, 'tarif': '150 GB+', 'laufzeit_monate': 36, 'heute_eur': 1.0, 'anschluss_eur': 39.99, 'rate_eur': 36.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 14.99, 'monat_gesamt_eur': 56.49, 'kasten': '150 GB+ monatlich ab56,49 €für Gerät & Tarif 36 Monate Gerät einmalig: 1,00 € Gerät einmalig: 1,00 € Gerät & Tarif monatlich51,49 € Gerät monatlich: 36,50 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.315,00 € Tarif monatlich: 14,99 € monatlich gesamt: 51,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 39,99 € Versandkosten: 6,99 € einmalig gesamt: 47,98 €'}
+Gerät: https://www.o2online.de/e-shop/apple/apple-iphone-17-pro-max-details
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (282s budget left)
+  Wahl: speicher 2, tarif 4, zahlweise 2
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (282s budget left)
+LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (279s budget left)
+LLM call failed (attempt 5, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (274s budget left)
+LLM call failed (attempt 6, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (254s budget left)
+LLM call failed (attempt 7, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (231s budget left)
+LLM call failed (attempt 8, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (207s budget left)
+LLM call failed (attempt 9, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (182s budget left)
+LLM call failed (attempt 10, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (172s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Apple iPhone 17 Pro Max', 'speicher_gb': 256, 'tarif': 'Unlimited 300 MBit/s', 'laufzeit_monate': 36, 'heute_eur': 1.0, 'anschluss_eur': 0.0, 'rate_eur': 40.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 29.99, 'monat_gesamt_eur': 70.49, 'kasten': 'Gerät monatlich: 40,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.459,00 €\nTarif monatlich: 29,99 €\nmonatlich gesamt: 70,49 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 7,99 €'}
+  1: geklickt=True belegt=False {'kasten': 'Gerät monatlich: 40,50 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.459,00 € Tarif monatlich: 29,99 € (Mindestlaufzeit 24 Monate): monatlich gesamt: 70,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €'}
+  2: geklickt=True belegt=False {'kasten': 'Gerät monatlich: 40,50 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.459,00 € Tarif monatlich: 19,99 € (Mindestlaufzeit 24 Monate): monatlich gesamt: 60,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €'}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (284s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (282s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (279s budget left)
+  3: geklickt=True belegt=False {'geraet': 'Apple iPhone 17 Pro Max', 'speicher_gb': 256, 'tarif': 'Unlimited 100 MBit/s', 'laufzeit_monate': 36, 'heute_eur': 1.0, 'anschluss_eur': 0.0, 'rate_eur': 40.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 19.99, 'monat_gesamt_eur': 60.49, 'kasten': 'Gerät monatlich: 40,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.459,00 €\nTarif monatlich: 19,99 €\nmonatlich gesamt: 60,49 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 7,99 €'}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (282s budget left)
+  4: geklickt=True belegt=True {'geraet': 'Apple iPhone 17 Pro Max', 'speicher_gb': 256, 'tarif': 'O2 Mobile L Plus mit 150 GB+', 'laufzeit_monate': 36, 'heute_eur': 1.0, 'anschluss_eur': 0.0, 'rate_eur': 40.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 19.99, 'monat_gesamt_eur': 60.49, 'kasten': 'Gerät monatlich: 40,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.459,00 €\nTarif monatlich: 19,99 €\nmonatlich gesamt: 60,49 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 7,99 €'}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+  5: geklickt=True belegt=True {'geraet': 'Apple iPhone 17 Pro Max', 'speicher_gb': 256, 'tarif': 'O2 Mobile L Plus mit 150 GB+', 'laufzeit_monate': 24, 'heute_eur': 7.0, 'anschluss_eur': 0.0, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 80.49, 'kasten': '24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich80,49 €'}
+  6: geklickt=True belegt=False {'kasten': 'Gerät monatlich: 40,50 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.459,00 € Tarif monatlich: 14,99 € (Mindestlaufzeit 24 Monate): monatlich gesamt: 55,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 39,99 € Versandkosten: 6,99 € einmalig gesamt: 47,98 €'}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (282s budget left)
+LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (279s budget left)
+LLM call failed (attempt 5, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (274s budget left)
+LLM call failed (attempt 6, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (269s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (261s budget left)
+LLM call failed (attempt 8, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (237s budget left)
+LLM call failed (attempt 9, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (227s budget left)
+LLM call failed (attempt 10, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (217s budget left)
+LLM call failed (attempt 11, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (207s budget left)
+LLM call failed (attempt 12, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (197s budget left)
+LLM call failed (attempt 13, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (187s budget left)
+LLM call failed (attempt 14, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (177s budget left)
+LLM call failed (attempt 15, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (167s budget left)
+  7: geklickt=True belegt=True {'geraet': 'Apple iPhone 17 Pro Max', 'speicher_gb': 256, 'tarif': '50 GB+', 'laufzeit_monate': 24, 'heute_eur': 7.0, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 75.49, 'kasten': '24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich75,49 €'}
+  8: geklickt=True belegt=False {'kasten': 'Gerät monatlich: 48,50 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.755,00 € Tarif monatlich: 29,99 € (Mindestlaufzeit 24 Monate): monatlich gesamt: 78,49 € Gerät Anzahlung: 9,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 15,99 €'}
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (279s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (259s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (253s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (245s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (237s budget left)
+LLM call failed (attempt 9, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (227s budget left)
+LLM call failed (attempt 10, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (217s budget left)
+LLM call failed (attempt 11, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (207s budget left)
+LLM call failed (attempt 12, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (182s budget left)
+LLM call failed (attempt 13, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (157s budget left)
+  9: geklickt=True belegt=False {'geraet': 'Apple iPhone 17 Pro Max', 'speicher_gb': 512, 'tarif': 'Unlimited 300 MBit/s', 'laufzeit_monate': 24, 'heute_eur': 15.0, 'anschluss_eur': 0, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 102.49, 'kasten': 'Unlimited 300 MBit/s monatlich78,49 €für Gerät & Tarif 24 Monate Gerät einmalig: 15,00 € Gerät & Tarif monatlich102,49 €'}
+  10: geklickt=True belegt=False {'kasten': 'Gerät monatlich: 48,50 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.755,00 € Tarif monatlich: 19,99 € (Mindestlaufzeit 24 Monate): monatlich gesamt: 68,49 € Gerät Anzahlung: 9,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 15,99 €'}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (267s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (249s budget left)
+  11: geklickt=True belegt=True {'geraet': 'Apple iPhone 17 Pro Max', 'speicher_gb': 512, 'tarif': 'Unlimited 100 MBit/s', 'laufzeit_monate': 24, 'heute_eur': 15.0, 'anschluss_eur': 0.0, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 92.49, 'kasten': '24 Monate Gerät einmalig: 15,00 € Gerät & Tarif monatlich92,49 €'}
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (284s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (267s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (249s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (228s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (223s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (215s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (207s budget left)
+LLM call failed (attempt 9, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (182s budget left)
+LLM call failed (attempt 10, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (172s budget left)
+LLM call failed (attempt 11, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (162s budget left)
+LLM call failed (attempt 12, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (152s budget left)
+LLM call failed (attempt 13, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (127s budget left)
+LLM call failed (attempt 14, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (117s budget left)
+LLM call failed (attempt 15, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (107s budget left)
+  12: geklickt=True belegt=True {'geraet': 'Apple iPhone 17 Pro Max', 'speicher_gb': 512, 'tarif': 'O2 Mobile L Plus mit 150 GB+', 'laufzeit_monate': 36, 'heute_eur': 9.0, 'anschluss_eur': 0.0, 'rate_eur': 48.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 19.99, 'monat_gesamt_eur': 68.49, 'kasten': 'Gerät monatlich: 48,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.755,00 €\nTarif monatlich: 19,99 €\nmonatlich gesamt: 68,49 €\nGerät Anzahlung: 9,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 15,99 €'}
+  13: geklickt=True belegt=True {'geraet': 'Apple iPhone 17 Pro Max', 'speicher_gb': 512, 'tarif': 'O2 Mobile L Plus mit 150 GB+', 'laufzeit_monate': 36, 'heute_eur': 9.0, 'anschluss_eur': 0.0, 'rate_eur': 48.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 19.99, 'monat_gesamt_eur': 68.49, 'kasten': 'Gerät monatlich: 48,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.755,00 €\nTarif monatlich: 19,99 €\nmonatlich gesamt: 68,49 €\nGerät Anzahlung: 9,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 15,99 €'}
+  14: geklickt=True belegt=False {'kasten': 'Gerät monatlich: 48,50 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.755,00 € Tarif monatlich: 14,99 € (Mindestlaufzeit 24 Monate): monatlich gesamt: 63,49 € Gerät Anzahlung: 9,00 € einmaliger Anschlusspreis 39,99 € Versandkosten: 6,99 € einmalig gesamt: 55,98 €'}
+LLM call failed (attempt 1, busy after 1.5s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 1s (298s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (297s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (280s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 5s (277s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (272s budget left)
+LLM call failed (attempt 6, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (267s budget left)
+LLM call failed (attempt 7, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (259s budget left)
+LLM call failed (attempt 8, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (251s budget left)
+LLM call failed (attempt 9, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (241s budget left)
+LLM call failed (attempt 10, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (231s budget left)
+LLM call failed (attempt 11, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (221s budget left)
+LLM call failed (attempt 12, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (211s budget left)
+  15: geklickt=True belegt=False {'geraet': 'Apple iPhone 17 Pro Max', 'speicher_gb': 512, 'tarif': '50 GB+', 'laufzeit_monate': None, 'heute_eur': 9.0, 'anschluss_eur': 39.99, 'rate_eur': 48.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 14.99, 'monat_gesamt_eur': 63.49, 'kasten': 'Gerät monatlich: 48,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.755,00 €\nTarif monatlich: 14,99 €\nmonatlich gesamt: 63,49 €\nGerät Anzahlung: 9,00 €\neinmaliger Anschlusspreis 39,99 €\nVersandkosten: 6,99 €\neinmalig gesamt: 55,98 €'}
+  Kasten vom Code gelesen: 6, davon belegt 6
+Gerät: https://www.o2online.de/e-shop/apple/apple-iphone-18-pro-256gb-schwarz-details
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+  Wahl: speicher 4
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (269s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Apple iPhone 18 Pro', 'speicher_gb': 256, 'tarif': 'O2 Mobile on Demand M Plus mit 50 GB+', 'laufzeit_monate': 36, 'heute_eur': 1, 'anschluss_eur': 39.99, 'rate_eur': 43.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 14.99, 'monat_gesamt_eur': 58.49, 'kasten': '36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich58,49 € Gerät monatlich: 43,50 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.567,00 € Tarif monatlich: 14,99 € monatlich gesamt: 58,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 39,99 € Versandkosten: 6,99 € einmalig gesamt: 47,98 €'}
+    Wahl nicht übernommen: „512 GB“
+  1: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „1 TB“
+  2: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „2 TB“
+  3: geklickt=False belegt=False {}
+Gerät: https://www.o2online.de/e-shop/apple/apple-iphone-18-pro-max-256gb-schwarz-details
+  Wahl: speicher 4
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (299s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (297s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (294s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Apple iPhone 18 Pro Max', 'speicher_gb': 256, 'tarif': 'O2 Mobile on Demand M Plus mit 50 GB+', 'laufzeit_monate': 36, 'heute_eur': 1, 'anschluss_eur': 39.99, 'rate_eur': 48.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 14.99, 'monat_gesamt_eur': 63.49, 'kasten': 'Gerät monatlich: 48,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.747,00 €\nTarif monatlich: 14,99 €\nmonatlich gesamt: 63,49 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 39,99 €\nVersandkosten: 6,99 €\neinmalig gesamt: 47,98 €'}
+    Wahl nicht übernommen: „512 GB“
+  1: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „1 TB“
+  2: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „2 TB“
+  3: geklickt=False belegt=False {}
+Gerät: https://www.o2online.de/e-shop/apple/apple-iphone-air-details
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (300s budget left)
+  „Anderes Gerät wählen“ verlässt die Geräteseite
+  Wahl: tarif 4
+  0: geklickt=True belegt=False {'geraet': 'Apple iPhone Air', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': 36, 'heute_eur': 7.0, 'anschluss_eur': 39.99, 'rate_eur': 28.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 14.99, 'monat_gesamt_eur': None, 'kasten': 'Gerät monatlich: 28,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.033,00 €\nTarif monatlich: 14,99 €\nmonatlich gesamt: 43,49 €\nGerät Anzahlung: 7,00 €\neinmaliger Anschlusspreis 39,99 €\nVersandkosten: 6,99 €\neinmalig gesamt: 53,98 €'}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15002, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+  1: geklickt=True belegt=False {'geraet': 'Apple iPhone Air', 'speicher_gb': 256, 'tarif': 'O2 Mobile on Demand M Plus mit 50 GB+', 'laufzeit_monate': 36, 'heute_eur': 7.0, 'anschluss_eur': 39.99, 'rate_eur': 28.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 14.99, 'monat_gesamt_eur': 43.49, 'kasten': 'Gerät monatlich: 28,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.033,00 €\nTarif monatlich: 14,99 €\nmonatlich gesamt: 43,49 €\nGerät Anzahlung: 7,00 €\neinmaliger Anschlusspreis 39,99 €\nVersandkosten: 6,99 €\neinmalig gesamt: 53,98 €'}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (267s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (249s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15005, limit=15000)","type":"Over - retrying in 5s (228s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (223s budget left)
+  2: geklickt=True belegt=False {'geraet': 'Apple iPhone Air', 'speicher_gb': 256, 'tarif': 'O2 Mobile on Demand M Plus mit 50 GB+', 'laufzeit_monate': None, 'heute_eur': 7.0, 'anschluss_eur': 39.99, 'rate_eur': 28.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 14.99, 'monat_gesamt_eur': 43.49, 'kasten': 'Gerät monatlich: 28,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.033,00 €\nTarif monatlich: 14,99 €\nmonatlich gesamt: 43,49 €\nGerät Anzahlung: 7,00 €\neinmaliger Anschlusspreis 39,99 €\nVersandkosten: 6,99 €\neinmalig gesamt: 53,98 €'}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15002, limit=15000)","type":"Over - retrying in 1s (285s budget left)
+LLM call failed (attempt 2, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (284s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (282s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (264s budget left)
+LLM call failed (attempt 5, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (259s budget left)
+  3: geklickt=True belegt=True {'geraet': 'Apple iPhone Air', 'speicher_gb': 256, 'tarif': '50 GB+', 'laufzeit_monate': 36, 'heute_eur': 7.0, 'anschluss_eur': 39.99, 'rate_eur': 28.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 14.99, 'monat_gesamt_eur': 43.49, 'kasten': 'Gerät monatlich: 28,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.033,00 €\nTarif monatlich: 14,99 €\nmonatlich gesamt: 43,49 €\nGerät Anzahlung: 7,00 €\neinmaliger Anschlusspreis 39,99 €\nVersandkosten: 6,99 €\neinmalig gesamt: 53,98 €'}
+Gerät: https://www.o2online.de/e-shop/apple/apple-iphone-duo-details
+  Wahl: speicher 4, tarif 3

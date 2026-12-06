@@ -30,7 +30,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 64.35,
-      "kasten": "Speichergröße 256 GB\n256 GB 1 € einmal\n36 Raten 15 €\nEinmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 96,95 € – Angebotspreis 64,35 € pro Monat\nStandardpreis 96,95 € – Angebotspreis 64,35 € pro Monat 96,95 €\n96,95 € 64,35 €\n64,35 € Standard-Versand\t9,98 €"
+      "kasten": "Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 96,95 € – Angebotspreis 64,35 € pro Monat\nStandardpreis 96,95 € – Angebotspreis 64,35 € pro Monat 96,95 €\n96,95 € 64,35 €\n64,35 € Standard-Versand\t9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -42,18 +42,18 @@
     },
     {
      "werte": {
-      "geraet": "Fairphone 6",
-      "speicher_gb": 256,
-      "tarif": "Mobil XL",
-      "laufzeit_monate": 24,
-      "heute_eur": 1.0,
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1,
       "anschluss_eur": null,
       "rate_eur": 22.5,
       "raten": 24,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 70.35,
-      "kasten": "Fairphone 6 Mobil XL mit unbegrenzten GB Einmal 1 € einmal 1 € einmal 1 € Pro Monat Standardpreis 104,45 € – Angebotspreis 70,35 € pro Monat Standardpreis 104,45 € – Angebotspreis 70,35 € pro Monat 104,45 € 104,45 € 70,35 € 70,35 € Standard-Versand 9,98 €"
+      "kasten": "Einmal 1 € einmal 1 € Pro Monat Standardpreis 104,45 € – Angebotspreis 70,35 € pro Monat 104,45 € 70,35 € Standard-Versand 9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -65,18 +65,18 @@
     },
     {
      "werte": {
-      "geraet": "Fairphone 6",
-      "speicher_gb": 256,
-      "tarif": "Mobil XL",
-      "laufzeit_monate": 24,
-      "heute_eur": 1.0,
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1,
       "anschluss_eur": null,
-      "rate_eur": 45.0,
+      "rate_eur": 45,
       "raten": 12,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 88.35,
-      "kasten": "Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 126,95 € – Angebotspreis 88,35 € pro Monat\nStandardpreis 126,95 € – Angebotspreis 88,35 € pro Monat 126,95 €\n126,95 € 88,35 €\n88,35 € Ab dem 13. Monat\t52,35 €\nAb dem 13. Monat\t52,35 € Standard-Versand\t9,98 €"
+      "kasten": "Einmal 1 € einmal 1 € Pro Monat Standardpreis 126,95 € – Angebotspreis 88,35 € pro Monat 126,95 € 88,35 € Ab dem 13. Monat 52,35 € Standard-Versand 9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -89,7 +89,7 @@
     {
      "werte": {
       "geraet": null,
-      "speicher_gb": 256,
+      "speicher_gb": null,
       "tarif": null,
       "laufzeit_monate": null,
       "heute_eur": 549.9,
@@ -99,7 +99,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Einmal 549,90 € einmal\n549,90 € einmal 549,90 €\n549,90 € Standard-Versand\t9,98 €"
+      "kasten": "Einmal 549,90 € einmal 549,90 € Standard-Versand 9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -140,14 +140,14 @@
       "speicher_gb": 128,
       "tarif": "Mobil XS",
       "laufzeit_monate": 24,
-      "heute_eur": 1.0,
+      "heute_eur": 1,
       "anschluss_eur": null,
       "rate_eur": 14.5,
       "raten": 36,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 35.95,
-      "kasten": "Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 46,45 € – Angebotspreis 35,95 € pro Monat\nStandardpreis 46,45 € – Angebotspreis 35,95 € pro Monat 46,45 €\n46,45 € 35,95 €\n35,95 € Standard-Versand\t9,98 €"
+      "kasten": "Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 46,45 € – Angebotspreis 35,95 € pro Monat\nStandardpreis 46,45 € – Angebotspreis 35,95 € pro Monat 46,45 €\n46,45 € 35,95 €\n35,95 € Standard-Versand 9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -161,10 +161,10 @@
     },
     {
      "werte": {
-      "geraet": "Google Pixel 10a",
+      "geraet": null,
       "speicher_gb": 128,
       "tarif": "18 GB Mobil XS",
-      "laufzeit_monate": 24,
+      "laufzeit_monate": null,
       "heute_eur": 1,
       "anschluss_eur": null,
       "rate_eur": 21.75,
@@ -172,7 +172,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 43.2,
-      "kasten": "Einmal 1 € einmal 1 € einmal 1 € Pro Monat Standardpreis 53,70 € – Angebotspreis 43,20 € pro Monat Standardpreis 53,70 € – Angebotspreis 43,20 € pro Monat 53,70 € 53,70 € 43,20 € 43,20 € Standard-Versand 9,98 €"
+      "kasten": "Einmal 1 € einmal 1 € Pro Monat Standardpreis 53,70 € – Angebotspreis 43,20 € pro Monat 53,70 € 43,20 € Standard-Versand 9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -186,18 +186,18 @@
     },
     {
      "werte": {
-      "geraet": "Google Pixel 10a",
+      "geraet": null,
       "speicher_gb": 128,
-      "tarif": "Mobil XS",
-      "laufzeit_monate": 24,
+      "tarif": "18 GB Mobil XS",
+      "laufzeit_monate": null,
       "heute_eur": 1,
-      "anschluss_eur": 0,
+      "anschluss_eur": null,
       "rate_eur": 43.5,
       "raten": 12,
       "schlussrate_eur": null,
-      "tarif_eur": 75.45,
+      "tarif_eur": 21.45,
       "monat_gesamt_eur": 64.95,
-      "kasten": "Einmal 1 € einmal 1 € einmal 1 € Pro Monat Standardpreis 75,45 € – Angebotspreis 64,95 € pro Monat Standardpreis 75,45 € – Angebotspreis 64,95 € pro Monat 75,45 € 75,45 € 64,95 € 64,95 € Ab dem 13. Monat 21,45 € Ab dem 13. Monat 21,45 € Standard-Versand 9,98 €"
+      "kasten": "Einmal 1 € einmal 1 € Pro Monat Standardpreis 75,45 € – Angebotspreis 64,95 € pro Monat 75,45 € 64,95 € Ab dem 13. Monat 21,45 € Standard-Versand 9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -213,7 +213,7 @@
      "werte": {
       "geraet": null,
       "speicher_gb": 128,
-      "tarif": null,
+      "tarif": "18 GB Mobil XS",
       "laufzeit_monate": null,
       "heute_eur": 549.9,
       "anschluss_eur": null,
@@ -222,7 +222,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Einmal 549,90 € einmal\n549,90 € einmal 549,90 €\n549,90 € Standard-Versand\t9,98 €"
+      "kasten": "Einmal 549,90 € einmal 549,90 € Standard-Versand 9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -236,18 +236,18 @@
     },
     {
      "werte": {
-      "geraet": "Google Pixel 10a",
+      "geraet": null,
       "speicher_gb": 128,
-      "tarif": "Mobil S",
+      "tarif": "35 GB Mobil S",
       "laufzeit_monate": null,
-      "heute_eur": 1.0,
+      "heute_eur": 1,
       "anschluss_eur": null,
       "rate_eur": 14.5,
       "raten": 36,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 44.95,
-      "kasten": "Einmal 1 € einmal 1 € einmal 1 € Pro Monat Standardpreis 56,45 € – Angebotspreis 44,95 € pro Monat Standardpreis 56,45 € – Angebotspreis 44,95 € pro Monat 56,45 € 56,45 € 44,95 € 44,95 € Standard-Versand 9,98 €"
+      "kasten": "Einmal 1 € einmal 1 € Pro Monat Standardpreis 56,45 € – Angebotspreis 44,95 € pro Monat 56,45 € 44,95 € Standard-Versand 9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -261,18 +261,18 @@
     },
     {
      "werte": {
-      "geraet": "Google Pixel 10a",
+      "geraet": null,
       "speicher_gb": 128,
-      "tarif": "Mobil S",
+      "tarif": "35 GB Mobil S",
       "laufzeit_monate": null,
-      "heute_eur": 1.0,
+      "heute_eur": 1,
       "anschluss_eur": null,
       "rate_eur": 21.75,
       "raten": 24,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 51.7,
-      "kasten": "Einmal 1 € einmal 1 € einmal 1 € Pro Monat Standardpreis 63,70 € – Angebotspreis 51,70 € pro Monat Standardpreis 63,70 € – Angebotspreis 51,70 € pro Monat 63,70 € 63,70 € 51,70 € 51,70 € Standard-Versand 9,98 €"
+      "kasten": "Einmal 1 € einmal 1 € Pro Monat Standardpreis 63,70 € – Angebotspreis 51,70 € pro Monat 63,70 € 51,70 € Standard-Versand 9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -286,18 +286,18 @@
     },
     {
      "werte": {
-      "geraet": "Google Pixel 10a",
+      "geraet": null,
       "speicher_gb": 128,
-      "tarif": "Mobil S",
+      "tarif": "35 GB Mobil S",
       "laufzeit_monate": null,
       "heute_eur": 1,
       "anschluss_eur": null,
       "rate_eur": 43.5,
       "raten": 12,
       "schlussrate_eur": null,
-      "tarif_eur": null,
+      "tarif_eur": 31.45,
       "monat_gesamt_eur": 71.95,
-      "kasten": "Google Pixel 10a Mobil S mit 35 GB\nEinmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 85,45 € – Angebotspreis 71,95 € pro Monat\nStandardpreis 85,45 € – Angebotspreis 71,95 € pro Monat 85,45 €\n85,45 € 71,95 €\n71,95 € Ab dem 13. Monat\t31,45 €\nAb dem 13. Monat\t31,45 € Standard-Versand\t9,98 €"
+      "kasten": "Einmal 1 € einmal 1 € Pro Monat Standardpreis 85,45 € – Angebotspreis 71,95 € pro Monat 85,45 € 71,95 € Ab dem 13. Monat 31,45 € Standard-Versand 9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -336,18 +336,18 @@
     },
     {
      "werte": {
-      "geraet": "Google Pixel 10a",
+      "geraet": null,
       "speicher_gb": 128,
-      "tarif": "Mobil M",
+      "tarif": "60 GB Mobil M",
       "laufzeit_monate": null,
-      "heute_eur": 1.0,
+      "heute_eur": 1,
       "anschluss_eur": null,
       "rate_eur": 14.5,
       "raten": 36,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 44.85,
-      "kasten": "Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 66,45 € – Angebotspreis 44,85 € pro Monat\nStandardpreis 66,45 € – Angebotspreis 44,85 € pro Monat 66,45 €\n66,45 € 44,85 €\n44,85 € Standard-Versand\t9,98 €"
+      "kasten": "Einmal 1 € einmal 1 € Pro Monat Standardpreis 66,45 € – Angebotspreis 44,85 € pro Monat 66,45 € 44,85 € Standard-Versand 9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -361,18 +361,18 @@
     },
     {
      "werte": {
-      "geraet": "Google Pixel 10a",
+      "geraet": null,
       "speicher_gb": 128,
-      "tarif": "Mobil M",
-      "laufzeit_monate": 24,
-      "heute_eur": 1.0,
+      "tarif": "60 GB Mobil M",
+      "laufzeit_monate": null,
+      "heute_eur": 1,
       "anschluss_eur": null,
       "rate_eur": 21.75,
       "raten": 24,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 51.6,
-      "kasten": "Einmal 1 € einmal 1 € einmal 1 € Pro Monat Standardpreis 73,70 € – Angebotspreis 51,60 € pro Monat Standardpreis 73,70 € – Angebotspreis 51,60 € pro Monat 73,70 € 73,70 € 51,60 € 51,60 € Standard-Versand 9,98 €"
+      "kasten": "Einmal 1 € einmal 1 € Pro Monat Standardpreis 73,70 € – Angebotspreis 51,60 € pro Monat 73,70 € 51,60 € Standard-Versand 9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -386,18 +386,18 @@
     },
     {
      "werte": {
-      "geraet": "Google Pixel 10a",
+      "geraet": null,
       "speicher_gb": 128,
-      "tarif": "Mobil M",
+      "tarif": "60 GB Mobil M",
       "laufzeit_monate": null,
       "heute_eur": 1,
       "anschluss_eur": null,
       "rate_eur": 43.5,
       "raten": 12,
       "schlussrate_eur": null,
-      "tarif_eur": null,
+      "tarif_eur": 31.35,
       "monat_gesamt_eur": 71.85,
-      "kasten": "Google Pixel 10a Mobil M mit 60 GB\nEinmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 95,45 € – Angebotspreis 71,85 € pro Monat\nStandardpreis 95,45 € – Angebotspreis 71,85 € pro Monat 95,45 €\n95,45 € 71,85 €\n71,85 € Ab dem 13. Monat 31,35 €\nAb dem 13. Monat 31,35 € Standard-Versand 9,98 €"
+      "kasten": "Einmal 1 € einmal 1 € Pro Monat Standardpreis 95,45 € – Angebotspreis 71,85 € pro Monat 95,45 € 71,85 € Ab dem 13. Monat 31,35 € Standard-Versand 9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -436,9 +436,9 @@
     },
     {
      "werte": {
-      "geraet": "Google Pixel 10a",
+      "geraet": null,
       "speicher_gb": 128,
-      "tarif": "Mobil L",
+      "tarif": "120 GB Mobil L",
       "laufzeit_monate": null,
       "heute_eur": 1,
       "anschluss_eur": null,
@@ -447,7 +447,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 51.35,
-      "kasten": "Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 76,45 € – Angebotspreis 51,35 € pro Monat\nStandardpreis 76,45 € – Angebotspreis 51,35 € pro Monat 76,45 €\n76,45 € 51,35 €\n51,35 € Standard-Versand 9,98 €"
+      "kasten": "Einmal 1 € einmal 1 € Pro Monat Standardpreis 76,45 € – Angebotspreis 51,35 € pro Monat 76,45 € 51,35 € Standard-Versand 9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -461,9 +461,9 @@
     },
     {
      "werte": {
-      "geraet": "Google Pixel 10a",
+      "geraet": null,
       "speicher_gb": 128,
-      "tarif": "Mobil L",
+      "tarif": "120 GB Mobil L",
       "laufzeit_monate": 24,
       "heute_eur": 1,
       "anschluss_eur": null,
@@ -472,7 +472,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 57.85,
-      "kasten": "Google Pixel 10a Mobil L mit 120 GB Einmal 1 € einmal 1 € einmal 1 € Pro Monat Standardpreis 83,70 € – Angebotspreis 57,85 € pro Monat Standardpreis 83,70 € – Angebotspreis 57,85 € pro Monat 83,70 € 83,70 € 57,85 € 57,85 € Standard-Versand 9,98 €"
+      "kasten": "Einmal 1 € einmal 1 € Pro Monat Standardpreis 83,70 € – Angebotspreis 57,85 € pro Monat 83,70 € 57,85 € Standard-Versand 9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -486,18 +486,18 @@
     },
     {
      "werte": {
-      "geraet": "Google Pixel 10a",
+      "geraet": null,
       "speicher_gb": 128,
-      "tarif": "Mobil L mit 120 GB",
-      "laufzeit_monate": null,
+      "tarif": "120 GB Mobil L",
+      "laufzeit_monate": 24,
       "heute_eur": 1,
       "anschluss_eur": null,
       "rate_eur": 43.5,
       "raten": 12,
       "schlussrate_eur": null,
-      "tarif_eur": null,
+      "tarif_eur": 38.35,
       "monat_gesamt_eur": 77.35,
-      "kasten": "Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 105,45 € – Angebotspreis 77,35 € pro Monat\nStandardpreis 105,45 € – Angebotspreis 77,35 € pro Monat 105,45 €\n105,45 € 77,35 €\n77,35 € Ab dem 13. Monat\t38,35 €\nAb dem 13. Monat\t38,35 € Standard-Versand\t9,98 €"
+      "kasten": "Einmal 1 € einmal 1 € Pro Monat Standardpreis 105,45 € – Angebotspreis 77,35 € pro Monat 105,45 € 77,35 € Ab dem 13. Monat 38,35 € Standard-Versand 9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -536,18 +536,18 @@
     },
     {
      "werte": {
-      "geraet": "Google Pixel 10a",
+      "geraet": null,
       "speicher_gb": 128,
       "tarif": "Unbegrenzt Mobil XL",
-      "laufzeit_monate": null,
-      "heute_eur": 1.0,
+      "laufzeit_monate": 36,
+      "heute_eur": 1,
       "anschluss_eur": null,
       "rate_eur": 14.5,
       "raten": 36,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 63.85,
-      "kasten": "Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 96,45 € – Angebotspreis 63,85 € pro Monat\nStandardpreis 96,45 € – Angebotspreis 63,85 € pro Monat 96,45 €\n96,45 € 63,85 €\n63,85 € Standard-Versand 9,98 €"
+      "kasten": "Einmal 1 € einmal 1 € Pro Monat Standardpreis 96,45 € – Angebotspreis 63,85 € pro Monat 96,45 € 63,85 € Standard-Versand 9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -561,18 +561,18 @@
     },
     {
      "werte": {
-      "geraet": "Google Pixel 10a",
+      "geraet": null,
       "speicher_gb": 128,
       "tarif": "Unbegrenzt Mobil XL",
       "laufzeit_monate": 24,
-      "heute_eur": 1.0,
+      "heute_eur": 1,
       "anschluss_eur": null,
       "rate_eur": 21.75,
       "raten": 24,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 69.6,
-      "kasten": "Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 103,70 € – Angebotspreis 69,60 € pro Monat\nStandardpreis 103,70 € – Angebotspreis 69,60 € pro Monat 103,70 €\n103,70 € 69,60 €\n69,60 € Standard-Versand\t9,98 €"
+      "kasten": "Einmal 1 € einmal 1 € Pro Monat Standardpreis 103,70 € – Angebotspreis 69,60 € pro Monat 103,70 € 69,60 € Standard-Versand 9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -586,18 +586,18 @@
     },
     {
      "werte": {
-      "geraet": "Google Pixel 10a",
+      "geraet": null,
       "speicher_gb": 128,
-      "tarif": "Mobil XL",
+      "tarif": "Unbegrenzt Mobil XL",
       "laufzeit_monate": 24,
-      "heute_eur": 1.0,
+      "heute_eur": 1,
       "anschluss_eur": null,
       "rate_eur": 43.5,
       "raten": 12,
-      "schlussrate_eur": 52.35,
+      "schlussrate_eur": null,
       "tarif_eur": 52.35,
       "monat_gesamt_eur": 86.85,
-      "kasten": "Einmal 1 € einmal\nPro Monat Standardpreis 125,45 € – Angebotspreis 86,85 € pro Monat\n86,85 € Ab dem 13. Monat\t52,35 €\nStandard-Versand\t9,98 €"
+      "kasten": "Einmal 1 € einmal 1 € Pro Monat Standardpreis 125,45 € – Angebotspreis 86,85 € pro Monat 125,45 € 86,85 € Ab dem 13. Monat 52,35 € Standard-Versand 9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -908,7 +908,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 75.95,
-      "kasten": "Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 86,45 € – Angebotspreis 75,95 € pro Monat\nStandardpreis 86,45 € – Angebotspreis 75,95 € pro Monat 86,45 €\n86,45 € 75,95 €\n75,95 € Standard-Versand\t9,98 €"
+      "kasten": "Google Pixel 11 Pro Fold Mobil XS mit 18 GB\nEinmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 86,45 € – Angebotspreis 75,95 € pro Monat\nStandardpreis 86,45 € – Angebotspreis 75,95 € pro Monat 86,45 €\n86,45 € 75,95 €\n75,95 € Standard-Versand 9,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -922,17 +922,17 @@
     {
      "werte": {
       "geraet": "Google Pixel 11 Pro Fold",
-      "speicher_gb": 256,
+      "speicher_gb": null,
       "tarif": "Mobil XS",
-      "laufzeit_monate": 24,
+      "laufzeit_monate": null,
       "heute_eur": 1,
-      "anschluss_eur": null,
+      "anschluss_eur": 0,
       "rate_eur": 81.75,
       "raten": 24,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 103.2,
-      "kasten": "Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 113,70 € – Angebotspreis 103,20 € pro Monat\nStandardpreis 113,70 € – Angebotspreis 103,20 € pro Monat 113,70 €\n113,70 € 103,20 €\n103,20 € Standard-Versand\t9,98 €"
+      "kasten": "Google Pixel 11 Pro Fold Mobil XS mit 18 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 113,70 € – Angebotspreis 103,20 € pro Monat 113,70 € 103,20 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -946,17 +946,17 @@
     {
      "werte": {
       "geraet": "Google Pixel 11 Pro Fold",
-      "speicher_gb": 256,
+      "speicher_gb": null,
       "tarif": "Mobil XS",
-      "laufzeit_monate": 12,
+      "laufzeit_monate": null,
       "heute_eur": 1,
-      "anschluss_eur": null,
+      "anschluss_eur": 0,
       "rate_eur": 163.5,
       "raten": 12,
       "schlussrate_eur": null,
-      "tarif_eur": 21.45,
+      "tarif_eur": null,
       "monat_gesamt_eur": 184.95,
-      "kasten": "Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 195,45 € – Angebotspreis 184,95 € pro Monat\nStandardpreis 195,45 € – Angebotspreis 184,95 € pro Monat 195,45 €\n195,45 € 184,95 €\n184,95 € Ab dem 13. Monat 21,45 €\nAb dem 13. Monat 21,45 € Standard-Versand 9,98 €"
+      "kasten": "Google Pixel 11 Pro Fold Mobil XS mit 18 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 195,45 € – Angebotspreis 184,95 € pro Monat 195,45 € 184,95 € Ab dem 13. Monat 21,45 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -969,8 +969,8 @@
     },
     {
      "werte": {
-      "geraet": null,
-      "speicher_gb": 256,
+      "geraet": "Google Pixel 11 Pro Fold",
+      "speicher_gb": null,
       "tarif": null,
       "laufzeit_monate": null,
       "heute_eur": 1999.9,
@@ -980,7 +980,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Einmal 1999,90 € einmal\n1999,90 € einmal 1999,90 €\n1999,90 € Standard-Versand\t9,98 €"
+      "kasten": "Google Pixel 11 Pro Fold ohne Vertrag Preisübersicht Einmal 1999,90 € einmal 1999,90 € Standard-Versand 9,98 € Weiter mit diesem Angebot Schon Kund:in? Vertrag verlängern"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -994,17 +994,17 @@
     {
      "werte": {
       "geraet": "Google Pixel 11 Pro Fold",
-      "speicher_gb": 256,
+      "speicher_gb": null,
       "tarif": "Mobil S",
-      "laufzeit_monate": 24,
+      "laufzeit_monate": null,
       "heute_eur": 1,
-      "anschluss_eur": null,
+      "anschluss_eur": 0,
       "rate_eur": 54.5,
       "raten": 36,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 85.95,
-      "kasten": "Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 96,45 € – Angebotspreis 85,95 € pro Monat\nStandardpreis 96,45 € – Angebotspreis 85,95 € pro Monat 96,45 €\n96,45 € 85,95 €\n85,95 € Standard-Versand\t9,98 €"
+      "kasten": "Google Pixel 11 Pro Fold Mobil S mit 35 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 96,45 € – Angebotspreis 85,95 € pro Monat 96,45 € 85,95 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -1018,17 +1018,17 @@
     {
      "werte": {
       "geraet": "Google Pixel 11 Pro Fold",
-      "speicher_gb": 256,
+      "speicher_gb": null,
       "tarif": "Mobil S",
-      "laufzeit_monate": 24,
+      "laufzeit_monate": null,
       "heute_eur": 1,
-      "anschluss_eur": null,
+      "anschluss_eur": 0,
       "rate_eur": 81.75,
       "raten": 24,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 113.2,
-      "kasten": "Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 123,70 € – Angebotspreis 113,20 € pro Monat\nStandardpreis 123,70 € – Angebotspreis 113,20 € pro Monat 123,70 €\n123,70 € 113,20 €\n113,20 € Standard-Versand\t9,98 €"
+      "kasten": "Google Pixel 11 Pro Fold Mobil S mit 35 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 123,70 € – Angebotspreis 113,20 € pro Monat 123,70 € 113,20 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -1042,17 +1042,17 @@
     {
      "werte": {
       "geraet": "Google Pixel 11 Pro Fold",
-      "speicher_gb": 256,
+      "speicher_gb": null,
       "tarif": "Mobil S",
       "laufzeit_monate": null,
       "heute_eur": 1,
-      "anschluss_eur": null,
+      "anschluss_eur": 0,
       "rate_eur": 163.5,
       "raten": 12,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 194.95,
-      "kasten": "Google Pixel 11 Pro Fold Mobil S mit 35 GB\nEinmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 205,45 € – Angebotspreis 194,95 € pro Monat\nStandardpreis 205,45 € – Angebotspreis 194,95 € pro Monat 205,45 €\n205,45 € 194,95 €\n194,95 € Ab dem 13. Monat\t31,45 €\nAb dem 13. Monat\t31,45 € Standard-Versand\t9,98 €"
+      "kasten": "Google Pixel 11 Pro Fold Mobil S mit 35 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 205,45 € – Angebotspreis 194,95 € pro Monat 205,45 € 194,95 € Ab dem 13. Monat 31,45 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -1090,17 +1090,17 @@
     {
      "werte": {
       "geraet": "Google Pixel 11 Pro Fold",
-      "speicher_gb": 256,
+      "speicher_gb": null,
       "tarif": "Mobil M",
       "laufzeit_monate": null,
       "heute_eur": 1,
-      "anschluss_eur": null,
+      "anschluss_eur": 0,
       "rate_eur": 54.5,
       "raten": 36,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 84.85,
-      "kasten": "Einmal 1 € einmal 1 € Pro Monat Standardpreis 106,45 € – Angebotspreis 84,85 € pro Monat Standardpreis 106,45 € – Angebotspreis 84,85 € pro Monat 106,45 € 106,45 € 84,85 € 84,85 € Standard-Versand 9,98 €"
+      "kasten": "Google Pixel 11 Pro Fold Mobil M mit 60 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 106,45 € – Angebotspreis 84,85 € pro Monat 106,45 € 84,85 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -1114,17 +1114,17 @@
     {
      "werte": {
       "geraet": "Google Pixel 11 Pro Fold",
-      "speicher_gb": 256,
+      "speicher_gb": null,
       "tarif": "Mobil M",
-      "laufzeit_monate": 24,
+      "laufzeit_monate": null,
       "heute_eur": 1,
-      "anschluss_eur": null,
+      "anschluss_eur": 0,
       "rate_eur": 81.75,
       "raten": 24,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 111.6,
-      "kasten": "Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 133,70 € – Angebotspreis 111,60 € pro Monat\nStandardpreis 133,70 € – Angebotspreis 111,60 € pro Monat 133,70 €\n133,70 € 111,60 €\n111,60 € Standard-Versand\t9,98 €"
+      "kasten": "Google Pixel 11 Pro Fold Mobil M mit 60 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 133,70 € – Angebotspreis 111,60 € pro Monat 133,70 € 111,60 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -1138,17 +1138,17 @@
     {
      "werte": {
       "geraet": "Google Pixel 11 Pro Fold",
-      "speicher_gb": 256,
+      "speicher_gb": null,
       "tarif": "Mobil M",
       "laufzeit_monate": null,
       "heute_eur": 1,
-      "anschluss_eur": null,
+      "anschluss_eur": 0,
       "rate_eur": 163.5,
       "raten": 12,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 191.85,
-      "kasten": "Einmal 1 € einmal 1 € einmal 1 € Pro Monat Standardpreis 215,45 € – Angebotspreis 191,85 € pro Monat Standardpreis 215,45 € – Angebotspreis 191,85 € pro Monat 215,45 € 215,45 € 191,85 € 191,85 € Ab dem 13. Monat 31,35 € Ab dem 13. Monat 31,35 € Standard-Versand 9,98 €"
+      "kasten": "Google Pixel 11 Pro Fold Mobil M mit 60 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 215,45 € – Angebotspreis 191,85 € pro Monat 215,45 € 191,85 € Ab dem 13. Monat 31,35 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -1186,17 +1186,17 @@
     {
      "werte": {
       "geraet": "Google Pixel 11 Pro Fold",
-      "speicher_gb": 256,
+      "speicher_gb": null,
       "tarif": "Mobil L",
-      "laufzeit_monate": 36,
+      "laufzeit_monate": null,
       "heute_eur": 1,
-      "anschluss_eur": null,
+      "anschluss_eur": 0,
       "rate_eur": 54.5,
       "raten": 36,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": 91.35,
-      "kasten": "Einmal 1 € einmal 1 € einmal 1 € Pro Monat Standardpreis 116,45 € – Angebotspreis 91,35 € pro Monat Standardpreis 116,45 € – Angebotspreis 91,35 € pro Monat 116,45 € 116,45 € 91,35 € 91,35 € Standard-Versand 9,98 €"
+      "kasten": "Google Pixel 11 Pro Fold Mobil L mit 120 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 116,45 € – Angebotspreis 91,35 € pro Monat 116,45 € 91,35 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -1210,20 +1210,22 @@
     {
      "werte": {
       "geraet": "Google Pixel 11 Pro Fold",
-      "speicher_gb": 256,
-      "tarif": "Mobil L",
-      "laufzeit_monate": null,
+      "speicher_gb": null,
+      "tarif": "120 GB Mobil L",
+      "laufzeit_monate": 24,
       "heute_eur": 1,
       "anschluss_eur": null,
       "rate_eur": 81.75,
       "raten": 24,
       "schlussrate_eur": null,
-      "tarif_eur": null,
+      "tarif_eur": 36.1,
       "monat_gesamt_eur": 117.85,
-      "kasten": "Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 143,70 € – Angebotspreis 117,85 € pro Monat\nStandardpreis 143,70 € – Angebotspreis 117,85 € pro Monat 143,70 €\n143,70 € 117,85 €\n117,85 € Standard-Versand\t9,98 €"
+      "kasten": "Google Pixel 11 Pro Fold Mobil L mit 120 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 143,70 € – Angebotspreis 117,85 € pro Monat 143,70 € 117,85 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern"
      },
-     "nicht_belegt": [],
-     "belegt": true,
+     "nicht_belegt": [
+      "tarif_eur"
+     ],
+     "belegt": false,
      "geklickt": true,
      "bild": "abb06a7932.png",
      "gewaehlt": [
@@ -1234,17 +1236,17 @@
     {
      "werte": {
       "geraet": "Google Pixel 11 Pro Fold",
-      "speicher_gb": 256,
-      "tarif": "Mobil L",
-      "laufzeit_monate": 24,
+      "speicher_gb": null,
+      "tarif": "120 GB Mobil L",
+      "laufzeit_monate": null,
       "heute_eur": 1,
-      "anschluss_eur": 1,
+      "anschluss_eur": null,
       "rate_eur": 163.5,
       "raten": 12,
       "schlussrate_eur": 38.35,
-      "tarif_eur": 197.35,
+      "tarif_eur": 38.35,
       "monat_gesamt_eur": 197.35,
-      "kasten": "Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 225,45 € – Angebotspreis 197,35 € pro Monat\nStandardpreis 225,45 € – Angebotspreis 197,35 € pro Monat 225,45 €\n225,45 € 197,35 €\n197,35 € Ab dem 13. Monat 38,35 €\nAb dem 13. Monat 38,35 € Standard-Versand 9,98 €"
+      "kasten": "Google Pixel 11 Pro Fold Mobil L mit 120 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 225,45 € – Angebotspreis 197,35 € pro Monat 225,45 € 197,35 € Ab dem 13. Monat 38,35 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -1282,20 +1284,22 @@
     {
      "werte": {
       "geraet": "Google Pixel 11 Pro Fold",
-      "speicher_gb": 256,
+      "speicher_gb": null,
       "tarif": "Unbegrenzt Mobil XL",
-      "laufzeit_monate": null,
+      "laufzeit_monate": 36,
       "heute_eur": 1,
       "anschluss_eur": null,
       "rate_eur": 54.5,
       "raten": 36,
       "schlussrate_eur": null,
-      "tarif_eur": null,
+      "tarif_eur": 49.35,
       "monat_gesamt_eur": 103.85,
-      "kasten": "Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 136,45 € – Angebotspreis 103,85 € pro Monat\nStandardpreis 136,45 € – Angebotspreis 103,85 € pro Monat 136,45 €\n136,45 € 103,85 €\n103,85 € Standard-Versand\t9,98 €"
+      "kasten": "Google Pixel 11 Pro Fold Mobil XL mit unbegrenzten GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 136,45 € – Angebotspreis 103,85 € pro Monat 136,45 € 103,85 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern"
      },
-     "nicht_belegt": [],
-     "belegt": true,
+     "nicht_belegt": [
+      "tarif_eur"
+     ],
+     "belegt": false,
      "geklickt": true,
      "bild": "aecbefaf4d.png",
      "gewaehlt": [
@@ -1306,20 +1310,22 @@
     {
      "werte": {
       "geraet": "Google Pixel 11 Pro Fold",
-      "speicher_gb": 256,
-      "tarif": "Mobil XL mit unbegrenzten GB",
+      "speicher_gb": null,
+      "tarif": "Unbegrenzt Mobil XL",
       "laufzeit_monate": 24,
       "heute_eur": 1,
       "anschluss_eur": null,
       "rate_eur": 81.75,
       "raten": 24,
       "schlussrate_eur": null,
-      "tarif_eur": null,
+      "tarif_eur": 47.85,
       "monat_gesamt_eur": 129.6,
-      "kasten": "Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 163,70 € – Angebotspreis 129,60 € pro Monat\nStandardpreis 163,70 € – Angebotspreis 129,60 € pro Monat 163,70 €\n163,70 € 129,60 €\n129,60 € Standard-Versand\t9,98 €"
+      "kasten": "Google Pixel 11 Pro Fold Mobil XL mit unbegrenzten GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 163,70 € – Angebotspreis 129,60 € pro Monat 163,70 € 129,60 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern"
      },
-     "nicht_belegt": [],
-     "belegt": true,
+     "nicht_belegt": [
+      "tarif_eur"
+     ],
+     "belegt": false,
      "geklickt": true,
      "bild": "5a23a3c2a0.png",
      "gewaehlt": [
@@ -1330,17 +1336,17 @@
     {
      "werte": {
       "geraet": "Google Pixel 11 Pro Fold",
-      "speicher_gb": 256,
+      "speicher_gb": null,
       "tarif": "Unbegrenzt Mobil XL",
       "laufzeit_monate": null,
       "heute_eur": 1,
       "anschluss_eur": null,
       "rate_eur": 163.5,
       "raten": 12,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
+      "schlussrate_eur": 52.35,
+      "tarif_eur": 52.35,
       "monat_gesamt_eur": 206.85,
-      "kasten": "Einmal: 1 € einmal. Pro Monat: Standardpreis 245,45 € – Angebotspreis 206,85 € pro Monat. Ab dem 13. Monat: 52,35 €. Standard-Versand: 9,98 €."
+      "kasten": "Google Pixel 11 Pro Fold Mobil XL mit unbegrenzten GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 245,45 € – Angebotspreis 206,85 € pro Monat 245,45 € 206,85 € Ab dem 13. Monat 52,35 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -1376,10 +1382,46 @@
      ]
     }
    ]
-  }
- ]
-}
-t": [],
+  },
+  {
+   "url": "https://www.vodafone.de/privat/handys/google-pixel-11-pro-xl.html",
+   "soll": 40,
+   "achsen": {
+    "speicher": [
+     "256 GB 1 € einmal",
+     "512 GB 1 € einmal"
+    ],
+    "tarif": [
+     "18 GB Mobil XS",
+     "35 GB Mobil S",
+     "60 GB Mobil M",
+     "120 GB Mobil L",
+     "Unbegrenzt Mobil XL"
+    ],
+    "zahlweise": [
+     "36 Raten 34,50 €",
+     "24 Raten 51,75 €",
+     "12 Raten 103,50 €",
+     "Einmal 1399,90 €"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Google Pixel 11 Pro XL",
+      "speicher_gb": 256,
+      "tarif": "Mobil XS",
+      "laufzeit_monate": 24,
+      "heute_eur": 1,
+      "anschluss_eur": null,
+      "rate_eur": 34.5,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 55.95,
+      "kasten": "Einmal: 1 € einmal. Pro Monat: Standardpreis 66,45 € – Angebotspreis 55,95 € pro Monat. Standard-Versand: 9,98 €."
+     },
+     "nicht_belegt": [],
      "belegt": true,
      "geklickt": true,
      "bild": "6192a7cf18.png",

@@ -65,9 +65,10 @@
   },
   {
    "url": "https://www.otelo.de/handy-mit-vertrag/apple/iphone-17e",
-   "soll": 3,
+   "soll": 4,
    "achsen": {
     "tarif": [
+     "Weiter zur Tarif-Auswahl",
      "Standard-Tarife",
      "Young-Tarife",
      "Prepaid-Tarif"
@@ -75,13 +76,29 @@
    },
    "kombinationen": [
     {
-     "werte": {},
-     "nicht_belegt": [],
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": "ALLNET-FLAT MAX UNLIMITED",
+      "laufzeit_monate": 24,
+      "heute_eur": 188.99,
+      "anschluss_eur": 9.99,
+      "rate_eur": 20.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 29.99,
+      "monat_gesamt_eur": 49.99,
+      "kasten": "Neuer Gesamtpreis: Einmaliger Preis 188,99 €.\nEinmaliger Preis 188,99€\n188,99€ 188,99€\nMonatlicher Preis 49,99€\n49,99€ 49,99€"
+     },
+     "nicht_belegt": [
+      "anschluss_eur",
+      "rate_eur"
+     ],
      "belegt": false,
-     "geklickt": false,
+     "geklickt": true,
      "bild": "7946ab6f67.png",
      "gewaehlt": [
-      "Standard-Tarife"
+      "Weiter zur Tarif-Auswahl"
      ]
     },
     {
@@ -91,6 +108,16 @@
      "geklickt": false,
      "bild": "b0f9404af9.png",
      "gewaehlt": [
+      "Standard-Tarife"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "9a676c629c.png",
+     "gewaehlt": [
       "Young-Tarife"
      ]
     },
@@ -114,7 +141,7 @@
      ],
      "belegt": false,
      "geklickt": true,
-     "bild": "9a676c629c.png",
+     "bild": "21bf939b2a.png",
      "gewaehlt": [
       "Prepaid-Tarif"
      ]
@@ -123,9 +150,10 @@
   },
   {
    "url": "https://www.otelo.de/handy-mit-vertrag/google/pixel-10a",
-   "soll": 3,
+   "soll": 4,
    "achsen": {
     "tarif": [
+     "Weiter zur Tarif-Auswahl",
      "Standard-Tarife",
      "Young-Tarife",
      "Prepaid-Tarif"
@@ -133,13 +161,28 @@
    },
    "kombinationen": [
     {
-     "werte": {},
-     "nicht_belegt": [],
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": "ALLNET-FLAT MAX UNLIMITED",
+      "laufzeit_monate": 24,
+      "heute_eur": 1.0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 20.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 29.99,
+      "monat_gesamt_eur": 49.99,
+      "kasten": "Speicherplatz 128 GB\nEinmalig 1,00€\n1,00€ 1,00€\nALLNET-FLAT MAX UNLIMITED Black Deal: Unbegrenzte GB\nAnschlusspreis Alter Preis: 39,99 €, aktueller Preis: 9,99 €\nAlter Preis: 39,99 €, aktueller Preis: 9,99 € 39,999,99€\nMonatlicher Preis 29,99€\n29,99€ 29,99€\nEinmaliger Preis 1,00€\nMonatlicher Preis 20,00€\n20,00€ 20,00€\nHandy ändern/entfernen Neuer Gesamtpreis: Einmaliger Preis 10,99 €.\nEinmaliger Preis 10,99€\n10,99€ 10,99€\nMonatlicher Preis 49,99€\n49,99€ 49,99€"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
      "belegt": false,
-     "geklickt": false,
+     "geklickt": true,
      "bild": "95d5586176.png",
      "gewaehlt": [
-      "Standard-Tarife"
+      "Weiter zur Tarif-Auswahl"
      ]
     },
     {
@@ -149,6 +192,16 @@
      "geklickt": false,
      "bild": "ef2e9f82fc.png",
      "gewaehlt": [
+      "Standard-Tarife"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "3211db354f.png",
+     "gewaehlt": [
       "Young-Tarife"
      ]
     },
@@ -172,7 +225,7 @@
      ],
      "belegt": false,
      "geklickt": true,
-     "bild": "3211db354f.png",
+     "bild": "60df9765cf.png",
      "gewaehlt": [
       "Prepaid-Tarif"
      ]
@@ -181,9 +234,10 @@
   },
   {
    "url": "https://www.otelo.de/handy-mit-vertrag/google/pixel-11",
-   "soll": 3,
+   "soll": 4,
    "achsen": {
     "tarif": [
+     "Weiter zur Tarif-Auswahl",
      "Standard-Tarife",
      "Young-Tarife",
      "Prepaid-Tarif"
@@ -191,13 +245,28 @@
    },
    "kombinationen": [
     {
-     "werte": {},
-     "nicht_belegt": [],
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": "ALLNET-FLAT MAX UNLIMITED",
+      "laufzeit_monate": 24,
+      "heute_eur": 129.0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 30.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 29.99,
+      "monat_gesamt_eur": 59.99,
+      "kasten": "Anschlusspreis Alter Preis: 39,99 €, aktueller Preis: 9,99 €\nAlter Preis: 39,99 €, aktueller Preis: 9,99 € 39,999,99€\nMonatlicher Preis 29,99€\n29,99€ 29,99€\nEinmaliger Preis 129,00€\nMonatlicher Preis 30,00€\n30,00€ 30,00€\nHandy ändern/entfernen Neuer Gesamtpreis: Einmaliger Preis 138,99 €.\nEinmaliger Preis 138,99€\n138,99€ 138,99€\nMonatlicher Preis 59,99€\n59,99€ 59,99€"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
      "belegt": false,
-     "geklickt": false,
+     "geklickt": true,
      "bild": "ee09f6fb94.png",
      "gewaehlt": [
-      "Standard-Tarife"
+      "Weiter zur Tarif-Auswahl"
      ]
     },
     {
@@ -207,6 +276,16 @@
      "geklickt": false,
      "bild": "cece1b47ed.png",
      "gewaehlt": [
+      "Standard-Tarife"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "0face94f14.png",
+     "gewaehlt": [
       "Young-Tarife"
      ]
     },
@@ -230,7 +309,7 @@
      ],
      "belegt": false,
      "geklickt": true,
-     "bild": "0face94f14.png",
+     "bild": "87c238ba01.png",
      "gewaehlt": [
       "Prepaid-Tarif"
      ]
@@ -239,9 +318,10 @@
   },
   {
    "url": "https://www.otelo.de/handy-mit-vertrag/samsung/galaxy-a17-5g",
-   "soll": 3,
+   "soll": 4,
    "achsen": {
     "tarif": [
+     "Weiter zur Tarif-Auswahl",
      "Standard-Tarife",
      "Young-Tarife",
      "Prepaid-Tarif"
@@ -249,13 +329,29 @@
    },
    "kombinationen": [
     {
-     "werte": {},
-     "nicht_belegt": [],
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": "ALLNET-FLAT MAX UNLIMITED",
+      "laufzeit_monate": 24,
+      "heute_eur": 18.99,
+      "anschluss_eur": 9.99,
+      "rate_eur": 5.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 29.99,
+      "monat_gesamt_eur": 34.99,
+      "kasten": "Neuer Gesamtpreis: Einmaliger Preis 18,99 €.\nEinmaliger Preis 18,99€\n18,99€ 18,99€\nMonatlicher Preis 34,99€\n34,99€ 34,99€"
+     },
+     "nicht_belegt": [
+      "anschluss_eur",
+      "rate_eur"
+     ],
      "belegt": false,
-     "geklickt": false,
+     "geklickt": true,
      "bild": "adc187edaf.png",
      "gewaehlt": [
-      "Standard-Tarife"
+      "Weiter zur Tarif-Auswahl"
      ]
     },
     {
@@ -265,6 +361,16 @@
      "geklickt": false,
      "bild": "2a9c45fb49.png",
      "gewaehlt": [
+      "Standard-Tarife"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "d995ab6c33.png",
+     "gewaehlt": [
       "Young-Tarife"
      ]
     },
@@ -288,7 +394,7 @@
      ],
      "belegt": false,
      "geklickt": true,
-     "bild": "d995ab6c33.png",
+     "bild": "d359e8a83d.png",
      "gewaehlt": [
       "Prepaid-Tarif"
      ]
@@ -297,9 +403,10 @@
   },
   {
    "url": "https://www.otelo.de/handy-mit-vertrag/samsung/galaxy-a57",
-   "soll": 3,
+   "soll": 4,
    "achsen": {
     "tarif": [
+     "Weiter zur Tarif-Auswahl",
      "Standard-Tarife",
      "Young-Tarife",
      "Prepaid-Tarif"
@@ -307,13 +414,28 @@
    },
    "kombinationen": [
     {
-     "werte": {},
-     "nicht_belegt": [],
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": "ALLNET-FLAT MAX UNLIMITED",
+      "laufzeit_monate": 24,
+      "heute_eur": 179,
+      "anschluss_eur": 9.99,
+      "rate_eur": 10,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 29.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Speicherplatz 256 GB\nEinmalig 179,00€\n179,00€ 179,00€\nALLNET-FLAT MAX UNLIMITED Black Deal: Unbegrenzte GB\nAnschlusspreis Alter Preis: 39,99 €, aktueller Preis: 9,99 €\nAlter Preis: 39,99 €, aktueller Preis: 9,99 € 39,999,99€\nMonatlicher Preis 29,99€\n29,99€ 29,99€\nEinmaliger Preis 179,00€\nMonatlicher Preis 10,00€\n10,00€ 10,00€"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
      "belegt": false,
-     "geklickt": false,
+     "geklickt": true,
      "bild": "8abef1561a.png",
      "gewaehlt": [
-      "Standard-Tarife"
+      "Weiter zur Tarif-Auswahl"
      ]
     },
     {
@@ -323,6 +445,16 @@
      "geklickt": false,
      "bild": "5884298ddd.png",
      "gewaehlt": [
+      "Standard-Tarife"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "a4a1b96843.png",
+     "gewaehlt": [
       "Young-Tarife"
      ]
     },
@@ -346,7 +478,7 @@
      ],
      "belegt": false,
      "geklickt": true,
-     "bild": "a4a1b96843.png",
+     "bild": "7fa5900488.png",
      "gewaehlt": [
       "Prepaid-Tarif"
      ]
@@ -383,12 +515,6 @@
   },
   {
    "url": "https://www.otelo.de/handy-mit-vertrag/samsung/galaxy-s26",
-   "soll": 0,
-   "kombinationen": [],
-   "fehler": "LLM call failed after 33 attempts / 300s budget: retryable status 429: {\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"79a668532a3261043f07d236d481c33b\"\n}"
-  },
-  {
-   "url": "https://www.otelo.de/handy-mit-vertrag/xiaomi/17t",
    "soll": 3,
    "achsen": {
     "tarif": [
@@ -403,9 +529,83 @@
      "nicht_belegt": [],
      "belegt": false,
      "geklickt": false,
-     "bild": "a58472a5e2.png",
+     "bild": "6304210b42.png",
      "gewaehlt": [
       "Standard-Tarife"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "87530bfbad.png",
+     "gewaehlt": [
+      "Young-Tarife"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 4.95,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmalige Zahlung 4,95€\nZahlung alle 4 Wochen 0,00€\nSumme/einmalig 4,95€\nSumme/4 Wochen 0,00€"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "d12c88beda.png",
+     "gewaehlt": [
+      "Prepaid-Tarif"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.otelo.de/handy-mit-vertrag/xiaomi/17t",
+   "soll": 4,
+   "achsen": {
+    "tarif": [
+     "Weiter zur Tarif-Auswahl",
+     "Standard-Tarife",
+     "Young-Tarife",
+     "Prepaid-Tarif"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": "ALLNET-FLAT MAX UNLIMITED",
+      "laufzeit_monate": 24,
+      "heute_eur": 99.0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 20.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 29.99,
+      "monat_gesamt_eur": 49.99,
+      "kasten": "Anschlusspreis Alter Preis: 39,99 €, aktueller Preis: 9,99 €\nAlter Preis: 39,99 €, aktueller Preis: 9,99 € 39,999,99€\nMonatlicher Preis 29,99€\n29,99€ 29,99€\nEinmaliger Preis 99,00€\nMonatlicher Preis 20,00€\n20,00€ 20,00€\nHandy ändern/entfernen Neuer Gesamtpreis: Einmaliger Preis 108,99 €.\nEinmaliger Preis 108,99€\n108,99€ 108,99€\nMonatlicher Preis 49,99€\n49,99€ 49,99€"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "a58472a5e2.png",
+     "gewaehlt": [
+      "Weiter zur Tarif-Auswahl"
      ]
     },
     {
@@ -415,6 +615,16 @@
      "geklickt": false,
      "bild": "5fd31cc45f.png",
      "gewaehlt": [
+      "Standard-Tarife"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "340428279f.png",
+     "gewaehlt": [
       "Young-Tarife"
      ]
     },
@@ -438,7 +648,7 @@
      ],
      "belegt": false,
      "geklickt": true,
-     "bild": "340428279f.png",
+     "bild": "135845f9d0.png",
      "gewaehlt": [
       "Prepaid-Tarif"
      ]
@@ -447,9 +657,10 @@
   },
   {
    "url": "https://www.otelo.de/handy-mit-vertrag/xiaomi/redmi-17",
-   "soll": 3,
+   "soll": 4,
    "achsen": {
     "tarif": [
+     "Weiter zur Tarif-Auswahl",
      "Standard-Tarife",
      "Young-Tarife",
      "Prepaid-Tarif"
@@ -457,13 +668,28 @@
    },
    "kombinationen": [
     {
-     "werte": {},
-     "nicht_belegt": [],
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": "ALLNET-FLAT MAX UNLIMITED",
+      "laufzeit_monate": 24,
+      "heute_eur": 29.0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 5.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 29.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Anschlusspreis Alter Preis: 39,99 €, aktueller Preis: 9,99 €\nAlter Preis: 39,99 €, aktueller Preis: 9,99 € 39,999,99€\nMonatlicher Preis 29,99€\n29,99€ 29,99€\nEinmaliger Preis 29,00€\nMonatlicher Preis 5,00€\n5,00€ 5,00€"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
      "belegt": false,
-     "geklickt": false,
+     "geklickt": true,
      "bild": "5cf7027e8a.png",
      "gewaehlt": [
-      "Standard-Tarife"
+      "Weiter zur Tarif-Auswahl"
      ]
     },
     {
@@ -473,6 +699,16 @@
      "geklickt": false,
      "bild": "9cfb414898.png",
      "gewaehlt": [
+      "Standard-Tarife"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "525f596b70.png",
+     "gewaehlt": [
       "Young-Tarife"
      ]
     },
@@ -496,7 +732,7 @@
      ],
      "belegt": false,
      "geklickt": true,
-     "bild": "525f596b70.png",
+     "bild": "17621fccad.png",
      "gewaehlt": [
       "Prepaid-Tarif"
      ]
@@ -505,9 +741,10 @@
   },
   {
    "url": "https://www.otelo.de/handy-mit-vertrag/xiaomi/redmi/note-17-pro",
-   "soll": 3,
+   "soll": 4,
    "achsen": {
     "tarif": [
+     "Weiter zur Tarif-Auswahl",
      "Standard-Tarife",
      "Young-Tarife",
      "Prepaid-Tarif"
@@ -515,13 +752,28 @@
    },
    "kombinationen": [
     {
-     "werte": {},
-     "nicht_belegt": [],
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": "ALLNET-FLAT MAX UNLIMITED",
+      "laufzeit_monate": 24,
+      "heute_eur": 89.0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 10.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 29.99,
+      "monat_gesamt_eur": 39.99,
+      "kasten": "24 Monate Vertragslaufzeit, Alter Preis: 39,99 €, aktueller Preis: 9,99 € Alter Preis: 39,99 €, aktueller Preis: 9,99 € +39,999,99€ EU-Roaming 10 € Bonus bei Rufnummer-Mitnahme ALLNET-FLAT CLASSIC PLUS 250 GB 250 GB 24,99€ pro Monat 24,99 € Das bekommst du im Tarif: 250 GB Datenvolumen ALLNET-FLAT CLASSIC 150 GB 150 GB 19,99€ pro Monat 19,99 € Das bekommst du im Tarif: 150 GB Datenvolumen ALLNET-FLAT GO 15 GB 15 GB 14,99€ pro Monat 14,99 € Das bekommst du im Tarif: 15 GB Datenvolumen Speicherplatz 256 GB Einmalig 89,00€ 89,00€ 89,00€ ALLNET-FLAT MAX UNLIMITED Black Deal: Unbegrenzte GB Anschlusspreis Alter Preis: 39,99 €, aktueller Preis: 9,99 € Alter Preis: 39,99 €, aktueller Preis: 9,99 € 39,999,99€ Monatlicher Preis 29,99€ 29,99€ 29,99€ Einmaliger Preis 89,00€ Monatlicher Preis 10,00€ 10,00€ 10,00€ Handy ändern/entfernen Neuer Gesamtpreis: Einmaliger Preis 98,99 €. Einmaliger Preis 98,99€ 98,99€ 98,99€ Monatlicher Preis 39,99€ 39,99€ 39,99€"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
      "belegt": false,
-     "geklickt": false,
+     "geklickt": true,
      "bild": "da09259381.png",
      "gewaehlt": [
-      "Standard-Tarife"
+      "Weiter zur Tarif-Auswahl"
      ]
     },
     {
@@ -531,6 +783,16 @@
      "geklickt": false,
      "bild": "26459fe7ed.png",
      "gewaehlt": [
+      "Standard-Tarife"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "ad28477258.png",
+     "gewaehlt": [
       "Young-Tarife"
      ]
     },
@@ -554,7 +816,7 @@
      ],
      "belegt": false,
      "geklickt": true,
-     "bild": "ad28477258.png",
+     "bild": "995edb415b.png",
      "gewaehlt": [
       "Prepaid-Tarif"
      ]

@@ -3,7 +3,7 @@
  "start": "https://www.o2online.de/handys/",
  "datum": "2026-12-06",
  "modell": "nvidia:moonshotai/kimi-k3.1-pro",
- "geraete_gefunden": 23,
+ "geraete_gefunden": 26,
  "geraete": [
   {
    "url": "https://www.o2online.de/e-shop/apple/apple-iphone-17-details",
@@ -16,7 +16,7 @@
       "speicher_gb": 256,
       "tarif": "O2 Mobile on Demand M Plus mit 50 GB+",
       "laufzeit_monate": 36,
-      "heute_eur": 7,
+      "heute_eur": 7.0,
       "anschluss_eur": 39.99,
       "rate_eur": 33.5,
       "raten": 36,
@@ -48,16 +48,16 @@
      "werte": {
       "geraet": "Apple iPhone 17 Pro",
       "speicher_gb": 256,
-      "tarif": "Unlimited 300 MBit/s",
+      "tarif": "O2 Mobile on Demand M Plus mit 50 GB+",
       "laufzeit_monate": 36,
-      "heute_eur": 1.0,
+      "heute_eur": 1,
       "anschluss_eur": 39.99,
       "rate_eur": 36.5,
       "raten": 36,
       "schlussrate_eur": null,
       "tarif_eur": 14.99,
       "monat_gesamt_eur": 51.49,
-      "kasten": "36 Monate Gerät einmalig: 1,00 € Gerät einmalig: 1,00 € Gerät & Tarif monatlich51,49 € Gerät monatlich: 36,50 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.315,00 € Tarif monatlich: 14,99 € monatlich gesamt: 51,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 39,99 € Versandkosten: 6,99 € einmalig gesamt: 47,98 €"
+      "kasten": "Gerät monatlich: 36,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.315,00 €\nTarif monatlich: 14,99 €\nmonatlich gesamt: 51,49 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 39,99 €\nVersandkosten: 6,99 €\neinmalig gesamt: 47,98 €"
      },
      "nicht_belegt": [
       "kasten"
@@ -81,8 +81,8 @@
       "raten": 36,
       "schlussrate_eur": null,
       "tarif_eur": 14.99,
-      "monat_gesamt_eur": 56.49,
-      "kasten": "Unlimited 100 MBit/s monatlich ab56,49 €für Gerät & Tarif\n\n36 Monate Gerät einmalig: 1,00 €\nGerät monatlich: 36,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.315,00 €\nTarif monatlich: 14,99 €\nmonatlich gesamt: 51,49 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 39,99 €\nVersandkosten: 6,99 €\neinmalig gesamt: 47,98 €"
+      "monat_gesamt_eur": 51.49,
+      "kasten": "Gerät monatlich: 36,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.315,00 €\nTarif monatlich: 14,99 €\nmonatlich gesamt: 51,49 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 39,99 €\nVersandkosten: 6,99 €\neinmalig gesamt: 47,98 €"
      },
      "nicht_belegt": [
       "kasten"
@@ -107,7 +107,7 @@
       "schlussrate_eur": null,
       "tarif_eur": 14.99,
       "monat_gesamt_eur": 56.49,
-      "kasten": "36 Monate Gerät einmalig: 1,00 € Gerät monatlich: 36,50 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.315,00 € Tarif monatlich: 14,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 39,99 € Versandkosten: 6,99 € einmalig gesamt: 47,98 € 150 GB+ monatlich ab56,49 €für Gerät & Tarif"
+      "kasten": "150 GB+ monatlich ab56,49 €für Gerät & Tarif 36 Monate Gerät einmalig: 1,00 € Gerät einmalig: 1,00 € Gerät & Tarif monatlich51,49 € Gerät monatlich: 36,50 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.315,00 € Tarif monatlich: 14,99 € monatlich gesamt: 51,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 39,99 € Versandkosten: 6,99 € einmalig gesamt: 47,98 €"
      },
      "nicht_belegt": [
       "kasten"
@@ -168,18 +168,18 @@
     },
     {
      "werte": {
-      "geraet": "Apple iPhone 17 Pro Max",
+      "geraet": null,
       "speicher_gb": 256,
       "tarif": "Unlimited 300 MBit/s",
       "laufzeit_monate": 24,
-      "heute_eur": 7.0,
+      "heute_eur": 1.0,
       "anschluss_eur": 0.0,
-      "rate_eur": null,
-      "raten": null,
+      "rate_eur": 40.5,
+      "raten": 36,
       "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": 90.49,
-      "kasten": "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich90,49 €"
+      "tarif_eur": 29.99,
+      "monat_gesamt_eur": 70.49,
+      "kasten": "Gerät monatlich: 40,50 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.459,00 € Tarif monatlich: 29,99 € (Mindestlaufzeit 24 Monate): monatlich gesamt: 70,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -193,10 +193,10 @@
     },
     {
      "werte": {
-      "geraet": "Apple iPhone 17 Pro Max",
+      "geraet": null,
       "speicher_gb": 256,
       "tarif": "Unlimited 100 MBit/s",
-      "laufzeit_monate": 36,
+      "laufzeit_monate": 24,
       "heute_eur": 1.0,
       "anschluss_eur": 0.0,
       "rate_eur": 40.5,
@@ -204,7 +204,7 @@
       "schlussrate_eur": null,
       "tarif_eur": 19.99,
       "monat_gesamt_eur": 60.49,
-      "kasten": "Gerät monatlich: 40,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.459,00 €\nTarif monatlich: 19,99 €\nmonatlich gesamt: 60,49 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 7,99 €"
+      "kasten": "Gerät monatlich: 40,50 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.459,00 € Tarif monatlich: 19,99 € (Mindestlaufzeit 24 Monate): monatlich gesamt: 60,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -221,15 +221,15 @@
       "geraet": "Apple iPhone 17 Pro Max",
       "speicher_gb": 256,
       "tarif": "Unlimited 100 MBit/s",
-      "laufzeit_monate": 24,
-      "heute_eur": 7.0,
+      "laufzeit_monate": 36,
+      "heute_eur": 1.0,
       "anschluss_eur": 0.0,
-      "rate_eur": null,
-      "raten": null,
+      "rate_eur": 40.5,
+      "raten": 36,
       "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": 80.49,
-      "kasten": "Unlimited 100 MBit/s monatlich60,49 €für Gerät & Tarif 24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich80,49 €"
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": 60.49,
+      "kasten": "Gerät monatlich: 40,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.459,00 €\nTarif monatlich: 19,99 €\nmonatlich gesamt: 60,49 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 7,99 €"
      },
      "nicht_belegt": [
       "kasten"
@@ -256,13 +256,10 @@
       "schlussrate_eur": null,
       "tarif_eur": 19.99,
       "monat_gesamt_eur": 60.49,
-      "kasten": "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich60,49 €"
+      "kasten": "Gerät monatlich: 40,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.459,00 €\nTarif monatlich: 19,99 €\nmonatlich gesamt: 60,49 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 7,99 €"
      },
-     "nicht_belegt": [
-      "rate_eur",
-      "tarif_eur"
-     ],
-     "belegt": false,
+     "nicht_belegt": [],
+     "belegt": true,
      "geklickt": true,
      "bild": "c677820926.png",
      "gewaehlt": [
@@ -277,8 +274,8 @@
       "speicher_gb": 256,
       "tarif": "O2 Mobile L Plus mit 150 GB+",
       "laufzeit_monate": 24,
-      "heute_eur": 7,
-      "anschluss_eur": 0,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0.0,
       "rate_eur": null,
       "raten": null,
       "schlussrate_eur": null,
@@ -298,10 +295,10 @@
     },
     {
      "werte": {
-      "geraet": "Apple iPhone 17 Pro Max",
+      "geraet": null,
       "speicher_gb": 256,
-      "tarif": "O2 Mobile on Demand M Plus mit 50 GB+",
-      "laufzeit_monate": 36,
+      "tarif": "50 GB+",
+      "laufzeit_monate": 24,
       "heute_eur": 1.0,
       "anschluss_eur": 39.99,
       "rate_eur": 40.5,
@@ -309,7 +306,7 @@
       "schlussrate_eur": null,
       "tarif_eur": 14.99,
       "monat_gesamt_eur": 55.49,
-      "kasten": "Gerät monatlich: 40,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.459,00 €\nTarif monatlich: 14,99 €\nmonatlich gesamt: 55,49 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 39,99 €\nVersandkosten: 6,99 €\neinmalig gesamt: 47,98 €"
+      "kasten": "Gerät monatlich: 40,50 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.459,00 € Tarif monatlich: 14,99 € (Mindestlaufzeit 24 Monate): monatlich gesamt: 55,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 39,99 € Versandkosten: 6,99 € einmalig gesamt: 47,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -348,10 +345,10 @@
     },
     {
      "werte": {
-      "geraet": "Apple iPhone 17 Pro Max",
+      "geraet": null,
       "speicher_gb": 512,
       "tarif": "Unlimited 300 MBit/s",
-      "laufzeit_monate": 36,
+      "laufzeit_monate": 24,
       "heute_eur": 9.0,
       "anschluss_eur": 0.0,
       "rate_eur": 48.5,
@@ -359,7 +356,7 @@
       "schlussrate_eur": null,
       "tarif_eur": 29.99,
       "monat_gesamt_eur": 78.49,
-      "kasten": "Gerät monatlich: 48,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.755,00 €\nTarif monatlich: 29,99 €\nmonatlich gesamt: 78,49 €\nGerät Anzahlung: 9,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 15,99 €"
+      "kasten": "Gerät monatlich: 48,50 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.755,00 € Tarif monatlich: 29,99 € (Mindestlaufzeit 24 Monate): monatlich gesamt: 78,49 € Gerät Anzahlung: 9,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 15,99 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -378,13 +375,13 @@
       "tarif": "Unlimited 300 MBit/s",
       "laufzeit_monate": 24,
       "heute_eur": 15.0,
-      "anschluss_eur": 0.0,
+      "anschluss_eur": 0,
       "rate_eur": null,
       "raten": null,
       "schlussrate_eur": null,
-      "tarif_eur": 29.99,
+      "tarif_eur": null,
       "monat_gesamt_eur": 102.49,
-      "kasten": "Unlimited 300 MBit/s monatlich78,49 €für Gerät & Tarif 24 Monate Gerät einmalig: 15,00 € Gerät & Tarif monatlich102,49 € Tarif monatlich: 29,99 € einmaliger Anschlusspreis 0,00 €"
+      "kasten": "Unlimited 300 MBit/s monatlich78,49 €für Gerät & Tarif 24 Monate Gerät einmalig: 15,00 € Gerät & Tarif monatlich102,49 €"
      },
      "nicht_belegt": [
       "kasten"
@@ -400,10 +397,10 @@
     },
     {
      "werte": {
-      "geraet": "Apple iPhone 17 Pro Max",
+      "geraet": null,
       "speicher_gb": 512,
       "tarif": "Unlimited 100 MBit/s",
-      "laufzeit_monate": 36,
+      "laufzeit_monate": 24,
       "heute_eur": 9.0,
       "anschluss_eur": 0.0,
       "rate_eur": 48.5,
@@ -411,7 +408,7 @@
       "schlussrate_eur": null,
       "tarif_eur": 19.99,
       "monat_gesamt_eur": 68.49,
-      "kasten": "Gerät monatlich: 48,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.755,00 €\nTarif monatlich: 19,99 €\nmonatlich gesamt: 68,49 €\nGerät Anzahlung: 9,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 15,99 €"
+      "kasten": "Gerät monatlich: 48,50 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.755,00 € Tarif monatlich: 19,99 € (Mindestlaufzeit 24 Monate): monatlich gesamt: 68,49 € Gerät Anzahlung: 9,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 15,99 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -453,15 +450,15 @@
       "geraet": "Apple iPhone 17 Pro Max",
       "speicher_gb": 512,
       "tarif": "O2 Mobile L Plus mit 150 GB+",
-      "laufzeit_monate": null,
+      "laufzeit_monate": 36,
       "heute_eur": 9.0,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
+      "anschluss_eur": 0.0,
+      "rate_eur": 48.5,
+      "raten": 36,
       "schlussrate_eur": null,
-      "tarif_eur": null,
+      "tarif_eur": 19.99,
       "monat_gesamt_eur": 68.49,
-      "kasten": "150 GB+ monatlich68,49 €für Gerät & Tarif 36 Monate Gerät einmalig: 9,00 € Gerät & Tarif monatlich68,49 €"
+      "kasten": "Gerät monatlich: 48,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.755,00 €\nTarif monatlich: 19,99 €\nmonatlich gesamt: 68,49 €\nGerät Anzahlung: 9,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 15,99 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -488,10 +485,8 @@
       "monat_gesamt_eur": 68.49,
       "kasten": "Gerät monatlich: 48,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.755,00 €\nTarif monatlich: 19,99 €\nmonatlich gesamt: 68,49 €\nGerät Anzahlung: 9,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 15,99 €"
      },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
+     "nicht_belegt": [],
+     "belegt": true,
      "geklickt": true,
      "bild": "6e859c470a.png",
      "gewaehlt": [
@@ -502,18 +497,18 @@
     },
     {
      "werte": {
-      "geraet": "Apple iPhone 17 Pro Max",
+      "geraet": null,
       "speicher_gb": 512,
       "tarif": "50 GB+",
-      "laufzeit_monate": 36,
-      "heute_eur": 9,
+      "laufzeit_monate": 24,
+      "heute_eur": 9.0,
       "anschluss_eur": 39.99,
       "rate_eur": 48.5,
       "raten": 36,
       "schlussrate_eur": null,
       "tarif_eur": 14.99,
       "monat_gesamt_eur": 63.49,
-      "kasten": "Gerät monatlich: 48,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.755,00 €\nTarif monatlich: 14,99 €\nmonatlich gesamt: 63,49 €\nGerät Anzahlung: 9,00 €\neinmaliger Anschlusspreis 39,99 €\nVersandkosten: 6,99 €\neinmalig gesamt: 55,98 €"
+      "kasten": "Gerät monatlich: 48,50 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.755,00 € Tarif monatlich: 14,99 € (Mindestlaufzeit 24 Monate): monatlich gesamt: 63,49 € Gerät Anzahlung: 9,00 € einmaliger Anschlusspreis 39,99 € Versandkosten: 6,99 € einmalig gesamt: 55,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -530,7 +525,7 @@
       "geraet": "Apple iPhone 17 Pro Max",
       "speicher_gb": 512,
       "tarif": "50 GB+",
-      "laufzeit_monate": 36,
+      "laufzeit_monate": null,
       "heute_eur": 9.0,
       "anschluss_eur": 39.99,
       "rate_eur": 48.5,
@@ -555,211 +550,7 @@
    ]
   },
   {
-   "url": "https://www.o2online.de/e-shop/apple/apple-iphone-18-pro-256gb-burgunder-mit-airpods-pro-3-weiss-details",
-   "soll": 8,
-   "achsen": {
-    "tarif": [
-     "150 GB+ monatlich69,99 €für Gerät & Tarif",
-     "50 GB+ monatlich64,99 €für Gerät & Tarif",
-     "Unlimited 300 MBit/s monatlich87,49 €für Gerät & Tarif",
-     "Unlimited 100 MBit/s monatlich73,49 €für Gerät & Tarif"
-    ],
-    "zahlweise": [
-     "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich64,99 €",
-     "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich89,99 €"
-    ]
-   },
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": "Apple iPhone 18 Pro mit AirPods Pro 3",
-      "speicher_gb": 256,
-      "tarif": "O2 Mobile L Plus mit 150 GB+",
-      "laufzeit_monate": 36,
-      "heute_eur": 1.0,
-      "anschluss_eur": 0.0,
-      "rate_eur": 50.5,
-      "raten": 36,
-      "schlussrate_eur": null,
-      "tarif_eur": 19.49,
-      "monat_gesamt_eur": 69.99,
-      "kasten": "36 Monate Gerät einmalig: 1,00 €\nGerät einmalig: 1,00 € Gerät & Tarif monatlich69,99 €\nGerät monatlich: 50,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.819,00 €\nTarif monatlich: 19,49 €\nmonatlich gesamt: 69,99 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 7,99 €"
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "be2e01a88b.png",
-     "gewaehlt": [
-      "150 GB+ monatlich69,99 €für Gerät & Tarif",
-      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich64,99 €"
-     ]
-    },
-    {
-     "werte": {
-      "geraet": "Apple iPhone 18 Pro mit AirPods Pro 3",
-      "speicher_gb": 256,
-      "tarif": "150 GB+",
-      "laufzeit_monate": 24,
-      "heute_eur": 7.0,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": 94.99,
-      "kasten": "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich94,99 €"
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "99733a59f8.png",
-     "gewaehlt": [
-      "150 GB+ monatlich69,99 €für Gerät & Tarif",
-      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich89,99 €"
-     ]
-    },
-    {
-     "werte": {
-      "geraet": "Apple iPhone 18 Pro mit AirPods Pro 3",
-      "speicher_gb": 256,
-      "tarif": "50 GB+",
-      "laufzeit_monate": 36,
-      "heute_eur": 1.0,
-      "anschluss_eur": 39.99,
-      "rate_eur": 50.5,
-      "raten": 36,
-      "schlussrate_eur": null,
-      "tarif_eur": 14.49,
-      "monat_gesamt_eur": 64.99,
-      "kasten": "Gerät monatlich: 50,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.819,00 €\nTarif monatlich: 14,49 €\nmonatlich gesamt: 64,99 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 39,99 €\nVersandkosten: 6,99 €\neinmalig gesamt: 47,98 €"
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "072cc13803.png",
-     "gewaehlt": [
-      "50 GB+ monatlich64,99 €für Gerät & Tarif",
-      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich64,99 €"
-     ]
-    },
-    {
-     "werte": {},
-     "nicht_belegt": [],
-     "belegt": false,
-     "geklickt": false,
-     "bild": "39f6113db0.png",
-     "gewaehlt": [
-      "50 GB+ monatlich64,99 €für Gerät & Tarif",
-      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich89,99 €"
-     ]
-    },
-    {
-     "werte": {
-      "geraet": "Apple iPhone 18 Pro mit AirPods Pro 3",
-      "speicher_gb": 256,
-      "tarif": "Unlimited 300 MBit/s",
-      "laufzeit_monate": 24,
-      "heute_eur": 1.0,
-      "anschluss_eur": 0.0,
-      "rate_eur": 50.5,
-      "raten": 36,
-      "schlussrate_eur": null,
-      "tarif_eur": 36.99,
-      "monat_gesamt_eur": 87.49,
-      "kasten": "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich87,49 €"
-     },
-     "nicht_belegt": [
-      "rate_eur",
-      "tarif_eur"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "48dcc4608d.png",
-     "gewaehlt": [
-      "Unlimited 300 MBit/s monatlich87,49 €für Gerät & Tarif",
-      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich64,99 €"
-     ]
-    },
-    {
-     "werte": {
-      "geraet": "Apple iPhone 18 Pro mit AirPods Pro 3",
-      "speicher_gb": 256,
-      "tarif": "Unlimited 300 MBit/s",
-      "laufzeit_monate": 24,
-      "heute_eur": 1.0,
-      "anschluss_eur": 0.0,
-      "rate_eur": 50.5,
-      "raten": 36,
-      "schlussrate_eur": null,
-      "tarif_eur": 36.99,
-      "monat_gesamt_eur": 87.49,
-      "kasten": "Gerät monatlich: 50,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.819,00 €\nTarif monatlich: 36,99 €\n(Mindestlaufzeit 24 Monate): ab dem 25. Monat: 105,49 €\nmonatlich gesamt: 87,49 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 7,99 €"
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "f25e9b97fa.png",
-     "gewaehlt": [
-      "Unlimited 300 MBit/s monatlich87,49 €für Gerät & Tarif",
-      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich89,99 €"
-     ]
-    },
-    {
-     "werte": {
-      "geraet": "Apple iPhone 18 Pro",
-      "speicher_gb": 256,
-      "tarif": "Unlimited 100 MBit/s",
-      "laufzeit_monate": 24,
-      "heute_eur": 1.0,
-      "anschluss_eur": 0.0,
-      "rate_eur": 50.5,
-      "raten": 36,
-      "schlussrate_eur": null,
-      "tarif_eur": 22.99,
-      "monat_gesamt_eur": 73.49,
-      "kasten": "Gerät monatlich: 50,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.819,00 €\nTarif monatlich: 22,99 €\n(Mindestlaufzeit 24 Monate): ab dem 25. Monat: 85,49 €\nmonatlich gesamt: 73,49 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 7,99 €"
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "e21fc19e58.png",
-     "gewaehlt": [
-      "Unlimited 100 MBit/s monatlich73,49 €für Gerät & Tarif",
-      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich64,99 €"
-     ]
-    },
-    {
-     "werte": {
-      "geraet": "Apple iPhone 18 Pro",
-      "speicher_gb": 256,
-      "tarif": "Unlimited 100 MBit/s",
-      "laufzeit_monate": 24,
-      "heute_eur": 7.0,
-      "anschluss_eur": 0.0,
-      "rate_eur": 50.5,
-      "raten": 36,
-      "schlussrate_eur": null,
-      "tarif_eur": 22.99,
-      "monat_gesamt_eur": 98.49,
-      "kasten": "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich98,49 € Gerät monatlich: 50,50 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.819,00 € Tarif monatlich: 22,99 € (Mindestlaufzeit 24 Monate): ab dem 25. Monat: 85,49 € einmaliger Anschlusspreis 0,00 €"
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "33d7d95d77.png",
-     "gewaehlt": [
-      "Unlimited 100 MBit/s monatlich73,49 €für Gerät & Tarif",
-      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich89,99 €"
-     ]
-    }
-   ]
-  },
-  {
-   "url": "https://www.o2online.de/e-shop/apple/apple-iphone-18-pro-details",
+   "url": "https://www.o2online.de/e-shop/apple/apple-iphone-18-pro-256gb-schwarz-details",
    "soll": 4,
    "achsen": {
     "speicher": [
@@ -776,19 +567,19 @@
       "speicher_gb": 256,
       "tarif": "O2 Mobile on Demand M Plus mit 50 GB+",
       "laufzeit_monate": 36,
-      "heute_eur": 1.0,
+      "heute_eur": 1,
       "anschluss_eur": 39.99,
       "rate_eur": 43.5,
       "raten": 36,
       "schlussrate_eur": null,
       "tarif_eur": 14.99,
       "monat_gesamt_eur": 58.49,
-      "kasten": "Gerät monatlich: 43,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.567,00 €\nTarif monatlich: 14,99 €\nmonatlich gesamt: 58,49 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 39,99 €\nVersandkosten: 6,99 €\neinmalig gesamt: 47,98 €"
+      "kasten": "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich58,49 € Gerät monatlich: 43,50 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.567,00 € Tarif monatlich: 14,99 € monatlich gesamt: 58,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 39,99 € Versandkosten: 6,99 € einmalig gesamt: 47,98 €"
      },
      "nicht_belegt": [],
      "belegt": true,
      "geklickt": true,
-     "bild": "b76a2838af.png",
+     "bild": "4e498f1425.png",
      "gewaehlt": [
       "256 GB"
      ]
@@ -798,7 +589,7 @@
      "nicht_belegt": [],
      "belegt": false,
      "geklickt": false,
-     "bild": "7b50cc6939.png",
+     "bild": "c74001aacf.png",
      "gewaehlt": [
       "512 GB"
      ]
@@ -808,7 +599,7 @@
      "nicht_belegt": [],
      "belegt": false,
      "geklickt": false,
-     "bild": "cb46943b72.png",
+     "bild": "09e048527c.png",
      "gewaehlt": [
       "1 TB"
      ]
@@ -818,7 +609,7 @@
      "nicht_belegt": [],
      "belegt": false,
      "geklickt": false,
-     "bild": "22d15609c2.png",
+     "bild": "74414a0274.png",
      "gewaehlt": [
       "2 TB"
      ]
@@ -826,7 +617,7 @@
    ]
   },
   {
-   "url": "https://www.o2online.de/e-shop/apple/apple-iphone-18-pro-max-details",
+   "url": "https://www.o2online.de/e-shop/apple/apple-iphone-18-pro-max-256gb-schwarz-details",
    "soll": 4,
    "achsen": {
     "speicher": [
@@ -855,7 +646,7 @@
      "nicht_belegt": [],
      "belegt": true,
      "geklickt": true,
-     "bild": "98227e3627.png",
+     "bild": "3af1e848da.png",
      "gewaehlt": [
       "256 GB"
      ]
@@ -865,7 +656,7 @@
      "nicht_belegt": [],
      "belegt": false,
      "geklickt": false,
-     "bild": "cd7ae9b9f2.png",
+     "bild": "22ad6a2be0.png",
      "gewaehlt": [
       "512 GB"
      ]
@@ -875,7 +666,7 @@
      "nicht_belegt": [],
      "belegt": false,
      "geklickt": false,
-     "bild": "8243fba03f.png",
+     "bild": "321d079eb6.png",
      "gewaehlt": [
       "1 TB"
      ]
@@ -885,7 +676,7 @@
      "nicht_belegt": [],
      "belegt": false,
      "geklickt": false,
-     "bild": "0f11a64ac6.png",
+     "bild": "448e984cf5.png",
      "gewaehlt": [
       "2 TB"
      ]
@@ -908,6 +699,31 @@
      "werte": {
       "geraet": "Apple iPhone Air",
       "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": 36,
+      "heute_eur": 7.0,
+      "anschluss_eur": 39.99,
+      "rate_eur": 28.5,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 14.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät monatlich: 28,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.033,00 €\nTarif monatlich: 14,99 €\nmonatlich gesamt: 43,49 €\nGerät Anzahlung: 7,00 €\neinmaliger Anschlusspreis 39,99 €\nVersandkosten: 6,99 €\neinmalig gesamt: 53,98 €"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "0a583c98db.png",
+     "gewaehlt": [
+      "Unlimited 300 MBit/s monatlich58,49 €für Gerät & Tarif"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone Air",
+      "speicher_gb": 256,
       "tarif": "O2 Mobile on Demand M Plus mit 50 GB+",
       "laufzeit_monate": 36,
       "heute_eur": 7.0,
@@ -924,31 +740,6 @@
      ],
      "belegt": false,
      "geklickt": true,
-     "bild": "0a583c98db.png",
-     "gewaehlt": [
-      "Unlimited 300 MBit/s monatlich58,49 €für Gerät & Tarif"
-     ]
-    },
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": 256,
-      "tarif": null,
-      "laufzeit_monate": 36,
-      "heute_eur": 7.0,
-      "anschluss_eur": 39.99,
-      "rate_eur": 28.5,
-      "raten": 36,
-      "schlussrate_eur": null,
-      "tarif_eur": 14.99,
-      "monat_gesamt_eur": 43.49,
-      "kasten": "36 Monate Gerät einmalig: 7,00 €\nGerät einmalig: 7,00 € Gerät & Tarif monatlich43,49 €\nGerät monatlich: 28,50 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.033,00 €\nTarif monatlich: 14,99 €\nmonatlich gesamt: 43,49 €\nGerät Anzahlung: 7,00 €\neinmaliger Anschlusspreis 39,99 €"
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
      "bild": "036f8a6f65.png",
      "gewaehlt": [
       "Unlimited 100 MBit/s monatlich48,49 €für Gerät & Tarif"
@@ -958,8 +749,8 @@
      "werte": {
       "geraet": "Apple iPhone Air",
       "speicher_gb": 256,
-      "tarif": "150 GB+",
-      "laufzeit_monate": 36,
+      "tarif": "O2 Mobile on Demand M Plus mit 50 GB+",
+      "laufzeit_monate": null,
       "heute_eur": 7.0,
       "anschluss_eur": 39.99,
       "rate_eur": 28.5,

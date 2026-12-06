@@ -3,7 +3,7 @@
  "start": "https://www.medimax.de/c/116/telefon-navi/handy-smartphone/smartphones",
  "datum": "2026-12-06",
  "modell": "nvidia:moonshotai/kimi-k3.1-pro",
- "geraete_gefunden": 53,
+ "geraete_gefunden": 52,
  "geraete": [
   {
    "url": "https://www.medimax.de/p/1477175/galaxy-a56-5g-a566b-128gb",
@@ -12,7 +12,7 @@
    "kombinationen": [
     {
      "werte": {
-      "geraet": "Samsung Smartphone Galaxy A56 5G A566B",
+      "geraet": "Galaxy A56 5G A566B 128GB",
       "speicher_gb": 128,
       "tarif": null,
       "laufzeit_monate": null,
@@ -23,7 +23,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Gesamtbewertung 4,48 von 5 Sternen 319,- €* 319,- €* UVP  479,- €"
+      "kasten": "Smartphones Galaxy A56 5G A566B 128GB Mehr erfahren Galaxy A56 5G A566B 128GB - Awesome Graphite Produktdatenblatt (PDF) Bewertungen für Galaxy A56 5G A566B 128GB Gesamtbewertung 4,48 von 5 Sternen 319,- €* 319,- €* UVP  479,- €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -40,7 +40,7 @@
    "kombinationen": [
     {
      "werte": {
-      "geraet": "Galaxy A17 5G A176B 128GB",
+      "geraet": "Samsung Galaxy A17 5G (A176B)",
       "speicher_gb": 128,
       "tarif": null,
       "laufzeit_monate": null,
@@ -51,7 +51,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Gesamtbewertung 4,14 von 5 Sternen 209,- €*\n209,- €* UVP  299,- €"
+      "kasten": "Smartphones Galaxy A17 5G A176B 128GB\nMehr erfahren Galaxy A17 5G A176B 128GB - Schwarz\nProduktdatenblatt (PDF) Bewertungen für Galaxy A17 5G A176B 128GB\nGesamtbewertung 4,14 von 5 Sternen 209,- €*\n209,- €* UVP  299,- €\nHerstellerinformationen Samsung Galaxy A17 5G (A176B) – 128 GB | Black"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -68,7 +68,7 @@
    "kombinationen": [
     {
      "werte": {
-      "geraet": "Samsung Galaxy S25 FE S731B 128GB",
+      "geraet": "Galaxy S25 FE S731B 128GB",
       "speicher_gb": 128,
       "tarif": null,
       "laufzeit_monate": null,
@@ -79,7 +79,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Smartphones Galaxy S25 FE S731B 128GB Mehr erfahren Galaxy S25 FE S731B 128GB - Jetblack Produktdatenblatt (PDF) Bewertungen für Galaxy S25 FE S731B 128GB Gesamtbewertung 4,75 von 5 Sternen 749,- €*"
+      "kasten": "Smartphones Galaxy S25 FE S731B 128GB\nMehr erfahren Galaxy S25 FE S731B 128GB - Jetblack\nProduktdatenblatt (PDF) Bewertungen für Galaxy S25 FE S731B 128GB\nGesamtbewertung 4,75 von 5 Sternen 749,- €*\nHerstellerinformationen Samsung Galaxy S25 FE (S731B) – 128 GB • Jetblack\nFarbe: Jetblack Speicher: ca. 128 GB interner Speicher"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -97,7 +97,7 @@
     {
      "werte": {
       "geraet": "iPhone 17 Pro 512GB",
-      "speicher_gb": 512,
+      "speicher_gb": null,
       "tarif": null,
       "laufzeit_monate": null,
       "heute_eur": null,
@@ -107,10 +107,12 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "iPhone17-Produkte iPhone 17 Pro 512GB\nMehr erfahren iPhone 17 Pro 512GB - Tiefblau\nProduktdatenblatt (PDF) 1.549,- €*\nHerstellerinformationen Smartphone, 5G, Quadband, LTE, UMTS, Dual-Sim, Kamera, 48 Megapixel, optischer Bildstabilisator, Geotagging, Fotoblitz, zweite Hauptkamera, 48 Megapixel Auflösung, Ultra-Weitwinkel, dritte Hauptkamera, 48 Megapixel Auflösung, Teleobjektiv, 8-fach optisches Einzoomen, 2-fach optisches Auszoomen, 40-fach Digitalzoom, optischer Bildstabilisator, Frontkamera, 18 Megapixel Auflösung, Videotelefonie, Videoaufnahme-Funktion, 4K Ultra-HD Video, Zeitraffer-Video, Zeitlupen-Video, Dolby Vision Aufnahme, Farbdisplay, 6,3 cm, 15,9 Zoll, 120 Hz Bildwiederholungsrate, Always-On-Display, Auflösung: 2.622x1.206 Pixel, High Dynamic Range (HDR), OLED-Technologie, kratzfest, Gesichtserkennung (Zugriff), Hörgeräte kompatibel, Notruf-Funktion, ca. 512 GB interner Speicher, IOS-Betriebssystem, Version 26, Hexa-core Prozessor, Lademöglichkeit per Induktion, eSIM (fest verbaute SIM-Karte, die sich mit Tarifen verschiedener Anbieter programmieren lässt), Go Green Vertriebskennzeichen, Produkt enthält recyceltes Material"
+      "kasten": null
      },
-     "nicht_belegt": [],
-     "belegt": true,
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
      "geklickt": true,
      "bild": "aedb70aa28.png",
      "gewaehlt": []
@@ -124,23 +126,21 @@
    "kombinationen": [
     {
      "werte": {
-      "geraet": "iPhone 17 Pro Max 512GB",
+      "geraet": "iPhone 17 Pro Max",
       "speicher_gb": 512,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": null,
+      "heute_eur": 1699.0,
       "anschluss_eur": null,
       "rate_eur": null,
       "raten": null,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": ""
+      "kasten": "iPhone 17 Pro Max 512GB - Tiefblau\nProduktdatenblatt (PDF) 1.699,- €*"
      },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
+     "nicht_belegt": [],
+     "belegt": true,
      "geklickt": true,
      "bild": "fe9019783d.png",
      "gewaehlt": []
@@ -165,7 +165,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Smartphones 15T 256GB\nMehr erfahren 15T 256GB - Black\nProduktdatenblatt (PDF) 599,- €*\nHerstellerinformationen Xiaomi Smartphone 15T 256GB – Black"
+      "kasten": "Smartphones 15T 256GB\nMehr erfahren 15T 256GB - Black\nProduktdatenblatt (PDF) 599,- €*"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -210,7 +210,7 @@
    "kombinationen": [
     {
      "werte": {
-      "geraet": "Focus 2 5G 256GB - Obsidian Black",
+      "geraet": "Focus 2 5G 256GB",
       "speicher_gb": 256,
       "tarif": null,
       "laufzeit_monate": null,
@@ -249,7 +249,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Gesamtbewertung 4,13 von 5 Sternen 169,99 €*\n169,99 €* UVP 249,- €"
+      "kasten": "Samsung Galaxy A17 A175F 128GB ANGEBOT Galaxy A17 A175F 128GB - Black Produktdatenblatt (PDF) Bewertungen für Galaxy A17 A175F 128GB Gesamtbewertung 4,13 von 5 Sternen 169,99 €* 169,99 €* UVP  249,- €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -266,7 +266,7 @@
    "kombinationen": [
     {
      "werte": {
-      "geraet": "Galaxy A17 A175F",
+      "geraet": "Galaxy A17 A175F 128GB - Gray",
       "speicher_gb": 128,
       "tarif": null,
       "laufzeit_monate": null,
@@ -277,7 +277,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "169,99 €* UVP  249,- €"
+      "kasten": "Smartphones Galaxy A17 A175F 128GB\nANGEBOT Galaxy A17 A175F 128GB - Gray\nProduktdatenblatt (PDF) 169,99 €*\n169,99 €* UVP 249,- €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -305,7 +305,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Xiaomi Redmi Note 15 Pro+ 5G 256GB Mehr erfahren Redmi Note 15 Pro+ 5G 256GB - Glacier Blue Produktdatenblatt (PDF) 429,- €*"
+      "kasten": "Xiaomi Redmi Note 15 Pro+ 5G 256GB\nMehr erfahren Redmi Note 15 Pro+ 5G 256GB - Glacier Blue\nProduktdatenblatt (PDF) 429,- €*"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -361,7 +361,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Gigaset GS6 PRO 256GB Mehr erfahren GS6 PRO 256GB - Titanium-Black Produktdatenblatt (PDF) Bewertungen für GS6 PRO 256GB Gesamtbewertung 4,54 von 5 Sternen 449,- €*"
+      "kasten": "Gigaset GS6 PRO 256GB\nMehr erfahren GS6 PRO 256GB - Titanium-Black\nProduktdatenblatt (PDF) Bewertungen für GS6 PRO 256GB\nGesamtbewertung 4,54 von 5 Sternen 449,- €*"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -389,7 +389,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Samsung Galaxy S26 Galaxy S26 S942B 256GB\nMehr erfahren Galaxy S26 S942B 256GB - Black\nProduktdatenblatt (PDF) Bewertungen für Galaxy S26 S942B 256GB\nGesamtbewertung 4,56 von 5 Sternen 829,- €*\n829,- €* UVP 1.099,- €"
+      "kasten": "Gesamtbewertung 4,56 von 5 Sternen 829,- €* 829,- €* UVP 1.099,- €"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -406,7 +406,7 @@
    "kombinationen": [
     {
      "werte": {
-      "geraet": "Samsung Galaxy S26 S942B 512GB",
+      "geraet": "Samsung Galaxy S26 Galaxy S26 S942B 512GB",
       "speicher_gb": 512,
       "tarif": null,
       "laufzeit_monate": null,
@@ -438,14 +438,14 @@
       "speicher_gb": 256,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": 1349,
+      "heute_eur": 1349.0,
       "anschluss_eur": null,
       "rate_eur": null,
       "raten": null,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Gesamtbewertung 4,55 von 5 Sternen 1.349,- €*"
+      "kasten": "Samsung Galaxy S26 Galaxy S26+ S947B 256GB\nMehr erfahren Galaxy S26+ S947B 256GB - Cobalt Violet\nProduktdatenblatt (PDF) Bewertungen für Galaxy S26+ S947B 256GB\nGesamtbewertung 4,55 von 5 Sternen 1.349,- €*"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -456,7 +456,7 @@
    ]
   },
   {
-   "url": "https://www.medimax.de/p/1514175/galaxy-s26-ultra-s948b-256gb",
+   "url": "https://www.medimax.de/p/1514172/galaxy-s26-ultra-s948b-256gb",
    "soll": 1,
    "achsen": {},
    "kombinationen": [
@@ -473,20 +473,18 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "1.299,- €*\n1.299,- €* UVP 1.549,- €"
+      "kasten": "Samsung Galaxy S26 Galaxy S26 Ultra S948B 256GB\nMehr erfahren Galaxy S26 Ultra S948B 256GB - Black\nProduktdatenblatt (PDF) Bewertungen für Galaxy S26 Ultra S948B 256GB\nGesamtbewertung 4,70 von 5 Sternen 1.299,- €*\n1.299,- €* UVP 1.549,- €"
      },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
+     "nicht_belegt": [],
+     "belegt": true,
      "geklickt": true,
-     "bild": "6f19050fab.png",
+     "bild": "325a49cadc.png",
      "gewaehlt": []
     }
    ]
   },
   {
-   "url": "https://www.medimax.de/p/1514177/galaxy-s26-ultra-s948b-512gb",
+   "url": "https://www.medimax.de/p/1514176/galaxy-s26-ultra-s948b-512gb",
    "soll": 1,
    "achsen": {},
    "kombinationen": [
@@ -503,12 +501,12 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Gesamtbewertung 4,70 von 5 Sternen 1.749,- €*"
+      "kasten": "Samsung Galaxy S26 Galaxy S26 Ultra S948B 512GB\nMehr erfahren Galaxy S26 Ultra S948B 512GB - Black\nProduktdatenblatt (PDF) Bewertungen für Galaxy S26 Ultra S948B 512GB\nGesamtbewertung 4,70 von 5 Sternen 1.749,- €*"
      },
      "nicht_belegt": [],
      "belegt": true,
      "geklickt": true,
-     "bild": "1406980857.png",
+     "bild": "663a418350.png",
      "gewaehlt": []
     }
    ]
@@ -520,18 +518,18 @@
    "kombinationen": [
     {
      "werte": {
-      "geraet": "Smartphones 17 512GB",
-      "speicher_gb": 512,
+      "geraet": "Xiaomi REDMI 17 5G 128GB",
+      "speicher_gb": 128,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": 1049,
+      "heute_eur": null,
       "anschluss_eur": null,
       "rate_eur": null,
       "raten": null,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Smartphones 17 512GB\nMehr erfahren 17 512GB - Black\nProduktdatenblatt (PDF) 1.049,- €*"
+      "kasten": "Smartphones 17 512GB\nMehr erfahren 17 512GB - Black\nProduktdatenblatt (PDF) 1.049,- €*\nHerstellerinformationen Smartphone, 5G, Quadband, LTE, UMTS, Dual-Sim, Kamera, 50 Megapixel, optischer Bildstabilisator, zweite Hauptkamera, 50 Megapixel Auflösung, optischer Bildstabilisator, Teleobjektiv, dritte Hauptkamera, 50 Megapixel Auflösung, Ultra-Weitwinkel, Frontkamera, 50 Megapixel Auflösung, Videoaufnahme-Funktion, 8K Ultra-HD Video, Dolby Vision Aufnahme, Farbdisplay, 16 cm, 6,3 Zoll, 120 Hz Bildwiederholungsrate, Auflösung: 2.656x1.220 Pixel, High Dynamic Range (HDR 10+), Dolby Vision, OLED-Technologie, Gesichtserkennung (Zugriff), Fingerabdrucksensor, ca. 512 GB interner Speicher, KI (AI)-Funktionen, HyperOS-Betriebssystem, Version 3, Octa-core Prozessor, 2 X 4,6 GHz, 6 X 3,62 GHz, 12 GB Arbeitsspeicher, Lademöglichkeit per Induktion, eSIM (fest verbaute SIM-Karte, die sich mit Tarifen verschiedener Anbieter programmieren lässt), Go Green Vertriebskennzeichen\nEMPFOHLENE ARTIKEL 17,99 €*\nProduktdatenblatt (PDF) 199,99 €*\nXiaomi REDMI 17 5G 128GB - Deep blue\nXiaomi REDMI 17 5G 128GB - Vivid Orange\nXiaomi REDMI 17 5G 128GB - Black\nProduktdatenblatt (PDF) 319,- €*\nXiaomi REDMI Note 17 Pro 5G 256GB - Sky Blue\nXiaomi REDMI Note 17 Pro 5G 256GB - Purple\nXiaomi REDMI Note 17 Pro 5G 256GB - Black\nXiaomi REDMI 17 256GB - Black\nXiaomi REDMI 17 256GB - Oak Green\nXiaomi REDMI 17 256GB - Deep blue\nProduktdatenblatt (PDF) 499,- €*\nXiaomi REDMI Note 17 Pro Max 5G 256GB - Green"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -548,18 +546,18 @@
    "kombinationen": [
     {
      "werte": {
-      "geraet": null,
-      "speicher_gb": 512,
+      "geraet": "Xiaomi REDMI 17 5G 128GB",
+      "speicher_gb": 128,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": 1409,
+      "heute_eur": null,
       "anschluss_eur": null,
       "rate_eur": null,
       "raten": null,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Smartphones 17 Ultra 512GB\nMehr erfahren 17 Ultra 512GB - Black\nProduktdatenblatt (PDF) 1.409,- €*"
+      "kasten": "Xiaomi REDMI 17 5G 128GB - Black Produktdatenblatt (PDF) 319,- €*"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -577,10 +575,10 @@
     {
      "werte": {
       "geraet": "Moto G17 128GB",
-      "speicher_gb": null,
+      "speicher_gb": 128,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": null,
+      "heute_eur": 169.99,
       "anschluss_eur": null,
       "rate_eur": null,
       "raten": null,
@@ -605,34 +603,6 @@
     {
      "werte": {
       "geraet": "Motorola Moto G67 128GB",
-      "speicher_gb": 128,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": 189.99,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": "Motorola Moto G67 128GB Mehr erfahren Moto G67 128GB - PANTONE Nile Produktdatenblatt (PDF) 189,99 €*"
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "bb894b60d7.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.medimax.de/p/1514631/moto-g77-256gb",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": "Motorola Moto G77 256GB",
       "speicher_gb": null,
       "tarif": null,
       "laufzeit_monate": null,
@@ -649,6 +619,34 @@
       "kasten"
      ],
      "belegt": false,
+     "geklickt": true,
+     "bild": "bb894b60d7.png",
+     "gewaehlt": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.medimax.de/p/1514631/moto-g77-256gb",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Motorola Moto G77 256GB",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 249.0,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Motorola Moto G77 256GB Mehr erfahren Moto G77 256GB - PANTONE Black Olive Produktdatenblatt (PDF) 249,- €*"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
      "geklickt": true,
      "bild": "7fff59ca7f.png",
      "gewaehlt": []
@@ -673,7 +671,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": null
+      "kasten": ""
      },
      "nicht_belegt": [
       "kasten"
@@ -693,7 +691,7 @@
     {
      "werte": {
       "geraet": "Apple iPhone 17e 256GB",
-      "speicher_gb": null,
+      "speicher_gb": 256,
       "tarif": null,
       "laufzeit_monate": null,
       "heute_eur": null,
@@ -703,7 +701,7 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": null
+      "kasten": ""
      },
      "nicht_belegt": [
       "kasten"
@@ -711,120 +709,6 @@
      "belegt": false,
      "geklickt": true,
      "bild": "53ddbd8444.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.medimax.de/p/1518879/galaxy-a37-5g-a376b-128gb",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": null,
-      "speicher_gb": null,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": null
-     },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
-     "geklickt": true,
-     "bild": "2f40afda29.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.medimax.de/p/1518883/galaxy-a37-5g-a376b-256gb",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": "Samsung Galaxy A37 5G A376B 256GB",
-      "speicher_gb": 256,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": 589,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": "Samsung Galaxy Aktionsgeräte Galaxy A37 5G A376B 256GB Mehr erfahren Galaxy A37 5G A376B 256GB - Awesome White Produktdatenblatt (PDF) Bewertungen für Galaxy A37 5G A376B 256GB Gesamtbewertung 4,55 von 5 Sternen 589,- €*"
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "562db0d6b1.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.medimax.de/p/1518897/galaxy-a57-5g-a576b-128gb",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": "Samsung Galaxy A57 5G A576B 128GB",
-      "speicher_gb": 128,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": 399,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": "Samsung Galaxy Aktionsgeräte Galaxy A57 5G A576B 128GB\nMehr erfahren Galaxy A57 5G A576B 128GB - Awesome Lilac\nProduktdatenblatt (PDF) Bewertungen für Galaxy A57 5G A576B 128GB\nGesamtbewertung 4,59 von 5 Sternen 399,- €*\n399,- €* UVP  579,- €"
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "1ed3de4426.png",
-     "gewaehlt": []
-    }
-   ]
-  },
-  {
-   "url": "https://www.medimax.de/p/1518901/galaxy-a57-5g-a576b-256gb",
-   "soll": 1,
-   "achsen": {},
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": "Samsung Galaxy A57 5G A576B 256GB",
-      "speicher_gb": 256,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": null,
-      "anschluss_eur": null,
-      "rate_eur": null,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": "Samsung Galaxy Aktionsgeräte Galaxy A57 5G A576B 256GB Mehr erfahren Galaxy A57 5G A576B 256GB - Awesome Lilac Produktdatenblatt (PDF) Bewertungen für Galaxy A57 5G A576B 256GB Gesamtbewertung 4,59 von 5 Sternen 659,- €*"
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "15409cc1b2.png",
      "gewaehlt": []
     }
    ]

@@ -1,6 +1,6 @@
 # Gerätepreise, eine Methode
 
-Modell nvidia:moonshotai/kimi-k3.1-pro; 16 KI-Aufrufe, Eingabe ca. 10156 Token, größter 1223, längster 288 s; Dauer 22.5 min
+Modell nvidia:moonshotai/kimi-k3.1-pro; 16 KI-Aufrufe, Eingabe ca. 10156 Token, größter 1223, längster 232 s; Dauer 22.8 min
 
 | Gerät | Achsen | Soll | geklickt | belegt |
 |---|---|---|---|---|

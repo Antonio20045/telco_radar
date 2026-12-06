@@ -1,55 +1,10 @@
 {
  "anbieter": "Coolblue",
  "start": "https://www.coolblue.de/handys",
- "datum": "2026-12-05",
+ "datum": "2026-12-06",
  "modell": "nvidia:moonshotai/kimi-k3.1-pro",
- "geraete_gefunden": 13,
+ "geraete_gefunden": 12,
  "geraete": [
-  {
-   "url": "https://www.coolblue.de/produkt/934542/refurbished-iphone-14-128gb-schwarz-wie-neu.html",
-   "soll": 2,
-   "achsen": {
-    "speicher": [
-     "128 GB",
-     "256 GB"
-    ]
-   },
-   "kombinationen": [
-    {
-     "werte": {
-      "geraet": "Refurbished iPhone 14 128GB Schwarz (Wie neu)",
-      "speicher_gb": 128,
-      "tarif": null,
-      "laufzeit_monate": null,
-      "heute_eur": 429,
-      "anschluss_eur": null,
-      "rate_eur": 37.24,
-      "raten": null,
-      "schlussrate_eur": null,
-      "tarif_eur": null,
-      "monat_gesamt_eur": null,
-      "kasten": "€ 24,99 € 429,-\nim Wert von € 94,99\nOder € 37,24\nGesamtbetrag € 446,94"
-     },
-     "nicht_belegt": [],
-     "belegt": true,
-     "geklickt": true,
-     "bild": "654247b11b.png",
-     "gewaehlt": [
-      "128 GB"
-     ]
-    },
-    {
-     "werte": {},
-     "nicht_belegt": [],
-     "belegt": false,
-     "geklickt": false,
-     "bild": "327180e576.png",
-     "gewaehlt": [
-      "256 GB"
-     ]
-    }
-   ]
-  },
   {
    "url": "https://www.coolblue.de/produkt/945079/refurbished-iphone-15-pro-256gb-titan-schwarz-sehr-gut.html",
    "soll": 2,
@@ -76,19 +31,17 @@
       "speicher_gb": 256,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": 749,
+      "heute_eur": 749.0,
       "anschluss_eur": null,
       "rate_eur": null,
       "raten": null,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut) Main Image Farbe: Schwarz 256 GB Sehr gut 128 GB 256 GB Ladegerät 20 W Weiß € 24,99 € 24,99 € 749,- im Wert von € 94,99 Oder € 65,03 Gesamtbetrag € 780,32 Aktuelles Produkt Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut) Lade dein Smartphone ohne Kabelsalat auf. € 59,- € 59,- € 56,64 Schließe mit einem Kabeladapter andere Geräte an dein iPhone an. € 15,99 € 15,99 € 15,51 Gesamtpreis € 823,99 € 823,99 € 821,15 Speicherkapazität 256 GB 2 Jahre Schutzpaket mit Diebstahlversicherung € 349,- 3 Jahre Schutzpaket mit Diebstahlversicherung € 524,- Herstellercode 15 Pro-256GBBlack-B Interner Arbeitsspeicher (RAM) 8 GB Ja, ich will Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut) 1 Bewertung € 749,-"
+      "kasten": "Refurb iPhone 15 Pro 256GB Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut)\nSpeicherkapazität 128 GB\n128 GB 256 GB\nLadegerät 20 W Weiß € 24,99\n€ 24,99 € 749,-\nim Wert von € 94,99\nOder € 65,03\nGesamtbetrag € 780,32\nAktuelles Produkt Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut)\nLade dein Smartphone ohne Kabelsalat auf. € 59,-\n€ 59,- € 56,64\nSchließe mit einem Kabeladapter andere Geräte an dein iPhone an. € 15,99\n€ 15,99 € 15,51\nGesamtpreis € 823,99\n€ 823,99 € 821,15"
      },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
+     "nicht_belegt": [],
+     "belegt": true,
      "geklickt": true,
      "bild": "d6e44d5b4a.png",
      "gewaehlt": [
@@ -113,14 +66,14 @@
       "speicher_gb": 256,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": 699,
+      "heute_eur": null,
       "anschluss_eur": null,
       "rate_eur": null,
       "raten": null,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "UVP€ 849,- € 699,- im Wert von € 94,99 Oder € 60,69 Gesamtbetrag € 728,23 Aktuelles Produkt Refurbished iPhone 15 Pro Max 256GB Titan Schwarz (Wie neu) Lade dein Smartphone ohne Kabelsalat auf. € 59,- € 59,- € 56,64 Schließe mit einem Kabeladapter andere Geräte an dein iPhone an. € 15,99 € 15,99 € 15,51 Gesamtpreis € 773,99 € 773,99 € 771,15"
+      "kasten": "UVP€ 849,- € 699,- im Wert von € 94,99 Oder € 60,69 Gesamtbetrag € 728,23"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -153,14 +106,14 @@
       "speicher_gb": 128,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": 333.99,
+      "heute_eur": null,
       "anschluss_eur": null,
       "rate_eur": null,
       "raten": null,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "UVP € 489,-\n€ 489,- € 333,99\nim Wert von € 94,99\nOder € 29,-\nGesamtbetrag € 347,95"
+      "kasten": "UVP € 489,- € 489,- € 333,99 im Wert von € 94,99 Oder € 29,- Gesamtbetrag € 347,95"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -186,14 +139,14 @@
       "speicher_gb": 256,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": 1009.0,
+      "heute_eur": 1009,
       "anschluss_eur": null,
-      "rate_eur": null,
+      "rate_eur": 87.6,
       "raten": null,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Apple iPhone 17 iPhone 17 256GB Schwarz\niPhone 17 als Zweite Chance Apple iPhone 17 256GB Schwarz\nApple Business Bis zu 535 € Eintauschrabatt\niPhone-Speicherkapazität 256 GB\n256 GB 512 GB\nLadegerät 20 W Weiß € 24,99\n€ 24,99 UVP€ 1.099,-\nUVP€ 1.099,- € 1.009,-\nOder € 87,60\nGesamtbetrag € 1.051,19"
+      "kasten": "UVP€ 1.099,- € 1.009,- Oder € 87,60 Gesamtbetrag € 1.051,19"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -233,12 +186,12 @@
       "laufzeit_monate": null,
       "heute_eur": 689,
       "anschluss_eur": null,
-      "rate_eur": null,
+      "rate_eur": 59.82,
       "raten": null,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "UVP€ 1.099,- € 689,- Oder € 59,82 Gesamtbetrag € 717,81"
+      "kasten": "UVP€ 1.099,- € 689,-\nim Wert von € 94,99\nOder € 59,82\nGesamtbetrag € 717,81"
      },
      "nicht_belegt": [],
      "belegt": true,
@@ -282,7 +235,7 @@
     },
     {
      "werte": {
-      "geraet": "Samsung Galaxy S26 Ultra",
+      "geraet": "Samsung Galaxy S26 Ultra 512GB Hellblau 5G",
       "speicher_gb": 512,
       "tarif": null,
       "laufzeit_monate": null,
@@ -316,19 +269,17 @@
       "speicher_gb": 256,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": null,
+      "heute_eur": 448.9,
       "anschluss_eur": null,
       "rate_eur": null,
       "raten": null,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": ""
+      "kasten": "UVP € 659,-\n€ 659,- € 448,90"
      },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
+     "nicht_belegt": [],
+     "belegt": true,
      "geklickt": true,
      "bild": "9b8cdf4e1a.png",
      "gewaehlt": []
@@ -346,14 +297,14 @@
       "speicher_gb": 256,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": null,
+      "heute_eur": 879.0,
       "anschluss_eur": null,
-      "rate_eur": 76.31,
+      "rate_eur": null,
       "raten": null,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "UVP€ 1.199,-\nUVP€ 1.199,- € 879,-\nim Wert von € 94,99\nOder € 76,31\nGesamtbetrag € 915,75\nAktuelles Produkt Refurbished iPhone 16 Pro Max 256GB Titan Schwarz (Wie neu)"
+      "kasten": "UVP€ 1.199,-\nUVP€ 1.199,- € 879,-"
      },
      "nicht_belegt": [
       "kasten"
@@ -388,12 +339,10 @@
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
-      "kasten": "Refurbished iPhone 16 128GB Schwarz (Sehr gut) Main Image Farbe: Schwarz 128 GB Sehr gut Produkt ohne Mehrwertsteuer (keine MwSt.) UVP€ 669,- € 599,-"
+      "kasten": "UVP€ 669,- € 599,-"
      },
-     "nicht_belegt": [
-      "kasten"
-     ],
-     "belegt": false,
+     "nicht_belegt": [],
+     "belegt": true,
      "geklickt": true,
      "bild": "5267c53f7d.png",
      "gewaehlt": [
@@ -497,7 +446,7 @@
       "laufzeit_monate": null,
       "heute_eur": 1421,
       "anschluss_eur": null,
-      "rate_eur": null,
+      "rate_eur": 123.37,
       "raten": null,
       "schlussrate_eur": null,
       "tarif_eur": null,
@@ -562,10 +511,10 @@
       "speicher_gb": 256,
       "tarif": null,
       "laufzeit_monate": null,
-      "heute_eur": 1549,
+      "heute_eur": null,
       "anschluss_eur": null,
       "rate_eur": 134.48,
-      "raten": 12,
+      "raten": null,
       "schlussrate_eur": null,
       "tarif_eur": null,
       "monat_gesamt_eur": null,
