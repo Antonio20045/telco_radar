@@ -22,7 +22,7 @@ jobs:
           echo "Server-Adresse: $(curl -s https://api.ipify.org)"
           while read -r url; do
             [ -z "$url" ] && continue
-            code=$(curl -s -o body.txt -D head.txt -w "%{http_code} %{size_download}B %{content_type}" -A "$UA" --max-time 25 "$url")
+            code=$(curl -s -o body.txt -D head.txt -w "%{http_code} %{size_download}B %{content_type}" -A "$UA" --max-time 25 "$url" || true)
             srv=$(grep -i -E "^(server|cf-mitigated|cf-ray|x-akamai|akamai|x-cache|x-datadome|set-cookie: (_abck|ak_bmsc|__cf_bm|datadome))" head.txt | cut -c1-80 | tr '\r\n' '; ')
             start=$(head -c 160 body.txt | tr '\r\n\t' '   ')
             echo "### $url"
