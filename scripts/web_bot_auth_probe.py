@@ -28,4 +28,5 @@ ohne = frage("ohne Unterschrift", {})
 test = frage("RFC-Testschluessel", w.kopfzeilen(PRUEFSTELLE, w.lade_schluessel(TESTSCHLUESSEL), TESTAGENT))
 if os.environ.get(w.UMGEBUNG):
     frage("eigener Schluessel", w.kopfzeilen(PRUEFSTELLE))
-sys.exit(0 if test == 200 else 1)
+# 401 = richtig gebaut, Schluessel (noch) unbekannt; 400 = falsch gebaut.
+sys.exit(0 if test in (200, 401) else 1)

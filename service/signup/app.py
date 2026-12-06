@@ -162,6 +162,22 @@ def _seite(titel: str, text: str, *, ziel: str = "") -> HTMLResponse:
     return HTMLResponse(anmeldung.antwortseite(titel, text, ziel=ziel))
 
 
+@app.get("/.well-known/http-message-signatures-directory")
+def schluesselverzeichnis(anfrage: Request) -> Response:
+    """Der oeffentliche Schluessel von Telco Radar fuer Web Bot Auth
+    (`telco_radar.web_bot_auth`). Cloudflare holt ihn hier ab und prueft
+    damit die Unterschrift jeder Anfrage. Die Antwort ist selbst
+    unterschrieben, wie Cloudflare es verlangt. Ohne `WEB_BOT_AUTH_KEY`: 404."""
+    from telco_radar import web_bot_auth
+
+    schluessel = web_bot_auth.lade_schluessel()
+    if schluessel is None:
+        return Response(status_code=404)
+    host = anfrage.headers.get("host", "").split(",")[0].strip()
+    inhalt, kopf = web_bot_auth.verzeichnis(host, schluessel)
+    return Response(content=inhalt, headers=kopf, media_type=kopf["Content-Type"])
+
+
 @app.get("/gesund")
 def gesund() -> dict:
     """Ob der Dienst sich fuer einsatzbereit haelt - ohne Geheimnisse.

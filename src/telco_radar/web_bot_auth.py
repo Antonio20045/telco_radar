@@ -97,7 +97,7 @@ def _parameter(
     return (
         f"({komponenten});created={jetzt};keyid=\"{keyid(schluessel)}\""
         f";alg=\"ed25519\";expires={jetzt + dauer}"
-        f";nonce=\"{_b64url(secrets.token_bytes(32))}\";tag=\"{tag}\""
+        f";nonce=\"{base64.b64encode(secrets.token_bytes(64)).decode()}\";tag=\"{tag}\""
     )
 
 
@@ -162,3 +162,32 @@ def neuer_schluessel() -> str:
         serialization.NoEncryption(),
     )
     return _b64url(roh)
+
+
+async def browser_unterschreiben(kontext) -> bool:
+    """Haengt an JEDE Anfrage eines Playwright-Browserkontexts die drei
+    Kopfzeilen, je Anfrage frisch fuer ihren Host. Ohne Schluessel tut es
+    nichts und gibt False zurueck. Aufruf einmal nach `new_context()`."""
+    schluessel = lade_schluessel()
+    if schluessel is None:
+        return False
+
+    async def _weiter(route, anfrage):
+        kopf = {**anfrage.headers, **kopfzeilen(anfrage.url, schluessel)}
+        await route.continue_(headers=kopf)
+
+    await kontext.route("**/*", _weiter)
+    return True
+
+
+def httpx_unterschreiben(client) -> bool:
+    """Dasselbe fuer einen `httpx.Client`: ein Request-Hook je Anfrage."""
+    schluessel = lade_schluessel()
+    if schluessel is None:
+        return False
+
+    def _hook(anfrage):
+        anfrage.headers.update(kopfzeilen(str(anfrage.url), schluessel))
+
+    client.event_hooks.setdefault("request", []).append(_hook)
+    return True
