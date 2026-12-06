@@ -221,30 +221,56 @@ def geraet(
     return ergebnis
 
 
-def ein_anbieter(pw, ki: Ki, name: str, start: str, args, aus: Path) -> dict:
+FEHLER = (
+    PlaywrightFehler,
+    llm.LLMAnfrageZuGross,
+    OSError,
+    RuntimeError,
+    ValueError,
+    KeyError,
+    TypeError,
+)
+
+
+def ein_anbieter(pw, ki: Ki, name: str, start: str, args, aus: Path, sichern) -> dict:
+    """Ein Anbieter. Nach jedem Gerät wird der Stand gesichert; ein Fehler bei
+    einem Gerät kostet nur dieses Gerät, nicht die schon gelesenen Preise."""
     tag = heute().toordinal()
-    b = Browser(pw, start, args.sichtbar)
-    try:
-        alle = entdecke(b, ki, start)
-        b.seite.screenshot(path=str(aus / "start.png"))
-        teil, teile = (int(x) for x in args.teil.split("/"))
-        urls = waehle_geraete(alle[teil::teile], args.geraete, tag)
-        ende = time.time() + args.minuten * 60
-        ergebnisse = [
-            geraet(b, ki, u, aus, args.kombis, tag, ende)
-            for u in urls
-            if time.time() < ende
-        ]
-    finally:
-        b.browser.close()
-    return {
+    lauf: dict = {
         "anbieter": name,
         "start": start,
         "datum": heute().isoformat(),
         "modell": ki.modell,
-        "geraete_gefunden": len(alle),
-        "geraete": ergebnisse,
+        "geraete_gefunden": 0,
+        "geraete": [],
     }
+    b = Browser(pw, start, args.sichtbar)
+    try:
+        alle = entdecke(b, ki, start)
+        lauf["geraete_gefunden"] = len(alle)
+        b.seite.screenshot(path=str(aus / "start.png"))
+        teil, teile = (int(x) for x in args.teil.split("/"))
+        urls = waehle_geraete(alle[teil::teile], args.geraete, tag)
+        ende = time.time() + args.minuten * 60
+        for u in urls:
+            if time.time() > ende:
+                break
+            try:
+                lauf["geraete"].append(geraet(b, ki, u, aus, args.kombis, tag, ende))
+            except FEHLER as fehler:
+                print(f"  Gerät abgebrochen: {type(fehler).__name__}: {fehler}"[:300])
+                lauf["geraete"].append(
+                    {
+                        "url": u,
+                        "soll": 0,
+                        "kombinationen": [],
+                        "fehler": str(fehler)[:300],
+                    }
+                )
+            sichern(lauf)
+    finally:
+        b.browser.close()
+    return lauf
 
 
 def main() -> int:
@@ -283,17 +309,22 @@ def main() -> int:
             aus.mkdir(parents=True, exist_ok=True)
             ki = Ki(args.modell, aus / "ki_cache.json", args.rpm)
             print(f"=== {name}: {start}")
+
+            def sichern(lauf: dict, aus: Path = aus, name: str = name) -> None:
+                (aus / "ergebnis.json").write_text(
+                    json.dumps(lauf, ensure_ascii=False, indent=1)
+                )
+                if args.ziel:
+                    ordner = Path(args.ziel) / lauf["datum"]
+                    ordner.mkdir(parents=True, exist_ok=True)
+                    slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+                    (ordner / f"{slug}.json").write_text(
+                        json.dumps(lauf, ensure_ascii=False, indent=1) + "\n"
+                    )
+
             try:
-                lauf = ein_anbieter(pw, ki, name, start, args, aus)
-            except (
-                PlaywrightFehler,
-                llm.LLMAnfrageZuGross,
-                OSError,
-                RuntimeError,
-                ValueError,
-                KeyError,
-                TypeError,
-            ) as fehler:
+                lauf = ein_anbieter(pw, ki, name, start, args, aus, sichern)
+            except FEHLER as fehler:
                 print(
                     f"  Anbieter abgebrochen: {type(fehler).__name__}: {fehler}"[:300]
                 )
@@ -304,16 +335,7 @@ def main() -> int:
                     "datum": heute().isoformat(),
                     "fehler": str(fehler)[:300],
                 }
-            (aus / "ergebnis.json").write_text(
-                json.dumps(lauf, ensure_ascii=False, indent=1)
-            )
-            if args.ziel:
-                ordner = Path(args.ziel) / lauf["datum"]
-                ordner.mkdir(parents=True, exist_ok=True)
-                slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
-                (ordner / f"{slug}.json").write_text(
-                    json.dumps(lauf, ensure_ascii=False, indent=1) + "\n"
-                )
+            sichern(lauf)
             text = bericht(lauf["geraete"], ki, time.time() - beginn)
             (aus / "bericht.md").write_text(text)
             print("\n" + text)
