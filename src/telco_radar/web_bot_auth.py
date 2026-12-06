@@ -1,0 +1,164 @@
+"""Web Bot Auth: Telco Radar weist sich mit einer Unterschrift aus.
+
+Warum (06.12.2026, Antonio): 1&1 sperrt Anfragen aus Rechenzentren mit einer
+Cloudflare-Pruefung, auch robots.txt. Cloudflare laesst "verifizierte Bots"
+durch, wenn die Seite das zulaesst. Verifiziert wird ueber eine Unterschrift
+nach RFC 9421 (HTTP Message Signatures) mit einem Ed25519-Schluessel, dessen
+oeffentlicher Teil unter `/.well-known/http-message-signatures-directory`
+liegt. Das ist das Gegenteil von Tarnung: jede Anfrage sagt beweisbar, dass
+sie von Telco Radar kommt. Vorgabe:
+https://developers.cloudflare.com/bots/reference/bot-verification/web-bot-auth/
+
+Der private Schluessel kommt nur aus der Umgebung (`WEB_BOT_AUTH_KEY`, PEM
+oder 32 Byte als base64/base64url), nie aus einer Datei im Repo. Fehlt er,
+liefert `kopfzeilen` ein leeres dict: dann wird unsigniert abgefragt wie
+bisher, nichts bricht.
+"""
+
+from __future__ import annotations
+
+import base64
+import hashlib
+import json
+import os
+import secrets
+import time
+from urllib.parse import urlsplit
+
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+
+UMGEBUNG = "WEB_BOT_AUTH_KEY"
+AGENT_URL = os.environ.get(
+    "WEB_BOT_AUTH_AGENT", "https://telco-radar-signup.onrender.com"
+)
+VERZEICHNIS_PFAD = "/.well-known/http-message-signatures-directory"
+VERZEICHNIS_TYP = "application/http-message-signatures-directory+json"
+GUELTIG_SEKUNDEN = 60
+
+
+def _b64url(daten: bytes) -> str:
+    return base64.urlsafe_b64encode(daten).rstrip(b"=").decode("ascii")
+
+
+def _b64url_dekodieren(text: str) -> bytes:
+    text = text.strip().replace("+", "-").replace("/", "_")
+    return base64.urlsafe_b64decode(text + "=" * (-len(text) % 4))
+
+
+def lade_schluessel(roh: str | None = None) -> Ed25519PrivateKey | None:
+    roh = (os.environ.get(UMGEBUNG, "") if roh is None else roh).strip()
+    if not roh:
+        return None
+    if "BEGIN" in roh:
+        schluessel = serialization.load_pem_private_key(roh.encode(), password=None)
+        if not isinstance(schluessel, Ed25519PrivateKey):
+            raise ValueError(f"{UMGEBUNG} ist kein Ed25519-Schluessel")
+        return schluessel
+    return Ed25519PrivateKey.from_private_bytes(_b64url_dekodieren(roh))
+
+
+def oeffentlich_x(schluessel: Ed25519PrivateKey) -> str:
+    roh = schluessel.public_key().public_bytes(
+        serialization.Encoding.Raw, serialization.PublicFormat.Raw
+    )
+    return _b64url(roh)
+
+
+def jwk(schluessel: Ed25519PrivateKey) -> dict:
+    return {"kty": "OKP", "crv": "Ed25519", "x": oeffentlich_x(schluessel)}
+
+
+def keyid(schluessel: Ed25519PrivateKey) -> str:
+    """JWK-Thumbprint nach RFC 7638: SHA-256 ueber die Pflichtfelder in
+    lexikographischer Reihenfolge, ohne Leerzeichen."""
+    k = jwk(schluessel)
+    kanon = json.dumps(
+        {"crv": k["crv"], "kty": k["kty"], "x": k["x"]}, separators=(",", ":")
+    )
+    return _b64url(hashlib.sha256(kanon.encode()).digest())
+
+
+def authority(url: str) -> str:
+    teile = urlsplit(url)
+    host = (teile.hostname or "").lower()
+    port = teile.port
+    if port and not (
+        (teile.scheme == "https" and port == 443)
+        or (teile.scheme == "http" and port == 80)
+    ):
+        return f"{host}:{port}"
+    return host
+
+
+def _parameter(
+    komponenten: str, schluessel: Ed25519PrivateKey, tag: str, jetzt: int, dauer: int
+) -> str:
+    return (
+        f"({komponenten});created={jetzt};keyid=\"{keyid(schluessel)}\""
+        f";alg=\"ed25519\";expires={jetzt + dauer}"
+        f";nonce=\"{_b64url(secrets.token_bytes(32))}\";tag=\"{tag}\""
+    )
+
+
+def _unterschreiben(schluessel: Ed25519PrivateKey, basis: str) -> str:
+    return base64.b64encode(schluessel.sign(basis.encode("ascii"))).decode("ascii")
+
+
+def kopfzeilen(
+    url: str,
+    schluessel: Ed25519PrivateKey | None = None,
+    agent_url: str = AGENT_URL,
+    jetzt: int | None = None,
+) -> dict[str, str]:
+    """Die drei Kopfzeilen fuer EINE Anfrage an `url`. Leer ohne Schluessel."""
+    schluessel = schluessel or lade_schluessel()
+    if schluessel is None:
+        return {}
+    jetzt = int(time.time()) if jetzt is None else jetzt
+    agent = f'"{agent_url}"'
+    params = _parameter(
+        '"@authority" "signature-agent"', schluessel, "web-bot-auth", jetzt,
+        GUELTIG_SEKUNDEN,
+    )
+    basis = (
+        f'"@authority": {authority(url)}\n'
+        f'"signature-agent": {agent}\n'
+        f'"@signature-params": {params}'
+    )
+    return {
+        "Signature-Agent": agent,
+        "Signature-Input": f"sig1={params}",
+        "Signature": f"sig1=:{_unterschreiben(schluessel, basis)}:",
+    }
+
+
+def verzeichnis(
+    host: str, schluessel: Ed25519PrivateKey, jetzt: int | None = None
+) -> tuple[str, dict[str, str]]:
+    """Antwort fuer `/.well-known/http-message-signatures-directory`: Inhalt
+    (JWKS ohne privaten Teil) und Kopfzeilen samt Unterschrift ueber den Host
+    der Anfrage (`"@authority";req`)."""
+    jetzt = int(time.time()) if jetzt is None else jetzt
+    inhalt = json.dumps({"keys": [jwk(schluessel)]})
+    params = _parameter(
+        '"@authority";req', schluessel, "http-message-signatures-directory",
+        jetzt, 300,
+    )
+    basis = f'"@authority";req: {host.lower()}\n"@signature-params": {params}'
+    return inhalt, {
+        "Content-Type": VERZEICHNIS_TYP,
+        "Signature-Input": f"sig1={params}",
+        "Signature": f"sig1=:{_unterschreiben(schluessel, basis)}:",
+        "Cache-Control": "max-age=300",
+    }
+
+
+def neuer_schluessel() -> str:
+    """Neuer privater Schluessel als base64url (fuer das Einrichtungsskript)."""
+    roh = Ed25519PrivateKey.generate().private_bytes(
+        serialization.Encoding.Raw,
+        serialization.PrivateFormat.Raw,
+        serialization.NoEncryption(),
+    )
+    return _b64url(roh)

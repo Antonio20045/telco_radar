@@ -1,0 +1,22 @@
+name: Web Bot Auth Probe
+# Prueft die Unterschrift gegen Cloudflares Pruefstelle. Keine Anbieterseite.
+on:
+  push:
+    branches: [claude/web-bot-auth]
+    paths: ["src/telco_radar/web_bot_auth.py", "scripts/web_bot_auth_probe.py", ".github/workflows/web-bot-auth-probe.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - run: pip install -q httpx cryptography
+      - run: python scripts/web_bot_auth_probe.py
+        env:
+          WEB_BOT_AUTH_KEY: ${{ secrets.WEB_BOT_AUTH_KEY }}
