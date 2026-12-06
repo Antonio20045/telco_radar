@@ -25,7 +25,7 @@ jobs:
       - run: git fetch origin claude/geraete-zwischenstand && git checkout FETCH_HEAD -- config
       - id: n
         env:
-          NUR: "Blau,WinSIM,ElectronicPartner,Medimax"
+          NUR: ""
         run: |
           python3 -c "import os,yaml,json;nur=[x for x in os.environ.get('NUR','').split(',') if x];print('namen='+json.dumps([a['name'] for a in yaml.safe_load(open('config/geraete_methode.yaml'))['anbieter'] if not nur or a['name'] in nur]))" >> "$GITHUB_OUTPUT"
   anbieter:
@@ -88,7 +88,7 @@ jobs:
       - name: Neue Anbieter-Ordner ersetzen die alten, übrige bleiben
         run: |
           mkdir -p outputs/voll
-          for d in /tmp/neu/*/; do n=$(basename "$d"); git rm -rq --ignore-unmatch "outputs/voll/$n"; rm -rf "outputs/voll/$n"; cp -r "$d" "outputs/voll/$n"; done
+          for d in /tmp/neu/*/; do n=$(basename "$d"); mkdir -p "outputs/voll/$n"; cp -r "$d." "outputs/voll/$n/"; done
       - name: Quote je Anbieter auf den Probezweig
         run: |
           mkdir -p outputs/voll
