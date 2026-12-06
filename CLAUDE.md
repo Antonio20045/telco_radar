@@ -1,6 +1,6 @@
 # Telco Radar — Arbeitsgrundlage für Claude-Sitzungen
 
-Höchstens 100 Zeilen, Ordner-CLAUDE.md unter `src/` höchstens 40; Stufe 0 erzwingt beides. Hier stehen nur dauerhaft gültige Regeln, Befehle und Pfade. Eine Lehre wird Prüfung, Typ oder Vertrag, kein neuer Satz. Fachwissen je Bereich steht in `src/telco_radar/collect/`, `collect/geraete/`, `analyze/` und `report/` (je `CLAUDE.md`). Kommentare mit „CLAUDE.md §N“ meinen `git show f6dbf30:CLAUDE.md` (nur mit `grep` durchsuchen).
+Höchstens 100 Zeilen, Ordner-CLAUDE.md unter `src/` höchstens 40; Stufe 0 erzwingt beides. Hier stehen nur dauerhaft gültige Regeln, Befehle und Pfade. Eine Lehre wird Prüfung, Typ oder Vertrag, kein neuer Satz. Fachwissen je Bereich steht in `src/telco_radar/analyze/` und `report/` (je `CLAUDE.md`). Kommentare mit „CLAUDE.md §N“ meinen `git show f6dbf30:CLAUDE.md` (nur mit `grep` durchsuchen).
 
 ## Zweck
 
@@ -10,7 +10,7 @@ Automatisches Competitive-Intelligence-System für Vodafone-Manager ohne Technik
 
 - Website https://telco-radar.onrender.com (Render Static Site; Render baut `site/` beim Deploy selbst mit `scripts/render_bau.py`, Build Command dort im Kopf, `site/` liegt nicht im Repo), Repo https://github.com/Antonio20045/telco_radar (öffentlich, Neustart 02.12.2026 ohne Historie; das alte `telco-radar` hat GitHub gesperrt). GitHub Pages bleibt aus.
 - Fremde Bilder (Meldungen, Promo, Differenzierung, KI-Videos) liegen nie im Repo (`.gitignore`); im Repo stehen nur ihre Quellen (`data/state/bild_quellen/`), der Render-Bau holt sie (`scripts/bilder_holen.py`).
-- `radar.yml` täglich 11:00 UTC und manuell, `geraete.yml` täglich 02:17 UTC; beide committen nur `data/`, bauen `site/` zur Probe und rufen den Render-Hook über `scripts/render_deploy.sh` (Ablauf in `docs/betrieb.md`). `ci.yml` läuft bei Pull Request gegen `main`, bei `merge_group`, nachts und von Hand; Pflicht-Check ist der Job `test`.
+- `radar.yml` täglich 11:00 UTC und manuell, `geraete-methode.yml` täglich 01:23 UTC (ein Job je Anbieter, rund 7 Stunden); beide committen nur `data/`, bauen `site/` zur Probe und rufen den Render-Hook über `scripts/render_deploy.sh` (Ablauf in `docs/betrieb.md`). `ci.yml` läuft bei Pull Request gegen `main`, bei `merge_group`, nachts und von Hand; Pflicht-Check ist der Job `test`.
 - Ein Push auf `main` ist kein Deploy. Den Live-Stand bestätigt nur das ausgelieferte HTML (`curl -L -sS …/index.html`).
 - Actions laufen mit Python 3.11 (`.python-version`): keine Syntax erst ab 3.12, etwa Zeilenumbrüche oder gleiche Anführungszeichen in f-String-Feldern.
 - Ein Workflow-Push mit `GITHUB_TOKEN` startet keine weiteren Workflows. Ein Job-Timeout heißt in GitHub „cancelled“. Laufzeit steht in `run.phases` im Berichts-JSON.
@@ -24,7 +24,7 @@ make pruefen                     # volle Leiter 0–3 und 5; grün stempelt den 
 make stand                       # zehn Umbauschritte: erfüllt oder offen, weil …
 .venv/bin/python scripts/pruefleiter.py --statisch      # Stufen 0–3
 .venv/bin/python tools/auftrag.py outputs/auftraege/<id>.json   # Auftrag vom roten Test bis zum Merge
-PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_geraete_seite.py
+PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_geraete_methode.py
 python -m telco_radar.pipeline --no-llm --root .        # E2E ohne Key, verändert data/ und baut site/
 python scripts/quellen_zaehlen.py                       # die einzige gültige Quellenzahl
 python scripts/pruefe_portal.py                         # Abnahme der gerenderten Seiten
@@ -55,7 +55,7 @@ from telco_radar.report.html import render_site; render_site(Path('/tmp/site'), 
 | `src/telco_radar/dedupe.py` | Seen-Store und Frischefilter |
 | `src/telco_radar/analyze/` | Analysten, Editor, Wettbewerb, Differenzierung, CTM |
 | `src/telco_radar/report/` | `render_site()`, Vorlagen, `style.css`, `app.js` (Vanilla JS) |
-| `src/telco_radar/geraete_pipeline.py`, `tco_model.py` | Tagesjob des Geräteradars, Rechnung der Geräte-Leitzahl |
+| `scripts/geraete_methode.py`, `config/geraete_methode.yaml`, `src/telco_radar/geraete_methode.py` | Gerätepreise mit einer Methode für alle Anbieter (nur Startseiten je Anbieter; KI liest, Code klickt und prüft), Gesamtkosten für die Seite |
 | `data/state/`, `data/reports/` | Bot-Daten aus Actions; `site/` ist Bauausgabe, nicht im Repo |
 | `scripts/pruefleiter.py`, `scripts/stand.py` | Prüfleiter, Stand der Umbauschritte |
 | `docs/umbau/plan.md`, `docs/umbau/pakete.md` | Umbauplan und Pakete; Fortschritt in `outputs/umbau-fortschritt.md` |
@@ -64,7 +64,7 @@ from telco_radar.report.html import render_site; render_site(Path('/tmp/site'), 
 
 1. `site/` und `data/` werden nie von Hand bearbeitet, nie gelöscht oder gekürzt (`seen.jsonl`!) und Daten aus lokalen Läufen nie committet. Produktionsdaten entstehen nur in Actions; nach einem lokalen Lauf `git restore data` und `site/` neu bauen (`python -m telco_radar.report.bauen --root .`).
 2. Keine Secrets, Tokens oder Deploy-Hooks in Dateien, Logs, Commits oder Chat-Ausgaben; sie liegen nur als GitHub-Secrets vor.
-3. Zweig pushen, Pull Request gegen `main` öffnen, grüne CI abwarten, `gh pr merge --squash`; das ist Regel, aber technisch nicht erzwungen (Freigabe Antonio, 03.11.2026). `git add` nur mit Dateinamen. Die nächtlichen Bot-Workflows (geraete, klick, golden, newsletter_stats, publish-site, radar) pushen weiter normal (Fast-Forward) direkt auf `main`. Bei einem Bot-Commit `git pull --rebase origin main`, nie force-pushen.
+3. Zweig pushen, Pull Request gegen `main` öffnen, grüne CI abwarten, `gh pr merge --squash`; das ist Regel, aber technisch nicht erzwungen (Freigabe Antonio, 03.11.2026). `git add` nur mit Dateinamen. Die Bot-Workflows (geraete-methode, golden, newsletter_stats, publish-site, radar) pushen weiter normal (Fast-Forward) direkt auf `main`. Bei einem Bot-Commit `git pull --rebase origin main`, nie force-pushen.
 4. Bot-Schutz (403, Captcha, Radware) wird nicht umgangen. Eine JavaScript-Prüfung (202) darf der echte Browser mit ehrlicher Kennung durchlaufen, ohne Tarnung, Proxy oder Captcha-Löser (Antonio, 08.10.2026). robots.txt samt Crawl-delay und Visit-time gilt, IDs werden nie hochgezählt.
 5. Keine Bibliotheken oder Skripte von CDNs; JavaScript bleibt Vanilla in `app.js`, Grafiken rechnet der Server.
 6. Alles rendert ohne LLM. Fällt eine Stufe aus, nennt die Seite den Ausfall, statt „nichts gefunden“ vorzutäuschen.

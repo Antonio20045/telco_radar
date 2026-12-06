@@ -208,17 +208,9 @@ def _testausgabe(
     Abos ohne Filter (alle Themen). Store, Sendeplan und Sendeprotokoll
     werden nicht angefasst: ein Testversand zaehlt nicht als Zustellung.
     """
-    from datetime import date
-
     from telco_radar.newsletter.filters import Filtersatz, waehle
-    from telco_radar.report import geraete_bewegung
 
-    block = bericht.get("geraete_bewegung")
-    if block is None:
-        block = geraete_bewegung.fuer_bericht(
-            WURZEL, date.fromisoformat(datum), WURZEL / "data" / "reports"
-        )
-    block = dict(block, im_newsletter=True)
+    block = None
     adresse = os.environ.get("TEST_EMPFAENGER", "").strip()
     if not adresse and not args.dry_run:
         print("::error::TEST_EMPFAENGER fehlt - kein Testversand.", flush=True)

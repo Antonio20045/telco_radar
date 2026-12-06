@@ -13,9 +13,11 @@
 - „Commit“ und „Render-Hook“ laufen bei Erfolg oder `render_ausfall`; der Hook nur nach erfolgreichem Commit.
 - Der Newsletter-Schritt läuft nur bei vollem Erfolg.
 
-## geraete.yml
-- „Render site“ ist rot bei Ausfällen; „Commit site“ und Hook laufen bei `gerendert=true`.
-- Der Neuaufbau nach verlorenem Push-Rennen toleriert Exit 1 (Ausfälle), bricht nur ohne `gerendert=true` ab.
+## geraete-methode.yml (täglich 01:23 UTC)
+- Ein Job je Anbieter aus `config/geraete_methode.yaml` (höchstens 3 gleichzeitig, je 60 min, Job-Timeout 75 min): `scripts/geraete_methode.py` liest ab der Startseite alle Geräte und Kombinationen, die in die Zeit passen; die Reihenfolge der Geräte wechselt täglich. Echtes Chromium, ehrliche Kennung, robots.txt gilt. Bot-Schutz wird nicht umgangen; wird schon robots.txt abgewiesen, meldet das Protokoll „Bot-Schutz“. Stand 06.12.2026 sperrt 1&1 die GitHub-Server; MediaMarkt und Saturn werden über ihre gemeinsame Tarifseite tarife.mediamarkt.de gelesen.
+- Je Gerät: die KI zitiert den Kostenkasten einmal, der Code liest ihn für die weiteren Kombinationen, eine KI-Frage ordnet bis zu 10 Kästen zu. Belegt heißt: mindestens ein Betrag, jeder Betrag steht im Kasten oder in den gewählten Optionen. Der Stand wird nach jedem Gerät gesichert.
+- KI: Kimi über NVIDIA (`LLM_API_KEY`), Ausweich Mistral Large über das zweite NVIDIA-Konto (`LLM_API_KEY_2`). Ist die KI besetzt, wartet das Skript (4 Versuche, 90 s). Nie zwei Läufe gleichzeitig auf einem Schlüssel.
+- Jeder Job lädt nur seinen eigenen Ordner hoch; der Job `sammeln` legt die Tagesdateien nach `data/state/geraete_methode/<datum>/`, committet, baut die Seite und prüft sie live (`render_deploy.sh geraete.html`).
 
 ## Deploy-Prüfung (`scripts/render_deploy.sh <seite>`)
 - Vorbedingung: die lokale, eben committete `site/<seite>` trägt das heutige UTC-Datum.
@@ -25,23 +27,10 @@
 - Ein Push mit `GITHUB_TOKEN` startet keinen Deploy; `deploy.yml` gibt es nicht mehr.
 
 ## CI
-- `ci.yml` läuft bei Pull Request gegen `main`, bei `merge_group`, von Hand (`workflow_dispatch`) und nachts (`schedule`, 90 min); Pflicht-Check ist der Job `test`, inklusive der Chromium-Browsertests. Zweig pushen, PR gegen `main` öffnen, grüne CI abwarten, `gh pr merge --squash` — das ist Regel, aber technisch nicht erzwungen (Freigabe Antonio, 03.11.2026). Lokal prüft `pruefleiter --vor-push` nur noch die schnellen, statischen Stufen (Wächter, Lint, Typen, Schichten); die volle Testsuite läuft in der CI, lokal bei Bedarf einzelne Testdateien ohne Browser-Marker. Die nächtlichen Bot-Workflows (geraete, klick, golden, newsletter_stats, publish-site, radar) pushen weiter normal (Fast-Forward) direkt auf `main`.
-
-## Geräte-Nachtlauf (`geraete.yml`, täglich 02:17 UTC)
-- Läuft im Besuchsfenster zweier Händler (robots.txt `Visit-time` 0200–0800, medimax.de, ep.de); das Fenster gilt je Abruf mit der Uhr des Abrufs, auch für Nachbearbeitungs-Haken. Ein Anbieteranteil endet spätestens 10 s vor dem Fensterende.
-- Zeitbudget: Standard 900 s, der Workflow übergibt `FRIST_TAGESLAUF` = 1500 s; jeder ausstehende Anbieter behält mindestens 120 s. mobilcom-debitel wird am Budget oft nicht fertig; Teilläufe zählen als Messtermin, nicht als Lauf.
-- Der Bestand wird vor Bündel- und Referenzstufe gespeichert; ein Fehler danach kostet keinen Messtag (ein Messtag ist nicht nachholbar, ein Maßstab schon).
-- Quellentod meldet der Lauf auf drei Wegen: Actions-Log, Quellenseite, Mail. Abdeckungsmail: kein Messtag im Bestand ist rot; Mailkanal ohne Secrets ist nur `::warning`; eingerichteter Kanal mit gescheiterter Zustellung ist rot.
-- Die Geräteseite rendert täglich, `render_site` bekommt als `heute` aber den Tag des jüngsten Radar-Berichts; Frische-Bezug ist der spätere von Berichtstag und `updated` des Bündel-Stores.
-- Abrufe gehen mit der Kennung `TelcoRadar/1.0`; ein Anbieter-Override gilt auch für robots.txt. Aus Actions antwortet die Telekom-Tarifseite mit einer 202-Challenge. Nach 403/406, 429 oder einer 503-Challenge wechselt `fetch` weder Kennung noch Kopfzeilen (eine Anfrage, danach Abbruch; 429 nur einmal bei `Retry-After` ≤ 60 s). Achtung: `http.user_agent` in `config/settings.yaml` ist derzeit eine Browser-Kennung, nicht `TelcoRadar/1.0`.
-
-## Belege-Job (`klick.yml`, Job `belege`)
-- Ein Upload je (Gerät, Anbieter, Tag) statt je Preis: Bildbögen (`beleg_bogen`, 22.11.2026: 1659 Preisbilder = 240 Bögen, dazu 161 Folgebilder). Grund: der `GITHUB_TOKEN` hat rund 1000 Aufrufe je Stunde und Repo für alle Workflows, ein Anhang ist ein Aufruf; die Gegenprobe (rund 2700 bis 3500 Bilder am Tag) teilt dieses Limit.
-- Vor jedem Paket liest der Job die restlichen Aufrufe (`gh api rate_limit`, zählt selbst nicht) und hört unter `RESERVE_AUFRUFE` auf; der Rest steht in der Bilanz als „nicht veröffentlicht (Ratenlimit)“, der Job endet mit Exit 1. Auch ein „secondary rate limit“ (HTTP 403) beendet den Lauf sofort, ohne Wiederholung; ist das Limit nicht lesbar, steht „Limit nicht lesbar, Reserve ungeprüft“ im Protokoll. Bögen und Release tragen den Messtag des Klick-Ergebnisses, nicht die Uhr. Ein Preisbild mit dunklem Kopfband über mehr als 30 % der Höhe (fester Seitenkopf verdeckt den Preis) wird kein Streifen („Preis im Bild verdeckt“ im Protokoll); der Klick-Crawler rollt den Preisbereich seit dem 22.11.2026 unter die feste Kopfzeile, bevor er fotografiert. Nachholen: Job `belege` des Laufs nach der vollen Stunde wiederholen (`gh run rerun <Lauf> --job <belege>`, das Artefakt lebt 2 Tage); schon veröffentlichte Dateien lädt er nicht erneut hoch. Ein späterer Klick-Lauf holt Bilder früherer Läufe nicht nach.
-- Archiv (23.11.2026): kein Beleg wird gelöscht (`beleg_regeln`). `scripts/belege_manifest.py` (Geräte-Job) liest nur die jüngsten Tage (`FRISCH_TAGE`) und schreibt je Tag nach `data/state/geraete_lauf/belege/` eine Datei, die nie überschrieben wird; der Schritt „Commit state“ nimmt sie mit `git add data/state/geraete_lauf` mit, ohne Workflow-Änderung. Grenzen: 1000 Anhänge je Release (je Tag Teile ab 900), Lesen und Hochladen zählen gegen das Stundenlimit, nicht das Archiv.
+- `ci.yml` läuft bei Pull Request gegen `main`, bei `merge_group`, von Hand (`workflow_dispatch`) und nachts (`schedule`, 90 min); Pflicht-Check ist der Job `test`, inklusive der Chromium-Browsertests. Zweig pushen, PR gegen `main` öffnen, grüne CI abwarten, `gh pr merge --squash` — das ist Regel, aber technisch nicht erzwungen (Freigabe Antonio, 03.11.2026). Lokal prüft `pruefleiter --vor-push` nur noch die schnellen, statischen Stufen (Wächter, Lint, Typen, Schichten); die volle Testsuite läuft in der CI, lokal bei Bedarf einzelne Testdateien ohne Browser-Marker. Die Bot-Workflows (geraete-methode, golden, newsletter_stats, publish-site, radar) pushen weiter normal (Fast-Forward) direkt auf `main`.
 
 ## Radar-Lauf (`radar.yml`)
-- Job-Timeout 50 min, Kernlauf rund 27 min. Der Geräteradar läuft nur im eigenen Job `geraete.yml`, nicht im Wochenlauf. Stufen nach dem Kernlauf (Übersetzung) rechnen ihr Budget gegen die Restzeit des Jobs abzüglich der Reserve fürs Veröffentlichen; eine angebrochene Reserve heißt: nicht anfangen.
+- Job-Timeout 50 min, Kernlauf rund 27 min. Gerätepreise laufen nur im eigenen Job `geraete-methode.yml`, nicht im Wochenlauf. Stufen nach dem Kernlauf (Übersetzung) rechnen ihr Budget gegen die Restzeit des Jobs abzüglich der Reserve fürs Veröffentlichen; eine angebrochene Reserve heißt: nicht anfangen.
 - Sammelphase: harte Frist je Quelle 75 s (eine tote Quelle kostete ohne Frist über 300 s), höchstens 4 Headless-Browser gleichzeitig (Runner mit zwei Kernen), Host-Drosselung je Host.
 - Zertifikate kommen aus dem `certifi`-Bündel, weil sich der Speicher des Runner-Images ohne Projektänderung ändert.
 - Leeres LLM-Guthaben (402) darf ungelesene Meldungen nicht in den Seen-Store schreiben. Der Kostenzähler warnt nur; harte Grenze ist das Guthaben beim Anbieter. `LLM_API_KEY` gilt für alle OpenAI-kompatiblen Anbieter, der Anthropic-Schlüssel bleibt als Rückfall gesetzt.

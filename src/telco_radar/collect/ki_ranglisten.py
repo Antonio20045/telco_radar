@@ -17,7 +17,7 @@ from collections.abc import Callable
 from html.parser import HTMLParser
 
 from . import http
-from .geraete.robots import RobotsWaechter
+from .robots_waechter import RobotsWaechter
 
 log = logging.getLogger(__name__)
 

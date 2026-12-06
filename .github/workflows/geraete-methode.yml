@@ -1,0 +1,137 @@
+name: Gerätepreise (eine Methode)
+
+# Täglich: die eine Methode (scripts/geraete_methode.py) liest je Anbieter aus
+# config/geraete_methode.yaml alle Geräte und Kombinationen, die in die Zeit
+# passen, im echten Chromium mit ehrlicher Kennung. Ein Job je Anbieter,
+# höchstens 3 gleichzeitig (NVIDIA-Takt). Jeder Job lädt nur seinen eigenen
+# Ordner hoch; der Sammel-Job legt sie nach data/state/geraete_methode/<datum>/,
+# baut die Seite und liefert sie aus. Die Reihenfolge der Geräte wechselt täglich,
+# so wird über die Tage jedes Gerät erfasst. Bot-Schutz wird nicht umgangen;
+# ein gesperrter Anbieter steht mit 0 Geräten auf der Seite.
+
+on:
+  schedule:
+    - cron: "23 1 * * *"
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/geraete_methode.py'
+      - 'config/geraete_methode.yaml'
+      - '.github/workflows/geraete-methode.yml'
+  workflow_dispatch:
+    inputs:
+      nur:
+        description: "Nur diese Anbieter (Komma-getrennt, optional)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geraete-methode
+  cancel-in-progress: false
+
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs:
+      namen: ${{ steps.n.outputs.namen }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: n
+        env:
+          NUR: ${{ github.event.inputs.nur }}
+        run: |
+          python3 -c "import os,yaml,json;nur=[x for x in os.environ.get('NUR','').split(',') if x];print('namen='+json.dumps([a['name'] for a in yaml.safe_load(open('config/geraete_methode.yaml'))['anbieter'] if a.get('start') and (not nur or a['name'] in nur)]))" >> "$GITHUB_OUTPUT"
+  anbieter:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        name: ${{ fromJson(needs.liste.outputs.namen) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+      - name: Gerätepreise lesen
+        env:
+          PYTHONPATH: src
+          PYTHONUNBUFFERED: "1"
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_API_KEY_2: ${{ secrets.LLM_API_KEY_2 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          LLM_HTTP_TIMEOUT: "300"
+          LLM_CALL_BUDGET: "300"
+          NAME: ${{ matrix.name }}
+        run: |
+          set +e
+          ORDNER="/tmp/eigen/$(echo "$NAME" | tr -c 'A-Za-z0-9\n' '-')"
+          mkdir -p "$ORDNER"
+          timeout 3900 python scripts/geraete_methode.py --anbieter config/geraete_methode.yaml \
+            --nur "$NAME" --geraete 999 --kombis 999 --minuten 60 --rpm 7 \
+            --modell nvidia:moonshotai/kimi-k3.1-pro \
+            --aus "$ORDNER/lauf" --ziel "$ORDNER/daten" 2>&1 | tee "$ORDNER/protokoll.txt"
+          find "$ORDNER" -name 'ki_cache.json' -delete
+          find "$ORDNER" -name '*.png' -delete
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: geraete-${{ strategy.job-index }}
+          path: /tmp/eigen
+          retention-days: 14
+  sammeln:
+    needs: anbieter
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/neu
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Daten übernehmen und committen
+        run: |
+          for f in /tmp/neu/*/daten/*/*.json; do
+            [ -e "$f" ] || continue
+            tag=$(basename "$(dirname "$f")")
+            mkdir -p "data/state/geraete_methode/$tag"
+            cp "$f" "data/state/geraete_methode/$tag/"
+          done
+          git config user.name "telco-radar-bot"
+          git config user.email "actions@users.noreply.github.com"
+          [ -d data/state/geraete_methode ] && git add data/state/geraete_methode
+          python scripts/waechter_leck.py
+          if git diff --cached --quiet; then echo "Keine neuen Daten."; exit 0; fi
+          git commit -m "geraete-methode: Stand $(date -u +%Y-%m-%d)"
+          for i in 1 2 3 4; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep $((2 ** i))
+          done
+          exit 1
+      - name: Seite bauen
+        id: render
+        env:
+          PYTHONPATH: src
+        run: python -m telco_radar.report.bauen --root .
+      - name: Ausliefern und live prüfen
+        if: ${{ !cancelled() && steps.render.outputs.gerendert == 'true' }}
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: scripts/render_deploy.sh geraete.html

@@ -17,9 +17,7 @@ import re
 from collections.abc import Callable, Iterator
 from pathlib import Path
 
-import waechter_belegvertraege
 import waechter_claude
-import waechter_erkundung
 import waechter_speicher
 import yaml
 
@@ -42,32 +40,12 @@ HERKUNFT = "_herkunft.json"
 BELEGFELDER = ("url", "quelle", "abgeleitet_aus")
 QUELLTEXT_LESER = frozenset({"getsource", "getsourcelines", "findsource", "linecache"})
 RADAR = ".github/workflows/radar.yml"
-GERAETE = ".github/workflows/geraete.yml"
+GERAETE = ".github/workflows/geraete-methode.yml"
 SETTINGS = "config/settings.yaml"
 DEPLOY = "scripts/render_deploy.sh"
-GERAETE_PIPELINE = "src/telco_radar/geraete_pipeline.py"
-TARIFWELT_STUFE = "src/telco_radar/geraete_tarifwelt.py"
-BELEG_ABLAGE = waechter_belegvertraege.BELEG_ABLAGE
-BELEG_SKRIPT = waechter_belegvertraege.BELEG_SKRIPT
-BELEG_MANIFEST = waechter_belegvertraege.BELEG_MANIFEST
-FRIST_NAME = "FRIST_TAGESLAUF"
-JOB_FRIST_NAME = "JOB_FRIST_SEKUNDEN"
-ZUSTANDSDATEIEN = (
-    "geraete_db.json",
-    "geraete_preise.jsonl",
-    "geraete_tco.json",
-    "geraete_tco_historie.jsonl",
-)
-OHNE_FEHLERSCHLUCKEN = ("Commit state", "Render site")
+OHNE_FEHLERSCHLUCKEN = ("Daten committen", "Seite bauen")
 WORKFLOWS = ".github/workflows"
 _SITE_ADD = re.compile(r"git add\b[^\n]*?(?<![\w./-])site(?:/|\s|$)")
-MINDEST_TERMINE = 3
-HEUTE_GEMESSEN = "Heute schon gemessen?"
-HEUTE_BEDINGUNG = "steps.heute.outputs.fertig != 'true'"
-BUENDELWAECHTER = "Buendelabdeckung pruefen"
-_CRON_FRIST = re.compile(
-    r"--frist\s+\"\$\{\{\s*github\.event\.inputs\.frist\s*\|\|\s*(\d+)\s*\}\}\""
-)
 
 
 def pruefe(wurzel: Path) -> list[str]:
@@ -79,7 +57,6 @@ def pruefe(wurzel: Path) -> list[str]:
         *workflows(wurzel),
         *git_hooks(wurzel),
         *waechter_claude.vertrag(wurzel),
-        *waechter_erkundung.vertrag(wurzel),
     ]
 
 
@@ -231,7 +208,7 @@ def _yaml(wurzel: Path, pfad: str) -> dict:
 
 
 def _schritte(wurzel: Path) -> list[dict]:
-    return _yaml(wurzel, GERAETE)["jobs"]["geraete"]["steps"]
+    return _yaml(wurzel, GERAETE)["jobs"]["lauf"]["steps"]
 
 
 def _schritt(wurzel: Path, name: str) -> dict:
@@ -253,31 +230,6 @@ def jobfrist_passt_zu_radar(wurzel: Path) -> list[str]:
     return [f"{SETTINGS}: job_frist_sekunden {frist} ≠ {RADAR} timeout {minuten} min"]
 
 
-def tarifwelt_frist_ist_das_job_timeout(wurzel: Path) -> list[str]:
-    """Das Zeitbudget der Tarifwelt-Stufe rechnet gegen die Restzeit des Jobs:
-    ``JOB_FRIST_SEKUNDEN`` ist ``timeout-minutes`` des Geräte-Jobs."""
-    minuten = _yaml(wurzel, GERAETE)["jobs"]["geraete"]["timeout-minutes"]
-    soll = waechter_belegvertraege.konstante(wurzel / TARIFWELT_STUFE, JOB_FRIST_NAME)
-    if soll == minuten * 60:
-        return []
-    return [
-        f"{TARIFWELT_STUFE}: {JOB_FRIST_NAME} {soll} ≠ {GERAETE} timeout {minuten} min"
-    ]
-
-
-def nachtlauf_committet_zustand(wurzel: Path) -> list[str]:
-    text = (wurzel / GERAETE).read_text(encoding="utf-8")
-    zeilen = [z for z in text.splitlines() if "git add data/state" in z]
-    if not zeilen:
-        return [f"{GERAETE}: kein 'git add data/state' mehr"]
-    block = text[text.index(zeilen[0]) : text.index(zeilen[0]) + 300]
-    return [
-        f"{GERAETE}: 'git add data/state' nimmt {datei} nicht mit"
-        for datei in ZUSTANDSDATEIEN
-        if datei not in block
-    ]
-
-
 def seitenbau_schluckt_nichts(wurzel: Path) -> list[str]:
     return [
         f"{GERAETE}: Schritt {name!r} schluckt Fehler (continue-on-error)"
@@ -287,7 +239,7 @@ def seitenbau_schluckt_nichts(wurzel: Path) -> list[str]:
 
 
 def render_hook_prueft_live(wurzel: Path) -> list[str]:
-    hook = _schritt(wurzel, "Trigger Render deploy")
+    hook = _schritt(wurzel, "Ausliefern und live prüfen")
     skript = (wurzel / DEPLOY).read_text(encoding="utf-8")
     pruefungen = [
         (not _schluckt(hook), "der Render-Hook schluckt Fehler"),
@@ -319,76 +271,9 @@ def site_bleibt_aus_dem_repo(wurzel: Path) -> list[str]:
     ]
 
 
-def frist_ist_eine(wurzel: Path) -> list[str]:
-    """Cron-Rückfall und Vorgabe von ``workflow_dispatch`` sind ``FRIST_TAGESLAUF``."""
-    text = (wurzel / GERAETE).read_text(encoding="utf-8")
-    cron = _CRON_FRIST.search(text)
-    vorgabe = _yaml(wurzel, GERAETE)[True]["workflow_dispatch"]["inputs"]["frist"]
-    soll = waechter_belegvertraege.konstante(wurzel / GERAETE_PIPELINE, FRIST_NAME)
-    werte = {
-        "Cron-Rückfall": float(cron.group(1)) if cron else None,
-        "workflow_dispatch-Vorgabe": float(vorgabe["default"]),
-    }
-    return [
-        f"{GERAETE}: {art} {wert} ≠ {FRIST_NAME} {soll}"
-        for art, wert in werte.items()
-        if wert != soll
-    ]
-
-
-def buendelwaechter_zuletzt(wurzel: Path) -> list[str]:
-    letzter = _schritte(wurzel)[-1]
-    pruefungen = [
-        (
-            letzter.get("name") == BUENDELWAECHTER,
-            f"letzter Schritt ist nicht {BUENDELWAECHTER!r}",
-        ),
-        (
-            str(letzter.get("if", "")).startswith("always()"),
-            "der Bündelwächter läuft nicht immer",
-        ),
-        (not _schluckt(letzter), "der Bündelwächter schluckt Fehler"),
-        (
-            "geraete_abdeckungswaechter.py" in letzter.get("run", ""),
-            "der Bündelwächter ruft geraete_abdeckungswaechter.py nicht",
-        ),
-        (
-            not any("SMTP" in k or "MAIL" in k for k in letzter.get("env") or {}),
-            "der Bündelwächter bekommt Mail-Zugangsdaten",
-        ),
-    ]
-    return [f"{GERAETE}: {text}" for gilt, text in pruefungen if not gilt]
-
-
-def ein_crawl_je_tag(wurzel: Path) -> list[str]:
-    termine = _yaml(wurzel, GERAETE)[True].get("schedule") or []
-    meldungen = []
-    if len(termine) < MINDEST_TERMINE:
-        meldungen.append(
-            f"{GERAETE}: {len(termine)} Termine, mindestens {MINDEST_TERMINE}"
-        )
-    schritte = _schritte(wurzel)
-    namen = [s.get("name") for s in schritte]
-    if HEUTE_GEMESSEN not in namen:
-        return [*meldungen, f"{GERAETE}: Schritt {HEUTE_GEMESSEN!r} fehlt"]
-    meldungen += [
-        f"{GERAETE}: Schritt {s.get('name') or s.get('uses')!r} läuft auch, wenn heute"
-        " schon gemessen ist"
-        for s in schritte[namen.index(HEUTE_GEMESSEN) + 1 :]
-        if HEUTE_BEDINGUNG not in str(s.get("if", ""))
-    ]
-    return meldungen
-
-
 REGELN: tuple[Callable[[Path], list[str]], ...] = (
     jobfrist_passt_zu_radar,
-    tarifwelt_frist_ist_das_job_timeout,
-    nachtlauf_committet_zustand,
     seitenbau_schluckt_nichts,
     render_hook_prueft_live,
     site_bleibt_aus_dem_repo,
-    frist_ist_eine,
-    buendelwaechter_zuletzt,
-    ein_crawl_je_tag,
-    waechter_belegvertraege.belegbilder_halten_commit_und_zeit_frei,
 )
