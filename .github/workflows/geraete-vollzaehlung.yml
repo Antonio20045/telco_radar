@@ -25,18 +25,32 @@ jobs:
       - run: git fetch origin claude/geraete-zwischenstand && git checkout FETCH_HEAD -- config
       - id: n
         env:
-          NUR: "MediaMarkt/Saturn,Telekom,o2,mobilcom-debitel,otelo,expert"
+          GROSS: "Telekom,Vodafone,o2,congstar,smartmobil,WinSIM,Blau,ElectronicPartner,Medimax,mobilcom-debitel,MediaMarkt/Saturn,Coolblue,ALDI TALK,expert"
+          TEILE: "4"
         run: |
-          python3 -c "import os,yaml,json;nur=[x for x in os.environ.get('NUR','').split(',') if x];print('namen='+json.dumps([a['name'] for a in yaml.safe_load(open('config/geraete_methode.yaml'))['anbieter'] if not nur or a['name'] in nur]))" >> "$GITHUB_OUTPUT"
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import os, yaml, json
+          gross = set(os.environ["GROSS"].split(","))
+          n = int(os.environ["TEILE"])
+          jobs = []
+          for a in yaml.safe_load(open("config/geraete_methode.yaml"))["anbieter"]:
+              if not a.get("start"):
+                  continue
+              t = n if a["name"] in gross else 1
+              jobs += [{"name": a["name"], "teil": f"{i}/{t}"} for i in range(t)]
+          for k, j in enumerate(jobs):
+              j["modell"] = "nvidia:moonshotai/kimi-k3.1-pro" if k % 2 == 0 else "nvidia2:mistralai/mistral-large-4-1t-a52b"
+          print("namen=" + json.dumps(jobs))
+          PY
   anbieter:
     needs: liste
     runs-on: ubuntu-latest
     timeout-minutes: 75
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 12
       matrix:
-        name: ${{ fromJson(needs.liste.outputs.namen) }}
+        include: ${{ fromJson(needs.liste.outputs.namen) }}
     steps:
       - uses: actions/checkout@v4
       - run: git fetch origin claude/geraete-zwischenstand && git checkout FETCH_HEAD -- scripts src config && git rev-parse --short FETCH_HEAD
@@ -59,13 +73,15 @@ jobs:
           LLM_HTTP_TIMEOUT: "300"
           LLM_CALL_BUDGET: "300"
           NAME: ${{ matrix.name }}
+          TEIL: ${{ matrix.teil }}
+          MODELL: ${{ matrix.modell }}
         run: |
           set +e
-          ORDNER="outputs/voll/$(echo "$NAME" | tr -c 'A-Za-z0-9\n' '-')"
+          ORDNER="outputs/voll/$(echo "$NAME" | tr -c 'A-Za-z0-9\n' '-')_$(echo "$TEIL" | tr '/' 'v')"
           mkdir -p "$ORDNER"
           timeout 3900 python scripts/geraete_methode.py --anbieter config/geraete_methode.yaml \
-            --nur "$NAME" --geraete 999 --kombis 999 --minuten 60 --rpm 7 \
-            --modell nvidia:moonshotai/kimi-k3.1-pro \
+            --nur "$NAME" --geraete 999 --kombis 999 --minuten 60 --rpm 5 --teil "$TEIL" \
+            --modell "$MODELL" \
             --aus "$ORDNER/lauf" --ziel "$ORDNER/daten" 2>&1 | tee "$ORDNER/protokoll.txt"
           find "$ORDNER" -name 'ki_cache.json' -delete
           find "$ORDNER" -name '*.png' -delete
