@@ -1,0 +1,27 @@
+name: Schluessel-Probe
+# Reine Diagnose: prueft je eine Anfrage mit LLM_API_KEY (Kimi) und LLM_API_KEY_2 (Mistral Large 4).
+# Beruehrt keine Daten, committet nichts.
+on:
+  push:
+    branches: [probe/schluessel]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Beide Schluessel pruefen
+        env:
+          K1: ${{ secrets.LLM_API_KEY }}
+          K2: ${{ secrets.LLM_API_KEY_2 }}
+        run: |
+          pruefe() {
+            name=$1; key=$2; modell=$3
+            code=$(curl -s -m 120 -o out.json -w "%{http_code}" https://integrate.api.nvidia.com/v1/chat/completions \
+              -H "Authorization: Bearer $key" -H "Content-Type: application/json" \
+              -d "{\"model\":\"$modell\",\"messages\":[{\"role\":\"user\",\"content\":\"Antworte nur mit OK\"}],\"max_tokens\":300}")
+            antwort=$(python3 -c "import json;d=json.load(open('out.json'));m=d['choices'][0]['message'];print(repr((m.get('content') or '')[:40]), 'reasoning' if m.get('reasoning_content') else '')" 2>/dev/null || head -c 200 out.json)
+            echo "$name ($modell): HTTP $code $antwort" | tee -a erg.txt
+          }
+          pruefe LLM_API_KEY "$K1" moonshotai/kimi-k3.1-pro
+          pruefe LLM_API_KEY_2 "$K2" mistralai/mistral-large-4-1t-a52b
+          { echo '### Schluessel-Probe'; echo '```'; cat erg.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
