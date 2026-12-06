@@ -116,6 +116,11 @@ KI_VERSUCHE = 4
 KI_PAUSE = 90
 
 
+def hat_preis(werte: dict) -> bool:
+    """Belegt zählt nur, wenn mindestens ein Betrag gelesen wurde."""
+    return any(als_zahl(werte.get(f)) is not None for f in ZAHLEN if f.endswith("_eur"))
+
+
 def heute() -> date:
     """Heutiges Datum in Berlin; danach heißen die Datenordner."""
     return datetime.now(ZoneInfo("Europe/Berlin")).date()
@@ -200,7 +205,7 @@ def lies(b: Browser, ki: Ki) -> dict:
     return {
         "werte": werte,
         "nicht_belegt": falsch,
-        "belegt": bool(werte) and not falsch,
+        "belegt": hat_preis(werte) and not falsch,
     }
 
 
@@ -276,7 +281,7 @@ def zuordnen(ki: Ki, offen: list[dict]) -> None:
             ]
             x["werte"] = {**werte, "kasten": x["werte"]["kasten"]}
             x["nicht_belegt"] = falsch
-            x["belegt"] = bool(werte) and not falsch
+            x["belegt"] = hat_preis(werte) and not falsch
 
 
 def geraet(
