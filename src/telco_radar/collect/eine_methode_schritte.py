@@ -1,7 +1,7 @@
 """Schritte der einen Gerätemethode im Browser: Geräteseiten finden, offene
 Fenster mit Frage B durchlaufen, prüfen, ob eine Wahl auf der Seite angekommen ist.
 
-Die KI wird nur über ``ki.frage(aufgabe, inhalt, max_tokens)`` angesprochen.
+Die KI wird nur über ``ki.frage(aufgabe, inhalt)`` angesprochen.
 """
 
 from __future__ import annotations
@@ -65,7 +65,6 @@ def _geraete(ki: Any, pfade: dict[str, tuple[str, str]]) -> list[str]:
         "Pfade, die zur Produktseite genau eines Smartphones führen, jedes "
         "Modell einmal.",
         inhalt,
-        2500,
     )
     return [pfade[p][0] for p in antwort or [] if isinstance(p, str) and p in pfade]
 
@@ -102,7 +101,6 @@ def entdecke(b: Browser, ki: Any, start: str) -> list[str]:
             "zur Übersicht aller Smartphones, die man dort kaufen kann (mit Vertrag "
             'bevorzugt)? Antworte {"pfad": "..."} oder {"pfad": null}.',
             inhalt,
-            300,
         )
         pfad = weiter.get("pfad") if isinstance(weiter, dict) else None
         if not isinstance(pfad, str) or pfad not in pfade:
@@ -132,7 +130,6 @@ def weitere(b: Browser, ki: Any, start: str, adresse: str) -> list[str]:
             "weitere Produkte (nächste Seite, mehr laden, alle anzeigen)? Antworte "
             '{"klicke": Nummer} oder {"klicke": null}.',
             liste(elemente),
-            200,
         )
         nr = antwort.get("klicke") if isinstance(antwort, dict) else None
         if not isinstance(nr, int) or not 0 <= nr < len(elemente):
@@ -166,7 +163,6 @@ def waehle(b: Browser, ki: Any, ziel: str) -> bool:
             '{"klicke": Nummer} für das nächste Element, oder {"klicke": null}, '
             "wenn das Fenster nur geschlossen werden soll.",
             liste(elemente),
-            200,
         )
         nr = antwort.get("klicke") if isinstance(antwort, dict) else None
         if not isinstance(nr, int) or not 0 <= nr < len(elemente):
@@ -197,12 +193,15 @@ def _fenster_offen(grund: str, elemente: list[dict]) -> None:
 
 
 def uebernommen(b: Browser, kombi: tuple) -> bool:
-    """Zeigt die Seite die gewählten Optionen als gewählt an? Kennt die Seite
-    überhaupt keinen Wahlzustand, gilt die Wahl als übernommen."""
+    """Zeigt die Seite die gewählten Optionen als gewählt an? Geprüft wird nur die
+    letzte Stufe, auf der der Kasten gelesen wird: Optionen früherer Seiten stehen
+    dort höchstens als nicht klickbare Zusammenfassung. Kennt die Seite überhaupt
+    keinen Wahlzustand, gilt die Wahl als übernommen."""
     elemente = b.elemente()
     if not any(e["markiert"] for e in elemente):
         return True
-    for option in kombi:
+    letzte = max((o.get("stufe", 0) for o in kombi), default=0)
+    for option in (o for o in kombi if o.get("stufe", 0) == letzte):
         gleich = [e for e in elemente if e["text"] == option["text"]]
         if gleich and not any(e["markiert"] for e in gleich):
             print(f"    Wahl nicht übernommen: „{option['text'][:50]}“")

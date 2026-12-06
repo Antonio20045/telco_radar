@@ -95,8 +95,8 @@ _ELEMENTE_JS = r"""
 class Browser:
     """Öffnen (robots.txt, Pause, Cookie-Ablehnung), Elemente lesen, klicken."""
 
-    def __init__(self, pw, start: str, sichtbar: bool) -> None:
-        self.browser = pw.chromium.launch(headless=not sichtbar)
+    def __init__(self, pw, start: str, sichtbar: bool, chromium: Any = None) -> None:
+        self.browser = chromium or pw.chromium.launch(headless=not sichtbar)
         self.seite = self.browser.new_page(
             locale="de-DE", viewport={"width": 1440, "height": 1000}
         )
