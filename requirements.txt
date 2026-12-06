@@ -40,3 +40,6 @@ fastapi>=0.115
 # 30.08.2026). Eine Anpassung an 0.4 ist ein eigener Auftrag, kein Pin.
 py3langid>=0.2,<0.4
 trafilatura>=1.8
+# Web Bot Auth (src/telco_radar/web_bot_auth.py): Ed25519-Unterschrift, mit der
+# sich Telco Radar bei Cloudflare-geschuetzten Seiten ausweist.
+cryptography>=42

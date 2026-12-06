@@ -2,10 +2,9 @@
 
 Seit 11.10.2026 (Antonio: ein Repo, Verteiler bei Brevo) laeuft mit
 `BREVO_API_KEY` alles direkt ueber Brevo (`telco_radar.newsletter.anmeldung`):
-Bestaetigungsmail, Kontakt anlegen, Kontakt loeschen. Ohne den Schluessel
-gilt bis zum Abbau der alte Weg ueber das leere Inbox-Repo (`_dispatch`).
-Der Schluessel liegt damit auf einer oeffentlich erreichbaren Instanz; er
-ist ein eigener, einzeln widerrufbarer Brevo-Schluessel.
+Bestaetigungsmail, Kontakt anlegen, Kontakt loeschen; ohne ihn bis zum Abbau
+der alte Weg ueber das leere Inbox-Repo (`_dispatch`). Der Schluessel ist ein
+eigener, einzeln widerrufbarer Brevo-Schluessel auf einer oeffentlichen Instanz.
 
 Die Regeln, die bleiben:
 
@@ -37,7 +36,7 @@ from telco_radar.newsletter.config import lade_katalog  # noqa: E402
 from telco_radar.newsletter import anmeldung, subscription as sub  # noqa: E402
 from telco_radar.report import rechtstexte  # noqa: E402
 
-from . import tokens  # noqa: E402
+from . import schluessel, tokens  # noqa: E402
 from .ratelimit import IPBremse  # noqa: E402
 
 log = logging.getLogger("signup")
@@ -91,6 +90,7 @@ class Einstellungen:
 app = FastAPI(title="Telco Radar - Anmeldung", docs_url=None, redoc_url=None)
 einstellungen = Einstellungen()
 bremse = IPBremse()
+app.include_router(schluessel.router)
 katalog = lade_katalog(WURZEL)
 
 ERLAUBTE_HERKUENFTE = sorted(
