@@ -2,6 +2,16 @@
 # Je Anbieter steht hier NUR die Übersichtsseite der Smartphones. Alles andere
 # (welche Geräte, welche Wahlmöglichkeiten, welche Preise) findet die Methode
 # selbst. Ein neuer Anbieter ist eine neue Zeile.
+#
+# ki: eigene Kette der Gerätemethode, nicht die Mechanik-Kette des Radars (deren
+# Ausweich endet bei OVH ohne Schlüssel, Befund 1 vom 06.12.2026). Erstes Glied
+# ist das Startmodell des Jobs (--modell, je NVIDIA-Schlüssel eins), danach die
+# Gemini-Glieder in dieser Reihenfolge. max_tokens kappt ein Glied.
+ki:
+  modell: "nvidia:moonshotai/kimi-k3.1-pro"
+  ausweich:
+    - {modell: "google:gemini-3.5-flash-lite"}
+    - {modell: "google:gemma-4-31b-it", max_tokens: 8192}
 anbieter:
   - {name: Telekom, start: "https://www.telekom.de/shop/geraete/smartphones"}
   - {name: Vodafone, start: "https://www.vodafone.de/privat/handys-tablets-tarife/alle-smartphones.html"}
