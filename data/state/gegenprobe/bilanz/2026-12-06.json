@@ -7,8 +7,8 @@
    "anteil_im_fenster": 0.6316,
    "ausfall": [],
    "bestaetigt": 360,
-   "besuche": 754,
-   "buendel_besucht": 754,
+   "besuche": 764,
+   "buendel_besucht": 764,
    "buendel_je_besuch": 1.0,
    "erfassungsluecke": 0,
    "gruende": {
@@ -21,11 +21,11 @@
    "name": "congstar",
    "nicht_pruefbar": 230,
    "pruefbar": 570,
-   "sekunden": 15992.4,
-   "sekunden_je_besuch": 21.2,
+   "sekunden": 16100.8,
+   "sekunden_je_besuch": 21.1,
    "teilweise": 0,
    "ueberfaellig": 440,
-   "zurueckgestellt": 1274
+   "zurueckgestellt": 1682
   },
   "o2": {
    "abweichend": 6,
@@ -136,8 +136,8 @@
    "anteil_im_fenster": 0.0,
    "ausfall": [],
    "bestaetigt": 0,
-   "besuche": 32,
-   "buendel_besucht": 32,
+   "besuche": 42,
+   "buendel_besucht": 42,
    "buendel_je_besuch": 1.0,
    "erfassungsluecke": 0,
    "gruende": {
@@ -151,11 +151,11 @@
    "name": "Telekom",
    "nicht_pruefbar": 249,
    "pruefbar": 3,
-   "sekunden": 805.5999999999999,
-   "sekunden_je_besuch": 25.2,
+   "sekunden": 1070.8999999999999,
+   "sekunden_je_besuch": 25.5,
    "teilweise": 0,
    "ueberfaellig": 252,
-   "zurueckgestellt": 62
+   "zurueckgestellt": 66
   },
   "vodafone": {
    "abweichend": 0,
@@ -484,6 +484,26 @@
    "lauf_id": "8a407191bd49",
    "sekunden": 47.6,
    "zurueckgestellt": 0
+  },
+  {
+   "anbieter": "congstar",
+   "ausfall": null,
+   "besuche": 10,
+   "buendel": 10,
+   "datum": "2026-12-06",
+   "lauf_id": "80ee5bf1963c",
+   "sekunden": 108.4,
+   "zurueckgestellt": 408
+  },
+  {
+   "anbieter": "telekom",
+   "ausfall": null,
+   "besuche": 10,
+   "buendel": 10,
+   "datum": "2026-12-06",
+   "lauf_id": "73a795e41f0e",
+   "sekunden": 265.3,
+   "zurueckgestellt": 4
   }
  ],
  "summe": {
@@ -493,9 +513,9 @@
   "anteil_im_fenster": 0.9545,
   "ausfall": [],
   "bestaetigt": 3800,
-  "besuche": 3963,
-  "buendel_besucht": 13086,
-  "buendel_je_besuch": 3.3,
+  "besuche": 3983,
+  "buendel_besucht": 13106,
+  "buendel_je_besuch": 3.29,
   "erfassungsluecke": 667,
   "gruende": {
    "Auswahl auf der Seite gesperrt": 156,
@@ -514,10 +534,10 @@
   "mit_bild": 3024,
   "nicht_pruefbar": 2642,
   "pruefbar": 4686,
-  "sekunden": 88253.79999999999,
+  "sekunden": 88627.5,
   "sekunden_je_besuch": 22.3,
   "teilweise": 0,
   "ueberfaellig": 2855,
-  "zurueckgestellt": 1346
+  "zurueckgestellt": 1758
  }
 }
