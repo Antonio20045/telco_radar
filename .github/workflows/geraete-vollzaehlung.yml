@@ -69,12 +69,13 @@ jobs:
             --aus "$ORDNER/lauf" --ziel "$ORDNER/daten" 2>&1 | tee "$ORDNER/protokoll.txt"
           find "$ORDNER" -name 'ki_cache.json' -delete
           find "$ORDNER" -name '*.png' -delete
+          mkdir -p /tmp/eigen && cp -r "$ORDNER" /tmp/eigen/
           exit 0
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: voll-${{ strategy.job-index }}
-          path: outputs/voll
+          path: /tmp/eigen
           retention-days: 14
   tabelle:
     needs: anbieter
