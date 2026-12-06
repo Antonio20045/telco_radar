@@ -7,8 +7,8 @@
    "anteil_im_fenster": 0.6316,
    "ausfall": [],
    "bestaetigt": 360,
-   "besuche": 770,
-   "buendel_besucht": 770,
+   "besuche": 780,
+   "buendel_besucht": 780,
    "buendel_je_besuch": 1.0,
    "erfassungsluecke": 0,
    "gruende": {
@@ -21,11 +21,11 @@
    "name": "congstar",
    "nicht_pruefbar": 230,
    "pruefbar": 570,
-   "sekunden": 14952.400000000001,
-   "sekunden_je_besuch": 19.4,
+   "sekunden": 15088.7,
+   "sekunden_je_besuch": 19.3,
    "teilweise": 0,
    "ueberfaellig": 440,
-   "zurueckgestellt": 1250
+   "zurueckgestellt": 1650
   },
   "o2": {
    "abweichend": 8,
@@ -464,6 +464,16 @@
    "lauf_id": "5f1a4ea85adf",
    "sekunden": 137.4,
    "zurueckgestellt": 410
+  },
+  {
+   "anbieter": "congstar",
+   "ausfall": null,
+   "besuche": 10,
+   "buendel": 10,
+   "datum": "2026-12-05",
+   "lauf_id": "ad5dac99fdc5",
+   "sekunden": 136.3,
+   "zurueckgestellt": 400
   }
  ],
  "summe": {
@@ -473,8 +483,8 @@
   "anteil_im_fenster": 0.9548,
   "ausfall": [],
   "bestaetigt": 3512,
-  "besuche": 4066,
-  "buendel_besucht": 5894,
+  "besuche": 4076,
+  "buendel_besucht": 5904,
   "buendel_je_besuch": 1.45,
   "erfassungsluecke": 975,
   "gruende": {
@@ -494,10 +504,10 @@
   "mit_bild": 3141,
   "nicht_pruefbar": 2643,
   "pruefbar": 4708,
-  "sekunden": 87533.7,
+  "sekunden": 87670.0,
   "sekunden_je_besuch": 21.5,
   "teilweise": 0,
   "ueberfaellig": 2856,
-  "zurueckgestellt": 1250
+  "zurueckgestellt": 1650
  }
 }
