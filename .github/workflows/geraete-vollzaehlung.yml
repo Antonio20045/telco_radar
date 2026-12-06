@@ -25,7 +25,7 @@ jobs:
       - run: git fetch origin claude/geraete-zwischenstand && git checkout FETCH_HEAD -- config
       - id: n
         env:
-          NUR: "Telekom,Vodafone,o2,congstar,otelo,mobilcom-debitel"
+          NUR: "Blau,WinSIM,ElectronicPartner,Medimax"
         run: |
           python3 -c "import os,yaml,json;nur=[x for x in os.environ.get('NUR','').split(',') if x];print('namen='+json.dumps([a['name'] for a in yaml.safe_load(open('config/geraete_methode.yaml'))['anbieter'] if not nur or a['name'] in nur]))" >> "$GITHUB_OUTPUT"
   anbieter:
@@ -97,7 +97,7 @@ jobs:
           print("| Anbieter | Geräte gefunden | Geräte durchgeklickt | Kombinationen möglich | geklickt | belegt |")
           print("|---|---|---|---|---|---|")
           for d in sorted(p for p in pathlib.Path("outputs/voll").iterdir() if p.is_dir()):
-              f = list(d.glob("**/ergebnis.json"))
+              f = sorted(d.glob("daten/*/*.json"))[-1:]
               if not f:
                   print(f"| {d.name} | – | – | – | – | – |"); continue
               try:
