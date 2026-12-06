@@ -101,6 +101,7 @@ class Browser:
             locale="de-DE", viewport={"width": 1440, "height": 1000}
         )
         self.robots: dict[str, RobotFileParser] = {}
+        self.gesperrt: set[str] = set()
         self.zuletzt = 0.0
 
     def regeln(self, url: str) -> RobotFileParser:
@@ -119,18 +120,22 @@ class Browser:
                 regeln.parse(antwort.text().splitlines())
             elif antwort.status in (401, 403):
                 regeln.parse(["User-agent: *", "Disallow: /"])
+                self.gesperrt.add(teile.netloc)
             elif 400 <= antwort.status < 500:
                 regeln.parse([])
             regeln.modified()
         except PlaywrightFehler:
-            pass
+            self.gesperrt.add(teile.netloc)
         self.robots[teile.netloc] = regeln
         return regeln
 
     def oeffne(self, url: str) -> bool:
         """Öffnet eine Seite, wenn robots.txt es erlaubt; lehnt Cookies ab."""
         if not self.regeln(url).can_fetch(KENNUNG, url):
-            print(f"  robots.txt verbietet {url}")
+            if urlsplit(url).netloc in self.gesperrt:
+                print(f"  Bot-Schutz: schon robots.txt abgewiesen, {url} übersprungen")
+            else:
+                print(f"  robots.txt verbietet {url}")
             return False
         time.sleep(max(0.0, PAUSE_S - (time.monotonic() - self.zuletzt)))
         self.zuletzt = time.monotonic()
