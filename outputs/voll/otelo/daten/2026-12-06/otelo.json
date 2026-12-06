@@ -1,0 +1,565 @@
+{
+ "anbieter": "otelo",
+ "start": "https://www.otelo.de/handy-mit-vertrag",
+ "datum": "2026-12-06",
+ "modell": "nvidia:moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 11,
+ "geraete": [
+  {
+   "url": "https://www.otelo.de/handy-mit-vertrag/apple/iphone-17",
+   "soll": 3,
+   "achsen": {
+    "tarif": [
+     "Standard-Tarife",
+     "Young-Tarife",
+     "Prepaid-Tarif"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "7477d30acd.png",
+     "gewaehlt": [
+      "Standard-Tarife"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "4f40c4d660.png",
+     "gewaehlt": [
+      "Young-Tarife"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 4.95,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmalige Zahlung 4,95€\nZahlung alle 4 Wochen 0,00€\nSumme/einmalig 4,95€\nSumme/4 Wochen 0,00€"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "5c4defaf2d.png",
+     "gewaehlt": [
+      "Prepaid-Tarif"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.otelo.de/handy-mit-vertrag/apple/iphone-17e",
+   "soll": 3,
+   "achsen": {
+    "tarif": [
+     "Standard-Tarife",
+     "Young-Tarife",
+     "Prepaid-Tarif"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "7946ab6f67.png",
+     "gewaehlt": [
+      "Standard-Tarife"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "b0f9404af9.png",
+     "gewaehlt": [
+      "Young-Tarife"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 4.95,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmalige Zahlung 4,95€\nZahlung alle 4 Wochen 0,00€\nSumme/einmalig 4,95€\nSumme/4 Wochen 0,00€"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "9a676c629c.png",
+     "gewaehlt": [
+      "Prepaid-Tarif"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.otelo.de/handy-mit-vertrag/google/pixel-10a",
+   "soll": 3,
+   "achsen": {
+    "tarif": [
+     "Standard-Tarife",
+     "Young-Tarife",
+     "Prepaid-Tarif"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "95d5586176.png",
+     "gewaehlt": [
+      "Standard-Tarife"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "ef2e9f82fc.png",
+     "gewaehlt": [
+      "Young-Tarife"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 4.95,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmalige Zahlung 4,95€\nZahlung alle 4 Wochen 0,00€\nSumme/einmalig 4,95€\nSumme/4 Wochen 0,00€"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "3211db354f.png",
+     "gewaehlt": [
+      "Prepaid-Tarif"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.otelo.de/handy-mit-vertrag/google/pixel-11",
+   "soll": 3,
+   "achsen": {
+    "tarif": [
+     "Standard-Tarife",
+     "Young-Tarife",
+     "Prepaid-Tarif"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "ee09f6fb94.png",
+     "gewaehlt": [
+      "Standard-Tarife"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "cece1b47ed.png",
+     "gewaehlt": [
+      "Young-Tarife"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 4.95,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmalige Zahlung 4,95€\nZahlung alle 4 Wochen 0,00€\nSumme/einmalig 4,95€\nSumme/4 Wochen 0,00€"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "0face94f14.png",
+     "gewaehlt": [
+      "Prepaid-Tarif"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.otelo.de/handy-mit-vertrag/samsung/galaxy-a17-5g",
+   "soll": 3,
+   "achsen": {
+    "tarif": [
+     "Standard-Tarife",
+     "Young-Tarife",
+     "Prepaid-Tarif"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "adc187edaf.png",
+     "gewaehlt": [
+      "Standard-Tarife"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "2a9c45fb49.png",
+     "gewaehlt": [
+      "Young-Tarife"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 4.95,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmalige Zahlung 4,95€\nZahlung alle 4 Wochen 0,00€\nSumme/einmalig 4,95€\nSumme/4 Wochen 0,00€"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "d995ab6c33.png",
+     "gewaehlt": [
+      "Prepaid-Tarif"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.otelo.de/handy-mit-vertrag/samsung/galaxy-a57",
+   "soll": 3,
+   "achsen": {
+    "tarif": [
+     "Standard-Tarife",
+     "Young-Tarife",
+     "Prepaid-Tarif"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "8abef1561a.png",
+     "gewaehlt": [
+      "Standard-Tarife"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "5884298ddd.png",
+     "gewaehlt": [
+      "Young-Tarife"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 4.95,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmalige Zahlung 4,95€\nZahlung alle 4 Wochen 0,00€\nSumme/einmalig 4,95€\nSumme/4 Wochen 0,00€"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "a4a1b96843.png",
+     "gewaehlt": [
+      "Prepaid-Tarif"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.otelo.de/handy-mit-vertrag/samsung/galaxy-s25",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Samsung Galaxy S25",
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 30.0,
+      "kasten": "Einmaliger Preis 1,00€\n1,00€ 1,00€\nMonatlicher Preis 30,00€\n30,00€ 30,00€"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "a0a1ff05bd.png",
+     "gewaehlt": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.otelo.de/handy-mit-vertrag/samsung/galaxy-s26",
+   "soll": 0,
+   "kombinationen": [],
+   "fehler": "LLM call failed after 33 attempts / 300s budget: retryable status 429: {\n  \"message\":\"API rate limit exceeded\",\n  \"request_id\":\"79a668532a3261043f07d236d481c33b\"\n}"
+  },
+  {
+   "url": "https://www.otelo.de/handy-mit-vertrag/xiaomi/17t",
+   "soll": 3,
+   "achsen": {
+    "tarif": [
+     "Standard-Tarife",
+     "Young-Tarife",
+     "Prepaid-Tarif"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "a58472a5e2.png",
+     "gewaehlt": [
+      "Standard-Tarife"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "5fd31cc45f.png",
+     "gewaehlt": [
+      "Young-Tarife"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 4.95,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmalige Zahlung 4,95€\nZahlung alle 4 Wochen 0,00€\nSumme/einmalig 4,95€\nSumme/4 Wochen 0,00€"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "340428279f.png",
+     "gewaehlt": [
+      "Prepaid-Tarif"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.otelo.de/handy-mit-vertrag/xiaomi/redmi-17",
+   "soll": 3,
+   "achsen": {
+    "tarif": [
+     "Standard-Tarife",
+     "Young-Tarife",
+     "Prepaid-Tarif"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "5cf7027e8a.png",
+     "gewaehlt": [
+      "Standard-Tarife"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "9cfb414898.png",
+     "gewaehlt": [
+      "Young-Tarife"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 4.95,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmalige Zahlung 4,95€\nZahlung alle 4 Wochen 0,00€\nSumme/einmalig 4,95€\nSumme/4 Wochen 0,00€"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "525f596b70.png",
+     "gewaehlt": [
+      "Prepaid-Tarif"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.otelo.de/handy-mit-vertrag/xiaomi/redmi/note-17-pro",
+   "soll": 3,
+   "achsen": {
+    "tarif": [
+     "Standard-Tarife",
+     "Young-Tarife",
+     "Prepaid-Tarif"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "da09259381.png",
+     "gewaehlt": [
+      "Standard-Tarife"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "26459fe7ed.png",
+     "gewaehlt": [
+      "Young-Tarife"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 4.95,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmalige Zahlung 4,95€\nZahlung alle 4 Wochen 0,00€\nSumme/einmalig 4,95€\nSumme/4 Wochen 0,00€"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "ad28477258.png",
+     "gewaehlt": [
+      "Prepaid-Tarif"
+     ]
+    }
+   ]
+  }
+ ]
+}
