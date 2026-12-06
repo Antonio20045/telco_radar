@@ -1,7 +1,7 @@
 name: Gerätemethode Volllauf (Server)
 
 # Alle Anbieter, alle Geräte, alle Kombinationen. Je Anbieter ein Job, höchstens
-# 3 gleichzeitig (NVIDIA-Takt), Code von claude/geraete-wurzel. Ergebnis mit der
+# 3 gleichzeitig (NVIDIA-Takt), Code von claude/geraete-zwischenstand. Ergebnis mit der
 # Quote „x von y Kombinationen belegt“ je Anbieter auf diesem Probezweig.
 
 on:
@@ -22,10 +22,12 @@ jobs:
       namen: ${{ steps.n.outputs.namen }}
     steps:
       - uses: actions/checkout@v4
-      - run: git fetch origin claude/geraete-wurzel && git checkout FETCH_HEAD -- config
+      - run: git fetch origin claude/geraete-zwischenstand && git checkout FETCH_HEAD -- config
       - id: n
+        env:
+          NUR: "Telekom,Vodafone,o2,congstar,otelo,mobilcom-debitel"
         run: |
-          python3 -c "import yaml,json;print('namen='+json.dumps([a['name'] for a in yaml.safe_load(open('config/geraete_methode.yaml'))['anbieter']]))" >> "$GITHUB_OUTPUT"
+          python3 -c "import os,yaml,json;nur=[x for x in os.environ.get('NUR','').split(',') if x];print('namen='+json.dumps([a['name'] for a in yaml.safe_load(open('config/geraete_methode.yaml'))['anbieter'] if not nur or a['name'] in nur]))" >> "$GITHUB_OUTPUT"
   anbieter:
     needs: liste
     runs-on: ubuntu-latest
@@ -37,7 +39,7 @@ jobs:
         name: ${{ fromJson(needs.liste.outputs.namen) }}
     steps:
       - uses: actions/checkout@v4
-      - run: git fetch origin claude/geraete-wurzel && git checkout FETCH_HEAD -- scripts src config && git rev-parse --short FETCH_HEAD
+      - run: git fetch origin claude/geraete-zwischenstand && git checkout FETCH_HEAD -- scripts src config && git rev-parse --short FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version-file: .python-version
@@ -79,11 +81,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: git rm -rq --ignore-unmatch outputs/voll && rm -rf outputs/voll
       - uses: actions/download-artifact@v4
         with:
-          path: outputs/voll
+          path: /tmp/neu
           merge-multiple: true
+      - name: Neue Anbieter-Ordner ersetzen die alten, übrige bleiben
+        run: |
+          mkdir -p outputs/voll
+          for d in /tmp/neu/*/; do n=$(basename "$d"); git rm -rq --ignore-unmatch "outputs/voll/$n"; rm -rf "outputs/voll/$n"; cp -r "$d" "outputs/voll/$n"; done
       - name: Quote je Anbieter auf den Probezweig
         run: |
           mkdir -p outputs/voll
