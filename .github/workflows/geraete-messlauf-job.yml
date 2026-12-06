@@ -1,0 +1,99 @@
+name: Gerätemethode Messlauf – ein Job
+
+# Ein Job des Messlaufs (geraete-messlauf.yml), aufgerufen je Schlüssel aus einer
+# eigenen Matrix. art=erkennen: nur Schritt 1, schreibt die Geräteliste als
+# Artefakt liste-<slug>. art=teil: liest diese Liste und klickt liste[teil::teile].
+# --minuten zählt ab Programmstart; timeout schickt nach FRIST ein SIGTERM, das
+# Programm sichert dann noch einmal (-k 60: danach hart).
+
+on:
+  workflow_call:
+    inputs:
+      art: {type: string, required: true}
+      name: {type: string, required: true}
+      slug: {type: string, required: true}
+      teil: {type: string, required: true}
+      teilname: {type: string, required: true}
+      modell: {type: string, required: true}
+      minuten: {type: number, required: true}
+      job_minuten: {type: number, required: true}
+
+jobs:
+  messen:
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ inputs.job_minuten }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+      - name: Geräteliste holen
+        if: ${{ inputs.art == 'teil' }}
+        uses: actions/download-artifact@v4
+        with:
+          pattern: liste-*
+          path: /tmp/listen
+          merge-multiple: true
+      - name: Messen
+        env:
+          PYTHONPATH: src
+          PYTHONUNBUFFERED: "1"
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_API_KEY_2: ${{ secrets.LLM_API_KEY_2 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          LLM_HTTP_TIMEOUT: "120"
+          LLM_CALL_BUDGET: "90"
+          ART: ${{ inputs.art }}
+          NAME: ${{ inputs.name }}
+          SLUG: ${{ inputs.slug }}
+          TEIL: ${{ inputs.teil }}
+          TEILNAME: ${{ inputs.teilname }}
+          MODELL: ${{ inputs.modell }}
+          MINUTEN: ${{ inputs.minuten }}
+        run: |
+          set +e
+          ORDNER="/tmp/eigen/${ART}_${SLUG}_${TEILNAME}"
+          mkdir -p "$ORDNER" /tmp/liste-aus
+          FRIST=$(( MINUTEN * 60 + 300 ))
+          if [ "$ART" = erkennen ]; then
+            WAS=(--erkennen "/tmp/liste-aus/${SLUG}.json")
+          else
+            WAS=(--liste "/tmp/listen/${SLUG}.json" --teil "$TEIL")
+          fi
+          START=$(date +%s)
+          timeout -k 60 "$FRIST" python scripts/geraete_methode.py \
+            --anbieter config/geraete_methode.yaml --nur "$NAME" \
+            --geraete 999 --kombis 999 --minuten "$MINUTEN" --rpm 12 \
+            --modell "$MODELL" "${WAS[@]}" \
+            --aus "$ORDNER/lauf" --ziel "$ORDNER/daten" 2>&1 | tee "$ORDNER/protokoll.txt"
+          CODE=${PIPESTATUS[0]}
+          DAUER=$(( $(date +%s) - START ))
+          [ -f "/tmp/liste-aus/${SLUG}.json" ] && cp "/tmp/liste-aus/${SLUG}.json" "$ORDNER/liste.json"
+          python3 - "$ORDNER/job.json" "$DAUER" "$CODE" <<'PY'
+          import json, os, sys
+          felder = ("ART", "NAME", "TEIL", "MODELL", "MINUTEN")
+          job = {k.lower(): os.environ[k] for k in felder}
+          job.update(sekunden=int(sys.argv[2]), exit=int(sys.argv[3]))
+          json.dump(job, open(sys.argv[1], "w"), ensure_ascii=False)
+          PY
+          find "$ORDNER" -name 'ki_cache.json' -delete
+          find "$ORDNER" -name '*.png' -delete
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && inputs.art == 'erkennen' }}
+        with:
+          name: liste-${{ inputs.slug }}
+          path: /tmp/liste-aus
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: messlauf-${{ inputs.art }}-${{ inputs.slug }}-${{ inputs.teilname }}
+          path: /tmp/eigen
+          retention-days: 14

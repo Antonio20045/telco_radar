@@ -1,0 +1,199 @@
+name: Gerätemethode Messlauf (Probe)
+
+# Messlauf nach Befund 1 (06.12.2026): Wie viele KI-Antworten je Minute trägt ein
+# NVIDIA-Schlüssel bei höchstens 3 gleichzeitigen Jobs, und welche Quote erreicht
+# die Gerätemethode damit? Start NUR durch Push auf einen neuen Zweig probe/messlauf:
+#   git push origin claude/geraete-tempo:refs/heads/probe/messlauf
+# Code, Konfiguration und dieser Workflow stammen aus genau diesem Commit.
+#
+# Je Schlüssel eine eigene Matrix mit max-parallel 3: höchstens 3 Kimi-Jobs
+# (LLM_API_KEY) und 3 Mistral-Jobs (LLM_API_KEY_2), zusammen 6. Ausweich beider ist
+# Gemini (config/geraete_methode.yaml, ki.ausweich). Erst erkennt je Anbieter EIN
+# Job die Geräteliste, dann lesen die Teile sie (disjunkt). 1&1 läuft nicht mit
+# (eigener Faden). Ergebnis: outputs/messlauf/MESSUNG.md auf probe/messlauf.
+# Nicht gleichzeitig mit geraete-methode.yml starten (gleicher Kimi-Schlüssel).
+
+on:
+  push:
+    branches: [probe/messlauf]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geraete-messlauf
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      erkennen_kimi: ${{ steps.p.outputs.erkennen_kimi }}
+      erkennen_mistral: ${{ steps.p.outputs.erkennen_mistral }}
+      teile_kimi: ${{ steps.p.outputs.teile_kimi }}
+      teile_mistral: ${{ steps.p.outputs.teile_mistral }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          GROSS: "Telekom,Vodafone,o2,congstar,smartmobil,WinSIM,Blau,ElectronicPartner,Medimax,mobilcom-debitel,MediaMarkt/Saturn,Coolblue,ALDI TALK,expert"
+          TEILE: "2"
+          OHNE: "1&1"
+          KIMI: "nvidia:moonshotai/kimi-k3.1-pro"
+          MISTRAL: "nvidia2:mistralai/mistral-large-4-1t-a52b"
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os, re, yaml
+          gross = set(os.environ["GROSS"].split(","))
+          ohne = set(os.environ["OHNE"].split(","))
+          n = int(os.environ["TEILE"])
+          schluessel = {"kimi": os.environ["KIMI"], "mistral": os.environ["MISTRAL"]}
+          anbieter = [
+              a["name"]
+              for a in yaml.safe_load(open("config/geraete_methode.yaml"))["anbieter"]
+              if a.get("start") and a["name"] not in ohne
+          ]
+          def slug(name):
+              return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+          erkennen = [{"name": a, "slug": slug(a), "teil": "0/1", "teilname": "0v1"} for a in anbieter]
+          teile = []
+          for a in anbieter:
+              t = n if a in gross else 1
+              teile += [{"name": a, "slug": slug(a), "teil": f"{i}/{t}", "teilname": f"{i}v{t}"} for i in range(t)]
+          for art, jobs in (("erkennen", erkennen), ("teile", teile)):
+              for k, wer in enumerate(("kimi", "mistral")):
+                  auswahl = [dict(j, modell=schluessel[wer]) for j in jobs[k::2]]
+                  print(f"{art}_{wer}=" + json.dumps(auswahl))
+          PY
+  erkennen-kimi:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.erkennen_kimi) }}
+    uses: ./.github/workflows/geraete-messlauf-job.yml
+    with:
+      art: erkennen
+      name: ${{ matrix.name }}
+      slug: ${{ matrix.slug }}
+      teil: ${{ matrix.teil }}
+      teilname: ${{ matrix.teilname }}
+      modell: ${{ matrix.modell }}
+      minuten: 25
+      job_minuten: 40
+    secrets: inherit
+  erkennen-mistral:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.erkennen_mistral) }}
+    uses: ./.github/workflows/geraete-messlauf-job.yml
+    with:
+      art: erkennen
+      name: ${{ matrix.name }}
+      slug: ${{ matrix.slug }}
+      teil: ${{ matrix.teil }}
+      teilname: ${{ matrix.teilname }}
+      modell: ${{ matrix.modell }}
+      minuten: 25
+      job_minuten: 40
+    secrets: inherit
+  teile-kimi:
+    needs: [plan, erkennen-kimi, erkennen-mistral]
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.teile_kimi) }}
+    uses: ./.github/workflows/geraete-messlauf-job.yml
+    with:
+      art: teil
+      name: ${{ matrix.name }}
+      slug: ${{ matrix.slug }}
+      teil: ${{ matrix.teil }}
+      teilname: ${{ matrix.teilname }}
+      modell: ${{ matrix.modell }}
+      minuten: 50
+      job_minuten: 65
+    secrets: inherit
+  teile-mistral:
+    needs: [plan, erkennen-kimi, erkennen-mistral]
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.teile_mistral) }}
+    uses: ./.github/workflows/geraete-messlauf-job.yml
+    with:
+      art: teil
+      name: ${{ matrix.name }}
+      slug: ${{ matrix.slug }}
+      teil: ${{ matrix.teil }}
+      teilname: ${{ matrix.teilname }}
+      modell: ${{ matrix.modell }}
+      minuten: 50
+      job_minuten: 65
+    secrets: inherit
+  messung:
+    needs: [teile-kimi, teile-mistral]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: messlauf-*
+          path: /tmp/neu
+          merge-multiple: true
+      - name: Messung und Quote je Job, Schlüssel und Anbieter
+        run: |
+          mkdir -p outputs/messlauf
+          cp -r /tmp/neu/. outputs/messlauf/
+          python3 - outputs/messlauf > outputs/messlauf/MESSUNG.md <<'PY'
+          import json, sys
+          from collections import defaultdict
+          from pathlib import Path
+          wurzel = Path(sys.argv[1])
+          zeilen, je = [], defaultdict(lambda: [0, 0.0, 0])
+          print("| Job | Modell | Minuten | KI-Antworten | je Minute | besetzt | unbrauchbar | Geräte | Soll | geklickt | belegt |")
+          print("|---|---|---|---|---|---|---|---|---|---|---|")
+          for d in sorted(p for p in wurzel.iterdir() if p.is_dir()):
+              job = json.loads((d / "job.json").read_text()) if (d / "job.json").exists() else {}
+              daten = sorted(d.glob("daten/*/*.json")) or sorted(d.glob("liste.json"))
+              e = json.loads(daten[-1].read_text()) if daten else {}
+              ki = e.get("ki") or {}
+              antworten = sum((ki.get("antworten") or {}).values())
+              minuten = job.get("sekunden", 0) / 60
+              g = e.get("geraete") if job.get("art") == "teil" else []
+              k = [x for y in g or [] for x in y.get("kombinationen", [])]
+              wer = "Mistral" if "nvidia2:" in job.get("modell", "") else "Kimi"
+              je[wer][0] += antworten
+              je[wer][1] += minuten
+              je[wer][2] += sum(bool(x.get("belegt")) for x in k)
+              print(f"| {d.name} | {wer} {ki.get('antworten', {})} | {minuten:.1f} | {antworten} | "
+                    f"{antworten / minuten if minuten else 0:.2f} | {sum((ki.get('besetzt') or {}).values())} | "
+                    f"{', '.join(ki.get('unbrauchbar') or {}) or '–'} | {len(g or [])} | "
+                    f"{sum(y.get('soll', 0) for y in g or [])} | {sum(bool(x.get('geklickt')) for x in k)} | "
+                    f"{sum(bool(x.get('belegt')) for x in k)} |")
+          print("\n| Schlüssel | KI-Antworten | Job-Minuten | je Job und Minute | je Schlüssel und Minute (3 Jobs) | belegt |")
+          print("|---|---|---|---|---|---|")
+          for wer, (a, m, b) in sorted(je.items()):
+              print(f"| {wer} | {a} | {m:.0f} | {a / m if m else 0:.2f} | {3 * a / m if m else 0:.2f} | {b} |")
+          PY
+      - name: Auf den Probezweig
+        run: |
+          git config user.name "telco-radar-bot"
+          git config user.email "telco-radar-bot@users.noreply.github.com"
+          git add -f outputs/messlauf
+          python3 scripts/waechter_leck.py
+          git commit -m "probe: Messlauf $(date -u +%F)" || exit 0
+          for i in 1 2 3 4; do
+            git pull --rebase origin probe/messlauf && git push origin HEAD:probe/messlauf && exit 0
+            sleep $((2 ** i))
+          done
+          exit 1
