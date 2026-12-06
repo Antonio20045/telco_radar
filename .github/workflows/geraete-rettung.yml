@@ -1,0 +1,68 @@
+name: Gerätemethode Ergebnisse retten
+
+# Holt die Artefakte eines Volllaufs, nimmt je Artefakt nur den Anbieter-Ordner,
+# den dieser Job selbst geschrieben hat (Protokoll weicht vom Stand beim Start ab),
+# und schreibt sie mit der Quote auf probe/vollzaehlung.
+
+on:
+  push:
+    branches: [probe/rettung]
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  LAUF: "47617579712"
+  START: efeefd6cdce5386dd3ad47366d5b51a059f0e6a0
+
+jobs:
+  retten:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: probe/vollzaehlung
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ env.LAUF }}
+          github-token: ${{ github.token }}
+          path: /tmp/art
+      - name: Eigene Ordner je Artefakt übernehmen, Quote schreiben
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, shutil, subprocess, os
+          start = os.environ["START"]
+          ziel = pathlib.Path("outputs/voll")
+          def alt(pfad):
+              r = subprocess.run(["git", "show", f"{start}:{pfad}"], capture_output=True)
+              return r.stdout if r.returncode == 0 else None
+          for art in sorted(pathlib.Path("/tmp/art").iterdir()):
+              for d in sorted(p for p in art.iterdir() if p.is_dir()):
+                  prot = d / "protokoll.txt"
+                  if prot.exists() and prot.read_bytes() != alt(f"outputs/voll/{d.name}/protokoll.txt"):
+                      print("eigen:", art.name, d.name)
+                      shutil.rmtree(ziel / d.name, ignore_errors=True)
+                      shutil.copytree(d, ziel / d.name)
+          zeilen = ["| Anbieter | Geräte gefunden | Geräte durchgeklickt | Kombinationen möglich | geklickt | belegt | Kasten vom Code |", "|---|---|---|---|---|---|---|"]
+          for d in sorted(p for p in ziel.iterdir() if p.is_dir()):
+              f = sorted(d.glob("daten/*/*.json"))[-1:]
+              code = sum(int(z.split(":")[1].split(",")[0]) for z in (d / "protokoll.txt").read_text(errors="replace").splitlines() if "Kasten vom Code gelesen" in z) if (d / "protokoll.txt").exists() else 0
+              if not f:
+                  zeilen.append(f"| {d.name} | – | – | – | – | – | {code} |"); continue
+              try:
+                  e = json.loads(f[0].read_text())
+              except Exception as x:
+                  zeilen.append(f"| {d.name} | {type(x).__name__} | | | | | {code} |"); continue
+              g = e.get("geraete", [])
+              k = [x for y in g for x in y.get("kombinationen", [])]
+              zeilen.append(f"| {e.get('anbieter')} | {e.get('geraete_gefunden', 0)} | {len(g)} | {sum(y.get('soll', 0) for y in g)} | {sum(bool(x.get('geklickt')) for x in k)} | {sum(bool(x.get('belegt')) for x in k)} | {code} |")
+          (ziel / "QUOTE.md").write_text("\n".join(zeilen) + "\n")
+          print("\n".join(zeilen))
+          PY
+          git config user.name "telco-radar-bot"
+          git config user.email "telco-radar-bot@users.noreply.github.com"
+          git add -f outputs/voll
+          git commit -m "probe: Ergebnisse aus Lauf $LAUF gerettet" || exit 0
+          git push origin HEAD:probe/vollzaehlung
