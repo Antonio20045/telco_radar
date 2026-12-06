@@ -74,7 +74,7 @@
     {% for a in geraete.anbieter %}
       <tr><td><a href="{{ a.start }}" rel="noopener">{{ a.name }}</a></td>
         <td>{{ a.zuletzt }}{% if a.fehler %} · abgebrochen{% endif %}</td>
-        <td class="num">{{ a.gefunden }}</td><td class="num">{{ a.gemessen }}</td>
+        <td class="num">{% if a.luecke and not a.gefunden %}{{ a.luecke }}{% else %}{{ a.gefunden }}{% endif %}</td><td class="num">{{ a.gemessen }}</td>
         <td class="num">{{ a.belegt }}</td></tr>
     {% endfor %}
     </tbody>

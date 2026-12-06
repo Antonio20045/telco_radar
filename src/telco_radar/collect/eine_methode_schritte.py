@@ -91,8 +91,8 @@ def entdecke(b: Browser, ki: Any, start: str) -> list[str]:
         if len(treffer) >= VIELE:
             break
         haupt = _hauptseite(adresse)
-        if len(pfade) < KAUM_LINKS and haupt not in besucht:
-            print(f"  kaum Links, weiter zur Hauptseite: {haupt}")
+        if (len(pfade) < KAUM_LINKS or not treffer) and haupt not in besucht:
+            print(f"  kaum Links oder keine Geräte, weiter zur Hauptseite: {haupt}")
             adresse = haupt
             continue
         inhalt = "\n".join(f"{p} | {t}" for p, (_, t) in list(pfade.items())[:300])

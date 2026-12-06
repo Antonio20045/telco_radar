@@ -1,7 +1,8 @@
 # Anbieter für scripts/geraete_methode.py (eine Methode für alle Anbieter).
 # Je Anbieter steht hier NUR die Übersichtsseite der Smartphones. Alles andere
 # (welche Geräte, welche Wahlmöglichkeiten, welche Preise) findet die Methode
-# selbst. Ein neuer Anbieter ist eine neue Zeile.
+# selbst. Ein neuer Anbieter ist eine neue Zeile. luecke: der Grund, den die
+# Seite statt „0 Geräte“ nennt, wenn die Erkennung nichts findet.
 #
 # ki: eigene Kette der Gerätemethode, nicht die Mechanik-Kette des Radars (deren
 # Ausweich endet bei OVH ohne Schlüssel, Befund 1 vom 06.12.2026). Erstes Glied
@@ -30,5 +31,5 @@ anbieter:
   - {name: expert, start: "https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones"}
   - {name: Medimax, start: "https://www.medimax.de/c/116/telefon-navi/handy-smartphone/smartphones"}
   - {name: ElectronicPartner, start: "https://www.ep.de/c/116/telefon-navi/handy-smartphone/smartphones"}
-  - {name: Edeka smart, start: "https://bestellung.edeka-smart.de/collections/all"}
+  - {name: Edeka smart, start: "https://bestellung.edeka-smart.de/collections/all", luecke: "nur ein Bündel aus Gerät und Jahrespaket, kein Gerätepreis"}
   - {name: Norma Connect, start: "https://bestellung.norma-connect.de/collections/all"}

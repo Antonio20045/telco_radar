@@ -106,6 +106,7 @@ def aufbereiten(ordner: Path, heute: date | None = None) -> dict:
                 "gemessen": 0,
                 "belegt": 0,
                 "fehler": lauf.get("fehler", ""),
+                "luecke": lauf.get("luecke", ""),
             },
         )
         for g in lauf.get("geraete") or []:
