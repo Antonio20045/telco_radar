@@ -7,8 +7,8 @@
    "anteil_im_fenster": 0.6316,
    "ausfall": [],
    "bestaetigt": 360,
-   "besuche": 744,
-   "buendel_besucht": 744,
+   "besuche": 754,
+   "buendel_besucht": 754,
    "buendel_je_besuch": 1.0,
    "erfassungsluecke": 0,
    "gruende": {
@@ -21,11 +21,11 @@
    "name": "congstar",
    "nicht_pruefbar": 230,
    "pruefbar": 570,
-   "sekunden": 15844.3,
-   "sekunden_je_besuch": 21.3,
+   "sekunden": 15992.4,
+   "sekunden_je_besuch": 21.2,
    "teilweise": 0,
    "ueberfaellig": 440,
-   "zurueckgestellt": 856
+   "zurueckgestellt": 1274
   },
   "o2": {
    "abweichend": 6,
@@ -136,8 +136,8 @@
    "anteil_im_fenster": 0.0,
    "ausfall": [],
    "bestaetigt": 0,
-   "besuche": 22,
-   "buendel_besucht": 22,
+   "besuche": 32,
+   "buendel_besucht": 32,
    "buendel_je_besuch": 1.0,
    "erfassungsluecke": 0,
    "gruende": {
@@ -151,11 +151,11 @@
    "name": "Telekom",
    "nicht_pruefbar": 249,
    "pruefbar": 3,
-   "sekunden": 577.3,
-   "sekunden_je_besuch": 26.2,
+   "sekunden": 805.5999999999999,
+   "sekunden_je_besuch": 25.2,
    "teilweise": 0,
    "ueberfaellig": 252,
-   "zurueckgestellt": 48
+   "zurueckgestellt": 62
   },
   "vodafone": {
    "abweichend": 0,
@@ -164,9 +164,9 @@
    "anteil_im_fenster": 1.0,
    "ausfall": [],
    "bestaetigt": 1898,
-   "besuche": 362,
-   "buendel_besucht": 7832,
-   "buendel_je_besuch": 21.64,
+   "besuche": 367,
+   "buendel_besucht": 7868,
+   "buendel_je_besuch": 21.44,
    "erfassungsluecke": 0,
    "gruende": {
     "Auswahl auf der Seite gesperrt": 156,
@@ -184,8 +184,8 @@
    "name": "Vodafone",
    "nicht_pruefbar": 2162,
    "pruefbar": 1898,
-   "sekunden": 14296.1,
-   "sekunden_je_besuch": 39.5,
+   "sekunden": 14343.7,
+   "sekunden_je_besuch": 39.1,
    "teilweise": 0,
    "ueberfaellig": 2162,
    "zurueckgestellt": 10
@@ -454,6 +454,36 @@
    "lauf_id": "17f1369083a0",
    "sekunden": 7344.0,
    "zurueckgestellt": 5
+  },
+  {
+   "anbieter": "congstar",
+   "ausfall": null,
+   "besuche": 10,
+   "buendel": 10,
+   "datum": "2026-12-06",
+   "lauf_id": "312575483829",
+   "sekunden": 148.1,
+   "zurueckgestellt": 418
+  },
+  {
+   "anbieter": "telekom",
+   "ausfall": null,
+   "besuche": 10,
+   "buendel": 10,
+   "datum": "2026-12-06",
+   "lauf_id": "bed67ec76f4f",
+   "sekunden": 228.3,
+   "zurueckgestellt": 14
+  },
+  {
+   "anbieter": "vodafone",
+   "ausfall": null,
+   "besuche": 5,
+   "buendel": 36,
+   "datum": "2026-12-06",
+   "lauf_id": "8a407191bd49",
+   "sekunden": 47.6,
+   "zurueckgestellt": 0
   }
  ],
  "summe": {
@@ -463,9 +493,9 @@
   "anteil_im_fenster": 0.9545,
   "ausfall": [],
   "bestaetigt": 3800,
-  "besuche": 3938,
-  "buendel_besucht": 13030,
-  "buendel_je_besuch": 3.31,
+  "besuche": 3963,
+  "buendel_besucht": 13086,
+  "buendel_je_besuch": 3.3,
   "erfassungsluecke": 667,
   "gruende": {
    "Auswahl auf der Seite gesperrt": 156,
@@ -484,10 +514,10 @@
   "mit_bild": 3024,
   "nicht_pruefbar": 2642,
   "pruefbar": 4686,
-  "sekunden": 87829.79999999999,
+  "sekunden": 88253.79999999999,
   "sekunden_je_besuch": 22.3,
   "teilweise": 0,
   "ueberfaellig": 2855,
-  "zurueckgestellt": 914
+  "zurueckgestellt": 1346
  }
 }
