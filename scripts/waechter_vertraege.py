@@ -208,7 +208,10 @@ def _yaml(wurzel: Path, pfad: str) -> dict:
 
 
 def _schritte(wurzel: Path) -> list[dict]:
-    return _yaml(wurzel, GERAETE)["jobs"]["lauf"]["steps"]
+    """Schritte aller Jobs: seit aadb972 liest je Anbieter ein Job, ``sammeln``
+    committet, baut und liefert aus."""
+    jobs = _yaml(wurzel, GERAETE)["jobs"]
+    return [s for job in jobs.values() for s in job["steps"]]
 
 
 def _schritt(wurzel: Path, name: str) -> dict:

@@ -71,14 +71,14 @@ jobs:
           LLM_API_KEY_2: ${{ secrets.LLM_API_KEY_2 }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
-          LLM_HTTP_TIMEOUT: "300"
-          LLM_CALL_BUDGET: "300"
+          LLM_HTTP_TIMEOUT: "120"
+          LLM_CALL_BUDGET: "90"
           NAME: ${{ matrix.name }}
         run: |
           set +e
           ORDNER="/tmp/eigen/$(echo "$NAME" | tr -c 'A-Za-z0-9\n' '-')"
           mkdir -p "$ORDNER"
-          timeout 3900 python scripts/geraete_methode.py --anbieter config/geraete_methode.yaml \
+          timeout -k 60 3900 python scripts/geraete_methode.py --anbieter config/geraete_methode.yaml \
             --nur "$NAME" --geraete 999 --kombis 999 --minuten 60 --rpm 7 \
             --modell nvidia:moonshotai/kimi-k3.1-pro \
             --aus "$ORDNER/lauf" --ziel "$ORDNER/daten" 2>&1 | tee "$ORDNER/protokoll.txt"
@@ -106,7 +106,7 @@ jobs:
           python-version-file: .python-version
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Daten übernehmen und committen
+      - name: Daten committen
         run: |
           for f in /tmp/neu/*/daten/*/*.json; do
             [ -e "$f" ] || continue

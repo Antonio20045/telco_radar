@@ -236,6 +236,20 @@ def test_seitenbau_mit_continue_on_error_ist_rot(projekt, schritt):
     ]
 
 
+def test_schritte_ueber_mehrere_jobs_zaehlen_wie_einer(projekt):
+    """Seit aadb972: ein Job je Anbieter liest, ``sammeln`` committet und baut."""
+    _ersetze(
+        projekt,
+        wv.GERAETE,
+        "      - name: Daten committen\n",
+        "  sammeln:\n    steps:\n      - name: Daten committen\n",
+    )
+    assert wv.pruefe(projekt) == []
+    _ersetze(projekt, wv.GERAETE, "- name: Seite bauen", "- name: Daten committen")
+    meldungen = wv.pruefe(projekt)
+    assert any("'Daten committen' 2-mal" in m for m in meldungen), meldungen
+
+
 def test_doppelter_schrittname_ist_nicht_pruefbar_und_rot(projekt):
     _ersetze(projekt, wv.GERAETE, "- name: Seite bauen", "- name: Daten committen")
     meldungen = wv.pruefe(projekt)
