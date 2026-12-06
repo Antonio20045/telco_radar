@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "idSchluessel": "marke-zielseite-konditionen",
  "entries": [
   {
@@ -757,8 +757,8 @@
    "source_url": "https://mobile.1und1.de/handyvertrag",
    "first_seen": "2026-08-28",
    "last_verified": "2026-11-24",
-   "status": "evtl. ausgelaufen",
-   "missed_checks": 1,
+   "status": "ausgelaufen",
+   "missed_checks": 2,
    "score": 43,
    "score_axes": {
     "lever": 0,
@@ -816,7 +816,7 @@
    "mechanic": "preisnachlass",
    "score_reason": "Das Angebot richtet sich primär an Bestandskunden zur Erweiterung des Kundenstamms innerhalb der Familie.",
    "scored_at": "2026-12-05",
-   "ended_since": "2026-10-26",
+   "ended_since": "2026-12-05",
    "image": "dba92ae9ddb22621-1280.jpg",
    "image_w": 1280,
    "image_h": 587,
@@ -885,8 +885,8 @@
    "source_url": "https://mobile.1und1.de/handyvertrag",
    "first_seen": "2026-08-28",
    "last_verified": "2026-11-24",
-   "status": "evtl. ausgelaufen",
-   "missed_checks": 1,
+   "status": "ausgelaufen",
+   "missed_checks": 2,
    "score": 62,
    "score_axes": {
     "lever": 1,
@@ -939,7 +939,7 @@
    "mechanic": "zielgruppe",
    "score_reason": "Die Zielgruppenansprache bietet eine dauerhafte Ersparnis für junge Kunden bis 29 Jahre.",
    "scored_at": "2026-12-05",
-   "ended_since": "2026-10-26",
+   "ended_since": "2026-12-05",
    "image": "01b3d36b824e90ab-1280.jpg",
    "image_w": 1280,
    "image_h": 587,
@@ -1080,7 +1080,7 @@
    },
    "score": 72,
    "score_reason": "Der Wegfall der Einmalzahlung bei Hardware stellt einen direkten finanziellen Vorteil durch Subvention dar.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "ended_since": "2026-10-10",
    "image": "5ab9e073ea02866e-1280.jpg",
@@ -1169,7 +1169,7 @@
    },
    "score": 65,
    "score_reason": "Die Flexibilität durch Kündigungsoptionen senkt die Wechselhürde für Neukunden massiv.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "ended_since": "2026-11-22",
    "image": "c4ea61bb0ef5a567-1280.jpg",
@@ -1253,7 +1253,7 @@
    },
    "score": 53,
    "score_reason": "Der Tarif bietet einen zeitlich begrenzten Einstiegsrabatt für die ersten drei Monate.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "4ffdcf5529649927-1280.jpg",
    "image_w": 1056,
@@ -1952,7 +1952,7 @@
    },
    "score": 53,
    "score_reason": "Das Angebot bietet flexible mobile Datentarife für Tablets und Notebooks zu unterschiedlichen Monatspreisen ohne konkreten Rabattwert.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "ended_since": "2026-11-07",
    "image": "46e042b5dad6a29f-1280.jpg",
@@ -2144,8 +2144,8 @@
    "source_url": "https://mobile.1und1.de/handyvertrag",
    "first_seen": "2026-11-19",
    "last_verified": "2026-11-24",
-   "status": "evtl. ausgelaufen",
-   "missed_checks": 1,
+   "status": "ausgelaufen",
+   "missed_checks": 2,
    "judged": {
     "lever": 2,
     "depth": 1,
@@ -2174,7 +2174,8 @@
    "image_h": 693,
    "image_src": "https://mobile.1und1.de/_Resources/Persistent/9484d3768fc6a6ade4db0fd68c9bedc0bd3378ba/d-eue-buehne-v4857-img-cyber-kampagne.webp?bust=4",
    "image_kind": "angebot",
-   "stale_since": "2026-12-05"
+   "stale_since": "2026-12-05",
+   "ended_since": "2026-12-05"
   },
   {
    "id": "a87ca38d6570542b",
@@ -2256,7 +2257,7 @@
    },
    "score": 53,
    "score_reason": "Der Tarif gewährt einen befristeten Preisnachlass für die ersten drei Monate der Laufzeit.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-24"
   },
@@ -2295,7 +2296,7 @@
    },
    "score": 53,
    "score_reason": "Ein zielgruppenspezifischer Tarif für Kinder bietet in den ersten Monaten einen vergünstigten Einstiegspreis.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "8f59ca0a7b651539-1280.jpg",
    "image_w": 1280,
@@ -2315,8 +2316,8 @@
    "source_url": "https://mobile.1und1.de/handyvertrag",
    "first_seen": "2026-11-24",
    "last_verified": "2026-11-24",
-   "status": "evtl. ausgelaufen",
-   "missed_checks": 1,
+   "status": "ausgelaufen",
+   "missed_checks": 2,
    "judged": {
     "lever": 2,
     "depth": 1,
@@ -2345,7 +2346,8 @@
    "image_h": 1100,
    "image_src": "https://mobile.1und1.de/_Resources/Persistent/49e36b54ea3d60532e88c4c7e02f647a08fd2fbe/d-mktbox-d50091-img-samsung-s26-ultra-z-flip-8-xiaomi-17t-pro-google-11-pro.webp?bust=4",
    "image_kind": "angebot",
-   "stale_since": "2026-12-05"
+   "stale_since": "2026-12-05",
+   "ended_since": "2026-12-05"
   },
   {
    "id": "5d1be40782f1e5b5",
@@ -2359,8 +2361,8 @@
    "source_url": "https://mobile.1und1.de/handyvertrag",
    "first_seen": "2026-11-24",
    "last_verified": "2026-11-24",
-   "status": "evtl. ausgelaufen",
-   "missed_checks": 1,
+   "status": "ausgelaufen",
+   "missed_checks": 2,
    "judged": {
     "lever": 0,
     "depth": 0,
@@ -2389,7 +2391,8 @@
    "image_h": 668,
    "image_src": "https://mobile.1und1.de/_Resources/Persistent/62c6f3f861d0c53904bd31d21f877f1914dfb37d/d-buehne-kids-v4466-img-mobilfunk-kids-2400x1252.webp?bust=4",
    "image_kind": "angebot",
-   "stale_since": "2026-12-05"
+   "stale_since": "2026-12-05",
+   "ended_since": "2026-12-05"
   },
   {
    "id": "52a9ef3451644ec7",
@@ -2403,8 +2406,8 @@
    "source_url": "https://mobile.1und1.de/handyvertrag",
    "first_seen": "2026-11-24",
    "last_verified": "2026-11-24",
-   "status": "evtl. ausgelaufen",
-   "missed_checks": 1,
+   "status": "ausgelaufen",
+   "missed_checks": 2,
    "judged": {
     "lever": 2,
     "depth": 2,
@@ -2427,13 +2430,14 @@
    "score": 72,
    "score_reason": "Der Preisvorteil wird durch den Einsatz von Refurbished-Geräten generiert.",
    "scored_at": "2026-12-05",
-   "highlight": true,
+   "highlight": false,
    "image": "6c7323abe47b25f0-1280.jpg",
    "image_w": 1280,
    "image_h": 721,
    "image_src": "https://mobile.1und1.de/_Resources/Persistent/1ddec7410f1754d0d7c22708566d23656095d90e/dtm-lp-5g-tarife-feature-card-3-3-dotask-12822-img-5g-symbol-davor-eine-1und1-sim-karte-und-5g-vertrag.jpg?bust=4",
    "image_kind": "angebot",
-   "stale_since": "2026-12-05"
+   "stale_since": "2026-12-05",
+   "ended_since": "2026-12-05"
   },
   {
    "id": "e60837b4d035b12f",
@@ -2470,7 +2474,7 @@
    },
    "score": 65,
    "score_reason": "Die zeitlich begrenzte Reduzierung der Grundgebühr senkt die Einstiegshürde für Neukunden deutlich.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "2f276ecc2895d270-1280.jpg",
    "image_w": 1280,
@@ -2513,7 +2517,7 @@
    },
    "score": 65,
    "score_reason": "Das Angebot lockt mit einem reduzierten Einstiegspreis für Tarife mit hohem oder unbegrenztem Datenvolumen.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "4ffdcf5529649927-1280.jpg",
    "image_w": 1056,
@@ -2644,7 +2648,7 @@
    },
    "mechanic": "wechselpraemie",
    "score_reason": "Der Wechselbonus bei Rufnummernmitnahme adressiert direkt die Hürden beim Anbieterwechsel und bietet einen spürbaren finanziellen Vorteil.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "alteIds": [
     "2bcf4081e349be1f"
    ],
@@ -2686,7 +2690,7 @@
    },
    "mechanic": "bindungsfrei",
    "score_reason": "Die Flexibilität durch den Wegfall einer Mindestlaufzeit stellt ein grundlegendes Merkmal des Tarifs dar, ohne dass ein monetärer Vorteil bezifferbar ist.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "alteIds": [
     "f59e1e44f11bb0a9"
    ],
@@ -2991,7 +2995,7 @@
    },
    "score": 47,
    "score_reason": "Das Angebot kombiniert ein Smartphone mit einer kostenlosen Hardware-Zugabe, was einen greifbaren Mehrwert schafft.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -3029,7 +3033,7 @@
    },
    "score": 47,
    "score_reason": "Die Bündelung mit einem Starter Kit stellt eine kleine Beigabe dar, deren wirtschaftlicher Gesamtvorteil jedoch gering ausfällt.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "cd86b7f42e7be528-1280.jpg",
    "image_w": 1280,
@@ -3070,7 +3074,7 @@
    },
    "score": 67,
    "score_reason": "Die Empfehlungsprämie stellt einen direkten finanziellen Anreiz für die Neukundengewinnung durch Dritte dar.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "3c36577981c77bd4-1280.jpg",
    "image_w": 650,
@@ -3116,7 +3120,7 @@
    },
    "score": 58,
    "score_reason": "Die monatliche Kündbarkeit senkt die Hemmschwelle für einen Wechsel durch den Wegfall langfristiger vertraglicher Bindungen.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "6513402f2d1248dc-1280.jpg",
    "image_w": 1280,
@@ -3162,7 +3166,7 @@
    },
    "score": 57,
    "score_reason": "Das Angebot kombiniert Hardware mit einem Tarif, was durch den günstigen Preis einen wirtschaftlichen Anreiz für preissensible Kunden schafft.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "25383e2a068a8572-1280.jpg",
    "image_w": 1280,
@@ -3210,7 +3214,7 @@
    },
    "mechanic": "datenbonus",
    "score_reason": "Durch die Verdopplung des Datenvolumens im Aktionszeitraum bietet Blau einen spürbaren Leistungsmehrwert ohne Preiserhöhung.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "image": "d74c814508fdc9ef-1280.jpg",
    "image_w": 1280,
    "image_h": 551,
@@ -3258,7 +3262,7 @@
    },
    "mechanic": "datenbonus",
    "score_reason": "Die dauerhafte Erhöhung des Datenvolumens stellt eine attraktive Leistungssteigerung dar, die den Wettbewerb durch ein starkes Datenpaket angreift.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "alteIds": [
     "3b89fb64fa2d2d7f"
    ],
@@ -3301,7 +3305,7 @@
    },
    "mechanic": "preisnachlass",
    "score_reason": "Der niedrige monatliche Preis für ein hohes Datenvolumen adressiert preissensible Neukunden sehr direkt.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "alteIds": [
     "76cf8ed5f2632a42"
    ],
@@ -3343,7 +3347,7 @@
    },
    "score": 13,
    "score_reason": "Das internationale Datenpaket bietet Reisenden eine günstige Option für weltweites Datenvolumen, hat aber keinen erkennbaren wirtschaftlichen Vorteil oder Wechselanreiz.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "b4cb4d6d71aed03c-1280.jpg",
    "image_w": 870,
@@ -3386,7 +3390,7 @@
    },
    "score": 47,
    "score_reason": "Das Angebot bietet einen dauerhaft günstigen Monatspreis sowie einen Entfall der Anschlussgebühr bei Online-Buchung.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -3424,7 +3428,7 @@
    },
    "score": 47,
    "score_reason": "Hier wird ein Tarif mit viel Datenvolumen zu einem niedrigen monatlichen Fixpreis angeboten.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -3462,7 +3466,7 @@
    },
    "score": 55,
    "score_reason": "Der Aktions-Tarif verbindet einen sehr niedrigen Monatspreis mit einem dauerhaften Datenbonus während der Black Week.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -3500,7 +3504,7 @@
    },
    "score": 55,
    "score_reason": "Das Aktionspaket kombiniert ein erhöhtes Datenvolumen mit dem Erlass der Anschlussgebühr im Rahmen einer zeitlich begrenzten Aktion.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -3538,7 +3542,7 @@
    },
    "score": 47,
    "score_reason": "Durch die monatliche Kündbarkeit bei wegfallender Anschlussgebühr bietet dieser Tarif hohe Flexibilität ohne langfristige Bindung.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -3576,7 +3580,7 @@
    },
    "score": 55,
    "score_reason": "Dieses Angebot verbindet spürbar mehr Datenvolumen und Flexibilität durch monatliche Kündbarkeit mit einem günstigen Preis.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "22d40caeb04905f8-1280.jpg",
    "image_w": 800,
@@ -3619,7 +3623,7 @@
    },
    "score": 55,
    "score_reason": "Der Tarif punktet mit einem deutlichen Datenupgrade zur Black Week, wegfallenden Anschlusskosten und voller monatlicher Flexibilität.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -3657,7 +3661,7 @@
    },
    "score": 55,
    "score_reason": "Es handelt sich um ein sehr datenvolumenstarkes Aktionsangebot ohne langfristige Vertragbindung und ohne Startgebühr.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -3735,7 +3739,7 @@
    },
    "score": 63,
    "score_reason": "Das Angebot bietet faktisch unbegrenztes Datenvolumen durch kostenloses Nachbuchen zu einem sehr niedrigen Einstiegspreis.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "alteIds": [
     "28996f6107f8a278"
@@ -3861,7 +3865,7 @@
    },
    "score": 47,
    "score_reason": "Das Startguthaben ist ein klassischer Neukundenrabatt, der die Anfangshürde durch einen kleinen finanziellen Vorteil senkt.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "alteIds": [
     "f78fc093c4a62285"
@@ -3948,7 +3952,7 @@
    },
    "score": 47,
    "score_reason": "Das Angebot stellt einen sehr günstigen Einsteigertarif dar, bietet jedoch keinen bezifferbaren Vergleichswert oder konkreten Wechselanreiz.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "alteIds": [
     "42c0ad4774f86984",
@@ -4029,7 +4033,7 @@
    },
    "score": 55,
    "score_reason": "Die Tarife punkten mit einem sehr aggressiven Preis-Leistungs-Verhältnis für 5G-Nutzung und Allnet-Flats.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "alteIds": [
     "f98b84eedb41c482"
@@ -4073,7 +4077,7 @@
    },
    "score": 28,
    "score_reason": "Der Tarif bietet maximale Flexibilität durch den Wegfall von Grundgebühr und Mindestlaufzeit, jedoch ohne direkten finanziellen Zusatzvorteil.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -4111,7 +4115,7 @@
    },
    "score": 13,
    "score_reason": "Ein reines Gewinnspiel ohne direkten Tarifbezug stellt keinen verlässlichen wirtschaftlichen Vorteil für den Kunden dar.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-23"
   },
@@ -4150,7 +4154,7 @@
    },
    "score": 47,
    "score_reason": "Mit 25 GB Datenvolumen für unter neun Euro bietet das Angebot viel Leistung für den Preis, lässt sich aber mangels Referenzwert nicht genau beziffern.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -4188,7 +4192,7 @@
    },
    "score": 47,
    "score_reason": "Das große Datenvolumen von 50 GB zu diesem Preis ist ein starker Tarif, enthält jedoch keine explizite Ersparnisangabe.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -4226,7 +4230,7 @@
    },
    "score": 47,
    "score_reason": "Das massive Datenvolumen von 100 GB positioniert den Tarif im oberen Bereich des Portfolios, bietet jedoch keinen ausgewiesenen Rabatt.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -4541,7 +4545,7 @@
    },
    "score": 52,
    "score_reason": "Das Angebot bietet einen dauerhaften monatlichen Preisnachlass beim Kombinieren mehrerer Vertraege.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "source_url": "https://www.o2online.de/kombiangebote",
    "image_url": "https://static2.o9.de/resource/blob/1478214/650a7b105044399030bc67ab079e8458/kombiangebote-og-image-data.jpg",
@@ -4885,7 +4889,7 @@
    },
    "score": 53,
    "score_reason": "Das Angebot liefert ein befristetes Mehrvolumen als temporären Tarifbonus.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "source_url": "https://www.o2online.de/deals/",
    "image": "79129a836591e9b7-1280.jpg",
    "image_w": 620,
@@ -4973,7 +4977,7 @@
    },
    "score": 43,
    "score_reason": "Kunden erhalten durch die App-Nutzung dauerhaft zusaetzliches Datenvolumen als Bonus.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "source_url": "https://www.o2online.de/kombiangebote",
    "alteIds": [
     "6ba844640de3a72a"
@@ -5991,7 +5995,7 @@
    },
    "score": 43,
    "score_reason": "Hier wird dauerhaft und einmalig zusätzliches Datenvolumen über eine App-Nutzung vergeben.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "ended_since": "2026-10-16",
    "alteIds": [
@@ -6617,7 +6621,7 @@
    },
    "score": 82,
    "score_reason": "Durch die direkte finanzielle Prämie für Neukundenwerbung werden Bestandskunden als Vertriebskanäle aktiviert.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "alteIds": [
     "2af24f7d2bcac3ab"
@@ -6823,7 +6827,7 @@
    },
    "mechanic": "sonstiges",
    "score_reason": "Das Angebot bietet Flexibilität, ohne einen konkreten monetären Vorteil gegenüber einem Standardpreis zu benennen.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "stale_since": "2026-11-19"
   },
   {
@@ -7227,7 +7231,7 @@
    },
    "score": 43,
    "score_reason": "Dieses Angebot stellt einen dauerhaften Datenbonus für die Nutzung der Kunden-App dar.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "0046de06df83d553-1280.jpg",
    "image_w": 1280,
@@ -7630,7 +7634,7 @@
    },
    "score": 52,
    "score_reason": "Dieses Angebot bietet Kombi-Rabatte für zusätzliche Partnerkarten an.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "ended_since": "2026-10-18",
    "image": "0046de06df83d553-1280.jpg",
@@ -7674,7 +7678,7 @@
    },
    "score": 52,
    "score_reason": "Dieses Angebot lockt Mobilfunkkunden mit einem dauerhaften Rabatt auf Festnetz- und Internettarife.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "ended_since": "2026-11-09",
    "image": "da319a6c6e02f64e-1280.jpg",
@@ -9333,7 +9337,7 @@
    },
    "score": 72,
    "score_reason": "Hochwertige Elektronik wird hier direkt mit einem Mobilfunktarif gebündelt angeboten.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "ended_since": "2026-11-19",
    "image": "1c09431da70e03fd-1280.jpg",
@@ -9377,7 +9381,7 @@
    },
    "score": 82,
    "score_reason": "Dieses Angebot zahlt eine Prämie für das erfolgreiche Werben von Neukunden aus.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "image": "905c5d58f57ce0fd-1280.jpg",
    "image_w": 1280,
@@ -9420,7 +9424,7 @@
    },
    "score": 57,
    "score_reason": "Der Entfall der einmaligen Anschlussgebühr senkt die Einstiegshürde für den unlimitierten Tarif geringfügig.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-18"
   },
@@ -9834,7 +9838,7 @@
    },
    "score": 57,
    "score_reason": "Das Angebot bietet einen unbegrenzten Datentarif mit dauerhaftem Aktionspreis und einem entfallenden Anschlusspreis.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "8f02ecab01a059e0-1280.jpg",
    "image_w": 560,
@@ -9877,7 +9881,7 @@
    },
    "score": 53,
    "score_reason": "Das Paket verbindet eine Kinder-Smartwatch mit einem günstigen Einstiegstarif und entfallendem Anschlusspreis.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "f811e59d5a28e12f-1280.jpg",
    "image_w": 560,
@@ -10046,7 +10050,7 @@
    },
    "score": 82,
    "score_reason": "Dieses Programm belohnt Bestandskunden aktiv finanziell für die erfolgreiche Gewinnung von Neukunden.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "ended_since": "2026-11-17",
    "image": "85c436a97b431363-1280.jpg",
@@ -10090,7 +10094,7 @@
    },
    "score": 80,
    "score_reason": "Das Paket verbindet ein aktuelles Smartphone sowie Kopfhörer mit einem leistungsstarken Tarif und erlässt zusätzlich den Anschlusspreis.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "image": "296ec985941bebfc-1280.jpg",
    "image_w": 560,
@@ -10213,7 +10217,7 @@
    },
    "score": 80,
    "score_reason": "Hier wird ein High-End-Smartphone direkt mit einer Datenflatrate gekoppelt und gleichzeitig der Anschlusspreis erlassen.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "image": "49e842dbe503e4e7-1280.jpg",
    "image_w": 620,
@@ -10376,7 +10380,7 @@
    },
    "score": 65,
    "score_reason": "Der monatlich kündbare Tarif kombiniert einen spürbaren monatlichen Rabatt mit dem Erlass der Anschlussgebühr.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "3167319abcf8600a-1280.jpg",
    "image_w": 1280,
@@ -10420,7 +10424,7 @@
    },
    "score": 43,
    "score_reason": "App-Nutzer erhalten regelmäßige Datenvolumen-Extras als rein digitaler Bonus.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-18"
   },
@@ -10459,7 +10463,7 @@
    },
    "score": 53,
    "score_reason": "Ein flexibler und günstiger Tarif richtet sich speziell an Kinder und Jugendliche.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -10497,7 +10501,7 @@
    },
    "score": 53,
    "score_reason": "Eine Prepaid-Karte für Kinder wird ohne Grundgebühr zur Verfügung gestellt.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "9419e6d18de93a03-1280.jpg",
    "image_w": 560,
@@ -10540,7 +10544,7 @@
    },
    "score": 70,
    "score_reason": "Dieses Angebot bietet jungen Erwachsenen starke Preisnachlässe und doppeltes Datenvolumen.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "image": "e5b470848b2227bd-1280.jpg",
    "image_w": 560,
@@ -10583,7 +10587,7 @@
    },
    "score": 72,
    "score_reason": "Das Hardware-Bundle bietet eine konkrete Preisersparnis über die Laufzeit und verzichtet auf den Anschlusspreis.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "image": "67aaf2b36587a9e5-1280.jpg",
    "image_w": 560,
@@ -10626,7 +10630,7 @@
    },
    "score": 43,
    "score_reason": "Dieses Angebot vergütet die App-Nutzung dauerhaft mit zusätzlichem Datenvolumen.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -10834,7 +10838,7 @@
    },
    "score": 53,
    "score_reason": "Das Kombi-Angebot gewährt einen monatlichen Preisnachlass für die gleichzeitige Buchung von zwei Tarifen.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -11082,7 +11086,7 @@
    },
    "score": 53,
    "score_reason": "Der große Datentarif wird zu einem Fixpreis angeboten und der einmalige Anschlusspreis wird erlassen.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -11120,7 +11124,7 @@
    },
    "score": 65,
    "score_reason": "Der monatlich kündbare Unbegrenzt-Tarif bietet einen dauerhaften monatlichen Preisnachlass und einen erlassenen Anschlusspreis.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -11158,7 +11162,7 @@
    },
    "score": 67,
    "score_reason": "Durch das Werben von Neukunden erhalten Bestandskunden finanzielle Gutschriften.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -11196,7 +11200,7 @@
    },
    "score": 28,
    "score_reason": "Es handelt sich um reine Datentarife in verschiedenen Größen für mobile Geräte mit flexiblen oder festen Laufzeiten.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -11234,7 +11238,7 @@
    },
    "score": 60,
    "score_reason": "Dieser dauerhafte Preisnachlass richtet sich exklusiv an den treuen Bestandskundenstamm zur Vertragsaufstockung.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "37db5841ea603f54-1280.jpg",
    "image_w": 1280,
@@ -11277,7 +11281,7 @@
    },
    "score": 73,
    "score_reason": "Das Sicherheitsfeature lässt sich zu Beginn gratis ausprobieren und ist danach monatlich kündbar.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true
   },
   {
@@ -11315,7 +11319,7 @@
    },
    "score": 72,
    "score_reason": "Flaggschiff-Smartphones werden zusammen mit einem rabattierten Tarif und erlassenem Anschlusspreis vermarktet.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true
   },
   {
@@ -11352,7 +11356,7 @@
    },
    "score": 57,
    "score_reason": "Das Angebot bietet durch die Hardware-Subvention einen direkten Anreiz zum Vertragsabschluss.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "e814531184a83712-1280.jpg",
    "image_w": 1024,
@@ -11491,7 +11495,7 @@
    },
    "score": 47,
    "score_reason": "Dieses Angebot zielt durch den speziellen Zuschnitt auf eine klar definierte Altersgruppe ab.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "source_url": "https://www.otelo.de/",
    "alteIds": [
@@ -11576,7 +11580,7 @@
    },
    "score": 75,
    "score_reason": "Das Werben von Freunden wird mit einer Geldgutschrift belohnt.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "source_url": "https://www.otelo.de/",
    "alteIds": [
@@ -11765,7 +11769,7 @@
    },
    "mechanic": "geraetesubvention",
    "score_reason": "Das Paket bietet durch die Kombination von Hardware und großem Datenvolumen ein attraktives Gesamtangebot.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "stale_since": "2026-11-10"
   },
   {
@@ -11803,7 +11807,7 @@
    },
    "score": 37,
    "score_reason": "Das Angebot richtet sich gezielt an eine bestimmte Altersgruppe und bietet einen dauerhaften Tarifvorteil zu einem festen Monatspreis.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-10"
   },
@@ -11842,7 +11846,7 @@
    },
    "score": 53,
    "score_reason": "Dieser Tarif bietet jungen Kunden ein sehr grosses Datenvolumen mit einem dauerhaften Preisvorteil.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "12e6cec63c5d7f46-1280.jpg",
    "image_w": 1200,
@@ -11886,7 +11890,7 @@
    },
    "score": 53,
    "score_reason": "Das Angebot stellt durch extrem hohes und quasi unbegrenztes Datenvolumen für junge Kunden einen enormen wirtschaftlichen Leistungsvorteil dar.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-10"
   },
@@ -11925,7 +11929,7 @@
    },
    "score": 47,
    "score_reason": "Unbegrenztes Datenvolumen ist zu einem festen Monatspreis ohne namentlichen Vergleichswert erhältlich.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -11963,7 +11967,7 @@
    },
    "score": 63,
    "score_reason": "Die Verdreifachung des Datenvolumens bietet einen spürbaren Leistungszuwachs zum gleichen Tarifpreis.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -12001,7 +12005,7 @@
    },
    "score": 65,
    "score_reason": "Top-Smartphones sind durch eine geringe Einmalzahlung in Kombination mit einem Tarif erhältlich.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -12039,7 +12043,7 @@
    },
    "score": 65,
    "score_reason": "Smartphones werden zusammen mit Tarifen über reduzierte Einmalzahlungen und Raten angeboten.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-13",
    "image": "676e1fe09bf5e377-1280.jpg",
@@ -12083,7 +12087,7 @@
    },
    "score": 65,
    "score_reason": "Junge Kunden erhalten dauerhaft mehr Datenvolumen zum gleichen monatlichen Preis.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "12e6cec63c5d7f46-1280.jpg",
    "image_w": 1200,
@@ -12126,7 +12130,7 @@
    },
    "score": 73,
    "score_reason": "Junge Kunden erhalten durchgehend unbegrenztes Datenvolumen statt einer gedrosselten Variante.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "image": "75fe7cfc85e1e164-1280.jpg",
    "image_w": 1280,
@@ -12210,7 +12214,7 @@
    },
    "score": 67,
    "score_reason": "Ein gezahlter Wechselbonus direkt bei Rufnummernmitnahme senkt die Wechseleinschränkung effektiv ab.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "df0bec96c20197bb-1280.jpg",
    "image_w": 698,
@@ -12346,7 +12350,7 @@
    },
    "score": 47,
    "score_reason": "Das jährliche Datenpolster bietet einen dauerhaften Zusatznutzen ohne direkten Barwert.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "alteIds": [
     "65d5b9ab0ca3c8d8"
@@ -12512,7 +12516,7 @@
    },
    "score": 50,
    "score_reason": "Die Halbierung des Einsteigerpreises senkt die Einstiegshürde spürbar, stellt jedoch keinen eigenständigen Wechselanreiz dar.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-09"
   },
@@ -12551,7 +12555,7 @@
    },
    "score": 63,
    "score_reason": "Das dauerhafte monatliche Zusatzvolumen über ein Jahr bietet einen sehr großen, spürbaren Mehrwert für den Kunden.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-09"
   },
@@ -12590,7 +12594,7 @@
    },
    "score": 37,
    "score_reason": "Es handelt sich um einen reinen Standardtarifpreis ohne Rabatte oder Vergleichswerte.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-09"
   },
@@ -12629,7 +12633,7 @@
    },
    "score": 37,
    "score_reason": "Das Angebot zeigt lediglich den regulären Tarifpreis ohne bezifferbaren Vorteil.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-09"
   },
@@ -12668,7 +12672,7 @@
    },
    "score": 37,
    "score_reason": "Hier wird der reguläre Tarif ohne Aktionsvorteil oder Rabatt aufgeführt.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-09"
   },
@@ -12707,7 +12711,7 @@
    },
    "score": 55,
    "score_reason": "Die deutliche Aufstockung des Datenvolumens bei gleichem Preis stellt eine spürbare Leistungsverbesserung dar.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -12745,7 +12749,7 @@
    },
    "score": 55,
    "score_reason": "Die erhebliche Erhöhung des Datenvolumens bietet einen starken wirtschaftlichen Mehrwert im Tarifsegment.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -12783,7 +12787,7 @@
    },
    "score": 63,
    "score_reason": "Die massive Aufstockung auf 100 GB stellt einen sehr großen Leistungsvorteil für den Kunden dar.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -13395,7 +13399,7 @@
    },
    "score": 40,
    "score_reason": "Das Angebot bietet einen dauerhaften monatlichen Preisnachlass auf den Tarif sowie zusätzliches Datenvolumen als Gratis-Zugabe.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "6134fe3953875e45-1280.jpg",
    "image_w": 1280,
@@ -13438,7 +13442,7 @@
    },
    "score": 40,
    "score_reason": "Hier wird eine Verdopplung des regulären Datenvolumens mit einem dauerhaft reduzierten Monatspreis kombiniert.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -13476,7 +13480,7 @@
    },
    "score": 40,
    "score_reason": "Das Angebot verdoppelt das Datenvolumen bei gleichzeitig spürbar gesenkter monatlicher Grundgebühr.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "94930aa247e42b94-1280.jpg",
    "image_w": 1280,
@@ -13519,7 +13523,7 @@
    },
    "score": 48,
    "score_reason": "Der Tarif kombiniert eine deutliche monatliche Ersparnis beim Grundpreis von zehn Euro mit mehr Datenvolumen.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "b248c928f4b1dd4c-1280.jpg",
    "image_w": 1280,
@@ -14830,7 +14834,7 @@
    },
    "mechanic": "gebuehrenerlass",
    "score_reason": "Ein einmaliger Erlass des Bereitstellungspreises stellt einen kleinen, direkten Gebührenvorteil dar.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "alteIds": [
     "a6aef6ee984e7696"
    ],
@@ -15255,7 +15259,7 @@
    },
    "score": 20,
    "score_reason": "Das Angebot beschreibt lediglich die allgemeine Leistung und Funktionsweise der Prepaid-Tarife ohne einen konkreten monetären oder leistungsorientierten Vorteil zu beziffern.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-10-26"
   },
@@ -15863,40 +15867,39 @@
    "id": "86d11159fae4295f",
    "brand": "Telekom Deutschland",
    "tier": 1,
-   "headline": "PlusKarten: 24 x 5 € monatlich sparen in der MeinMagenta App",
-   "description": "PlusKarten für Familie und Freunde kosten in den ersten 24 Monaten ab 9,95 € statt 14,95 € mtl., wenn sie über die App gebucht werden.",
+   "headline": "PlusKarten: 24 x 5 € sparen in der App",
+   "description": "PlusKarten für Familie und Freunde sind in den ersten 24 Monaten für 9,95 € mtl. statt 14,95 € mtl. erhältlich, wenn sie exklusiv über die MeinMagenta App gebucht werden.",
    "valid_until": "07.12.2026",
    "url": "https://www.telekom.de/shop/tarife/zusatzkarten",
    "image_url": null,
    "source_url": "https://www.telekom.de/unterwegs/aktionen",
    "first_seen": "2026-11-18",
-   "last_verified": "2026-11-23",
-   "status": "evtl. ausgelaufen",
-   "missed_checks": 1,
+   "last_verified": "2026-12-06",
+   "status": "aktiv",
+   "missed_checks": 0,
    "judged": {
     "lever": 1,
-    "depth": 2,
+    "depth": 1,
     "mechanic": "preisnachlass",
-    "evidence": "PlusKarten für Familie und Freunde kosten in den ersten 24 Monaten ab 9,95 € statt 14,95 € mtl.",
+    "evidence": "PlusKarten für Familie und Freunde sind in den ersten 24 Monaten für 9,95 € mtl. statt 14,95 € mtl. erhältlich",
     "evidence_ok": true,
-    "reason": "Das Angebot bietet durch einen monatlichen Preisnachlass von 5 Euro über 24 Monate einen spürbaren Gesamtvorteil von 120 Euro.",
-    "basis": "5c19321237b18eba",
+    "reason": "Das Angebot bietet eine monatliche Ersparnis von 5 Euro über zwei Jahre für Zusatzkarten in der App.",
+    "basis": "47bf3b53520211e1",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
    "mechanic": "preisnachlass",
    "score_axes": {
     "lever": 1,
-    "depth": 2,
+    "depth": 1,
     "reach": 3,
     "momentum": 3,
     "campaign": 3
    },
-   "score": 72,
-   "score_reason": "Das Angebot bietet durch einen monatlichen Preisnachlass von 5 Euro über 24 Monate einen spürbaren Gesamtvorteil von 120 Euro.",
-   "scored_at": "2026-12-05",
+   "score": 63,
+   "score_reason": "Das Angebot bietet eine monatliche Ersparnis von 5 Euro über zwei Jahre für Zusatzkarten in der App.",
+   "scored_at": "2026-12-06",
    "highlight": true,
-   "stale_since": "2026-11-24",
    "image": "ff81a41906933e0c-1280.jpg",
    "image_w": 660,
    "image_h": 520,
@@ -15907,43 +15910,43 @@
    "id": "79830c3eaa7f27b3",
    "brand": "Telekom Deutschland",
    "tier": 1,
-   "headline": "Magenta Black Days: MagentaMobil Young mit unbegrenztem Datenvolumen",
-   "description": "Junge Leute unter 28 Jahren erhalten im Tarif MagentaMobil L Young unlimitiertes Datenvolumen zu einem reduzierten monatlichen Grundpreis.",
+   "headline": "MagentaMobil L Young mit Unlimited Datenvolumen",
+   "description": "Für alle unter 28 Jahren gibt es den Tarif MagentaMobil L Young mit unbegrenztem Datenvolumen für 29,95 € mtl.",
    "valid_until": "07.12.2026",
    "url": "https://www.telekom.de/shop/tarife/smartphone-tarife-young",
    "image_url": null,
    "source_url": "https://www.telekom.de/unterwegs/aktionen",
    "first_seen": "2026-11-18",
-   "last_verified": "2026-11-24",
+   "last_verified": "2026-12-06",
    "status": "aktiv",
    "missed_checks": 0,
    "judged": {
     "lever": 1,
-    "depth": 3,
-    "mechanic": "preisnachlass",
-    "evidence": "unlimitiertes Datenvolumen zu einem reduzierten monatlichen Grundpreis",
+    "depth": 1,
+    "mechanic": "zielgruppe",
+    "evidence": "MagentaMobil L Young mit unbegrenztem Datenvolumen für 29,95 € mtl.",
     "evidence_ok": true,
-    "reason": "Die Kombination aus unbegrenztem Datenvolumen und Preisnachlass stellt für die Zielgruppe ein sehr attraktives Gesamtpaket dar.",
-    "basis": "3de4f3d4ac700147",
+    "reason": "Junge Leute erhalten einen unbegrenzten Datentarif zu einem festen monatlichen Aktionspreis.",
+    "basis": "ec2ab2b4aaf25229",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
-   "mechanic": "preisnachlass",
+   "mechanic": "zielgruppe",
    "score_axes": {
     "lever": 1,
-    "depth": 3,
+    "depth": 1,
     "reach": 3,
     "momentum": 3,
     "campaign": 3
    },
-   "score": 80,
-   "score_reason": "Die Kombination aus unbegrenztem Datenvolumen und Preisnachlass stellt für die Zielgruppe ein sehr attraktives Gesamtpaket dar.",
-   "scored_at": "2026-12-05",
+   "score": 63,
+   "score_reason": "Junge Leute erhalten einen unbegrenzten Datentarif zu einem festen monatlichen Aktionspreis.",
+   "scored_at": "2026-12-06",
    "highlight": true,
-   "image": "b1cdda9cc71fe273-1280.jpg",
-   "image_w": 926,
-   "image_h": 628,
-   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/751026450173797_kachel-magentamobil-l-young-l.webp",
+   "image": "3b1e0e41cb4cc31b-1280.jpg",
+   "image_w": 1280,
+   "image_h": 259,
+   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/643181961525562_young-katalog-teaser-wide-hero-xl@2x.webp",
    "image_kind": "angebot"
   },
   {
@@ -15958,8 +15961,8 @@
    "source_url": "https://www.telekom.de/unterwegs/aktionen",
    "first_seen": "2026-11-18",
    "last_verified": "2026-11-24",
-   "status": "aktiv",
-   "missed_checks": 0,
+   "status": "evtl. ausgelaufen",
+   "missed_checks": 1,
    "judged": {
     "lever": 3,
     "depth": 3,
@@ -15981,36 +15984,37 @@
    },
    "score": 100,
    "score_reason": "Das Angebot kombiniert eine massive Leistungssteigerung beim Datenvolumen mit einer direkten monetären Rückerstattung für Neukunden.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "image": "727cfae9a8802246-1280.jpg",
    "image_w": 926,
    "image_h": 628,
    "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/751026645025033_kachel-magentamobil-m-l.webp",
-   "image_kind": "angebot"
+   "image_kind": "angebot",
+   "stale_since": "2026-12-06"
   },
   {
    "id": "dc73b615cd87a6d1",
    "brand": "Telekom Deutschland",
    "tier": 1,
-   "headline": "MagentaMobil XS mit erhöhtem Datenvolumen & Cashback",
-   "description": "Der Tarif MagentaMobil XS bietet 60 GB statt 20 GB Datenvolumen und 240 € Cashback für 19,95 € mtl.",
+   "headline": "MagentaMobil XS mit erhöhtem Datenvolumen",
+   "description": "Der Tarif MagentaMobil XS bietet 60 GB statt 20 GB Datenvolumen für 19,95 € mtl. inklusive 240 € Cashback.",
    "valid_until": "07.12.2026",
    "url": "https://www.telekom.de/shop/tarife/smartphone-tarife?tariffId=MF_17779",
    "image_url": null,
    "source_url": "https://www.telekom.de/unterwegs/aktionen",
    "first_seen": "2026-11-18",
-   "last_verified": "2026-11-22",
-   "status": "ausgelaufen",
-   "missed_checks": 2,
+   "last_verified": "2026-12-06",
+   "status": "aktiv",
+   "missed_checks": 0,
    "judged": {
     "lever": 3,
     "depth": 3,
     "mechanic": "wechselpraemie",
-    "evidence": "Der Tarif MagentaMobil XS bietet 60 GB statt 20 GB Datenvolumen und 240 € Cashback für 19,95 € mtl.",
+    "evidence": "Der Tarif MagentaMobil XS bietet 60 GB statt 20 GB Datenvolumen für 19,95 € mtl. inklusive 240 € Cashback.",
     "evidence_ok": true,
-    "reason": "Hier wird eine massive Verdreifachung des Datenvolumens mit einem hohen direkten Cashback-Betrag kombiniert.",
-    "basis": "5cbe43cdbb56912f",
+    "reason": "Dieses Angebot verbindet erhöhtes Datenvolumen mit einem direkten Cashback von 240 Euro als Wechselanreiz.",
+    "basis": "0a94b4c61c41d4b6",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
@@ -16023,54 +16027,53 @@
     "campaign": 3
    },
    "score": 100,
-   "score_reason": "Hier wird eine massive Verdreifachung des Datenvolumens mit einem hohen direkten Cashback-Betrag kombiniert.",
-   "scored_at": "2026-11-23",
-   "highlight": false,
+   "score_reason": "Dieses Angebot verbindet erhöhtes Datenvolumen mit einem direkten Cashback von 240 Euro als Wechselanreiz.",
+   "scored_at": "2026-12-06",
+   "highlight": true,
    "image": "2d2a61fc8183466a-1280.jpg",
    "image_w": 926,
    "image_h": 628,
    "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/751730224734427_kachel-magentamobil-xs-l.webp",
    "image_kind": "angebot",
-   "stale_since": "2026-11-23",
    "ended_since": "2026-11-24"
   },
   {
    "id": "c339811f2e30c006",
    "brand": "Telekom Deutschland",
    "tier": 1,
-   "headline": "MagentaMobil Prepaid Jahrestarif mit erhöhtem Datenvolumen",
-   "description": "Der Prepaid-Jahrestarif bietet dauerhaft 30 GB statt bisher 20 GB monatliches Datenvolumen.",
-   "valid_until": "12.01.2027",
+   "headline": "MagentaMobil Prepaid Jahrestarif mit Bonus-Volumen",
+   "description": "Der Prepaid Jahrestarif bietet dauerhaft 30 GB statt 20 GB pro Monat (insgesamt 360 GB statt 240 GB) für einmalig 99,95 € ohne Vertragsbindung.",
+   "valid_until": "12.01.",
    "url": "https://www.telekom.de/shop/tarife/prepaid-jahrestarif",
    "image_url": null,
    "source_url": "https://www.telekom.de/unterwegs/aktionen",
    "first_seen": "2026-11-18",
-   "last_verified": "2026-11-24",
+   "last_verified": "2026-12-06",
    "status": "aktiv",
    "missed_checks": 0,
    "judged": {
-    "lever": 1,
+    "lever": 0,
     "depth": 2,
     "mechanic": "datenbonus",
-    "evidence": "dauerhaft 30 GB statt bisher 20 GB",
+    "evidence": "Der Prepaid Jahrestarif bietet dauerhaft 30 GB statt 20 GB pro Monat (insgesamt 360 GB statt 240 GB) für einmalig 99,95 € ohne Vertragsbindung.",
     "evidence_ok": true,
-    "reason": "Die dauerhafte Erhöhung des Datenvolumens um 50 Prozent bietet Bestandskunden und Neukunden einen substanziellen Mehrwert.",
-    "basis": "d1982bcc92043bf8",
+    "reason": "Der Jahrestarif liefert dauerhaft mehr Datenvolumen bei flexibler Prepaid-Nutzung ohne feste Vertragslaufzeit.",
+    "basis": "f697f8367ad25703",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
    "mechanic": "datenbonus",
    "score_axes": {
-    "lever": 1,
+    "lever": 0,
     "depth": 2,
     "reach": 3,
     "momentum": 3,
-    "campaign": 2
+    "campaign": 1
    },
-   "score": 68,
-   "score_reason": "Die dauerhafte Erhöhung des Datenvolumens um 50 Prozent bietet Bestandskunden und Neukunden einen substanziellen Mehrwert.",
-   "scored_at": "2026-12-05",
-   "highlight": true,
+   "score": 55,
+   "score_reason": "Der Jahrestarif liefert dauerhaft mehr Datenvolumen bei flexibler Prepaid-Nutzung ohne feste Vertragslaufzeit.",
+   "scored_at": "2026-12-06",
+   "highlight": false,
    "image": "1dfccb25a1cae93a-1280.jpg",
    "image_w": 926,
    "image_h": 628,
@@ -16092,28 +16095,28 @@
    "status": "aktiv",
    "missed_checks": 0,
    "judged": {
-    "lever": 1,
-    "depth": 1,
+    "lever": 3,
+    "depth": 3,
     "mechanic": "wechselpraemie",
-    "evidence": "",
-    "evidence_ok": false,
-    "reason": "Direktes Cashback und massiv erhöhtes Datenvolumen über mehrere Tarifstufen hinweg erzeugen einen sehr starken Kaufanreiz.",
-    "basis": "567f7cdee8895424",
+    "evidence": "zusätzlich 240 € Cashback im Tarif",
+    "evidence_ok": true,
+    "reason": "Mit deutlichem Datenwachstum und einer hohen Barprämie spricht dieses Paket gezielt Neukunden an.",
+    "basis": "879b9dd64a8001be",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
    "mechanic": "wechselpraemie",
    "score_axes": {
-    "lever": 1,
-    "depth": 1,
+    "lever": 3,
+    "depth": 3,
     "reach": 3,
     "momentum": 3,
     "campaign": 1
    },
-   "score": 57,
-   "score_reason": "Direktes Cashback und massiv erhöhtes Datenvolumen über mehrere Tarifstufen hinweg erzeugen einen sehr starken Kaufanreiz.",
-   "scored_at": "2026-12-05",
-   "highlight": false
+   "score": 93,
+   "score_reason": "Mit deutlichem Datenwachstum und einer hohen Barprämie spricht dieses Paket gezielt Neukunden an.",
+   "scored_at": "2026-12-06",
+   "highlight": true
   },
   {
    "id": "592ace520190e943",
@@ -16127,8 +16130,8 @@
    "source_url": "https://www.telekom.de/unterwegs/aktionen",
    "first_seen": "2026-11-18",
    "last_verified": "2026-11-24",
-   "status": "aktiv",
-   "missed_checks": 0,
+   "status": "evtl. ausgelaufen",
+   "missed_checks": 1,
    "judged": {
     "lever": 1,
     "depth": 2,
@@ -16150,8 +16153,9 @@
    },
    "score": 62,
    "score_reason": "Dieser Rabatt ist eine gezielte Verkaufsförderung für Zusatzkarten über den digitalen Kanal.",
-   "scored_at": "2026-12-05",
-   "highlight": false
+   "scored_at": "2026-12-06",
+   "highlight": false,
+   "stale_since": "2026-12-06"
   },
   {
    "id": "e643e680054f307a",
@@ -16233,7 +16237,7 @@
    },
    "score": 83,
    "score_reason": "Junge Leute erhalten einen stark rabattierten Tarif mit unbegrenztem Datenvolumen und zusätzlicher Hardware-Ermäßigung.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true
   },
   {
@@ -16271,7 +16275,7 @@
    },
    "score": 83,
    "score_reason": "Das Top-Angebot für junge Zielgruppen lockt mit unbegrenztem Datenvolumen und einem hohen Geräterabatt von 300 Euro.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true
   },
   {
@@ -16309,7 +16313,7 @@
    },
    "score": 72,
    "score_reason": "Mehr Datenvolumen plus ein spürbarer Geräterabatt bieten ein attraktives Gesamtpaket für junge Kunden.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "stale_since": "2026-11-19"
   },
@@ -16393,12 +16397,12 @@
    },
    "score": 73,
    "score_reason": "Junge Kunden unter 28 Jahren profitieren dauerhaft von verdoppeltem Datenvolumen und hohen Geräterabatten.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
-   "image": "3b1e0e41cb4cc31b-1280.jpg",
-   "image_w": 1280,
-   "image_h": 259,
-   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/643181961525562_young-katalog-teaser-wide-hero-xl@2x.webp",
+   "image": "b1cdda9cc71fe273-1280.jpg",
+   "image_w": 926,
+   "image_h": 628,
+   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/751026450173797_kachel-magentamobil-l-young-l.webp",
    "image_kind": "angebot"
   },
   {
@@ -16406,44 +16410,43 @@
    "brand": "Telekom Deutschland",
    "tier": 1,
    "headline": "Magenta Black Days Aktionsangebote",
-   "description": "Im Rahmen der Magenta Black Days vom 18.11. bis zum 07.12. bietet die Telekom verschiedene Tarife und Smartphone-Deals an, darunter MagentaMobil M mit Unlimited Datenvolumen und Samsung Galaxy S26 Ultra für 59,95 € mtl.",
-   "valid_until": "07.12.2026",
+   "description": "Im Rahmen der Magenta Black Days gibt es verschiedene Top-Deals wie das Samsung Galaxy S26 Ultra im Tarif MagentaMobil M für 59,95 € mtl. sowie das Apple iPhone 18 Pro für unter 28-Jährige im Tarif MagentaMobil L Young für 49,95 € mtl.",
+   "valid_until": "07.12.",
    "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s26-ultra/cobalt-violet-256-gb?categoryId=smartphones&tariffId=MF_17791&paymentPlan=&installmentValue=59.95&instalmentId=37&tariffCategoryId=smartphone-tarife&forwardTradeInApplied=true",
    "image_url": null,
    "source_url": "https://www.telekom.de/unterwegs/aktionen",
    "first_seen": "2026-11-20",
-   "last_verified": "2026-11-20",
-   "status": "ausgelaufen",
-   "missed_checks": 2,
+   "last_verified": "2026-12-06",
+   "status": "aktiv",
+   "missed_checks": 0,
    "judged": {
     "lever": 2,
-    "depth": 3,
+    "depth": 1,
     "mechanic": "geraetesubvention",
-    "evidence": "Samsung Galaxy S26 Ultra für 59,95 € mtl.",
+    "evidence": "Top-Deals wie das Samsung Galaxy S26 Ultra im Tarif MagentaMobil M für 59,95 € mtl. sowie das Apple iPhone 18 Pro für unter 28-Jährige im Tarif MagentaMobil L Young für 49,95 € mtl.",
     "evidence_ok": true,
-    "reason": "Hier wird ein aktuelles Top-Smartphone mit einem Unlimited-Tarif zu einem gebündelten Monatspreis angeboten.",
-    "basis": "5ebd0a2a3c746064",
+    "reason": "Hochwertige Smartphones werden zusammen mit Tarifen zu bestimmten Monatspreisen vermarktet.",
+    "basis": "54bfcf6804a26adf",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
    "mechanic": "geraetesubvention",
    "score_axes": {
     "lever": 2,
-    "depth": 3,
+    "depth": 1,
     "reach": 3,
     "momentum": 3,
-    "campaign": 2
+    "campaign": 1
    },
-   "score": 87,
-   "score_reason": "Hier wird ein aktuelles Top-Smartphone mit einem Unlimited-Tarif zu einem gebündelten Monatspreis angeboten.",
-   "scored_at": "2026-11-21",
+   "score": 67,
+   "score_reason": "Hochwertige Smartphones werden zusammen mit Tarifen zu bestimmten Monatspreisen vermarktet.",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "a6a3d2d83467c82d-1280.jpg",
    "image_w": 1280,
    "image_h": 652,
    "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/117682758607052_night-deals-hintergrund-l.webp",
    "image_kind": "angebot",
-   "stale_since": "2026-11-21",
    "ended_since": "2026-11-22"
   },
   {
@@ -16633,8 +16636,8 @@
    "source_url": "https://www.telekom.de/unterwegs/aktionen",
    "first_seen": "2026-11-23",
    "last_verified": "2026-11-23",
-   "status": "evtl. ausgelaufen",
-   "missed_checks": 1,
+   "status": "ausgelaufen",
+   "missed_checks": 2,
    "judged": {
     "lever": 3,
     "depth": 3,
@@ -16657,13 +16660,14 @@
    "score": 90,
    "score_reason": "Durch die massive Aufstockung des Datenvolumens und die direkte Auszahlung von 240 Euro entsteht ein sehr großer wirtschaftlicher Vorteil.",
    "scored_at": "2026-12-05",
-   "highlight": true,
+   "highlight": false,
    "stale_since": "2026-11-24",
    "image": "2d2a61fc8183466a-1280.jpg",
    "image_w": 926,
    "image_h": 628,
    "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/751730224734427_kachel-magentamobil-xs-l.webp",
-   "image_kind": "angebot"
+   "image_kind": "angebot",
+   "ended_since": "2026-12-06"
   },
   {
    "id": "480179a76be0d3eb",
@@ -16677,8 +16681,8 @@
    "source_url": "https://www.telekom.de/unterwegs/aktionen",
    "first_seen": "2026-11-23",
    "last_verified": "2026-11-23",
-   "status": "evtl. ausgelaufen",
-   "missed_checks": 1,
+   "status": "ausgelaufen",
+   "missed_checks": 2,
    "judged": {
     "lever": 0,
     "depth": 2,
@@ -16707,7 +16711,8 @@
    "image_h": 520,
    "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/757788385858997_kachel-cashback-l.webp",
    "image_kind": "angebot",
-   "stale_since": "2026-11-24"
+   "stale_since": "2026-11-24",
+   "ended_since": "2026-12-06"
   },
   {
    "id": "e9c32f1fa1d79a2f",
@@ -16721,8 +16726,8 @@
    "source_url": "https://www.telekom.de/unterwegs/aktionen",
    "first_seen": "2026-11-24",
    "last_verified": "2026-11-24",
-   "status": "aktiv",
-   "missed_checks": 0,
+   "status": "evtl. ausgelaufen",
+   "missed_checks": 1,
    "judged": {
     "lever": 1,
     "depth": 1,
@@ -16744,13 +16749,14 @@
    },
    "score": 63,
    "score_reason": "Durch die Koppelung von Hardware an einen Mobilfunktarif mittels Ratenzahlungsmodell wird die Hürde für einen hochwertigen Geräte-Neukauf gesenkt.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "7fa0b00657602f57-1280.jpg",
    "image_w": 925,
    "image_h": 729,
    "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/751026848048084_kachel-pluskarte-l.webp",
-   "image_kind": "angebot"
+   "image_kind": "angebot",
+   "stale_since": "2026-12-06"
   },
   {
    "id": "a7b32ecf6d6f07c9",
@@ -16764,8 +16770,8 @@
    "source_url": "https://www.telekom.de/unterwegs/aktionen",
    "first_seen": "2026-11-24",
    "last_verified": "2026-11-24",
-   "status": "aktiv",
-   "missed_checks": 0,
+   "status": "evtl. ausgelaufen",
+   "missed_checks": 1,
    "judged": {
     "lever": 1,
     "depth": 2,
@@ -16787,13 +16793,57 @@
    },
    "score": 62,
    "score_reason": "Der Erlass der Grundgebühr für fast ein halbes Jahr senkt die Einstiegshürde für spezielle Nischenprodukte wie Kinderuhren erheblich.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "47b4a2cc739a4545-1280.jpg",
    "image_w": 1006,
    "image_h": 520,
    "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/121134675439825_kachel-xplora-x6-play-l-ohne-band.webp",
-   "image_kind": "angebot"
+   "image_kind": "angebot",
+   "stale_since": "2026-12-06"
+  },
+  {
+   "id": "843343e2643c3f23",
+   "brand": "Telekom Deutschland",
+   "tier": 1,
+   "headline": "MagentaMobil M mit unbegrenztem Datenvolumen und Cashback",
+   "description": "Der Tarif MagentaMobil M bietet unbegrenztes Datenvolumen statt 50 GB für 39,95 € mtl. inklusive 240 € Cashback.",
+   "valid_until": null,
+   "url": "https://www.telekom.de/shop/tarife/smartphone-tarife?tariffId=MF_17791",
+   "image_url": null,
+   "source_url": "https://www.telekom.de/unterwegs/aktionen",
+   "first_seen": "2026-12-06",
+   "last_verified": "2026-12-06",
+   "status": "aktiv",
+   "missed_checks": 0,
+   "judged": {
+    "lever": 3,
+    "depth": 3,
+    "mechanic": "wechselpraemie",
+    "evidence": "Der Tarif MagentaMobil M bietet unbegrenztes Datenvolumen statt 50 GB für 39,95 € mtl. inklusive 240 € Cashback.",
+    "evidence_ok": true,
+    "reason": "Das Angebot kombiniert unbegrenztes Datenvolumen mit einem stattlichen Cashback-Betrag als Wechselanreiz.",
+    "basis": "a1a645ce7f6b4867",
+    "model": "google:gemini-3.5-flash-lite",
+    "rubric_version": 2
+   },
+   "mechanic": "wechselpraemie",
+   "score_axes": {
+    "lever": 3,
+    "depth": 3,
+    "reach": 3,
+    "momentum": 3,
+    "campaign": 0
+   },
+   "score": 90,
+   "score_reason": "Das Angebot kombiniert unbegrenztes Datenvolumen mit einem stattlichen Cashback-Betrag als Wechselanreiz.",
+   "scored_at": "2026-12-06",
+   "highlight": true,
+   "image": "44d58c58d1ffc550-1280.jpg",
+   "image_w": 1280,
+   "image_h": 569,
+   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/757909614565821_buehne-black-days-mit-verlauf-l.webp",
+   "image_kind": "motiv"
   },
   {
    "id": "3a8f3ecc5bf36071",
@@ -17176,7 +17226,7 @@
    },
    "score": 73,
    "score_reason": "Das Angebot bietet eine erhebliche Ersparnis von fast 1.000 Euro über die Laufzeit für junge Kunden.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "ended_since": "2026-07-31",
    "source_url": "https://www.vodafone.de/handy/angebote.html",
@@ -17373,7 +17423,7 @@
    },
    "mechanic": "wechselpraemie",
    "score_reason": "Dieses Angebot kombiniert einen hohen monatlichen Tarifnachlass mit einer Gerätesubvention und einem Tauschbonus für das Altgerät.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "ended_since": "2026-10-16",
    "image": "449b80d035047094-1280.jpg",
    "image_w": 580,
@@ -17421,7 +17471,7 @@
    },
    "mechanic": "gebuehrenerlass",
    "score_reason": "Durch den Wegfall des Anschlusspreises sparen Kunden einen geringen Einmalbetrag bei Vertragsbeginn.",
-   "scored_at": "2026-12-05"
+   "scored_at": "2026-12-06"
   },
   {
    "id": "8e07b5a83f56491f",
@@ -17651,7 +17701,7 @@
    },
    "mechanic": "sonstiges",
    "score_reason": "Das Angebot richtet sich ausschließlich an Bestandskunden zur Erweiterung des bestehenden Vertragsverhältnisses.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "ended_since": "2026-11-03"
   },
   {
@@ -17694,7 +17744,7 @@
    },
    "mechanic": "zielgruppe",
    "score_reason": "Die Zielgruppenadressierung mittels Vorzugskonditionen für junge Erwachsene ist ein etabliertes Instrument zur Kundenbindung.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "image": "614a27b28e7bc143-1280.jpg",
    "image_w": 992,
    "image_h": 952,
@@ -17834,7 +17884,7 @@
    },
    "mechanic": "preisnachlass",
    "score_reason": "Der zehnprozentige Preisnachlass für Selbständige stellt einen kalkulierbaren, aber eher geringen finanziellen Vorteil dar.",
-   "scored_at": "2026-12-05"
+   "scored_at": "2026-12-06"
   },
   {
    "id": "ff07d13915a8980b",
@@ -17871,7 +17921,7 @@
    },
    "score": 53,
    "score_reason": "Der Online-Rabatt senkt den monatlichen Grundpreis dieser Zusatzkarte um ein Fünftel.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "63884d946d42186e-1280.jpg",
    "image_w": 767,
@@ -17916,7 +17966,7 @@
    },
    "score": 70,
    "score_reason": "Durch den monatlichen Rabatt ergibt sich über die Laufzeit von zwei Jahren ein spürbarer Gesamtvorteil von 360 Euro.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "image": "63884d946d42186e-1280.jpg",
    "image_w": 767,
@@ -18005,7 +18055,7 @@
    },
    "score": 73,
    "score_reason": "Das Angebot bietet einen sehr großen wirtschaftlichen Vorteil durch hohen Tarifrabatt und wertvolle gratis Zugaben.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "ended_since": "2026-10-27"
   },
@@ -18044,7 +18094,7 @@
    },
    "score": 70,
    "score_reason": "Bestandskunden im Festnetzbereich erhalten einen sehr starken Rabatt von 50 Prozent auf Mobilfunktarife.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "image": "3287fddedf2f2a1c-1280.jpg",
    "image_w": 580,
@@ -18128,7 +18178,7 @@
    },
    "score": 73,
    "score_reason": "Die Zusatzkarte bietet ein unbegrenztes Datenvolumen mit einem substanziellen monatlichen Rabatt über die gesamte Laufzeit.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "ended_since": "2026-10-27",
    "image": "63884d946d42186e-1280.jpg",
@@ -18172,7 +18222,7 @@
    },
    "score": 53,
    "score_reason": "Die Aufstockung des Datenvolumens bietet einen Leistungsmehrwert, der jedoch unter der Schwelle eines sehr großen wirtschaftlichen Vorteils bleibt.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "614a27b28e7bc143-1280.jpg",
    "image_w": 992,
@@ -18215,7 +18265,7 @@
    },
    "score": 70,
    "score_reason": "Der hohe prozentuale Nachlass über die gesamte Mindestvertragslaufzeit führt zu einer deutlichen monatlichen Ersparnis.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "stale_since": "2026-11-10"
   },
@@ -18254,7 +18304,7 @@
    },
    "score": 77,
    "score_reason": "Die Rufnummernmitnahme wird mit einem zeitlich begrenzten monatlichen Rabatt belohnt.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "image": "75a724dd979a0d7d-1280.jpg",
    "image_w": 767,
@@ -18298,7 +18348,7 @@
    },
    "score": 72,
    "score_reason": "Die Kombination aus Tarif und Smartphone bringt eine feste Gesamtersparnis von über 100 Euro.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "stale_since": "2026-11-10"
   },
@@ -18405,10 +18455,10 @@
     "lever": 3,
     "depth": 1,
     "mechanic": "wechselpraemie",
-    "evidence": "Bei Online-Bestellung und erfolgreicher Rufnummernmitnahme in einen CallYa-Prepaid-Tarif erhalten Kunden 10 € Startguthaben geschenkt.",
+    "evidence": "Bei Online-Bestellung eines CallYa-Tarifs und gleichzeitiger Rufnummern-Mitnahme erhalten Kunden 10 Euro Startguthaben geschenkt.",
     "evidence_ok": true,
-    "reason": "Wechsler erhalten für die Mitnahme ihrer Rufnummer ein kleines zusätzliches Startguthaben.",
-    "basis": "49f3cd5b91d8ff7f",
+    "reason": "Das Angebot zahlt den Wechsel direkt durch ein zusätzliches Startguthaben bei der Rufnummernmitnahme aus.",
+    "basis": "fc7f673ca1fd6818",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
@@ -18421,8 +18471,8 @@
     "campaign": 0
    },
    "score": 73,
-   "score_reason": "Wechsler erhalten für die Mitnahme ihrer Rufnummer ein kleines zusätzliches Startguthaben.",
-   "scored_at": "2026-12-05",
+   "score_reason": "Das Angebot zahlt den Wechsel direkt durch ein zusätzliches Startguthaben bei der Rufnummernmitnahme aus.",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "image": "9d87f03fcb59f245-1280.jpg",
    "image_w": 1280,
@@ -18670,7 +18720,7 @@
    },
    "score": 80,
    "score_reason": "Die Kombination aus Gerätesparvorteil und dauerhaftem Tarifrabatt stellt ein starkes Gesamtpaket dar.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "stale_since": "2026-11-10"
   },
@@ -18749,7 +18799,7 @@
    },
    "score": 63,
    "score_reason": "Top-Smartphones sind mit einer sehr geringen Einstiegszuzahlung von nur einem Euro verfügbar.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "stale_since": "2026-11-10"
   },
@@ -18788,7 +18838,7 @@
    },
    "score": 85,
    "score_reason": "Die Rufnummernmitnahme wird durch einen einjährigen monatlichen Rabatt direkt als Wechselanreiz belohnt.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "ended_since": "2026-11-03",
    "image": "2c3c5ecfa14b7af5-1280.jpg",
@@ -18832,7 +18882,7 @@
    },
    "score": 53,
    "score_reason": "Vodafone-Festnetzkunden erhalten einen dauerhaften monatlichen Kombi-Rabatt auf ihren Mobilfunkvertrag.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-10"
   },
@@ -18931,27 +18981,27 @@
    "status": "aktiv",
    "missed_checks": 0,
    "judged": {
-    "lever": 0,
+    "lever": 1,
     "depth": 1,
     "mechanic": "datenbonus",
-    "evidence": "CallYa-Kunden können sich alle 4 Wochen 100 MB zusätzliches Highspeed-Datenvolumen kostenlos über die MeinVodafone-App aktivieren.",
+    "evidence": "CallYa-Kunden können sich alle 4 Wochen über die MeinVodafone-App kostenlos 100 MB zusätzliches Datenvolumen sichern.",
     "evidence_ok": true,
-    "reason": "Bestandskunden erhalten regelmässig ein sehr geringes zusätzliches Datenvolumen ohne Zuzahlung.",
-    "basis": "1d8698135eb8189f",
+    "reason": "Das Angebot bietet dauerhaft kostenloses zusätzliches Datenvolumen über die App, wodurch ein kleiner, aber wiederkehrender Mehrwert entsteht.",
+    "basis": "2f4fbc2e7e43fee5",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
    "mechanic": "datenbonus",
    "score_axes": {
-    "lever": 0,
+    "lever": 1,
     "depth": 1,
     "reach": 3,
     "momentum": 3,
     "campaign": 0
    },
-   "score": 43,
-   "score_reason": "Bestandskunden erhalten regelmässig ein sehr geringes zusätzliches Datenvolumen ohne Zuzahlung.",
-   "scored_at": "2026-12-05",
+   "score": 53,
+   "score_reason": "Das Angebot bietet dauerhaft kostenloses zusätzliches Datenvolumen über die App, wodurch ein kleiner, aber wiederkehrender Mehrwert entsteht.",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -18989,7 +19039,7 @@
    },
    "score": 53,
    "score_reason": "Online-Besteller erhalten die FamilyCard M mit einem prozentualen Nachlass auf den monatlichen Tarif.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-10"
   },
@@ -19028,7 +19078,7 @@
    },
    "score": 93,
    "score_reason": "Dieses Angebot erzeugt durch massive Tarifrabatte, Geräterabatte und eine hohe Altgeräte-Gutschrift einen sehr grossen wirtschaftlichen Gesamtvorteil.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true
   },
   {
@@ -19066,7 +19116,7 @@
    },
    "score": 93,
    "score_reason": "Das Paket aus Tarifrabatt, Geräterabatt und Tauschbonus bietet Neukunden einen starken finanziellen Anreiz.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "image": "531469a631cb30cb-1280.jpg",
    "image_w": 992,
@@ -19109,7 +19159,7 @@
    },
    "score": 65,
    "score_reason": "Neukunden profitieren über zwei Jahre hinweg von dauerhaften monatlichen Preisnachlässen auf die Tarife.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -19147,7 +19197,7 @@
    },
    "score": 65,
    "score_reason": "Neukunden erhalten in kleineren Tarifen ein deutlich aufgestocktes Datenvolumen für die Vertragslaufzeit.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -19185,7 +19235,7 @@
    },
    "score": 63,
    "score_reason": "Die Kombination aus Tarif und Smartphone-Kauf bringt ein kleines zusätzliches Datenvolumen.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-24"
   },
@@ -19224,7 +19274,7 @@
    },
    "score": 73,
    "score_reason": "Das Top-Angebot im unbegrenzten Tarif liefert eine sehr hohe absolute Ersparnis über die Laufzeit.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "image": "83b67da4372fc8cc-1280.jpg",
    "image_w": 580,
@@ -19267,7 +19317,7 @@
    },
    "score": 52,
    "score_reason": "Bestehende Kunden mit Festnetzanschluss erhalten einen dauerhaften monatlichen Rabatt auf ihre Mobilfunkrechnung.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -19305,7 +19355,7 @@
    },
    "score": 70,
    "score_reason": "Das Prepaid-Jahrespaket verdoppelt das enthaltene Datenvolumen und bietet damit einen enormen Mehrwert.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "image": "9d87f03fcb59f245-1280.jpg",
    "image_w": 1280,
@@ -19329,27 +19379,27 @@
    "status": "aktiv",
    "missed_checks": 0,
    "judged": {
-    "lever": 0,
+    "lever": 1,
     "depth": 1,
     "mechanic": "datenbonus",
-    "evidence": "Internet- oder Festnetzkunden von Vodafone erhalten in Tarifen mit aktivem Basispreis alle 4 Wochen automatisch 1 GB zusätzliches Datenvolumen.",
+    "evidence": "Bestandskunden mit einem Internet- oder Festnetz-Vertrag bei Vodafone erhalten alle 4 Wochen 1 GB zusätzliches Datenvolumen in ihrem aktiven CallYa-Tarif.",
     "evidence_ok": true,
-    "reason": "Festnetzkunden erhalten als Treuebonus regelmässig ein kleines zusätzliches Datenvolumen gutgeschrieben.",
-    "basis": "4b1de7f5a568f1ec",
+    "reason": "Das Angebot belohnt bestehende Festnetzkunden mit einem spürbaren monatlichen Datenbonus im Mobilfunk.",
+    "basis": "5df80f15b7994d54",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
    "mechanic": "datenbonus",
    "score_axes": {
-    "lever": 0,
+    "lever": 1,
     "depth": 1,
     "reach": 3,
     "momentum": 3,
     "campaign": 0
    },
-   "score": 43,
-   "score_reason": "Festnetzkunden erhalten als Treuebonus regelmässig ein kleines zusätzliches Datenvolumen gutgeschrieben.",
-   "scored_at": "2026-12-05",
+   "score": 53,
+   "score_reason": "Das Angebot belohnt bestehende Festnetzkunden mit einem spürbaren monatlichen Datenbonus im Mobilfunk.",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -19387,7 +19437,7 @@
    },
    "score": 43,
    "score_reason": "Die Partnerkarte bietet eine günstige Grundversorgung zu einem niedrigen monatlichen Festpreis.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -19425,7 +19475,7 @@
    },
    "score": 93,
    "score_reason": "Die Kombination aus stark reduziertem Tarif, verbilligtem Top-Smartphone und hoher Altgeräteprämie bietet einen massiven Gesamtvorteil.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true
   },
   {
@@ -19463,7 +19513,7 @@
    },
    "score": 75,
    "score_reason": "Durch die Kopplung mit der Zusatzkarte sind verschiedene Android-Geräte zu vergünstigten Konditionen erhältlich.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true
   },
   {
@@ -19501,7 +19551,7 @@
    },
    "score": 63,
    "score_reason": "Die flexible Ratenzahlung mit geringer Anzahlung senkt die Einstiegshürde für den Erwerb hochwertiger Hardware.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -20067,7 +20117,7 @@
    },
    "mechanic": "datenbonus",
    "score_reason": "Das Jahrespaket bietet durch die deutliche Aufstockung des Datenvolumens einen spürbaren Mehrwert für ein ganzes Jahr.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "image": "c834bd5aabf56798-1280.jpg",
    "image_w": 1280,
    "image_h": 771,
@@ -20355,7 +20405,7 @@
    },
    "mechanic": "geraetesubvention",
    "score_reason": "Die Anrechnung eines zukünftigen Rückgabewerts reduziert die monatliche Belastung des Kunden spürbar um ein Fünftel.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "ended_since": "2026-11-10"
   },
   {
@@ -21008,7 +21058,7 @@
    },
    "score": 57,
    "score_reason": "Das erhöhte Startguthaben und der reduzierte Paketpreis senken die Einstiegshürden für Neukunden spürbar.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "1e4f32b6f63e4a21-1280.jpg",
    "image_w": 1113,
@@ -21182,7 +21232,7 @@
    },
    "score": 50,
    "score_reason": "Der reduzierte Einstiegspreis und das doppelte Startguthaben erleichtern Neukunden den Wechsel zum Tarif.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -21265,7 +21315,7 @@
    },
    "score": 77,
    "score_reason": "Dieses Angebot kombiniert eine spürbare Gerätesubvention mit einer Verdopplung des Datenvolumens über die gesamte Laufzeit.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "image": "9a1c462f86a1df3c-1280.jpg",
    "image_w": 1011,
@@ -21348,7 +21398,7 @@
    },
    "score": 67,
    "score_reason": "Die Verdopplung des Datenvolumens zum gleichen Monatspreis stellt einen sehr großen wirtschaftlichen Leistungsvorteil dar.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -21386,7 +21436,7 @@
    },
    "score": 73,
    "score_reason": "Die Kombination aus einem Top-Smartphone und verdoppeltem Datenvolumen macht das Paket für wechselwillige Kunden attraktiv.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "image": "d8ef71abeeb58d8e-1280.jpg",
    "image_w": 939,
@@ -21429,7 +21479,7 @@
    },
    "score": 47,
    "score_reason": "Der Prepaid-Tarif lockt mit zusätzlichem Startguthaben und einem stark reduzierten Startpaketpreis.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-20"
   },
@@ -21468,7 +21518,7 @@
    },
    "score": 47,
    "score_reason": "Junge Kunden profitieren dauerhaft von einer spürbaren monatlichen Ersparnis auf ihren Mobilfunktarif.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -21506,7 +21556,7 @@
    },
    "score": 35,
    "score_reason": "Das vergünstigte Starterpaket mit doppeltem Startguthaben reduziert die Einstiegskosten für Neukunden.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-20"
   },
@@ -21545,7 +21595,7 @@
    },
    "score": 58,
    "score_reason": "Die kostenlose und unverbindliche Testphase baut jegliche Wechselangst potenzieller Neukunden ab.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -21583,7 +21633,7 @@
    },
    "score": 55,
    "score_reason": "Der dauerhafte monatliche Preisnachlass auf die Partnerkarte sorgt für eine erhebliche Ersparnis im Gesamthaushalt.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -21666,7 +21716,7 @@
    },
    "score": 73,
    "score_reason": "Die signifikante Ersparnis bei der Hardware bindet den Kunden durch einen hohen direkten Preisvorteil an den Tarif.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": true,
    "image": "5ab585e0825f3440-1280.jpg",
    "image_w": 800,
@@ -22621,7 +22671,7 @@
    },
    "score": 55,
    "score_reason": "Dieses Angebot bietet sehr viel Datenvolumen zu einem aggressiven Aktionspreis im Monat.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -22659,7 +22709,7 @@
    },
    "score": 55,
    "score_reason": "Das Angebot punktet durch hohe Flexibilität bei vollständiger monatlicher Kündbarkeit und grossem Datenvolumen.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-12-05"
   },
@@ -22698,7 +22748,7 @@
    },
    "score": 55,
    "score_reason": "Hier wird extrem viel Datenvolumen zu sehr niedrigen monatlichen Tarifen angeboten.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -22736,7 +22786,7 @@
    },
    "score": 47,
    "score_reason": "Das Angebot bietet ein massives Datenvolumen von 200 GB zu einem äusserst günstigen Monatspreis.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-12-05"
   },
@@ -22775,7 +22825,7 @@
    },
    "score": 47,
    "score_reason": "Mit 400 GB Datenvolumen zu einem niedrigen Festpreis richtet sich das Angebot an Heavy User.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-12-05"
   },
@@ -22814,7 +22864,7 @@
    },
    "score": 55,
    "score_reason": "Kombiniert eine sehr grosse Datenmenge mit der vollen Flexibilität einer monatlichen Kündbarkeit.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-12-05"
   },
@@ -22853,7 +22903,7 @@
    },
    "score": 55,
    "score_reason": "Ermöglicht die Nutzung von enormem Datenvolumen ohne langfristige Vertragbindung.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-12-05"
   },
@@ -22892,7 +22942,7 @@
    },
    "score": 55,
    "score_reason": "Die monatliche Kündbarkeit in Verbindung mit sehr hohem Datenvolumen spricht preissensible Flexibilitätskäufer an.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -22909,13 +22959,29 @@
    "last_verified": "2026-12-05",
    "status": "aktiv",
    "missed_checks": 0,
-   "score": null,
+   "score": 47,
    "score_axes": {
+    "lever": 1,
+    "depth": 1,
     "reach": 2,
-    "momentum": 0,
+    "momentum": 3,
     "campaign": 0
    },
-   "highlight": false
+   "highlight": false,
+   "judged": {
+    "lever": 1,
+    "depth": 1,
+    "mechanic": "preisnachlass",
+    "evidence": "monatlich 9,99 € bei 24 Monaten Laufzeit",
+    "evidence_ok": true,
+    "reason": "Das Angebot bietet eine günstige Allnet-Flat mit sehr hohem Datenvolumen und Streaming-Zugabe zum Dauerniedrigpreis.",
+    "basis": "bfb8e166b67c0b86",
+    "model": "google:gemini-3.5-flash-lite",
+    "rubric_version": 2
+   },
+   "mechanic": "preisnachlass",
+   "score_reason": "Das Angebot bietet eine günstige Allnet-Flat mit sehr hohem Datenvolumen und Streaming-Zugabe zum Dauerniedrigpreis.",
+   "scored_at": "2026-12-06"
   },
   {
    "id": "41f0a4ef5648133a",
@@ -22931,13 +22997,29 @@
    "last_verified": "2026-12-05",
    "status": "aktiv",
    "missed_checks": 0,
-   "score": null,
+   "score": 47,
    "score_axes": {
+    "lever": 1,
+    "depth": 1,
     "reach": 2,
-    "momentum": 0,
+    "momentum": 3,
     "campaign": 0
    },
-   "highlight": false
+   "highlight": false,
+   "judged": {
+    "lever": 1,
+    "depth": 1,
+    "mechanic": "preisnachlass",
+    "evidence": "monatlich 14,99 € bei 24 Monaten Laufzeit",
+    "evidence_ok": true,
+    "reason": "Der Tarif kombiniert massives Datenvolumen im D-Netz mit waipu.tv zu einem aggressiven monatlichen Paketpreis.",
+    "basis": "cf2af3fea0e113e7",
+    "model": "google:gemini-3.5-flash-lite",
+    "rubric_version": 2
+   },
+   "mechanic": "preisnachlass",
+   "score_reason": "Der Tarif kombiniert massives Datenvolumen im D-Netz mit waipu.tv zu einem aggressiven monatlichen Paketpreis.",
+   "scored_at": "2026-12-06"
   },
   {
    "id": "1b2764aa13d168f4",
@@ -22953,13 +23035,29 @@
    "last_verified": "2026-12-05",
    "status": "aktiv",
    "missed_checks": 0,
-   "score": null,
+   "score": 47,
    "score_axes": {
+    "lever": 1,
+    "depth": 1,
     "reach": 2,
-    "momentum": 0,
+    "momentum": 3,
     "campaign": 0
    },
-   "highlight": false
+   "highlight": false,
+   "judged": {
+    "lever": 1,
+    "depth": 1,
+    "mechanic": "preisnachlass",
+    "evidence": "monatlich 19,99 € bei 24 Monaten Laufzeit",
+    "evidence_ok": true,
+    "reason": "Mit 400 GB Datenvolumen und waipu.tv im D-Netz wird ein extrem leistungsstarker Tarif zu einem niedrigen Monatspreis positioniert.",
+    "basis": "f97aa9b0ea1cbbe1",
+    "model": "google:gemini-3.5-flash-lite",
+    "rubric_version": 2
+   },
+   "mechanic": "preisnachlass",
+   "score_reason": "Mit 400 GB Datenvolumen und waipu.tv im D-Netz wird ein extrem leistungsstarker Tarif zu einem niedrigen Monatspreis positioniert.",
+   "scored_at": "2026-12-06"
   },
   {
    "id": "f245b47fa261b10d",
@@ -22975,13 +23073,29 @@
    "last_verified": "2026-12-05",
    "status": "aktiv",
    "missed_checks": 0,
-   "score": null,
+   "score": 37,
    "score_axes": {
+    "lever": 0,
+    "depth": 1,
     "reach": 2,
-    "momentum": 0,
+    "momentum": 3,
     "campaign": 0
    },
-   "highlight": false
+   "highlight": false,
+   "judged": {
+    "lever": 0,
+    "depth": 1,
+    "mechanic": "bindungsfrei",
+    "evidence": "bei 1 Monat Laufzeit",
+    "evidence_ok": true,
+    "reason": "Die monatliche Kündbarkeit bietet dem Kunden maximale Flexibilität bei gleichzeitig sehr großem Datenvolumen.",
+    "basis": "cd034b429490c38a",
+    "model": "google:gemini-3.5-flash-lite",
+    "rubric_version": 2
+   },
+   "mechanic": "bindungsfrei",
+   "score_reason": "Die monatliche Kündbarkeit bietet dem Kunden maximale Flexibilität bei gleichzeitig sehr großem Datenvolumen.",
+   "scored_at": "2026-12-06"
   },
   {
    "id": "4d32e9dd769e6d4a",
@@ -22997,13 +23111,29 @@
    "last_verified": "2026-12-05",
    "status": "aktiv",
    "missed_checks": 0,
-   "score": null,
+   "score": 37,
    "score_axes": {
+    "lever": 0,
+    "depth": 1,
     "reach": 2,
-    "momentum": 0,
+    "momentum": 3,
     "campaign": 0
    },
-   "highlight": false
+   "highlight": false,
+   "judged": {
+    "lever": 0,
+    "depth": 1,
+    "mechanic": "bindungsfrei",
+    "evidence": "bei 1 Monat Laufzeit",
+    "evidence_ok": true,
+    "reason": "Dieses Angebot verbindet ein riesiges Datenvolumen von 200 GB mit der Freiheit einer monatlichen Kündbarkeit.",
+    "basis": "2b3f62a47bf58357",
+    "model": "google:gemini-3.5-flash-lite",
+    "rubric_version": 2
+   },
+   "mechanic": "bindungsfrei",
+   "score_reason": "Dieses Angebot verbindet ein riesiges Datenvolumen von 200 GB mit der Freiheit einer monatlichen Kündbarkeit.",
+   "scored_at": "2026-12-06"
   },
   {
    "id": "d4a551aa81aa8540",
@@ -23019,13 +23149,29 @@
    "last_verified": "2026-12-05",
    "status": "aktiv",
    "missed_checks": 0,
-   "score": null,
+   "score": 37,
    "score_axes": {
+    "lever": 0,
+    "depth": 1,
     "reach": 2,
-    "momentum": 0,
+    "momentum": 3,
     "campaign": 0
    },
-   "highlight": false
+   "highlight": false,
+   "judged": {
+    "lever": 0,
+    "depth": 1,
+    "mechanic": "bindungsfrei",
+    "evidence": "bei 1 Monat Laufzeit",
+    "evidence_ok": true,
+    "reason": "Das Paket bietet maximale Flexibilität ohne feste Vertragslaufzeit gepaart mit einem gigantischen Datenvolumen.",
+    "basis": "edea58ac9905bb0a",
+    "model": "google:gemini-3.5-flash-lite",
+    "rubric_version": 2
+   },
+   "mechanic": "bindungsfrei",
+   "score_reason": "Das Paket bietet maximale Flexibilität ohne feste Vertragslaufzeit gepaart mit einem gigantischen Datenvolumen.",
+   "scored_at": "2026-12-06"
   },
   {
    "id": "af4d8bb81a115f2d",
@@ -23075,45 +23221,44 @@
    "id": "ea1cc5855eb79242",
    "brand": "mobilcom-debitel",
    "tier": 2,
-   "headline": "Allnet Flat 50 GB mit 5G",
-   "description": "Allnet Flat mit 50 GB Datenvolumen (bis 50 Mbit/s) für 14,99 € statt 34,99 € monatlich. Mit dem Code BLACKWEEK26 entfällt der Anschlusspreis.",
+   "headline": "Allnet Flat 50 GB mit waipu.tv",
+   "description": "Allnet-Flat mit 50 GB Datenvolumen (max. 50 Mbit/s) und waipu.tv Comfort für monatlich 14,99 € statt 34,99 €. Der Anschlusspreis von 39,99 € entfällt mit dem Code BLACKWEEK26.",
    "valid_until": null,
    "url": "https://www.mobilcom-debitel.de/handytarife/ohne-handy/",
    "first_seen": "2026-07-25",
-   "last_verified": "2026-11-23",
-   "status": "evtl. ausgelaufen",
-   "missed_checks": 1,
+   "last_verified": "2026-12-06",
+   "status": "aktiv",
+   "missed_checks": 0,
    "ended_since": "2026-11-03",
    "highlight": false,
    "image_url": "https://images.ctfassets.net/4ozfffjth9zy/1595DkJvcRx7xIGfXWL74V/8b24e605a599e29af717721d58a6a2e3/fn-og-default-v1.jpg",
    "judged": {
     "lever": 1,
-    "depth": 3,
+    "depth": 2,
     "mechanic": "preisnachlass",
-    "evidence": "14,99 € statt 34,99 € monatlich",
+    "evidence": "monatlich 14,99 € statt 34,99 €",
     "evidence_ok": true,
-    "reason": "Dieses Angebot bietet einen massiven monatlichen Preisnachlass sowie ein hohes Datenvolumen zum reduzierten Tarif.",
-    "basis": "2f2ce28ef58e3dda",
+    "reason": "Das Angebot bietet eine spürbare monatliche Ersparnis über den Aktionspreis.",
+    "basis": "23e662439c6407bb",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
    "mechanic": "preisnachlass",
    "score_axes": {
     "lever": 1,
-    "depth": 3,
+    "depth": 2,
     "reach": 2,
     "momentum": 3,
     "campaign": 0
    },
-   "score": 63,
-   "score_reason": "Dieses Angebot bietet einen massiven monatlichen Preisnachlass sowie ein hohes Datenvolumen zum reduzierten Tarif.",
-   "scored_at": "2026-12-05",
+   "score": 55,
+   "score_reason": "Das Angebot bietet eine spürbare monatliche Ersparnis über den Aktionspreis.",
+   "scored_at": "2026-12-06",
    "alteIds": [
     "4c6eaa48f29fda61"
    ],
    "verlauf": [],
-   "source_url": "https://www.mobilcom-debitel.de/handytarife/",
-   "stale_since": "2026-11-24"
+   "source_url": "https://www.mobilcom-debitel.de/handytarife/"
   },
   {
    "id": "306e6058b3358b4e",
@@ -23208,27 +23353,27 @@
    "brand": "mobilcom-debitel",
    "tier": 2,
    "headline": "Magenta Mobil S Young mit 50 GB und Rabatt",
-   "description": "Der Jugendtarif bietet 50 GB 5G-Internet mit bis zu 300 Mbit/s sowie Telefonie- und SMS-Flat für monatlich 14,95 € statt 39,95 € bei 24 Monaten Laufzeit. Mit dem Code BLACKWEEK26 entfällt der Anschlusspreis und du erhältst doppeltes Datenvolumen für 60 Monate.",
+   "description": "Jungen Leute bis 27 Jahre erhalten den Tarif Magenta Mobil S Young mit 50 GB 5G-Datenvolumen für monatlich 14,95 € statt 39,95 € bei 24 Monaten Laufzeit.",
    "valid_until": null,
    "url": "https://www.mobilcom-debitel.de/handytarife/junge-leute",
    "image_url": "https://images.ctfassets.net/4ozfffjth9zy/1595DkJvcRx7xIGfXWL74V/8b24e605a599e29af717721d58a6a2e3/fn-og-default-v1.jpg",
    "source_url": "https://www.mobilcom-debitel.de/handytarife/junge-leute",
    "first_seen": "2026-08-07",
-   "last_verified": "2026-11-23",
-   "status": "evtl. ausgelaufen",
-   "missed_checks": 1,
+   "last_verified": "2026-12-06",
+   "status": "aktiv",
+   "missed_checks": 0,
    "judged": {
     "lever": 1,
     "depth": 3,
-    "mechanic": "preisnachlass",
+    "mechanic": "zielgruppe",
     "evidence": "monatlich 14,95 € statt 39,95 €",
     "evidence_ok": true,
-    "reason": "Dieser Jugendtarif verbindet einen starken dauerhaften Rabatt mit einer massiven Verdopplung des Datenvolumens über einen sehr langen Zeitraum.",
-    "basis": "083f2055b3e2140c",
+    "reason": "Das Angebot bietet eine sehr hohe prozentuale Ersparnis für junge Leute.",
+    "basis": "e47a675cd1e48d76",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
-   "mechanic": "preisnachlass",
+   "mechanic": "zielgruppe",
    "score_axes": {
     "lever": 1,
     "depth": 3,
@@ -23237,15 +23382,14 @@
     "campaign": 0
    },
    "score": 63,
-   "score_reason": "Dieser Jugendtarif verbindet einen starken dauerhaften Rabatt mit einer massiven Verdopplung des Datenvolumens über einen sehr langen Zeitraum.",
-   "scored_at": "2026-12-05",
+   "score_reason": "Das Angebot bietet eine sehr hohe prozentuale Ersparnis für junge Leute.",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "ended_since": "2026-11-18",
    "alteIds": [
     "23f1fc492b29e0c7"
    ],
-   "verlauf": [],
-   "stale_since": "2026-11-24"
+   "verlauf": []
   },
   {
    "id": "1641c12361d39663",
@@ -23595,24 +23739,24 @@
    "id": "23bef63593c046fa",
    "brand": "mobilcom-debitel",
    "tier": 2,
-   "headline": "Unlimited M Tarif für 29,99 € statt 39,99 €",
-   "description": "Erhalte den Unlimited M Tarif mit unbegrenztem Datenvolumen für 29,99 € pro Monat anstelle von 39,99 €.",
+   "headline": "Black-Week-Deal: Unlimited M Tarif",
+   "description": "Unbegrenztes 5G-Datenvolumen mit bis zu 100 Mbit/s für 24,99 € statt regulär 39,99 € monatlich. Mit dem Code BLACKWEEK26 entfällt der Anschlusspreis.",
    "valid_until": null,
    "url": "https://www.mobilcom-debitel.de/handytarife/ohne-handy/",
-   "image_url": "http://www.freenet.de/img/apple-touch-icon.png",
+   "image_url": "https://images.ctfassets.net/4ozfffjth9zy/1595DkJvcRx7xIGfXWL74V/8b24e605a599e29af717721d58a6a2e3/fn-og-default-v1.jpg",
    "source_url": "https://www.mobilcom-debitel.de/handytarife/",
    "first_seen": "2026-10-10",
-   "last_verified": "2026-11-14",
-   "status": "ausgelaufen",
-   "missed_checks": 2,
+   "last_verified": "2026-12-06",
+   "status": "aktiv",
+   "missed_checks": 0,
    "judged": {
     "lever": 1,
     "depth": 2,
     "mechanic": "preisnachlass",
-    "evidence": "Erhalte den Unlimited M Tarif mit unbegrenztem Datenvolumen für 29,99 € pro Monat anstelle von 39,99 €.",
+    "evidence": "24,99 € statt regulär 39,99 € monatlich",
     "evidence_ok": true,
-    "reason": "Das Angebot bietet einen dauerhaft guenstigeren Monatspreis fuer einen Tarif mit unbegrenztem Datenvolumen.",
-    "basis": "b251aa5e34f30ea9",
+    "reason": "Das Angebot kombiniert dauerhaft unbegrenztes Datenvolumen mit einem deutlichen Preisnachlass.",
+    "basis": "740b8f7e726d2121",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
@@ -23625,11 +23769,10 @@
     "campaign": 0
    },
    "score": 55,
-   "score_reason": "Das Angebot bietet einen dauerhaft guenstigeren Monatspreis fuer einen Tarif mit unbegrenztem Datenvolumen.",
-   "scored_at": "2026-11-16",
+   "score_reason": "Das Angebot kombiniert dauerhaft unbegrenztes Datenvolumen mit einem deutlichen Preisnachlass.",
+   "scored_at": "2026-12-06",
    "highlight": false,
-   "ended_since": "2026-11-17",
-   "stale_since": "2026-11-16"
+   "ended_since": "2026-11-17"
   },
   {
    "id": "073ef402e1f57df5",
@@ -24076,27 +24219,27 @@
    "brand": "mobilcom-debitel",
    "tier": 2,
    "headline": "Magenta Mobil M Young mit 100 GB und Rabatt",
-   "description": "Sichere dir 100 GB 5G-Internet mit bis zu 300 Mbit/s und Allnet-Flat für junge Leute bis einschließlich 27 Jahre für 19,95 € statt 49,95 € im Monat. Der Anschlusspreis entfällt mit dem Code BLACKWEEK26 und das doppelte Datenvolumen gilt für 60 Monate.",
+   "description": "Für unter 28-Jährige gibt es den Tarif Magenta Mobil M Young mit 100 GB 5G-Datenvolumen für monatlich 19,95 € statt 49,95 € bei 24 Monaten Laufzeit.",
    "valid_until": null,
    "url": "https://www.mobilcom-debitel.de/handytarife/junge-leute",
    "image_url": "https://images.ctfassets.net/4ozfffjth9zy/1595DkJvcRx7xIGfXWL74V/8b24e605a599e29af717721d58a6a2e3/fn-og-default-v1.jpg",
    "source_url": "https://www.mobilcom-debitel.de/handytarife/junge-leute",
    "first_seen": "2026-10-10",
-   "last_verified": "2026-11-23",
-   "status": "evtl. ausgelaufen",
-   "missed_checks": 1,
+   "last_verified": "2026-12-06",
+   "status": "aktiv",
+   "missed_checks": 0,
    "judged": {
     "lever": 1,
     "depth": 3,
-    "mechanic": "preisnachlass",
-    "evidence": "19,95 € statt 49,95 € im Monat",
+    "mechanic": "zielgruppe",
+    "evidence": "monatlich 19,95 € statt 49,95 €",
     "evidence_ok": true,
-    "reason": "Der Jugendtarif überzeugt durch eine deutliche monatliche Ersparnis und sehr viel Datenvolumen mit verlängerter Bonuslaufzeit.",
-    "basis": "73db426c74f68458",
+    "reason": "Das Angebot bietet eine erhebliche monatliche Ersparnis für eine bestimmte Altersgruppe.",
+    "basis": "9cd444f721b82bf9",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
-   "mechanic": "preisnachlass",
+   "mechanic": "zielgruppe",
    "score_axes": {
     "lever": 1,
     "depth": 3,
@@ -24105,11 +24248,10 @@
     "campaign": 0
    },
    "score": 63,
-   "score_reason": "Der Jugendtarif überzeugt durch eine deutliche monatliche Ersparnis und sehr viel Datenvolumen mit verlängerter Bonuslaufzeit.",
-   "scored_at": "2026-12-05",
+   "score_reason": "Das Angebot bietet eine erhebliche monatliche Ersparnis für eine bestimmte Altersgruppe.",
+   "scored_at": "2026-12-06",
    "highlight": false,
-   "ended_since": "2026-11-17",
-   "stale_since": "2026-11-24"
+   "ended_since": "2026-11-17"
   },
   {
    "id": "e361c0c3eccfbee5",
@@ -24426,7 +24568,7 @@
    },
    "score": 47,
    "score_reason": "Das Angebot kombiniert aktuelle Smartphones und Router mit Tarifen zu geringen Einmalzahlungen ab 9,99 Euro.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "ended_since": "2026-10-16",
    "stale_since": "2026-11-24"
@@ -24546,7 +24688,7 @@
    },
    "score": 47,
    "score_reason": "Das Angebot liefert einen überschaubaren monatlichen Preisnachlass über zwei Jahre bei gleichzeitig hohem Inklusivvolumen.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "ended_since": "2026-11-10"
   },
@@ -24794,24 +24936,24 @@
    "id": "eeff423175901c0d",
    "brand": "mobilcom-debitel",
    "tier": 2,
-   "headline": "Allnet Flat 15 GB für 9,99 € statt 19,99 €",
-   "description": "Sicher Dir die Allnet Flat mit 15 GB Datenvolumen für monatlich 9,99 € statt des regulären Preises von 19,99 €.",
+   "headline": "Allnet Flat 15 GB mit waipu.tv",
+   "description": "Allnet-Flat mit 15 GB Datenvolumen und dauerhaft kostenlosem waipu.tv Comfort für 7,99 € statt regulär 19,99 € im Monat bei 24 Monaten Laufzeit.",
    "valid_until": null,
    "url": "https://www.mobilcom-debitel.de/handytarife/ohne-handy/",
-   "image_url": "http://www.freenet.de/img/apple-touch-icon.png",
+   "image_url": "https://images.ctfassets.net/4ozfffjth9zy/1595DkJvcRx7xIGfXWL74V/8b24e605a599e29af717721d58a6a2e3/fn-og-default-v1.jpg",
    "source_url": "https://www.mobilcom-debitel.de/handytarife/",
    "first_seen": "2026-11-02",
-   "last_verified": "2026-11-14",
-   "status": "ausgelaufen",
-   "missed_checks": 2,
+   "last_verified": "2026-12-06",
+   "status": "aktiv",
+   "missed_checks": 0,
    "judged": {
     "lever": 1,
     "depth": 2,
     "mechanic": "preisnachlass",
-    "evidence": "Sicher Dir die Allnet Flat mit 15 GB Datenvolumen für monatlich 9,99 € statt des regulären Preises von 19,99 €.",
+    "evidence": "7,99 € statt regulär 19,99 € im Monat",
     "evidence_ok": true,
-    "reason": "Der halbiermonatliche Preis sorgt fuer einen spuerbaren Vorteil.",
-    "basis": "b8ddac8796851e54",
+    "reason": "Das Angebot senkt den monatlichen Grundpreis spürbar gegenüber dem Normalpreis.",
+    "basis": "8dc8d492fb07cc65",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
@@ -24824,11 +24966,10 @@
     "campaign": 0
    },
    "score": 55,
-   "score_reason": "Der halbiermonatliche Preis sorgt fuer einen spuerbaren Vorteil.",
-   "scored_at": "2026-11-16",
+   "score_reason": "Das Angebot senkt den monatlichen Grundpreis spürbar gegenüber dem Normalpreis.",
+   "scored_at": "2026-12-06",
    "highlight": false,
-   "ended_since": "2026-11-17",
-   "stale_since": "2026-11-16"
+   "ended_since": "2026-11-17"
   },
   {
    "id": "be2cd3f3f6312aef",
@@ -25282,8 +25423,8 @@
    "source_url": "https://www.mobilcom-debitel.de/handytarife/",
    "first_seen": "2026-11-16",
    "last_verified": "2026-11-23",
-   "status": "evtl. ausgelaufen",
-   "missed_checks": 1,
+   "status": "ausgelaufen",
+   "missed_checks": 2,
    "judged": {
     "lever": 1,
     "depth": 3,
@@ -25307,7 +25448,8 @@
    "score_reason": "Hier lockt ein sehr hoher prozentualer Preisnachlass bei einem Einsteigertarif mit moderatem Datenvolumen.",
    "scored_at": "2026-12-05",
    "highlight": false,
-   "stale_since": "2026-11-24"
+   "stale_since": "2026-11-24",
+   "ended_since": "2026-12-06"
   },
   {
    "id": "b60ccbd0a8b04dc1",
@@ -25321,8 +25463,8 @@
    "source_url": "https://www.mobilcom-debitel.de/handytarife/",
    "first_seen": "2026-11-16",
    "last_verified": "2026-11-23",
-   "status": "evtl. ausgelaufen",
-   "missed_checks": 1,
+   "status": "ausgelaufen",
+   "missed_checks": 2,
    "judged": {
     "lever": 1,
     "depth": 3,
@@ -25346,7 +25488,8 @@
    "score_reason": "Dieses Angebot bietet einen signifikanten Preisnachlass für einen Tarif mit sehr großem Datenvolumen.",
    "scored_at": "2026-12-05",
    "highlight": false,
-   "stale_since": "2026-11-24"
+   "stale_since": "2026-11-24",
+   "ended_since": "2026-12-06"
   },
   {
    "id": "5b471a1b92744279",
@@ -25360,8 +25503,8 @@
    "source_url": "https://www.mobilcom-debitel.de/handytarife/",
    "first_seen": "2026-11-16",
    "last_verified": "2026-11-23",
-   "status": "evtl. ausgelaufen",
-   "missed_checks": 1,
+   "status": "ausgelaufen",
+   "missed_checks": 2,
    "judged": {
     "lever": 1,
     "depth": 3,
@@ -25385,31 +25528,31 @@
    "score_reason": "Der Tarif kombiniert unbegrenztes Datenvolumen mit einer spürbaren monatlichen Ersparnis über die gesamte Laufzeit.",
    "scored_at": "2026-12-05",
    "highlight": false,
-   "ended_since": "2026-11-19",
+   "ended_since": "2026-12-06",
    "stale_since": "2026-11-24"
   },
   {
    "id": "e83c4cb8c51965c0",
    "brand": "mobilcom-debitel",
    "tier": 2,
-   "headline": "Allnet Flat 200 GB Highspeed",
-   "description": "Allnet Flat mit 200 GB Datenvolumen (bis 100 Mbit/s) für 19,99 € statt 54,99 € monatlich. Mit dem Code BLACKWEEK26 entfällt der Anschlusspreis.",
+   "headline": "Allnet Flat 200 GB mit waipu.tv",
+   "description": "Allnet-Flat mit 200 GB Highspeed-Datenvolumen (max. 100 Mbit/s) und waipu.tv Comfort für 19,99 € statt 54,99 € monatlich. Mit dem Code BLACKWEEK26 entfällt der Anschlusspreis.",
    "valid_until": null,
    "url": "https://www.mobilcom-debitel.de/handytarife/ohne-handy/",
    "image_url": "https://images.ctfassets.net/4ozfffjth9zy/1595DkJvcRx7xIGfXWL74V/8b24e605a599e29af717721d58a6a2e3/fn-og-default-v1.jpg",
    "source_url": "https://www.mobilcom-debitel.de/handytarife/",
    "first_seen": "2026-11-16",
-   "last_verified": "2026-11-23",
-   "status": "evtl. ausgelaufen",
-   "missed_checks": 1,
+   "last_verified": "2026-12-06",
+   "status": "aktiv",
+   "missed_checks": 0,
    "judged": {
     "lever": 1,
     "depth": 3,
     "mechanic": "preisnachlass",
     "evidence": "19,99 € statt 54,99 € monatlich",
     "evidence_ok": true,
-    "reason": "Das Angebot besticht durch eine extrem hohe Ersparnis und sehr viel Datenvolumen zu einem stark reduzierten Aktionspreis.",
-    "basis": "c514583481d1329f",
+    "reason": "Das Angebot bietet einen sehr großen wirtschaftlichen Vorteil durch eine massive Preissenkung.",
+    "basis": "9464da153a16ee84",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
@@ -25422,10 +25565,9 @@
     "campaign": 0
    },
    "score": 63,
-   "score_reason": "Das Angebot besticht durch eine extrem hohe Ersparnis und sehr viel Datenvolumen zu einem stark reduzierten Aktionspreis.",
-   "scored_at": "2026-12-05",
-   "highlight": false,
-   "stale_since": "2026-11-24"
+   "score_reason": "Das Angebot bietet einen sehr großen wirtschaftlichen Vorteil durch eine massive Preissenkung.",
+   "scored_at": "2026-12-06",
+   "highlight": false
   },
   {
    "id": "9bc7382f2b11000a",
@@ -25582,7 +25724,7 @@
    },
    "score": 63,
    "score_reason": "Dieser reine SIM-only-Tarif bietet einen massiven Preisnachlass bei riesigem Datenvolumen für preissensible Kunden.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -25620,7 +25762,7 @@
    },
    "score": 63,
    "score_reason": "Mit einer Ersparnis von 12 Euro monatlich bietet dieser Guenstig-Tarif ein sehr gutes prozentuales Preis-Leistungs-Verhaeltnis.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-23"
   },
@@ -25779,7 +25921,7 @@
    },
    "score": 47,
    "score_reason": "Der Jugendtarif setzt auf eine dauerhafte Verdopplung des Datenvolumens über fünf Jahre ohne explizite monatliche Preissenkung im Text.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -25817,7 +25959,7 @@
    },
    "score": 37,
    "score_reason": "Hier wird lediglich der monatliche Grundpreis fuer den Jugend-Tarif genannt, ohne dass ein konkreter Preisvorteil beziffert wird.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-23"
   },
@@ -25856,7 +25998,7 @@
    },
    "score": 55,
    "score_reason": "Der moderate monatliche Preisnachlass von 7 Euro ueber zwei Jahre bietet einen kleineren, aber spuerbaren Sparvorteil.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-23"
   },
@@ -25904,24 +26046,24 @@
    "id": "46953807d7a850d5",
    "brand": "mobilcom-debitel",
    "tier": 2,
-   "headline": "Allnet Flat 100 GB in der Black Week",
-   "description": "Black-Week-Aktion mit 100 GB Datenvolumen und Allnet-Flat für 19,99 Euro monatlich statt regulär 44,99 Euro.",
+   "headline": "Allnet Flat 100 GB mit waipu.tv",
+   "description": "Allnet-Flat mit 100 GB Datenvolumen und dauerhaft kostenlosem waipu.tv Comfort für 19,99 € statt regulär 44,99 € im Monat bei 24 Monaten Laufzeit.",
    "valid_until": null,
    "url": "https://www.mobilcom-debitel.de/handytarife/ohne-handy/",
    "image_url": "https://images.ctfassets.net/4ozfffjth9zy/1595DkJvcRx7xIGfXWL74V/8b24e605a599e29af717721d58a6a2e3/fn-og-default-v1.jpg",
    "source_url": "https://www.mobilcom-debitel.de/handytarife/",
    "first_seen": "2026-11-19",
-   "last_verified": "2026-11-21",
-   "status": "ausgelaufen",
-   "missed_checks": 2,
+   "last_verified": "2026-12-06",
+   "status": "aktiv",
+   "missed_checks": 0,
    "judged": {
     "lever": 1,
     "depth": 3,
     "mechanic": "preisnachlass",
-    "evidence": "19,99 Euro monatlich statt regulär 44,99 Euro",
+    "evidence": "19,99 € statt regulär 44,99 € im Monat",
     "evidence_ok": true,
-    "reason": "Dieses Black-Week-Angebot bietet eine hohe Ersparnis von 25 Euro pro Monat bei großem Datenvolumen.",
-    "basis": "29b992567683af5b",
+    "reason": "Das Angebot gewährt eine sehr hohe Ersparnis beim monatlichen Paketpreis.",
+    "basis": "37dd7899cfa8b06a",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
@@ -25934,10 +26076,9 @@
     "campaign": 0
    },
    "score": 63,
-   "score_reason": "Dieses Black-Week-Angebot bietet eine hohe Ersparnis von 25 Euro pro Monat bei großem Datenvolumen.",
-   "scored_at": "2026-11-22",
+   "score_reason": "Das Angebot gewährt eine sehr hohe Ersparnis beim monatlichen Paketpreis.",
+   "scored_at": "2026-12-06",
    "highlight": false,
-   "stale_since": "2026-11-22",
    "ended_since": "2026-11-23"
   },
   {
@@ -25975,7 +26116,7 @@
    },
    "score": 47,
    "score_reason": "Hier wird lediglich der reguläre Preis genannt, während der entfallende Anschlusspreis einen minimalen Zusatzwert darstellt.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -26013,7 +26154,7 @@
    },
    "score": 47,
    "score_reason": "Das Jugendangebot bewirbt vor allem das doppelte Datenvolumen über einen langen Zeitraum zum Standardpreis.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -26051,7 +26192,7 @@
    },
    "score": 47,
    "score_reason": "Der Tarif bietet einen überschaubaren Rabatt für einen begrenzten Zeitraum bei großem Datenvolumen.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -26066,8 +26207,8 @@
    "source_url": "https://www.mobilcom-debitel.de/handytarife/",
    "first_seen": "2026-11-24",
    "last_verified": "2026-11-24",
-   "status": "aktiv",
-   "missed_checks": 0,
+   "status": "evtl. ausgelaufen",
+   "missed_checks": 1,
    "judged": {
     "lever": 1,
     "depth": 1,
@@ -26089,8 +26230,9 @@
    },
    "score": 47,
    "score_reason": "Die deutliche Reduktion der monatlichen Grundgebühren für hohe Datenvolumen stellt einen attraktiven Preisvorteil für preisbewusste Vielsurfer dar.",
-   "scored_at": "2026-12-05",
-   "highlight": false
+   "scored_at": "2026-12-06",
+   "highlight": false,
+   "stale_since": "2026-12-06"
   },
   {
    "id": "2c5ffcac169dbd9f",
@@ -26104,8 +26246,8 @@
    "source_url": "https://www.mobilcom-debitel.de/handytarife/",
    "first_seen": "2026-11-24",
    "last_verified": "2026-11-24",
-   "status": "aktiv",
-   "missed_checks": 0,
+   "status": "evtl. ausgelaufen",
+   "missed_checks": 1,
    "judged": {
     "lever": 1,
     "depth": 3,
@@ -26127,8 +26269,9 @@
    },
    "score": 63,
    "score_reason": "Die drastische Senkung des monatlichen Preises bei gleichzeitig massivem Datenvolumen bietet ein exzellentes Preis-Leistungs-Verhältnis mit sehr hohem Sparpotenzial.",
-   "scored_at": "2026-12-05",
-   "highlight": false
+   "scored_at": "2026-12-06",
+   "highlight": false,
+   "stale_since": "2026-12-06"
   },
   {
    "id": "351882063cd186de",
@@ -26165,7 +26308,7 @@
    },
    "score": 47,
    "score_reason": "Die Kombination aus vergünstigter Hardware und Tarifbindung senkt die Einstiegshürde für Kunden, die ein neues Gerät zu einem attraktiven Einmalpreis suchen.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -26180,8 +26323,8 @@
    "source_url": "https://www.mobilcom-debitel.de/handytarife/junge-leute",
    "first_seen": "2026-11-24",
    "last_verified": "2026-11-24",
-   "status": "aktiv",
-   "missed_checks": 0,
+   "status": "evtl. ausgelaufen",
+   "missed_checks": 1,
    "judged": {
     "lever": 1,
     "depth": 3,
@@ -26203,8 +26346,9 @@
    },
    "score": 63,
    "score_reason": "Die langfristige Verdopplung des Datenvolumens über fünf Jahre hinweg schafft einen signifikanten Mehrwert für die Zielgruppe der jungen Leute.",
-   "scored_at": "2026-12-05",
-   "highlight": false
+   "scored_at": "2026-12-06",
+   "highlight": false,
+   "stale_since": "2026-12-06"
   },
   {
    "id": "8f1ae1e9b6e9e564",
@@ -26986,7 +27130,7 @@
    },
    "score": 52,
    "score_reason": "Die deutliche Senkung der monatlichen Grundpreise sowie der Erlass des Bereitstellungsentgelts stellen einen spürbaren finanziellen Vorteil für den Kunden dar.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "alteIds": [
     "bc3fec3370eebdee"
@@ -27003,14 +27147,14 @@
    "id": "f2f0e572298ba5ee",
    "brand": "winSIM",
    "tier": 2,
-   "headline": "Black Deal: Unlimited on demand",
-   "description": "Unbegrenztes Datenvolumen aktivieren für 19,99 € mtl. mit 0,– € Bereitstellungspreis statt 19,99 €.",
+   "headline": "Unlimited on Demand Black Deal",
+   "description": "Der Tarif mit unbegrenztem Datenvolumen (30 GB Basis plus kostenlose 1-GB-Schritte) ist für 19,99 € statt 34,99 € mtl. mit entfallenem Bereitstellungspreis verfügbar.",
    "valid_until": "Nur für kurze Zeit",
    "url": "https://www.winsim.de/",
    "first_seen": "2026-07-25",
-   "last_verified": "2026-11-19",
-   "status": "ausgelaufen",
-   "missed_checks": 2,
+   "last_verified": "2026-12-06",
+   "status": "aktiv",
+   "missed_checks": 0,
    "ended_since": "2026-11-21",
    "highlight": false,
    "alteIds": [
@@ -27021,32 +27165,31 @@
    "image_url": "https://imagepool.winsim.de/v2/base/facebook-og/facebook-og.png",
    "judged": {
     "lever": 1,
-    "depth": 1,
-    "mechanic": "gebuehrenerlass",
-    "evidence": "0,– € Bereitstellungspreis statt 19,99 €",
+    "depth": 2,
+    "mechanic": "preisnachlass",
+    "evidence": "19,99 € statt 34,99 € mtl.",
     "evidence_ok": true,
-    "reason": "Das Angebot bietet unbegrenztes Datenvolumen gegen monatlichen Aufpreis bei gleichzeitigem Erlass der Anschlussgebühr.",
-    "basis": "5e84a659a8c1063a",
+    "reason": "Das Angebot bietet einen spürbaren monatlichen Preisnachlass sowie zusätzliches unbegrenztes Datenvolumen.",
+    "basis": "57e36d3848330461",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
-   "mechanic": "gebuehrenerlass",
+   "mechanic": "preisnachlass",
    "score_axes": {
     "lever": 1,
-    "depth": 1,
+    "depth": 2,
     "reach": 1,
     "momentum": 3,
     "campaign": 1
    },
-   "score": 43,
-   "score_reason": "Das Angebot bietet unbegrenztes Datenvolumen gegen monatlichen Aufpreis bei gleichzeitigem Erlass der Anschlussgebühr.",
-   "scored_at": "2026-11-20",
+   "score": 52,
+   "score_reason": "Das Angebot bietet einen spürbaren monatlichen Preisnachlass sowie zusätzliches unbegrenztes Datenvolumen.",
+   "scored_at": "2026-12-06",
    "image": "3ec8d87e51d91bd6-1280.jpg",
    "image_w": 1280,
    "image_h": 459,
    "image_src": "https://imagepool.winsim.de/v2/page/index/v98687-page-index-unlimited-teaser/v98687-page-index-unlimited-teaser-q85-3600px.webp",
-   "image_kind": "angebot",
-   "stale_since": "2026-11-20"
+   "image_kind": "angebot"
   },
   {
    "id": "229b050e1f2d667b",
@@ -27607,15 +27750,15 @@
    "id": "17cb52f5b770173b",
    "brand": "winSIM",
    "tier": 2,
-   "headline": "Black Deal: 5G Tarife mit Rabatt und Aktions-Datenvolumen",
-   "description": "winSIM bietet verschiedene 5G-Mobilfunktarife mit erhöhtem Datenvolumen (z.B. 10 GB, 20 GB, 30 GB oder 60 GB) und reduziertem monatlichen Grundpreis für die ersten 24 Monate an. Zusätzlich gibt es 2 € monatlichen Rabatt bei Rufnummernmitnahme.",
-   "valid_until": "24.11. 11 Uhr",
+   "headline": "5G-Mobilfunktarife mit Aktions-Datenvolumen",
+   "description": "winSIM bietet verschiedene 5G-Tarife mit erhöhtem Datenvolumen von 10 GB bis 60 GB sowie eine Unlimited on Demand-Option zu reduzierten monatlichen Grundgebühren an.",
+   "valid_until": "08.12. 11 Uhr",
    "url": "https://www.winsim.de/",
    "image_url": "https://imagepool.winsim.de/v2/base/facebook-og/facebook-og.png",
    "first_seen": "2026-07-25",
-   "last_verified": "2026-11-22",
-   "status": "ausgelaufen",
-   "missed_checks": 2,
+   "last_verified": "2026-12-06",
+   "status": "aktiv",
+   "missed_checks": 0,
    "ended_since": "2026-11-24",
    "highlight": false,
    "alteIds": [
@@ -27627,10 +27770,10 @@
     "lever": 1,
     "depth": 1,
     "mechanic": "preisnachlass",
-    "evidence": "Zusätzlich gibt es 2 € monatlichen Rabatt bei Rufnummernmitnahme.",
+    "evidence": "zu reduzierten monatlichen Grundgebühren",
     "evidence_ok": true,
-    "reason": "Der Tarif kombiniert einen reduzierten Grundpreis mit erhöhtem Datenvolumen und einem kleinen monatlichen Bonus für die Rufnummernmitnahme.",
-    "basis": "c893e1d59b5a3d16",
+    "reason": "Der Tarif punktet mit erhöhtem Datenvolumen und reduzierten Grundgebühren für preisbewusste Kunden.",
+    "basis": "0069d06ed5c6c860",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
@@ -27643,9 +27786,13 @@
     "campaign": 1
    },
    "score": 43,
-   "score_reason": "Der Tarif kombiniert einen reduzierten Grundpreis mit erhöhtem Datenvolumen und einem kleinen monatlichen Bonus für die Rufnummernmitnahme.",
-   "scored_at": "2026-11-23",
-   "stale_since": "2026-11-23"
+   "score_reason": "Der Tarif punktet mit erhöhtem Datenvolumen und reduzierten Grundgebühren für preisbewusste Kunden.",
+   "scored_at": "2026-12-06",
+   "image": "8df050c572019a9b-1280.jpg",
+   "image_w": 1280,
+   "image_h": 320,
+   "image_src": "https://imagepool.winsim.de/v2/page/index/intro_teaser/v109858-page-index-intro_teaser-Mobilfunktarife/v109858-page-index-intro_teaser-Mobilfunktarife-q85-5760px.webp",
+   "image_kind": "motiv"
   },
   {
    "id": "9924890f28a3b65b",
@@ -28130,27 +28277,27 @@
    "id": "962cdc5fb729c044",
    "brand": "winSIM",
    "tier": 2,
-   "headline": "Black Deal: Unlimited on demand Tarif reduziert",
-   "description": "Der Unlimited on demand Tarif ist für 24 Monate im Preis gesenkt, inklusive reduziertem Bereitstellungspreis. Der Tarif umfasst ein Basis-Datenvolumen mit der Option auf unbegrenztes Datenvolumen durch manuelle Zubuchung in 1-GB-Schritten.",
+   "headline": "winSIM Unlimited on demand",
+   "description": "Tarif mit 30 GB Grundvolumen plus unbegrenzt kostenlos weiteres Highspeed-Volumen in 1-GB-Schritten per Klick für 19,99 € monatlich.",
    "valid_until": "05.11. 11 Uhr",
    "url": "https://www.winsim.de/unbegrenztes-datenvolumen",
    "image_url": "https://imagepool.winsim.de/v2/base/facebook-og/facebook-og.png",
    "first_seen": "2026-07-28",
-   "last_verified": "2026-11-24",
+   "last_verified": "2026-12-06",
    "status": "aktiv",
    "missed_checks": 0,
    "judged": {
     "lever": 1,
     "depth": 1,
-    "mechanic": "preisnachlass",
-    "evidence": "Der Unlimited on demand Tarif ist für 24 Monate im Preis gesenkt",
+    "mechanic": "datenbonus",
+    "evidence": "für 19,99 € monatlich",
     "evidence_ok": true,
-    "reason": "Die dauerhafte Senkung der Grundgebühr über die Vertragslaufzeit stellt einen klassischen Preisnachlass für Neukunden dar.",
-    "basis": "c2e86764e7d3a3e1",
+    "reason": "Der Tarif bietet unbegrenztes Datenvolumen über manuelle 1-GB-Schritte zu einem festen monatlichen Preis.",
+    "basis": "d408220a8e5a654c",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
-   "mechanic": "preisnachlass",
+   "mechanic": "datenbonus",
    "score_axes": {
     "lever": 1,
     "depth": 1,
@@ -28159,8 +28306,8 @@
     "campaign": 1
    },
    "score": 43,
-   "score_reason": "Die dauerhafte Senkung der Grundgebühr über die Vertragslaufzeit stellt einen klassischen Preisnachlass für Neukunden dar.",
-   "scored_at": "2026-12-05",
+   "score_reason": "Der Tarif bietet unbegrenztes Datenvolumen über manuelle 1-GB-Schritte zu einem festen monatlichen Preis.",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "ended_since": "2026-11-13",
    "alteIds": [
@@ -28221,50 +28368,49 @@
    "id": "334e3920eaff6a96",
    "brand": "winSIM",
    "tier": 2,
-   "headline": "Handy mit Vertrag: Top-Smartphones ab 1 € Gerätepreis",
-   "description": "winSIM kombiniert aktuelle Smartphones wie Samsung Galaxy S26, iPhone 17 Pro, Galaxy A57 5G oder Xiaomi 17T Pro mit einem Allnet-Flat-Tarif. Der einmalige Gerätepreis liegt ab 1 €, der monatliche Tarifpreis je nach Modell ab 12,99 €; auch Top-Modelle wie Galaxy S26 Ultra oder iPhone 17 Pro Max sind enthalten.",
+   "headline": "Handy-Bundles mit Top-Smartphones",
+   "description": "Verschiedene aktuelle Smartphones wie das Samsung Galaxy S26 Ultra, Xiaomi 18 Pro Max, Google Pixel 11 Pro oder Samsung Galaxy S26 FE sind in Kombination mit einer Allnet-Flat im Rahmen der Gemini Days erhältlich.",
    "valid_until": null,
    "url": "https://www.winsim.de/handys",
    "image_url": "https://imagepool.winsim.de/v2/base/facebook-og/facebook-og.png",
-   "source_url": "https://www.winsim.de/handys",
+   "source_url": "https://www.winsim.de/",
    "first_seen": "2026-08-07",
-   "last_verified": "2026-08-28",
-   "status": "ausgelaufen",
-   "missed_checks": 2,
+   "last_verified": "2026-12-06",
+   "status": "aktiv",
+   "missed_checks": 0,
    "judged": {
     "lever": 2,
-    "depth": 2,
+    "depth": 3,
     "mechanic": "geraetesubvention",
-    "evidence": "Der einmalige Gerätepreis liegt ab 1 €",
+    "evidence": "aktuelle Smartphones wie das Samsung Galaxy S26 Ultra, Xiaomi 18 Pro Max, Google Pixel 11 Pro oder Samsung Galaxy S26 FE sind in Kombination mit einer Allnet-Flat",
     "evidence_ok": true,
-    "reason": "Ein symbolischer Gerätepreis von 1 Euro signalisiert eine starke Hardware-Subvention, auch wenn die Tarifkosten variabel sind.",
-    "basis": "5bf6f6cba60e2a37",
+    "reason": "Die Kombination aus Allnet-Flat und aktuellen Top-Smartphones bietet einen hohen wirtschaftlichen Gesamtvorteil.",
+    "basis": "b380ba8db4c9bc40",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
    "mechanic": "geraetesubvention",
    "score_axes": {
     "lever": 2,
-    "depth": 2,
+    "depth": 3,
     "reach": 1,
     "momentum": 3,
     "campaign": 0
    },
-   "score": 58,
-   "score_reason": "Ein symbolischer Gerätepreis von 1 Euro signalisiert eine starke Hardware-Subvention, auch wenn die Tarifkosten variabel sind.",
-   "scored_at": "2026-10-14",
+   "score": 67,
+   "score_reason": "Die Kombination aus Allnet-Flat und aktuellen Top-Smartphones bietet einen hohen wirtschaftlichen Gesamtvorteil.",
+   "scored_at": "2026-12-06",
    "highlight": false,
-   "image": "9da3c1c8d49b6bb3-1280.jpg",
-   "image_w": 1280,
-   "image_h": 512,
-   "image_src": "https://imagepool.winsim.de/v2/page/confi/v97892-page-confi-header-samsung/v97892-page-confi-header-samsung-q85-3600px.webp",
-   "image_kind": "angebot",
    "alteIds": [
     "9d1d09d0fdecbee2"
    ],
    "verlauf": [],
-   "stale_since": "2026-10-14",
-   "ended_since": "2026-10-15"
+   "ended_since": "2026-10-15",
+   "image": "d141d4e3c9696ad8-1280.jpg",
+   "image_w": 834,
+   "image_h": 816,
+   "image_src": "https://imagepool.winsim.de/v2/global/element/hardwarebox/v109211-element-hardwarebox-xiaomi-18-pro-max.png",
+   "image_kind": "angebot"
   },
   {
    "id": "9b14693d64c54e5d",
@@ -28315,37 +28461,37 @@
    "brand": "winSIM",
    "tier": 2,
    "headline": "Tablet-Angebote mit SIM-Karte",
-   "description": "Tablets wie das Samsung Galaxy Tab S12+ 5G oder das Apple iPad mini (A20 Pro) werden inklusive SIM-Karte für die mobile Datennutzung angeboten.",
+   "description": "Das Samsung Galaxy Tab S12+ 5G und das Apple iPad mini (A20 Pro) werden jeweils inklusive SIM-Karte als Bundle angeboten.",
    "valid_until": null,
    "url": "https://www.winsim.de/tablets",
    "image_url": "https://imagepool.winsim.de/v2/base/facebook-og/facebook-og.png",
    "source_url": "https://www.winsim.de/",
    "first_seen": "2026-08-08",
-   "last_verified": "2026-11-24",
+   "last_verified": "2026-12-06",
    "status": "aktiv",
    "missed_checks": 0,
    "judged": {
-    "lever": 0,
-    "depth": 0,
-    "mechanic": "sonstiges",
-    "evidence": "",
-    "evidence_ok": false,
-    "reason": "Es fehlt ein konkreter Hinweis auf eine Ersparnis oder einen Subventionsvorteil, da nur die Verfügbarkeit von Tablets beworben wird.",
-    "basis": "52d97ee1d6e49e80",
+    "lever": 2,
+    "depth": 2,
+    "mechanic": "geraetesubvention",
+    "evidence": "jeweils inklusive SIM-Karte als Bundle angeboten",
+    "evidence_ok": true,
+    "reason": "Tablets werden direkt mit einer passenden SIM-Karte im Paket vermarktet.",
+    "basis": "ef150cfaa22b841d",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
-   "mechanic": "sonstiges",
+   "mechanic": "geraetesubvention",
    "score_axes": {
-    "lever": 0,
-    "depth": 0,
+    "lever": 2,
+    "depth": 2,
     "reach": 1,
-    "momentum": 0,
+    "momentum": 3,
     "campaign": 0
    },
-   "score": 7,
-   "score_reason": "Es fehlt ein konkreter Hinweis auf eine Ersparnis oder einen Subventionsvorteil, da nur die Verfügbarkeit von Tablets beworben wird.",
-   "scored_at": "2026-12-05",
+   "score": 58,
+   "score_reason": "Tablets werden direkt mit einer passenden SIM-Karte im Paket vermarktet.",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "ended_since": "2026-11-22",
    "alteIds": [
@@ -29154,46 +29300,45 @@
    "id": "cebdbde96894531a",
    "brand": "winSIM",
    "tier": 2,
-   "headline": "winSIM Allnet Flat mit 60 GB für 12,99 € mtl.",
-   "description": "Der Großvolumen-Tarif mit 60 GB (statt 40 GB) kostet im Aktionszeitraum 12,99 € statt 26,99 € monatlich mit bis zu 100 MBit/s.",
-   "valid_until": "05.11. 11 Uhr",
+   "headline": "winSIM Allnet-Flat 60 GB",
+   "description": "Allnet-Flat mit 60 GB 5G-Datenvolumen (statt 50 GB) und Telefonie & SMS für 12,99 € monatlich.",
+   "valid_until": "08.12. 11 Uhr",
    "url": "https://www.winsim.de/tarife",
    "image_url": "https://imagepool.winsim.de/v2/base/facebook-og/facebook-og.png",
    "source_url": "https://www.winsim.de/tarife",
    "first_seen": "2026-10-09",
-   "last_verified": "2026-11-04",
-   "status": "ausgelaufen",
-   "missed_checks": 2,
+   "last_verified": "2026-12-06",
+   "status": "aktiv",
+   "missed_checks": 0,
    "judged": {
     "lever": 1,
-    "depth": 3,
-    "mechanic": "preisnachlass",
-    "evidence": "12,99 € statt 26,99 € monatlich",
+    "depth": 2,
+    "mechanic": "datenbonus",
+    "evidence": "60 GB 5G-Datenvolumen (statt 50 GB) und Telefonie & SMS für 12,99 € monatlich",
     "evidence_ok": true,
-    "reason": "Hier wird ein großer Datenvolumen-Tarif mit einer deutlichen monatlichen Ersparnis und mehr Leistung angeboten.",
-    "basis": "c6a213d2cd0367fb",
+    "reason": "Der Tarif bietet ein starkes Preis-Leistungs-Verhältnis mit erhöhtem Datenvolumen für unter 13 Euro im Monat.",
+    "basis": "a094bd7f32d1c45c",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
-   "mechanic": "preisnachlass",
+   "mechanic": "datenbonus",
    "score_axes": {
     "lever": 1,
-    "depth": 3,
+    "depth": 2,
     "reach": 1,
     "momentum": 3,
     "campaign": 1
    },
-   "score": 60,
-   "score_reason": "Hier wird ein großer Datenvolumen-Tarif mit einer deutlichen monatlichen Ersparnis und mehr Leistung angeboten.",
-   "scored_at": "2026-11-05",
+   "score": 52,
+   "score_reason": "Der Tarif bietet ein starkes Preis-Leistungs-Verhältnis mit erhöhtem Datenvolumen für unter 13 Euro im Monat.",
+   "scored_at": "2026-12-06",
    "highlight": false,
-   "image": "5917b6d371470efc-1280.jpg",
+   "ended_since": "2026-11-06",
+   "image": "b61a33eceeb8ec99-1280.jpg",
    "image_w": 1280,
-   "image_h": 501,
-   "image_src": "https://imagepool.winsim.de/v2/page/index/angebote/v98909-page-index-angebote-dsl_banner/v98909-page-index-angebote-dsl_banner-q85-3600px.webp",
-   "image_kind": "angebot",
-   "stale_since": "2026-11-05",
-   "ended_since": "2026-11-06"
+   "image_h": 244,
+   "image_src": "https://imagepool.winsim.de/v2/page/tarifuebersicht/v62233-page-tarife-guenstige-handytarife-header/v62233-page-tarife-guenstige-handytarife-header-q85-3600px.webp",
+   "image_kind": "motiv"
   },
   {
    "id": "f57a5ed4ca547517",
@@ -29244,90 +29389,88 @@
    "id": "eb9871244308c0ea",
    "brand": "winSIM",
    "tier": 2,
-   "headline": "winSIM Allnet Flat mit 10 GB für 6,99 € mtl.",
-   "description": "Die 10 GB 5G Allnet Flat ist im Aktionszeitraum für 6,99 € statt 14,99 € monatlich erhältlich, inklusive 100 MBit/s statt 50 MBit/s.",
+   "headline": "winSIM Allnet-Flat 10 GB",
+   "description": "Allnet-Flat mit 10 GB 5G-Datenvolumen (bis zu 50 MBit/s) sowie Telefonie & SMS für 6,99 € monatlich.",
    "valid_until": "05.11. 11 Uhr",
    "url": "https://www.winsim.de/tarife",
    "image_url": "https://imagepool.winsim.de/v2/base/facebook-og/facebook-og.png",
    "source_url": "https://www.winsim.de/tarife",
    "first_seen": "2026-10-12",
-   "last_verified": "2026-11-04",
-   "status": "ausgelaufen",
-   "missed_checks": 2,
+   "last_verified": "2026-12-06",
+   "status": "aktiv",
+   "missed_checks": 0,
    "judged": {
     "lever": 1,
-    "depth": 2,
+    "depth": 1,
     "mechanic": "preisnachlass",
-    "evidence": "6,99 € statt 14,99 € monatlich",
+    "evidence": "für 6,99 € monatlich",
     "evidence_ok": true,
-    "reason": "Der Tarif bietet einen spürbaren Preisnachlass und mehr Geschwindigkeit bei halbiertem Monatspreis.",
-    "basis": "ab37d7b90bcf3125",
+    "reason": "Das Angebot stellt einen sehr günstigen Einstiegstarif mit grundlegendem Datenvolumen dar.",
+    "basis": "0cf943f628c41036",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
    "mechanic": "preisnachlass",
    "score_axes": {
     "lever": 1,
-    "depth": 2,
+    "depth": 1,
     "reach": 1,
     "momentum": 3,
     "campaign": 1
    },
-   "score": 52,
-   "score_reason": "Der Tarif bietet einen spürbaren Preisnachlass und mehr Geschwindigkeit bei halbiertem Monatspreis.",
-   "scored_at": "2026-11-05",
+   "score": 43,
+   "score_reason": "Das Angebot stellt einen sehr günstigen Einstiegstarif mit grundlegendem Datenvolumen dar.",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "5917b6d371470efc-1280.jpg",
    "image_w": 1280,
    "image_h": 501,
    "image_src": "https://imagepool.winsim.de/v2/page/index/angebote/v98909-page-index-angebote-dsl_banner/v98909-page-index-angebote-dsl_banner-q85-3600px.webp",
    "image_kind": "angebot",
-   "stale_since": "2026-11-05",
    "ended_since": "2026-11-06"
   },
   {
    "id": "2a214fb50fa4f7b2",
    "brand": "winSIM",
    "tier": 2,
-   "headline": "winSIM Allnet Flat mit 20 GB für 8,99 € mtl.",
-   "description": "Die Allnet Flat mit 20 GB (statt 15 GB) gibt es für 8,99 € statt 17,99 € monatlich, mit einer Surfgeschwindigkeit von bis zu 100 MBit/s.",
-   "valid_until": "05.11. 11 Uhr",
+   "headline": "winSIM Allnet-Flat 20 GB",
+   "description": "Allnet-Flat mit 20 GB 5G-Datenvolumen und Telefonie & SMS für 8,99 € monatlich.",
+   "valid_until": "08.12. 11 Uhr",
    "url": "https://www.winsim.de/tarife",
    "image_url": "https://imagepool.winsim.de/v2/base/facebook-og/facebook-og.png",
    "source_url": "https://www.winsim.de/tarife",
    "first_seen": "2026-10-12",
-   "last_verified": "2026-11-04",
-   "status": "ausgelaufen",
-   "missed_checks": 2,
+   "last_verified": "2026-12-06",
+   "status": "aktiv",
+   "missed_checks": 0,
    "judged": {
     "lever": 1,
-    "depth": 3,
+    "depth": 1,
     "mechanic": "preisnachlass",
-    "evidence": "8,99 € statt 17,99 € monatlich",
+    "evidence": "für 8,99 € monatlich",
     "evidence_ok": true,
-    "reason": "Dieses Angebot halbiert den monatlichen Grundpreis bei gleichzeitig erhöhtem Datenvolumen und besserem Speed.",
-    "basis": "18a434ab99f27eea",
+    "reason": "Der Tarif bietet solides Datenvolumen zu einem sehr niedrigen monatlichen Festpreis.",
+    "basis": "c57e8336eda21d4a",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
    "mechanic": "preisnachlass",
    "score_axes": {
     "lever": 1,
-    "depth": 3,
+    "depth": 1,
     "reach": 1,
     "momentum": 3,
     "campaign": 1
    },
-   "score": 60,
-   "score_reason": "Dieses Angebot halbiert den monatlichen Grundpreis bei gleichzeitig erhöhtem Datenvolumen und besserem Speed.",
-   "scored_at": "2026-11-05",
+   "score": 43,
+   "score_reason": "Der Tarif bietet solides Datenvolumen zu einem sehr niedrigen monatlichen Festpreis.",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "b61a33eceeb8ec99-1280.jpg",
    "image_w": 1280,
    "image_h": 244,
    "image_src": "https://imagepool.winsim.de/v2/page/tarifuebersicht/v62233-page-tarife-guenstige-handytarife-header/v62233-page-tarife-guenstige-handytarife-header-q85-3600px.webp",
    "image_kind": "motiv",
-   "stale_since": "2026-11-05",
    "ended_since": "2026-11-06"
   },
   {
@@ -29382,8 +29525,8 @@
    "source_url": "https://www.winsim.de/",
    "first_seen": "2026-10-13",
    "last_verified": "2026-11-24",
-   "status": "aktiv",
-   "missed_checks": 0,
+   "status": "evtl. ausgelaufen",
+   "missed_checks": 1,
    "judged": {
     "lever": 1,
     "depth": 1,
@@ -29405,14 +29548,15 @@
    },
    "score": 43,
    "score_reason": "Durch die allgemeine Preisreduzierung von Tarifen mit unterschiedlichem Datenvolumen werden preisbewusste Kunden angesprochen.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "ended_since": "2026-11-06",
    "image": "8df050c572019a9b-1280.jpg",
    "image_w": 1280,
    "image_h": 320,
    "image_src": "https://imagepool.winsim.de/v2/page/index/intro_teaser/v109858-page-index-intro_teaser-Mobilfunktarife/v109858-page-index-intro_teaser-Mobilfunktarife-q85-5760px.webp",
-   "image_kind": "motiv"
+   "image_kind": "motiv",
+   "stale_since": "2026-12-06"
   },
   {
    "id": "45a73e229a001726",
@@ -29588,40 +29732,39 @@
    "id": "00a11c68b9d2a6e7",
    "brand": "winSIM",
    "tier": 2,
-   "headline": "winSIM Allnet Flat mit 30 GB für 11,99 € mtl.",
-   "description": "Die 30 GB 5G Allnet Flat (statt 25 GB) wird für 11,99 € statt 24,99 € im Monat angeboten, inklusive doppeltem Speed von bis zu 100 MBit/s.",
+   "headline": "winSIM Allnet-Flat 30 GB",
+   "description": "Allnet-Flat mit 30 GB 5G-Datenvolumen (statt 25 GB) und Telefonie & SMS für 11,99 € monatlich.",
    "valid_until": "05.11. 11 Uhr",
    "url": "https://www.winsim.de/tarife",
    "image_url": "https://imagepool.winsim.de/v2/base/facebook-og/facebook-og.png",
    "source_url": "https://www.winsim.de/tarife",
    "first_seen": "2026-10-14",
-   "last_verified": "2026-11-04",
-   "status": "ausgelaufen",
-   "missed_checks": 2,
+   "last_verified": "2026-12-06",
+   "status": "aktiv",
+   "missed_checks": 0,
    "judged": {
     "lever": 1,
-    "depth": 3,
-    "mechanic": "preisnachlass",
-    "evidence": "11,99 € statt 24,99 € im Monat",
+    "depth": 1,
+    "mechanic": "datenbonus",
+    "evidence": "30 GB 5G-Datenvolumen (statt 25 GB) und Telefonie & SMS für 11,99 € monatlich",
     "evidence_ok": true,
-    "reason": "Der Tarif überzeugt durch eine mehr als halpierte Grundgebühr und ein größeres Datenpaket mit doppelter Geschwindigkeit.",
-    "basis": "cf182b395eaf019f",
+    "reason": "Das gesteigerte Datenvolumen bei gleichzeitig niedrigem Monatspreis macht den Tarif attraktiv.",
+    "basis": "9982d732c48e560e",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
-   "mechanic": "preisnachlass",
+   "mechanic": "datenbonus",
    "score_axes": {
     "lever": 1,
-    "depth": 3,
+    "depth": 1,
     "reach": 1,
     "momentum": 3,
     "campaign": 1
    },
-   "score": 60,
-   "score_reason": "Der Tarif überzeugt durch eine mehr als halpierte Grundgebühr und ein größeres Datenpaket mit doppelter Geschwindigkeit.",
-   "scored_at": "2026-11-05",
+   "score": 43,
+   "score_reason": "Das gesteigerte Datenvolumen bei gleichzeitig niedrigem Monatspreis macht den Tarif attraktiv.",
+   "scored_at": "2026-12-06",
    "highlight": false,
-   "stale_since": "2026-11-05",
    "ended_since": "2026-11-06"
   },
   {
@@ -30049,7 +30192,7 @@
    },
    "score": 22,
    "score_reason": "Die bloße Erwähnung von Kombi-Angeboten ohne Angabe von Hardware-Preisen lässt keinen direkten Vorteil erkennen.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "ended_since": "2026-11-13",
    "image": "1446e04e567abd32-1280.jpg",
@@ -30178,7 +30321,7 @@
    },
    "score": 50,
    "score_reason": "Das Smartphone wird mit überschaubaren Einmal- und Monatstenören im Paket mit einem Tarif vermarktet.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "ended_since": "2026-11-13",
    "stale_since": "2026-11-24"
@@ -31515,8 +31658,8 @@
    "source_url": "https://www.winsim.de/tarife",
    "first_seen": "2026-11-05",
    "last_verified": "2026-11-24",
-   "status": "aktiv",
-   "missed_checks": 0,
+   "status": "evtl. ausgelaufen",
+   "missed_checks": 1,
    "judged": {
     "lever": 1,
     "depth": 1,
@@ -31538,14 +31681,15 @@
    },
    "score": 43,
    "score_reason": "Dieser Rabatt ist direkt an die Hürde der Rufnummernmitnahme beim Wechsel geknüpft und reduziert die Einstiegskosten.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "ended_since": "2026-11-20",
    "image": "b61a33eceeb8ec99-1280.jpg",
    "image_w": 1280,
    "image_h": 244,
    "image_src": "https://imagepool.winsim.de/v2/page/tarifuebersicht/v62233-page-tarife-guenstige-handytarife-header/v62233-page-tarife-guenstige-handytarife-header-q85-3600px.webp",
-   "image_kind": "motiv"
+   "image_kind": "motiv",
+   "stale_since": "2026-12-06"
   },
   {
    "id": "6ba60340a5f025fc",
@@ -31604,8 +31748,8 @@
    "source_url": "https://www.winsim.de/",
    "first_seen": "2026-11-07",
    "last_verified": "2026-11-24",
-   "status": "aktiv",
-   "missed_checks": 0,
+   "status": "evtl. ausgelaufen",
+   "missed_checks": 1,
    "judged": {
     "lever": 1,
     "depth": 1,
@@ -31627,9 +31771,10 @@
    },
    "score": 40,
    "score_reason": "Das Angebot nennt lediglich einen Einstiegspreis ohne Vergleichswert, was eine Einordnung der Angebotstiefe erschwert.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
-   "ended_since": "2026-11-22"
+   "ended_since": "2026-11-22",
+   "stale_since": "2026-12-06"
   },
   {
    "id": "284eb0f71f3172f2",
@@ -32036,7 +32181,7 @@
    },
    "score": 50,
    "score_reason": "Die Kombination aus Hardware und reduziertem Tarifpreis bietet ein Gesamtpaket, das den Kunden zum Abschluss bewegt.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "61f380a18fb6a4fd-1280.jpg",
    "image_w": 1280,
@@ -32079,7 +32224,7 @@
    },
    "score": 50,
    "score_reason": "Das Xiaomi-Smartphone ist besonders günstig mit geringen monatlichen und einmaligen Kosten im Paket erhältlich.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "ended_since": "2026-11-19",
    "stale_since": "2026-11-24"
@@ -32096,8 +32241,8 @@
    "source_url": "https://www.winsim.de/tarife",
    "first_seen": "2026-11-12",
    "last_verified": "2026-11-23",
-   "status": "evtl. ausgelaufen",
-   "missed_checks": 1,
+   "status": "ausgelaufen",
+   "missed_checks": 2,
    "judged": {
     "lever": 1,
     "depth": 1,
@@ -32126,7 +32271,7 @@
    "image_h": 244,
    "image_src": "https://imagepool.winsim.de/v2/page/tarifuebersicht/v62233-page-tarife-guenstige-handytarife-header/v62233-page-tarife-guenstige-handytarife-header-q85-3600px.webp",
    "image_kind": "motiv",
-   "ended_since": "2026-11-15",
+   "ended_since": "2026-12-06",
    "stale_since": "2026-11-24"
   },
   {
@@ -32249,13 +32394,13 @@
    },
    "score": 43,
    "score_reason": "Die zeitlich begrenzte Preissenkung der Grundgebühr wirkt als direkter Anreiz für den Vertragsabschluss im Aktionszeitraum.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
-   "image": "5917b6d371470efc-1280.jpg",
+   "image": "a587ddf91aa45ca1-1280.jpg",
    "image_w": 1280,
-   "image_h": 501,
-   "image_src": "https://imagepool.winsim.de/v2/page/index/angebote/v98909-page-index-angebote-dsl_banner/v98909-page-index-angebote-dsl_banner-q85-3600px.webp",
-   "image_kind": "angebot"
+   "image_h": 341,
+   "image_src": "https://imagepool.winsim.de/v2/page/landingpages/handytarife-handy/v70099-page-landingpages-handytarife-mit-handy-guenstige-handytarife-header/v70099-page-landingpages-handytarife-mit-handy-guenstige-handytarife-header-q85-3600px.webp",
+   "image_kind": "motiv"
   },
   {
    "id": "45d639d8e6a99268",
@@ -32439,8 +32584,8 @@
    "source_url": "https://www.winsim.de/",
    "first_seen": "2026-11-23",
    "last_verified": "2026-11-23",
-   "status": "evtl. ausgelaufen",
-   "missed_checks": 1,
+   "status": "ausgelaufen",
+   "missed_checks": 2,
    "judged": {
     "lever": 1,
     "depth": 1,
@@ -32469,7 +32614,8 @@
    "image_h": 459,
    "image_src": "https://imagepool.winsim.de/v2/page/index/v98687-page-index-unlimited-teaser/v98687-page-index-unlimited-teaser-q85-3600px.webp",
    "image_kind": "angebot",
-   "stale_since": "2026-11-24"
+   "stale_since": "2026-11-24",
+   "ended_since": "2026-12-06"
   },
   {
    "id": "f0e5adfdb8fc82ac",
@@ -32506,7 +32652,7 @@
    },
    "score": 52,
    "score_reason": "Die SIM-only Tarife überzeugen durch sehr günstige Einstiegspreise und zusätzliches Gratis-Datenvolumen bei ausgewählten Tarifen.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "stale_since": "2026-11-24"
   },
@@ -32545,7 +32691,7 @@
    },
    "score": 50,
    "score_reason": "Die Kombination aus Smartphone und monatlicher Rate zielt auf preissensible Kunden ab, ohne einen exakten Vorteil zu beziffern.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false
   },
   {
@@ -32583,12 +32729,12 @@
    },
    "score": 40,
    "score_reason": "Die monatliche Gutschrift ist ein klassischer Anreiz, um die Wechselhürde der Rufnummernmitnahme zu senken.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
-   "image": "ca7a9eee18870fc6-1280.jpg",
+   "image": "a587ddf91aa45ca1-1280.jpg",
    "image_w": 1280,
    "image_h": 341,
-   "image_src": "https://imagepool.winsim.de/v2/page/landingpages/handytarife-handy/v70099-page-landingpages-handytarife-mit-handy-guenstige-handytarife-header.jpg",
+   "image_src": "https://imagepool.winsim.de/v2/page/landingpages/handytarife-handy/v70099-page-landingpages-handytarife-mit-handy-guenstige-handytarife-header/v70099-page-landingpages-handytarife-mit-handy-guenstige-handytarife-header-q85-3600px.webp",
    "image_kind": "motiv"
   },
   {
@@ -32603,8 +32749,8 @@
    "source_url": "https://www.winsim.de/tarife",
    "first_seen": "2026-11-24",
    "last_verified": "2026-11-24",
-   "status": "aktiv",
-   "missed_checks": 0,
+   "status": "evtl. ausgelaufen",
+   "missed_checks": 1,
    "judged": {
     "lever": 1,
     "depth": 1,
@@ -32626,8 +32772,9 @@
    },
    "score": 43,
    "score_reason": "Die Preissenkung der Grundgebühr über die Vertragslaufzeit ist ein bewährtes Mittel zur Neukundengewinnung.",
-   "scored_at": "2026-12-05",
-   "highlight": false
+   "scored_at": "2026-12-06",
+   "highlight": false,
+   "stale_since": "2026-12-06"
   },
   {
    "id": "4c55cea0840620b8",
@@ -32664,7 +32811,7 @@
    },
    "score": 40,
    "score_reason": "Das Angebot fokussiert auf eine reduzierte Grundgebühr und ein Basis-Volumen zur flexiblen Erweiterung.",
-   "scored_at": "2026-12-05",
+   "scored_at": "2026-12-06",
    "highlight": false,
    "image": "6b9b4e0b1194f89b-1280.jpg",
    "image_w": 1280,
