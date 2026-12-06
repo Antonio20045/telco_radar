@@ -112,3 +112,23 @@ def test_httpx_hook_unterschreibt_je_host(monkeypatch):
     client.get("https://mobile.1und1.de/robots.txt")
     assert gesehen[0].headers["signature-agent"] == f'"{w.AGENT_URL}"'
     assert gesehen[0].headers["signature"].startswith("sig1=:")
+
+
+def test_sync_route_haengt_kopfzeilen_an(monkeypatch):
+    monkeypatch.setenv(w.UMGEBUNG, TESTSCHLUESSEL)
+    gesehen = {}
+
+    class Route:
+        def continue_(self, headers):
+            gesehen.update(headers)
+
+    class Anfrage:
+        url = "https://mobile.1und1.de/smartphones"
+        headers = {"user-agent": "x"}
+
+    class Kontext:
+        def route(self, muster, handler):
+            handler(Route(), Anfrage())
+
+    assert w.browser_unterschreiben_sync(Kontext(), lambda: 1000.0)
+    assert gesehen["user-agent"] == "x" and gesehen["Signature"].startswith("sig1=:")

@@ -201,3 +201,20 @@ def httpx_unterschreiben(client, uhr: Callable[[], float]) -> bool:
 
     client.event_hooks.setdefault("request", []).append(_hook)
     return True
+
+
+def browser_unterschreiben_sync(kontext, uhr: Callable[[], float]) -> bool:
+    """Wie `browser_unterschreiben`, fuer `playwright.sync_api`. Deckt alles ab,
+    was Seiten laden (Navigation, Skripte, XHR). NICHT abgedeckt ist die
+    request-API (`seite.request.get`), die an `route` vorbeigeht: dort
+    `headers=kopfzeilen(url, int(uhr()))` mitgeben."""
+    schluessel = lade_schluessel()
+    if schluessel is None:
+        return False
+
+    def _weiter(route, anfrage):
+        kopf = {**anfrage.headers, **kopfzeilen(anfrage.url, int(uhr()), schluessel)}
+        route.continue_(headers=kopf)
+
+    kontext.route("**/*", _weiter)
+    return True
