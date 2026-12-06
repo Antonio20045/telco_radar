@@ -90,13 +90,30 @@ class Ki:
         if schluessel not in self.cache:
             time.sleep(max(0.0, 60 / self.rpm - (time.time() - self.zuletzt)))
             beginn = self.zuletzt = time.time()
-            text = llm.complete(
-                aufgabe + " Antworte nur mit JSON.", inhalt, self.modell, max_tokens
+            text = self.mit_geduld(
+                aufgabe + " Antworte nur mit JSON.", inhalt, max_tokens
             )
             self.messung.append((len(aufgabe + inhalt) // 3, time.time() - beginn))
             self.cache[schluessel] = text
             self.ablage.write_text(json.dumps(self.cache, ensure_ascii=False))
         return json_aus(self.cache[schluessel])
+
+    def mit_geduld(self, aufgabe: str, inhalt: str, max_tokens: int) -> str:
+        """Ist die KI besetzt oder antwortet leer, wird gewartet und erneut gefragt,
+        statt den ganzen Anbieter abzubrechen."""
+        for versuch in range(KI_VERSUCHE):
+            try:
+                return llm.complete(aufgabe, inhalt, self.modell, max_tokens)
+            except (RuntimeError, ValueError) as fehler:
+                if versuch == KI_VERSUCHE - 1:
+                    raise
+                print(f"  KI besetzt ({type(fehler).__name__}), warte {KI_PAUSE} s")
+                time.sleep(KI_PAUSE)
+        raise RuntimeError("unerreichbar")
+
+
+KI_VERSUCHE = 4
+KI_PAUSE = 90
 
 
 def heute() -> date:
@@ -187,6 +204,81 @@ def lies(b: Browser, ki: Ki) -> dict:
     }
 
 
+KASTEN_JS = """kasten => {
+  const norm = t => (t || "").replace(/\\s+/g, " ").trim();
+  const w = norm(kasten).split(" ");
+  const kopf = w.slice(0, 4).join(" "), fuss = w.slice(-4).join(" ");
+  let best = null, laenge = 1e9;
+  for (const e of document.body.querySelectorAll("*")) {
+    const t = norm(e.innerText);
+    if (t.length < laenge && t.includes(kopf) && t.includes(fuss)) {
+      best = e; laenge = t.length;
+    }
+  }
+  if (!best || laenge > 3 * norm(kasten).length + 200) return null;
+  const pfad = [];
+  for (let e = best; e && e !== document.body; e = e.parentElement) {
+    let i = 1;
+    for (let s = e.previousElementSibling; s; s = s.previousElementSibling)
+      if (s.tagName === e.tagName) i++;
+    pfad.unshift(e.tagName.toLowerCase() + ":nth-of-type(" + i + ")");
+  }
+  return "body > " + pfad.join(" > ");
+}"""
+GRUPPE = 10
+
+
+def kasten_finden(b: Browser, kasten: str) -> str | None:
+    """Ort des Kostenkastens auf der Seite, nachdem die KI ihn einmal zitiert hat."""
+    try:
+        return b.seite.evaluate(KASTEN_JS, kasten) if kasten else None
+    except PlaywrightFehler:
+        return None
+
+
+def kasten_lesen(b: Browser, pfad: str) -> str:
+    """Text des Kostenkastens an seinem Ort; leer, wenn er dort nicht mehr ist."""
+    try:
+        knoten = b.seite.query_selector(pfad)
+        return " ".join(knoten.inner_text().split()) if knoten else ""
+    except PlaywrightFehler:
+        return ""
+
+
+def zuordnen(ki: Ki, offen: list[dict]) -> None:
+    """Eine KI-Frage für bis zu GRUPPE Kostenkästen eines Geräts. Belegt ist ein
+    Wert nur, wenn jede Zahl im Kasten oder in den gewählten Optionen steht."""
+    for i in range(0, len(offen), GRUPPE):
+        teil = offen[i : i + GRUPPE]
+        antwort = ki.frage(
+            "Kostenkästen eines Handyshops, je einer pro gewählter Kombination "
+            "(Nummer, gewählte Optionen, Kastentext). Antworte mit einer Liste, "
+            "je Kasten ein Objekt mit den Feldern "
+            + json.dumps(FELDER, ensure_ascii=False)
+            + ". Zahlen nur aus dem jeweiligen Kasten oder den gewählten Optionen. "
+            "Beträge als Zahl, Fehlendes null, nichts erfinden.",
+            "\n\n".join(
+                f"{n}: gewählt {x['gewaehlt']}\n{x['werte']['kasten']}"
+                for n, x in enumerate(teil)
+            ),
+            300 * len(teil) + 300,
+        )
+        liste_ = antwort if isinstance(antwort, list) else []
+        for x, werte in zip(teil, liste_ + [None] * len(teil), strict=False):
+            werte = werte if isinstance(werte, dict) else {}
+            quelle = x["werte"]["kasten"] + "\n" + "\n".join(x["gewaehlt"])
+            falsch = [
+                f
+                for f in ZAHLEN
+                if f.endswith("_eur")
+                and als_zahl(werte.get(f))
+                and not steht_da(werte[f], quelle)
+            ]
+            x["werte"] = {**werte, "kasten": x["werte"]["kasten"]}
+            x["nicht_belegt"] = falsch
+            x["belegt"] = bool(werte) and not falsch
+
+
 def geraet(
     b: Browser, ki: Ki, url: str, aus: Path, grenze: int, tag: int, ende: float
 ) -> dict:
@@ -204,6 +296,9 @@ def geraet(
     }
     zufall = random.Random(f"{tag}{url}")
     auswahl = sorted(zufall.sample(range(len(alle)), min(grenze, len(alle))))
+    pfad: str | None = None
+    offen: list[dict] = []
+    gesehen: set[str] = set()
     for nr, kombi in enumerate(alle[i] for i in auswahl):
         if time.time() > ende:
             print("  Zeit für diesen Anbieter um")
@@ -214,10 +309,29 @@ def geraet(
         ok = all(waehle_option(b, ki, o) for o in reihe) and uebernommen(b, kombi)
         bild = aus / f"{hashlib.md5(f'{url}{nr}'.encode()).hexdigest()[:10]}.png"
         b.seite.screenshot(path=str(bild))
-        x = lies(b, ki) if ok else {"werte": {}, "nicht_belegt": [], "belegt": False}
-        x.update(geklickt=ok, bild=bild.name, gewaehlt=[o["text"] for o in kombi])
+        gewaehlt = [o["text"] for o in kombi]
+        text = kasten_lesen(b, pfad) if ok and pfad else ""
+        if text in gesehen:
+            text = ""
+        gesehen.add(text)
+        if text:
+            x = {"werte": {"kasten": text}, "nicht_belegt": [], "belegt": False}
+            offen.append(x)
+        elif ok:
+            x = lies(b, ki)
+            if x["belegt"] and not pfad:
+                pfad = kasten_finden(b, str(x["werte"].get("kasten") or ""))
+        else:
+            x = {"werte": {}, "nicht_belegt": [], "belegt": False}
+        x.update(geklickt=ok, bild=bild.name, gewaehlt=gewaehlt)
         ergebnis["kombinationen"].append(x)
         print(f"  {nr}: geklickt={ok} belegt={x['belegt']} {x['werte']}")
+    if offen:
+        zuordnen(ki, offen)
+        print(
+            f"  Kasten vom Code gelesen: {len(offen)}, davon belegt "
+            f"{sum(x['belegt'] for x in offen)}"
+        )
     return ergebnis
 
 
