@@ -15,8 +15,7 @@ anbieter:
   - {name: klarmobil, start: "https://www.klarmobil.de/handys-mit-vertrag/"}
   - {name: smartmobil, start: "https://www.smartmobil.de/handys"}
   - {name: WinSIM, start: "https://www.winsim.de/handys"}
-  - {name: MediaMarkt, start: "https://www.mediamarkt.de/de/category/smartphone-tarife-577.html"}
-  - {name: Saturn, start: "https://www.saturn.de/de/category/smartphones-tarife-467.html"}
+  - {name: "MediaMarkt/Saturn", start: "https://tarife.mediamarkt.de/smartphones/"}
   - {name: Coolblue, start: "https://www.coolblue.de/handys"}
   - {name: expert, start: "https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones"}
   - {name: Medimax, start: "https://www.medimax.de/c/116/telefon-navi/handy-smartphone/smartphones"}
