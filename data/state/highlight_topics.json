@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "topics": [
   {
    "slug": "apples-iphone-event-am-9-september",
@@ -1104,7 +1104,7 @@
     "black days"
    ],
    "first_seen": "2026-11-02",
-   "last_active": "2026-12-05",
+   "last_active": "2026-12-06",
    "status": "aktiv",
    "runs_ohne_zuwachs": 0,
    "items": [
@@ -1773,8 +1773,8 @@
     "ios 27",
     "ios 28"
    ],
-   "first_seen": "2026-11-21",
-   "last_active": "2026-12-05",
+   "first_seen": "2026-11-23",
+   "last_active": "2026-12-06",
    "status": "aktiv",
    "runs_ohne_zuwachs": 0,
    "items": [
@@ -1804,6 +1804,20 @@
      "relevance": 5
     },
     {
+     "url": "https://www.heise.de/news/Gemini-bekommt-Computer-Use-auf-dem-Mac-Claude-eine-Apple-Watch-App-11539875.html?wt_mc=rss.red.ho.themen.k%C3%BCnstliche+intelligenz.beitrag.beitrag",
+     "title": "Gemini-App steuert Mac, Claude kommt auf die Apple Watch",
+     "headline": "Gemini steuert Mac, Claude kommt auf Apple Watch",
+     "summary": "Googles macOS-KI-Tool kann Multi-Step-Aufgaben erledigen und Anthropic hat eine watchOS-App entwickelt.",
+     "operator": "heise KI",
+     "source": "heise KI",
+     "date": "2026-12-02",
+     "week": "2026-12-06",
+     "relevance": 3,
+     "image": "c16624a74c27bc76-1280.jpg",
+     "image_w": 1200,
+     "image_h": 655
+    },
+    {
      "url": "https://www.mobileworldlive.com/5g/apple-c2-modem-speeds-weak-5g-drives-upgrades/",
      "title": "Apple C2 modem speeds weak 5G, drives upgrades",
      "headline": "Apple C2 Modem steigert 5G-Geschwindigkeit bei älteren Geräten",
@@ -1824,20 +1838,6 @@
      "date": "2026-11-23",
      "week": "2026-11-23",
      "relevance": 4
-    },
-    {
-     "url": "https://www.teltarif.de/nr0/ios28-siri-apple-ki-agent-appleintelligence-iphone/news/107818.html",
-     "title": "iOS 28: Siri soll mit KI-Agenten selbstständig Aufgaben erledigen",
-     "headline": "Apple plant autonome KI-Agenten für Siri in iOS 28",
-     "summary": "Apple entwickelt einen neuen KI-Agenten, der mit iOS 28 auf das iPhone kommen und eigenständig Aufgaben über Apple Intelligence ausführen soll.",
-     "operator": "Apple",
-     "source": "teltarif",
-     "date": "2026-11-21",
-     "week": "2026-11-21",
-     "relevance": 4,
-     "image": "af52009178296c26-1280.jpg",
-     "image_w": 1200,
-     "image_h": 900
     }
    ]
   }
