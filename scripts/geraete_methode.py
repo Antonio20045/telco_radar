@@ -121,6 +121,14 @@ def hat_preis(werte: dict) -> bool:
     return any(als_zahl(werte.get(f)) is not None for f in ZAHLEN if f.endswith("_eur"))
 
 
+def schreibe(pfad: Path, text: str) -> None:
+    """Erst in eine Nebendatei, dann umbenennen: ein Abbruch hinterlässt nie
+    eine halbe Datei."""
+    neben = pfad.with_suffix(pfad.suffix + ".neu")
+    neben.write_text(text)
+    neben.replace(pfad)
+
+
 def heute() -> date:
     """Heutiges Datum in Berlin; danach heißen die Datenordner."""
     return datetime.now(ZoneInfo("Europe/Berlin")).date()
@@ -430,15 +438,17 @@ def main() -> int:
             print(f"=== {name}: {start}")
 
             def sichern(lauf: dict, aus: Path = aus, name: str = name) -> None:
-                (aus / "ergebnis.json").write_text(
-                    json.dumps(lauf, ensure_ascii=False, indent=1)
+                schreibe(
+                    aus / "ergebnis.json",
+                    json.dumps(lauf, ensure_ascii=False, indent=1),
                 )
                 if args.ziel:
                     ordner = Path(args.ziel) / lauf["datum"]
                     ordner.mkdir(parents=True, exist_ok=True)
                     slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
-                    (ordner / f"{slug}.json").write_text(
-                        json.dumps(lauf, ensure_ascii=False, indent=1) + "\n"
+                    schreibe(
+                        ordner / f"{slug}.json",
+                        json.dumps(lauf, ensure_ascii=False, indent=1) + "\n",
                     )
 
             try:
