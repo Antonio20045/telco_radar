@@ -258,9 +258,10 @@ def steht_da(wert: object, text: str) -> bool:
     except ValueError:
         return False
     deutsch = f"{z:,.2f}".replace(",", " ").replace(".", ",").replace(" ", ".")
-    formen = {f"{z:.2f}".replace(".", ","), deutsch}
+    formen = {f"{z:.2f}".replace(".", ","), deutsch, f"{z:.2f}"}
     if z == int(z):
         formen |= {str(int(z)), f"{int(z):,}".replace(",", "."), f"{int(z)},-"}
+        formen |= {f"{int(z)}.-"}
     return any(re.search(rf"(?<![\d,.]){re.escape(f)}(?![\d])", text) for f in formen)
 
 
