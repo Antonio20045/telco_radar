@@ -1,25 +1,27 @@
 name: Gerätepreise (eine Methode)
 
 # Täglich: die eine Methode (scripts/geraete_methode.py) liest je Anbieter aus
-# config/geraete_methode.yaml die nächsten Geräte und eine wechselnde
-# Stichprobe ihrer Kombinationen, im echten Chromium mit ehrlicher Kennung.
-# Ergebnis: data/state/geraete_methode/<datum>/<anbieter>.json, daraus baut
-# render_site die Geräteseite. Bot-Schutz (403, Captcha) wird nicht umgangen;
+# config/geraete_methode.yaml alle Geräte und Kombinationen, die in die Zeit
+# passen, im echten Chromium mit ehrlicher Kennung. Ein Job je Anbieter,
+# höchstens 3 gleichzeitig (NVIDIA-Takt). Jeder Job lädt nur seinen eigenen
+# Ordner hoch; der Sammel-Job legt sie nach data/state/geraete_methode/<datum>/,
+# baut die Seite und liefert sie aus. Die Reihenfolge der Geräte wechselt täglich,
+# so wird über die Tage jedes Gerät erfasst. Bot-Schutz wird nicht umgangen;
 # ein gesperrter Anbieter steht mit 0 Geräten auf der Seite.
 
 on:
   schedule:
-    - cron: "23 3 * * *"
-  # Neue Methode oder neuer Anbieter: sofort ein Lauf, nicht erst nachts
+    - cron: "23 1 * * *"
   push:
     branches: [main]
     paths:
       - 'scripts/geraete_methode.py'
       - 'config/geraete_methode.yaml'
+      - '.github/workflows/geraete-methode.yml'
   workflow_dispatch:
     inputs:
       nur:
-        description: "Nur diese Anbieter (Leerzeichen-getrennt, optional)"
+        description: "Nur diese Anbieter (Komma-getrennt, optional)"
         required: false
         default: ""
 
@@ -31,9 +33,26 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  lauf:
+  liste:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    outputs:
+      namen: ${{ steps.n.outputs.namen }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: n
+        env:
+          NUR: ${{ github.event.inputs.nur }}
+        run: |
+          python3 -c "import os,yaml,json;nur=[x for x in os.environ.get('NUR','').split(',') if x];print('namen='+json.dumps([a['name'] for a in yaml.safe_load(open('config/geraete_methode.yaml'))['anbieter'] if a.get('start') and (not nur or a['name'] in nur)]))" >> "$GITHUB_OUTPUT"
+  anbieter:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        name: ${{ fromJson(needs.liste.outputs.namen) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -47,47 +66,54 @@ jobs:
       - name: Gerätepreise lesen
         env:
           PYTHONPATH: src
-          # sonst bleibt das Protokoll im Puffer und geht bei Abbruch verloren
           PYTHONUNBUFFERED: "1"
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_API_KEY_2: ${{ secrets.LLM_API_KEY_2 }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
-          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          LLM_HTTP_TIMEOUT: "900"
-          LLM_CALL_BUDGET: "600"
-          NUR: ${{ github.event.inputs.nur }}
+          LLM_HTTP_TIMEOUT: "300"
+          LLM_CALL_BUDGET: "300"
+          NAME: ${{ matrix.name }}
         run: |
-          a=$(printf %s "$LLM_API_KEY" | sha256sum | cut -c1-12)
-          b=$(printf %s "$LLM_API_KEY_2" | sha256sum | cut -c1-12)
-          echo "NVIDIA-Konto 1: ${LLM_API_KEY:+gesetzt}, Konto 2: ${LLM_API_KEY_2:+gesetzt}, verschieden: $([ "$a" != "$b" ] && echo ja || echo nein)"
-          MODELL=""
-          [ -n "$LLM_API_KEY$LLM_API_KEY_2" ] && MODELL="--modell nvidia:moonshotai/kimi-k3.1-pro"
-          [ -z "$LLM_API_KEY" ] && [ -n "$LLM_API_KEY_2" ] && MODELL="--modell nvidia2:moonshotai/kimi-k3.1-pro"
-          echo "KI: ${MODELL:-freie Kette}"
           set +e
-          timeout 17400 python scripts/geraete_methode.py \
-            --anbieter config/geraete_methode.yaml ${NUR:+--nur $NUR} \
-            --geraete 3 --kombis 5 --minuten 22 --rpm 10 $MODELL \
-            --aus outputs/geraete_methode --ziel data/state/geraete_methode \
-            2>&1 | tee geraete_methode.log
-          echo "Methode beendet mit ${PIPESTATUS[0]}"
-      - name: Protokoll und Bilder
+          ORDNER="/tmp/eigen/$(echo "$NAME" | tr -c 'A-Za-z0-9\n' '-')"
+          mkdir -p "$ORDNER"
+          timeout 3900 python scripts/geraete_methode.py --anbieter config/geraete_methode.yaml \
+            --nur "$NAME" --geraete 999 --kombis 999 --minuten 60 --rpm 7 \
+            --modell nvidia:moonshotai/kimi-k3.1-pro \
+            --aus "$ORDNER/lauf" --ziel "$ORDNER/daten" 2>&1 | tee "$ORDNER/protokoll.txt"
+          find "$ORDNER" -name 'ki_cache.json' -delete
+          find "$ORDNER" -name '*.png' -delete
+          exit 0
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
-          name: geraete-methode-${{ github.run_id }}
-          path: |
-            geraete_methode.log
-            outputs/geraete_methode/**/*.png
-            outputs/geraete_methode/**/bericht.md
-          if-no-files-found: warn
+          name: geraete-${{ strategy.job-index }}
+          path: /tmp/eigen
           retention-days: 14
-      - name: Daten committen
+  sammeln:
+    needs: anbieter
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: /tmp/neu
+          merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Daten übernehmen und committen
         run: |
+          for f in /tmp/neu/*/daten/*/*.json; do
+            [ -e "$f" ] || continue
+            tag=$(basename "$(dirname "$f")")
+            mkdir -p "data/state/geraete_methode/$tag"
+            cp "$f" "data/state/geraete_methode/$tag/"
+          done
           git config user.name "telco-radar-bot"
           git config user.email "actions@users.noreply.github.com"
           [ -d data/state/geraete_methode ] && git add data/state/geraete_methode

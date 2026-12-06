@@ -13,10 +13,11 @@
 - „Commit“ und „Render-Hook“ laufen bei Erfolg oder `render_ausfall`; der Hook nur nach erfolgreichem Commit.
 - Der Newsletter-Schritt läuft nur bei vollem Erfolg.
 
-## geraete-methode.yml (täglich 03:23 UTC)
-- Liest je Anbieter aus `config/geraete_methode.yaml` die nächsten Geräte und eine täglich wechselnde Stichprobe ihrer Kombinationen (`scripts/geraete_methode.py`, Zeit je Anbieter `--minuten`), im echten Chromium mit ehrlicher Kennung. robots.txt gilt und wird mit derselben Kennung gelesen. Bot-Schutz (403, Captcha) wird nicht umgangen: Stand 04.12.2026 sperren 1&1, MediaMarkt und Saturn die GitHub-Server.
-- KI: mit NVIDIA-Schlüssel (`LLM_API_KEY` beginnt mit `nvapi-`) Kimi über NVIDIA, sonst die freie Kette aus `config/settings.yaml`.
-- Schritte: lesen, „Daten committen“ (`data/state/geraete_methode/`), „Seite bauen“, „Ausliefern und live prüfen“ (`render_deploy.sh geraete.html`). Protokoll und Bilder als Artefakt (14 Tage).
+## geraete-methode.yml (täglich 01:23 UTC)
+- Ein Job je Anbieter aus `config/geraete_methode.yaml` (höchstens 3 gleichzeitig, je 60 min, Job-Timeout 75 min): `scripts/geraete_methode.py` liest ab der Startseite alle Geräte und Kombinationen, die in die Zeit passen; die Reihenfolge der Geräte wechselt täglich. Echtes Chromium, ehrliche Kennung, robots.txt gilt. Bot-Schutz wird nicht umgangen; wird schon robots.txt abgewiesen, meldet das Protokoll „Bot-Schutz“. Stand 06.12.2026 sperrt 1&1 die GitHub-Server; MediaMarkt und Saturn werden über ihre gemeinsame Tarifseite tarife.mediamarkt.de gelesen.
+- Je Gerät: die KI zitiert den Kostenkasten einmal, der Code liest ihn für die weiteren Kombinationen, eine KI-Frage ordnet bis zu 10 Kästen zu. Belegt heißt: mindestens ein Betrag, jeder Betrag steht im Kasten oder in den gewählten Optionen. Der Stand wird nach jedem Gerät gesichert.
+- KI: Kimi über NVIDIA (`LLM_API_KEY`), Ausweich Mistral Large über das zweite NVIDIA-Konto (`LLM_API_KEY_2`). Ist die KI besetzt, wartet das Skript (4 Versuche, 90 s). Nie zwei Läufe gleichzeitig auf einem Schlüssel.
+- Jeder Job lädt nur seinen eigenen Ordner hoch; der Job `sammeln` legt die Tagesdateien nach `data/state/geraete_methode/<datum>/`, committet, baut die Seite und prüft sie live (`render_deploy.sh geraete.html`).
 
 ## Deploy-Prüfung (`scripts/render_deploy.sh <seite>`)
 - Vorbedingung: die lokale, eben committete `site/<seite>` trägt das heutige UTC-Datum.
