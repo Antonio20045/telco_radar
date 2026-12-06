@@ -2,7 +2,7 @@ name: Web Bot Auth Probe
 # Prueft die Unterschrift gegen Cloudflares Pruefstelle. Keine Anbieterseite.
 on:
   push:
-    branches: [claude/web-bot-auth]
+    branches: [claude/web-bot-auth, claude/web-bot-auth-2]
     paths: ["src/telco_radar/web_bot_auth.py", "scripts/web_bot_auth_probe.py", ".github/workflows/web-bot-auth-probe.yml"]
   workflow_dispatch:
 permissions:
@@ -30,3 +30,7 @@ jobs:
           }
           frage test
           if [ -n "$WEB_BOT_AUTH_KEY" ]; then frage eigen; fi
+      - name: Schluesselseite und Dienststand
+        run: |
+          curl -sS --max-time 90 https://telco-radar-signup.onrender.com/gesund; echo
+          curl -sS --max-time 60 -D - https://telco-radar-signup.onrender.com/.well-known/http-message-signatures-directory | head -c 1500; echo
