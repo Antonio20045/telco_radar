@@ -146,7 +146,9 @@ def achsen(b: Browser, ki: Ki) -> dict[str, list[dict]]:
             "Elemente einer Smartphone-Produktseite (Nummer: Text). Antworte "
             '{"speicher": [Nummern], "tarif": [Nummern], "zahlweise": [Nummern], '
             '"erst_klicken": Nummer|null}. Nur Elemente, die eine Wahl sind; '
-            "zahlweise = Einmalkauf oder Ratenpläne; Kundenart (Neu- oder "
+            "zahlweise = Einmalkauf oder Ratenpläne; tarif = einzelne Tarife, keine "
+            "Reiter oder Filter, die nur die angezeigte Liste umschalten (etwa "
+            "Tarifgruppen); Kundenart (Neu- oder "
             "Bestandskunde) ist keine Wahl. Ist eine Wahl erst nach einem "
             "Klick sichtbar (etwa „Tarif ändern“), nenne dieses Element in "
             "erst_klicken.",
