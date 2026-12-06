@@ -25,7 +25,7 @@ jobs:
       - run: git fetch origin claude/geraete-zwischenstand && git checkout FETCH_HEAD -- config
       - id: n
         env:
-          NUR: ""
+          NUR: "MediaMarkt/Saturn,Telekom,o2,mobilcom-debitel,otelo,expert"
         run: |
           python3 -c "import os,yaml,json;nur=[x for x in os.environ.get('NUR','').split(',') if x];print('namen='+json.dumps([a['name'] for a in yaml.safe_load(open('config/geraete_methode.yaml'))['anbieter'] if not nur or a['name'] in nur]))" >> "$GITHUB_OUTPUT"
   anbieter:
