@@ -45,7 +45,7 @@ jobs:
   anbieter:
     needs: liste
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 55
     strategy:
       fail-fast: false
       max-parallel: 12
@@ -79,8 +79,8 @@ jobs:
           set +e
           ORDNER="outputs/voll/$(echo "$NAME" | tr -c 'A-Za-z0-9\n' '-')_$(echo "$TEIL" | tr '/' 'v')"
           mkdir -p "$ORDNER"
-          timeout 3900 python scripts/geraete_methode.py --anbieter config/geraete_methode.yaml \
-            --nur "$NAME" --geraete 999 --kombis 999 --minuten 60 --rpm 5 --teil "$TEIL" \
+          timeout 2700 python scripts/geraete_methode.py --anbieter config/geraete_methode.yaml \
+            --nur "$NAME" --geraete 999 --kombis 999 --minuten 40 --rpm 5 --teil "$TEIL" \
             --modell "$MODELL" \
             --aus "$ORDNER/lauf" --ziel "$ORDNER/daten" 2>&1 | tee "$ORDNER/protokoll.txt"
           find "$ORDNER" -name 'ki_cache.json' -delete
