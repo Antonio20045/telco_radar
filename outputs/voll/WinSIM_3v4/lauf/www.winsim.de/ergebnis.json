@@ -1,0 +1,582 @@
+{
+ "anbieter": "WinSIM",
+ "start": "https://www.winsim.de/handys",
+ "datum": "2026-12-06",
+ "modell": "nvidia:moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 42,
+ "geraete": [
+  {
+   "url": "https://www.winsim.de/handys/apple/iphone-17-pro",
+   "soll": 6,
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB"
+    ],
+    "zahlweise": [
+     "36 Monate",
+     "24 Monate",
+     "Sofort"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 31.0,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 3.99,
+      "monat_gesamt_eur": 34.99,
+      "kasten": "34,99 € mtl.\niPhone 17 Pro 31,00 € mtl.\n31,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\niPhone 17 Pro 49,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "a6646910fb.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 46.5,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 50.49,
+      "kasten": "50,49 € mtl.\niPhone 17 Pro 46,50 € mtl.\n46,50 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\niPhone 17 Pro 49,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "727ef1e309.png",
+     "gewaehlt": [
+      "256 GB",
+      "24 Monate"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1165.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 3.99,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 1.195,98 €\niPhone 17 Pro 1.165,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "6bcd50da04.png",
+     "gewaehlt": [
+      "256 GB",
+      "Sofort"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 89.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 37.0,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro 37,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 119,98 € iPhone 17 Pro 89,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "3638c561ec.png",
+     "gewaehlt": [
+      "512 GB",
+      "36 Monate"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 89.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 55.5,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro 55,50 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 119,98 € iPhone 17 Pro 89,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "6010a57ded.png",
+     "gewaehlt": [
+      "512 GB",
+      "24 Monate"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1421.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 1.451,98 € iPhone 17 Pro 1.421,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "1fa5db97ed.png",
+     "gewaehlt": [
+      "512 GB",
+      "Sofort"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.winsim.de/handys/apple/iphone-air",
+   "soll": 6,
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB"
+    ],
+    "zahlweise": [
+     "36 Monate",
+     "24 Monate",
+     "Sofort"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "iPhone Air",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 89.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 23,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 26.99,
+      "kasten": "26,99 € mtl.\niPhone Air 23,00 € mtl.\n23,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 119,98 €\niPhone Air 89,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "c1a021b6f6.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Air",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 89.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 34.5,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": 3.99,
+      "monat_gesamt_eur": 38.49,
+      "kasten": "38,49 € mtl. iPhone Air 34,50 € mtl. 34,50 € mtl. Allnet Flat 10 GB Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 119,98 € iPhone Air 89,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "19f293de07.png",
+     "gewaehlt": [
+      "256 GB",
+      "24 Monate"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Air",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 917.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 3.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 947,98 €\niPhone Air 917,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "b33181e7fa.png",
+     "gewaehlt": [
+      "256 GB",
+      "Sofort"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Air",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 39.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 31.0,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 34.99,
+      "kasten": "Monatlicher Gesamtpreis iPhone Air 31,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone Air 39,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [
+      "monat_gesamt_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "9d05dd2063.png",
+     "gewaehlt": [
+      "512 GB",
+      "36 Monate"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Air",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 39.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 46.5,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 50.49,
+      "kasten": "Monatlicher Gesamtpreis iPhone Air 46,50 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone Air 39,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [
+      "monat_gesamt_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "6efa808f37.png",
+     "gewaehlt": [
+      "512 GB",
+      "24 Monate"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Air",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1155.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 1.185,98 € iPhone Air 1.155,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ce2a8cece3.png",
+     "gewaehlt": [
+      "512 GB",
+      "Sofort"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.winsim.de/handys/google/pixel-11",
+   "soll": 6,
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB"
+    ],
+    "zahlweise": [
+     "36 Monate",
+     "24 Monate",
+     "Sofort"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Pixel 11",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 17.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 20.99,
+      "kasten": "20,99 € mtl. Pixel 11 17,00 € mtl. 17,00 € mtl. Allnet Flat 10 GB Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 89,98 € Pixel 11 59,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "5364f5aadf.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Pixel 11",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 25.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 3.99,
+      "monat_gesamt_eur": 29.49,
+      "kasten": "29,49 € mtl.\nPixel 11 25,50 € mtl.\n25,50 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 89,98 €\nPixel 11 59,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "9a676b21d3.png",
+     "gewaehlt": [
+      "256 GB",
+      "24 Monate"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Pixel 11",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 671.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmaliger Gerätepreis 671,99 €\nMonatlicher Gesamtpreis Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 701,98 €\nPixel 11 671,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "4e449dd405.png",
+     "gewaehlt": [
+      "256 GB",
+      "Sofort"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Pixel 11",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 21.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 3.99,
+      "monat_gesamt_eur": 24.99,
+      "kasten": "24,99 € mtl. Pixel 11 21,00 € mtl. 21,00 € mtl. Allnet Flat 10 GB Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 79,98 € Pixel 11 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "307ef12949.png",
+     "gewaehlt": [
+      "512 GB",
+      "36 Monate"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Pixel 11",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 31.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 35.49,
+      "kasten": "35,49 € mtl. Pixel 11 31,50 € mtl. 31,50 € mtl. Allnet Flat 10 GB Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 79,98 € Pixel 11 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "8369781c2b.png",
+     "gewaehlt": [
+      "512 GB",
+      "24 Monate"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Pixel 11",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 805.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 3.99,
+      "kasten": "Einmaliger Gerätepreis 805,99 € ... Monatlicher Gesamtpreis Allnet Flat 10 GB Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 835,98 € Pixel 11 805,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "5859cbe46f.png",
+     "gewaehlt": [
+      "512 GB",
+      "Sofort"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.winsim.de/handys/honor/600",
+   "soll": 3,
+   "achsen": {
+    "zahlweise": [
+     "36 Monate",
+     "24 Monate",
+     "Sofort"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "HONOR 600",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 10.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 3.99,
+      "monat_gesamt_eur": 13.99,
+      "kasten": "13,99 € mtl. HONOR 600 10,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 99,98 € HONOR 600 69,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "f1eab20f1a.png",
+     "gewaehlt": [
+      "36 Monate"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "HONOR 600",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 15,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 18.99,
+      "kasten": "18,99 € mtl. HONOR 600 15,00 € mtl. 15,00 € mtl. Allnet Flat 10 GB Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 99,98 € HONOR 600 69,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "b2eba4cb01.png",
+     "gewaehlt": [
+      "24 Monate"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "HONOR 600",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 429.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmaliger Gerätepreis 429,99 € ... Monatlicher Gesamtpreis Allnet Flat 10 GB Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 459,98 € HONOR 600 429,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "89ae3585d6.png",
+     "gewaehlt": [
+      "Sofort"
+     ]
+    }
+   ]
+  }
+ ]
+}

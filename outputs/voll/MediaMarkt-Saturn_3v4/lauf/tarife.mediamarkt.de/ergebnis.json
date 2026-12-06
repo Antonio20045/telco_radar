@@ -1,0 +1,205 @@
+{
+ "anbieter": "MediaMarkt/Saturn",
+ "start": "https://tarife.mediamarkt.de/smartphones/",
+ "datum": "2026-12-06",
+ "modell": "nvidia:moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 66,
+ "geraete": [
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/apple/iphone-17e/",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Apple iPhone 17e",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 100GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 44.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät einmalig 1,– €\nTarif monatlich 44,99 €\n44,99 € 39,99 € Anschlussgebühr"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "754e968357.png",
+     "gewaehlt": []
+    }
+   ]
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/apple/iphone-duo/",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Apple iPhone Duo",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 999,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 79.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Speicher 256 GB\n256 GB Gewählter Speicher: 256 GB\nGewählter Speicher: 256 GB 256 GB\nGerät einmalig 999,– €\nTarif monatlich 79,99 €\n79,99 € 39,99 € Anschlussgebühr\nApple iPhone Duo 999,– €\nStar White 256 GB\nLieferung + 5,95 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "751990d34b.png",
+     "gewaehlt": []
+    }
+   ]
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/google/pixel-10a/",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Google Pixel 10a",
+      "speicher_gb": 128,
+      "tarif": "Allnet Flat 50GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 1.0,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 29.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät einmalig 1,– € Tarif monatlich 29,99 € 29,99 € 39,99 € Anschlussgebühr, ab dem 25. Monat 34,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "a5e1e1f76c.png",
+     "gewaehlt": []
+    }
+   ]
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/google/pixel-9-pro/",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Google Pixel 9 Pro",
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 94.95,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät einmalig 1,– € Tarif monatlich 94,95 € 94,95 € 39,99 € Anschlussgebühr"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "9759bbde2e.png",
+     "gewaehlt": []
+    }
+   ]
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/honor/magic-8-lite/",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Honor Magic 8 Lite",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 25GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 1.0,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 24.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät einmalig 1,– € Tarif monatlich 24,99 € 24,99 € 39,99 € Anschlussgebühr, ab dem 25. Monat 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "d2d5654cbe.png",
+     "gewaehlt": []
+    }
+   ]
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/nubia/flip-5g/",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Nubia Flip 5G",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 50GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 39.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät einmalig 1,– €\nTarif monatlich 39,99 €\n39,99 € 39,99 € Anschlussgebühr\nNubia Flip 5G 1,– €\nBlack 256 GB\nLieferung + 5,95 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "49836d99f7.png",
+     "gewaehlt": []
+    }
+   ]
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/samsung/galaxy-a18/",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Samsung Galaxy A18 LTE",
+      "speicher_gb": 128,
+      "tarif": "Allnet Flat 20GB",
+      "laufzeit_monate": null,
+      "heute_eur": 49.99,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 12.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät einmalig 49,99 €\nTarif monatlich 12,99 €\n12,99 € 39,99 € Anschlussgebühr, ab dem 25. Monat 24,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "acbeb51f22.png",
+     "gewaehlt": []
+    }
+   ]
+  }
+ ]
+}

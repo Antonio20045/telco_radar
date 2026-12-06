@@ -1,0 +1,15 @@
+{
+ "anbieter": "smartmobil",
+ "start": "https://www.smartmobil.de/handys",
+ "datum": "2026-12-06",
+ "modell": "nvidia:moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 40,
+ "geraete": [
+  {
+   "url": "https://www.smartmobil.de/handys/apple/iphone-17",
+   "soll": 0,
+   "kombinationen": [],
+   "fehler": "LLM call failed after 31 attempts / 300s budget: retryable status 429: {\"status\":429,\"title\":\"Too Many Requests\"}"
+  }
+ ]
+}

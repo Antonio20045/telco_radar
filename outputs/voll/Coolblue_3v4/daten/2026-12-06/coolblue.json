@@ -1,0 +1,101 @@
+{
+ "anbieter": "Coolblue",
+ "start": "https://www.coolblue.de/handys",
+ "datum": "2026-12-06",
+ "modell": "nvidia:moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 11,
+ "geraete": [
+  {
+   "url": "https://www.coolblue.de/produkt/968961/apple-iphone-17-256gb-schwarz.html",
+   "soll": 2,
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Apple iPhone 17 256GB Schwarz",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1009,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "UVP€ 1.099,-\nUVP€ 1.099,- € 1.009,-\nOder € 87,60\nGesamtbetrag € 1.051,19"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "5d0dfd8889.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "672ee9d22a.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/984425/samsung-galaxy-s26-fe-256gb-gruen-5g.html",
+   "soll": 2,
+   "achsen": {
+    "speicher": [
+     "128 GB",
+     "256 GB"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "52cdc51d60.png",
+     "gewaehlt": [
+      "128 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Samsung Galaxy S26 FE",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 619.0,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "UVP€ 899,- € 619,- Oder € 53,74 Gesamtbetrag € 644,88"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ea28456d02.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,69 @@
+{
+ "anbieter": "mobilcom-debitel",
+ "start": "https://www.freenet.de/handys-smartphones/handys-mit-vertrag/",
+ "datum": "2026-12-06",
+ "modell": "nvidia:moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 10,
+ "geraete": [
+  {
+   "url": "https://www.freenet.de/p/P-M-4234664",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "iPhone 16 Pro",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "00 € Speicherplatz 256 GB"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "df5bd1c76a.png",
+     "gewaehlt": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.freenet.de/p/P-M-4511851",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "00 €\nSpeicherplatz 128 GB"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "886d28a504.png",
+     "gewaehlt": []
+    }
+   ]
+  }
+ ]
+}

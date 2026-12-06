@@ -1,0 +1,149 @@
+{
+ "anbieter": "Coolblue",
+ "start": "https://www.coolblue.de/handys",
+ "datum": "2026-12-06",
+ "modell": "nvidia:moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 10,
+ "geraete": [
+  {
+   "url": "https://www.coolblue.de/produkt/960969/samsung-galaxy-a56-128gb-schwarz-5g-enterprise-edition.html",
+   "soll": 1,
+   "achsen": {},
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Samsung Galaxy A56 128GB Schwarz 5G Enterprise Edition",
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 333.99,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "UVP € 489,-\n€ 489,- € 333,99\nim Wert von € 94,99\nOder € 29,-\nGesamtbetrag € 347,95"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "0f8d8faf48.png",
+     "gewaehlt": []
+    }
+   ]
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/984425/samsung-galaxy-s26-fe-256gb-gruen-5g.html",
+   "soll": 2,
+   "achsen": {
+    "speicher": [
+     "128 GB",
+     "256 GB"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "52cdc51d60.png",
+     "gewaehlt": [
+      "128 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Samsung Galaxy S26 FE 256GB Grün 5G",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 619,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "UVP€ 899,- € 619,- Oder € 53,74 Gesamtbetrag € 644,88"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ea28456d02.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    }
+   ]
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/986152/apple-iphone-18-pro-max-512gb-bordeauxrot.html",
+   "soll": 4,
+   "achsen": {
+    "speicher": [
+     "1 TB",
+     "2 TB",
+     "256 GB",
+     "512 GB"
+    ]
+   },
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "6633d9821b.png",
+     "gewaehlt": [
+      "1 TB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "927e803aa7.png",
+     "gewaehlt": [
+      "2 TB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "d0f94675f3.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 18 Pro Max 512GB Bordeauxrot",
+      "speicher_gb": 512,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1764,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "UVP € 1.849,-\n€ 1.849,- € 1.764,-\nOder € 153,15\nGesamtbetrag € 1.837,75"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "6965863d74.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ]
+  }
+ ]
+}

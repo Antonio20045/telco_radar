@@ -1,0 +1,291 @@
+=== o2: https://www.o2online.de/handys/
+LLM call fatal (no retry): HTTP 401: Unauthorized access
+Model nvidia2:mistralai/mistral-large-4-1t-a52b is not usable on this account - skipping it for the rest of this run
+Falling back to groq:openai/gpt-oss-120b
+Model groq:openai/gpt-oss-120b is not usable on this account - skipping it for the rest of this run
+Falling back to groq:qwen/qwen3.8-27b
+Model groq:qwen/qwen3.8-27b is not usable on this account - skipping it for the rest of this run
+Falling back to mistral:mistral-small-latest
+LLM call fatal (no retry): HTTP 401: {"detail":"Invalid API Key"}
+
+Model mistral:mistral-small-latest is not usable on this account - skipping it for the rest of this run
+Falling back to cloudflare:@cf/zai-org/glm-4.7-flash
+Model cloudflare:@cf/zai-org/glm-4.7-flash is not usable on this account - skipping it for the rest of this run
+Falling back to cloudflare:@cf/google/gemma-4-26b-a4b-it
+Model cloudflare:@cf/google/gemma-4-26b-a4b-it is not usable on this account - skipping it for the rest of this run
+Falling back to groq:openai/gpt-oss-20b
+Model groq:openai/gpt-oss-20b is not usable on this account - skipping it for the rest of this run
+Falling back to ovh:gpt-oss-120b
+  KI besetzt (ValueError), warte 90 s
+LLM call failed (attempt 1, busy after 0.8s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"9366d54d5a317014a3604e38924b1942"
+} - retrying in 1s (299s budget left)
+LLM call failed (attempt 2, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"a5886d31a7c232674bf7c66f42fd245e"
+} - retrying in 2s (298s budget left)
+LLM call failed (attempt 3, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"bb174573d55a94257870024f4d667a71"
+} - retrying in 3s (295s budget left)
+LLM call failed (attempt 4, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"daf4b34de57c06791448d439c2b3f60f"
+} - retrying in 5s (291s budget left)
+LLM call failed (attempt 5, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"591edb7945e43a049ac4df54b940235b"
+} - retrying in 5s (286s budget left)
+LLM call failed (attempt 6, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"a401d6414f16184d0ab4fd159d37246f"
+} - retrying in 8s (280s budget left)
+LLM call failed (attempt 7, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"9401367f980d447d2fe1b71797cc6f1e"
+} - retrying in 8s (271s budget left)
+LLM call failed (attempt 8, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"9ce08715ed0c3b4c042dda3d753d5e7c"
+} - retrying in 10s (263s budget left)
+LLM call failed (attempt 9, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"8f257c1e2dd3c44b08abd3699d637716"
+} - retrying in 10s (252s budget left)
+LLM call failed (attempt 10, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"0d1798291ef4a74d2a064a02ddf64102"
+} - retrying in 10s (241s budget left)
+LLM call failed (attempt 11, busy after 0.9s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"84645b17b138a126b34d0c24c920f316"
+} - retrying in 10s (230s budget left)
+LLM call failed (attempt 12, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"0fbd5a608ddc6a64dced920ef7ef672a"
+} - retrying in 10s (220s budget left)
+LLM call failed (attempt 13, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"f87a005f597feb3397c61428ddae1033"
+} - retrying in 10s (209s budget left)
+LLM call failed (attempt 14, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"0425014db86ade47097e5b41d0ed7d0b"
+} - retrying in 10s (198s budget left)
+LLM call failed (attempt 15, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"73782638ffd52c075f71f0767173bb26"
+} - retrying in 10s (188s budget left)
+LLM call failed (attempt 16, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"c22eb07cf296eb7250db792a9c00c403"
+} - retrying in 10s (177s budget left)
+LLM call failed (attempt 17, busy after 0.8s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"d09b1554a1db706e9a27391dad0f2870"
+} - retrying in 10s (166s budget left)
+LLM call failed (attempt 18, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"d71bfa1e50fb9a66c7d8976eef229706"
+} - retrying in 10s (156s budget left)
+LLM call failed (attempt 19, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"0eb45a6ff859507bb469c445d1eb6373"
+} - retrying in 10s (145s budget left)
+LLM call failed (attempt 20, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"23df1f1783ae14081aac7d4f49f6ac49"
+} - retrying in 10s (134s budget left)
+LLM call failed (attempt 21, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"9aedde77e8bede61e8fe073f30886b47"
+} - retrying in 10s (124s budget left)
+LLM call failed (attempt 22, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"8d3185122e5d8320446d8b1d804e141f"
+} - retrying in 10s (113s budget left)
+LLM call failed (attempt 23, busy after 0.8s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"b9b5971b4579602945995e5053486227"
+} - retrying in 10s (102s budget left)
+LLM call failed (attempt 24, busy after 0.8s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"e62a7c5094b48e301689081132f1a225"
+} - retrying in 10s (92s budget left)
+LLM call failed (attempt 25, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"4b5f3275aaffc92c8a2d5d36938c8945"
+} - retrying in 10s (81s budget left)
+LLM call failed (attempt 26, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"1732a9193ce56f5d165d8911387f5c4f"
+} - retrying in 10s (70s budget left)
+LLM call failed (attempt 27, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"08363b27bb7c4065c2efae3b58304b48"
+} - retrying in 10s (60s budget left)
+LLM call failed (attempt 28, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"7daba7145cada85c771ee24411d93514"
+} - retrying in 10s (49s budget left)
+LLM call failed (attempt 29, busy after 0.8s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"ff28dc3ecf7bd35d9355e93ac22d1b35"
+} - retrying in 10s (38s budget left)
+LLM call failed (attempt 30, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"ef71e2036cf1fd07fc9ae315dbc3ad17"
+} - retrying in 10s (27s budget left)
+LLM call failed (attempt 31, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"bf712748acf0f05a556a16796dff0c6d"
+} - retrying in 10s (17s budget left)
+Model ovh:gpt-oss-120b did not answer (LLM call failed after 32 attempts / 300s budget: retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"4b1098047119621768a45149a7148f48)
+Falling back to ovh:qwen3.5-397b-a17b
+LLM call failed (attempt 1, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"7983722018285c7b4eca0d060ad61562"
+} - retrying in 1s (299s budget left)
+LLM call failed (attempt 2, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"68f4ab63ffeef471763ab443d673d534"
+} - retrying in 2s (298s budget left)
+LLM call failed (attempt 3, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"b459ae3313ee207fb48e9e2f23b1536e"
+} - retrying in 3s (295s budget left)
+LLM call failed (attempt 4, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"cc1fc83b62ae994ff10f8b65597bf23f"
+} - retrying in 5s (291s budget left)
+LLM call failed (attempt 5, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"ca6e65382862bd63bd2cfc26fd9b2932"
+} - retrying in 5s (286s budget left)
+LLM call failed (attempt 6, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"eae8ce588156c42d230d9366fb094618"
+} - retrying in 8s (280s budget left)
+LLM call failed (attempt 7, busy after 0.8s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"b4e6e64f13c00e3e546cc50ab60e0d57"
+} - retrying in 8s (271s budget left)
+LLM call failed (attempt 8, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"a04c3d4fdc764e60c531e85e5977245b"
+} - retrying in 10s (263s budget left)
+LLM call failed (attempt 9, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"0a6ccc39c1b8684ef5b76d484a48c338"
+} - retrying in 10s (252s budget left)
+LLM call failed (attempt 10, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"f6a2e15ecaf4ce20af7b2a1ca63b1a16"
+} - retrying in 10s (241s budget left)
+LLM call failed (attempt 11, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"187e48190ff92330314eae23f8fa144a"
+} - retrying in 10s (231s budget left)
+LLM call failed (attempt 12, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"0baf60189352946922e4bd28989a5053"
+} - retrying in 10s (220s budget left)
+LLM call failed (attempt 13, busy after 0.8s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"9f8d9e0482534d273359b21e16629c66"
+} - retrying in 10s (209s budget left)
+LLM call failed (attempt 14, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"0ca31661db8ffe6312af8b0b47ea856d"
+} - retrying in 10s (199s budget left)
+LLM call failed (attempt 15, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"f9003d3e1381db74870f457e60002f2d"
+} - retrying in 10s (188s budget left)
+LLM call failed (attempt 16, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"8dbb97018ff5be41a1f9ef33869e0174"
+} - retrying in 10s (177s budget left)
+LLM call failed (attempt 17, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"ebf47d1748eddf53e27ca13a7bb59714"
+} - retrying in 10s (167s budget left)
+LLM call failed (attempt 18, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"e261b016d83b6d1b3caca275c88b5117"
+} - retrying in 10s (156s budget left)
+LLM call failed (attempt 19, busy after 0.8s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"ab83271181a2187865a55e39b542f920"
+} - retrying in 10s (145s budget left)
+LLM call failed (attempt 20, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"3cd56d330be83024812f2962f035416d"
+} - retrying in 10s (135s budget left)
+LLM call failed (attempt 21, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"2c354536572d5039a1660139bbcd366d"
+} - retrying in 10s (124s budget left)
+LLM call failed (attempt 22, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"42df39534defbb5c681333070939bf3d"
+} - retrying in 10s (113s budget left)
+LLM call failed (attempt 23, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"951b387201202844c824896d70b78442"
+} - retrying in 10s (103s budget left)
+LLM call failed (attempt 24, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"56fd53511dad456e5ebddf67900dd537"
+} - retrying in 10s (92s budget left)
+LLM call failed (attempt 25, busy after 0.8s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"c82e2617d37bbd43c8e0e543b7cdfc23"
+} - retrying in 10s (81s budget left)
+LLM call failed (attempt 26, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"6e80c57973300d012ad8545b45d7a368"
+} - retrying in 10s (71s budget left)
+LLM call failed (attempt 27, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"ba81002d62e0f15e5977bf22fa9a513b"
+} - retrying in 10s (60s budget left)
+LLM call failed (attempt 28, busy after 0.7s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"9eb12d24ef86cb593d70f56635947c17"
+} - retrying in 10s (49s budget left)
+LLM call failed (attempt 29, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"5da8591b070cee07b757376124cbd627"
+} - retrying in 10s (39s budget left)
+LLM call failed (attempt 30, busy after 0.6s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"3a1d596f89113d053904d00a98dd320c"
+} - retrying in 10s (28s budget left)
+LLM call failed (attempt 31, busy after 0.8s): retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"e8f6e73432ca4079d9d2a4569d6f1369"
+} - retrying in 10s (17s budget left)
+Model ovh:qwen3.5-397b-a17b did not answer (LLM call failed after 32 attempts / 300s budget: retryable status 429: {
+  "message":"API rate limit exceeded",
+  "request_id":"47d55e6193c5ef6b02e6d050a697e676)
+  KI besetzt (RuntimeError), warte 90 s
+LLM call fatal (no retry): HTTP 401: Unauthorized access
+Model nvidia2:mistralai/mistral-large-4-1t-a52b is not usable on this account - skipping it for the rest of this run
+  KI besetzt (LLMModelUnavailable), warte 90 s
+LLM call fatal (no retry): HTTP 401: Unauthorized access
+Model nvidia2:mistralai/mistral-large-4-1t-a52b is not usable on this account - skipping it for the rest of this run
+  Anbieter abgebrochen: LLMModelUnavailable: LLM fatal error: HTTP 401: Unauthorized access
+
+# Gerätepreise, eine Methode
+
+Modell nvidia2:mistralai/mistral-large-4-1t-a52b; 0 KI-Aufrufe, Eingabe ca. 0 Token, größter 0, längster 0 s; Dauer 14.8 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+
+Quote: 0 von 0 Kombinationen mit belegtem Preis
+
