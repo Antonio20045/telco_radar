@@ -15,7 +15,6 @@ from .config import Config
 from .dedupe import ReportedTopics
 from .models import Item
 from .report import bilder as report_bilder
-from .report import geraete_bewegung
 from .report.ausfall import Ausfall
 from .report.html import render_site
 from .uebersetzung import stufe as uebersetzung_stufe
@@ -78,9 +77,6 @@ def bericht_schreiben(
     }
     if redaktion_ausfall:
         report_json["redaktion_ausfall"] = redaktion_ausfall
-    report_json["geraete_bewegung"] = geraete_bewegung.fuer_bericht(
-        root, heute, reports_dir
-    )
     json_path = reports_dir / f"{heute.isoformat()}.json"
     bericht = Bericht(report_path, json_path, report_json)
     _json_schreiben(bericht)

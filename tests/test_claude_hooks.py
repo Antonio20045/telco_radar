@@ -494,7 +494,7 @@ def test_nie_eingerichtete_einstellungen_meldet_nur_der_stand(tmp_path):
 
 def test_ordner_claude_md_fehlt_oder_ist_zu_lang(tmp_path):
     _ordner(tmp_path)
-    (tmp_path / waechter_claude.ORDNER_CLAUDE_MD[1] / "CLAUDE.md").unlink()
+    (tmp_path / waechter_claude.ORDNER_CLAUDE_MD[0] / "CLAUDE.md").unlink()
     lang = tmp_path / "src" / "x" / "CLAUDE.md"
     lang.parent.mkdir()
     lang.write_text("z\n" * (waechter_claude.ORDNER_ZEILEN + 1), "utf-8")

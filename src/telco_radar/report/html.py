@@ -17,9 +17,8 @@ from bs4 import BeautifulSoup
 
 from . import anbieter_farben as _anbieter_farben, bilder as report_bilder
 from .ausfall import NEWSLETTER_TEIL, Ausfall, ohne_konfiguration
-from . import diff_bilder, differenzierung_bericht, geraete_fragmente
-from . import differenzierung_view, geraete_belege, geraete_teurer, wettbewerb_puls
-from . import geraete_ratenwort as _rw, geraete_tco_grafik as _geraete_tco_grafik
+from . import diff_bilder, differenzierung_bericht
+from . import differenzierung_view, wettbewerb_puls
 from . import fruehwarnung as fruehwarnung_mod, lieferzeit_view as lieferzeit_view_mod
 from . import glas as glas_mod, ki_vorschau, luecken as luecken_mod
 from . import newsletter_protokoll, rechtstexte as rechtstexte_mod
@@ -29,7 +28,7 @@ from .differentiation import DIFF_THEMES
 from .promo import prepare_promo_view
 from .thema import build_thema_view
 from .wettbewerb import anker as _wb_anker, build_wettbewerb_view
-from ..analyze import ctm, geraete_pruefkennzahlen
+from ..analyze import ctm
 from ..analyze import ki_inhalte, ki_modelle, themen_store
 from ..analyze.diff_curator import DiffStore
 from ..analyze.begriffe import (
@@ -124,7 +123,6 @@ def _env() -> Environment:
     )
     env.filters["domain"] = lambda u: urlsplit(u or "").netloc.removeprefix("www.")
     env.filters["date_de"] = _fmt_date_de
-    env.filters.update(euro=_geraete_tco_grafik.euro, schnitt=_rw.schnitt_anzeige)
     env.filters["monat_de"] = _fmt_monat_de
     env.globals.update(startseite_mod.VORLAGEN_HELFER)
     return env
@@ -1178,7 +1176,6 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
                     for feld in ("image", "image_w", "image_h"):
                         h.pop(feld, None)
     state_dir = reports_dir.parent / "state"
-    ausfaelle.extend(geraete_belege.installiere(env, state_dir, reports))
     themen = themen_store.lade_themen(state_dir)
     for thema in themen:
         for item in thema.get("items") or []:
@@ -1190,48 +1187,11 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
         for t in themen
     ]
 
-    from ..geraete_config import lade_katalog, lade_quellen as _lade_geraetequellen
-    from . import geraete_view as geraete_view_mod
+    from .. import geraete_methode
 
-    try:
-        geraete = geraete_view_mod.aufbereiten(
-            state_dir,
-            _lade_geraetequellen(_wurzel),
-            lade_katalog(_wurzel),
-            heute=reports[0].get("date", "") if reports else "",
-        )
-        ausfaelle += geraete_belege.zeilenbelege(env, state_dir, lade_katalog(_wurzel))
-    except Exception as exc:  # noqa: BLE001
-        log.error("Geraetedaten nicht aufbereitbar: %s: %s", type(exc).__name__, exc)
-        geraete = geraete_view_mod.leer(f"{type(exc).__name__}: {exc}")
-        ausfaelle.append(Ausfall.aus_ausnahme("Gerätedaten", exc))
-    ausfaelle.extend(geraete["ausfaelle"])
-    env.globals["geraete_verlinkt"] = bool(geraete["bilanz"].get("schwelle_erreicht"))
-
-    from . import geraete_radar as _geraete_radar_mod
-
-    try:
-        _portfolio = {
-            "lifecycle": geraete["lifecycle"],
-            "auffaellig": geraete["auffaellig"],
-            "lifecycle_sichtbar": geraete["lifecycle_sichtbar"],
-            "nachfolger_sichtbar": geraete["nachfolger_sichtbar"],
-            "fenster_tage": geraete["fenster_tage"],
-        }
-        radar_view = _geraete_radar_mod.radar(
-            geraete["tco"],
-            geraete["vergleich"]["ohne_vertrag"],
-            geraete["quellenlage"],
-            alarme=geraete["alarme"],
-            portfolio=_portfolio,
-        )
-    except Exception as exc:  # noqa: BLE001
-        log.error(
-            "Wettbewerbs-Radar nicht aufbereitbar: %s: %s", type(exc).__name__, exc
-        )
-        radar_view = _geraete_radar_mod.leer()
-        ausfaelle.append(Ausfall.aus_ausnahme("Wettbewerbs-Radar", exc))
-    env.globals["radar_verlinkt"] = bool(radar_view["hat_vergleichbare_zeilen"])
+    geraete = geraete_methode.aufbereiten(state_dir / "geraete_methode")
+    env.globals["geraete_verlinkt"] = geraete["hat_daten"]
+    env.globals["radar_verlinkt"] = False
 
     rechtstexte = rechtstexte_mod.alle(_wurzel)
     env.globals["rechtstexte_verlinkt"] = {t.schluessel for t in rechtstexte}
@@ -1678,43 +1638,8 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
         encoding="utf-8",
     )
 
-    try:
-        from . import geraete_export_anbieter as _geraete_export
-
-        geraete["export"] = _geraete_export.schreibe_exporte(
-            site_dir,
-            geraete.get("bestand") or [],
-            geraete.get("alle_punkte") or [],
-            geraete.get("katalog_obj"),
-            stand=geraete.get("stand", ""),
-            tco=(geraete.get("tco") or {}).get("export"),
-            radar=radar_view,
-            modelle=geraete.get("katalog_modelle"),
-        )
-    except Exception as exc:  # noqa: BLE001
-        log.error("Geraete-Export gescheitert: %s: %s", type(exc).__name__, exc)
-        from . import geraete_export_anbieter as _geraete_export
-
-        geraete["export"] = _geraete_export.leer()
-        radar_view["export"] = _geraete_export.leer()["radar"]
-        ausfaelle.append(Ausfall.aus_ausnahme("Geräte-Export", exc))
-    else:
-        radar_view["export"] = geraete["export"]["radar"]
-
     (site_dir / "geraete.html").write_text(
-        env.get_template("geraete.html.j2").render(
-            prefix="",
-            geraete=geraete,
-            radar=radar_view,
-            teurer=geraete_teurer.listen(geraete),
-        ),
-        encoding="utf-8",
-    )
-    fragmente = geraete_fragmente.vorbereiten(site_dir, env, geraete, radar_view)
-    for fragment_pfad, fragment_text in fragmente.items():
-        fragment_pfad.write_text(fragment_text, encoding="utf-8")
-    (site_dir / "geraete-quellen.html").write_text(
-        env.get_template("geraete_quellen.html.j2").render(prefix="", geraete=geraete),
+        env.get_template("geraete.html.j2").render(prefix="", geraete=geraete),
         encoding="utf-8",
     )
 
@@ -1774,7 +1699,6 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
             newsletter=newsletter_protokoll.aufbereiten(
                 state_dir / "newsletter_stats.jsonl"
             ),
-            geraete_pruefung=geraete_pruefkennzahlen.aufbereiten(state_dir),
             by_region=by_region,
             news_sources=news_sources,
             tech_themes=tech_themes,
@@ -1826,7 +1750,7 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
         ("protokoll.html", _redirect_html("transparenz.html")),
         ("sources.html", _redirect_html("transparenz.html#bestand")),
         ("wettbewerber.html", _redirect_html("wettbewerb.html")),
-        ("wettbewerbsradar.html", _redirect_html("geraete.html#tafel-radar")),
+        ("wettbewerbsradar.html", _redirect_html("geraete.html")),
         ("ki.html", ki_html),
         *ki_seite.kapitel_seiten(env),
     ):

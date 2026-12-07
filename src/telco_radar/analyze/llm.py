@@ -393,7 +393,7 @@ def _complete_openai(
         "max_tokens": max_tokens,
         "temperature": DEFAULT_TEMPERATURE,
     }
-    if "deepseek" in model.lower():
+    if any(name in model.lower() for name in ("deepseek", "kimi")):
         payload["chat_template_kwargs"] = {"thinking": False}
     headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
     return _post_with_retries(

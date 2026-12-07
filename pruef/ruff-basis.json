@@ -20,11 +20,6 @@
   "SIM102": 2,
   "SIM222": 1
  },
- "scripts/geraete_fragment_wachstum.py": {
-  "DTZ011": 1,
-  "E501": 1,
-  "F541": 1
- },
  "scripts/kostenrechnung.py": {
   "E501": 2
  },
@@ -120,11 +115,6 @@
   "B905": 1,
   "E501": 10
  },
- "src/telco_radar/analyze/buendel_abdeckung.py": {
-  "D101": 2,
-  "D102": 1,
-  "D103": 2
- },
  "src/telco_radar/analyze/category_sweep.py": {
   "D103": 1,
   "E501": 4
@@ -164,17 +154,6 @@
   "C901": 1,
   "E501": 1
  },
- "src/telco_radar/analyze/geraete_lifecycle.py": {
-  "C901": 1,
-  "DTZ007": 1,
-  "UP045": 16
- },
- "src/telco_radar/analyze/geraete_store.py": {
-  "C901": 1,
-  "D102": 9,
-  "UP035": 1,
-  "UP045": 24
- },
  "src/telco_radar/analyze/highlight_topics.py": {
   "C901": 1,
   "I001": 1
@@ -198,9 +177,6 @@
   "D102": 4,
   "UP037": 1
  },
- "src/telco_radar/analyze/tco_store.py": {
-  "D102": 3
- },
  "src/telco_radar/analyze/themen_store.py": {
   "D103": 2
  },
@@ -220,48 +196,6 @@
  },
  "src/telco_radar/collect/ct_log.py": {
   "D102": 5
- },
- "src/telco_radar/collect/geraete/__init__.py": {
-  "C901": 1,
-  "E501": 1,
-  "E741": 3,
-  "SIM102": 2
- },
- "src/telco_radar/collect/geraete/autoerkennung.py": {
-  "SIM905": 1,
-  "UP045": 7
- },
- "src/telco_radar/collect/geraete/congstar.py": {
-  "C901": 1,
-  "I001": 1,
-  "UP045": 6
- },
- "src/telco_radar/collect/geraete/o2.py": {
-  "C901": 1,
-  "I001": 1,
-  "UP045": 16
- },
- "src/telco_radar/collect/geraete/robots.py": {
-  "C901": 1,
-  "D102": 3,
-  "D103": 1,
-  "SIM105": 1,
-  "UP035": 1,
-  "UP045": 5
- },
- "src/telco_radar/collect/geraete/strukturdaten.py": {
-  "D103": 1,
-  "UP045": 3
- },
- "src/telco_radar/collect/geraete/telekom.py": {
-  "I001": 1,
-  "UP045": 8
- },
- "src/telco_radar/collect/geraete/vodafone.py": {
-  "C901": 1,
-  "I001": 1,
-  "UP035": 1,
-  "UP045": 10
  },
  "src/telco_radar/collect/http.py": {
   "C901": 1,
@@ -303,10 +237,6 @@
   "D102": 5,
   "D103": 1
  },
- "src/telco_radar/collect/tarif_einsundeins_simonly.py": {
-  "UP035": 1,
-  "UP045": 5
- },
  "src/telco_radar/collect/tarif_kacheln.py": {
   "UP045": 2
  },
@@ -335,15 +265,6 @@
   "SIM105": 1,
   "UP015": 2
  },
- "src/telco_radar/geraete_config.py": {
-  "D101": 2,
-  "D102": 7,
-  "UP015": 3,
-  "UP045": 1
- },
- "src/telco_radar/geraete_fragment.py": {
-  "D102": 3
- },
  "src/telco_radar/geraete_model.py": {
   "C901": 1,
   "D101": 3,
@@ -351,13 +272,6 @@
   "SIM905": 3,
   "UP035": 1,
   "UP045": 44
- },
- "src/telco_radar/geraete_pipeline.py": {
-  "C901": 1,
-  "I001": 1,
-  "UP017": 1,
-  "UP035": 1,
-  "UP045": 4
  },
  "src/telco_radar/models.py": {
   "D102": 3,
@@ -431,11 +345,6 @@
  "src/telco_radar/report/anbieter_farben.py": {
   "D103": 1
  },
- "src/telco_radar/report/archiv_dossier.py": {
-  "D101": 1,
-  "D102": 2,
-  "D103": 1
- },
  "src/telco_radar/report/ausfall.py": {
   "UP037": 1
  },
@@ -466,62 +375,13 @@
   "D102": 1,
   "D103": 1
  },
- "src/telco_radar/report/geraete_alarme.py": {
-  "UP045": 5
- },
- "src/telco_radar/report/geraete_bereinigung.py": {
-  "UP045": 1
- },
- "src/telco_radar/report/geraete_export.py": {
-  "D103": 1
- },
- "src/telco_radar/report/geraete_pruefung.py": {
-  "B905": 1
- },
- "src/telco_radar/report/geraete_radar.py": {
-  "D103": 1,
-  "UP045": 3
- },
- "src/telco_radar/report/geraete_tco_band.py": {
-  "E501": 1,
-  "UP045": 9
- },
- "src/telco_radar/report/geraete_tco_grafik.py": {
-  "B007": 1,
-  "B905": 4,
-  "C901": 1,
-  "F841": 1,
-  "UP045": 2
- },
- "src/telco_radar/report/geraete_tco_karten.py": {
-  "C901": 1,
-  "E741": 2
- },
- "src/telco_radar/report/geraete_vergleich.py": {
-  "UP045": 6
- },
- "src/telco_radar/report/geraete_verlauf.py": {
-  "D103": 1,
-  "I001": 1
- },
- "src/telco_radar/report/geraete_view.py": {
-  "C901": 3,
-  "DTZ007": 1,
-  "E501": 1,
-  "F401": 2,
-  "I001": 1,
-  "SIM105": 2
- },
- "src/telco_radar/report/geraete_zeitreihe.py": {
-  "C901": 2
- },
  "src/telco_radar/report/html.py": {
   "B007": 1,
   "B905": 1,
   "C901": 2,
   "E501": 2,
   "E741": 1,
-  "I001": 3
+  "I001": 2
  },
  "src/telco_radar/report/lieferzeit_view.py": {
   "F401": 1
@@ -551,11 +411,6 @@
  },
  "src/telco_radar/report/wettbewerb.py": {
   "C901": 1
- },
- "src/telco_radar/tarif_bezug.py": {
-  "D102": 1,
-  "UP037": 1,
-  "UP045": 8
  },
  "src/telco_radar/tarif_model.py": {
   "D102": 3
@@ -620,224 +475,13 @@
  "tests/test_editor_nachfassen.py": {
   "I001": 1
  },
- "tests/test_geraete_abdeckung.py": {
-  "B905": 1,
-  "I001": 1
- },
- "tests/test_geraete_abdeckung_mail.py": {
-  "I001": 1
- },
- "tests/test_geraete_adapter_congstar.py": {
-  "B007": 2,
-  "E741": 2
- },
- "tests/test_geraete_adapter_netzbetreiber.py": {
-  "E741": 1
- },
- "tests/test_geraete_adapter_saturn.py": {
-  "E741": 1
- },
- "tests/test_geraete_adapter_telekom_1und1.py": {
-  "E741": 2
- },
- "tests/test_geraete_aktionen.py": {
-  "I001": 1
- },
- "tests/test_geraete_autoerkennung.py": {
-  "E741": 5,
-  "F841": 1,
-  "UP017": 2
- },
- "tests/test_geraete_besuchsfenster.py": {
-  "E741": 1,
-  "UP017": 1
- },
  "tests/test_geraete_browser_fixture.py": {
   "B007": 1,
   "F401": 1,
   "I001": 1
  },
- "tests/test_geraete_buendel_mobil_abzeichen_browser.py": {
-  "I001": 1
- },
- "tests/test_geraete_buendel_o2.py": {
-  "SIM115": 1
- },
- "tests/test_geraete_collect.py": {
-  "E741": 2,
-  "F541": 1,
-  "UP017": 1
- },
- "tests/test_geraete_config.py": {
-  "B007": 1
- },
- "tests/test_geraete_erosion.py": {
-  "B905": 1
- },
- "tests/test_geraete_export.py": {
-  "F401": 2,
-  "I001": 1
- },
- "tests/test_geraete_export_mobil_browser.py": {
-  "I001": 1
- },
- "tests/test_geraete_faden_schluessel.py": {
-  "F401": 1,
-  "I001": 1
- },
- "tests/test_geraete_haendler_ohne_buendel.py": {
-  "F401": 1,
-  "I001": 1
- },
- "tests/test_geraete_karten_band_browser.py": {
-  "F401": 1,
-  "F541": 1,
-  "I001": 1
- },
- "tests/test_geraete_katalog_modelle.py": {
-  "F401": 1,
-  "I001": 1
- },
- "tests/test_geraete_laufzeit_filter.py": {
-  "I001": 1
- },
- "tests/test_geraete_lifecycle.py": {
-  "E731": 1
- },
- "tests/test_geraete_methodik_umzug.py": {
-  "E501": 10,
-  "I001": 1
- },
  "tests/test_geraete_model.py": {
   "E741": 6,
-  "I001": 1
- },
- "tests/test_geraete_o2_zeilen_browser.py": {
-  "B007": 1,
-  "I001": 1
- },
- "tests/test_geraete_o3_rollen_browser.py": {
-  "B007": 1,
-  "E501": 1,
-  "F401": 1,
-  "I001": 1
- },
- "tests/test_geraete_o4_verlauf_browser.py": {
-  "B007": 1,
-  "I001": 1
- },
- "tests/test_geraete_pipeline.py": {
-  "E402": 2,
-  "E501": 1,
-  "UP017": 1,
-  "UP031": 1
- },
- "tests/test_geraete_preis_mehrdeutig.py": {
-  "I001": 1
- },
- "tests/test_geraete_provider_probe.py": {
-  "I001": 1
- },
- "tests/test_geraete_pruefung.py": {
-  "I001": 1
- },
- "tests/test_geraete_radar_sprung_browser.py": {
-  "F401": 1
- },
- "tests/test_geraete_reiter_browser.py": {
-  "E501": 2
- },
- "tests/test_geraete_robots.py": {
-  "UP017": 1
- },
- "tests/test_geraete_seite.py": {
-  "B905": 1,
-  "E501": 2,
-  "E741": 1,
-  "F401": 1,
-  "F841": 1,
-  "SIM212": 1,
-  "SIM300": 2
- },
- "tests/test_geraete_sichtbarkeit_p5.py": {
-  "I001": 1
- },
- "tests/test_geraete_stille_tage.py": {
-  "I001": 1
- },
- "tests/test_geraete_store.py": {
-  "E741": 1,
-  "F401": 1,
-  "I001": 1
- },
- "tests/test_geraete_tarifleiter.py": {
-  "UP017": 1
- },
- "tests/test_geraete_tco_alterung.py": {
-  "E741": 1
- },
- "tests/test_geraete_tco_band.py": {
-  "B007": 1,
-  "B011": 1,
-  "E501": 1,
-  "E741": 1
- },
- "tests/test_geraete_tco_band_browser.py": {
-  "F401": 1,
-  "I001": 1
- },
- "tests/test_geraete_tco_historie.py": {
-  "F841": 1
- },
- "tests/test_geraete_tco_zustand.py": {
-  "E741": 1,
-  "F541": 1
- },
- "tests/test_geraete_vergleich.py": {
-  "F401": 1
- },
- "tests/test_geraete_verlauf.py": {
-  "B905": 1,
-  "E731": 1
- },
- "tests/test_geraete_verlauf_chart_mobil_browser.py": {
-  "B905": 1,
-  "I001": 1,
-  "SIM300": 1
- },
- "tests/test_geraete_verlauf_legende_browser.py": {
-  "I001": 1
- },
- "tests/test_geraete_wahrheit.py": {
-  "B905": 1
- },
- "tests/test_geraete_zeitreihe.py": {
-  "E741": 1
- },
- "tests/test_geraete_zeitreihe_ansicht.py": {
-  "B007": 5,
-  "E741": 1
- },
- "tests/test_geraete_zeitreihe_browser.py": {
-  "B905": 1,
-  "E741": 2,
-  "I001": 1
- },
- "tests/test_geraete_zeitreihe_panel_browser.py": {
-  "I001": 1
- },
- "tests/test_geraete_zeitreihe_rechenweg.py": {
-  "B905": 1,
-  "E501": 1
- },
- "tests/test_geraete_zeitreihe_seite.py": {
-  "E741": 1
- },
- "tests/test_geraete_zeitreihe_xtick_browser.py": {
-  "B905": 2,
-  "E741": 1
- },
- "tests/test_geraete_zr_neu_hinweis_browser.py": {
   "I001": 1
  },
  "tests/test_highlight_themen.py": {
@@ -889,12 +533,6 @@
   "F401": 1,
   "I001": 1
  },
- "tests/test_seiten_zahlen.py": {
-  "B007": 1,
-  "B905": 1,
-  "F841": 1,
-  "SIM115": 2
- },
  "tests/test_tarif_crawler.py": {
   "B905": 1,
   "F401": 1,
@@ -923,8 +561,5 @@
  },
  "tests/test_wettbewerb.py": {
   "F401": 1
- },
- "tests/test_wettbewerbsradar.py": {
-  "B905": 1
  }
 }

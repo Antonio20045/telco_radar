@@ -15,10 +15,6 @@ import re
 from datetime import date, timedelta
 
 from .bilder import MIND_BREITE_GROSS
-from .geraete_laufzeit import echte24_fehlzeilen
-from .geraete_messdatum import stand_vom
-from .geraete_preisstand import anzeige as preis_anzeige
-from .geraete_stufen import widerspruch_stand
 
 ENDET_BALD_TAGE = 7
 ERSATZBILD = "kapitel-global"
@@ -297,22 +293,25 @@ def _meldungsfenster(front: dict, highlights: list[dict]) -> dict | None:
 
 
 def _geraetefenster(geraete: dict | None) -> dict | None:
-    zeitreihe = (geraete or {}).get("zeitreihe") or {}
-    block = zeitreihe.get("start_block")
-    if not block:
+    """Das Gerät mit den meisten Anbietern und sein günstigstes belegtes Angebot."""
+    liste = (geraete or {}).get("geraete") or []
+    if not liste:
         return None
-    daten = zeitreihe.get("daten") or {}
-    baender = zeitreihe.get("baender") or {}
-    band = block.get("band", "")
-    modell = block.get("modell")
+    g = liste[0]
+    zeilen = [z for z in g["zeilen"] if z.get("gesamt") is not None]
+    if not zeilen:
+        return None
+    best = min(zeilen, key=lambda z: z["gesamt"])
+    betrag = f"{best['gesamt']:,.2f}".replace(",", "X").replace(".", ",")
+    betrag = betrag.replace("X", ".")
     return {
-        "modell": (daten.get("titel") or {}).get(modell, modell),
-        "band": (baender.get(band) or {}).get("label", band),
-        "laufzeit": block.get("laufzeit"),
-        "leitzahl_html": block.get("leitzahl_html") or "",
-        "antwort_html": block.get("antwort_html") or "",
-        "anbieter": block.get("anbieter") or [],
-        "stand": (geraete or {}).get("abgerufen_bis") or "",
+        "modell": g["name"],
+        "leitzahl_html": "",
+        "antwort_html": html_lib.escape(
+            f"Am günstigsten bei {best['anbieter']}: {betrag} € gesamt"
+        ),
+        "anbieter": g["anbieter"],
+        "stand": (geraete or {}).get("stand") or "",
     }
 
 
@@ -343,8 +342,4 @@ VORLAGEN_HELFER = {
     "szenen": szenen,
     "meldung_id": meldung_id,
     "MIND_BREITE_GROSS": MIND_BREITE_GROSS,
-    "preis_anzeige": preis_anzeige,
-    "echte24_fehlzeilen": echte24_fehlzeilen,
-    "stand_vom": stand_vom,
-    "widerspruch_stand": widerspruch_stand,
 }

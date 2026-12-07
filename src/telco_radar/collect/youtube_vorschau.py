@@ -19,7 +19,7 @@ from pathlib import Path
 
 from .. import bild_quellen
 from . import http
-from .geraete.robots import RobotsWaechter
+from .robots_waechter import RobotsWaechter
 
 log = logging.getLogger(__name__)
 

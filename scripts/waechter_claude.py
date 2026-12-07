@@ -54,7 +54,6 @@ PFLICHT_SPERREN = (
     "Bash(rm -rf*)",
 )
 ORDNER_CLAUDE_MD = (
-    "src/telco_radar/collect/geraete",
     "src/telco_radar/analyze",
     "src/telco_radar/report",
 )
