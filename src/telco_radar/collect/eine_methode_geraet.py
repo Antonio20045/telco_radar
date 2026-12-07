@@ -167,10 +167,16 @@ def geraet(
     tag: int,
     ende: float,
     sichern: Callable[[], None],
+    *,
+    erledigt: dict[tuple[str, ...], str] | None = None,
 ) -> None:
     """Füllt ``ergebnis`` (url, soll, achsen, kombinationen) an Ort und Stelle und
     sichert nach jeder Kombination: ein Abbruch kostet höchstens die laufende.
-    ``ende`` ist ``time.monotonic()``-Zeit."""
+    ``ende`` ist ``time.monotonic()``-Zeit. Kombinationen, deren gewählte Texte in
+    ``erledigt`` stehen (in einem früheren Lauf belegt; Wert ist ihr Kostenkasten),
+    werden nicht geklickt und als ``schon_belegt`` gezählt; sie bleiben in ``soll``
+    und dienen der Einmalkauf-Abkürzung als Probe."""
+    erledigt = erledigt or {}
     url = ergebnis["url"]
     print(f"Gerät: {url}")
     if not b.oeffne(url):
@@ -194,6 +200,11 @@ def geraet(
             print("  Zeit um")
             ergebnis["abbruch"] = "Zeit um"
             break
+        frueher = erledigt.get(tuple(o["text"] for o in kombi))
+        if frueher is not None:
+            einmal.merke(kombi, frueher)
+            ergebnis["schon_belegt"] = ergebnis.get("schon_belegt", 0) + 1
+            continue
         if einmal.ueberspringen(kombi):
             ergebnis["soll"] -= 1
             ergebnis["einmalkauf_zusammengefasst"] = (

@@ -239,7 +239,7 @@ class StummerBrowser:
 def test_halt_mitten_im_geraet_sichert_die_gelesenen_kombinationen(
     tmp_path, monkeypatch, halt
 ):
-    def geraet(_b, _ki, ergebnis, *_rest):
+    def geraet(_b, _ki, ergebnis, *_rest, **_kw):
         sichern = _rest[-1]
         if ergebnis["url"] == "u2":
             raise halt

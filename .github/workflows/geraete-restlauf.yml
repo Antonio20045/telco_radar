@@ -1,0 +1,141 @@
+name: Gerätemethode Restlauf (Probe)
+
+# Rest-Durchgang nach dem Nachtlauf 47699165019 (probe/messlauf, Commit NACHTLAUF).
+# Start NUR durch Push auf einen neuen Zweig probe/restlauf:
+#   git push origin claude/geraete-tempo:refs/heads/probe/restlauf
+# Keine neue Erkennung: scripts/geraete_restlauf.py plan liest die Gerätelisten
+# (erkennen_*/liste.json) und nimmt nur Geräte, die nicht vollständig durchgeklickt
+# wurden (fehlend oder geklickt < soll); schon belegte Kombinationen überspringt
+# geraete_methode.py --erledigt. Die Teile sind auf ZIEL_MINUTEN (200) geschätzter
+# Arbeit geschnitten; Budget 250 min, Job-Limit 290 min.
+# Zwei Bahnen mit max-parallel 3: Kimi (LLM_API_KEY) und Gemini (GEMINI_API_KEY,
+# statt Mistral, weil NVIDIA2 im Nachtlauf fast immer besetzt war). 1&1 läuft nicht
+# mit. Ergebnis: outputs/restlauf/MESSUNG.md auf probe/restlauf.
+# Nicht gleichzeitig mit geraete-methode.yml (01:23 UTC, ≈ 7 h, gleicher Kimi-Schlüssel).
+
+on:
+  push:
+    branches: [probe/restlauf]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: geraete-restlauf
+  cancel-in-progress: false
+
+env:
+  NACHTLAUF: 3385fefdf4fe69182c7cb8afea163efcf2294f39
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      kimi: ${{ steps.p.outputs.kimi }}
+      gemini: ${{ steps.p.outputs.gemini }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - name: Nachtlauf holen
+        run: |
+          git fetch --no-tags --depth=1 origin "$NACHTLAUF"
+          mkdir -p /tmp/nachtlauf
+          git archive "$NACHTLAUF" outputs/messlauf | tar -x -C /tmp/nachtlauf
+      - id: p
+        name: Teile planen
+        run: |
+          python scripts/geraete_restlauf.py plan --nachtlauf /tmp/nachtlauf/outputs/messlauf \
+            --aus /tmp/restplan --commit "$NACHTLAUF" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: restplan
+          path: /tmp/restplan
+          if-no-files-found: error
+          retention-days: 14
+  rest-kimi:
+    needs: plan
+    if: ${{ needs.plan.outputs.kimi != '[]' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.kimi) }}
+    uses: ./.github/workflows/geraete-messlauf-job.yml
+    with:
+      art: rest
+      name: ${{ matrix.name }}
+      slug: ${{ matrix.slug }}
+      teil: ${{ matrix.teil }}
+      teilname: ${{ matrix.teilname }}
+      modell: ${{ matrix.modell }}
+      minuten: 250
+      job_minuten: 290
+    secrets: inherit
+  rest-gemini:
+    needs: plan
+    if: ${{ needs.plan.outputs.gemini != '[]' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.gemini) }}
+    uses: ./.github/workflows/geraete-messlauf-job.yml
+    with:
+      art: rest
+      name: ${{ matrix.name }}
+      slug: ${{ matrix.slug }}
+      teil: ${{ matrix.teil }}
+      teilname: ${{ matrix.teilname }}
+      modell: ${{ matrix.modell }}
+      minuten: 250
+      job_minuten: 290
+    secrets: inherit
+  messung:
+    needs: [plan, rest-kimi, rest-gemini]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - name: Nachtlauf holen
+        run: |
+          git fetch --no-tags --depth=1 origin "$NACHTLAUF"
+          mkdir -p /tmp/nachtlauf
+          git archive "$NACHTLAUF" outputs/messlauf | tar -x -C /tmp/nachtlauf
+      - uses: actions/download-artifact@v4
+        with:
+          name: restplan
+          path: /tmp/restplan
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: messlauf-rest-*
+          path: /tmp/neu
+          merge-multiple: true
+      - name: Messung und Vollständigkeit je Anbieter
+        run: |
+          mkdir -p outputs/restlauf /tmp/neu
+          cp -r /tmp/neu/. outputs/restlauf/
+          cp /tmp/restplan/plan.json outputs/restlauf/plan.json
+          python scripts/geraete_restlauf.py messung --nachtlauf /tmp/nachtlauf/outputs/messlauf \
+            --rest outputs/restlauf --plan /tmp/restplan/plan.json > /tmp/MESSUNG.md
+          mv /tmp/MESSUNG.md outputs/restlauf/MESSUNG.md
+          cat outputs/restlauf/MESSUNG.md
+      - name: Auf den Probezweig
+        run: |
+          git config user.name "telco-radar-bot"
+          git config user.email "telco-radar-bot@users.noreply.github.com"
+          git add -f outputs/restlauf
+          python3 scripts/waechter_leck.py
+          git commit -m "probe: Restlauf $(date -u +%F)" || exit 0
+          for i in 1 2 3 4; do
+            git pull --rebase origin probe/restlauf && git push origin HEAD:probe/restlauf && exit 0
+            sleep $((2 ** i))
+          done
+          exit 1

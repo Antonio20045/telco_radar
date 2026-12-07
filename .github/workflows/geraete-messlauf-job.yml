@@ -3,6 +3,8 @@ name: Gerätemethode Messlauf – ein Job
 # Ein Job des Messlaufs (geraete-messlauf.yml), aufgerufen je Schlüssel aus einer
 # eigenen Matrix. art=erkennen: nur Schritt 1, schreibt die Geräteliste als
 # Artefakt liste-<slug>. art=teil: liest diese Liste und klickt liste[teil::teile].
+# art=rest (geraete-restlauf.yml): Liste und schon belegte Kombinationen aus dem
+# Artefakt restplan (scripts/geraete_restlauf.py plan).
 # --minuten zählt ab Programmstart; timeout schickt nach FRIST ein SIGTERM, das
 # Programm sichert dann noch einmal (-k 60: danach hart).
 
@@ -39,6 +41,12 @@ jobs:
           pattern: liste-*
           path: /tmp/listen
           merge-multiple: true
+      - name: Restplan holen
+        if: ${{ inputs.art == 'rest' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: restplan
+          path: /tmp/restplan
       - name: Messen
         env:
           PYTHONPATH: src
@@ -62,6 +70,9 @@ jobs:
           FRIST=$(( MINUTEN * 60 + 300 ))
           if [ "$ART" = erkennen ]; then
             WAS=(--erkennen "/tmp/liste-aus/${SLUG}.json")
+          elif [ "$ART" = rest ]; then
+            WAS=(--liste "/tmp/restplan/listen/${SLUG}-${TEILNAME}.json" --teil "$TEIL"
+                 --erledigt "/tmp/restplan/erledigt/${SLUG}.json")
           else
             WAS=(--liste "/tmp/listen/${SLUG}.json" --teil "$TEIL")
           fi

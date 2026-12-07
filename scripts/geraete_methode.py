@@ -109,9 +109,33 @@ def geraeteliste(b: Browser, ki: Ki, eintrag: dict, args) -> tuple[list[str], st
     return alle, "" if alle else daten.get("luecke") or luecke
 
 
-def ein_anbieter(pw, ki: Ki, eintrag: dict, args, aus: Path, sichern) -> dict:
+Erledigt = dict[str, dict[tuple[str, ...], str]]
+
+
+def lies_erledigt(pfad: str | None) -> Erledigt:
+    """``--erledigt``: je Geräte-URL die schon belegten Kombinationen als Paare
+    [gewählte Texte, Kostenkasten] (vom Restlauf-Plan); sie werden nicht geklickt."""
+    if not pfad:
+        return {}
+    daten = json.loads(Path(pfad).read_text())
+    return {
+        url: {tuple(gewaehlt): kasten for gewaehlt, kasten in paare}
+        for url, paare in daten.items()
+    }
+
+
+def ein_anbieter(
+    pw,
+    ki: Ki,
+    eintrag: dict,
+    args,
+    aus: Path,
+    sichern,
+    erledigt: Erledigt | None = None,
+) -> dict:
     """Ein Anbieter. Gesichert wird nach jeder Kombination und am Ende, auch bei
     Zeitende, Fehler oder SIGTERM; ein Fehler bei einem Gerät kostet nur dieses."""
+    erledigt = erledigt or {}
     tag = heute().toordinal()
     lauf: dict = {
         "anbieter": eintrag["name"],
@@ -148,6 +172,7 @@ def ein_anbieter(pw, ki: Ki, eintrag: dict, args, aus: Path, sichern) -> dict:
                     tag,
                     ki.ende,
                     lambda: sichern(lauf),
+                    erledigt=erledigt.get(u),
                 )
             except llm.LLMModelUnavailable:
                 raise
@@ -214,6 +239,7 @@ def _argumente() -> argparse.ArgumentParser:
     ap.add_argument("--teil", default="0/1", help="i/n: nur jedes n-te Gerät ab i")
     ap.add_argument("--erkennen", help="nur Schritt 1, Geräteliste in diese Datei")
     ap.add_argument("--liste", help="Geräteliste aus --erkennen statt Schritt 1")
+    ap.add_argument("--erledigt", help="JSON: je URL schon belegte Kombinationen")
     ap.add_argument("--sichtbar", action="store_true")
     return ap
 
@@ -237,6 +263,7 @@ def main() -> int:
     if (args.erkennen or args.liste) and len(ziele) != 1:
         ap.error("--erkennen und --liste gelten für genau einen Anbieter")
     settings = load_config(Path(".")).settings
+    erledigt = lies_erledigt(args.erledigt)
     laeufe = []
     with sync_playwright() as pw:
         for eintrag in ziele:
@@ -261,7 +288,7 @@ def main() -> int:
                     schreibe(ordner / f"{slug}.json", text + "\n")
 
             try:
-                lauf = ein_anbieter(pw, ki, eintrag, args, aus, sichern)
+                lauf = ein_anbieter(pw, ki, eintrag, args, aus, sichern, erledigt)
             except Abbruch:
                 print("SIGTERM: Stand gesichert, Ende")
                 return 0
