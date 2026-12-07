@@ -7,8 +7,8 @@
    "anteil_im_fenster": 0.6316,
    "ausfall": [],
    "bestaetigt": 344,
-   "besuche": 744,
-   "buendel_besucht": 744,
+   "besuche": 754,
+   "buendel_besucht": 754,
    "buendel_je_besuch": 1.0,
    "erfassungsluecke": 0,
    "gruende": {
@@ -21,11 +21,11 @@
    "name": "congstar",
    "nicht_pruefbar": 230,
    "pruefbar": 570,
-   "sekunden": 14617.8,
+   "sekunden": 14776.8,
    "sekunden_je_besuch": 19.6,
    "teilweise": 0,
    "ueberfaellig": 440,
-   "zurueckgestellt": 856
+   "zurueckgestellt": 1274
   },
   "o2": {
    "abweichend": 37,
@@ -136,8 +136,8 @@
    "anteil_im_fenster": 0.0,
    "ausfall": [],
    "bestaetigt": 0,
-   "besuche": 22,
-   "buendel_besucht": 22,
+   "besuche": 32,
+   "buendel_besucht": 32,
    "buendel_je_besuch": 1.0,
    "erfassungsluecke": 0,
    "gruende": {
@@ -151,11 +151,11 @@
    "name": "Telekom",
    "nicht_pruefbar": 250,
    "pruefbar": 3,
-   "sekunden": 722.7,
-   "sekunden_je_besuch": 32.9,
+   "sekunden": 1136.1,
+   "sekunden_je_besuch": 35.5,
    "teilweise": 0,
    "ueberfaellig": 253,
-   "zurueckgestellt": 416
+   "zurueckgestellt": 614
   },
   "vodafone": {
    "abweichend": 0,
@@ -454,6 +454,26 @@
    "lauf_id": "2c82d1dbe0fa",
    "sekunden": 53.6,
    "zurueckgestellt": 0
+  },
+  {
+   "anbieter": "congstar",
+   "ausfall": null,
+   "besuche": 10,
+   "buendel": 10,
+   "datum": "2026-12-07",
+   "lauf_id": "f62c3014f89a",
+   "sekunden": 159.0,
+   "zurueckgestellt": 418
+  },
+  {
+   "anbieter": "telekom",
+   "ausfall": null,
+   "besuche": 10,
+   "buendel": 10,
+   "datum": "2026-12-07",
+   "lauf_id": "095a1e12a358",
+   "sekunden": 413.4,
+   "zurueckgestellt": 198
   }
  ],
  "summe": {
@@ -463,9 +483,9 @@
   "anteil_im_fenster": 0.9556,
   "ausfall": [],
   "bestaetigt": 3985,
-  "besuche": 3796,
-  "buendel_besucht": 5642,
-  "buendel_je_besuch": 1.49,
+  "besuche": 3816,
+  "buendel_besucht": 5662,
+  "buendel_je_besuch": 1.48,
   "erfassungsluecke": 547,
   "gruende": {
    "Auswahl auf der Seite gesperrt": 156,
@@ -484,10 +504,10 @@
   "mit_bild": 3129,
   "nicht_pruefbar": 2645,
   "pruefbar": 4798,
-  "sekunden": 77511.6,
-  "sekunden_je_besuch": 20.4,
+  "sekunden": 78084.0,
+  "sekunden_je_besuch": 20.5,
   "teilweise": 0,
   "ueberfaellig": 2858,
-  "zurueckgestellt": 1272
+  "zurueckgestellt": 1888
  }
 }
