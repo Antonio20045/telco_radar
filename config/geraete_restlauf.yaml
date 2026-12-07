@@ -33,6 +33,331 @@ neu: [expert, mobilcom-debitel, Norma Connect]
 fenster:
   Medimax: "02:00-08:00"
   ElectronicPartner: "02:00-08:00"
+# listen: Ergaenzungen aus Sitemaps und Uebersichten, abgerufen 07.12.2026 ca. 13 Uhr UTC
+# mit ehrlicher Kennung nach robots.txt; beleg = Quelle und Grenzen.
 listen:
+  mobilcom-debitel:
+    hinzufuegen:
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4234664?dcl=smartphones&v=P-4356821&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4234679?dcl=smartphones&v=P-4356848&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4511848?dcl=smartphones&v=P-4635130&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4511851?dcl=smartphones&v=P-4635154&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4655675?dcl=smartphones&v=P-4763222&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4770064?dcl=smartphones&v=P-4897210&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4234655?dcl=smartphones&v=P-4356749&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4506544?dcl=smartphones&v=P-4630234&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4234658?dcl=smartphones&v=P-4356779&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4466891?dcl=smartphones&v=P-4587257&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4475373?dcl=smartphones&v=P-4587323&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4599813?dcl=smartphones&v=P-4711561&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4230290?dcl=smartphones&v=P-4294650&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4206117?dcl=smartphones&v=P-4292925&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4206120?dcl=smartphones&v=P-4292946&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4466927?dcl=smartphones&v=P-4546057&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4622780?dcl=smartphones&v=P-4695169&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4548843?dcl=smartphones&v=P-4673016&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4548846?dcl=smartphones&v=P-4673028&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4408885?dcl=smartphones&v=P-4511551&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4408477?dcl=smartphones&v=P-4515019&fl=bundle&ng=true
+    - https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4084368?dcl=smartphones&v=P-4204707&fl=bundle&ng=true
+    - https://www.freenet.de/handys-smartphones/apple/iphone-18-pro-mit-vertrag/b/tariffs_postpaid_voice/P-M-4671712
+    - https://www.freenet.de/handys-smartphones/apple/iphone-18-pro-max-mit-vertrag/b/tariffs_postpaid_voice/P-M-4671715
+    entfernen:
+    - https://www.freenet.de/p/P-M-4019765
+    - https://www.freenet.de/p/P-M-4019771
+    - https://www.freenet.de/p/P-M-4172355
+    - https://www.freenet.de/p/P-M-4467263
+    ersetzen_alle: true
+    beleg: 'Tarifseite zeigt Geraet+Vertrag (Tarifkacheln mit ''Handy einmalig 9,99 EUR'', ''mtl. nur
+      19,99 EUR'', Tarifname) - aber nur in der Form, die die Uebersicht /handys-smartphones/handys-mit-vertrag/
+      verlinkt: /b/tariffs_postpaid_voice/P-M-<id>?dcl=smartphones&v=<P-Variante>&fl=bundle&ng=true (serverseitig
+      gerendert, belegt an A37). Der Link der Geraeteseite /b/tariffs_postpaid_voice/P-M-<id>/?fl=bundle&v=%device%
+      liefert 200, laedt die Tarife aber per JS (/q/tariff-bundles); ohne Browser kam dort nur ''Fuer
+      Deine Auswahl konnten wir keine Angebote finden''. Ohne v= zeigt die ng-Seite nur die Geraeteauswahl.
+      v= stammt aus der Uebersicht bzw. aus window.md4.pdp.products.device.id der Geraeteseite /p/P-M-<id>
+      (je 1 Abruf, alle 200). Quelle Modelle: https://www.freenet.de/sitemap.xml + Uebersicht. Zuordnung:
+      P-M-4467263 = Homespot-Router 5G ZOWEE, P-M-4172355 = Galaxy Watch Ultra, P-M-4770064 = Galaxy S26
+      + Galaxy Tab A11 (Smartphone-Buendel, behalten) - gegencheck.md hatte 4467263/4770064 vertauscht.
+      Neu und nicht in der Sitemap: Pixel 11 Pro (P-M-4622780), Z Flip8 (P-M-4599813). iPhone 18 Pro/Pro
+      Max: /p/-URL leitet auf eine Magenta-Mobil-Aktion-Zusammenfassung (/summary/, laut robots gesperrt;
+      curl -L ist je einmal ungewollt gefolgt); deshalb hier die nicht abgerufene Form aus Uebersicht/Sitemap
+      ohne v= und ohne ng (Tarife dort nur per JS, ungeprueft). Geraeteseite ohne Vertrag meldet ''Online
+      nicht verfuegbar'' (Standardvariante) bei iPhone 17 Pro, 17, 17e, Z Flip8, Xiaomi 17T, 17T Pro,
+      edge 70 - Vertragsangebot dort nicht einzeln geprueft. 404 (Sitemap veraltet): Galaxy S25 3880814,
+      S25 FE 4230449, Pixel 10 Pro XL 4206126, Xiaomi 17 Ultra 4466942. Luecke, wegen 40-Abrufe-Grenze
+      nicht geprueft: iPhone 16e 3925066, Galaxy A36 3926071, A56 3926080, S25 Edge 4042129, Redmi 15C
+      4234652, Pixel 10 Pro Fold 4234460, zweite S26-ID 4466900.'
+  expert:
+    hinzufuegen:
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15075807818-galaxy-s26-256gb-5g-black-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15075779818-galaxy-s26-512gb-5g-sky-blue-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070256926-17-ultra-16-gb-512-gb-black-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15075665001-17t-12gb-256gb-black-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15075667001-17t-pro-12gb-512gb-black-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070201507-18-pro-12gb-256gb-velvet-red-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15075819184-edge-70-12gb-512gb-pantone-r-bronze-green-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070332926-galaxy-a27-5g-128gb-black-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15075849818-galaxy-a27-5g-256gb-blue-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15075637001-galaxy-a37-5g-128gb-awesome-charcoal-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070559022-galaxy-a37-5g-256gb-awesome-white-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15075628001-galaxy-a57-5g-128gb-awesome-gray-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15075627001-galaxy-a57-5g-256gb-awesome-gray-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15075763818-galaxy-s25-fe-128gb-5g-navy-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15075726001-galaxy-s26-fe-128gb-graphite-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070508926-galaxy-s26-fe-256gb-graphite-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15075622001-galaxy-s26-plus-256gb-5g-black-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070350022-samsung-galaxy-s26-ultra-1tb-blau-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15075645001-galaxy-s26-ultra-256gb-5g-white-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15075608001-galaxy-s26-ultra-512gb-5g-sky-blue-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070148022-galaxy-z-flip8-256gb-5g-graphite-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070179926-galaxy-z-fold7-5g-512gb-jetblack-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070529252-galaxy-z-fold8-256gb-5g-cream-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15075703001-galaxy-z-fold8-ultra-256gb-5g-graphite-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15076978272-iphone-16e-128gb-weiss.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15075503001-iphone-16e-256gb-weiss.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15076603139-app-iphone-17-256gb-nebelblau.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15076159001-iphone-17-512gb-lavendel.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070156926-iphone-17-pro-1tb-cosmic-orange.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15076131001-iphone-17-pro-256gb-cosmic-orange.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070153926-iphone-17-pro-512gb-cosmic-orange.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070164926-iphone-17-pro-max-1tb-tiefblau.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15076141001-iphone-17-pro-max-256gb-tiefblau.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070744926-iphone-17-pro-max-2tb-cosmic-orange.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070162926-iphone-17-pro-max-512gb-cosmic-orange.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15076174001-iphone-17e-256-gb-hellrosa.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15076653139-iphone-17e-512-gb-schwarz.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070551252-iphone-18-pro-1tb-burgunder-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15076656139-iphone-18-pro-256gb-black-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15076668139-iphone-18-pro-2tb-schwarz-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15076226001-iphone-18-pro-512gb-schwarz-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070576926-iphone-18-pro-max-1tb-burgunder-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15077152272-iphone-18-pro-max-256gb-burgunder-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070602926-iphone-18-pro-max-2tb-schwarz-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070572926-iphone-18-pro-max-512gb-burgunder-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15076617139-iphone-air-1tb-space-schwarz.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15077102272-iphone-air-256gb-space-schwarz.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15077106272-iphone-air-512gb-space-schwarz.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15076708139-iphone-duo-256gb-sternenweiss-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15075601001-pixel-10-5g-128gb-obsidian-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070226926-pixel-10a-128gb-obsidian-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070419926-pixel-11-256gb-frost-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070425926-pixel-11-512gb-obsidian-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070439926-pixel-11-pro-256gb-obsidian-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070443926-pixel-11-pro-512gb-canyon-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070429926-pixel-11-pro-xl-256gb-canyon-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070432926-pixel-11-pro-xl-512gb-canyon-smartphone.html
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15070346926-razr-70-8gb-256gb-pantone-r-hematite-smartphone.html
+    entfernen:
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/apple-iphones/iphone-17-pro-max
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/apple-iphones/iphone-17e
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/apple-iphones/iphone-18-pro
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/apple-iphones/iphone-18-pro-max
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/samsung-galaxys/samsung-galaxy-s26
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/samsung-galaxys/samsung-galaxy-z-flip8
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/samsung-galaxys/samsung-galaxy-z-fold8
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/samsung-galaxys/samsung-galaxy-z-fold8-ultra
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/xiaomi-handys/xiaomi-17
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/xiaomi-handys/xiaomi-17-ultra
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/xiaomi-handys/xiaomi-18-pro
+    - https://www.expert.de/shop/unsere-produkte/telekom-navigation/xiaomi-handys/xiaomi-18-pro-max
+    ersetzen_alle: true
+    beleg: 'Quelle: https://www.expert.de/sitemap/urls/produkte/telekom-navigation.xml (2614 Seiten unter
+      handys-smartphones/smartphones, je Farbe und Marktpartner eigene Seite). Je Modell 1 Produktseite
+      abgerufen (36 Modelle); deren __NUXT_DATA__ listet die Schwester-Seiten mit price und available.
+      Gewaehlt je Modell/Speicher die guenstigste Schwester mit available=true und Preis (ohne Enterprise-Edition,
+      ohne o2-Aktion). Preise sind Barpreise; ein Vertragsangebot zeigen die Produktseiten im Server-HTML
+      nicht (Preisblock wird per JS gefuellt, kein EUR-Zeichen im Roh-HTML) - die Preisangabe stammt aus
+      den Seitendaten, die ausgewaehlten Seiten selbst wurden nicht einzeln abgerufen. Luecke (keine Schwesterdaten,
+      Preis unbelegt): Galaxy A17 5G, S25, S25 Ultra, Pixel 11 Pro Fold, Xiaomi 17T Pro 256 GB. Nicht
+      abgerufen (40-Abrufe-Grenze): iPhone 16 Pro Max, Galaxy S25+/S25 Edge, Z Flip7/Flip7 FE, A18, Pixel
+      10 Pro/Pro XL, Xiaomi 18 Pro Max, Redmi-Reihe, razr 70 plus, moto g, Nothing Phone 4a. Die 12 Listeneintraege
+      sind Modell-Kategorieseiten (entfernen).'
+  o2:
+    hinzufuegen:
+    - https://www.o2online.de/e-shop/apple/apple-iphone-14-128gb-mitternacht-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-14-pro-128gb-dunkellila-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-14-pro-max-512gb-gold-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-15-128gb-schwarz-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-15-plus-128gb-schwarz-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-15-pro-128gb-titan-natur-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-15-pro-max-256gb-titan-schwarz-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-16-128gb-schwarz-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-16-plus-128gb-ultramarin-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-16-pro-128gb-titan-schwarz-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-16-pro-max-256gb-titan-weiss-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-16e-128gb-weiss-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-17e-256gb-schwarz-details
+    - https://www.o2online.de/e-shop/fairphone/fairphone-6-256gb-schwarz-details
+    - https://www.o2online.de/e-shop/google/google-pixel-10-128gb-obsidian-details
+    - https://www.o2online.de/e-shop/google/google-pixel-10-pro-128gb-obsidian-details
+    - https://www.o2online.de/e-shop/google/google-pixel-10a-128gb-obsidian-details
+    - https://www.o2online.de/e-shop/nothing/nothing-phone-4a-128gb-schwarz-details
+    - https://www.o2online.de/e-shop/samsung/samsung-galaxy-a17-128gb-5g-schwarz-details
+    - https://www.o2online.de/e-shop/samsung/samsung-galaxy-a37-128gb-awesome-charcoal-details
+    - https://www.o2online.de/e-shop/samsung/samsung-galaxy-a56-128gb-awesome-graphite-5g-details
+    - https://www.o2online.de/e-shop/samsung/samsung-galaxy-s23-128gb-pink-details
+    - https://www.o2online.de/e-shop/samsung/samsung-galaxy-s24-128gb-onyx-black-details
+    - https://www.o2online.de/e-shop/samsung/samsung-galaxy-s24-ultra-256gb-titanium-black-details
+    - https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-128gb-navy-details
+    - https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-fe-128gb-navy-details
+    - https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-ee-256gb-black-details
+    - https://www.o2online.de/e-shop/samsung/samsung-galaxy-xcover-7-ee-schwarz-details
+    - https://www.o2online.de/e-shop/samsung/samsung-galaxy-xcover-7-pro-5g-ee-128gb-schwarz-details
+    - https://www.o2online.de/e-shop/xiaomi/xiaomi-17-512gb-schwarz-details
+    - https://www.o2online.de/e-shop/xiaomi/xiaomi-17-ultra-512gb-schwarz-details
+    - https://www.o2online.de/e-shop/xiaomi/xiaomi-17t-256gb-schwarz-details
+    - https://www.o2online.de/e-shop/xiaomi/xiaomi-18-pro-256gb-schwarz-details
+    - https://www.o2online.de/e-shop/xiaomi/xiaomi-18-pro-max-256gb-schwarz-details
+    - https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-17-128gb-blue-5g-details
+    - https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-15-pro-256gb-schwarz-5g-details
+    - https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-17-128gb-purple-5g-details
+    - https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-17-pro-256gb-blue-5g-details
+    nicht_lieferbar:
+    - https://www.o2online.de/e-shop/apple/apple-iphone-14-128gb-mitternacht-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-14-pro-128gb-dunkellila-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-14-pro-max-512gb-gold-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-15-128gb-schwarz-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-15-plus-128gb-schwarz-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-15-pro-128gb-titan-natur-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-15-pro-max-256gb-titan-schwarz-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-16-plus-128gb-ultramarin-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-16-pro-128gb-titan-schwarz-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-16-pro-max-256gb-titan-weiss-details
+    - https://www.o2online.de/e-shop/apple/apple-iphone-16e-128gb-weiss-details
+    - https://www.o2online.de/e-shop/google/google-pixel-10-128gb-obsidian-details
+    - https://www.o2online.de/e-shop/google/google-pixel-10-pro-128gb-obsidian-details
+    - https://www.o2online.de/e-shop/samsung/samsung-galaxy-a56-128gb-awesome-graphite-5g-details
+    - https://www.o2online.de/e-shop/samsung/samsung-galaxy-s23-128gb-pink-details
+    - https://www.o2online.de/e-shop/samsung/samsung-galaxy-s24-128gb-onyx-black-details
+    - https://www.o2online.de/e-shop/samsung/samsung-galaxy-s24-ultra-256gb-titanium-black-details
+    - https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-15-pro-256gb-schwarz-5g-details
+    beleg: 'Quelle: eingebetteter Katalog (script#pageValue) auf https://www.o2online.de/e-shop/ : 88
+      Eintraege = 70 Modelle inkl. 7 ''erneuert'' und Buendel; 25 Modelle in der Liste, 38 fehlende neue
+      Modelle (ohne erneuert) hier je mit der Katalog-URL ohne Buendel (Query-Parameter weggelassen).
+      Alle 38 abgerufen, alle 200. lieferbar=false nach pdp:HardwareAvailability OUT_OF_STOCK / ''zzt.
+      nicht lieferbar'' im HTML (18 Stueck); 19 ''Sofort lieferbar'', iPhone 17e ''Lieferzeit 3-4 Wochen''
+      (VIRTUAL_STOCK). Gilt fuer die vorgewaehlte Farbe/Speicher der Seite. Nicht aufgenommen: 7 Refurbished-Seiten
+      (iPhone 14/15/15 Pro/16/16 Pro erneuert, Galaxy S25/S25 Ultra erneuert).'
+  Telekom:
+    hinzufuegen:
+    - https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a17-5g/black-128-gb
+    - https://www.telekom.de/shop/geraet/telekom/telekom-t-phone-3/icy-silver-128-gb
+    - https://www.telekom.de/shop/geraet/telekom/telekom-t-phone-3-pro/graphite-gray-256-gb
+    - https://www.telekom.de/shop/geraet/motorola/motorola-moto-g37/pantone-impenetrable-128-gb
+    beleg: 'Quelle: https://www.telekom.de/content/robots/sitemap. 19 Modelle je 1 URL abgerufen. Aktiv
+      (200, Produktseite ''mit Vertrag kaufen'', Lieferzeit 1-4 Tage, Preise): Galaxy A17 5G, T Phone
+      3, T Phone 3 Pro, moto g37. Inaktiv - leitet auf Markenseite /shop/geraete/smartphones/<marke> um:
+      Xiaomi 15T, edge 70, moto g77, razr fold, razr fold FIFA Edition, iPhone 15, Nothing Phone (3),
+      Pixel 10 Pro, 10 Pro Fold, 10 Pro XL, Redmi Note 15 5G, Note 15 Pro 5G, Note 15 Pro+ 5G. 404: edge
+      60 neo. iPhone 13 erneuert: ''Hoppla! Dieses Produkt ist leider nicht verfuegbar''. Hinweis (nicht
+      geaendert): Liste fuehrt iPhone 17 doppelt (apple-iphone-17 und apple-iphone-17/lavendel-256-gb).'
+    entfernen:
+    - https://www.telekom.de/shop/geraet/apple/apple-iphone-17
+  smartmobil:
+    hinzufuegen:
+    - https://www.smartmobil.de/handys/apple/iphone-duo
+    beleg: Link /handys/apple/iphone-duo auf https://www.smartmobil.de/handys; Seite 200, 'Einmaliger
+      Geraetepreis ab 99,99 EUR', 'Sofort lieferbar', Speicher 256 GB bis 2 TB.
+  MediaMarkt/Saturn:
+    entfernen:
+    - https://tarife.mediamarkt.de/smartphones/imoo/imoo-watch-phone-z7/
+    - https://tarife.mediamarkt.de/smartphones/imoo/watch-phone-x10/
+    - https://tarife.mediamarkt.de/smartphones/imoo/watch-phone-z1/
+    - https://tarife.mediamarkt.de/smartphones/imoo/watch-phone-z3/
+    - https://tarife.mediamarkt.de/smartphones/imoo/watchphone-x10-minions/
+    - https://tarife.mediamarkt.de/smartphones/xplora/lets-go-kinder-smartwatch/
+    - https://tarife.mediamarkt.de/smartphones/xplora/x6-play-2gen/
+    - https://tarife.mediamarkt.de/smartphones/xplora/x6-play-2nd-gen-e-sim/
+    - https://tarife.mediamarkt.de/smartphones/apple/iphone-17-aktion/
+    - https://tarife.mediamarkt.de/smartphones/apple/iphone-17-pro-aktion/
+    - https://tarife.mediamarkt.de/smartphones/apple/iphone-17-pro-max-aktion/
+    - https://tarife.mediamarkt.de/smartphones/google/pixel-10-pro-aktion/
+    - https://tarife.mediamarkt.de/smartphones/google/pixel-10-pro-xl-aktion/
+    - https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s25-aktion/
+    - https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s25-fe-aktion/
+    - https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s25-ultra-aktion/
+    - https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s26-aktion/
+    - https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s26-ultra-aktion/
+    beleg: 'Nur aus der Nachtliste abgeleitet, nichts abgerufen: 8 Kinder-Smartwatches (imoo, Xplora)
+      und 10 ''-aktion''-Seiten, deren Modell ohne -aktion ebenfalls in der Liste steht. Achtung: laut
+      befund-varianten.md koennen -aktion-Seiten andere Speicher/Preise/Tarife fuehren (z. B. iPhone 17
+      Aktion mit Magenta Mobil M Aktion).'
   Norma Connect:
-    entfernen: ["https://bestellung.norma-connect.de/products/norma-connect-smart-6-5g"]
+    entfernen:
+    - https://bestellung.norma-connect.de/products/norma-connect-smart-6-5g
+    beleg: Smart 6 5G ist ein Halbjahrestarif, kein Smartphone (gegencheck.md); nicht abgerufen.
+  Medimax:
+    entfernen:
+    - https://www.medimax.de/p/1504814/galaxy-a17-a175f-128gb
+    - https://www.medimax.de/p/1514138/galaxy-s26-s942b-256gb
+    - https://www.medimax.de/p/1514172/galaxy-s26-ultra-s948b-256gb
+    - https://www.medimax.de/p/1515875/iphone-17e-256gb
+    - https://www.medimax.de/p/1525128/galaxy-a27-5g-a276b-128gb
+    - https://www.medimax.de/p/1533157/redmi-note-17-128gb
+    - https://www.medimax.de/p/1533160/redmi-note-17-5g-128gb
+    - https://www.medimax.de/p/1533162/redmi-note-17-5g-128gb
+    - https://www.medimax.de/p/1533187/redmi-note-17-pro-max-5g-256gb
+    - https://www.medimax.de/p/1535209/galaxy-s26-fe-s741b-128gb
+    - https://www.medimax.de/p/1537086/iphone-18-pro-512gb
+    - https://www.medimax.de/p/1537089/iphone-18-pro-512gb
+    - https://www.medimax.de/p/1537099/iphone-18-pro-max-256gb
+    - https://www.medimax.de/p/1537100/iphone-18-pro-max-256gb
+    - https://www.medimax.de/p/1537101/iphone-18-pro-max-256gb
+    - https://www.medimax.de/p/1537104/iphone-18-pro-max-512gb
+    - https://www.medimax.de/p/1539284/v80-vita-256gb
+    - https://www.medimax.de/p/1542744/redmi-17-256gb
+    hinzufuegen:
+    - https://www.medimax.de/p/1461423/iphone-16-128gb
+    - https://www.medimax.de/p/1473766/galaxy-s25-ultra-s938b-512gb
+    - https://www.medimax.de/p/1489601/blade-a56-64gb
+    - https://www.medimax.de/p/1491746/galaxy-z-flip7-fe-f761b-256gb
+    - https://www.medimax.de/p/1498694/iphone-17-256gb
+    - https://www.medimax.de/p/1498968/iphone-17-512gb
+    - https://www.medimax.de/p/1498973/iphone-17-pro-256gb
+    - https://www.medimax.de/p/1498981/iphone-17-pro-max-256gb
+    - https://www.medimax.de/p/1499003/iphone-air-1tb
+    - https://www.medimax.de/p/1507518/redmi-note-15-pro-5g-512gb
+    - https://www.medimax.de/p/1531855/galaxy-z-fold8-ultra-f976b-256gb
+    - https://www.medimax.de/p/1531857/galaxy-z-fold8-ultra-f976b-512gb
+    - https://www.medimax.de/p/1537097/iphone-18-pro-2tb
+    - https://www.medimax.de/p/1538963/blade-a35e-64gb
+    beleg: Modell/Speicher-Seiten, die nur im Schwester-Shop (gleiche Plattform und Produkt-IDs) gelistet
+      sind; Farbdoppel derselben Modell/Speicher-Seite entfernt (die mit Beleg bleibt). Nicht vorab abgerufen
+      (Besuchszeit 02-08 UTC); eine fehlende Seite erscheint im Lauf als nicht geladen.
+  ElectronicPartner:
+    entfernen:
+    - https://www.ep.de/p/1461426/iphone-16-128gb
+    - https://www.ep.de/p/1461427/iphone-16-128gb
+    - https://www.ep.de/p/1498965/iphone-17-256gb
+    - https://www.ep.de/p/1498981/iphone-17-pro-max-256gb
+    - https://www.ep.de/p/1514139/galaxy-s26-s942b-256gb
+    - https://www.ep.de/p/1518879/galaxy-a37-5g-a376b-128gb
+    - https://www.ep.de/p/1526396/redmi-15c-5g-256gb
+    - https://www.ep.de/p/1531852/galaxy-z-flip8-f776b-512gb
+    - https://www.ep.de/p/1531861/galaxy-z-fold8-f971b-256gb
+    - https://www.ep.de/p/1533164/redmi-note-17-pro-5g-256gb
+    - https://www.ep.de/p/1539495/v80-vita-256gb
+    - https://www.ep.de/p/1542743/redmi-17-256gb
+    hinzufuegen:
+    - https://www.ep.de/p/1498034/galaxy-s25-fe-s731b-128gb
+    - https://www.ep.de/p/1500560/15t-256gb
+    - https://www.ep.de/p/1500564/15t-pro-512gb
+    - https://www.ep.de/p/1504717/focus-2-5g-256gb
+    - https://www.ep.de/p/1507837/gs6-128gb
+    - https://www.ep.de/p/1507838/gs6-pro-256gb
+    - https://www.ep.de/p/1514142/galaxy-s26-s942b-512gb
+    - https://www.ep.de/p/1514167/galaxy-s26-s947b-256gb
+    - https://www.ep.de/p/1514177/galaxy-s26-ultra-s948b-512gb
+    - https://www.ep.de/p/1514180/17-512gb
+    - https://www.ep.de/p/1514628/moto-g17-128gb
+    - https://www.ep.de/p/1514631/moto-g77-256gb
+    - https://www.ep.de/p/1518883/galaxy-a37-5g-a376b-256gb
+    - https://www.ep.de/p/1518901/galaxy-a57-5g-a576b-256gb
+    - https://www.ep.de/p/1523805/17t-256gb
+    - https://www.ep.de/p/1523808/17t-pro-512gb
+    - https://www.ep.de/p/1531849/galaxy-z-flip8-f776b-256gb
+    - https://www.ep.de/p/1537086/iphone-18-pro-512gb
+    - https://www.ep.de/p/1537102/iphone-18-pro-max-512gb
+    beleg: Modell/Speicher-Seiten, die nur im Schwester-Shop (gleiche Plattform und Produkt-IDs) gelistet
+      sind; Farbdoppel derselben Modell/Speicher-Seite entfernt (die mit Beleg bleibt). Nicht vorab abgerufen
+      (Besuchszeit 02-08 UTC); eine fehlende Seite erscheint im Lauf als nicht geladen.

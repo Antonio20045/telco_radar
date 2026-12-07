@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from telco_radar.collect import eine_methode as em
 from telco_radar.collect import eine_methode_achsen as ma
+from telco_radar.collect import eine_methode_schritte as ms
 from telco_radar.collect.eine_methode import steht_da, zitat_belegt
 from telco_radar.collect.eine_methode_text import seitentext, zahlen_fuegen
 
@@ -133,3 +134,22 @@ def test_normale_zeilen_bleiben_wie_sie_sind():
         "Raten",
         "ab 29,99 €",
     ]
+
+
+def test_erkennung_nimmt_kategorieseiten_und_uhren_ausdruecklich_aus():
+    """expert lieferte 12 Kategorieseiten aus dem Menü, mobilcom-debitel Uhren
+    und einen Router als „Geräte“ (Gegencheck 07.12.2026)."""
+    gefragt: list[str] = []
+
+    class _Ki:
+        def frage(self, aufgabe: str, _inhalt: str) -> object:
+            gefragt.append(aufgabe)
+            return ["/p/1", "/fremd"]
+
+    pfade = {
+        "/p/1": ("https://shop.test/p/1", "iPhone 17 256 GB"),
+        "/telekom-navigation/apple-iphones/iphone-17": ("https://shop.test/k", "x"),
+    }
+    assert ms._geraete(_Ki(), pfade) == ["https://shop.test/p/1"]
+    assert "Keine Kategorie-" in gefragt[0]
+    assert "keine Uhren, Tablets, Router" in gefragt[0]

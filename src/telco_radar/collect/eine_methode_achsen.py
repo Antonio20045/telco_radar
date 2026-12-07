@@ -13,6 +13,7 @@ Seitenwechsel wird je Kombination nur einmal geklickt.
 
 from __future__ import annotations
 
+import json
 import re
 from typing import Any
 from urllib.parse import urlsplit
@@ -105,7 +106,8 @@ def _frage_a(ki: Any, elemente: list[dict], wo: str) -> dict:
     kurz = {a: len(antwort.get(a) or []) for a in ACHSEN}
     print(
         f"    Frage A ({wo}, {len(elemente)} Elemente): {kurz}, erst_klicken "
-        f"{antwort.get('erst_klicken')}, einmalkauf {antwort.get('einmalkauf')}"
+        f"{antwort.get('erst_klicken')}, einmalkauf {antwort.get('einmalkauf')}; "
+        f"roh {json.dumps(antwort, ensure_ascii=False)[:300]}"
     )
     return antwort
 

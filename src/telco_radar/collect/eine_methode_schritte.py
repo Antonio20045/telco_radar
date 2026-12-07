@@ -58,12 +58,16 @@ def _links(b: Browser, start: str) -> dict[str, tuple[str, str]]:
 
 
 def _geraete(ki: Any, pfade: dict[str, tuple[str, str]]) -> list[str]:
-    """Frage an die KI: welche dieser Links führen zur Seite genau eines Smartphones?"""
+    """Frage an die KI: welche dieser Links führen zur Seite genau eines Smartphones?
+    Kategorieseiten (expert: Menüpunkte je Modell) und Uhren, Tablets, Router
+    (mobilcom-debitel) sind ausdrücklich ausgenommen (Gegencheck 07.12.2026)."""
     inhalt = "\n".join(f"{p} | {t}" for p, (_, t) in list(pfade.items())[:300])
     antwort = ki.frage(
         "Liste (Pfad | Linktext) eines Handyshops. Nenne als JSON-Liste die "
         "Pfade, die zur Produktseite genau eines Smartphones führen, jedes "
-        "Modell einmal.",
+        "Modell einmal. Keine Kategorie-, Marken-, Serien- oder Filterseiten, "
+        "die mehrere Produkte zeigen (oft Menüpunkte mit Modellnamen, aber ohne "
+        "Artikelnummer); keine Uhren, Tablets, Router oder reinen Tarife.",
         inhalt,
     )
     return [pfade[p][0] for p in antwort or [] if isinstance(p, str) and p in pfade]
