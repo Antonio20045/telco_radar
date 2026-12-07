@@ -1,0 +1,212 @@
+name: Gerätemethode Schnelltest (Probe)
+
+# Schnelltest der Fixes auf claude/geraete-tempo (Varianten über die ganze Seite,
+# zerlegte Preise, expert-Produktseiten, mobilcom-debitel-Vertragsseiten) an
+# wenigen Geräten der Händler, Ergebnis in höchstens rund 25 Minuten.
+# Start NUR durch Push auf probe/schnelltest:
+#   git push origin HEAD:refs/heads/probe/schnelltest
+# Keine neue Erkennung: Gerätelisten wie im Restlauf (Nachtlauf NACHTLAUF,
+# ergänzt nach config/geraete_restlauf.yaml über geraete_restlauf_daten.listen);
+# jedes Gerät unten muss dort stehen, sonst bricht der Plan-Job ab. Alle
+# Kombinationen je Gerät (--kombis 999), keine erledigten übersprungen.
+# Schlüssel: nur LLM_API_KEY_2/_3/_4 (Kimi). LLM_API_KEY und GEMINI_API_KEY sind
+# nicht im Job, damit Restlauf und Nachtlauf ihre Kontingente behalten; ein
+# KI-Ausfall erscheint dann als solcher. Kein Commit, kein Deploy: nur Artefakte
+# und die Zusammenfassung im Step Summary.
+
+on:
+  push:
+    branches: [probe/schnelltest]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: geraete-schnelltest
+  cancel-in-progress: false
+
+env:
+  NACHTLAUF: 3385fefdf4fe69182c7cb8afea163efcf2294f39
+  KIMI: moonshotai/kimi-k3.1-pro
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+      - run: pip install pyyaml
+      - name: Nachtlauf holen
+        run: |
+          git fetch --no-tags --depth=1 origin "$NACHTLAUF"
+          mkdir -p /tmp/nachtlauf
+          git archive "$NACHTLAUF" outputs/messlauf | tar -x -C /tmp/nachtlauf
+      - name: Gerätelisten aus dem Restlauf-Plan
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          from scripts.geraete_restlauf_daten import konfig, listen, slug
+
+          auswahl = {
+              "MediaMarkt/Saturn": [
+                  "https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s26/",
+                  "https://tarife.mediamarkt.de/smartphones/apple/iphone-17-pro/",
+                  "https://tarife.mediamarkt.de/smartphones/apple/iphone-17/",
+              ],
+              "klarmobil": [
+                  "https://www.klarmobil.de/handys-mit-vertrag/apple/iphone-17/P-M-4234655/",
+                  "https://www.klarmobil.de/handys-mit-vertrag/samsung/samsung-galaxy-s26/P-M-4466891/",
+              ],
+              "mobilcom-debitel": [  # P-M-4234655 iPhone 17, P-M-4466891 Galaxy S26 (wie klarmobil)
+                  "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4234655?dcl=smartphones&v=P-4356749&fl=bundle&ng=true",
+                  "https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4466891?dcl=smartphones&v=P-4587257&fl=bundle&ng=true",
+              ],
+              "expert": [
+                  "https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15075807818-galaxy-s26-256gb-5g-black-smartphone.html",
+                  "https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones/15076131001-iphone-17-pro-256gb-cosmic-orange.html",
+              ],
+          }
+          vorlage = listen(Path("/tmp/nachtlauf/outputs/messlauf"), konfig())
+          aus = Path("/tmp/schnellplan")
+          aus.mkdir(parents=True)
+          for name, urls in auswahl.items():
+              d = vorlage[name]
+              fehlt = [u for u in urls if u not in d["geraete"]]
+              if d.get("fehler") or fehlt:
+                  raise SystemExit(f"{name}: nicht in der Restlauf-Liste: {d.get('fehler') or fehlt}")
+              liste = {k: d[k] for k in ("anbieter", "start", "datum")} | {"geraete": urls}
+              (aus / f"{slug(name)}.json").write_text(json.dumps(liste, ensure_ascii=False, indent=1))
+              print(name, len(urls))
+          PY
+        env:
+          PYTHONPATH: .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: schnellplan
+          path: /tmp/schnellplan
+          if-no-files-found: error
+          retention-days: 7
+  messen:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    strategy:
+      fail-fast: false
+      # hoechstens 3 gleichzeitig: je Schluessel ist im Restlauf nur ein Platz frei,
+      # expert startet, sobald ein Test fertig ist
+      max-parallel: 3
+      matrix:
+        include:
+          - {name: MediaMarkt/Saturn, slug: mediamarkt-saturn, schluessel: nvidia2}
+          - {name: klarmobil, slug: klarmobil, schluessel: nvidia3}
+          - {name: mobilcom-debitel, slug: mobilcom-debitel, schluessel: nvidia4}
+          - {name: expert, slug: expert, schluessel: nvidia4}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: schnellplan
+          path: /tmp/schnellplan
+      - name: Messen (20 min, alle Kombinationen)
+        env:
+          PYTHONPATH: src
+          PYTHONUNBUFFERED: "1"
+          LLM_API_KEY_2: ${{ secrets.LLM_API_KEY_2 }}
+          LLM_API_KEY_3: ${{ secrets.LLM_API_KEY_3 }}
+          LLM_API_KEY_4: ${{ secrets.LLM_API_KEY_4 }}
+          LLM_HTTP_TIMEOUT: "120"
+          LLM_CALL_BUDGET: "240"
+          LLM_BACKOFF_MAX: "60"
+          NAME: ${{ matrix.name }}
+          SLUG: ${{ matrix.slug }}
+          MODELL: ${{ matrix.schluessel }}:${{ env.KIMI }}
+        run: |
+          set +e
+          ORDNER="/tmp/eigen/${SLUG}"
+          mkdir -p "$ORDNER"
+          START=$(date +%s)
+          timeout -k 60 1500 python scripts/geraete_methode.py \
+            --anbieter config/geraete_methode.yaml --nur "$NAME" \
+            --geraete 999 --kombis 999 --minuten 20 --rpm 12 --modell "$MODELL" \
+            --liste "/tmp/schnellplan/${SLUG}.json" \
+            --aus "$ORDNER/lauf" --ziel "$ORDNER/daten" 2>&1 | tee "$ORDNER/protokoll.txt"
+          CODE=${PIPESTATUS[0]}
+          printf '{"name": "%s", "modell": "%s", "sekunden": %d, "exit": %d}\n' \
+            "$NAME" "$MODELL" "$(( $(date +%s) - START ))" "$CODE" > "$ORDNER/job.json"
+          find "$ORDNER" \( -name '*.png' -o -name 'ki_cache.json' \) -delete
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: schnelltest-${{ matrix.slug }}
+          path: /tmp/eigen
+          retention-days: 7
+  zusammenfassung:
+    needs: [plan, messen]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        if: ${{ needs.plan.result == 'success' }}
+        with:
+          pattern: schnelltest-*
+          path: /tmp/neu
+          merge-multiple: true
+      - name: Zusammenfassung
+        env:
+          PLAN: ${{ needs.plan.result }}
+          MESSEN: ${{ needs.messen.result }}
+        run: |
+          mkdir -p /tmp/neu
+          python3 - >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          print(f"## Gerätemethode Schnelltest\n\nPlan: {os.environ['PLAN']}, Messen: {os.environ['MESSEN']}\n")
+          wurzel = Path("/tmp/neu")
+          ordner = sorted(p for p in wurzel.iterdir() if p.is_dir())
+          if not ordner:
+              print("Keine Messdaten: kein Job hat ein Artefakt geliefert.")
+          for o in ordner:
+              job = json.loads((o / "job.json").read_text()) if (o / "job.json").exists() else {}
+              print(f"### {job.get('name', o.name)}\n")
+              print(f"Modell `{job.get('modell', '?')}`, {job.get('sekunden', '?')} s, Exit {job.get('exit', '?')}\n")
+              daten = sorted(o.glob("daten/*/*.json"))
+              if not daten:
+                  print("Keine Ergebnisdaten (Lücke, siehe protokoll.txt im Artefakt).\n")
+                  continue
+              lauf = json.loads(daten[-1].read_text())
+              ki = lauf.get("ki") or {}
+              print(f"KI: Antworten {ki.get('antworten')}, besetzt {ki.get('besetzt')}, unbrauchbar {ki.get('unbrauchbar')}\n")
+              print("| Gerät | Achsen (Wahl) | Soll | geklickt | belegt | KI-Ausfälle | Fehler |")
+              print("|---|---|---|---|---|---|---|")
+              for g in lauf.get("geraete") or []:
+                  k = g.get("kombinationen") or []
+                  achsen = g.get("achsen")
+                  text = "unbekannt" if achsen is None else "; ".join(
+                      f"{a} ({len(w)}): {', '.join(map(str, w))}" for a, w in achsen.items()
+                  ) or "keine"
+                  geraet = "/".join(urlsplit(g["url"]).path.rstrip("/").split("/")[-2:])[-70:]
+                  print(
+                      f"| {geraet} | {text} | {g.get('soll')} | {sum(bool(x.get('geklickt')) for x in k)} "
+                      f"| {sum(bool(x.get('belegt')) for x in k)} | {g.get('ki_ausfall') or 0} | {g.get('fehler') or ''} |"
+                  )
+              print()
+          PY
+          cat "$GITHUB_STEP_SUMMARY"
