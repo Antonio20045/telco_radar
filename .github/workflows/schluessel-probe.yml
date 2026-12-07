@@ -17,7 +17,10 @@ jobs:
           K4: ${{ secrets.LLM_API_KEY_4 }}
         run: |
           pruefe() {
-            name=$1; key=$2; modell=$3
+            name=$1; modell=$3
+            key=$(printf '%s' "$2" | tr -d '\r\n\t "'"'"'"); key=${key#Bearer}
+            case "$key" in nvapi-*) form="beginnt mit nvapi-";; *) form="beginnt NICHT mit nvapi-";; esac
+            echo "$name: Laenge ${#key}, $form" | tee -a erg.txt
             code=$(curl -s -m 120 -o out.json -w "%{http_code}" https://integrate.api.nvidia.com/v1/chat/completions \
               -H "Authorization: Bearer $key" -H "Content-Type: application/json" \
               -d "{\"model\":\"$modell\",\"messages\":[{\"role\":\"user\",\"content\":\"Antworte nur mit OK\"}],\"max_tokens\":300}")
