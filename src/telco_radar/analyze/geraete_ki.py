@@ -12,6 +12,12 @@ Regeln aus dem Befund:
   und höchstens ``KI_VERSUCHE`` Durchgänge.
 - Vor jeder Frage und vor jeder Pause gilt das Zeitbudget ab Prozessstart; ist es
   um, kommt ``ZeitUm`` statt einer Wartezeit.
+- Ein Glied mit ``ersatz`` ist derselbe Kimi über einen anderen NVIDIA-Schlüssel.
+  Es wird nur gefragt, wenn der eigene Schlüssel des Jobs (und jeder Ersatz davor)
+  unbrauchbar ist (401/403/404, fehlendes Secret); ist er nur besetzt, geht es
+  wie bisher zu Gemini. So bleiben es höchstens drei Jobs je Schlüssel.
+- Antwortet kein Glied oder ist die Antwort kein JSON, kommt ``KiAusfall``: kein
+  leeres Ergebnis. Eine Antwort ohne JSON wird nicht zwischengespeichert.
 - Reasoning-Modelle (Mistral Large 4) zählen die Denkspur in ``max_tokens``. Alle
   Fragen bekommen ``KI_TOKENS``; kommt nur Denkspur zurück, fragt dasselbe Glied
   einmal mit doppeltem Budget, bevor das nächste drankommt.
@@ -26,7 +32,7 @@ from collections import Counter
 from pathlib import Path
 
 from telco_radar.analyze import llm, llm_frei
-from telco_radar.collect.eine_methode import json_aus
+from telco_radar.collect.eine_methode import KiAusfall, json_aus
 
 KI_VERSUCHE = 2
 KI_PAUSE = 90
@@ -64,6 +70,7 @@ class Ki:
         self.antworten: Counter[str] = Counter()
         self.besetzt: Counter[str] = Counter()
         self.unbrauchbar: dict[str, str] = {}
+        self.ohne_json = 0
         self.cache: dict = json.loads(ablage.read_text()) if ablage.exists() else {}
 
     def rest(self) -> float:
@@ -87,6 +94,10 @@ class Ki:
             dauer = time.monotonic() - beginn
             self.messung.append((len(aufgabe + inhalt) // 3, dauer))
             self.antworten[modell] += 1
+            if json_aus(text) is None:
+                self.ohne_json += 1
+                print(f"  KI {modell}: Antwort ohne JSON: {text[:120]!r}")
+                raise KiAusfall(f"Antwort ohne JSON von {modell}")
             self.cache[schluessel] = text
             self.ablage.write_text(json.dumps(self.cache, ensure_ascii=False))
         return json_aus(self.cache[schluessel])
@@ -100,7 +111,7 @@ class Ki:
                 raise
             except (RuntimeError, ValueError) as fehler:
                 if versuch == KI_VERSUCHE - 1:
-                    raise
+                    raise KiAusfall(f"keine Antwort: {str(fehler)[:200]}") from fehler
                 pause = min(KI_PAUSE, self.rest())
                 print(f"  KI besetzt ({type(fehler).__name__}), warte {pause:.0f} s")
                 time.sleep(pause)
@@ -110,9 +121,12 @@ class Ki:
     def kette_fragen(self, aufgabe: str, inhalt: str) -> tuple[str, str]:
         """Ein Durchgang durch die Kette; (antwortendes Glied, Text)."""
         letzter: Exception | None = None
-        for glied in self.kette:
+        schluessel_gefragt = False
+        for nr, glied in enumerate(self.kette):
             modell = glied["modell"]
             if modell in self.unbrauchbar:
+                continue
+            if glied.get("ersatz") and schluessel_gefragt:
                 continue
             self.zeit()
             try:
@@ -120,11 +134,18 @@ class Ki:
             except llm.LLMModelUnavailable as fehler:
                 self.unbrauchbar[modell] = str(fehler)[:200]
                 print(f"  KI {modell} nicht nutzbar: {str(fehler)[:120]}")
+                if nr == 0 or glied.get("ersatz"):
+                    print(
+                        "  Schlüssel fällt für diesen Job aus, nächster Kimi-Schlüssel"
+                    )
                 letzter = fehler
             except (RuntimeError, ValueError, llm.LLMAnfrageZuGross) as fehler:
                 self.besetzt[modell] += 1
                 print(f"  KI {modell} antwortet nicht: {str(fehler)[:120]}")
                 letzter = fehler
+                schluessel_gefragt = (
+                    schluessel_gefragt or nr == 0 or bool(glied.get("ersatz"))
+                )
         if all(g["modell"] in self.unbrauchbar for g in self.kette):
             raise llm.LLMModelUnavailable(f"kein Glied nutzbar: {self.unbrauchbar}")
         raise RuntimeError(f"kein Glied der Kette antwortete: {letzter}")
@@ -149,5 +170,6 @@ class Ki:
             "antworten": dict(self.antworten),
             "besetzt": dict(self.besetzt),
             "unbrauchbar": dict(self.unbrauchbar),
+            "ohne_json": self.ohne_json,
             "sekunden": round(sum(s for _, s in self.messung), 1),
         }

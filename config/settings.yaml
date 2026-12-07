@@ -39,6 +39,8 @@ llm_provider: "frei"
 frei_anbieter:
   nvidia: {base_url: "https://integrate.api.nvidia.com/v1", key_env: LLM_API_KEY, rpm: 40}
   nvidia2: {base_url: "https://integrate.api.nvidia.com/v1", key_env: LLM_API_KEY_2, rpm: 40}
+  nvidia3: {base_url: "https://integrate.api.nvidia.com/v1", key_env: LLM_API_KEY_3, rpm: 40}
+  nvidia4: {base_url: "https://integrate.api.nvidia.com/v1", key_env: LLM_API_KEY_4, rpm: 40}
   google: {base_url: "https://generativelanguage.googleapis.com/v1beta/openai", key_env: GEMINI_API_KEY}
   groq: {base_url: "https://api.groq.com/openai/v1", key_env: GROQ_API_KEY}
   mistral: {base_url: "https://api.mistral.ai/v1", key_env: MISTRAL_API_KEY, rpm: 50}
@@ -58,6 +60,10 @@ frei_endpunkte:
   - {anbieter: google, modell: gemma-4-26b-a4b-it, stufen: [mechanik], rpm: 30, system_im_user: true}
   - {anbieter: nvidia, modell: moonshotai/kimi-k3.1-pro, stufen: [mechanik], rpm: 30, params: {chat_template_kwargs: {thinking: false}}}
   - {anbieter: nvidia2, modell: mistralai/mistral-large-4-1t-a52b, stufen: [mechanik], rpm: 30}
+  # Ausweich, falls LLM_API_KEY_2 ein reiner Kimi-Schluessel wird (07.12.2026):
+  # nvidia2 meldet dann 401/403/404 und ist tot, Mistral Large kommt ueber den
+  # eigenen Schluessel; danach wie bisher groq, mistral-small, cloudflare, ovh.
+  - {anbieter: mistral, modell: mistral-large-latest, stufen: [mechanik], rpm: 20}
   - {anbieter: groq, modell: openai/gpt-oss-120b, stufen: [mechanik, redaktion], rpm: 30, max_output: 3000, params: {reasoning_effort: low}}
   - {anbieter: groq, modell: qwen/qwen3.8-27b, stufen: [mechanik], rpm: 30, max_output: 3000}
   - {anbieter: mistral, modell: mistral-small-latest, stufen: [mechanik], rpm: 30}
@@ -66,6 +72,12 @@ frei_endpunkte:
   - {anbieter: groq, modell: openai/gpt-oss-20b, stufen: [mechanik], rpm: 30, max_output: 3000, params: {reasoning_effort: low}}
   - {anbieter: ovh, modell: gpt-oss-120b, stufen: [mechanik]}
   - {anbieter: ovh, modell: qwen3.5-397b-a17b, stufen: [mechanik]}
+  # Nur Gerätemethode (stufe geraete, in keiner Radar-Kette): Kimi über jeden
+  # NVIDIA-Schlüssel; scripts/geraete_methode.py nimmt sie als Startmodell eines
+  # Jobs oder als Ersatz, wenn der eigene Schlüssel unbrauchbar ist.
+  - {anbieter: nvidia2, modell: moonshotai/kimi-k3.1-pro, stufen: [geraete], rpm: 30, params: {chat_template_kwargs: {thinking: false}}}
+  - {anbieter: nvidia3, modell: moonshotai/kimi-k3.1-pro, stufen: [geraete], rpm: 30, params: {chat_template_kwargs: {thinking: false}}}
+  - {anbieter: nvidia4, modell: moonshotai/kimi-k3.1-pro, stufen: [geraete], rpm: 30, params: {chat_template_kwargs: {thinking: false}}}
 
 # ---------------------------------------------------------------------------
 # Models (fallback Anthropic; OpenAI-compatible provider used when LLM_API_KEY

@@ -17,7 +17,7 @@ import re
 from typing import Any
 from urllib.parse import urlsplit
 
-from telco_radar.collect.eine_methode import Browser, liste
+from telco_radar.collect.eine_methode import Browser, KiAusfall, liste
 from telco_radar.collect.eine_methode_schritte import SCHRITTE, waehle
 
 ACHSEN = ("speicher", "tarif", "zahlweise")
@@ -51,45 +51,102 @@ def seitenwechsel(vorher: str, nachher: str) -> str | None:
     return "weiter"
 
 
+def nummer(wert: object, anzahl: int) -> int | None:
+    """Eine Elementnummer aus der Antwort: Zahl oder Ziffern als Text („31“),
+    sonst None. Nummern außerhalb der Liste sind None."""
+    if isinstance(wert, bool):
+        return None
+    if isinstance(wert, int):
+        n = wert
+    elif isinstance(wert, str) and wert.strip().isdigit():
+        n = int(wert.strip())
+    else:
+        return None
+    return n if 0 <= n < anzahl else None
+
+
 def _optionen(
     antwort: dict, a: str, elemente: list[dict], weg: list, stufe: int
 ) -> list[dict]:
-    einmal = antwort.get("einmalkauf")
+    einmal = nummer(antwort.get("einmalkauf"), len(elemente))
     optionen: dict[str, dict] = {}
-    for n in antwort.get(a) or []:
-        if isinstance(n, int) and 0 <= n < len(elemente):
-            optionen.setdefault(
-                elemente[n]["text"],
-                {
-                    "weg": [*weg, elemente[n]],
-                    "text": elemente[n]["text"],
-                    "achse": a,
-                    "stufe": stufe,
-                    "einmal": a == "zahlweise" and n == einmal,
-                },
-            )
+    roh = antwort.get(a) or []
+    if not isinstance(roh, list):
+        print(f"    Frage A: {a} ist keine Liste ({str(roh)[:60]}), verworfen")
+        roh = []
+    for wert in roh:
+        n = nummer(wert, len(elemente))
+        if n is None:
+            print(f"    Frage A: {a} enthält {str(wert)[:40]!r}, keine Elementnummer")
+            continue
+        optionen.setdefault(
+            elemente[n]["text"],
+            {
+                "weg": [*weg, elemente[n]],
+                "text": elemente[n]["text"],
+                "achse": a,
+                "stufe": stufe,
+                "einmal": a == "zahlweise" and n == einmal,
+            },
+        )
     return list(optionen.values())
+
+
+def _frage_a(ki: Any, elemente: list[dict], wo: str) -> dict:
+    """Frage A für eine Elementliste; protokolliert Fenster, Elementzahl und die
+    Antwort. Eine Antwort, die kein Objekt ist, ist ein KI-Ausfall."""
+    antwort = ki.frage(FRAGE_A, liste(elemente))
+    if not isinstance(antwort, dict):
+        print(
+            f"    Frage A ({wo}, {len(elemente)} Elemente): kein Objekt: "
+            f"{str(antwort)[:120]}"
+        )
+        raise KiAusfall(f"Frage A: Antwort ist kein Objekt ({type(antwort).__name__})")
+    kurz = {a: len(antwort.get(a) or []) for a in ACHSEN}
+    print(
+        f"    Frage A ({wo}, {len(elemente)} Elemente): {kurz}, erst_klicken "
+        f"{antwort.get('erst_klicken')}, einmalkauf {antwort.get('einmalkauf')}"
+    )
+    return antwort
+
+
+def _ohne_wahl(antwort: dict, elemente: list[dict]) -> bool:
+    """Wahr, wenn die Antwort weder eine Achse (zwei Optionen) noch einen
+    Klick „erst_klicken“ nennt."""
+    if nummer(antwort.get("erst_klicken"), len(elemente)) is not None:
+        return False
+    return not any(
+        len({nummer(n, len(elemente)) for n in antwort.get(a) or []} - {None}) >= 2
+        for a in ACHSEN
+        if isinstance(antwort.get(a), list)
+    )
 
 
 def achsen(b: Browser, ki: Any) -> dict[str, list[dict]]:
     """Frage A: Wahlmöglichkeiten. Jede Option ist ein Weg aus Klicks, ihr Text,
     ihre Achse und Stufe. Nennt die KI ein Element, nach dessen Klick eine Wahl
     erst sichtbar wird, wird es geklickt und Frage A für das Neue gestellt
-    (höchstens SCHRITTE mal); ein Seitenwechsel ist dabei eine neue Stufe."""
+    (höchstens SCHRITTE mal); ein Seitenwechsel ist dabei eine neue Stufe.
+
+    Ist ein Fenster offen (Dialog, Cookie-Rest, Seitenmenü) und nennt Frage A
+    darin keine Wahl, wird sie einmal für die ganze Seite gestellt: Frage C liest
+    immer die ganze Seite, Frage A sah sonst nur das Fenster (Befund Varianten)."""
     gefunden: dict[str, list[dict]] = {}
     weg: list[dict] = []
     stufe = 0
     for _ in range(SCHRITTE):
-        elemente = b.elemente(b.fenster())
-        antwort = ki.frage(FRAGE_A, liste(elemente))
-        if not isinstance(antwort, dict):
-            break
+        wurzel = b.fenster()
+        elemente = b.elemente(wurzel)
+        antwort = _frage_a(ki, elemente, f"Fenster {wurzel}" if wurzel else "Seite")
+        if wurzel and _ohne_wahl(antwort, elemente):
+            elemente = b.elemente(None)
+            antwort = _frage_a(ki, elemente, "ganze Seite statt Fenster")
         for a in ACHSEN:
             optionen = _optionen(antwort, a, elemente, weg, stufe)
             if len(optionen) >= 2 and a not in gefunden:
                 gefunden[a] = optionen
-        nr = antwort.get("erst_klicken")
-        if not isinstance(nr, int) or not 0 <= nr < len(elemente):
+        nr = nummer(antwort.get("erst_klicken"), len(elemente))
+        if nr is None:
             break
         vorher = b.seite.url
         b.klicke(elemente[nr])

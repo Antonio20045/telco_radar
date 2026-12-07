@@ -10,11 +10,19 @@ import contextlib
 import json
 import re
 import time
+from collections.abc import Callable
+from datetime import datetime
 from typing import Any
 from urllib.parse import urlsplit
 from urllib.robotparser import RobotFileParser
 
 from playwright.sync_api import Error as PlaywrightFehler
+
+from telco_radar.collect.eine_methode_text import (
+    besuchszeit,
+    in_besuchszeit,
+    zahlen_fuegen,
+)
 
 EINWILLIGUNG_AB = re.compile(
     r"^\s*(?:alle\s+)?(?:cookies\s+)?ablehnen|nur\s+(?:notwendige|erforderliche)"
@@ -30,6 +38,14 @@ PAUSE_S = 2.0
 ELEMENTE = 150
 TEXT = 3000
 DIALOG = "[role=dialog]:visible, [aria-modal=true]:visible"
+KI_AUSFALL = "ki_ausfall"
+
+
+class KiAusfall(RuntimeError):
+    """Die KI hat nicht geantwortet (besetzt, Timeout) oder nichts Lesbares: kein
+    Befund „keine Wahl“ oder „kein Preis“, sondern eine Lücke, die später noch
+    einmal versucht wird (Befund Nachtlauf 07.12.2026)."""
+
 
 _ELEMENTE_JS = r"""
 (wurzel) => {
@@ -95,12 +111,23 @@ _ELEMENTE_JS = r"""
 class Browser:
     """Öffnen (robots.txt, Pause, Cookie-Ablehnung), Elemente lesen, klicken."""
 
-    def __init__(self, pw, start: str, sichtbar: bool, chromium: Any = None) -> None:
+    def __init__(
+        self,
+        pw,
+        start: str,
+        sichtbar: bool,
+        chromium: Any = None,
+        uhr: Callable[[], datetime] | None = None,
+    ) -> None:
+        """``uhr`` liefert die Zeit in UTC für die robots.txt-Besuchszeit; ohne
+        sie gilt jede Seite mit Besuchszeit als gesperrt."""
+        self.uhr = uhr
         self.browser = chromium or pw.chromium.launch(headless=not sichtbar)
         self.seite = self.browser.new_page(
             locale="de-DE", viewport={"width": 1440, "height": 1000}
         )
         self.robots: dict[str, RobotFileParser] = {}
+        self.fenster_utc: dict[str, tuple[int, int] | None] = {}
         self.gesperrt: set[str] = set()
         self.zuletzt = 0.0
 
@@ -117,7 +144,9 @@ class Browser:
                 adresse, headers={"User-Agent": KENNUNG}, timeout=20000
             )
             if antwort.ok:
-                regeln.parse(antwort.text().splitlines())
+                text = antwort.text()
+                regeln.parse(text.splitlines())
+                self.fenster_utc[teile.netloc] = besuchszeit(text)
             elif antwort.status in (401, 403):
                 regeln.parse(["User-agent: *", "Disallow: /"])
                 self.gesperrt.add(teile.netloc)
@@ -137,7 +166,17 @@ class Browser:
             else:
                 print(f"  robots.txt verbietet {url}")
             return False
-        time.sleep(max(0.0, PAUSE_S - (time.monotonic() - self.zuletzt)))
+        fenster = self.fenster_utc.get(urlsplit(url).netloc)
+        if fenster and (self.uhr is None or not in_besuchszeit(fenster, self.uhr())):
+            a, e = fenster
+            print(
+                f"  robots.txt Visit-time {a // 60:02d}{a % 60:02d}-{e // 60:02d}"
+                f"{e % 60:02d} UTC: {url} jetzt nicht"
+            )
+            return False
+        verzug = self.regeln(url).crawl_delay(KENNUNG)
+        pause = max(PAUSE_S, float(verzug or 0))
+        time.sleep(max(0.0, pause - (time.monotonic() - self.zuletzt)))
         self.zuletzt = time.monotonic()
         try:
             self.seite.goto(url, wait_until="domcontentloaded", timeout=45000)
@@ -225,9 +264,10 @@ class Browser:
         return beste
 
     def preistext(self) -> str:
-        """Zeilen mit € oder GB, jeweils mit der Zeile davor (ihrer Beschriftung)."""
+        """Zeilen mit € oder GB, jeweils mit der Zeile davor (ihrer Beschriftung);
+        zerlegte Beträge vorher zusammengefügt."""
         zeilen = [z.strip() for z in self.seite.inner_text("body").splitlines()]
-        zeilen = [z for z in zeilen if z]
+        zeilen = zahlen_fuegen([z for z in zeilen if z])
         auswahl = [
             f"{zeilen[i - 1]} {z}" if i else z
             for i, z in enumerate(zeilen)
@@ -308,19 +348,21 @@ def bericht(ergebnisse: list[dict], ki: Any, dauer: float) -> str:
         f"längster {max((s for _, s in m), default=0):.0f} s; "
         f"Dauer {dauer / 60:.1f} min",
         "",
-        "| Gerät | Achsen | Soll | geklickt | belegt |",
-        "|---|---|---|---|---|",
+        "| Gerät | Achsen | Soll | geklickt | belegt | KI-Ausfall |",
+        "|---|---|---|---|---|---|",
     ]
     for e in ergebnisse:
         k = e["kombinationen"]
         z.append(
             f"| {e['url']} | {e.get('achsen', e.get('fehler'))} | {e['soll']} | "
             f"{sum(x['geklickt'] for x in k)}/{len(k)} | "
-            f"{sum(x['belegt'] for x in k)} |"
+            f"{sum(x['belegt'] for x in k)} | {e.get('ki_ausfall') or '–'} |"
         )
     soll = sum(e["soll"] for e in ergebnisse)
     belegt = sum(x["belegt"] for e in ergebnisse for x in e["kombinationen"])
+    ausfall = sum(1 for e in ergebnisse if e.get("fehler") == KI_AUSFALL)
     z.append(f"\nQuote: {belegt} von {soll} Kombinationen mit belegtem Preis")
+    z.append(f"KI-Ausfall (nicht gezählt, nicht geklickt): {ausfall} Geräte")
     return "\n".join(z) + "\n"
 
 

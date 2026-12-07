@@ -1,0 +1,38 @@
+# Restlauf der Gerätemethode (scripts/geraete_restlauf.py), Stand 07.12.2026.
+# Quelle der Zahlen und Listen: Gegencheck der Nachtlauf-Gerätelisten gegen
+# Sitemaps und Übersichtsseiten (07.12.2026) und Befund Varianten.
+#
+# zaehlbasis: Smartphone-Modelle je Anbieter laut Gegencheck [Zahl, Quelle];
+#   null = nicht prüfbar (robots.txt 403 oder Besuchszeit). Vollständigkeit wird
+#   dagegen ausgewiesen, nicht nur gegen die eigene Liste.
+# neu: Anbieter, deren Nachtlauf-Daten nicht zählen (falsche Seiten oder nur
+#   KI-Ausfälle); sie laufen komplett neu auf der Liste unten.
+# fenster: robots.txt „Visit-time“ (UTC); Jobs nur in diesem Fenster, sonst Lücke.
+# listen: je Anbieter hinzufuegen / entfernen / nicht_lieferbar (gekennzeichnet,
+#   nicht gezählt, nicht gemessen) / ersetzen_alle (Liste nur aus hinzufuegen).
+zaehlbasis:
+  Telekom: [48, "Sitemap, 2 belegt fehlend, 17 ungeprüft"]
+  Vodafone: [39, "Sitemap"]
+  o2: [63, "Katalog /e-shop/, mit nicht lieferbaren"]
+  congstar: [33, "Sitemap"]
+  Blau: [33, "Übersicht"]
+  WinSIM: [49, "Sitemap, mit nicht verfügbaren"]
+  smartmobil: [42, "Sitemap"]
+  MediaMarkt/Saturn: [64, "Sitemap"]
+  otelo: [11, "Übersicht; Sitemap 62, meist ausgelaufen"]
+  klarmobil: [23, "Sitemap mit Vertrag"]
+  ALDI TALK: [10, "Übersicht"]
+  expert: [42, "Modell-Kategorien der Sitemap"]
+  mobilcom-debitel: [31, "Sitemap 30 und Z Flip8 der Übersicht"]
+  Norma Connect: [0, "Shop, nur Tarife"]
+  Edeka smart: [0, "Shop, nur Bündel"]
+  Coolblue: [null, "robots.txt 403"]
+  Medimax: [null, "Besuchszeit 02-08 UTC"]
+  ElectronicPartner: [null, "Besuchszeit 02-08 UTC"]
+neu: [expert, mobilcom-debitel, Norma Connect]
+fenster:
+  Medimax: "02:00-08:00"
+  ElectronicPartner: "02:00-08:00"
+listen:
+  Norma Connect:
+    entfernen: ["https://bestellung.norma-connect.de/products/norma-connect-smart-6-5g"]

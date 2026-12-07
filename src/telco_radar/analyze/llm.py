@@ -28,7 +28,7 @@ import time
 import httpx
 
 from ..textwerkzeug import extract_json as extract_json
-from . import llm_frei
+from . import llm_frei, llm_warten
 from .llm_kosten import _zaehle_usage as _zaehle_usage
 from .llm_kosten import budget_setzen as budget_setzen
 from .llm_kosten import budget_ueberschritten as budget_ueberschritten
@@ -361,9 +361,7 @@ def _post_with_retries(url, payload, headers, retries, parse):
                 wait = 2.0
             else:
                 cheap_failures += 1
-                wait = CHEAP_BACKOFF_SECONDS[
-                    min(cheap_failures - 1, len(CHEAP_BACKOFF_SECONDS) - 1)
-                ]
+                wait = llm_warten.billig_warten(cheap_failures, CHEAP_BACKOFF_SECONDS)
 
             remaining = deadline - time.monotonic()
             if remaining <= wait:

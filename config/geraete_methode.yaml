@@ -8,8 +8,13 @@
 # Ausweich endet bei OVH ohne Schlüssel, Befund 1 vom 06.12.2026). Erstes Glied
 # ist das Startmodell des Jobs (--modell, je NVIDIA-Schlüssel eins), danach die
 # Gemini-Glieder in dieser Reihenfolge. max_tokens kappt ein Glied.
+# schluessel: dieselbe Kimi-Fassung über jeden NVIDIA-Schlüssel (settings.yaml).
+# Meldet der eigene Schlüssel 401/403/404 oder fehlt er, nimmt der Job den
+# nächsten dieser Reihe, nicht Gemini (Antonio, 07.12.2026); nvidia zuletzt,
+# weil Radar (11:00 UTC) und Nachtlauf (01:23 UTC) ihn nutzen.
 ki:
   modell: "nvidia:moonshotai/kimi-k3.1-pro"
+  schluessel: [nvidia3, nvidia4, nvidia2, nvidia]
   ausweich:
     - {modell: "google:gemini-3.5-flash-lite"}
     - {modell: "google:gemma-4-31b-it", max_tokens: 8192}

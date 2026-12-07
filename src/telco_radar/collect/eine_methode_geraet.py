@@ -8,6 +8,7 @@ die KI je ``GRUPPE`` Kästen nach den Feldern.
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import itertools
 import json
@@ -19,9 +20,17 @@ from typing import Any
 
 from playwright.sync_api import Error as PlaywrightFehler
 
-from telco_radar.collect.eine_methode import Browser, als_zahl, steht_da, zitat_belegt
+from telco_radar.collect.eine_methode import (
+    KI_AUSFALL,
+    Browser,
+    KiAusfall,
+    als_zahl,
+    steht_da,
+    zitat_belegt,
+)
 from telco_radar.collect.eine_methode_achsen import Einmalkauf, achsen, klicke_kombi
 from telco_radar.collect.eine_methode_schritte import uebernommen
+from telco_radar.collect.eine_methode_text import seitentext
 
 FELDER = {
     "geraet": "Hersteller und Modell, nur wenn wörtlich im Text",
@@ -91,9 +100,11 @@ def lies(b: Browser, ki: Any) -> dict:
         "diesem Ausschnitt. Beträge als Zahl, Fehlendes null, nichts erfinden.",
         f"Markiert: {markiert}\n\n{text}",
     )
-    werte = antwort if isinstance(antwort, dict) else {}
+    if not isinstance(antwort, dict):
+        raise KiAusfall(f"Frage C: Antwort ist kein Objekt ({type(antwort).__name__})")
+    werte = antwort
     kasten = str(werte.get("kasten") or "")
-    seite = " ".join(b.seite.inner_text("body").split())
+    seite = seitentext(b.seite.inner_text("body"))
     falsch = [] if zitat_belegt(kasten, seite) else ["kasten"]
     falsch += _nicht_belegt(werte, kasten + "\n" + "\n".join(markiert))
     belegt = hat_preis(werte) and not falsch
@@ -112,7 +123,7 @@ def kasten_lesen(b: Browser, pfad: str) -> str:
     """Text des Kostenkastens an seinem Ort; leer, wenn er dort nicht mehr ist."""
     try:
         knoten = b.seite.query_selector(pfad)
-        return " ".join(knoten.inner_text().split()) if knoten else ""
+        return seitentext(knoten.inner_text()) if knoten else ""
     except PlaywrightFehler:
         return ""
 
@@ -158,6 +169,11 @@ def zuordnen(ki: Any, offen: list[dict]) -> None:
             x["belegt"] = hat_preis(werte) and not falsch
 
 
+def _ki_ausfall(ergebnis: dict, wo: str, fehler: Exception) -> None:
+    ergebnis["ki_ausfall"] = ergebnis.get("ki_ausfall", 0) + 1
+    print(f"  KI-Ausfall bei {wo}: {str(fehler)[:160]} (nicht gezählt)")
+
+
 def geraet(
     b: Browser,
     ki: Any,
@@ -175,14 +191,40 @@ def geraet(
     ``ende`` ist ``time.monotonic()``-Zeit. Kombinationen, deren gewählte Texte in
     ``erledigt`` stehen (in einem früheren Lauf belegt; Wert ist ihr Kostenkasten),
     werden nicht geklickt und als ``schon_belegt`` gezählt; sie bleiben in ``soll``
-    und dienen der Einmalkauf-Abkürzung als Probe."""
+    und dienen der Einmalkauf-Abkürzung als Probe.
+
+    Antwortet die KI nicht (``KiAusfall``), zählt das weder als geklickt noch als
+    „keine Wahl“: bei Frage A endet das Gerät mit ``fehler = ki_ausfall``, bei
+    einer Kombination fehlt sie in ``kombinationen`` und ``ki_ausfall`` zählt sie.
+    Ein zweiter Aufruf mit demselben ``ergebnis`` klickt nur, was noch fehlt."""
     erledigt = erledigt or {}
     url = ergebnis["url"]
-    print(f"Gerät: {url}")
+    fertig = {
+        tuple(x.get("gewaehlt") or []): str((x.get("werte") or {}).get("kasten") or "")
+        for x in ergebnis["kombinationen"]
+    }
+    for feld in (
+        "fehler",
+        "abbruch",
+        "ki_ausfall",
+        "schon_belegt",
+        "einmalkauf_zusammengefasst",
+    ):
+        ergebnis.pop(feld, None)
+    print(
+        f"Gerät: {url}"
+        + (f" (Wiederholung, {len(fertig)} schon gelesen)" if fertig else "")
+    )
     if not b.oeffne(url):
         ergebnis["fehler"] = "nicht geladen"
         return
-    gefunden = achsen(b, ki)
+    try:
+        gefunden = achsen(b, ki)
+    except KiAusfall as fehler:
+        _ki_ausfall(ergebnis, "Frage A", fehler)
+        ergebnis["fehler"] = KI_AUSFALL
+        sichern()
+        return
     alle = list(itertools.product(*gefunden.values())) or [()]
     print("  Wahl: " + ", ".join(f"{a} {len(v)}" for a, v in gefunden.items()))
     ergebnis.update(
@@ -200,45 +242,105 @@ def geraet(
             print("  Zeit um")
             ergebnis["abbruch"] = "Zeit um"
             break
-        frueher = erledigt.get(tuple(o["text"] for o in kombi))
-        if frueher is not None:
-            einmal.merke(kombi, frueher)
-            ergebnis["schon_belegt"] = ergebnis.get("schon_belegt", 0) + 1
-            continue
-        if einmal.ueberspringen(kombi):
-            ergebnis["soll"] -= 1
-            ergebnis["einmalkauf_zusammengefasst"] = (
-                ergebnis.get("einmalkauf_zusammengefasst", 0) + 1
-            )
+        gewaehlt = tuple(o["text"] for o in kombi)
+        if _uebersprungen(ergebnis, kombi, fertig, erledigt, einmal):
             continue
         if not b.oeffne(url):
             break
-        ok = klicke_kombi(b, ki, kombi) and uebernommen(b, kombi)
+        try:
+            x = _kombination(b, ki, kombi, pfad, gesehen, offen)
+        except KiAusfall as fehler:
+            _ki_ausfall(ergebnis, f"Kombination {list(gewaehlt)}", fehler)
+            sichern()
+            continue
+        if x["belegt"] and not pfad and not x.get("vom_code"):
+            pfad = kasten_finden(b, str(x["werte"].get("kasten") or ""))
         bild = aus / f"{hashlib.md5(f'{url}{nr}'.encode()).hexdigest()[:10]}.png"
-        b.seite.screenshot(path=str(bild))
-        text = kasten_lesen(b, pfad) if ok and pfad else ""
-        if text in gesehen:
-            text = ""
-        gesehen.add(text)
-        x: dict
-        if text:
-            x = {"werte": {"kasten": text}, "nicht_belegt": [], "belegt": False}
-            offen.append(x)
-        elif ok:
-            x = lies(b, ki)
-            if x["belegt"] and not pfad:
-                pfad = kasten_finden(b, str(x["werte"].get("kasten") or ""))
-        else:
-            x = {"werte": {}, "nicht_belegt": [], "belegt": False}
+        with contextlib.suppress(PlaywrightFehler):
+            b.seite.screenshot(path=str(bild))
+        x.pop("vom_code", None)
         einmal.merke(kombi, str(x["werte"].get("kasten") or ""))
-        x.update(geklickt=ok, bild=bild.name, gewaehlt=[o["text"] for o in kombi])
+        x.update(bild=bild.name, gewaehlt=list(gewaehlt))
         ergebnis["kombinationen"].append(x)
         sichern()
-        print(f"  {nr}: geklickt={ok} belegt={x['belegt']} {x['werte']}")
+        print(f"  {nr}: geklickt={x['geklickt']} belegt={x['belegt']} {x['werte']}")
     if offen:
-        zuordnen(ki, offen)
+        _zuordnen(ki, offen, ergebnis)
         sichern()
-        print(
-            f"  Kasten vom Code gelesen: {len(offen)}, davon belegt "
-            f"{sum(x['belegt'] for x in offen)}"
+    if ergebnis.get("ki_ausfall"):
+        ergebnis["fehler"] = KI_AUSFALL
+        sichern()
+
+
+def _uebersprungen(
+    ergebnis: dict,
+    kombi: tuple,
+    fertig: dict[tuple[str, ...], str],
+    erledigt: dict[tuple[str, ...], str],
+    einmal: Einmalkauf,
+) -> bool:
+    """Wahr für eine Kombination, die nicht geklickt wird: in einem früheren
+    Versuch dieses Laufs gelesen, in einem früheren Lauf belegt (``schon_belegt``)
+    oder ein Einmalkauf, dessen Speicher schon gelesen ist."""
+    gewaehlt = tuple(o["text"] for o in kombi)
+    if gewaehlt in fertig:
+        einmal.merke(kombi, fertig[gewaehlt])
+        return True
+    frueher = erledigt.get(gewaehlt)
+    if frueher is not None:
+        einmal.merke(kombi, frueher)
+        ergebnis["schon_belegt"] = ergebnis.get("schon_belegt", 0) + 1
+        return True
+    if einmal.ueberspringen(kombi):
+        ergebnis["soll"] -= 1
+        ergebnis["einmalkauf_zusammengefasst"] = (
+            ergebnis.get("einmalkauf_zusammengefasst", 0) + 1
         )
+        return True
+    return False
+
+
+def _zuordnen(ki: Any, offen: list[dict], ergebnis: dict) -> None:
+    """``zuordnen`` für die vom Code gelesenen Kästen; scheitert die KI, fallen
+    diese Kombinationen aus ``kombinationen`` und zählen als KI-Ausfall."""
+    try:
+        zuordnen(ki, offen)
+    except KiAusfall as fehler:
+        weg = {id(x) for x in offen}
+        ergebnis["kombinationen"] = [
+            x for x in ergebnis["kombinationen"] if id(x) not in weg
+        ]
+        for _ in offen:
+            _ki_ausfall(ergebnis, "Zuordnen der Kästen", fehler)
+        return
+    print(
+        f"  Kasten vom Code gelesen: {len(offen)}, davon belegt "
+        f"{sum(x['belegt'] for x in offen)}"
+    )
+
+
+def _kombination(
+    b: Browser,
+    ki: Any,
+    kombi: tuple,
+    pfad: str | None,
+    gesehen: set[str],
+    offen: list[dict],
+) -> dict:
+    """Klickt eine Kombination und liest ihren Kasten: vom Code am bekannten Ort
+    (später ``zuordnen``) oder mit Frage C. Wirft ``KiAusfall`` weiter."""
+    ok = klicke_kombi(b, ki, kombi) and uebernommen(b, kombi)
+    text = kasten_lesen(b, pfad) if ok and pfad else ""
+    if text in gesehen:
+        text = ""
+    gesehen.add(text)
+    if text:
+        x = {"werte": {"kasten": text}, "nicht_belegt": [], "belegt": False}
+        offen.append(x)
+        x["vom_code"] = True
+    elif ok:
+        x = lies(b, ki)
+    else:
+        x = {"werte": {}, "nicht_belegt": [], "belegt": False}
+    x["geklickt"] = ok
+    return x

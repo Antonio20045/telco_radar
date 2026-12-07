@@ -224,7 +224,7 @@ class StandKi:
 
 
 class StummerBrowser:
-    def __init__(self, *_a: object) -> None:
+    def __init__(self, *_a: object, **_k: object) -> None:
         self.seite = self
         self.browser = self
 
@@ -275,11 +275,14 @@ def test_sigterm_wird_zur_ausnahme(monkeypatch):
         skript._abbrechen(signal.SIGTERM, None)
 
 
-def test_kette_der_konfiguration_ist_startmodell_dann_gemini():
+def test_kette_der_konfiguration_ist_startmodell_ersatzschluessel_dann_gemini():
     konfig = yaml.safe_load((REPO / "config/geraete_methode.yaml").read_text())
     namen = [g["modell"] for g in skript.kette(konfig, None)]
     assert namen == [
         "nvidia:moonshotai/kimi-k3.1-pro",
+        "nvidia3:moonshotai/kimi-k3.1-pro",
+        "nvidia4:moonshotai/kimi-k3.1-pro",
+        "nvidia2:moonshotai/kimi-k3.1-pro",
         "google:gemini-3.5-flash-lite",
         "google:gemma-4-31b-it",
     ]
