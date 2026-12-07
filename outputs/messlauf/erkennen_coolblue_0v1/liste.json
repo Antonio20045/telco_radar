@@ -1,0 +1,42 @@
+{
+ "anbieter": "Coolblue",
+ "start": "https://www.coolblue.de/handys",
+ "datum": "2026-12-06",
+ "geraete": [
+  "https://www.coolblue.de/produkt/945017/refurbished-iphone-15-128gb-schwarz-gut.html",
+  "https://www.coolblue.de/produkt/945079/refurbished-iphone-15-pro-256gb-titan-schwarz-sehr-gut.html",
+  "https://www.coolblue.de/produkt/960196/refurbished-iphone-15-pro-256gb-titan-blau-wie-neu.html",
+  "https://www.coolblue.de/produkt/960968/samsung-galaxy-a56-128gb-schwarz-5g.html",
+  "https://www.coolblue.de/produkt/960969/samsung-galaxy-a56-128gb-schwarz-5g-enterprise-edition.html",
+  "https://www.coolblue.de/produkt/968961/apple-iphone-17-256gb-schwarz.html",
+  "https://www.coolblue.de/produkt/969423/apple-iphone-17-256gb-blau.html",
+  "https://www.coolblue.de/produkt/975453/samsung-galaxy-s26-256gb-schwarz-5g.html",
+  "https://www.coolblue.de/produkt/975455/samsung-galaxy-s26-256gb-dunkelblau-5g.html",
+  "https://www.coolblue.de/produkt/978896/refurbished-iphone-16-128gb-schwarz-sehr-gut.html",
+  "https://www.coolblue.de/produkt/983667/fairphone-6-256gb-blau-5g.html",
+  "https://www.coolblue.de/produkt/983669/fairphone-6-256gb-schwarz-5g.html",
+  "https://www.coolblue.de/produkt/986121/apple-iphone-18-pro-max-256gb-schwarz.html",
+  "https://www.coolblue.de/produkt/986122/apple-iphone-18-pro-256gb-schwarz.html",
+  "https://www.coolblue.de/produkt/986131/apple-iphone-18-pro-256gb-silber.html",
+  "https://www.coolblue.de/produkt/986132/apple-iphone-18-pro-256gb-hellblau.html",
+  "https://www.coolblue.de/produkt/986133/apple-iphone-18-pro-256gb-bordeauxrot.html",
+  "https://www.coolblue.de/produkt/986134/apple-iphone-18-pro-512gb-schwarz.html",
+  "https://www.coolblue.de/produkt/986137/apple-iphone-18-pro-512gb-bordeauxrot.html",
+  "https://www.coolblue.de/produkt/986147/apple-iphone-18-pro-max-256gb-hellblau.html",
+  "https://www.coolblue.de/produkt/986148/apple-iphone-18-pro-max-256gb-bordeauxrot.html",
+  "https://www.coolblue.de/produkt/986152/apple-iphone-18-pro-max-512gb-bordeauxrot.html"
+ ],
+ "ki": {
+  "kette": [
+   "nvidia:moonshotai/kimi-k3.1-pro",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "nvidia:moonshotai/kimi-k3.1-pro": 5
+  },
+  "besetzt": {},
+  "unbrauchbar": {},
+  "sekunden": 191.9
+ }
+}

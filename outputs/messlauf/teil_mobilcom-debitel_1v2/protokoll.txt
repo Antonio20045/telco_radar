@@ -1,0 +1,43 @@
+=== mobilcom-debitel: https://www.freenet.de/handys-smartphones/handys-mit-vertrag/ (Kette ['nvidia2:mistralai/mistral-large-4-1t-a52b', 'google:gemini-3.5-flash-lite', 'google:gemma-4-31b-it'])
+Gerät: https://www.freenet.de/p/P-M-4019771
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  Wahl: 
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': 8, 'tarif': None, 'laufzeit_monate': 0, 'heute_eur': 0, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': ''}
+Gerät: https://www.freenet.de/p/P-M-4234664
+  Wahl: 
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  0: geklickt=True belegt=False {'geraet': '', 'speicher_gb': 256, 'tarif': '', 'laufzeit_monate': 0, 'heute_eur': 0, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': ''}
+Gerät: https://www.freenet.de/p/P-M-4467263
+  Wahl: 
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': 0, 'tarif': None, 'laufzeit_monate': 0, 'heute_eur': 0, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': ''}
+Gerät: https://www.freenet.de/p/P-M-4511851
+  Wahl: 
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': 0, 'heute_eur': 0, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': ''}
+Gerät: https://www.freenet.de/p/P-M-4770064
+  Wahl: 
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': 0, 'heute_eur': 0, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': ''}
+
+# Gerätepreise, eine Methode
+
+Modell nvidia2:mistralai/mistral-large-4-1t-a52b; 6 KI-Aufrufe, Eingabe ca. 2723 Token, größter 814, längster 121 s; Dauer 13.2 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+| https://www.freenet.de/p/P-M-4019771 | {} | 1 | 1/1 | 0 |
+| https://www.freenet.de/p/P-M-4234664 | {} | 1 | 1/1 | 0 |
+| https://www.freenet.de/p/P-M-4467263 | {} | 1 | 1/1 | 0 |
+| https://www.freenet.de/p/P-M-4511851 | {} | 1 | 1/1 | 0 |
+| https://www.freenet.de/p/P-M-4770064 | {} | 1 | 1/1 | 0 |
+
+Quote: 0 von 5 Kombinationen mit belegtem Preis
+

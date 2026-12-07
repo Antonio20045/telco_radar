@@ -1,0 +1,62 @@
+{
+ "anbieter": "WinSIM",
+ "start": "https://www.winsim.de/handys",
+ "datum": "2026-12-06",
+ "geraete": [
+  "https://www.winsim.de/handys/apple/iphone-16",
+  "https://www.winsim.de/handys/apple/iphone-16-pro-max",
+  "https://www.winsim.de/handys/apple/iphone-17",
+  "https://www.winsim.de/handys/apple/iphone-17-pro",
+  "https://www.winsim.de/handys/apple/iphone-17-pro-max",
+  "https://www.winsim.de/handys/apple/iphone-18-pro",
+  "https://www.winsim.de/handys/apple/iphone-18-pro-max",
+  "https://www.winsim.de/handys/apple/iphone-air",
+  "https://www.winsim.de/handys/apple/iphone-duo",
+  "https://www.winsim.de/handys/fairphone/6",
+  "https://www.winsim.de/handys/google/pixel-10a",
+  "https://www.winsim.de/handys/google/pixel-11",
+  "https://www.winsim.de/handys/google/pixel-11-pro",
+  "https://www.winsim.de/handys/google/pixel-11-pro-fold",
+  "https://www.winsim.de/handys/google/pixel-11-pro-xl",
+  "https://www.winsim.de/handys/honor/600",
+  "https://www.winsim.de/handys/honor/magic-v6",
+  "https://www.winsim.de/handys/honor/magic8-lite",
+  "https://www.winsim.de/handys/motorola/razr-70",
+  "https://www.winsim.de/handys/nothing/phone-(3)",
+  "https://www.winsim.de/handys/nothing/phone-(4a)-pro",
+  "https://www.winsim.de/handys/samsung/galaxy-a17-5g",
+  "https://www.winsim.de/handys/samsung/galaxy-a27-5g",
+  "https://www.winsim.de/handys/samsung/galaxy-a57-5g",
+  "https://www.winsim.de/handys/samsung/galaxy-s25-edge",
+  "https://www.winsim.de/handys/samsung/galaxy-s25-ultra",
+  "https://www.winsim.de/handys/samsung/galaxy-s26",
+  "https://www.winsim.de/handys/samsung/galaxy-s26-fe",
+  "https://www.winsim.de/handys/samsung/galaxy-s26-plus",
+  "https://www.winsim.de/handys/samsung/galaxy-s26-ultra",
+  "https://www.winsim.de/handys/samsung/galaxy-z-flip8",
+  "https://www.winsim.de/handys/samsung/galaxy-z-fold8",
+  "https://www.winsim.de/handys/samsung/galaxy-z-fold8-ultra",
+  "https://www.winsim.de/handys/xiaomi/17-ultra",
+  "https://www.winsim.de/handys/xiaomi/17t",
+  "https://www.winsim.de/handys/xiaomi/17t-pro",
+  "https://www.winsim.de/handys/xiaomi/18-pro",
+  "https://www.winsim.de/handys/xiaomi/18-pro-max",
+  "https://www.winsim.de/handys/xiaomi/redmi-17c-5g",
+  "https://www.winsim.de/handys/xiaomi/redmi-note-17-5g",
+  "https://www.winsim.de/handys/xiaomi/redmi-note-17-pro-5g",
+  "https://www.winsim.de/handys/xiaomi/redmi-note-17-pro-max-5g"
+ ],
+ "ki": {
+  "kette": [
+   "nvidia:moonshotai/kimi-k3.1-pro",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "nvidia:moonshotai/kimi-k3.1-pro": 5
+  },
+  "besetzt": {},
+  "unbrauchbar": {},
+  "sekunden": 136.3
+ }
+}

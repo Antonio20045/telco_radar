@@ -1,0 +1,2396 @@
+{
+ "anbieter": "WinSIM",
+ "start": "https://www.winsim.de/handys",
+ "datum": "2026-12-07",
+ "teil": "0/2",
+ "modell": "nvidia:moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 42,
+ "geraete": [
+  {
+   "url": "https://www.winsim.de/handys/apple/iphone-16",
+   "soll": 15,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "iPhone 16",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 39.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 26.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 29.99,
+      "kasten": "29,99 € mtl.\niPhone 16 26,00 € mtl.\n26,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 69,98 €\niPhone 16 39,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ef0e3263ed.png",
+     "gewaehlt": [
+      "36 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 16",
+      "speicher_gb": 0,
+      "tarif": "Allnet Flat 20 GB",
+      "laufzeit_monate": 0,
+      "heute_eur": 69.98,
+      "anschluss_eur": 29.99,
+      "rate_eur": 26.0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 5.99,
+      "monat_gesamt_eur": 0,
+      "kasten": "Allnet Flat 20 GB 8,99 € 5,99 € mtl.\nEinmaliger Gesamtpreis 69,98 €\niPhone 16 39,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [
+      "rate_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "f5e85ccac4.png",
+     "gewaehlt": [
+      "36 Monate",
+      "20 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 16",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.98,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 33.99,
+      "kasten": "33,99 € mtl. iPhone 16 26,00 € mtl. 26,00 € mtl. Allnet Flat 30 GB Allnet Flat 30 GB 11,99 € 7,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone 16 39,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "e7b5e51162.png",
+     "gewaehlt": [
+      "36 Monate",
+      "30 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 16",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 60 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 39.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 26.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 37.99,
+      "kasten": "37,99 € mtl. iPhone 16 26,00 € mtl. 26,00 € mtl. Allnet Flat 60 GB Allnet Flat 60 GB 12,99 € 11,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone 16 39,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "133409c981.png",
+     "gewaehlt": [
+      "36 Monate",
+      "60 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 16",
+      "speicher_gb": null,
+      "tarif": "Unlimited 1 GB on demand 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.98,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": 42.99,
+      "kasten": "42,99 € mtl. iPhone 16 26,00 € mtl. 26,00 € mtl. Unlimited 1 GB on demand 30 GB Unlimited 1 GB on demand 30 GB 19,99 € 16,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone 16 39,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "4b351730c6.png",
+     "gewaehlt": [
+      "36 Monate",
+      "Un limited on demand"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 16",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.98,
+      "anschluss_eur": 29.99,
+      "rate_eur": 39.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 42.99,
+      "kasten": "42,99 € mtl. iPhone 16 39,00 € mtl. 39,00 € mtl. Allnet Flat 10 GB Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone 16 39,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "21213cde52.png",
+     "gewaehlt": [
+      "24 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 16",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 20 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 39.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 5.99,
+      "monat_gesamt_eur": 44.99,
+      "kasten": "44,99 € mtl.\niPhone 16 39,00 € mtl.\n39,00 € mtl. Allnet Flat 20 GB\nAllnet Flat 20 GB 8,99 € 5,99 € mtl.\nEinmaliger Gesamtpreis 69,98 €\niPhone 16 39,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "70093fa4d0.png",
+     "gewaehlt": [
+      "24 Monate",
+      "20 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 16",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 39.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 39.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 7.99,
+      "monat_gesamt_eur": 46.99,
+      "kasten": "46,99 € mtl. iPhone 16 39,00 € mtl. Allnet Flat 30 GB 11,99 € 7,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone 16 39,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "8cb41d0bbe.png",
+     "gewaehlt": [
+      "24 Monate",
+      "30 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 16",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 60 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 39.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 12.99,
+      "monat_gesamt_eur": 50.99,
+      "kasten": "50,99 € mtl. iPhone 16 39,00 € mtl. 39,00 € mtl. Allnet Flat 60 GB Allnet Flat 60 GB 12,99 € 11,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone 16 39,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ae7d34a9a8.png",
+     "gewaehlt": [
+      "24 Monate",
+      "60 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 16",
+      "speicher_gb": null,
+      "tarif": "Unlimited 1 GB on demand 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 39.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 39.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": 55.99,
+      "kasten": "55,99 € mtl. iPhone 16 39,00 € mtl. Unlimited 1 GB on demand 30 GB 19,99 € 16,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone 16 39,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "7f1d7f47d8.png",
+     "gewaehlt": [
+      "24 Monate",
+      "Un limited on demand"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 16",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 975.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 3.99,
+      "kasten": "3,99 € mtl.\nMonatlicher Gesamtpreis Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 1.005,98 €\niPhone 16 975,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "cad0bfcea0.png",
+     "gewaehlt": [
+      "Sofort",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 16",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 20 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 975.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 5.99,
+      "kasten": "5,99 € mtl. Monatlicher Gesamtpreis Allnet Flat 20 GB 8,99 € 5,99 € mtl. Einmaliger Gesamtpreis 1.005,98 € iPhone 16 975,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "bd59787281.png",
+     "gewaehlt": [
+      "Sofort",
+      "20 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 16",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 975.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 7.99,
+      "kasten": "7,99 € mtl. Monatlicher Gesamtpreis Allnet Flat 30 GB 11,99 € 7,99 € mtl. Einmaliger Gesamtpreis 1.005,98 € iPhone 16 975,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "763a008486.png",
+     "gewaehlt": [
+      "Sofort",
+      "30 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 16",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 60 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 975.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 12.99,
+      "monat_gesamt_eur": 11.99,
+      "kasten": "11,99 € mtl. Monatlicher Gesamtpreis Allnet Flat 60 GB 12,99 € 11,99 € mtl. Einmaliger Gesamtpreis 1.005,98 € iPhone 16 975,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "7b9470001e.png",
+     "gewaehlt": [
+      "Sofort",
+      "60 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 16",
+      "speicher_gb": null,
+      "tarif": "Unlimited 1 GB on demand 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 975.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": 16.99,
+      "kasten": "16,99 € mtl. Monatlicher Gesamtpreis Unlimited 1 GB on demand 30 GB 19,99 € 16,99 € mtl. Einmaliger Gesamtpreis 1.005,98 € iPhone 16 975,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "648d94ef93.png",
+     "gewaehlt": [
+      "Sofort",
+      "Un limited on demand"
+     ]
+    }
+   ],
+   "achsen": {
+    "zahlweise": [
+     "36 Monate",
+     "24 Monate",
+     "Sofort"
+    ],
+    "tarif": [
+     "10 GB",
+     "20 GB",
+     "30 GB",
+     "60 GB",
+     "Un limited on demand"
+    ]
+   }
+  },
+  {
+   "url": "https://www.winsim.de/handys/apple/iphone-17",
+   "soll": 10,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "iPhone 17",
+      "speicher_gb": 0,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 0,
+      "heute_eur": 59.98,
+      "anschluss_eur": 29.99,
+      "rate_eur": 29.0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 3.99,
+      "monat_gesamt_eur": 0,
+      "kasten": "iPhone 17 29,00 € mtl.\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 59,98 €\niPhone 17 29,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "9081842a3f.png",
+     "gewaehlt": [
+      "256 GB",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 20 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 29.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 29,00 € mtl. Allnet Flat 20 GB 8,99 € 5,99 € mtl. Einmaliger Gesamtpreis 59,98 € iPhone 17 29,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "4fc94a9199.png",
+     "gewaehlt": [
+      "256 GB",
+      "20 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 29.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 29,00 € mtl. Allnet Flat 30 GB 11,99 € 7,99 € mtl. Einmaliger Gesamtpreis 59,98 € iPhone 17 29,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "4b08a545d6.png",
+     "gewaehlt": [
+      "256 GB",
+      "30 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 60 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 29.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 12.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 29,00 € mtl. Allnet Flat 60 GB 12,99 € 11,99 € mtl. Einmaliger Gesamtpreis 59,98 € iPhone 17 29,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "7a8c7bde20.png",
+     "gewaehlt": [
+      "256 GB",
+      "60 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17",
+      "speicher_gb": 256,
+      "tarif": "Unlimited 1 GB on demand 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 29.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 29,00 € mtl. Unlimited 1 GB on demand 30 GB 19,99 € 16,99 € mtl. Einmaliger Gesamtpreis 59,98 € iPhone 17 29,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "6a706f744e.png",
+     "gewaehlt": [
+      "256 GB",
+      "Un limited on demand"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 19.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 36,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 49,98 € iPhone 17 19,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ffd3a30a00.png",
+     "gewaehlt": [
+      "512 GB",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 20 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 19.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 36,00 € mtl. Allnet Flat 20 GB 8,99 € 5,99 € mtl. Einmaliger Gesamtpreis 49,98 € iPhone 17 19,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "a8b2a2a3ae.png",
+     "gewaehlt": [
+      "512 GB",
+      "20 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 19.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 36,00 € mtl. Allnet Flat 30 GB 11,99 € 7,99 € mtl. Einmaliger Gesamtpreis 49,98 € iPhone 17 19,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "1e57f68aa3.png",
+     "gewaehlt": [
+      "512 GB",
+      "30 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 60 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 19.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 12.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 36,00 € mtl. Allnet Flat 60 GB 12,99 € 11,99 € mtl. Einmaliger Gesamtpreis 49,98 € iPhone 17 19,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "d4c2462fdc.png",
+     "gewaehlt": [
+      "512 GB",
+      "60 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17",
+      "speicher_gb": 512,
+      "tarif": "Unlimited 1 GB on demand 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 19.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 36,00 € mtl. Unlimited 1 GB on demand 30 GB 19,99 € 16,99 € mtl. Einmaliger Gesamtpreis 49,98 € iPhone 17 19,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ef8859b997.png",
+     "gewaehlt": [
+      "512 GB",
+      "Un limited on demand"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB"
+    ],
+    "tarif": [
+     "10 GB",
+     "20 GB",
+     "30 GB",
+     "60 GB",
+     "Un limited on demand"
+    ]
+   }
+  },
+  {
+   "url": "https://www.winsim.de/handys/apple/iphone-17-pro-max",
+   "soll": 60,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 38.99,
+      "kasten": "38,99 € mtl.\niPhone 17 Pro Max 35,00 € mtl.\n35,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\niPhone 17 Pro Max 69,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "e11163599d.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 0,
+      "tarif": "Allnet Flat 20 GB",
+      "laufzeit_monate": 0,
+      "heute_eur": 99.98,
+      "anschluss_eur": 29.99,
+      "rate_eur": 35.0,
+      "raten": 0,
+      "schlussrate_eur": 0.0,
+      "tarif_eur": 5.99,
+      "monat_gesamt_eur": 40.99,
+      "kasten": "40,99 € mtl.\niPhone 17 Pro Max 35,00 € mtl.\n35,00 € mtl. Allnet Flat 20 GB\nAllnet Flat 20 GB 8,99 € 5,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\niPhone 17 Pro Max 69,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "42876619ac.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate",
+      "20 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 35.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 42.99,
+      "kasten": "42,99 € mtl.\niPhone 17 Pro Max 35,00 € mtl.\n35,00 € mtl. Allnet Flat 30 GB\nAllnet Flat 30 GB 11,99 € 7,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\niPhone 17 Pro Max 69,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "9e49bb8c59.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate",
+      "30 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 60 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 46.99,
+      "kasten": "46,99 € mtl. iPhone 17 Pro Max 35,00 € mtl. 35,00 € mtl. Allnet Flat 60 GB Allnet Flat 60 GB 12,99 € 11,99 € mtl. Einmaliger Gesamtpreis 99,98 € iPhone 17 Pro Max 69,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "b7d6e56bcf.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate",
+      "60 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Unlimited 1 GB on demand 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": 51.99,
+      "kasten": "51,99 € mtl.\niPhone 17 Pro Max 35,00 € mtl.\n35,00 € mtl. Unlimited 1 GB on demand 30 GB\nUnlimited 1 GB on demand 30 GB 19,99 € 16,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\niPhone 17 Pro Max 69,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "83a5343dfd.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate",
+      "Un limited on demand"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 52.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 56.49,
+      "kasten": "56,49 € mtl.\niPhone 17 Pro Max 52,50 € mtl.\n52,50 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\niPhone 17 Pro Max 69,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "a09b305871.png",
+     "gewaehlt": [
+      "256 GB",
+      "24 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 0,
+      "tarif": "Allnet Flat 20 GB",
+      "laufzeit_monate": 0,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 52.5,
+      "raten": 0,
+      "schlussrate_eur": 0.0,
+      "tarif_eur": 5.99,
+      "monat_gesamt_eur": 58.49,
+      "kasten": "58,49 € mtl.\niPhone 17 Pro Max 52,50 € mtl.\n52,50 € mtl. Allnet Flat 20 GB\nAllnet Flat 20 GB 8,99 € 5,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\niPhone 17 Pro Max 69,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "bc8d98b33e.png",
+     "gewaehlt": [
+      "256 GB",
+      "24 Monate",
+      "20 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 60.49,
+      "kasten": "60,49 € mtl.\niPhone 17 Pro Max 52,50 € mtl.\n52,50 € mtl. Allnet Flat 30 GB\nAllnet Flat 30 GB 11,99 € 7,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\niPhone 17 Pro Max 69,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "3a13ca00f6.png",
+     "gewaehlt": [
+      "256 GB",
+      "24 Monate",
+      "30 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 60 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 64.49,
+      "kasten": "64,49 € mtl.\niPhone 17 Pro Max 52,50 € mtl.\n52,50 € mtl. Allnet Flat 60 GB\nAllnet Flat 60 GB 12,99 € 11,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\niPhone 17 Pro Max 69,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ed6e2193eb.png",
+     "gewaehlt": [
+      "256 GB",
+      "24 Monate",
+      "60 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Unlimited 1 GB on demand 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 52.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": 69.49,
+      "kasten": "69,49 € mtl. iPhone 17 Pro Max 52,50 € mtl. 52,50 € mtl. Unlimited 1 GB on demand 30 GB Unlimited 1 GB on demand 30 GB 19,99 € 16,99 € mtl. Einmaliger Gesamtpreis 99,98 € iPhone 17 Pro Max 69,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "203c26551a.png",
+     "gewaehlt": [
+      "256 GB",
+      "24 Monate",
+      "Un limited on demand"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 0,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 0,
+      "heute_eur": 1329.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 3.99,
+      "monat_gesamt_eur": 3.99,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 1.359,98 €\niPhone 17 Pro Max 1.329,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "bb029d8fcf.png",
+     "gewaehlt": [
+      "256 GB",
+      "Sofort",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 20 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1329.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 5.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 20 GB 8,99 € 5,99 € mtl. Einmaliger Gesamtpreis 1.359,98 € iPhone 17 Pro Max 1.329,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "1965c65663.png",
+     "gewaehlt": [
+      "256 GB",
+      "Sofort",
+      "20 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1329.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 7.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 30 GB 11,99 € 7,99 € mtl. Einmaliger Gesamtpreis 1.359,98 € iPhone 17 Pro Max 1.329,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "bace52a009.png",
+     "gewaehlt": [
+      "256 GB",
+      "Sofort",
+      "30 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 60 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1329.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 60 GB 12,99 € 11,99 € mtl. Einmaliger Gesamtpreis 1.359,98 € iPhone 17 Pro Max 1.329,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "9c2e524a6d.png",
+     "gewaehlt": [
+      "256 GB",
+      "Sofort",
+      "60 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 256,
+      "tarif": "Unlimited 1 GB on demand 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1329.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 16.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Unlimited 1 GB on demand 30 GB 19,99 € 16,99 € mtl. Einmaliger Gesamtpreis 1.359,98 € iPhone 17 Pro Max 1.329,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "552685e02e.png",
+     "gewaehlt": [
+      "256 GB",
+      "Sofort",
+      "Un limited on demand"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 79.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 41.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 3.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 41,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 109,98 € iPhone 17 Pro Max 79,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "d801573161.png",
+     "gewaehlt": [
+      "512 GB",
+      "36 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 20 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 79.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 41.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 5.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 41,00 € mtl. Allnet Flat 20 GB 8,99 € 5,99 € mtl. Einmaliger Gesamtpreis 109,98 € iPhone 17 Pro Max 79,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "2df120b57f.png",
+     "gewaehlt": [
+      "512 GB",
+      "36 Monate",
+      "20 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 79.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 41.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 7.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 41,00 € mtl. Allnet Flat 30 GB 11,99 € 7,99 € mtl. Einmaliger Gesamtpreis 109,98 € iPhone 17 Pro Max 79,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "3a82b6be70.png",
+     "gewaehlt": [
+      "512 GB",
+      "36 Monate",
+      "30 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 60 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 79.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 41.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 41,00 € mtl. Allnet Flat 60 GB 12,99 € 11,99 € mtl. Einmaliger Gesamtpreis 109,98 € iPhone 17 Pro Max 79,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "414993d1f1.png",
+     "gewaehlt": [
+      "512 GB",
+      "36 Monate",
+      "60 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Unlimited 1 GB on demand 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 79.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 41.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 16.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 41,00 € mtl. Unlimited 1 GB on demand 30 GB 19,99 € 16,99 € mtl. Einmaliger Gesamtpreis 109,98 € iPhone 17 Pro Max 79,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "49a9b4e63a.png",
+     "gewaehlt": [
+      "512 GB",
+      "36 Monate",
+      "Un limited on demand"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 79.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 61.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 3.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 61,50 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 109,98 € iPhone 17 Pro Max 79,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "589f05fffe.png",
+     "gewaehlt": [
+      "512 GB",
+      "24 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 17 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 20 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 79.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 5.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 61,50 € mtl. Allnet Flat 20 GB 8,99 € 5,99 € mtl. Einmaliger Gesamtpreis 109,98 € iPhone 17 Pro Max 79,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "c6f31da422.png",
+     "gewaehlt": [
+      "512 GB",
+      "24 Monate",
+      "20 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 17 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 30 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 79.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 7.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 61,50 € mtl. Allnet Flat 30 GB 11,99 € 7,99 € mtl. Einmaliger Gesamtpreis 109,98 € iPhone 17 Pro Max 79,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "3a2cbc3fd5.png",
+     "gewaehlt": [
+      "512 GB",
+      "24 Monate",
+      "30 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 17 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 60 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 79.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 61,50 € mtl. Allnet Flat 60 GB 12,99 € 11,99 € mtl. Einmaliger Gesamtpreis 109,98 € iPhone 17 Pro Max 79,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "f0f6e9afe5.png",
+     "gewaehlt": [
+      "512 GB",
+      "24 Monate",
+      "60 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 17 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Unlimited 1 GB on demand 30 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 79.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 16.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 61,50 € mtl. Unlimited 1 GB on demand 30 GB 19,99 € 16,99 € mtl. Einmaliger Gesamtpreis 109,98 € iPhone 17 Pro Max 79,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "522c401c05.png",
+     "gewaehlt": [
+      "512 GB",
+      "24 Monate",
+      "Un limited on demand"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 17 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1555.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 3.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 1.585,98 € iPhone 17 Pro Max 1.555,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "1d04aa683b.png",
+     "gewaehlt": [
+      "512 GB",
+      "Sofort",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 17 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 20 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1555.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 5.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 20 GB 8,99 € 5,99 € mtl. Einmaliger Gesamtpreis 1.585,98 € iPhone 17 Pro Max 1.555,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "4dc73c9248.png",
+     "gewaehlt": [
+      "512 GB",
+      "Sofort",
+      "20 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 17 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1555.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 7.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 30 GB 11,99 € 7,99 € mtl. Einmaliger Gesamtpreis 1.585,98 € iPhone 17 Pro Max 1.555,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "f7db142973.png",
+     "gewaehlt": [
+      "512 GB",
+      "Sofort",
+      "30 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 17 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 60 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1555.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 60 GB 12,99 € 11,99 € mtl. Einmaliger Gesamtpreis 1.585,98 € iPhone 17 Pro Max 1.555,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "40764d5f10.png",
+     "gewaehlt": [
+      "512 GB",
+      "Sofort",
+      "60 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 17 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Unlimited 1 GB on demand 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1555.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 16.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Unlimited 1 GB on demand 30 GB 19,99 € 16,99 € mtl. Einmaliger Gesamtpreis 1.585,98 € iPhone 17 Pro Max 1.555,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ab26315b0e.png",
+     "gewaehlt": [
+      "512 GB",
+      "Sofort",
+      "Un limited on demand"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 17 Pro Max",
+      "speicher_gb": 1024,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 39.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 3.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 49,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone 17 Pro Max 39,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "0308ccf92e.png",
+     "gewaehlt": [
+      "1 TB",
+      "36 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 1000,
+      "tarif": "Allnet Flat 20 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 39.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 49,00 € mtl. Allnet Flat 20 GB 8,99 € 5,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone 17 Pro Max 39,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "1dd331e1ff.png",
+     "gewaehlt": [
+      "1 TB",
+      "36 Monate",
+      "20 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 1000,
+      "tarif": "Allnet Flat 30 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 39.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 49,00 € mtl. Allnet Flat 30 GB 11,99 € 7,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone 17 Pro Max 39,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "231e573c4e.png",
+     "gewaehlt": [
+      "1 TB",
+      "36 Monate",
+      "30 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 1000,
+      "tarif": "Allnet Flat 60 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 39.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 12.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 49,00 € mtl. Allnet Flat 60 GB 12,99 € 11,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone 17 Pro Max 39,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "cea2fba7f7.png",
+     "gewaehlt": [
+      "1 TB",
+      "36 Monate",
+      "60 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 1000,
+      "tarif": "Unlimited 1 GB on demand 30 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 39.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 49,00 € mtl. Unlimited 1 GB on demand 30 GB 19,99 € 16,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone 17 Pro Max 39,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "4bc7012fba.png",
+     "gewaehlt": [
+      "1 TB",
+      "36 Monate",
+      "Un limited on demand"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 1000,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 39.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 73,50 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone 17 Pro Max 39,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "d54649128b.png",
+     "gewaehlt": [
+      "1 TB",
+      "24 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 1000,
+      "tarif": "Allnet Flat 20 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 39.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 73,50 € mtl. Allnet Flat 20 GB 8,99 € 5,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone 17 Pro Max 39,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "15005daeda.png",
+     "gewaehlt": [
+      "1 TB",
+      "24 Monate",
+      "20 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 1000,
+      "tarif": "Allnet Flat 30 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 39.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 73,50 € mtl. Allnet Flat 30 GB 11,99 € 7,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone 17 Pro Max 39,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "17286b2535.png",
+     "gewaehlt": [
+      "1 TB",
+      "24 Monate",
+      "30 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 1000,
+      "tarif": "Allnet Flat 60 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 39.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 12.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 73,50 € mtl. Allnet Flat 60 GB 12,99 € 11,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone 17 Pro Max 39,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "dd6baff552.png",
+     "gewaehlt": [
+      "1 TB",
+      "24 Monate",
+      "60 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 1000,
+      "tarif": "Unlimited 1 GB on demand 30 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 39.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 73,50 € mtl. Unlimited 1 GB on demand 30 GB 19,99 € 16,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone 17 Pro Max 39,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "1eaedddafb.png",
+     "gewaehlt": [
+      "1 TB",
+      "24 Monate",
+      "Un limited on demand"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 1000,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1803.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 1.833,98 € iPhone 17 Pro Max 1.803,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "943e93b5ac.png",
+     "gewaehlt": [
+      "1 TB",
+      "Sofort",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 1024,
+      "tarif": "Allnet Flat 20 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1803.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 20 GB 8,99 € 5,99 € mtl. Einmaliger Gesamtpreis 1.833,98 € iPhone 17 Pro Max 1.803,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "06764af7d7.png",
+     "gewaehlt": [
+      "1 TB",
+      "Sofort",
+      "20 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 1024,
+      "tarif": "Allnet Flat 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1803.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 30 GB 11,99 € 7,99 € mtl. Einmaliger Gesamtpreis 1.833,98 € iPhone 17 Pro Max 1.803,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "765437a7d8.png",
+     "gewaehlt": [
+      "1 TB",
+      "Sofort",
+      "30 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 1024,
+      "tarif": "Allnet Flat 60 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1803.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 12.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 60 GB 12,99 € 11,99 € mtl. Einmaliger Gesamtpreis 1.833,98 € iPhone 17 Pro Max 1.803,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "06e00fdaa7.png",
+     "gewaehlt": [
+      "1 TB",
+      "Sofort",
+      "60 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 1024,
+      "tarif": "Unlimited 1 GB on demand 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1803.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Unlimited 1 GB on demand 30 GB 19,99 € 16,99 € mtl. Einmaliger Gesamtpreis 1.833,98 € iPhone 17 Pro Max 1.803,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ffe1c082ce.png",
+     "gewaehlt": [
+      "1 TB",
+      "Sofort",
+      "Un limited on demand"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 2048,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 62.0,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 62,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 17 Pro Max 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "17c3888b5c.png",
+     "gewaehlt": [
+      "2 TB",
+      "36 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 2048,
+      "tarif": "Allnet Flat 20 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 62.0,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 62,00 € mtl. Allnet Flat 20 GB 8,99 € 5,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 17 Pro Max 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "9896631ac6.png",
+     "gewaehlt": [
+      "2 TB",
+      "36 Monate",
+      "20 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 2048,
+      "tarif": "Allnet Flat 30 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 62.0,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 62,00 € mtl. Allnet Flat 30 GB 11,99 € 7,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 17 Pro Max 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "700143d7d3.png",
+     "gewaehlt": [
+      "2 TB",
+      "36 Monate",
+      "30 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 2048,
+      "tarif": "Allnet Flat 60 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 62.0,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 12.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 62,00 € mtl. Allnet Flat 60 GB 12,99 € 11,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 17 Pro Max 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "5a7ce6d130.png",
+     "gewaehlt": [
+      "2 TB",
+      "36 Monate",
+      "60 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 2048,
+      "tarif": "Unlimited 1 GB on demand 30 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 62.0,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 62,00 € mtl. Unlimited 1 GB on demand 30 GB 19,99 € 16,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 17 Pro Max 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "58bc928ee7.png",
+     "gewaehlt": [
+      "2 TB",
+      "36 Monate",
+      "Un limited on demand"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 2048,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 93.0,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 93,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 17 Pro Max 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "42b1e11bc9.png",
+     "gewaehlt": [
+      "2 TB",
+      "24 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 2000,
+      "tarif": "Allnet Flat 20 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 93.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 93,00 € mtl. Allnet Flat 20 GB 8,99 € 5,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 17 Pro Max 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "062d9f1e80.png",
+     "gewaehlt": [
+      "2 TB",
+      "24 Monate",
+      "20 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 2000,
+      "tarif": "Allnet Flat 30 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 93.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 93,00 € mtl. Allnet Flat 30 GB 11,99 € 7,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 17 Pro Max 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "34185a9eac.png",
+     "gewaehlt": [
+      "2 TB",
+      "24 Monate",
+      "30 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 2000,
+      "tarif": "Allnet Flat 60 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 93.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 12.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 93,00 € mtl. Allnet Flat 60 GB 12,99 € 11,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 17 Pro Max 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "d68ea6c50b.png",
+     "gewaehlt": [
+      "2 TB",
+      "24 Monate",
+      "60 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 2000,
+      "tarif": "Unlimited 1 GB on demand 30 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 93.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone 17 Pro Max 93,00 € mtl. Unlimited 1 GB on demand 30 GB 19,99 € 16,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 17 Pro Max 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "fdea56a508.png",
+     "gewaehlt": [
+      "2 TB",
+      "24 Monate",
+      "Un limited on demand"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 2000,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 2281.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 2.311,98 € iPhone 17 Pro Max 2.281,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "07e709bc80.png",
+     "gewaehlt": [
+      "2 TB",
+      "Sofort",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 2000,
+      "tarif": "Allnet Flat 20 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 2281.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 20 GB 8,99 € 5,99 € mtl. Einmaliger Gesamtpreis 2.311,98 € iPhone 17 Pro Max 2.281,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "fe369ec324.png",
+     "gewaehlt": [
+      "2 TB",
+      "Sofort",
+      "20 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 2000,
+      "tarif": "Allnet Flat 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 2281.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 30 GB 11,99 € 7,99 € mtl. Einmaliger Gesamtpreis 2.311,98 € iPhone 17 Pro Max 2.281,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "1e1f4f808b.png",
+     "gewaehlt": [
+      "2 TB",
+      "Sofort",
+      "30 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 2000,
+      "tarif": "Allnet Flat 60 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 2281.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 12.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 60 GB 12,99 € 11,99 € mtl. Einmaliger Gesamtpreis 2.311,98 € iPhone 17 Pro Max 2.281,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "a7058d81d6.png",
+     "gewaehlt": [
+      "2 TB",
+      "Sofort",
+      "60 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 17 Pro Max",
+      "speicher_gb": 2000,
+      "tarif": "Unlimited 1 GB on demand 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 2281.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Unlimited 1 GB on demand 30 GB 19,99 € 16,99 € mtl. Einmaliger Gesamtpreis 2.311,98 € iPhone 17 Pro Max 2.281,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "5dee310afc.png",
+     "gewaehlt": [
+      "2 TB",
+      "Sofort",
+      "Un limited on demand"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB",
+     "1 TB",
+     "2 TB"
+    ],
+    "zahlweise": [
+     "36 Monate",
+     "24 Monate",
+     "Sofort"
+    ],
+    "tarif": [
+     "10 GB",
+     "20 GB",
+     "30 GB",
+     "60 GB",
+     "Un limited on demand"
+    ]
+   }
+  },
+  {
+   "url": "https://www.winsim.de/handys/apple/iphone-18-pro-max",
+   "soll": 60,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "iPhone 18 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 43.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 46.99,
+      "kasten": "46,99 € mtl.\niPhone 18 Pro Max 43,00 € mtl.\n43,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 89,98 €\niPhone 18 Pro Max 59,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "c4a09bac86.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 18 Pro Max",
+      "speicher_gb": 0,
+      "tarif": "Allnet Flat 20 GB",
+      "laufzeit_monate": 0,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 43.0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 5.99,
+      "monat_gesamt_eur": 48.99,
+      "kasten": "48,99 € mtl.\niPhone 18 Pro Max 43,00 € mtl.\n43,00 € mtl. Allnet Flat 20 GB\nAllnet Flat 20 GB 8,99 € 5,99 € mtl.\nEinmaliger Gesamtpreis 89,98 €\niPhone 18 Pro Max 59,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "a1aa3155e5.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate",
+      "20 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 18 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 50.99,
+      "kasten": "50,99 € mtl.\niPhone 18 Pro Max 43,00 € mtl.\n43,00 € mtl. Allnet Flat 30 GB\nAllnet Flat 30 GB 11,99 € 7,99 € mtl.\nEinmaliger Gesamtpreis 89,98 €\niPhone 18 Pro Max 59,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ff24832436.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate",
+      "30 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 18 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 60 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 12.99,
+      "monat_gesamt_eur": 54.99,
+      "kasten": "54,99 € mtl.\niPhone 18 Pro Max 43,00 € mtl.\n43,00 € mtl. Allnet Flat 60 GB\nAllnet Flat 60 GB 12,99 € 11,99 € mtl.\nEinmaliger Gesamtpreis 89,98 €\niPhone 18 Pro Max 59,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "f62248f451.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate",
+      "60 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 18 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Unlimited 1 GB on demand 30 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 43.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 16.99,
+      "monat_gesamt_eur": null,
+      "kasten": "59,99 € mtl. iPhone 18 Pro Max 43,00 € mtl. 43,00 € mtl. Unlimited 1 GB on demand 30 GB Unlimited 1 GB on demand 30 GB 19,99 € 16,99 € mtl. Einmaliger Gesamtpreis 89,98 € iPhone 18 Pro Max 59,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "8bf5720f0e.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate",
+      "Un limited on demand"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 18 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 68.49,
+      "kasten": "68,49 € mtl.\niPhone 18 Pro Max 64,50 € mtl.\n64,50 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 89,98 €\niPhone 18 Pro Max 59,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "04c6714fe7.png",
+     "gewaehlt": [
+      "256 GB",
+      "24 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone 18 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 20 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 70.49,
+      "kasten": "70,49 € mtl.\niPhone 18 Pro Max 64,50 € mtl.\n64,50 € mtl. Allnet Flat 20 GB\nAllnet Flat 20 GB 8,99 € 5,99 € mtl.\nEinmaliger Gesamtpreis 89,98 €\niPhone 18 Pro Max 59,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "4935810cb4.png",
+     "gewaehlt": [
+      "256 GB",
+      "24 Monate",
+      "20 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB",
+     "1 TB",
+     "2 TB"
+    ],
+    "zahlweise": [
+     "36 Monate",
+     "24 Monate",
+     "Sofort"
+    ],
+    "tarif": [
+     "10 GB",
+     "20 GB",
+     "30 GB",
+     "60 GB",
+     "Un limited on demand"
+    ]
+   },
+   "abbruch": "Zeit um"
+  }
+ ],
+ "abbruch": "Zeit um",
+ "ki": {
+  "kette": [
+   "nvidia:moonshotai/kimi-k3.1-pro",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "google:gemini-3.5-flash-lite": 8,
+   "nvidia:moonshotai/kimi-k3.1-pro": 37
+  },
+  "besetzt": {
+   "nvidia:moonshotai/kimi-k3.1-pro": 8
+  },
+  "unbrauchbar": {},
+  "sekunden": 2269.8
+ }
+}

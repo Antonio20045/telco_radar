@@ -1,0 +1,19 @@
+=== Norma Connect: https://bestellung.norma-connect.de/collections/all (Kette ['nvidia2:mistralai/mistral-large-4-1t-a52b', 'google:gemini-3.5-flash-lite', 'google:gemma-4-31b-it'])
+Gerät: https://bestellung.norma-connect.de/products/norma-connect-smart-6-5g
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  Wahl: 
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  0: geklickt=True belegt=False {'geraet': 0, 'speicher_gb': 0, 'tarif': 'Smart 6 Halbjahrestarif', 'laufzeit_monate': 0, 'heute_eur': 9.95, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': ''}
+
+# Gerätepreise, eine Methode
+
+Modell nvidia2:mistralai/mistral-large-4-1t-a52b; 2 KI-Aufrufe, Eingabe ca. 916 Token, größter 541, längster 121 s; Dauer 4.3 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+| https://bestellung.norma-connect.de/products/norma-connect-smart-6-5g | {} | 1 | 1/1 | 0 |
+
+Quote: 0 von 1 Kombinationen mit belegtem Preis
+

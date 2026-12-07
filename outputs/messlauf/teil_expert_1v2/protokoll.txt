@@ -1,0 +1,37 @@
+=== expert: https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones (Kette ['nvidia2:mistralai/mistral-large-4-1t-a52b', 'google:gemini-3.5-flash-lite', 'google:gemma-4-31b-it'])
+Gerät: https://www.expert.de/shop/unsere-produkte/telekom-navigation/apple-iphones/iphone-17e
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': None}
+Gerät: https://www.expert.de/shop/unsere-produkte/telekom-navigation/apple-iphones/iphone-18-pro-max
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': None}
+Gerät: https://www.expert.de/shop/unsere-produkte/telekom-navigation/samsung-galaxys/samsung-galaxy-z-flip8
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': None}
+Gerät: https://www.expert.de/shop/unsere-produkte/telekom-navigation/samsung-galaxys/samsung-galaxy-z-fold8-ultra
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': None}
+Gerät: https://www.expert.de/shop/unsere-produkte/telekom-navigation/xiaomi-handys/xiaomi-17-ultra
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': None}
+Gerät: https://www.expert.de/shop/unsere-produkte/telekom-navigation/xiaomi-handys/xiaomi-18-pro-max
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': None}
+
+# Gerätepreise, eine Methode
+
+Modell nvidia2:mistralai/mistral-large-4-1t-a52b; 3 KI-Aufrufe, Eingabe ca. 1864 Token, größter 1123, längster 121 s; Dauer 5.7 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+| https://www.expert.de/shop/unsere-produkte/telekom-navigation/apple-iphones/iphone-17e | {} | 1 | 1/1 | 0 |
+| https://www.expert.de/shop/unsere-produkte/telekom-navigation/apple-iphones/iphone-18-pro-max | {} | 1 | 1/1 | 0 |
+| https://www.expert.de/shop/unsere-produkte/telekom-navigation/samsung-galaxys/samsung-galaxy-z-flip8 | {} | 1 | 1/1 | 0 |
+| https://www.expert.de/shop/unsere-produkte/telekom-navigation/samsung-galaxys/samsung-galaxy-z-fold8-ultra | {} | 1 | 1/1 | 0 |
+| https://www.expert.de/shop/unsere-produkte/telekom-navigation/xiaomi-handys/xiaomi-17-ultra | {} | 1 | 1/1 | 0 |
+| https://www.expert.de/shop/unsere-produkte/telekom-navigation/xiaomi-handys/xiaomi-18-pro-max | {} | 1 | 1/1 | 0 |
+
+Quote: 0 von 6 Kombinationen mit belegtem Preis
+

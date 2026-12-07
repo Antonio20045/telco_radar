@@ -1,0 +1,298 @@
+=== smartmobil: https://www.smartmobil.de/handys (Kette ['nvidia:moonshotai/kimi-k3.1-pro', 'google:gemini-3.5-flash-lite', 'google:gemma-4-31b-it'])
+Gerät: https://www.smartmobil.de/handys/apple/iphone-16
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+  „Tarif wählen“ öffnet Stufe 1
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+LLM call failed (attempt 2, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (74s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (71s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (53s budget left)
+LLM call failed (attempt 5, busy after 15.4s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (33s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (28s budget left)
+  Wahl: zahlweise 3, tarif 4
+  0: geklickt=True belegt=True {'geraet': 'iPhone 16', 'speicher_gb': None, 'tarif': 'Allnet Flat 10 GB', 'laufzeit_monate': None, 'heute_eur': 69.98, 'anschluss_eur': 29.99, 'rate_eur': 26.0, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 6.99, 'monat_gesamt_eur': 29.99, 'kasten': '29,99 € mtl.\niPhone 16 26,00 € mtl.\n26,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 69,98 €\niPhone 16 39,99 €\nBereitstellungspreis 29,99 €'}
+LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+  1: geklickt=True belegt=True {'geraet': 'iPhone 16', 'speicher_gb': None, 'tarif': 'Allnet Flat 25 GB', 'laufzeit_monate': None, 'heute_eur': 69.98, 'anschluss_eur': 29.99, 'rate_eur': 26.0, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 6.99, 'monat_gesamt_eur': 32.99, 'kasten': '32,99 € mtl.\niPhone 16 26,00 € mtl.\n26,00 € mtl. Allnet Flat 25 GB\nAllnet Flat 25 GB 8,99 € 6,99 € mtl.\nEinmaliger Gesamtpreis 69,98 €\niPhone 16 39,99 €\nBereitstellungspreis 29,99 €'}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (74s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (71s budget left)
+LLM call failed (attempt 4, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (68s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (48s budget left)
+  2: geklickt=True belegt=True {'geraet': 'iPhone 16', 'speicher_gb': None, 'tarif': 'Allnet Flat 50 GB', 'laufzeit_monate': None, 'heute_eur': 39.99, 'anschluss_eur': 29.99, 'rate_eur': 26.0, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 9.99, 'monat_gesamt_eur': 35.99, 'kasten': '35,99 € mtl. iPhone 16 26,00 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone 16 39,99 € Bereitstellungspreis 29,99 €'}
+  3: geklickt=True belegt=True {'geraet': 'iPhone 16', 'speicher_gb': None, 'tarif': 'Allnet Flat 70 GB', 'laufzeit_monate': None, 'heute_eur': 39.99, 'anschluss_eur': 29.99, 'rate_eur': 26.0, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 15.99, 'monat_gesamt_eur': 41.99, 'kasten': '41,99 € mtl. iPhone 16 26,00 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone 16 39,99 € Bereitstellungspreis 29,99 €'}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+  4: geklickt=True belegt=True {'geraet': 'iPhone 16', 'speicher_gb': None, 'tarif': 'Allnet Flat 10 GB', 'laufzeit_monate': None, 'heute_eur': 39.99, 'anschluss_eur': 29.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 6.99, 'monat_gesamt_eur': 42.99, 'kasten': '42,99 € mtl. iPhone 16 39,00 € mtl. 39,00 € mtl. Allnet Flat 10 GB Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 69,98 € iPhone 16 39,99 € Bereitstellungspreis 29,99 €'}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (59s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (41s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (38s budget left)
+  5: geklickt=True belegt=True {'geraet': 'iPhone 16', 'speicher_gb': None, 'tarif': 'Allnet Flat 25 GB', 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': 29.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 6.99, 'monat_gesamt_eur': 45.99, 'kasten': '45,99 € mtl.\niPhone 16 39,00 € mtl.\n39,00 € mtl. Allnet Flat 25 GB\nAllnet Flat 25 GB 8,99 € 6,99 € mtl.\nEinmaliger Gesamtpreis 69,98 €\niPhone 16 39,99 €\nBereitstellungspreis 29,99 €'}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+LLM call failed (attempt 2, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (74s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (72s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (53s budget left)
+  6: geklickt=True belegt=True {'geraet': 'iPhone 16', 'speicher_gb': None, 'tarif': 'Allnet Flat 50 GB', 'laufzeit_monate': None, 'heute_eur': 69.98, 'anschluss_eur': 29.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 9.99, 'monat_gesamt_eur': 48.99, 'kasten': '48,99 € mtl.\niPhone 16 39,00 € mtl.\n39,00 € mtl. Allnet Flat 50 GB\nAllnet Flat 50 GB 11,99 € 9,99 € mtl.\nEinmaliger Gesamtpreis 69,98 €\niPhone 16 39,99 €\nBereitstellungspreis 29,99 €'}
+  7: geklickt=True belegt=True {'geraet': 'iPhone 16', 'speicher_gb': None, 'tarif': 'Allnet Flat 70 GB', 'laufzeit_monate': None, 'heute_eur': 39.99, 'anschluss_eur': 29.99, 'rate_eur': 39.0, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 15.99, 'monat_gesamt_eur': 54.99, 'kasten': '54,99 € mtl.\niPhone 16 39,00 € mtl.\n39,00 € mtl. Allnet Flat 70 GB\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 69,98 €\niPhone 16 39,99 €\nBereitstellungspreis 29,99 €'}
+  8: geklickt=True belegt=True {'geraet': 'iPhone 16', 'speicher_gb': None, 'tarif': 'Allnet Flat 10 GB', 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': 29.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 6.99, 'monat_gesamt_eur': 3.99, 'kasten': 'Monatlicher Gesamtpreis Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 1.005,98 €\niPhone 16 975,99 €\nBereitstellungspreis 29,99 €'}
+  9: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 1.005,98 € iPhone 16 975,99 € Bereitstellungspreis 29,99 €'}
+  10: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 1.005,98 € iPhone 16 975,99 € Bereitstellungspreis 29,99 €'}
+  11: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 1.005,98 € iPhone 16 975,99 € Bereitstellungspreis 29,99 €'}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+  Kasten vom Code gelesen: 3, davon belegt 3
+Gerät: https://www.smartmobil.de/handys/apple/iphone-17-pro
+LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (74s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (71s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (68s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (48s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (43s budget left)
+LLM call failed (attempt 7, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (20s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (12s budget left)
+  „Tarif wählen“ öffnet Stufe 1
+  Wahl: speicher 2, zahlweise 3, tarif 4
+  0: geklickt=True belegt=True {'geraet': 'iPhone 17 Pro', 'speicher_gb': None, 'tarif': 'Allnet Flat 10 GB', 'laufzeit_monate': None, 'heute_eur': 49.99, 'anschluss_eur': 29.99, 'rate_eur': 31.0, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 6.99, 'monat_gesamt_eur': 34.99, 'kasten': '34,99 € mtl.\niPhone 17 Pro 31,00 € mtl.\n31,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\niPhone 17 Pro 49,99 €\nBereitstellungspreis 29,99 €'}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+  1: geklickt=True belegt=True {'geraet': 'iPhone 17 Pro', 'speicher_gb': None, 'tarif': 'Allnet Flat 25 GB', 'laufzeit_monate': None, 'heute_eur': 49.99, 'anschluss_eur': 29.99, 'rate_eur': 31.0, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 8.99, 'monat_gesamt_eur': 37.99, 'kasten': '37,99 € mtl.\niPhone 17 Pro 31,00 € mtl.\n31,00 € mtl. Allnet Flat 25 GB\nAllnet Flat 25 GB 8,99 € 6,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\niPhone 17 Pro 49,99 €\nBereitstellungspreis 29,99 €'}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (74s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (72s budget left)
+  2: geklickt=True belegt=True {'geraet': 'iPhone 17 Pro', 'speicher_gb': None, 'tarif': 'Allnet Flat 50 GB', 'laufzeit_monate': None, 'heute_eur': 49.99, 'anschluss_eur': 29.99, 'rate_eur': 31.0, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 11.99, 'monat_gesamt_eur': 40.99, 'kasten': '40,99 € mtl.\niPhone 17 Pro 31,00 € mtl.\n31,00 € mtl. Allnet Flat 50 GB\nAllnet Flat 50 GB 11,99 € 9,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\niPhone 17 Pro 49,99 €\nBereitstellungspreis 29,99 €'}
+  3: geklickt=True belegt=True {'geraet': 'iPhone 17 Pro', 'speicher_gb': None, 'tarif': 'Allnet Flat 70 GB', 'laufzeit_monate': None, 'heute_eur': 49.99, 'anschluss_eur': 29.99, 'rate_eur': 31.0, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 15.99, 'monat_gesamt_eur': 46.99, 'kasten': '46,99 € mtl.\niPhone 17 Pro 31,00 € mtl.\n31,00 € mtl. Allnet Flat 70 GB\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\niPhone 17 Pro 49,99 €\nBereitstellungspreis 29,99 €'}
+  4: geklickt=True belegt=True {'geraet': 'iPhone 17 Pro', 'speicher_gb': None, 'tarif': 'Allnet Flat 10 GB', 'laufzeit_monate': None, 'heute_eur': 49.99, 'anschluss_eur': 29.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 6.99, 'monat_gesamt_eur': 50.49, 'kasten': '50,49 € mtl.\niPhone 17 Pro 46,50 € mtl.\n46,50 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\niPhone 17 Pro 49,99 €\nBereitstellungspreis 29,99 €'}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (89s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (87s budget left)
+LLM call failed (attempt 4, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (83s budget left)
+  5: geklickt=True belegt=True {'geraet': 'iPhone 17 Pro', 'speicher_gb': None, 'tarif': 'Allnet Flat 25 GB', 'laufzeit_monate': None, 'heute_eur': 49.99, 'anschluss_eur': 29.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 8.99, 'monat_gesamt_eur': 53.49, 'kasten': '53,49 € mtl. iPhone 17 Pro 46,50 € mtl. 46,50 € mtl. Allnet Flat 25 GB Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 17 Pro 49,99 € Bereitstellungspreis 29,99 €'}
+LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (89s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (87s budget left)
+LLM call failed (attempt 4, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (83s budget left)
+LLM call failed (attempt 5, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (78s budget left)
+LLM call failed (attempt 6, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (73s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (65s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (57s budget left)
+LLM call failed (attempt 9, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (47s budget left)
+LLM call failed (attempt 10, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (37s budget left)
+LLM call failed (attempt 11, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (26s budget left)
+LLM call failed (attempt 12, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (16s budget left)
+Model nvidia:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 13 attempts / 90s budget: retryable status 429: {"status":429,"title":"Too Many Requests"})
+  KI nvidia:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 13 attempts / 90s budget: retryable status 429: {"status":429,"title":"Too Many Requests"}
+  6: geklickt=True belegt=True {'geraet': 'iPhone 17 Pro', 'speicher_gb': 0, 'tarif': 'Allnet Flat 50 GB', 'laufzeit_monate': 0, 'heute_eur': 49.99, 'anschluss_eur': 29.99, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 9.99, 'monat_gesamt_eur': 56.49, 'kasten': '56,49 € mtl.\niPhone 17 Pro 46,50 € mtl.\n46,50 € mtl. Allnet Flat 50 GB\nAllnet Flat 50 GB 11,99 € 9,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\niPhone 17 Pro 49,99 €\nBereitstellungspreis 29,99 €'}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (74s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (71s budget left)
+LLM call failed (attempt 4, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (68s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (63s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (58s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (50s budget left)
+LLM call failed (attempt 8, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (42s budget left)
+LLM call failed (attempt 9, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (16s budget left)
+Model nvidia:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 10 attempts / 90s budget: retryable status 429: {"status":429,"title":"Too Many Requests"})
+  KI nvidia:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 10 attempts / 90s budget: retryable status 429: {"status":429,"title":"Too Many Requests"}
+  7: geklickt=True belegt=True {'geraet': 'iPhone 17 Pro', 'speicher_gb': 0, 'tarif': 'Allnet Flat 70 GB', 'laufzeit_monate': 0, 'heute_eur': 49.99, 'anschluss_eur': 29.99, 'rate_eur': 46.5, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 15.99, 'monat_gesamt_eur': 62.49, 'kasten': '62,49 € mtl.\niPhone 17 Pro 46,50 € mtl.\n46,50 € mtl. Allnet Flat 70 GB\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\niPhone 17 Pro 49,99 €\nBereitstellungspreis 29,99 €'}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+  8: geklickt=True belegt=True {'geraet': 'iPhone 17 Pro', 'speicher_gb': None, 'tarif': 'Allnet Flat 10 GB', 'laufzeit_monate': None, 'heute_eur': 1165.99, 'anschluss_eur': 29.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 6.99, 'monat_gesamt_eur': 3.99, 'kasten': '3,99 € mtl.\nMonatlicher Gesamtpreis Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 1.195,98 €\niPhone 17 Pro 1.165,99 €\nBereitstellungspreis 29,99 €'}
+  9: geklickt=True belegt=False {'kasten': '6,99 € mtl. Monatlicher Gesamtpreis Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 1.195,98 € iPhone 17 Pro 1.165,99 € Bereitstellungspreis 29,99 €'}
+  10: geklickt=True belegt=False {'kasten': '9,99 € mtl. Monatlicher Gesamtpreis Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 1.195,98 € iPhone 17 Pro 1.165,99 € Bereitstellungspreis 29,99 €'}
+  11: geklickt=True belegt=False {'kasten': '15,99 € mtl. Monatlicher Gesamtpreis Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 1.195,98 € iPhone 17 Pro 1.165,99 € Bereitstellungspreis 29,99 €'}
+  12: geklickt=True belegt=False {'kasten': '40,99 € mtl. Monatlicher Gesamtpreis iPhone 17 Pro 37,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 119,98 € iPhone 17 Pro 89,99 € Bereitstellungspreis 29,99 €'}
+  13: geklickt=True belegt=False {'kasten': '43,99 € mtl. Monatlicher Gesamtpreis iPhone 17 Pro 37,00 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 119,98 € iPhone 17 Pro 89,99 € Bereitstellungspreis 29,99 €'}
+  14: geklickt=True belegt=False {'kasten': '46,99 € mtl. Monatlicher Gesamtpreis iPhone 17 Pro 37,00 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 119,98 € iPhone 17 Pro 89,99 € Bereitstellungspreis 29,99 €'}
+  15: geklickt=True belegt=False {'kasten': '52,99 € mtl. Monatlicher Gesamtpreis iPhone 17 Pro 37,00 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 119,98 € iPhone 17 Pro 89,99 € Bereitstellungspreis 29,99 €'}
+  16: geklickt=True belegt=False {'kasten': '59,49 € mtl. Monatlicher Gesamtpreis iPhone 17 Pro 55,50 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 119,98 € iPhone 17 Pro 89,99 € Bereitstellungspreis 29,99 €'}
+  17: geklickt=True belegt=False {'kasten': '62,49 € mtl. Monatlicher Gesamtpreis iPhone 17 Pro 55,50 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 119,98 € iPhone 17 Pro 89,99 € Bereitstellungspreis 29,99 €'}
+  18: geklickt=True belegt=False {'kasten': '65,49 € mtl. Monatlicher Gesamtpreis iPhone 17 Pro 55,50 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 119,98 € iPhone 17 Pro 89,99 € Bereitstellungspreis 29,99 €'}
+  19: geklickt=True belegt=False {'kasten': '71,49 € mtl. Monatlicher Gesamtpreis iPhone 17 Pro 55,50 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 119,98 € iPhone 17 Pro 89,99 € Bereitstellungspreis 29,99 €'}
+  20: geklickt=True belegt=False {'kasten': '3,99 € mtl. Monatlicher Gesamtpreis Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 1.451,98 € iPhone 17 Pro 1.421,99 € Bereitstellungspreis 29,99 €'}
+  21: geklickt=True belegt=False {'kasten': '6,99 € mtl. Monatlicher Gesamtpreis Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 1.451,98 € iPhone 17 Pro 1.421,99 € Bereitstellungspreis 29,99 €'}
+  22: geklickt=True belegt=False {'kasten': '9,99 € mtl. Monatlicher Gesamtpreis Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 1.451,98 € iPhone 17 Pro 1.421,99 € Bereitstellungspreis 29,99 €'}
+  23: geklickt=True belegt=False {'kasten': '15,99 € mtl. Monatlicher Gesamtpreis Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 1.451,98 € iPhone 17 Pro 1.421,99 € Bereitstellungspreis 29,99 €'}
+LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (89s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (87s budget left)
+LLM call failed (attempt 4, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (83s budget left)
+LLM call failed (attempt 5, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (78s budget left)
+LLM call failed (attempt 6, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (73s budget left)
+LLM call failed (attempt 7, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (65s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (57s budget left)
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (59s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (56s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (53s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (48s budget left)
+LLM call failed (attempt 6, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (43s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (35s budget left)
+LLM call failed (attempt 8, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (27s budget left)
+  Kasten vom Code gelesen: 15, davon belegt 15
+Gerät: https://www.smartmobil.de/handys/apple/iphone-18-pro
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (89s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (87s budget left)
+LLM call failed (attempt 4, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (84s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (78s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (73s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (65s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (57s budget left)
+LLM call failed (attempt 9, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (47s budget left)
+LLM call failed (attempt 10, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (37s budget left)
+LLM call failed (attempt 11, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (27s budget left)
+LLM call failed (attempt 12, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (17s budget left)
+Model nvidia:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 13 attempts / 90s budget: retryable status 429: {"status":429,"title":"Too Many Requests"})
+  KI nvidia:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 13 attempts / 90s budget: retryable status 429: {"status":429,"title":"Too Many Requests"}
+  „Tarif wählen“ öffnet Stufe 1
+LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (89s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (87s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (83s budget left)
+LLM call failed (attempt 5, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (78s budget left)
+LLM call failed (attempt 6, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (73s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (65s budget left)
+LLM call failed (attempt 8, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (57s budget left)
+LLM call failed (attempt 9, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (47s budget left)
+LLM call failed (attempt 10, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (36s budget left)
+LLM call failed (attempt 11, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (26s budget left)
+LLM call failed (attempt 12, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (16s budget left)
+Model nvidia:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 13 attempts / 90s budget: retryable status 429: {"status":429,"title":"Too Many Requests"})
+  KI nvidia:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 13 attempts / 90s budget: retryable status 429: {"status":429,"title":"Too Many Requests"}
+  Wahl: speicher 4, zahlweise 3, tarif 4
+  0: geklickt=True belegt=True {'geraet': 'iPhone 18 Pro', 'speicher_gb': None, 'tarif': 'Allnet Flat 10 GB', 'laufzeit_monate': None, 'heute_eur': 49.99, 'anschluss_eur': 29.99, 'rate_eur': 39.0, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 6.99, 'monat_gesamt_eur': None, 'kasten': '42,99 € mtl.\niPhone 18 Pro 39,00 € mtl.\n39,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\niPhone 18 Pro 49,99 €\nBereitstellungspreis 29,99 €'}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (89s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (87s budget left)
+LLM call failed (attempt 4, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (83s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (63s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (58s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (50s budget left)
+LLM call failed (attempt 8, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (42s budget left)
+LLM call failed (attempt 9, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (17s budget left)
+Model nvidia:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 10 attempts / 90s budget: retryable status 429: {"status":429,"title":"Too Many Requests"})
+  KI nvidia:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 10 attempts / 90s budget: retryable status 429: {"status":429,"title":"Too Many Requests"}
+  1: geklickt=True belegt=True {'geraet': 'iPhone 18 Pro', 'speicher_gb': 0, 'tarif': 'Allnet Flat 25 GB', 'laufzeit_monate': 0, 'heute_eur': 49.99, 'anschluss_eur': 29.99, 'rate_eur': 39.0, 'raten': 0, 'schlussrate_eur': 0.0, 'tarif_eur': 6.99, 'monat_gesamt_eur': 45.99, 'kasten': '45,99 € mtl.\niPhone 18 Pro 39,00 € mtl.\n39,00 € mtl. Allnet Flat 25 GB\nAllnet Flat 25 GB 8,99 € 6,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\niPhone 18 Pro 49,99 €\nBereitstellungspreis 29,99 €'}
+  2: geklickt=True belegt=True {'geraet': 'iPhone 18 Pro', 'speicher_gb': None, 'tarif': 'Allnet Flat 50 GB', 'laufzeit_monate': None, 'heute_eur': 49.99, 'anschluss_eur': 29.99, 'rate_eur': 39.0, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 9.99, 'monat_gesamt_eur': 48.99, 'kasten': '48,99 € mtl. iPhone 18 Pro 39,00 € mtl. 39,00 € mtl. Allnet Flat 50 GB Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 18 Pro 49,99 € Bereitstellungspreis 29,99 €'}
+  3: geklickt=True belegt=True {'geraet': 'iPhone 18 Pro', 'speicher_gb': None, 'tarif': 'Allnet Flat 70 GB', 'laufzeit_monate': None, 'heute_eur': 49.99, 'anschluss_eur': 29.99, 'rate_eur': 39.0, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 15.99, 'monat_gesamt_eur': 54.99, 'kasten': '54,99 € mtl. iPhone 18 Pro 39,00 € mtl. 39,00 € mtl. Allnet Flat 70 GB Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 18 Pro 49,99 € Bereitstellungspreis 29,99 €'}
+  4: geklickt=True belegt=True {'geraet': 'iPhone 18 Pro', 'speicher_gb': None, 'tarif': 'Allnet Flat 10 GB', 'laufzeit_monate': None, 'heute_eur': 49.99, 'anschluss_eur': 29.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 6.99, 'monat_gesamt_eur': 62.49, 'kasten': '62,49 € mtl.\niPhone 18 Pro 58,50 € mtl.\n58,50 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\niPhone 18 Pro 49,99 €\nBereitstellungspreis 29,99 €'}
+LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+  5: geklickt=True belegt=True {'geraet': 'iPhone 18 Pro', 'speicher_gb': None, 'tarif': 'Allnet Flat 25 GB', 'laufzeit_monate': None, 'heute_eur': 49.99, 'anschluss_eur': 29.99, 'rate_eur': 58.5, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 8.99, 'monat_gesamt_eur': 65.49, 'kasten': '65,49 € mtl. iPhone 18 Pro 58,50 € mtl. 58,50 € mtl. Allnet Flat 25 GB Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 18 Pro 49,99 € Bereitstellungspreis 29,99 €'}
+LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (89s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (71s budget left)
+  6: geklickt=True belegt=True {'geraet': 'iPhone 18 Pro', 'speicher_gb': None, 'tarif': 'Allnet Flat 50 GB', 'laufzeit_monate': None, 'heute_eur': 49.99, 'anschluss_eur': 29.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 11.99, 'monat_gesamt_eur': 68.49, 'kasten': '68,49 € mtl. iPhone 18 Pro 58,50 € mtl. 58,50 € mtl. Allnet Flat 50 GB Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 18 Pro 49,99 € Bereitstellungspreis 29,99 €'}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15015, limit=15000)","type":"Over - retrying in 2s (74s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (57s budget left)
+  7: geklickt=True belegt=True {'geraet': 'iPhone 18 Pro', 'speicher_gb': None, 'tarif': 'Allnet Flat 70 GB', 'laufzeit_monate': None, 'heute_eur': 49.99, 'anschluss_eur': 29.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 15.99, 'monat_gesamt_eur': 74.49, 'kasten': '74,49 € mtl.\niPhone 18 Pro 58,50 € mtl.\n58,50 € mtl. Allnet Flat 70 GB\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\niPhone 18 Pro 49,99 €\nBereitstellungspreis 29,99 €'}
+  8: geklickt=True belegt=True {'geraet': 'iPhone 18 Pro', 'speicher_gb': None, 'tarif': 'Allnet Flat 10 GB', 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': 29.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 6.99, 'monat_gesamt_eur': 3.99, 'kasten': 'Monatlicher Gesamtpreis Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 1.483,98 €\niPhone 18 Pro 1.453,99 €\nBereitstellungspreis 29,99 €'}
+  9: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 1.483,98 € iPhone 18 Pro 1.453,99 € Bereitstellungspreis 29,99 €'}
+  10: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 1.483,98 € iPhone 18 Pro 1.453,99 € Bereitstellungspreis 29,99 €'}
+  11: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 1.483,98 € iPhone 18 Pro 1.453,99 € Bereitstellungspreis 29,99 €'}
+  12: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 45,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 18 Pro 49,99 € Bereitstellungspreis 29,99 €'}
+  13: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 45,00 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 18 Pro 49,99 € Bereitstellungspreis 29,99 €'}
+  14: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 45,00 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 18 Pro 49,99 € Bereitstellungspreis 29,99 €'}
+  15: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 45,00 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 18 Pro 49,99 € Bereitstellungspreis 29,99 €'}
+  16: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 67,50 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 18 Pro 49,99 € Bereitstellungspreis 29,99 €'}
+  17: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 67,50 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 18 Pro 49,99 € Bereitstellungspreis 29,99 €'}
+  18: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 67,50 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 18 Pro 49,99 € Bereitstellungspreis 29,99 €'}
+  19: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 67,50 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone 18 Pro 49,99 € Bereitstellungspreis 29,99 €'}
+  20: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 1.699,98 € iPhone 18 Pro 1.669,99 € Bereitstellungspreis 29,99 €'}
+  21: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 1.699,98 € iPhone 18 Pro 1.669,99 € Bereitstellungspreis 29,99 €'}
+  22: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 1.699,98 € iPhone 18 Pro 1.669,99 € Bereitstellungspreis 29,99 €'}
+  23: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 1.699,98 € iPhone 18 Pro 1.669,99 € Bereitstellungspreis 29,99 €'}
+  24: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 59,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 89,98 € iPhone 18 Pro 59,99 € Bereitstellungspreis 29,99 €'}
+  25: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 59,00 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 89,98 € iPhone 18 Pro 59,99 € Bereitstellungspreis 29,99 €'}
+  26: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 59,00 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 89,98 € iPhone 18 Pro 59,99 € Bereitstellungspreis 29,99 €'}
+  27: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 59,00 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 89,98 € iPhone 18 Pro 59,99 € Bereitstellungspreis 29,99 €'}
+  28: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 88,50 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 89,98 € iPhone 18 Pro 59,99 € Bereitstellungspreis 29,99 €'}
+  29: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 88,50 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 89,98 € iPhone 18 Pro 59,99 € Bereitstellungspreis 29,99 €'}
+  30: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 88,50 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 89,98 € iPhone 18 Pro 59,99 € Bereitstellungspreis 29,99 €'}
+  31: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 88,50 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 89,98 € iPhone 18 Pro 59,99 € Bereitstellungspreis 29,99 €'}
+  32: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 2.213,98 € iPhone 18 Pro 2.183,99 € Bereitstellungspreis 29,99 €'}
+  33: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 2.213,98 € iPhone 18 Pro 2.183,99 € Bereitstellungspreis 29,99 €'}
+  34: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 2.213,98 € iPhone 18 Pro 2.183,99 € Bereitstellungspreis 29,99 €'}
+  35: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 2.213,98 € iPhone 18 Pro 2.183,99 € Bereitstellungspreis 29,99 €'}
+  36: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 80,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 99,98 € iPhone 18 Pro 69,99 € Bereitstellungspreis 29,99 €'}
+  37: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 80,00 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 99,98 € iPhone 18 Pro 69,99 € Bereitstellungspreis 29,99 €'}
+  38: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 80,00 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 99,98 € iPhone 18 Pro 69,99 € Bereitstellungspreis 29,99 €'}
+  39: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 80,00 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 99,98 € iPhone 18 Pro 69,99 € Bereitstellungspreis 29,99 €'}
+  40: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 120,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 99,98 € iPhone 18 Pro 69,99 € Bereitstellungspreis 29,99 €'}
+  41: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 120,00 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 99,98 € iPhone 18 Pro 69,99 € Bereitstellungspreis 29,99 €'}
+  42: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 120,00 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 99,98 € iPhone 18 Pro 69,99 € Bereitstellungspreis 29,99 €'}
+  43: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 18 Pro 120,00 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 99,98 € iPhone 18 Pro 69,99 € Bereitstellungspreis 29,99 €'}
+  44: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 2.979,98 € iPhone 18 Pro 2.949,99 € Bereitstellungspreis 29,99 €'}
+  45: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 2.979,98 € iPhone 18 Pro 2.949,99 € Bereitstellungspreis 29,99 €'}
+  46: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 2.979,98 € iPhone 18 Pro 2.949,99 € Bereitstellungspreis 29,99 €'}
+  47: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 2.979,98 € iPhone 18 Pro 2.949,99 € Bereitstellungspreis 29,99 €'}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (89s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (87s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (84s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (78s budget left)
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+LLM call failed (attempt 2, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (89s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (87s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (84s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (78s budget left)
+LLM call failed (attempt 6, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (58s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (50s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (42s budget left)
+LLM call failed (attempt 9, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (32s budget left)
+Model nvidia:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 10 attempts / 90s budget: retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001)
+  KI nvidia:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 10 attempts / 90s budget: retryable status 503: {"message":"router policy class \"default\" queue 
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (89s budget left)
+  Kasten vom Code gelesen: 39, davon belegt 39
+Gerät: https://www.smartmobil.de/handys/apple/iphone-air
+LLM call failed (attempt 1, busy after 15.8s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (74s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (73s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (71s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (68s budget left)
+LLM call failed (attempt 5, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (63s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 502: {"type":"about:blank","title":"Bad Gateway","status":502,"detail":"Upstream request failed."}
+ - retrying in 8s (57s budget left)
+LLM call failed (attempt 7, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (34s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (26s budget left)
+LLM call failed (attempt 9, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (16s budget left)
+Model nvidia:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 10 attempts / 90s budget: retryable status 429: {"status":429,"title":"Too Many Requests"})
+  KI nvidia:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 10 attempts / 90s budget: retryable status 429: {"status":429,"title":"Too Many Requests"}
+  „Tarif wählen“ öffnet Stufe 1
+LLM call failed (attempt 1, busy after 0.3s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (89s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (86s budget left)
+LLM call failed (attempt 4, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (83s budget left)
+LLM call failed (attempt 5, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (78s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (73s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (65s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (57s budget left)
+LLM call failed (attempt 9, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (47s budget left)
+LLM call failed (attempt 10, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (36s budget left)
+LLM call failed (attempt 11, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (11s budget left)
+Model nvidia:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 12 attempts / 90s budget: retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001)
+  KI nvidia:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 12 attempts / 90s budget: retryable status 503: {"message":"router policy class \"default\" queue 
+  Wahl: speicher 2, zahlweise 3, tarif 4
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (89s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (87s budget left)
+LLM call failed (attempt 4, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (83s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (78s budget left)
+LLM call failed (attempt 6, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (73s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (65s budget left)
+LLM call failed (attempt 8, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (57s budget left)
+LLM call failed (attempt 9, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (47s budget left)
+LLM call failed (attempt 10, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (37s budget left)
+LLM call failed (attempt 11, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (26s budget left)
+LLM call failed (attempt 12, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (16s budget left)
+  0: geklickt=True belegt=True {'geraet': 'iPhone Air', 'speicher_gb': None, 'tarif': 'Allnet Flat 10 GB', 'laufzeit_monate': None, 'heute_eur': 89.99, 'anschluss_eur': 29.99, 'rate_eur': 23.0, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 6.99, 'monat_gesamt_eur': 26.99, 'kasten': '26,99 € mtl.\niPhone Air 23,00 € mtl.\n23,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 119,98 €\niPhone Air 89,99 €\nBereitstellungspreis 29,99 €'}
+  Zeit um
+
+# Gerätepreise, eine Methode
+
+Modell nvidia:moonshotai/kimi-k3.1-pro; 43 KI-Aufrufe, Eingabe ca. 24568 Token, größter 1031, längster 105 s; Dauer 50.0 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+| https://www.smartmobil.de/handys/apple/iphone-16 | {'zahlweise': ['36 Monate', '24 Monate', 'Sofort'], 'tarif': ['10 GB', '25 GB', '50 GB', '70 GB']} | 12 | 12/12 | 12 |
+| https://www.smartmobil.de/handys/apple/iphone-17-pro | {'speicher': ['256 GB', '512 GB'], 'zahlweise': ['36 Monate', '24 Monate', 'Sofort'], 'tarif': ['10 GB', '25 GB', '50 GB', '70 GB']} | 24 | 24/24 | 24 |
+| https://www.smartmobil.de/handys/apple/iphone-18-pro | {'speicher': ['256 GB', '512 GB', '1 TB', '2 TB'], 'zahlweise': ['36 Monate', '24 Monate', 'Sofort'], 'tarif': ['10 GB', '25 GB', '50 GB', '70 GB']} | 48 | 48/48 | 48 |
+| https://www.smartmobil.de/handys/apple/iphone-air | {'speicher': ['256 GB', '512 GB'], 'zahlweise': ['36 Monate', '24 Monate', 'Sofort'], 'tarif': ['10 GB', '25 GB', '50 GB', '70 GB']} | 24 | 1/1 | 1 |
+
+Quote: 85 von 108 Kombinationen mit belegtem Preis
+

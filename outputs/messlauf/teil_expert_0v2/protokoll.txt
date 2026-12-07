@@ -1,0 +1,53 @@
+=== expert: https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones (Kette ['nvidia:moonshotai/kimi-k3.1-pro', 'google:gemini-3.5-flash-lite', 'google:gemma-4-31b-it'])
+Gerät: https://www.expert.de/shop/unsere-produkte/telekom-navigation/apple-iphones/iphone-17-pro-max
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (89s budget left)
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': ''}
+Gerät: https://www.expert.de/shop/unsere-produkte/telekom-navigation/apple-iphones/iphone-18-pro
+  Wahl: 
+LLM call failed (attempt 1, busy after 13.5s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 1s (76s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (60s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (58s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (40s budget left)
+LLM call failed (attempt 5, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (35s budget left)
+LLM call failed (attempt 6, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (30s budget left)
+LLM call failed (attempt 7, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (22s budget left)
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': ''}
+Gerät: https://www.expert.de/shop/unsere-produkte/telekom-navigation/samsung-galaxys/samsung-galaxy-s26
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (89s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (87s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (69s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (49s budget left)
+LLM call failed (attempt 6, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (28s budget left)
+Model nvidia:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 7 attempts / 90s budget: retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000,)
+  KI nvidia:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 7 attempts / 90s budget: retryable status 503: {"message":"router policy class \"default\" queue m
+  0: geklickt=True belegt=False {'geraet': 0, 'speicher_gb': 0, 'tarif': 0, 'laufzeit_monate': 0, 'heute_eur': 0, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': ''}
+Gerät: https://www.expert.de/shop/unsere-produkte/telekom-navigation/samsung-galaxys/samsung-galaxy-z-fold8
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': 0, 'speicher_gb': 0, 'tarif': 0, 'laufzeit_monate': 0, 'heute_eur': 0, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': ''}
+Gerät: https://www.expert.de/shop/unsere-produkte/telekom-navigation/xiaomi-handys/xiaomi-17
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': 0, 'speicher_gb': 0, 'tarif': 0, 'laufzeit_monate': 0, 'heute_eur': 0, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': ''}
+Gerät: https://www.expert.de/shop/unsere-produkte/telekom-navigation/xiaomi-handys/xiaomi-18-pro
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': 0, 'speicher_gb': 0, 'tarif': 0, 'laufzeit_monate': 0, 'heute_eur': 0, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': ''}
+
+# Gerätepreise, eine Methode
+
+Modell nvidia:moonshotai/kimi-k3.1-pro; 4 KI-Aufrufe, Eingabe ca. 2221 Token, größter 1123, längster 97 s; Dauer 4.3 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+| https://www.expert.de/shop/unsere-produkte/telekom-navigation/apple-iphones/iphone-17-pro-max | {} | 1 | 1/1 | 0 |
+| https://www.expert.de/shop/unsere-produkte/telekom-navigation/apple-iphones/iphone-18-pro | {} | 1 | 1/1 | 0 |
+| https://www.expert.de/shop/unsere-produkte/telekom-navigation/samsung-galaxys/samsung-galaxy-s26 | {} | 1 | 1/1 | 0 |
+| https://www.expert.de/shop/unsere-produkte/telekom-navigation/samsung-galaxys/samsung-galaxy-z-fold8 | {} | 1 | 1/1 | 0 |
+| https://www.expert.de/shop/unsere-produkte/telekom-navigation/xiaomi-handys/xiaomi-17 | {} | 1 | 1/1 | 0 |
+| https://www.expert.de/shop/unsere-produkte/telekom-navigation/xiaomi-handys/xiaomi-18-pro | {} | 1 | 1/1 | 0 |
+
+Quote: 0 von 6 Kombinationen mit belegtem Preis
+

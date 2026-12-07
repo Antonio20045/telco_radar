@@ -1,0 +1,62 @@
+{
+ "anbieter": "smartmobil",
+ "start": "https://www.smartmobil.de/handys",
+ "datum": "2026-12-06",
+ "geraete": [
+  "https://www.smartmobil.de/handys/apple/iphone-16",
+  "https://www.smartmobil.de/handys/apple/iphone-17",
+  "https://www.smartmobil.de/handys/apple/iphone-17-pro",
+  "https://www.smartmobil.de/handys/apple/iphone-17-pro-max",
+  "https://www.smartmobil.de/handys/apple/iphone-18-pro",
+  "https://www.smartmobil.de/handys/apple/iphone-18-pro-max",
+  "https://www.smartmobil.de/handys/apple/iphone-air",
+  "https://www.smartmobil.de/handys/fairphone/6",
+  "https://www.smartmobil.de/handys/google/pixel-10a",
+  "https://www.smartmobil.de/handys/google/pixel-11",
+  "https://www.smartmobil.de/handys/google/pixel-11-pro",
+  "https://www.smartmobil.de/handys/google/pixel-11-pro-fold",
+  "https://www.smartmobil.de/handys/google/pixel-11-pro-xl",
+  "https://www.smartmobil.de/handys/honor/600",
+  "https://www.smartmobil.de/handys/honor/magic-v6",
+  "https://www.smartmobil.de/handys/honor/magic8-lite",
+  "https://www.smartmobil.de/handys/motorola/razr-70",
+  "https://www.smartmobil.de/handys/nothing/phone-(3)",
+  "https://www.smartmobil.de/handys/nothing/phone-(4a)-pro",
+  "https://www.smartmobil.de/handys/samsung/galaxy-a17-5g",
+  "https://www.smartmobil.de/handys/samsung/galaxy-a27-5g",
+  "https://www.smartmobil.de/handys/samsung/galaxy-a57-5g",
+  "https://www.smartmobil.de/handys/samsung/galaxy-s25-edge",
+  "https://www.smartmobil.de/handys/samsung/galaxy-s26",
+  "https://www.smartmobil.de/handys/samsung/galaxy-s26-fe",
+  "https://www.smartmobil.de/handys/samsung/galaxy-s26-plus",
+  "https://www.smartmobil.de/handys/samsung/galaxy-s26-ultra",
+  "https://www.smartmobil.de/handys/samsung/galaxy-z-flip8",
+  "https://www.smartmobil.de/handys/samsung/galaxy-z-fold8",
+  "https://www.smartmobil.de/handys/samsung/galaxy-z-fold8-ultra",
+  "https://www.smartmobil.de/handys/xiaomi/17-ultra",
+  "https://www.smartmobil.de/handys/xiaomi/17t",
+  "https://www.smartmobil.de/handys/xiaomi/17t-pro",
+  "https://www.smartmobil.de/handys/xiaomi/18-pro",
+  "https://www.smartmobil.de/handys/xiaomi/18-pro-max",
+  "https://www.smartmobil.de/handys/xiaomi/redmi-17c-5g",
+  "https://www.smartmobil.de/handys/xiaomi/redmi-note-17-5g",
+  "https://www.smartmobil.de/handys/xiaomi/redmi-note-17-pro-5g",
+  "https://www.smartmobil.de/handys/xiaomi/redmi-note-17-pro-max-5g"
+ ],
+ "ki": {
+  "kette": [
+   "nvidia2:mistralai/mistral-large-4-1t-a52b",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "google:gemini-3.5-flash-lite": 4,
+   "nvidia2:mistralai/mistral-large-4-1t-a52b": 1
+  },
+  "besetzt": {
+   "nvidia2:mistralai/mistral-large-4-1t-a52b": 4
+  },
+  "unbrauchbar": {},
+  "sekunden": 539.7
+ }
+}

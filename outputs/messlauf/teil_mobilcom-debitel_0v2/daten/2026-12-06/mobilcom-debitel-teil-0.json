@@ -1,0 +1,167 @@
+{
+ "anbieter": "mobilcom-debitel",
+ "start": "https://www.freenet.de/handys-smartphones/handys-mit-vertrag/",
+ "datum": "2026-12-06",
+ "teil": "0/2",
+ "modell": "nvidia:moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 10,
+ "geraete": [
+  {
+   "url": "https://www.freenet.de/p/P-M-4019765",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 8,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Speicherplatz 8 GB"
+     },
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "89f9ce043b.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.freenet.de/p/P-M-4172355",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 64,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Speicherplatz 64 GB"
+     },
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "e7b5ef4548.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.freenet.de/p/P-M-4234679",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "iPhone 16 Pro",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Speicherplatz 256 GB"
+     },
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "f69f6056cf.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.freenet.de/p/P-M-4511848",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "00 €\nSpeicherplatz 128 GB\n128 GB 256 GB"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "964e67dbb2.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.freenet.de/p/P-M-4655675",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "00 €\nSpeicherplatz 128 GB\n128 GB 256 GB"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "7b69d5ff0b.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  }
+ ],
+ "ki": {
+  "kette": [
+   "nvidia:moonshotai/kimi-k3.1-pro",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "nvidia:moonshotai/kimi-k3.1-pro": 6
+  },
+  "besetzt": {},
+  "unbrauchbar": {},
+  "sekunden": 213.0
+ }
+}

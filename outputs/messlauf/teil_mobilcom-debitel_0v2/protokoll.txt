@@ -1,0 +1,36 @@
+=== mobilcom-debitel: https://www.freenet.de/handys-smartphones/handys-mit-vertrag/ (Kette ['nvidia:moonshotai/kimi-k3.1-pro', 'google:gemini-3.5-flash-lite', 'google:gemma-4-31b-it'])
+Gerät: https://www.freenet.de/p/P-M-4019765
+LLM call failed (attempt 1, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (59s budget left)
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': 8, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Speicherplatz 8 GB'}
+Gerät: https://www.freenet.de/p/P-M-4172355
+  Wahl: 
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': 64, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Speicherplatz 64 GB'}
+Gerät: https://www.freenet.de/p/P-M-4234679
+  Wahl: 
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+  0: geklickt=True belegt=False {'geraet': 'iPhone 16 Pro', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Speicherplatz 256 GB'}
+Gerät: https://www.freenet.de/p/P-M-4511848
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': '00 €\nSpeicherplatz 128 GB\n128 GB 256 GB'}
+Gerät: https://www.freenet.de/p/P-M-4655675
+  Wahl: 
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15002, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': '00 €\nSpeicherplatz 128 GB\n128 GB 256 GB'}
+
+# Gerätepreise, eine Methode
+
+Modell nvidia:moonshotai/kimi-k3.1-pro; 6 KI-Aufrufe, Eingabe ca. 2319 Token, größter 500, längster 51 s; Dauer 4.5 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+| https://www.freenet.de/p/P-M-4019765 | {} | 1 | 1/1 | 0 |
+| https://www.freenet.de/p/P-M-4172355 | {} | 1 | 1/1 | 0 |
+| https://www.freenet.de/p/P-M-4234679 | {} | 1 | 1/1 | 0 |
+| https://www.freenet.de/p/P-M-4511848 | {} | 1 | 1/1 | 0 |
+| https://www.freenet.de/p/P-M-4655675 | {} | 1 | 1/1 | 0 |
+
+Quote: 0 von 5 Kombinationen mit belegtem Preis
+

@@ -1,0 +1,31 @@
+{
+ "anbieter": "otelo",
+ "start": "https://www.otelo.de/handy-mit-vertrag",
+ "datum": "2026-12-06",
+ "geraete": [
+  "https://www.otelo.de/handy-mit-vertrag/apple/iphone-17",
+  "https://www.otelo.de/handy-mit-vertrag/apple/iphone-17e",
+  "https://www.otelo.de/handy-mit-vertrag/google/pixel-10a",
+  "https://www.otelo.de/handy-mit-vertrag/google/pixel-11",
+  "https://www.otelo.de/handy-mit-vertrag/samsung/galaxy-a17-5g",
+  "https://www.otelo.de/handy-mit-vertrag/samsung/galaxy-a57",
+  "https://www.otelo.de/handy-mit-vertrag/samsung/galaxy-s25",
+  "https://www.otelo.de/handy-mit-vertrag/samsung/galaxy-s26",
+  "https://www.otelo.de/handy-mit-vertrag/xiaomi/17t",
+  "https://www.otelo.de/handy-mit-vertrag/xiaomi/redmi-17",
+  "https://www.otelo.de/handy-mit-vertrag/xiaomi/redmi/note-17-pro"
+ ],
+ "ki": {
+  "kette": [
+   "nvidia:moonshotai/kimi-k3.1-pro",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "nvidia:moonshotai/kimi-k3.1-pro": 3
+  },
+  "besetzt": {},
+  "unbrauchbar": {},
+  "sekunden": 162.9
+ }
+}

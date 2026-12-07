@@ -1,0 +1,21 @@
+{
+ "anbieter": "Edeka smart",
+ "start": "https://bestellung.edeka-smart.de/collections/all",
+ "datum": "2026-12-07",
+ "teil": "0/1",
+ "modell": "nvidia:moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 0,
+ "geraete": [],
+ "luecke": "nur ein Bündel aus Gerät und Jahrespaket, kein Gerätepreis",
+ "ki": {
+  "kette": [
+   "nvidia:moonshotai/kimi-k3.1-pro",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {},
+  "besetzt": {},
+  "unbrauchbar": {},
+  "sekunden": 0
+ }
+}

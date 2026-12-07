@@ -1,0 +1,370 @@
+{
+ "anbieter": "ALDI TALK",
+ "start": "https://www.alditalk.de/smartphones",
+ "datum": "2026-12-07",
+ "teil": "1/2",
+ "modell": "nvidia:moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 12,
+ "geraete": [
+  {
+   "url": "https://www.alditalk.de/p/fairphone-fairphone-gen-6-256-gb-forest-green-model-fp6-30042279A1",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "FAIRPHONE Gen. 6, 256 GB, Forest Green (Model: FP6)",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 594.0,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "ALDI TALK Smartphone Fairphone FAIRPHONE Gen. 6, 256 GB, Forest Green (Model: FP6) 594,00 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "e1b793cb7a.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.alditalk.de/p/motorola-motorola-moto-g37-128-gb-pantone-impenetrable-xt2625-4--moto-buds-glacier-blue-130043771A1",
+   "soll": 3,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "MOTOROLA moto g37",
+      "speicher_gb": 128,
+      "tarif": "Tarif S 25GB",
+      "laufzeit_monate": null,
+      "heute_eur": 169.0,
+      "anschluss_eur": 9.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": null,
+      "kasten": "169,00 €\nTarif S 25GB\n9,99 € / 4 Wochen1\nzzgl. Starter-Set einmalig 9,99 €1"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "85fb6543b3.png",
+     "gewaehlt": [
+      "Ratenkauf"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "MOTOROLA moto g37",
+      "speicher_gb": 128,
+      "tarif": "Tarif S 25GB",
+      "laufzeit_monate": null,
+      "heute_eur": 169.0,
+      "anschluss_eur": 9.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": null,
+      "kasten": "169,00 €\nTarif S 25GB\n9,99 € / 4 Wochen1\nzzgl. Starter-Set einmalig 9,99 €1"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "2e484ff652.png",
+     "gewaehlt": [
+      "Lastschrift"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "MOTOROLA moto g37",
+      "speicher_gb": 128,
+      "tarif": "Tarif S 25GB",
+      "laufzeit_monate": null,
+      "heute_eur": 169.0,
+      "anschluss_eur": 9.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": null,
+      "kasten": "169,00 €\nTarif S 25GB\n9,99 € / 4 Wochen1\nzzgl. Starter-Set einmalig 9,99 €1"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "fcdc78fe78.png",
+     "gewaehlt": [
+      "Rechnung"
+     ]
+    }
+   ],
+   "achsen": {
+    "zahlweise": [
+     "Ratenkauf",
+     "Lastschrift",
+     "Rechnung"
+    ]
+   }
+  },
+  {
+   "url": "https://www.alditalk.de/p/motorola-motorola-moto-g87-5g-256-gb-pantone-overture-xt2621-6-30043371A1",
+   "soll": 3,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif S",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "695e5f57c0.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif S"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": "TARIF M",
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": 9.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 14.99,
+      "monat_gesamt_eur": null,
+      "kasten": "14,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "6869082cfe.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif M"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": "L",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": 0,
+      "kasten": "19,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "74d1114d6c.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif L"
+     ]
+    }
+   ],
+   "achsen": {
+    "tarif": [
+     "Produktdetails zum Tarif S",
+     "Produktdetails zum Tarif M",
+     "Produktdetails zum Tarif L"
+    ]
+   }
+  },
+  {
+   "url": "https://www.alditalk.de/p/oneplus-oneplus-12-europe-512-gb-silky-black-30041897A1",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "OnePlus ONEPLUS 12 Europe",
+      "speicher_gb": 512,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 694.0,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "ALDI TALK Smartphone OnePlus ONEPLUS 12 Europe 512 GB, Silky Black\n694,00 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "0ade14f162.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.alditalk.de/p/samsung-samsung-galaxy-a18-lte-128-gb-black-sm-a185f-ds--beclad-starter-kit-fur-samsung-galaxy-a18-130043501A1",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "SAMSUNG Galaxy A18 LTE",
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 199.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "ALDI TALK Smartphone Samsung SAMSUNG Galaxy A18 LTE, 128 GB, Black (SM-A185F/DS) + Beclad Starter Kit für Samsung Galaxy A18\n199,00 €\nIN DEN WARENKORB SAMSUNG Galaxy A18 LTE, 128 GB, Black (SM-A185F/DS) + Beclad Starter Kit für Samsung Galaxy A18\n16,91 cm (6,7“) Super AMOLED Display 128 GB interner Speicher\nSofort verfügbar 0,00 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "de0903b805.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.alditalk.de/p/tcl-tcl-k70-5g-128-gb-midnight-black-t523h-30043395A1",
+   "soll": 3,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif S",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "40e307c65f.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif S"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": "TARIF M",
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": 9.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 14.99,
+      "monat_gesamt_eur": null,
+      "kasten": "14,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "4d2006e7a0.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif M"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": "L",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": 0,
+      "kasten": "19,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "4f561444fa.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif L"
+     ]
+    }
+   ],
+   "achsen": {
+    "tarif": [
+     "Produktdetails zum Tarif S",
+     "Produktdetails zum Tarif M",
+     "Produktdetails zum Tarif L"
+    ]
+   }
+  }
+ ],
+ "ki": {
+  "kette": [
+   "nvidia:moonshotai/kimi-k3.1-pro",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "nvidia:moonshotai/kimi-k3.1-pro": 11,
+   "google:gemini-3.5-flash-lite": 2
+  },
+  "besetzt": {
+   "nvidia:moonshotai/kimi-k3.1-pro": 2
+  },
+  "unbrauchbar": {},
+  "sekunden": 813.2
+ }
+}

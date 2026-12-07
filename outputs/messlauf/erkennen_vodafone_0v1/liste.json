@@ -1,0 +1,62 @@
+{
+ "anbieter": "Vodafone",
+ "start": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-smartphones.html",
+ "datum": "2026-12-06",
+ "geraete": [
+  "https://www.vodafone.de/privat/handys/fairphone-6.html",
+  "https://www.vodafone.de/privat/handys/google-pixel-10a.html",
+  "https://www.vodafone.de/privat/handys/google-pixel-11-pro-fold.html",
+  "https://www.vodafone.de/privat/handys/google-pixel-11-pro-xl.html",
+  "https://www.vodafone.de/privat/handys/google-pixel-11-pro.html",
+  "https://www.vodafone.de/privat/handys/google-pixel-11.html",
+  "https://www.vodafone.de/privat/handys/hmd-fusion-x1.html",
+  "https://www.vodafone.de/privat/handys/iphone-16.html",
+  "https://www.vodafone.de/privat/handys/iphone-16e.html",
+  "https://www.vodafone.de/privat/handys/iphone-17-pro-max.html",
+  "https://www.vodafone.de/privat/handys/iphone-17-pro.html",
+  "https://www.vodafone.de/privat/handys/iphone-17.html",
+  "https://www.vodafone.de/privat/handys/iphone-17e.html",
+  "https://www.vodafone.de/privat/handys/iphone-18-pro-max.html",
+  "https://www.vodafone.de/privat/handys/iphone-18-pro.html",
+  "https://www.vodafone.de/privat/handys/iphone-air.html",
+  "https://www.vodafone.de/privat/handys/iphone-duo.html",
+  "https://www.vodafone.de/privat/handys/samsung-galaxy-a17-5g.html",
+  "https://www.vodafone.de/privat/handys/samsung-galaxy-a37-5g.html",
+  "https://www.vodafone.de/privat/handys/samsung-galaxy-a57-5g.html",
+  "https://www.vodafone.de/privat/handys/samsung-galaxy-s25-fe.html",
+  "https://www.vodafone.de/privat/handys/samsung-galaxy-s25.html",
+  "https://www.vodafone.de/privat/handys/samsung-galaxy-s26-fe.html",
+  "https://www.vodafone.de/privat/handys/samsung-galaxy-s26-plus.html",
+  "https://www.vodafone.de/privat/handys/samsung-galaxy-s26-ultra.html",
+  "https://www.vodafone.de/privat/handys/samsung-galaxy-s26.html",
+  "https://www.vodafone.de/privat/handys/samsung-galaxy-z-flip8.html",
+  "https://www.vodafone.de/privat/handys/samsung-galaxy-z-fold7.html",
+  "https://www.vodafone.de/privat/handys/samsung-galaxy-z-fold8-ultra.html",
+  "https://www.vodafone.de/privat/handys/samsung-galaxy-z-fold8.html",
+  "https://www.vodafone.de/privat/handys/xiaomi-17-ultra.html",
+  "https://www.vodafone.de/privat/handys/xiaomi-17.html",
+  "https://www.vodafone.de/privat/handys/xiaomi-17t-pro.html",
+  "https://www.vodafone.de/privat/handys/xiaomi-17t.html",
+  "https://www.vodafone.de/privat/handys/xiaomi-18-pro-max.html",
+  "https://www.vodafone.de/privat/handys/xiaomi-18-pro.html",
+  "https://www.vodafone.de/privat/handys/xiaomi-redmi-17-5g.html",
+  "https://www.vodafone.de/privat/handys/xiaomi-redmi-note-17-5g.html",
+  "https://www.vodafone.de/privat/handys/xiaomi-redmi-note-17-pro-5g.html"
+ ],
+ "ki": {
+  "kette": [
+   "nvidia2:mistralai/mistral-large-4-1t-a52b",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "google:gemini-3.5-flash-lite": 3,
+   "nvidia2:mistralai/mistral-large-4-1t-a52b": 6
+  },
+  "besetzt": {
+   "nvidia2:mistralai/mistral-large-4-1t-a52b": 3
+  },
+  "unbrauchbar": {},
+  "sekunden": 727.8
+ }
+}

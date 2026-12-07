@@ -1,0 +1,175 @@
+{
+ "anbieter": "mobilcom-debitel",
+ "start": "https://www.freenet.de/handys-smartphones/handys-mit-vertrag/",
+ "datum": "2026-12-06",
+ "teil": "1/2",
+ "modell": "nvidia2:mistralai/mistral-large-4-1t-a52b",
+ "geraete_gefunden": 10,
+ "geraete": [
+  {
+   "url": "https://www.freenet.de/p/P-M-4019771",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 8,
+      "tarif": null,
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "03901732ac.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.freenet.de/p/P-M-4234664",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "",
+      "speicher_gb": 256,
+      "tarif": "",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "df5bd1c76a.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.freenet.de/p/P-M-4467263",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 0,
+      "tarif": null,
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "bb696fe6ff.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.freenet.de/p/P-M-4511851",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "886d28a504.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.freenet.de/p/P-M-4770064",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "5cc197300e.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  }
+ ],
+ "ki": {
+  "kette": [
+   "nvidia2:mistralai/mistral-large-4-1t-a52b",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "google:gemini-3.5-flash-lite": 6
+  },
+  "besetzt": {
+   "nvidia2:mistralai/mistral-large-4-1t-a52b": 6
+  },
+  "unbrauchbar": {},
+  "sekunden": 726.2
+ }
+}

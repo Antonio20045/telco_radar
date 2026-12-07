@@ -1,0 +1,55 @@
+{
+ "anbieter": "congstar",
+ "start": "https://www.congstar.de/geraete/",
+ "datum": "2026-12-06",
+ "geraete": [
+  "https://www.congstar.de/geraete/apple/apple-iphone-13-refurbished-basic/",
+  "https://www.congstar.de/geraete/apple/apple-iphone-14-refurbished-premium/",
+  "https://www.congstar.de/geraete/apple/apple-iphone-16/",
+  "https://www.congstar.de/geraete/apple/apple-iphone-17/",
+  "https://www.congstar.de/geraete/apple/apple-iphone-17e/",
+  "https://www.congstar.de/geraete/apple/apple-iphone-18-pro-max/",
+  "https://www.congstar.de/geraete/apple/apple-iphone-18-pro/",
+  "https://www.congstar.de/geraete/fairphone/fairphone-gen-6/",
+  "https://www.congstar.de/geraete/google/google-pixel-11-pro-fold/",
+  "https://www.congstar.de/geraete/google/google-pixel-11-pro-xl/",
+  "https://www.congstar.de/geraete/google/google-pixel-11-pro/",
+  "https://www.congstar.de/geraete/google/google-pixel-11/",
+  "https://www.congstar.de/geraete/motorola/motorola-moto-g37/",
+  "https://www.congstar.de/geraete/nothing/nothing-phone-4a-pro/",
+  "https://www.congstar.de/geraete/samsung/samsung-galaxy-a37/",
+  "https://www.congstar.de/geraete/samsung/samsung-galaxy-a57/",
+  "https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/",
+  "https://www.congstar.de/geraete/samsung/samsung-galaxy-s26-ultra/",
+  "https://www.congstar.de/geraete/samsung/samsung-galaxy-s26/",
+  "https://www.congstar.de/geraete/samsung/samsung-galaxy-xcover-7-ee/",
+  "https://www.congstar.de/geraete/samsung/samsung-galaxy-z-flip8/",
+  "https://www.congstar.de/geraete/samsung/samsung-galaxy-z-fold8-ultra/",
+  "https://www.congstar.de/geraete/samsung/samsung-galaxy-z-fold8/",
+  "https://www.congstar.de/geraete/xiaomi/leica-leitzphone-powered-by-xiaomi/",
+  "https://www.congstar.de/geraete/xiaomi/xiaomi-17-ultra/",
+  "https://www.congstar.de/geraete/xiaomi/xiaomi-17t-pro/",
+  "https://www.congstar.de/geraete/xiaomi/xiaomi-17t/",
+  "https://www.congstar.de/geraete/xiaomi/xiaomi-18-pro-max/",
+  "https://www.congstar.de/geraete/xiaomi/xiaomi-18-pro/",
+  "https://www.congstar.de/geraete/xiaomi/xiaomi-redmi-17-5g/",
+  "https://www.congstar.de/geraete/xiaomi/xiaomi-redmi-note-17-5g/",
+  "https://www.congstar.de/geraete/xiaomi/xiaomi-redmi-note-17-pro-5g/",
+  "https://www.congstar.de/geraete/xiaomi/xiaomi-redmi-note-17-pro-max-5g/"
+ ],
+ "ki": {
+  "kette": [
+   "nvidia2:mistralai/mistral-large-4-1t-a52b",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "google:gemini-3.5-flash-lite": 2
+  },
+  "besetzt": {
+   "nvidia2:mistralai/mistral-large-4-1t-a52b": 2
+  },
+  "unbrauchbar": {},
+  "sekunden": 242.6
+ }
+}

@@ -1,0 +1,7 @@
+=== WinSIM: https://www.winsim.de/handys (Kette ['nvidia:moonshotai/kimi-k3.1-pro', 'google:gemini-3.5-flash-lite', 'google:gemma-4-31b-it'])
+Schritt 1: https://www.winsim.de/handys: 75 Links, 12 Geräteseiten
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (59s budget left)
+  weitere Produkte: 30 neue Links, 30 Geräteseiten
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+Erkennung WinSIM: 42 Geräte

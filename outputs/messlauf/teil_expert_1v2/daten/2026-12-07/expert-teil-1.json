@@ -1,0 +1,206 @@
+{
+ "anbieter": "expert",
+ "start": "https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones",
+ "datum": "2026-12-07",
+ "teil": "1/2",
+ "modell": "nvidia2:mistralai/mistral-large-4-1t-a52b",
+ "geraete_gefunden": 12,
+ "geraete": [
+  {
+   "url": "https://www.expert.de/shop/unsere-produkte/telekom-navigation/apple-iphones/iphone-17e",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": null
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "7f0f190a0c.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.expert.de/shop/unsere-produkte/telekom-navigation/apple-iphones/iphone-18-pro-max",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": null
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "051084d535.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.expert.de/shop/unsere-produkte/telekom-navigation/samsung-galaxys/samsung-galaxy-z-flip8",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": null
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "e5aecfbddf.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.expert.de/shop/unsere-produkte/telekom-navigation/samsung-galaxys/samsung-galaxy-z-fold8-ultra",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": null
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "7cca65e403.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.expert.de/shop/unsere-produkte/telekom-navigation/xiaomi-handys/xiaomi-17-ultra",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": null
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "eacfaa6c60.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.expert.de/shop/unsere-produkte/telekom-navigation/xiaomi-handys/xiaomi-18-pro-max",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": null
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "6a8d844d8c.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  }
+ ],
+ "ki": {
+  "kette": [
+   "nvidia2:mistralai/mistral-large-4-1t-a52b",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "google:gemini-3.5-flash-lite": 1,
+   "nvidia2:mistralai/mistral-large-4-1t-a52b": 2
+  },
+  "besetzt": {
+   "nvidia2:mistralai/mistral-large-4-1t-a52b": 1
+  },
+  "unbrauchbar": {},
+  "sekunden": 290.9
+ }
+}

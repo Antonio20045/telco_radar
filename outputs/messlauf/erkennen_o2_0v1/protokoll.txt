@@ -1,0 +1,12 @@
+=== o2: https://www.o2online.de/handys/ (Kette ['nvidia:moonshotai/kimi-k3.1-pro', 'google:gemini-3.5-flash-lite', 'google:gemma-4-31b-it'])
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+Schritt 1: https://www.o2online.de/handys/: 178 Links, 25 Geräteseiten
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (90s budget left)
+  weiter zur Übersicht: https://www.o2online.de/geraete/
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (74s budget left)
+Schritt 1: https://www.o2online.de/geraete/: 142 Links, 15 Geräteseiten
+  weiter zur Übersicht: https://www.o2online.de/e-shop/
+Schritt 1: https://www.o2online.de/e-shop/: 178 Links, 25 Geräteseiten
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+Erkennung o2: 25 Geräte

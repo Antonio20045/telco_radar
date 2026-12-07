@@ -1,0 +1,608 @@
+{
+ "anbieter": "Coolblue",
+ "start": "https://www.coolblue.de/handys",
+ "datum": "2026-12-07",
+ "teil": "1/2",
+ "modell": "nvidia2:mistralai/mistral-large-4-1t-a52b",
+ "geraete_gefunden": 22,
+ "geraete": [
+  {
+   "url": "https://www.coolblue.de/produkt/945079/refurbished-iphone-15-pro-256gb-titan-schwarz-sehr-gut.html",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "6208829151.png",
+     "gewaehlt": [
+      "128 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Refurbished iPhone 15 Pro",
+      "speicher_gb": 256,
+      "tarif": 0,
+      "laufzeit_monate": 0,
+      "heute_eur": 749,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "heute_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "d6e44d5b4a.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "128 GB",
+     "256 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/960968/samsung-galaxy-a56-128gb-schwarz-5g.html",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Samsung Galaxy A56",
+      "speicher_gb": 128,
+      "tarif": 0,
+      "laufzeit_monate": 0,
+      "heute_eur": 363.99,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": "€ 479,- € 363,99"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "32dbd38483.png",
+     "gewaehlt": [
+      "Samsung Galaxy A56 128GB Schwarz 5G Main Image"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "64ad1dc7e5.png",
+     "gewaehlt": [
+      "Samsung Galaxy A56 256GB Schwarz 5G"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "Samsung Galaxy A56 128GB Schwarz 5G Main Image",
+     "Samsung Galaxy A56 256GB Schwarz 5G"
+    ]
+   }
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/968961/apple-iphone-17-256gb-schwarz.html",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Apple iPhone 17 256GB Schwarz",
+      "speicher_gb": 256,
+      "tarif": 0,
+      "laufzeit_monate": 0,
+      "heute_eur": 1009,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "heute_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "5d0dfd8889.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "672ee9d22a.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/975453/samsung-galaxy-s26-256gb-schwarz-5g.html",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Samsung Galaxy S26 256GB Schwarz 5G",
+      "speicher_gb": 256,
+      "tarif": "",
+      "laufzeit_monate": 0,
+      "heute_eur": 689.0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": "UVP€ 1.099,-\nUVP€ 1.099,- € 689,-"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "0e8d22f6c4.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "178ea442aa.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/978896/refurbished-iphone-16-128gb-schwarz-sehr-gut.html",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Refurbished iPhone 16",
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": 0,
+      "heute_eur": 599,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": "€ 599,-"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "5267c53f7d.png",
+     "gewaehlt": [
+      "128 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "f81cf84ba9.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "128 GB",
+     "256 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/983669/fairphone-6-256gb-schwarz-5g.html",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Fairphone 6+ 256GB Schwarz 5G",
+      "speicher_gb": 256,
+      "tarif": "",
+      "laufzeit_monate": 0,
+      "heute_eur": 649,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "heute_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "50a3c8b106.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/986122/apple-iphone-18-pro-256gb-schwarz.html",
+   "soll": 4,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "32d34de9f2.png",
+     "gewaehlt": [
+      "1 TB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "6724e3dbc6.png",
+     "gewaehlt": [
+      "2 TB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 18 Pro",
+      "speicher_gb": 256,
+      "tarif": "",
+      "laufzeit_monate": 0,
+      "heute_eur": 1421.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": 0.0,
+      "raten": 0,
+      "schlussrate_eur": 0.0,
+      "tarif_eur": 0.0,
+      "monat_gesamt_eur": 0.0,
+      "kasten": "€ 1.421,-"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "0d89fdf609.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "e732cd9fc9.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "1 TB",
+     "2 TB",
+     "256 GB",
+     "512 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/986132/apple-iphone-18-pro-256gb-hellblau.html",
+   "soll": 4,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "deadac860d.png",
+     "gewaehlt": [
+      "1 TB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "55f4e8cf17.png",
+     "gewaehlt": [
+      "2 TB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 18 Pro 256GB Hellblau",
+      "speicher_gb": 256,
+      "tarif": 0,
+      "laufzeit_monate": 0,
+      "heute_eur": 1449.0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "heute_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "f501d2d40a.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "4e4ad58009.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "1 TB",
+     "2 TB",
+     "256 GB",
+     "512 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/986134/apple-iphone-18-pro-512gb-schwarz.html",
+   "soll": 4,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "4f4e3502ab.png",
+     "gewaehlt": [
+      "1 TB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "b772a6e1ff.png",
+     "gewaehlt": [
+      "2 TB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "276844acf3.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 18 Pro",
+      "speicher_gb": 512,
+      "tarif": null,
+      "laufzeit_monate": 0,
+      "heute_eur": 1619.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": 0.0,
+      "raten": 0,
+      "schlussrate_eur": 0.0,
+      "tarif_eur": 0.0,
+      "monat_gesamt_eur": 0.0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "heute_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "bdd8c94221.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "1 TB",
+     "2 TB",
+     "256 GB",
+     "512 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/986147/apple-iphone-18-pro-max-256gb-hellblau.html",
+   "soll": 4,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "78caa76b76.png",
+     "gewaehlt": [
+      "1 TB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "d944c4ae5d.png",
+     "gewaehlt": [
+      "2 TB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 18 Pro Max 256GB Hellblau",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": 0,
+      "heute_eur": 1589.8,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": "Gesamtbetrag € 1.589,80"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "7273b53a34.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "3e7d907b09.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "1 TB",
+     "2 TB",
+     "256 GB",
+     "512 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://www.coolblue.de/produkt/986152/apple-iphone-18-pro-max-512gb-bordeauxrot.html",
+   "soll": 4,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "6633d9821b.png",
+     "gewaehlt": [
+      "1 TB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "927e803aa7.png",
+     "gewaehlt": [
+      "2 TB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "d0f94675f3.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "1 TB",
+     "2 TB",
+     "256 GB",
+     "512 GB"
+    ]
+   }
+  }
+ ],
+ "abbruch": "Zeitbudget des Jobs aufgebraucht",
+ "ki": {
+  "kette": [
+   "nvidia2:mistralai/mistral-large-4-1t-a52b",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "google:gemini-3.5-flash-lite": 21
+  },
+  "besetzt": {
+   "nvidia2:mistralai/mistral-large-4-1t-a52b": 22
+  },
+  "unbrauchbar": {},
+  "sekunden": 2538.5
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "anbieter": "Norma Connect",
+ "start": "https://bestellung.norma-connect.de/collections/all",
+ "datum": "2026-12-07",
+ "teil": "0/1",
+ "modell": "nvidia2:mistralai/mistral-large-4-1t-a52b",
+ "geraete_gefunden": 1,
+ "geraete": [
+  {
+   "url": "https://bestellung.norma-connect.de/products/norma-connect-smart-6-5g",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "Smart 6 Halbjahrestarif",
+      "laufzeit_monate": 0,
+      "heute_eur": 9.95,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "heute_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "0a4f38adbf.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  }
+ ],
+ "ki": {
+  "kette": [
+   "nvidia2:mistralai/mistral-large-4-1t-a52b",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "google:gemini-3.5-flash-lite": 2
+  },
+  "besetzt": {
+   "nvidia2:mistralai/mistral-large-4-1t-a52b": 2
+  },
+  "unbrauchbar": {},
+  "sekunden": 242.0
+ }
+}

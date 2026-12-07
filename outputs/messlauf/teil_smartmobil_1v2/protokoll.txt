@@ -1,0 +1,100 @@
+=== smartmobil: https://www.smartmobil.de/handys (Kette ['nvidia2:mistralai/mistral-large-4-1t-a52b', 'google:gemini-3.5-flash-lite', 'google:gemma-4-31b-it'])
+Gerät: https://www.smartmobil.de/handys/apple/iphone-17
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  „Tarif wählen“ öffnet Stufe 1
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  Wahl: speicher 2, zahlweise 3, tarif 4
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  0: geklickt=True belegt=False {'geraet': 'iPhone 17', 'speicher_gb': 0, 'tarif': 'Allnet Flat 10 GB', 'laufzeit_monate': 0, 'heute_eur': 59.98, 'anschluss_eur': 29.99, 'rate_eur': 29.0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 3.99, 'monat_gesamt_eur': 32.99, 'kasten': 'Einmaliger Gesamtpreis 59,98 €\niPhone 17 29,99 €\nBereitstellungspreis 29,99 €'}
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  1: geklickt=True belegt=False {'geraet': 'iPhone 17', 'speicher_gb': 0, 'tarif': 'Allnet Flat 25 GB', 'laufzeit_monate': 0, 'heute_eur': 29.99, 'anschluss_eur': 29.99, 'rate_eur': 29.0, 'raten': 0, 'schlussrate_eur': 0.0, 'tarif_eur': 6.99, 'monat_gesamt_eur': 35.99, 'kasten': 'iPhone 17 29,00 € mtl.\n29,00 € mtl. Allnet Flat 25 GB\nAllnet Flat 25 GB 8,99 € 6,99 € mtl.\nEinmaliger Gesamtpreis 59,98 €\niPhone 17 29,99 €\nBereitstellungspreis 29,99 €'}
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  2: geklickt=True belegt=True {'geraet': 'iPhone 17', 'speicher_gb': 0, 'tarif': 'Allnet Flat 50 GB', 'laufzeit_monate': 0, 'heute_eur': 29.99, 'anschluss_eur': 29.99, 'rate_eur': 29.0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 9.99, 'monat_gesamt_eur': 38.99, 'kasten': '38,99 € mtl.\niPhone 17 29,00 € mtl.\n29,00 € mtl. Allnet Flat 50 GB\nAllnet Flat 50 GB 11,99 € 9,99 € mtl.\nEinmaliger Gesamtpreis 59,98 €\niPhone 17 29,99 €\nBereitstellungspreis 29,99 €'}
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  3: geklickt=True belegt=False {'geraet': 'iPhone 17', 'speicher_gb': 0, 'tarif': 'Allnet Flat 70 GB', 'laufzeit_monate': 0, 'heute_eur': 59.98, 'anschluss_eur': 29.99, 'rate_eur': 29.0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 15.99, 'monat_gesamt_eur': 44.99, 'kasten': 'iPhone 17 29,00 € mtl.\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 59,98 €\niPhone 17 29,99 €\nBereitstellungspreis 29,99 €'}
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  4: geklickt=True belegt=True {'geraet': 'iPhone 17', 'speicher_gb': 0, 'tarif': 'Allnet Flat 10 GB', 'laufzeit_monate': 0, 'heute_eur': 29.99, 'anschluss_eur': 29.99, 'rate_eur': 43.5, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 3.99, 'monat_gesamt_eur': 47.49, 'kasten': '47,49 € mtl.\niPhone 17 43,50 € mtl.\n43,50 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 59,98 €\niPhone 17 29,99 €\nBereitstellungspreis 29,99 €'}
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  5: geklickt=True belegt=True {'geraet': 'iPhone 17', 'speicher_gb': 0, 'tarif': 'Allnet Flat 25 GB', 'laufzeit_monate': 0, 'heute_eur': 29.99, 'anschluss_eur': 29.99, 'rate_eur': 43.5, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 6.99, 'monat_gesamt_eur': 50.49, 'kasten': '50,49 € mtl.\niPhone 17 43,50 € mtl.\n43,50 € mtl. Allnet Flat 25 GB\nAllnet Flat 25 GB 8,99 € 6,99 € mtl.\nEinmaliger Gesamtpreis 59,98 €\niPhone 17 29,99 €\nBereitstellungspreis 29,99 €'}
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  6: geklickt=True belegt=True {'geraet': 'iPhone 17', 'speicher_gb': 0, 'tarif': 'Allnet Flat 50 GB', 'laufzeit_monate': 0, 'heute_eur': 29.99, 'anschluss_eur': 29.99, 'rate_eur': 43.5, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 9.99, 'monat_gesamt_eur': 53.49, 'kasten': '53,49 € mtl.\niPhone 17 43,50 € mtl.\n43,50 € mtl. Allnet Flat 50 GB\nAllnet Flat 50 GB 11,99 € 9,99 € mtl.\nEinmaliger Gesamtpreis 59,98 €\niPhone 17 29,99 €\nBereitstellungspreis 29,99 €'}
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  7: geklickt=True belegt=True {'geraet': 'iPhone 17', 'speicher_gb': 0, 'tarif': 'Allnet Flat 70 GB', 'laufzeit_monate': 0, 'heute_eur': 59.98, 'anschluss_eur': 29.99, 'rate_eur': 43.5, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 15.99, 'monat_gesamt_eur': 59.49, 'kasten': 'iPhone 17 43,50 € mtl.\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 59,98 €\niPhone 17 29,99 €\nBereitstellungspreis 29,99 €\n59,49 € mtl.'}
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  8: geklickt=True belegt=True {'geraet': 'iPhone 17', 'speicher_gb': 0, 'tarif': 'Allnet Flat 10 GB', 'laufzeit_monate': 0, 'heute_eur': 1073.99, 'anschluss_eur': 29.99, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 3.99, 'monat_gesamt_eur': 0, 'kasten': 'Monatlicher Gesamtpreis Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 1.103,98 €\niPhone 17 1.073,99 €\nBereitstellungspreis 29,99 €'}
+  9: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 1.103,98 € iPhone 17 1.073,99 € Bereitstellungspreis 29,99 €'}
+  10: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 1.103,98 € iPhone 17 1.073,99 € Bereitstellungspreis 29,99 €'}
+  11: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 1.103,98 € iPhone 17 1.073,99 € Bereitstellungspreis 29,99 €'}
+  12: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 17 36,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 49,98 € iPhone 17 19,99 € Bereitstellungspreis 29,99 €'}
+  13: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 17 36,00 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 49,98 € iPhone 17 19,99 € Bereitstellungspreis 29,99 €'}
+  14: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 17 36,00 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 49,98 € iPhone 17 19,99 € Bereitstellungspreis 29,99 €'}
+  15: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 17 36,00 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 49,98 € iPhone 17 19,99 € Bereitstellungspreis 29,99 €'}
+  16: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 17 54,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 49,98 € iPhone 17 19,99 € Bereitstellungspreis 29,99 €'}
+  17: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 17 54,00 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 49,98 € iPhone 17 19,99 € Bereitstellungspreis 29,99 €'}
+  18: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 17 54,00 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 49,98 € iPhone 17 19,99 € Bereitstellungspreis 29,99 €'}
+  19: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis iPhone 17 54,00 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 49,98 € iPhone 17 19,99 € Bereitstellungspreis 29,99 €'}
+  20: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 1.345,98 € iPhone 17 1.315,99 € Bereitstellungspreis 29,99 €'}
+  21: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 1.345,98 € iPhone 17 1.315,99 € Bereitstellungspreis 29,99 €'}
+  22: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 1.345,98 € iPhone 17 1.315,99 € Bereitstellungspreis 29,99 €'}
+  23: geklickt=True belegt=False {'kasten': 'Monatlicher Gesamtpreis Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 1.345,98 € iPhone 17 1.315,99 € Bereitstellungspreis 29,99 €'}
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  Kasten vom Code gelesen: 15, davon belegt 15
+Gerät: https://www.smartmobil.de/handys/apple/iphone-17-pro-max
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  „Tarif wählen“ öffnet Stufe 1
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  Wahl: speicher 4, zahlweise 3, tarif 4
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  0: geklickt=True belegt=True {'geraet': 'iPhone 17 Pro Max', 'speicher_gb': 0, 'tarif': 'Allnet Flat 10 GB', 'laufzeit_monate': 0, 'heute_eur': 99.98, 'anschluss_eur': 29.99, 'rate_eur': 35.0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 3.99, 'monat_gesamt_eur': 38.99, 'kasten': '38,99 € mtl.\niPhone 17 Pro Max 35,00 € mtl.\n35,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\niPhone 17 Pro Max 69,99 €\nBereitstellungspreis 29,99 €'}
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  1: geklickt=True belegt=True {'geraet': 'iPhone 17 Pro Max', 'speicher_gb': 0, 'tarif': 'Allnet Flat 25 GB', 'laufzeit_monate': 0, 'heute_eur': 99.98, 'anschluss_eur': 29.99, 'rate_eur': 35.0, 'raten': 0, 'schlussrate_eur': 0.0, 'tarif_eur': 6.99, 'monat_gesamt_eur': 41.99, 'kasten': '41,99 € mtl.\niPhone 17 Pro Max 35,00 € mtl.\n35,00 € mtl. Allnet Flat 25 GB\nAllnet Flat 25 GB 8,99 € 6,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\niPhone 17 Pro Max 69,99 €\nBereitstellungspreis 29,99 €'}
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  2: geklickt=True belegt=True {'geraet': 'iPhone 17 Pro Max', 'speicher_gb': 0, 'tarif': 'Allnet Flat 50 GB', 'laufzeit_monate': 0, 'heute_eur': 69.99, 'anschluss_eur': 29.99, 'rate_eur': 35.0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 9.99, 'monat_gesamt_eur': 0, 'kasten': 'iPhone 17 Pro Max 35,00 € mtl.\n35,00 € mtl. Allnet Flat 50 GB\nAllnet Flat 50 GB 11,99 € 9,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\niPhone 17 Pro Max 69,99 €\nBereitstellungspreis 29,99 €'}
+  3: geklickt=True belegt=False {'kasten': 'Einmaliger Gesamtpreis 99,98 € iPhone 17 Pro Max 69,99 € Bereitstellungspreis 29,99 €'}
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  4: geklickt=True belegt=True {'geraet': 'iPhone 17 Pro Max', 'speicher_gb': 0, 'tarif': 'Allnet Flat 10 GB', 'laufzeit_monate': 0, 'heute_eur': 0, 'anschluss_eur': 29.99, 'rate_eur': 52.5, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 3.99, 'monat_gesamt_eur': 56.49, 'kasten': '56,49 € mtl.\niPhone 17 Pro Max 52,50 € mtl.\n52,50 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\niPhone 17 Pro Max 69,99 €\nBereitstellungspreis 29,99 €'}
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  5: geklickt=True belegt=True {'geraet': 'iPhone 17 Pro Max', 'speicher_gb': 0, 'tarif': 'Allnet Flat 25 GB', 'laufzeit_monate': 0, 'heute_eur': 69.99, 'anschluss_eur': 29.99, 'rate_eur': 52.5, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 6.99, 'monat_gesamt_eur': 59.49, 'kasten': '59,49 € mtl.\niPhone 17 Pro Max 52,50 € mtl.\n52,50 € mtl. Allnet Flat 25 GB\nAllnet Flat 25 GB 8,99 € 6,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\niPhone 17 Pro Max 69,99 €\nBereitstellungspreis 29,99 €'}
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  6: geklickt=True belegt=True {'geraet': 'iPhone 17 Pro Max', 'speicher_gb': 0, 'tarif': 'Allnet Flat 50 GB', 'laufzeit_monate': 0, 'heute_eur': 99.98, 'anschluss_eur': 29.99, 'rate_eur': 52.5, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 9.99, 'monat_gesamt_eur': 62.49, 'kasten': '62,49 € mtl.\niPhone 17 Pro Max 52,50 € mtl.\n52,50 € mtl. Allnet Flat 50 GB\nAllnet Flat 50 GB 11,99 € 9,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\niPhone 17 Pro Max 69,99 €\nBereitstellungspreis 29,99 €'}
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  7: geklickt=True belegt=True {'geraet': 'iPhone 17 Pro Max', 'speicher_gb': 0, 'tarif': 'Allnet Flat 70 GB', 'laufzeit_monate': 0, 'heute_eur': 69.99, 'anschluss_eur': 29.99, 'rate_eur': 52.5, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 15.99, 'monat_gesamt_eur': 68.49, 'kasten': '68,49 € mtl.\niPhone 17 Pro Max 52,50 € mtl.\n52,50 € mtl. Allnet Flat 70 GB\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\niPhone 17 Pro Max 69,99 €\nBereitstellungspreis 29,99 €'}
+  8: geklickt=True belegt=False {'kasten': 'Einmaliger Gesamtpreis 1.359,98 € iPhone 17 Pro Max 1.329,99 € Bereitstellungspreis 29,99 €'}
+Model nvidia2:mistralai/mistral-large-4-1t-a52b did not answer (LLM call failed after 1 attempts / 90s budget: The read operation timed out)
+  KI nvidia2:mistralai/mistral-large-4-1t-a52b antwortet nicht: LLM call failed after 1 attempts / 90s budget: The read operation timed out
+  Ende: Zeitbudget des Jobs aufgebraucht; Stand gesichert
+
+# Gerätepreise, eine Methode
+
+Modell nvidia2:mistralai/mistral-large-4-1t-a52b; 22 KI-Aufrufe, Eingabe ca. 11828 Token, größter 964, längster 123 s; Dauer 50.0 min
+
+| Gerät | Achsen | Soll | geklickt | belegt |
+|---|---|---|---|---|
+| https://www.smartmobil.de/handys/apple/iphone-17 | {'speicher': ['256 GB', '512 GB'], 'zahlweise': ['36 Monate', '24 Monate', 'Sofort'], 'tarif': ['10 GB', '25 GB', '50 GB', '70 GB']} | 24 | 24/24 | 21 |
+| https://www.smartmobil.de/handys/apple/iphone-17-pro-max | {'speicher': ['256 GB', '512 GB', '1 TB', '2 TB'], 'zahlweise': ['36 Monate', '24 Monate', 'Sofort'], 'tarif': ['10 GB', '25 GB', '50 GB', '70 GB']} | 48 | 9/9 | 7 |
+
+Quote: 28 von 72 Kombinationen mit belegtem Preis
+

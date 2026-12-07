@@ -1,0 +1,2431 @@
+{
+ "anbieter": "Blau",
+ "start": "https://www.blau.de/e-shop/neue-handys",
+ "datum": "2026-12-06",
+ "teil": "0/2",
+ "modell": "nvidia:moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 43,
+ "geraete": [
+  {
+   "url": "https://www.blau.de/e-shop/apple/apple-iphone-16-details",
+   "soll": 12,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Apple iPhone 16",
+      "speicher_gb": 128,
+      "tarif": "Allnet S 20 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 33.99,
+      "kasten": "20 GB monatlich ab33,99 €für Gerät & Tarif 36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich33,99 € Gerät (36 Raten) + Tarif monatlich: 33,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.099,00 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "dd8dbe7460.png",
+     "gewaehlt": [
+      "20 GB monatlich ab33,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich34,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 16",
+      "speicher_gb": 128,
+      "tarif": "Blau Allnet S 20 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 48.99,
+      "kasten": "24 Monate Gerät einmalig: 7,00 €\nGerät einmalig: 7,00 € Gerät & Tarif monatlich48,99 €\nGerät (24 Raten) + Tarif monatlich: 48,99 €\nRatenzahlung: 24 Monate Gesamtpreis Gerät: 1.099,00 €\nmonatlich gesamt: 48,99 €\nGerät Anzahlung: 7,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 13,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "93a1bbec71.png",
+     "gewaehlt": [
+      "20 GB monatlich ab33,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich49,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 16",
+      "speicher_gb": 128,
+      "tarif": "Allnet S",
+      "laufzeit_monate": null,
+      "heute_eur": 1099,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 3.49,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmalzahlung Gerät Gerät einmalig: 1.099,00 € Tarif monatlich3,49 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "7c9fb92040.png",
+     "gewaehlt": [
+      "20 GB monatlich ab33,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 1.099,00 € Tarif monatlich4,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 4.49,
+      "monat_gesamt_eur": 34.99,
+      "kasten": "Einmalzahlung Gerät Gerät einmalig: 1.099,00 € Tarif monatlich4,49 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "a1ef077a1d.png",
+     "gewaehlt": [
+      "40 GB monatlich ab34,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich34,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 16",
+      "speicher_gb": 128,
+      "tarif": "Blau Allnet M",
+      "laufzeit_monate": 24,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 49.99,
+      "kasten": "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich49,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "aecd233f08.png",
+     "gewaehlt": [
+      "40 GB monatlich ab34,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich49,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 16",
+      "speicher_gb": 128,
+      "tarif": "Allnet M",
+      "laufzeit_monate": 24,
+      "heute_eur": 1099.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 4.49,
+      "monat_gesamt_eur": 4.49,
+      "kasten": "Einmalzahlung Gerät Gerät einmalig: 1.099,00 €\nGerät einmalig: 1.099,00 € Tarif monatlich4,49 €\nTarif monatlich (Mindestlaufzeit 24 Monate): 4,49 €\nmonatlich gesamt: 4,49 €\nGerät Einmalzahlung: 1.099,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 1.105,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "2900e49f79.png",
+     "gewaehlt": [
+      "40 GB monatlich ab34,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 1.099,00 € Tarif monatlich4,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 5.49,
+      "monat_gesamt_eur": 34.99,
+      "kasten": "Einmalzahlung Gerät Gerät einmalig: 1.099,00 € Tarif monatlich5,49 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "d3a4378406.png",
+     "gewaehlt": [
+      "60 GB monatlich ab35,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich34,99 €"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "64be9f268c.png",
+     "gewaehlt": [
+      "60 GB monatlich ab35,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich49,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 16",
+      "speicher_gb": 128,
+      "tarif": "Allnet L 60 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 1099.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 5.49,
+      "monat_gesamt_eur": null,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 5,49 € monatlich gesamt: 5,49 € Gerät Einmalzahlung: 1.099,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 1.105,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "24971eb0b6.png",
+     "gewaehlt": [
+      "60 GB monatlich ab35,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 1.099,00 € Tarif monatlich4,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 9.49,
+      "monat_gesamt_eur": 34.99,
+      "kasten": "Einmalzahlung Gerät Gerät einmalig: 1.099,00 € Tarif monatlich9,49 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "6235ee394e.png",
+     "gewaehlt": [
+      "80 GB monatlich ab39,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich34,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 16",
+      "speicher_gb": 128,
+      "tarif": "Allnet XL",
+      "laufzeit_monate": 24,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 54.99,
+      "kasten": "24 Monate Gerät einmalig: 7,00 € Gerät einmalig: 7,00 € Gerät & Tarif monatlich54,99 € Einmalzahlung Gerät Gerät einmalig: 1.099,00 € Gerät einmalig: 1.099,00 € Tarif monatlich9,49 € Gerät (24 Raten) + Tarif monatlich: 54,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 1.099,00 € monatlich gesamt: 54,99 € Gerät Anzahlung: 7,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 13,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "4ff0a2487d.png",
+     "gewaehlt": [
+      "80 GB monatlich ab39,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich49,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 16",
+      "speicher_gb": 128,
+      "tarif": "Allnet XL",
+      "laufzeit_monate": 24,
+      "heute_eur": 1099.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 9.49,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmalzahlung Gerät Gerät einmalig: 1.099,00 € Tarif monatlich9,49 € Tarif monatlich (Mindestlaufzeit 24 Monate): 9,49 € monatlich gesamt: 9,49 € Gerät Einmalzahlung: 1.099,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 1.105,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "83dc999719.png",
+     "gewaehlt": [
+      "80 GB monatlich ab39,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 1.099,00 € Tarif monatlich4,49 €"
+     ]
+    }
+   ],
+   "achsen": {
+    "tarif": [
+     "20 GB monatlich ab33,99 €für Gerät & Tarif",
+     "40 GB monatlich ab34,99 €für Gerät & Tarif",
+     "60 GB monatlich ab35,99 €für Gerät & Tarif",
+     "80 GB monatlich ab39,99 €für Gerät & Tarif"
+    ],
+    "zahlweise": [
+     "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich34,99 €",
+     "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich49,99 €",
+     "Einmalzahlung Gerät Gerät einmalig: 1.099,00 € Tarif monatlich4,49 €"
+    ]
+   }
+  },
+  {
+   "url": "https://www.blau.de/e-shop/apple/apple-iphone-17-details",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Apple iPhone 17",
+      "speicher_gb": 256,
+      "tarif": "Allnet M",
+      "laufzeit_monate": 36,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 38.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 38,99 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.213,00 €\nmonatlich gesamt: 38,99 €\nGerät Anzahlung: 7,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 13,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "38cad7c644.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.blau.de/e-shop/apple/apple-iphone-18-pro-details",
+   "soll": 12,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Apple iPhone 18 Pro",
+      "speicher_gb": 256,
+      "tarif": "Blau Allnet S 20 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 51.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 51,99 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.567,00 €\nmonatlich gesamt: 51,99 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "d7267e7d28.png",
+     "gewaehlt": [
+      "20 GB monatlich ab51,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich52,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 73.99,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 73,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 1.567,00 € monatlich gesamt: 73,99 € Gerät Anzahlung: 7,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 13,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "3bf401035d.png",
+     "gewaehlt": [
+      "20 GB monatlich ab51,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich75,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 1567.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 8.99,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 8,99 € monatlich gesamt: 8,99 € Gerät Einmalzahlung: 1.567,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 1.573,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "1bfa8a4be7.png",
+     "gewaehlt": [
+      "20 GB monatlich ab51,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 1.567,00 € Tarif monatlich10,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 52.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 52,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.567,00 € monatlich gesamt: 52,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "c262bb387f.png",
+     "gewaehlt": [
+      "40 GB monatlich ab52,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich52,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 75.99,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 75,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 1.567,00 € monatlich gesamt: 75,99 € Gerät Anzahlung: 7,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 13,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "39de864483.png",
+     "gewaehlt": [
+      "40 GB monatlich ab52,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich75,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 1567.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 10.99,
+      "monat_gesamt_eur": 10.99,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 10,99 € monatlich gesamt: 10,99 € Gerät Einmalzahlung: 1.567,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 1.573,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "af9f5b1082.png",
+     "gewaehlt": [
+      "40 GB monatlich ab52,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 1.567,00 € Tarif monatlich10,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 54.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 54,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.567,00 € monatlich gesamt: 54,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "67231ce2e9.png",
+     "gewaehlt": [
+      "60 GB monatlich ab54,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich52,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 77.99,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 77,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 1.567,00 € monatlich gesamt: 77,99 € Gerät Anzahlung: 7,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 13,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "29781d9503.png",
+     "gewaehlt": [
+      "60 GB monatlich ab54,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich75,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 1567.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 12.99,
+      "monat_gesamt_eur": 12.99,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 12,99 € monatlich gesamt: 12,99 € Gerät Einmalzahlung: 1.567,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 1.573,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "a119104901.png",
+     "gewaehlt": [
+      "60 GB monatlich ab54,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 1.567,00 € Tarif monatlich10,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 58.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 58,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.567,00 € monatlich gesamt: 58,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "efc035c92f.png",
+     "gewaehlt": [
+      "80 GB monatlich ab58,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich52,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 81.99,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 81,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 1.567,00 € monatlich gesamt: 81,99 € Gerät Anzahlung: 7,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 13,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "2cc2785c2d.png",
+     "gewaehlt": [
+      "80 GB monatlich ab58,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich75,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 80,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 1567.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 16.99,
+      "monat_gesamt_eur": 16.99,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 16,99 € monatlich gesamt: 16,99 € Gerät Einmalzahlung: 1.567,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 1.573,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "92823ae403.png",
+     "gewaehlt": [
+      "80 GB monatlich ab58,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 1.567,00 € Tarif monatlich10,99 €"
+     ]
+    }
+   ],
+   "achsen": {
+    "tarif": [
+     "20 GB monatlich ab51,99 €für Gerät & Tarif",
+     "40 GB monatlich ab52,99 €für Gerät & Tarif",
+     "60 GB monatlich ab54,99 €für Gerät & Tarif",
+     "80 GB monatlich ab58,99 €für Gerät & Tarif"
+    ],
+    "zahlweise": [
+     "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich52,99 €",
+     "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich75,99 €",
+     "Einmalzahlung Gerät Gerät einmalig: 1.567,00 € Tarif monatlich10,99 €"
+    ]
+   }
+  },
+  {
+   "url": "https://www.blau.de/e-shop/google/google-pixel-10-128gb-obsidian-details",
+   "soll": 12,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Google Pixel 10",
+      "speicher_gb": 128,
+      "tarif": "Allnet S 20 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 26.49,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 26,49 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 703,00 € monatlich gesamt: 26,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ff9757600e.png",
+     "gewaehlt": [
+      "20 GB monatlich ab26,49 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich27,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 34.49,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 34,49 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 703,00 € monatlich gesamt: 34,49 € Gerät Anzahlung: 7,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 13,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "e2a868ccf1.png",
+     "gewaehlt": [
+      "20 GB monatlich ab26,49 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich35,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": 36,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 26.49,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 26,49 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 703,00 € monatlich gesamt: 26,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "37a94b02c0.png",
+     "gewaehlt": [
+      "20 GB monatlich ab26,49 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 703,00 € Tarif monatlich6,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": 36,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 27.49,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 27,49 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 703,00 € monatlich gesamt: 27,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "990900df69.png",
+     "gewaehlt": [
+      "40 GB monatlich ab27,49 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich27,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 35.49,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 35,49 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 703,00 € monatlich gesamt: 35,49 € Gerät Anzahlung: 7,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 13,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "8a26355cb5.png",
+     "gewaehlt": [
+      "40 GB monatlich ab27,49 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich35,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 703.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.49,
+      "monat_gesamt_eur": 6.49,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 6,49 € monatlich gesamt: 6,49 € Gerät Einmalzahlung: 703,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 709,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "4dc1b5b332.png",
+     "gewaehlt": [
+      "40 GB monatlich ab27,49 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 703,00 € Tarif monatlich6,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": 36,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 29.49,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 29,49 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 703,00 € monatlich gesamt: 29,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "a12ef0ccd4.png",
+     "gewaehlt": [
+      "60 GB monatlich ab29,49 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich27,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 37.49,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 37,49 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 703,00 € monatlich gesamt: 37,49 € Gerät Anzahlung: 7,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 13,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "1af5d94f18.png",
+     "gewaehlt": [
+      "60 GB monatlich ab29,49 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich35,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 703.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.49,
+      "monat_gesamt_eur": 8.49,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 8,49 € monatlich gesamt: 8,49 € Gerät Einmalzahlung: 703,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 709,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "83f55236f9.png",
+     "gewaehlt": [
+      "60 GB monatlich ab29,49 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 703,00 € Tarif monatlich6,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": 36,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 33.49,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 33,49 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 703,00 € monatlich gesamt: 33,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "30f6da62f4.png",
+     "gewaehlt": [
+      "80 GB monatlich ab33,49 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich27,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 41.49,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 41,49 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 703,00 € monatlich gesamt: 41,49 € Gerät Anzahlung: 7,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 13,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "244725c9c5.png",
+     "gewaehlt": [
+      "80 GB monatlich ab33,49 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich35,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 703.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 12.49,
+      "monat_gesamt_eur": null,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 12,49 € monatlich gesamt: 12,49 € Gerät Einmalzahlung: 703,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 709,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "b4c73d26f6.png",
+     "gewaehlt": [
+      "80 GB monatlich ab33,49 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 703,00 € Tarif monatlich6,49 €"
+     ]
+    }
+   ],
+   "achsen": {
+    "tarif": [
+     "20 GB monatlich ab26,49 €für Gerät & Tarif",
+     "40 GB monatlich ab27,49 €für Gerät & Tarif",
+     "60 GB monatlich ab29,49 €für Gerät & Tarif",
+     "80 GB monatlich ab33,49 €für Gerät & Tarif"
+    ],
+    "zahlweise": [
+     "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich27,49 €",
+     "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich35,49 €",
+     "Einmalzahlung Gerät Gerät einmalig: 703,00 € Tarif monatlich6,49 €"
+    ]
+   }
+  },
+  {
+   "url": "https://www.blau.de/e-shop/google/google-pixel-10-pro-128gb-obsidian-details",
+   "soll": 24,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Google Pixel 10 Pro",
+      "speicher_gb": 128,
+      "tarif": "Allnet S 20 GB mit 5G und bis zu 50 MBit/s",
+      "laufzeit_monate": 36,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 33.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 33,99 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 973,00 €\nmonatlich gesamt: 33,99 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "a6e2ce1597.png",
+     "gewaehlt": [
+      "128 GB",
+      "20 GB monatlich ab33,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich34,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 33.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 33,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 973,00 € monatlich gesamt: 33,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "414527ff6a.png",
+     "gewaehlt": [
+      "128 GB",
+      "20 GB monatlich ab33,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich48,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 973,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 7.49,
+      "monat_gesamt_eur": 7.49,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 7,49 € monatlich gesamt: 7,49 € Gerät Einmalzahlung: 973,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 979,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "91854d3c15.png",
+     "gewaehlt": [
+      "128 GB",
+      "20 GB monatlich ab33,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 973,00 € Tarif monatlich8,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 34.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 34,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 973,00 € monatlich gesamt: 34,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "b6d41ac8ad.png",
+     "gewaehlt": [
+      "128 GB",
+      "40 GB monatlich ab34,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich34,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Google Pixel 10 Pro",
+      "speicher_gb": 128,
+      "tarif": "Blau Allnet M",
+      "laufzeit_monate": 24,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 48.99,
+      "kasten": "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich48,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "357cf5d0d3.png",
+     "gewaehlt": [
+      "128 GB",
+      "40 GB monatlich ab34,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich48,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Google Pixel 10 Pro",
+      "speicher_gb": 128,
+      "tarif": "Allnet M 40 GB mit 5G und bis zu 50 MBit/s",
+      "laufzeit_monate": null,
+      "heute_eur": 973.0,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.49,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmalzahlung Gerät Gerät einmalig: 973,00 € Tarif monatlich8,49 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ed18c4ed50.png",
+     "gewaehlt": [
+      "128 GB",
+      "40 GB monatlich ab34,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 973,00 € Tarif monatlich8,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 36.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 36,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 973,00 € monatlich gesamt: 36,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "adaf8298d3.png",
+     "gewaehlt": [
+      "128 GB",
+      "60 GB monatlich ab36,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich34,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 50.99,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 50,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 973,00 € monatlich gesamt: 50,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "5c8b7a3102.png",
+     "gewaehlt": [
+      "128 GB",
+      "60 GB monatlich ab36,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich48,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 973,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 10.49,
+      "monat_gesamt_eur": 10.49,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 10,49 € monatlich gesamt: 10,49 € Gerät Einmalzahlung: 973,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 979,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "7fbd4f0c10.png",
+     "gewaehlt": [
+      "128 GB",
+      "60 GB monatlich ab36,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 973,00 € Tarif monatlich8,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 40.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 40,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 973,00 € monatlich gesamt: 40,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "4b895a214c.png",
+     "gewaehlt": [
+      "128 GB",
+      "80 GB monatlich ab40,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich34,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 54.99,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 54,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 973,00 € monatlich gesamt: 54,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "343ce25e34.png",
+     "gewaehlt": [
+      "128 GB",
+      "80 GB monatlich ab40,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich48,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 973,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 14.49,
+      "monat_gesamt_eur": 14.49,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 14,49 € monatlich gesamt: 14,49 € Gerät Einmalzahlung: 973,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 979,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "beaa6ff3a9.png",
+     "gewaehlt": [
+      "128 GB",
+      "80 GB monatlich ab40,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 973,00 € Tarif monatlich8,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 36.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 36,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.081,00 € monatlich gesamt: 36,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "3d42851a9e.png",
+     "gewaehlt": [
+      "256 GB",
+      "20 GB monatlich ab33,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich34,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Google Pixel 10 Pro",
+      "speicher_gb": 256,
+      "tarif": "Allnet M 40 GB mit 5G und bis zu 50 MBit/s",
+      "laufzeit_monate": 24,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 51.49,
+      "kasten": "24 Monate Gerät einmalig: 1,00 €\nGerät einmalig: 1,00 € Gerät & Tarif monatlich51,49 €\nEinmalzahlung Gerät Gerät einmalig: 1.081,00 €\nGerät einmalig: 1.081,00 € Tarif monatlich6,49 €\nGerät (36 Raten) + Tarif monatlich: 36,99 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.081,00 €\nmonatlich gesamt: 36,99 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "ad2abfa925.png",
+     "gewaehlt": [
+      "256 GB",
+      "20 GB monatlich ab33,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich48,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": "20 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 1081.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 5.49,
+      "monat_gesamt_eur": null,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 5,49 € monatlich gesamt: 5,49 € Gerät Einmalzahlung: 1.081,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 1.087,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "fd80a9c2b5.png",
+     "gewaehlt": [
+      "256 GB",
+      "20 GB monatlich ab33,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 973,00 € Tarif monatlich8,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Google Pixel 10 Pro",
+      "speicher_gb": 256,
+      "tarif": "Allnet M 40 GB mit 5G und bis zu 50 MBit/s",
+      "laufzeit_monate": 36,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.49,
+      "monat_gesamt_eur": 36.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 36,99 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 1.081,00 €\nmonatlich gesamt: 36,99 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "5ea8ccb8db.png",
+     "gewaehlt": [
+      "256 GB",
+      "40 GB monatlich ab34,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich34,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Google Pixel 10 Pro",
+      "speicher_gb": 256,
+      "tarif": "Allnet M 40 GB mit 5G und bis zu 50 MBit/s",
+      "laufzeit_monate": 24,
+      "heute_eur": 1.0,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 51.49,
+      "kasten": "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich51,49 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "acdd2e497c.png",
+     "gewaehlt": [
+      "256 GB",
+      "40 GB monatlich ab34,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich48,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": "40 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 1081.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.49,
+      "monat_gesamt_eur": null,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 6,49 € monatlich gesamt: 6,49 € Gerät Einmalzahlung: 1.081,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 1.087,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "7aee91c35e.png",
+     "gewaehlt": [
+      "256 GB",
+      "40 GB monatlich ab34,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 973,00 € Tarif monatlich8,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": "60 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 40.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 40,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.081,00 € monatlich gesamt: 40,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "5a76ce96e5.png",
+     "gewaehlt": [
+      "256 GB",
+      "60 GB monatlich ab36,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich34,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": "60 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 55.49,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 55,49 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 1.081,00 € monatlich gesamt: 55,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "e83b96c001.png",
+     "gewaehlt": [
+      "256 GB",
+      "60 GB monatlich ab36,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich48,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": "60 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 1081.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 10.49,
+      "monat_gesamt_eur": null,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 10,49 € monatlich gesamt: 10,49 € Gerät Einmalzahlung: 1.081,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 1.087,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "6491f3be55.png",
+     "gewaehlt": [
+      "256 GB",
+      "60 GB monatlich ab36,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 973,00 € Tarif monatlich8,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": "80 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 44.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 44,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.081,00 € monatlich gesamt: 44,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "66738975a8.png",
+     "gewaehlt": [
+      "256 GB",
+      "80 GB monatlich ab40,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich34,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": "80 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 59.49,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 59,49 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 1.081,00 € monatlich gesamt: 59,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "46d1ac2ed3.png",
+     "gewaehlt": [
+      "256 GB",
+      "80 GB monatlich ab40,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich48,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": "80 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 1081.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 14.49,
+      "monat_gesamt_eur": null,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 14,49 € monatlich gesamt: 14,49 € Gerät Einmalzahlung: 1.081,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 1.087,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "1e445ca968.png",
+     "gewaehlt": [
+      "256 GB",
+      "80 GB monatlich ab40,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 973,00 € Tarif monatlich8,49 €"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "128 GB",
+     "256 GB"
+    ],
+    "tarif": [
+     "20 GB monatlich ab33,99 €für Gerät & Tarif",
+     "40 GB monatlich ab34,99 €für Gerät & Tarif",
+     "60 GB monatlich ab36,99 €für Gerät & Tarif",
+     "80 GB monatlich ab40,99 €für Gerät & Tarif"
+    ],
+    "zahlweise": [
+     "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich34,99 €",
+     "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich48,99 €",
+     "Einmalzahlung Gerät Gerät einmalig: 973,00 € Tarif monatlich8,49 €"
+    ]
+   }
+  },
+  {
+   "url": "https://www.blau.de/e-shop/google/google-pixel-10a-details",
+   "soll": 24,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Google Pixel 10a",
+      "speicher_gb": 128,
+      "tarif": "Allnet S 20 GB mit 5G und bis zu 50 MBit/s",
+      "laufzeit_monate": 36,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 22.49,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 22,49 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 541,00 €\nmonatlich gesamt: 22,49 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "5f7a57c724.png",
+     "gewaehlt": [
+      "128 GB",
+      "20 GB monatlich ab22,49 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich23,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": "20 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 22.49,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 22,49 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 541,00 € monatlich gesamt: 22,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "da98baf0b9.png",
+     "gewaehlt": [
+      "128 GB",
+      "20 GB monatlich ab22,49 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich30,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": "20 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 541,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 6,99 € monatlich gesamt: 6,99 € Gerät Einmalzahlung: 541,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 547,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "2b88be001c.png",
+     "gewaehlt": [
+      "128 GB",
+      "20 GB monatlich ab22,49 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 541,00 € Tarif monatlich7,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": "40 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 23.49,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 23,49 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 541,00 € monatlich gesamt: 23,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "6c718b7688.png",
+     "gewaehlt": [
+      "128 GB",
+      "40 GB monatlich ab23,49 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich23,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": "40 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 30.49,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 30,49 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 541,00 € monatlich gesamt: 30,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "32bd8a0adf.png",
+     "gewaehlt": [
+      "128 GB",
+      "40 GB monatlich ab23,49 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich30,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Google Pixel 10a",
+      "speicher_gb": 128,
+      "tarif": "Allnet M 40 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 541.0,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 7.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmalzahlung Gerät Gerät einmalig: 541,00 € Tarif monatlich7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "0bf4876688.png",
+     "gewaehlt": [
+      "128 GB",
+      "40 GB monatlich ab23,49 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 541,00 € Tarif monatlich7,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": "60 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 25.49,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 25,49 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 541,00 € monatlich gesamt: 25,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "c0567f2f0b.png",
+     "gewaehlt": [
+      "128 GB",
+      "60 GB monatlich ab25,49 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich23,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": "60 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 32.49,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 32,49 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 541,00 € monatlich gesamt: 32,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "a9135d5b15.png",
+     "gewaehlt": [
+      "128 GB",
+      "60 GB monatlich ab25,49 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich30,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": "60 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 541,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 9,99 € monatlich gesamt: 9,99 € Gerät Einmalzahlung: 541,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 547,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "2c751d0634.png",
+     "gewaehlt": [
+      "128 GB",
+      "60 GB monatlich ab25,49 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 541,00 € Tarif monatlich7,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": "80 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 29.49,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 29,49 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 541,00 € monatlich gesamt: 29,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "145293651f.png",
+     "gewaehlt": [
+      "128 GB",
+      "80 GB monatlich ab29,49 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich23,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": "80 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 36.49,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 36,49 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 541,00 € monatlich gesamt: 36,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "0186e8da6b.png",
+     "gewaehlt": [
+      "128 GB",
+      "80 GB monatlich ab29,49 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich30,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 128,
+      "tarif": "80 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 541,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 13.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 13,99 € monatlich gesamt: 13,99 € Gerät Einmalzahlung: 541,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 547,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "fc2e769546.png",
+     "gewaehlt": [
+      "128 GB",
+      "80 GB monatlich ab29,49 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 541,00 € Tarif monatlich7,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 25.49,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 25,49 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 649,00 € monatlich gesamt: 25,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "9eabf1480a.png",
+     "gewaehlt": [
+      "256 GB",
+      "20 GB monatlich ab22,49 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich23,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 33.99,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 33,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 649,00 € monatlich gesamt: 33,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "0b27272600.png",
+     "gewaehlt": [
+      "256 GB",
+      "20 GB monatlich ab22,49 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich30,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 649.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 6.99,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 6,99 € monatlich gesamt: 6,99 € Gerät Einmalzahlung: 649,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 655,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "442543ea9c.png",
+     "gewaehlt": [
+      "256 GB",
+      "20 GB monatlich ab22,49 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 541,00 € Tarif monatlich7,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 26.49,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 26,49 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 649,00 € monatlich gesamt: 26,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "3e5c4dff14.png",
+     "gewaehlt": [
+      "256 GB",
+      "40 GB monatlich ab23,49 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich23,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 34.99,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 34,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 649,00 € monatlich gesamt: 34,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "71f6fdc783.png",
+     "gewaehlt": [
+      "256 GB",
+      "40 GB monatlich ab23,49 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich30,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 649.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 7.99,
+      "monat_gesamt_eur": 7.99,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 7,99 € monatlich gesamt: 7,99 € Gerät Einmalzahlung: 649,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 655,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "2f03c722d7.png",
+     "gewaehlt": [
+      "256 GB",
+      "40 GB monatlich ab23,49 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 541,00 € Tarif monatlich7,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 28.49,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 28,49 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 649,00 € monatlich gesamt: 28,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "1f5c5e9d99.png",
+     "gewaehlt": [
+      "256 GB",
+      "60 GB monatlich ab25,49 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich23,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 36.99,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 36,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 649,00 € monatlich gesamt: 36,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "0d0db8c336.png",
+     "gewaehlt": [
+      "256 GB",
+      "60 GB monatlich ab25,49 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich30,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 649.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": 9.99,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 9,99 € monatlich gesamt: 9,99 € Gerät Einmalzahlung: 649,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 655,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "040b6adfad.png",
+     "gewaehlt": [
+      "256 GB",
+      "60 GB monatlich ab25,49 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 541,00 € Tarif monatlich7,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 32.49,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 32,49 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 649,00 € monatlich gesamt: 32,49 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "bd3088d592.png",
+     "gewaehlt": [
+      "256 GB",
+      "80 GB monatlich ab29,49 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich23,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 40.99,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 40,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 649,00 € monatlich gesamt: 40,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "b9231bd9be.png",
+     "gewaehlt": [
+      "256 GB",
+      "80 GB monatlich ab29,49 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich30,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 649.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 13.99,
+      "monat_gesamt_eur": 13.99,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 13,99 € monatlich gesamt: 13,99 € Gerät Einmalzahlung: 649,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 655,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "1d1f70045c.png",
+     "gewaehlt": [
+      "256 GB",
+      "80 GB monatlich ab29,49 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 541,00 € Tarif monatlich7,99 €"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "128 GB",
+     "256 GB"
+    ],
+    "tarif": [
+     "20 GB monatlich ab22,49 €für Gerät & Tarif",
+     "40 GB monatlich ab23,49 €für Gerät & Tarif",
+     "60 GB monatlich ab25,49 €für Gerät & Tarif",
+     "80 GB monatlich ab29,49 €für Gerät & Tarif"
+    ],
+    "zahlweise": [
+     "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich23,49 €",
+     "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich30,49 €",
+     "Einmalzahlung Gerät Gerät einmalig: 541,00 € Tarif monatlich7,99 €"
+    ]
+   }
+  },
+  {
+   "url": "https://www.blau.de/e-shop/google/google-pixel-11-pro-256gb-canyon-details",
+   "soll": 12,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Google Pixel 11 Pro",
+      "speicher_gb": 256,
+      "tarif": "Blau Allnet S 20 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 41.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 41,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.189,00 € monatlich gesamt: 41,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "dcab5af86b.png",
+     "gewaehlt": [
+      "20 GB monatlich ab41,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich42,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 41,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.189,00 € monatlich gesamt: 41,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "2841c5615a.png",
+     "gewaehlt": [
+      "20 GB monatlich ab41,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich59,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Google Pixel 11 Pro",
+      "speicher_gb": 256,
+      "tarif": "Allnet S 20 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1189.0,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 9.49,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmalzahlung Gerät Gerät einmalig: 1.189,00 € Gerät einmalig: 1.189,00 € Tarif monatlich9,49 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "3c338a65dd.png",
+     "gewaehlt": [
+      "20 GB monatlich ab41,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 1.189,00 € Tarif monatlich10,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 42,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.189,00 € monatlich gesamt: 42,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "57a1a40830.png",
+     "gewaehlt": [
+      "40 GB monatlich ab42,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich42,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 59,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 1.189,00 € monatlich gesamt: 59,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "b522157f5f.png",
+     "gewaehlt": [
+      "40 GB monatlich ab42,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich59,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 10,49 € monatlich gesamt: 10,49 € Gerät Einmalzahlung: 1.189,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 1.195,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "a37bb8952c.png",
+     "gewaehlt": [
+      "40 GB monatlich ab42,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 1.189,00 € Tarif monatlich10,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 43,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.189,00 € monatlich gesamt: 43,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "788c808787.png",
+     "gewaehlt": [
+      "60 GB monatlich ab43,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich42,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Google Pixel 11 Pro",
+      "speicher_gb": 256,
+      "tarif": "Allnet L 60 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 59.99,
+      "kasten": "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich59,99 € Gerät (24 Raten) + Tarif monatlich: 59,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 1.189,00 € monatlich gesamt: 59,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "fa837303af.png",
+     "gewaehlt": [
+      "60 GB monatlich ab43,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich59,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Google Pixel 11 Pro",
+      "speicher_gb": 256,
+      "tarif": "Blau Allnet L 60 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 1189.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": 0.0,
+      "raten": 0,
+      "schlussrate_eur": 0.0,
+      "tarif_eur": 10.49,
+      "monat_gesamt_eur": 0,
+      "kasten": "Einmalzahlung Gerät Gerät einmalig: 1.189,00 € Tarif monatlich10,49 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "3b4d7cfd08.png",
+     "gewaehlt": [
+      "60 GB monatlich ab43,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 1.189,00 € Tarif monatlich10,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 47,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 1.189,00 € monatlich gesamt: 47,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "b0c79aa9dc.png",
+     "gewaehlt": [
+      "80 GB monatlich ab47,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich42,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Google Pixel 11 Pro",
+      "speicher_gb": 256,
+      "tarif": "Allnet XL 80 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 63.99,
+      "kasten": "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich63,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "70f62ed1b1.png",
+     "gewaehlt": [
+      "80 GB monatlich ab47,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich59,99 €"
+     ]
+    }
+   ],
+   "achsen": {
+    "tarif": [
+     "20 GB monatlich ab41,99 €für Gerät & Tarif",
+     "40 GB monatlich ab42,99 €für Gerät & Tarif",
+     "60 GB monatlich ab43,99 €für Gerät & Tarif",
+     "80 GB monatlich ab47,99 €für Gerät & Tarif"
+    ],
+    "zahlweise": [
+     "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich42,99 €",
+     "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich59,99 €",
+     "Einmalzahlung Gerät Gerät einmalig: 1.189,00 € Tarif monatlich10,49 €"
+    ]
+   },
+   "abbruch": "Zeit um"
+  }
+ ],
+ "abbruch": "Zeitbudget des Jobs aufgebraucht",
+ "ki": {
+  "kette": [
+   "nvidia:moonshotai/kimi-k3.1-pro",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "nvidia:moonshotai/kimi-k3.1-pro": 39,
+   "google:gemini-3.5-flash-lite": 3
+  },
+  "besetzt": {
+   "nvidia:moonshotai/kimi-k3.1-pro": 3
+  },
+  "unbrauchbar": {},
+  "sekunden": 1897.3
+ }
+}

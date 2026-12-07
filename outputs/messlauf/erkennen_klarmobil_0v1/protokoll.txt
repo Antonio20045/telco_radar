@@ -1,0 +1,13 @@
+=== klarmobil: https://www.klarmobil.de/handys-mit-vertrag/ (Kette ['nvidia:moonshotai/kimi-k3.1-pro', 'google:gemini-3.5-flash-lite', 'google:gemma-4-31b-it'])
+LLM call failed (attempt 1, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (59s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (41s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (23s budget left)
+Model nvidia:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 5 attempts / 90s budget: retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15005,)
+  KI nvidia:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 5 attempts / 90s budget: retryable status 503: {"message":"router policy class \"default\" queue m
+Schritt 1: https://www.klarmobil.de/handys-mit-vertrag/: 53 Links, 6 Geräteseiten
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (59s budget left)
+  weitere Produkte: 4 neue Links, 4 Geräteseiten
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (75s budget left)
+Erkennung klarmobil: 10 Geräte

@@ -1,0 +1,30 @@
+{
+ "anbieter": "mobilcom-debitel",
+ "start": "https://www.freenet.de/handys-smartphones/handys-mit-vertrag/",
+ "datum": "2026-12-06",
+ "geraete": [
+  "https://www.freenet.de/p/P-M-4019765",
+  "https://www.freenet.de/p/P-M-4019771",
+  "https://www.freenet.de/p/P-M-4172355",
+  "https://www.freenet.de/p/P-M-4234664",
+  "https://www.freenet.de/p/P-M-4234679",
+  "https://www.freenet.de/p/P-M-4467263",
+  "https://www.freenet.de/p/P-M-4511848",
+  "https://www.freenet.de/p/P-M-4511851",
+  "https://www.freenet.de/p/P-M-4655675",
+  "https://www.freenet.de/p/P-M-4770064"
+ ],
+ "ki": {
+  "kette": [
+   "nvidia:moonshotai/kimi-k3.1-pro",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "nvidia:moonshotai/kimi-k3.1-pro": 5
+  },
+  "besetzt": {},
+  "unbrauchbar": {},
+  "sekunden": 117.3
+ }
+}

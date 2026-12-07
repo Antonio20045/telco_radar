@@ -1,0 +1,67 @@
+{
+ "anbieter": "Telekom",
+ "start": "https://www.telekom.de/shop/geraete/smartphones",
+ "datum": "2026-12-06",
+ "geraete": [
+  "https://www.telekom.de/shop/geraet/apple/apple-iphone-16-plus/weiss-128-gb",
+  "https://www.telekom.de/shop/geraet/apple/apple-iphone-16/ultramarin-128-gb",
+  "https://www.telekom.de/shop/geraet/apple/apple-iphone-17",
+  "https://www.telekom.de/shop/geraet/apple/apple-iphone-17-pro-max/silber-256-gb",
+  "https://www.telekom.de/shop/geraet/apple/apple-iphone-17-pro/tiefblau-256-gb",
+  "https://www.telekom.de/shop/geraet/apple/apple-iphone-17/lavendel-256-gb",
+  "https://www.telekom.de/shop/geraet/apple/apple-iphone-17e/schwarz-256-gb",
+  "https://www.telekom.de/shop/geraet/apple/apple-iphone-18-pro",
+  "https://www.telekom.de/shop/geraet/apple/apple-iphone-18-pro-max",
+  "https://www.telekom.de/shop/geraet/apple/apple-iphone-air/himmelblau-256-gb",
+  "https://www.telekom.de/shop/geraet/apple/apple-iphone-duo/nachthimmel-256-gb",
+  "https://www.telekom.de/shop/geraet/fairphone/fairphone-6/horizon-black-256-gb",
+  "https://www.telekom.de/shop/geraet/fairphone/fairphone-gen-6plus/forest-gruen-256-gb",
+  "https://www.telekom.de/shop/geraet/google/google-pixel-10a/lavender-128-gb",
+  "https://www.telekom.de/shop/geraet/google/google-pixel-11-pro-fold/obsidian-256-gb",
+  "https://www.telekom.de/shop/geraet/google/google-pixel-11-pro-xl/obsidian-256-gb",
+  "https://www.telekom.de/shop/geraet/google/google-pixel-11-pro/olive-256-gb",
+  "https://www.telekom.de/shop/geraet/google/google-pixel-11/frost-256-gb",
+  "https://www.telekom.de/shop/geraet/motorola/motorola-edge-70-fusion/pantone-silhouette-256-gb",
+  "https://www.telekom.de/shop/geraet/motorola/motorola-signature/pantone-martini-olive-512-gb",
+  "https://www.telekom.de/shop/geraet/nothing/nothing-phone-4a-pro/silber-256-gb",
+  "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a27-5g/black-128-gb",
+  "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a37-5g/awesome-lavender-128-gb",
+  "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a57-5g/awesome-navy-128-gb",
+  "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/jetblack-128-gb",
+  "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25/silver-shadow-128-gb",
+  "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s26-fe/pistachio-256-gb",
+  "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s26-ultra/sky-blue-256-gb",
+  "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s26/white-256-gb",
+  "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s26plus/white-256-gb",
+  "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-xcover7-pro-enterprise-edition/black-128-gb",
+  "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-flip8/pink-256-gb",
+  "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-fold7/silver-shadow-256-gb",
+  "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-fold8-ultra/violet-shadow-256-gb",
+  "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-fold8/cream-256-gb",
+  "https://www.telekom.de/shop/geraet/xiaomi/leica-leitzphone-powered-by-xiaomi/black-1-tb",
+  "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-17-ultra/starlit-green-512-gb",
+  "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-17t-pro/black-512-gb",
+  "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-17t/violet-256-gb",
+  "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-18-pro-max/velvet-red-256-gb",
+  "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-18-pro/black-256-gb",
+  "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-5g/black-128-gb",
+  "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-pro-5g/black-256-gb",
+  "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-pro-max-5g/black-256-gb"
+ ],
+ "ki": {
+  "kette": [
+   "nvidia:moonshotai/kimi-k3.1-pro",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "nvidia:moonshotai/kimi-k3.1-pro": 4,
+   "google:gemini-3.5-flash-lite": 1
+  },
+  "besetzt": {
+   "nvidia:moonshotai/kimi-k3.1-pro": 1
+  },
+  "unbrauchbar": {},
+  "sekunden": 156.0
+ }
+}

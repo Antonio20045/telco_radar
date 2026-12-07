@@ -1,0 +1,687 @@
+{
+ "anbieter": "Blau",
+ "start": "https://www.blau.de/e-shop/neue-handys",
+ "datum": "2026-12-06",
+ "teil": "1/2",
+ "modell": "nvidia2:mistralai/mistral-large-4-1t-a52b",
+ "geraete_gefunden": 43,
+ "geraete": [
+  {
+   "url": "https://www.blau.de/e-shop/apple/apple-iphone-16e-details",
+   "soll": 12,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Apple iPhone 16e",
+      "speicher_gb": 128,
+      "tarif": "Blau Allnet S 20 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 13.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": 0,
+      "raten": 36,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 23.99,
+      "kasten": "36 Monate Gerät einmalig: 13,00 € Gerät & Tarif monatlich23,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "84585988b6.png",
+     "gewaehlt": [
+      "20 GB monatlich ab23,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 13,00 € Gerät & Tarif monatlich24,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": 0,
+      "laufzeit_monate": 24,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 36.99,
+      "kasten": "36 Monate Gerät einmalig: 13,00 € Gerät & Tarif monatlich23,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "16a8009708.png",
+     "gewaehlt": [
+      "20 GB monatlich ab23,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich36,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 16e",
+      "speicher_gb": 128,
+      "tarif": "Blau Allnet S",
+      "laufzeit_monate": 0,
+      "heute_eur": 751.0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 4.99,
+      "monat_gesamt_eur": 23.99,
+      "kasten": "Einmalzahlung Gerät Gerät einmalig: 751,00 € Tarif monatlich4,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "5f57b31406.png",
+     "gewaehlt": [
+      "20 GB monatlich ab23,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 751,00 € Tarif monatlich5,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": 0,
+      "laufzeit_monate": 36,
+      "heute_eur": 13.0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 24.99,
+      "kasten": "36 Monate Gerät einmalig: 13,00 € Gerät & Tarif monatlich24,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "54cef06a2c.png",
+     "gewaehlt": [
+      "40 GB monatlich ab24,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 13,00 € Gerät & Tarif monatlich24,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 16e",
+      "speicher_gb": 128,
+      "tarif": "Blau Allnet M 40 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 24,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 36.99,
+      "kasten": "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich36,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "e8e4bddb14.png",
+     "gewaehlt": [
+      "40 GB monatlich ab24,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich36,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 16e",
+      "speicher_gb": 128,
+      "tarif": "Blau Allnet M",
+      "laufzeit_monate": 24,
+      "heute_eur": 751.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": 0.0,
+      "raten": 0,
+      "schlussrate_eur": 0.0,
+      "tarif_eur": 5.99,
+      "monat_gesamt_eur": 0.0,
+      "kasten": "Einmalzahlung Gerät Gerät einmalig: 751,00 € Tarif monatlich5,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "99ee987488.png",
+     "gewaehlt": [
+      "40 GB monatlich ab24,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 751,00 € Tarif monatlich5,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": 0,
+      "laufzeit_monate": 36,
+      "heute_eur": 13.0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 26.99,
+      "kasten": "36 Monate Gerät einmalig: 13,00 € Gerät & Tarif monatlich26,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "b3c831cdc2.png",
+     "gewaehlt": [
+      "60 GB monatlich ab26,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 13,00 € Gerät & Tarif monatlich24,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 16e",
+      "speicher_gb": 128,
+      "tarif": "Blau Allnet L 60 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": 0,
+      "raten": 24,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 38.99,
+      "kasten": "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich38,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "2a9c2abc83.png",
+     "gewaehlt": [
+      "60 GB monatlich ab26,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich36,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 16e",
+      "speicher_gb": 128,
+      "tarif": "Blau Allnet L",
+      "laufzeit_monate": 24,
+      "heute_eur": 751.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": 0.0,
+      "raten": 0,
+      "schlussrate_eur": 0.0,
+      "tarif_eur": 7.99,
+      "monat_gesamt_eur": 7.99,
+      "kasten": "Einmalzahlung Gerät Gerät einmalig: 751,00 € Tarif monatlich7,99 €\nTarif monatlich (Mindestlaufzeit 24 Monate): 7,99 €\nmonatlich gesamt: 7,99 €\nGerät Einmalzahlung: 751,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 757,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "045d7008f6.png",
+     "gewaehlt": [
+      "60 GB monatlich ab26,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 751,00 € Tarif monatlich5,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": 0,
+      "laufzeit_monate": 36,
+      "heute_eur": 13.0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 30.99,
+      "kasten": "36 Monate Gerät einmalig: 13,00 € Gerät & Tarif monatlich30,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "d827d77b42.png",
+     "gewaehlt": [
+      "80 GB monatlich ab30,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 13,00 € Gerät & Tarif monatlich24,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 16e",
+      "speicher_gb": 128,
+      "tarif": "Blau Allnet XL 80 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": 0,
+      "raten": 24,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 42.99,
+      "kasten": "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich42,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "726fcefac9.png",
+     "gewaehlt": [
+      "80 GB monatlich ab30,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich36,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone 16e",
+      "speicher_gb": 128,
+      "tarif": "Blau Allnet XL",
+      "laufzeit_monate": 24,
+      "heute_eur": 751.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 11.99,
+      "kasten": "Gerät einmalig: 751,00 € Tarif monatlich 11,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "4476c8ced9.png",
+     "gewaehlt": [
+      "80 GB monatlich ab30,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 751,00 € Tarif monatlich5,99 €"
+     ]
+    }
+   ],
+   "achsen": {
+    "tarif": [
+     "20 GB monatlich ab23,99 €für Gerät & Tarif",
+     "40 GB monatlich ab24,99 €für Gerät & Tarif",
+     "60 GB monatlich ab26,99 €für Gerät & Tarif",
+     "80 GB monatlich ab30,99 €für Gerät & Tarif"
+    ],
+    "zahlweise": [
+     "36 Monate Gerät einmalig: 13,00 € Gerät & Tarif monatlich24,99 €",
+     "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich36,99 €",
+     "Einmalzahlung Gerät Gerät einmalig: 751,00 € Tarif monatlich5,99 €"
+    ]
+   }
+  },
+  {
+   "url": "https://www.blau.de/e-shop/apple/apple-iphone-17-pro-details",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Apple iPhone 17 Pro",
+      "speicher_gb": 256,
+      "tarif": "Blau Allnet M",
+      "laufzeit_monate": 36,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": 0.0,
+      "raten": 36,
+      "schlussrate_eur": 0.0,
+      "tarif_eur": 0.0,
+      "monat_gesamt_eur": 44.99,
+      "kasten": "40 GB monatlich ab44,99 €für Gerät & Tarif\n36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich44,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "03e20da8c3.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.blau.de/e-shop/apple/apple-iphone-air-details",
+   "soll": 12,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Apple iPhone Air",
+      "speicher_gb": 256,
+      "tarif": "Blau Allnet S 20 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": 0,
+      "raten": 36,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 32.99,
+      "kasten": "36 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich32,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "03da2fe608.png",
+     "gewaehlt": [
+      "20 GB monatlich ab32,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich33,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": 0,
+      "laufzeit_monate": 24,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 47.99,
+      "kasten": "36 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich32,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ddfa3b2171.png",
+     "gewaehlt": [
+      "20 GB monatlich ab32,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich47,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone Air",
+      "speicher_gb": 256,
+      "tarif": "Blau Allnet S 20 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 1033.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 3.99,
+      "monat_gesamt_eur": 3.99,
+      "kasten": "Einmalzahlung Gerät Gerät einmalig: 1.033,00 € Tarif monatlich3,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "31e46e0931.png",
+     "gewaehlt": [
+      "20 GB monatlich ab32,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 1.033,00 € Tarif monatlich4,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": 0,
+      "laufzeit_monate": 36,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 33.99,
+      "kasten": "36 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich33,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "d585f73e21.png",
+     "gewaehlt": [
+      "40 GB monatlich ab33,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich33,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone Air",
+      "speicher_gb": 256,
+      "tarif": "Blau Allnet M",
+      "laufzeit_monate": 24,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": 0,
+      "raten": 24,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 47.99,
+      "kasten": "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich47,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "254abc9929.png",
+     "gewaehlt": [
+      "40 GB monatlich ab33,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich47,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone Air",
+      "speicher_gb": 256,
+      "tarif": "Blau Allnet M",
+      "laufzeit_monate": 24,
+      "heute_eur": 1033.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": 0.0,
+      "raten": 0,
+      "schlussrate_eur": 0.0,
+      "tarif_eur": 4.99,
+      "monat_gesamt_eur": 0.0,
+      "kasten": "Einmalzahlung Gerät Gerät einmalig: 1.033,00 € Tarif monatlich4,99 €\nTarif monatlich (Mindestlaufzeit 24 Monate): 4,99 €\nmonatlich gesamt: 4,99 €\nGerät Einmalzahlung: 1.033,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 1.039,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "595d59e6ff.png",
+     "gewaehlt": [
+      "40 GB monatlich ab33,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 1.033,00 € Tarif monatlich4,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": 0,
+      "laufzeit_monate": 36,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 34.99,
+      "kasten": "36 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich34,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "daac159b0c.png",
+     "gewaehlt": [
+      "60 GB monatlich ab34,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich33,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone Air",
+      "speicher_gb": 256,
+      "tarif": "Blau Allnet L",
+      "laufzeit_monate": 24,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": 0,
+      "raten": 24,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 48.99,
+      "kasten": "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich48,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "4909a4c790.png",
+     "gewaehlt": [
+      "60 GB monatlich ab34,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich47,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone Air",
+      "speicher_gb": 256,
+      "tarif": "Blau Allnet L 60 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 1033.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": 0.0,
+      "raten": 0,
+      "schlussrate_eur": 0.0,
+      "tarif_eur": 5.99,
+      "monat_gesamt_eur": 5.99,
+      "kasten": "Einmalzahlung Gerät Gerät einmalig: 1.033,00 € Tarif monatlich5,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "4c8c0f363e.png",
+     "gewaehlt": [
+      "60 GB monatlich ab34,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 1.033,00 € Tarif monatlich4,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": 0,
+      "laufzeit_monate": 36,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 38.99,
+      "kasten": "36 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich38,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "d1e32921e8.png",
+     "gewaehlt": [
+      "80 GB monatlich ab38,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich33,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone Air",
+      "speicher_gb": 256,
+      "tarif": "Blau Allnet XL 80 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": 0,
+      "raten": 24,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 52.99,
+      "kasten": "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich52,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "11e449f8f9.png",
+     "gewaehlt": [
+      "80 GB monatlich ab38,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich47,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Apple iPhone Air",
+      "speicher_gb": 256,
+      "tarif": "Blau Allnet XL 80 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 1033.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": 0.0,
+      "raten": 0,
+      "schlussrate_eur": 0.0,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": 9.99,
+      "kasten": "Einmalzahlung Gerät Gerät einmalig: 1.033,00 € Tarif monatlich9,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "8b3b81336b.png",
+     "gewaehlt": [
+      "80 GB monatlich ab38,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 1.033,00 € Tarif monatlich4,99 €"
+     ]
+    }
+   ],
+   "achsen": {
+    "tarif": [
+     "20 GB monatlich ab32,99 €für Gerät & Tarif",
+     "40 GB monatlich ab33,99 €für Gerät & Tarif",
+     "60 GB monatlich ab34,99 €für Gerät & Tarif",
+     "80 GB monatlich ab38,99 €für Gerät & Tarif"
+    ],
+    "zahlweise": [
+     "36 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich33,99 €",
+     "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich47,99 €",
+     "Einmalzahlung Gerät Gerät einmalig: 1.033,00 € Tarif monatlich4,99 €"
+    ]
+   }
+  },
+  {
+   "url": "https://www.blau.de/e-shop/google/google-pixel-10-details",
+   "soll": 12,
+   "kombinationen": [],
+   "achsen": {
+    "tarif": [
+     "20 GB monatlich ab26,49 €für Gerät & Tarif",
+     "40 GB monatlich ab27,49 €für Gerät & Tarif",
+     "60 GB monatlich ab29,49 €für Gerät & Tarif",
+     "80 GB monatlich ab33,49 €für Gerät & Tarif"
+    ],
+    "zahlweise": [
+     "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich27,49 €",
+     "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich35,49 €",
+     "Einmalzahlung Gerät Gerät einmalig: 703,00 € Tarif monatlich6,49 €"
+    ]
+   }
+  }
+ ],
+ "abbruch": "Zeitbudget des Jobs aufgebraucht",
+ "ki": {
+  "kette": [
+   "nvidia2:mistralai/mistral-large-4-1t-a52b",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "google:gemini-3.5-flash-lite": 22,
+   "nvidia2:mistralai/mistral-large-4-1t-a52b": 1
+  },
+  "besetzt": {
+   "nvidia2:mistralai/mistral-large-4-1t-a52b": 23
+  },
+  "unbrauchbar": {},
+  "sekunden": 2734.4
+ }
+}

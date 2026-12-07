@@ -1,0 +1,45 @@
+{
+ "anbieter": "o2",
+ "start": "https://www.o2online.de/handys/",
+ "datum": "2026-12-06",
+ "geraete": [
+  "https://www.o2online.de/e-shop/apple/apple-iphone-17-details",
+  "https://www.o2online.de/e-shop/apple/apple-iphone-17-pro-details",
+  "https://www.o2online.de/e-shop/apple/apple-iphone-17-pro-max-details",
+  "https://www.o2online.de/e-shop/apple/apple-iphone-18-pro-details",
+  "https://www.o2online.de/e-shop/apple/apple-iphone-18-pro-max-details",
+  "https://www.o2online.de/e-shop/apple/apple-iphone-air-details",
+  "https://www.o2online.de/e-shop/apple/apple-iphone-duo-details",
+  "https://www.o2online.de/e-shop/google/google-pixel-11-256gb-frost-details",
+  "https://www.o2online.de/e-shop/google/google-pixel-11-pro-256gb-canyon-details",
+  "https://www.o2online.de/e-shop/google/google-pixel-11-pro-fold-256gb-olive-details",
+  "https://www.o2online.de/e-shop/google/google-pixel-11-pro-xl-details",
+  "https://www.o2online.de/e-shop/nothing/nothing-phone-3-256gb-schwarz-mit-nothing-headphone-1-details",
+  "https://www.o2online.de/e-shop/nothing/nothing-phone-4a-pro-256gb-schwarz-details",
+  "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a27-5g-128gb-schwarz-details",
+  "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a57-128gb-awesome-navy-details",
+  "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-ultra-256gb-titanium-gray-details",
+  "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-details",
+  "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-fe-128gb-pistachio-details",
+  "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-plus-details",
+  "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-ultra-details",
+  "https://www.o2online.de/e-shop/samsung/samsung-galaxy-z-flip8-256gb-pink-details",
+  "https://www.o2online.de/e-shop/samsung/samsung-galaxy-z-fold8-256gb-lavender-details",
+  "https://www.o2online.de/e-shop/samsung/samsung-galaxy-z-fold8-ultra-256gb-violet-shadow-details",
+  "https://www.o2online.de/e-shop/xiaomi/xiaomi-17t-pro-512gb-violett-details",
+  "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-17-pro-max-256gb-black-5g-mit-rayban-meta-wayfarer-gen2-details"
+ ],
+ "ki": {
+  "kette": [
+   "nvidia:moonshotai/kimi-k3.1-pro",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "nvidia:moonshotai/kimi-k3.1-pro": 5
+  },
+  "besetzt": {},
+  "unbrauchbar": {},
+  "sekunden": 173.3
+ }
+}

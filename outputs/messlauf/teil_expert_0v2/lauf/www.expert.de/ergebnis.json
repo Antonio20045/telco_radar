@@ -1,0 +1,206 @@
+{
+ "anbieter": "expert",
+ "start": "https://www.expert.de/shop/unsere-produkte/telekom-navigation/handys-smartphones/smartphones",
+ "datum": "2026-12-07",
+ "teil": "0/2",
+ "modell": "nvidia:moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 12,
+ "geraete": [
+  {
+   "url": "https://www.expert.de/shop/unsere-produkte/telekom-navigation/apple-iphones/iphone-17-pro-max",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "59be03a6a1.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.expert.de/shop/unsere-produkte/telekom-navigation/apple-iphones/iphone-18-pro",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "dc37243aff.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.expert.de/shop/unsere-produkte/telekom-navigation/samsung-galaxys/samsung-galaxy-s26",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": 0,
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "e3f0154163.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.expert.de/shop/unsere-produkte/telekom-navigation/samsung-galaxys/samsung-galaxy-z-fold8",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": 0,
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "947e47896d.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.expert.de/shop/unsere-produkte/telekom-navigation/xiaomi-handys/xiaomi-17",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": 0,
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "10bbb9f414.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://www.expert.de/shop/unsere-produkte/telekom-navigation/xiaomi-handys/xiaomi-18-pro",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": 0,
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "542757f5a4.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  }
+ ],
+ "ki": {
+  "kette": [
+   "nvidia:moonshotai/kimi-k3.1-pro",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "nvidia:moonshotai/kimi-k3.1-pro": 3,
+   "google:gemini-3.5-flash-lite": 1
+  },
+  "besetzt": {
+   "nvidia:moonshotai/kimi-k3.1-pro": 1
+  },
+  "unbrauchbar": {},
+  "sekunden": 202.8
+ }
+}

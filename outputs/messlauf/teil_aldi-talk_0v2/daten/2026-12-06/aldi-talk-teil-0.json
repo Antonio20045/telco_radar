@@ -1,0 +1,873 @@
+{
+ "anbieter": "ALDI TALK",
+ "start": "https://www.alditalk.de/smartphones",
+ "datum": "2026-12-06",
+ "teil": "0/2",
+ "modell": "nvidia2:mistralai/mistral-large-4-1t-a52b",
+ "geraete_gefunden": 12,
+ "geraete": [
+  {
+   "url": "https://www.alditalk.de/p/emporia-emporia-simplicityglam-4g-wei-30040964A1",
+   "soll": 4,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": 0,
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": 0
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "ef6d71f5b8.png",
+     "gewaehlt": [
+      "Ratenkauf Lastschrift Rechnung"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": 0,
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "3e3349afb9.png",
+     "gewaehlt": [
+      "Ratenkauf"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": 0,
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "7375de5347.png",
+     "gewaehlt": [
+      "Lastschrift"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": 0,
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "fbe9ebb01e.png",
+     "gewaehlt": [
+      "Rechnung"
+     ]
+    }
+   ],
+   "achsen": {
+    "zahlweise": [
+     "Ratenkauf Lastschrift Rechnung",
+     "Ratenkauf",
+     "Lastschrift",
+     "Rechnung"
+    ]
+   }
+  },
+  {
+   "url": "https://www.alditalk.de/p/motorola-motorola-moto-edge-70-plus-256-gb-mountain-view-xt2627-6-30043381A1",
+   "soll": 3,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif S",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "6aa0437d77.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif S"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif M",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 14.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "80d8e5de94.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif M"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif L",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "7f68b05a97.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif L"
+     ]
+    }
+   ],
+   "achsen": {
+    "tarif": [
+     "Produktdetails zum Tarif S",
+     "Produktdetails zum Tarif M",
+     "Produktdetails zum Tarif L"
+    ]
+   }
+  },
+  {
+   "url": "https://www.alditalk.de/p/motorola-motorola-moto-g87-5g-256-gb-pantone-blue-atoll-xt2621-6-30043375A1",
+   "soll": 6,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif S",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "4de689e6a1.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif S",
+      "Ratenkauf"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif S",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "97887b2705.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif S",
+      "Rechnung"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif M",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 14.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "aa27113ca6.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif M",
+      "Ratenkauf"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif M",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 14.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "d775436414.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif M",
+      "Rechnung"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif L",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "c3e351ffeb.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif L",
+      "Ratenkauf"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif L",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "26789a7809.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif L",
+      "Rechnung"
+     ]
+    }
+   ],
+   "achsen": {
+    "tarif": [
+     "Produktdetails zum Tarif S",
+     "Produktdetails zum Tarif M",
+     "Produktdetails zum Tarif L"
+    ],
+    "zahlweise": [
+     "Ratenkauf",
+     "Rechnung"
+    ]
+   }
+  },
+  {
+   "url": "https://www.alditalk.de/p/motorola-motorola-razr-70-256-gb-swarovski-edition-black-xt2657-1-30043385A1",
+   "soll": 3,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif S",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "dc22a4f6f1.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif S"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif M",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 14.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "5bef12e9d5.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif M"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif L",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "25d2383f38.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif L"
+     ]
+    }
+   ],
+   "achsen": {
+    "tarif": [
+     "Produktdetails zum Tarif S",
+     "Produktdetails zum Tarif M",
+     "Produktdetails zum Tarif L"
+    ]
+   }
+  },
+  {
+   "url": "https://www.alditalk.de/p/samsung-samsung-galaxy-a17-5g-128-gb-black-sm-a176b-ds--beclad-starter-kit-fur-samsung-galaxy-a17-230041613A1",
+   "soll": 9,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif S",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "0680c1e3a4.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif S",
+      "Ratenkauf"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif S",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "ae1368f7b9.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif S",
+      "Lastschrift"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif S",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "5acf58b5f5.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif S",
+      "Rechnung"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif M",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 14.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "d471db024e.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif M",
+      "Ratenkauf"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif M",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 14.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "5db861f796.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif M",
+      "Lastschrift"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif M",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 14.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "8e89dec070.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif M",
+      "Rechnung"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif L",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "ffbf6771b6.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif L",
+      "Ratenkauf"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif L",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "33e35e6f95.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif L",
+      "Lastschrift"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": 0,
+      "speicher_gb": 0,
+      "tarif": "ALDI TALK Tarif L",
+      "laufzeit_monate": 0,
+      "heute_eur": 0,
+      "anschluss_eur": 9.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "anschluss_eur",
+      "tarif_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "e7a1d73a04.png",
+     "gewaehlt": [
+      "Produktdetails zum Tarif L",
+      "Rechnung"
+     ]
+    }
+   ],
+   "achsen": {
+    "tarif": [
+     "Produktdetails zum Tarif S",
+     "Produktdetails zum Tarif M",
+     "Produktdetails zum Tarif L"
+    ],
+    "zahlweise": [
+     "Ratenkauf",
+     "Lastschrift",
+     "Rechnung"
+    ]
+   }
+  },
+  {
+   "url": "https://www.alditalk.de/p/sonim-sonim-xp400-128-gb-schwarz-30040267A1",
+   "soll": 3,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "SONIM SONIM XP400",
+      "speicher_gb": 128,
+      "tarif": "",
+      "laufzeit_monate": 0,
+      "heute_eur": 229.0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "heute_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "4f4b7174a5.png",
+     "gewaehlt": [
+      "Ratenkauf"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "SONIM SONIM XP400",
+      "speicher_gb": 128,
+      "tarif": "",
+      "laufzeit_monate": 0,
+      "heute_eur": 229.0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "heute_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "e7b429bec7.png",
+     "gewaehlt": [
+      "Lastschrift"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "SONIM SONIM XP400",
+      "speicher_gb": 128,
+      "tarif": "",
+      "laufzeit_monate": 0,
+      "heute_eur": 229.0,
+      "anschluss_eur": 0,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 0,
+      "monat_gesamt_eur": 0,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten",
+      "heute_eur"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "d0aa648a82.png",
+     "gewaehlt": [
+      "Rechnung"
+     ]
+    }
+   ],
+   "achsen": {
+    "zahlweise": [
+     "Ratenkauf",
+     "Lastschrift",
+     "Rechnung"
+    ]
+   }
+  }
+ ],
+ "ki": {
+  "kette": [
+   "nvidia2:mistralai/mistral-large-4-1t-a52b",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "google:gemini-3.5-flash-lite": 12
+  },
+  "besetzt": {
+   "nvidia2:mistralai/mistral-large-4-1t-a52b": 12
+  },
+  "unbrauchbar": {},
+  "sekunden": 1450.2
+ }
+}

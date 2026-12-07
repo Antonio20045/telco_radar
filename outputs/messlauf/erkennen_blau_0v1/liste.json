@@ -1,0 +1,65 @@
+{
+ "anbieter": "Blau",
+ "start": "https://www.blau.de/e-shop/neue-handys",
+ "datum": "2026-12-06",
+ "geraete": [
+  "https://www.blau.de/e-shop/apple/apple-iphone-16-details",
+  "https://www.blau.de/e-shop/apple/apple-iphone-16e-details",
+  "https://www.blau.de/e-shop/apple/apple-iphone-17-details",
+  "https://www.blau.de/e-shop/apple/apple-iphone-17-pro-details",
+  "https://www.blau.de/e-shop/apple/apple-iphone-18-pro-details",
+  "https://www.blau.de/e-shop/apple/apple-iphone-air-details",
+  "https://www.blau.de/e-shop/google/google-pixel-10-128gb-obsidian-details",
+  "https://www.blau.de/e-shop/google/google-pixel-10-details",
+  "https://www.blau.de/e-shop/google/google-pixel-10-pro-128gb-obsidian-details",
+  "https://www.blau.de/e-shop/google/google-pixel-10a-128gb-obsidian-details",
+  "https://www.blau.de/e-shop/google/google-pixel-10a-details",
+  "https://www.blau.de/e-shop/google/google-pixel-11-256gb-frost-details",
+  "https://www.blau.de/e-shop/google/google-pixel-11-pro-256gb-canyon-details",
+  "https://www.blau.de/e-shop/nothing/nothing-phone-3-256gb-schwarz-details",
+  "https://www.blau.de/e-shop/nothing/nothing-phone-3-256gb-schwarz-mit-nothing-headphone-1-details",
+  "https://www.blau.de/e-shop/nothing/nothing-phone-4a-128gb-schwarz-details",
+  "https://www.blau.de/e-shop/nothing/nothing-phone-4a-pro-256gb-schwarz-details",
+  "https://www.blau.de/e-shop/samsung/samsung-galaxy-a17-128gb-5g-schwarz-details",
+  "https://www.blau.de/e-shop/samsung/samsung-galaxy-a27-5g-128gb-schwarz-details",
+  "https://www.blau.de/e-shop/samsung/samsung-galaxy-a56-128gb-awesome-graphite-5g-details",
+  "https://www.blau.de/e-shop/samsung/samsung-galaxy-a57-details",
+  "https://www.blau.de/e-shop/samsung/samsung-galaxy-s25-128gb-navy-details",
+  "https://www.blau.de/e-shop/samsung/samsung-galaxy-s25-fe-128gb-navy-details",
+  "https://www.blau.de/e-shop/samsung/samsung-galaxy-s25-ultra-256gb-titanium-gray-details",
+  "https://www.blau.de/e-shop/samsung/samsung-galaxy-s26-details",
+  "https://www.blau.de/e-shop/samsung/samsung-galaxy-s26-fe-128gb-pistachio-details",
+  "https://www.blau.de/e-shop/samsung/samsung-galaxy-s26-plus-details",
+  "https://www.blau.de/e-shop/samsung/samsung-galaxy-s26-ultra-details",
+  "https://www.blau.de/e-shop/samsung/samsung-galaxy-z-flip8-256gb-pink-details",
+  "https://www.blau.de/e-shop/samsung/samsung-galaxy-z-flip8-details",
+  "https://www.blau.de/e-shop/xiaomi/xiaomi-17-512gb-schwarz-details",
+  "https://www.blau.de/e-shop/xiaomi/xiaomi-17-details",
+  "https://www.blau.de/e-shop/xiaomi/xiaomi-17-ultra-512gb-schwarz-details",
+  "https://www.blau.de/e-shop/xiaomi/xiaomi-17t-256gb-schwarz-details",
+  "https://www.blau.de/e-shop/xiaomi/xiaomi-17t-details",
+  "https://www.blau.de/e-shop/xiaomi/xiaomi-17t-pro-512gb-violett-details",
+  "https://www.blau.de/e-shop/xiaomi/xiaomi-17t-pro-details",
+  "https://www.blau.de/e-shop/xiaomi/xiaomi-redmi-note-17-128gb-purple-5g-details",
+  "https://www.blau.de/e-shop/xiaomi/xiaomi-redmi-note-17-5g-details",
+  "https://www.blau.de/e-shop/xiaomi/xiaomi-redmi-note-17-pro-256gb-blue-5g-details",
+  "https://www.blau.de/e-shop/xiaomi/xiaomi-redmi-note-17-pro-5g-details",
+  "https://www.blau.de/e-shop/xiaomi/xiaomi-redmi-note-17-pro-max-256gb-cloud-5g-details",
+  "https://www.blau.de/e-shop/xiaomi/xiaomi-redmi-note-17-pro-max-5g-details"
+ ],
+ "ki": {
+  "kette": [
+   "nvidia2:mistralai/mistral-large-4-1t-a52b",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "google:gemini-3.5-flash-lite": 2
+  },
+  "besetzt": {
+   "nvidia2:mistralai/mistral-large-4-1t-a52b": 2
+  },
+  "unbrauchbar": {},
+  "sekunden": 244.0
+ }
+}
