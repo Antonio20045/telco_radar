@@ -6,7 +6,11 @@ name: Gerätemethode Messlauf – ein Job
 # art=rest (geraete-restlauf.yml): Liste und schon belegte Kombinationen aus dem
 # Artefakt restplan (scripts/geraete_restlauf.py plan).
 # --minuten zählt ab Programmstart; timeout schickt nach FRIST ein SIGTERM, das
-# Programm sichert dann noch einmal (-k 60: danach hart).
+# Programm sichert dann noch einmal (-k 60: danach hart). bis (ISO, UTC) kürzt
+# --minuten auf die Frist des Schlüssels; ab wartet höchstens 20 min auf den
+# Beginn einer robots.txt-Besuchszeit. KI-Zwischenspeicher und Screenshots gehen
+# als eigenes Artefakt diagnose-* hoch (Rohantworten auf Frage A), nie in den
+# Probezweig: fremde Bilder gehören nicht ins Repo.
 
 on:
   workflow_call:
@@ -19,6 +23,8 @@ on:
       modell: {type: string, required: true}
       minuten: {type: number, required: true}
       job_minuten: {type: number, required: true}
+      ab: {type: string, required: false, default: ""}
+      bis: {type: string, required: false, default: ""}
 
 jobs:
   messen:
@@ -53,9 +59,14 @@ jobs:
           PYTHONUNBUFFERED: "1"
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_API_KEY_2: ${{ secrets.LLM_API_KEY_2 }}
+          LLM_API_KEY_3: ${{ secrets.LLM_API_KEY_3 }}
+          LLM_API_KEY_4: ${{ secrets.LLM_API_KEY_4 }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           LLM_HTTP_TIMEOUT: "120"
-          LLM_CALL_BUDGET: "90"
+          LLM_CALL_BUDGET: "240"
+          LLM_BACKOFF_MAX: "60"
+          AB: ${{ inputs.ab }}
+          BIS: ${{ inputs.bis }}
           ART: ${{ inputs.art }}
           NAME: ${{ inputs.name }}
           SLUG: ${{ inputs.slug }}
@@ -67,6 +78,18 @@ jobs:
           set +e
           ORDNER="/tmp/eigen/${ART}_${SLUG}_${TEILNAME}"
           mkdir -p "$ORDNER" /tmp/liste-aus
+          AUSGELASSEN=""
+          if [ -n "$AB" ]; then
+            WARTE=$(( $(date -d "$AB" +%s) - $(date +%s) ))
+            if [ "$WARTE" -gt 0 ] && [ "$WARTE" -le 1200 ]; then sleep "$WARTE"; fi
+            [ "$(date +%s)" -lt "$(date -d "$AB" +%s)" ] && AUSGELASSEN="vor Besuchszeit ab $AB"
+          fi
+          if [ -n "$BIS" ]; then
+            REST=$(( ($(date -d "$BIS" +%s) - $(date +%s)) / 60 - 8 ))
+            [ "$REST" -lt "$MINUTEN" ] && MINUTEN=$REST
+            [ "$MINUTEN" -lt 15 ] && AUSGELASSEN="Frist $BIS vorbei"
+          fi
+          export MINUTEN AUSGELASSEN
           FRIST=$(( MINUTEN * 60 + 300 ))
           if [ "$ART" = erkennen ]; then
             WAS=(--erkennen "/tmp/liste-aus/${SLUG}.json")
@@ -77,12 +100,17 @@ jobs:
             WAS=(--liste "/tmp/listen/${SLUG}.json" --teil "$TEIL")
           fi
           START=$(date +%s)
-          timeout -k 60 "$FRIST" python scripts/geraete_methode.py \
-            --anbieter config/geraete_methode.yaml --nur "$NAME" \
-            --geraete 999 --kombis 999 --minuten "$MINUTEN" --rpm 12 \
-            --modell "$MODELL" "${WAS[@]}" \
-            --aus "$ORDNER/lauf" --ziel "$ORDNER/daten" 2>&1 | tee "$ORDNER/protokoll.txt"
-          CODE=${PIPESTATUS[0]}
+          CODE=0
+          if [ -z "$AUSGELASSEN" ]; then
+            timeout -k 60 "$FRIST" python scripts/geraete_methode.py \
+              --anbieter config/geraete_methode.yaml --nur "$NAME" \
+              --geraete 999 --kombis 999 --minuten "$MINUTEN" --rpm 12 \
+              --modell "$MODELL" "${WAS[@]}" \
+              --aus "$ORDNER/lauf" --ziel "$ORDNER/daten" 2>&1 | tee "$ORDNER/protokoll.txt"
+            CODE=${PIPESTATUS[0]}
+          else
+            echo "Ausgelassen: $AUSGELASSEN" | tee "$ORDNER/protokoll.txt"
+          fi
           DAUER=$(( $(date +%s) - START ))
           [ -f "/tmp/liste-aus/${SLUG}.json" ] && cp "/tmp/liste-aus/${SLUG}.json" "$ORDNER/liste.json"
           python3 - "$ORDNER/job.json" "$DAUER" "$CODE" <<'PY'
@@ -90,10 +118,13 @@ jobs:
           felder = ("ART", "NAME", "TEIL", "MODELL", "MINUTEN")
           job = {k.lower(): os.environ[k] for k in felder}
           job.update(sekunden=int(sys.argv[2]), exit=int(sys.argv[3]))
+          if os.environ.get("AUSGELASSEN"):
+              job["ausgelassen"] = os.environ["AUSGELASSEN"]
           json.dump(job, open(sys.argv[1], "w"), ensure_ascii=False)
           PY
-          find "$ORDNER" -name 'ki_cache.json' -delete
-          find "$ORDNER" -name '*.png' -delete
+          DIAG="/tmp/diagnose/${ART}_${SLUG}_${TEILNAME}"
+          mkdir -p "$DIAG"
+          find "$ORDNER" \( -name 'ki_cache.json' -o -name '*.png' \) -exec mv --backup=numbered -t "$DIAG" {} +
           exit 0
       - uses: actions/upload-artifact@v4
         if: ${{ always() && inputs.art == 'erkennen' }}
@@ -107,4 +138,11 @@ jobs:
         with:
           name: messlauf-${{ inputs.art }}-${{ inputs.slug }}-${{ inputs.teilname }}
           path: /tmp/eigen
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagnose-${{ inputs.art }}-${{ inputs.slug }}-${{ inputs.teilname }}
+          path: /tmp/diagnose
+          if-no-files-found: ignore
           retention-days: 14

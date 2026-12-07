@@ -2,16 +2,21 @@ name: Gerätemethode Restlauf (Probe)
 
 # Rest-Durchgang nach dem Nachtlauf 47699165019 (probe/messlauf, Commit NACHTLAUF).
 # Start NUR durch Push auf einen neuen Zweig probe/restlauf:
-#   git push origin claude/geraete-tempo:refs/heads/probe/restlauf
+#   git push origin origin/claude/geraete-tempo:refs/heads/probe/restlauf
 # Keine neue Erkennung: scripts/geraete_restlauf.py plan liest die Gerätelisten
-# (erkennen_*/liste.json) und nimmt nur Geräte, die nicht vollständig durchgeklickt
-# wurden (fehlend oder geklickt < soll); schon belegte Kombinationen überspringt
-# geraete_methode.py --erledigt. Die Teile sind auf ZIEL_MINUTEN (200) geschätzter
-# Arbeit geschnitten; Budget 250 min, Job-Limit 290 min.
-# Zwei Bahnen mit max-parallel 3: Kimi (LLM_API_KEY) und Gemini (GEMINI_API_KEY,
-# statt Mistral, weil NVIDIA2 im Nachtlauf fast immer besetzt war). 1&1 läuft nicht
-# mit. Ergebnis: outputs/restlauf/MESSUNG.md auf probe/restlauf.
-# Nicht gleichzeitig mit geraete-methode.yml (01:23 UTC, ≈ 7 h, gleicher Kimi-Schlüssel).
+# (erkennen_*/liste.json), ergänzt und bereinigt nach config/geraete_restlauf.yaml,
+# und nimmt jedes Gerät, das nicht vollständig durchgeklickt ist, keinen Beleg hat,
+# ohne Achsen blieb oder einen Fehler trug; expert, mobilcom-debitel und Norma
+# Connect komplett neu. Schon belegte Kombinationen überspringt --erledigt.
+# Schlüssel: Kimi über alle vier NVIDIA-Schlüssel (LLM_API_KEY, _2, _3, _4), Gemini
+# nur als Ausweich. Die Schlüsselprobe im Plan-Job nimmt jeden Schlüssel heraus,
+# der fehlt oder 401/403/404 meldet; seine Teile gehen an die übrigen. Bahnen:
+# nvidia 3 Jobs bis 01:10 UTC (ab 01:23 braucht ihn geraete-methode.yml), nvidia2-4
+# je 2 Jobs bis 08:30 UTC, dazu je ein Fenster-Job für Medimax/ElectronicPartner
+# (robots.txt Visit-time 02-08 UTC), der über warte-1/warte-2 erst um 02:00 startet.
+# Höchstens drei Jobs je Schlüssel. Teile: ZIEL_MINUTEN (200) geschätzte Arbeit,
+# Budget 250 min, Job-Limit 290 min. 1&1 läuft nicht mit.
+# Ergebnis: outputs/restlauf/MESSUNG.md und VOLLSTAENDIGKEIT.md auf probe/restlauf.
 
 on:
   push:
@@ -30,25 +35,44 @@ env:
 jobs:
   plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     outputs:
-      kimi: ${{ steps.p.outputs.kimi }}
-      gemini: ${{ steps.p.outputs.gemini }}
+      nvidia: ${{ steps.p.outputs.nvidia }}
+      nvidia2: ${{ steps.p.outputs.nvidia2 }}
+      nvidia3: ${{ steps.p.outputs.nvidia3 }}
+      nvidia4: ${{ steps.p.outputs.nvidia4 }}
+      fenster_nvidia2: ${{ steps.p.outputs.fenster_nvidia2 }}
+      fenster_nvidia3: ${{ steps.p.outputs.fenster_nvidia3 }}
+      fenster_nvidia4: ${{ steps.p.outputs.fenster_nvidia4 }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version-file: .python-version
+          cache: pip
+      - run: pip install -r requirements.txt
       - name: Nachtlauf holen
         run: |
           git fetch --no-tags --depth=1 origin "$NACHTLAUF"
           mkdir -p /tmp/nachtlauf
           git archive "$NACHTLAUF" outputs/messlauf | tar -x -C /tmp/nachtlauf
+      - id: s
+        name: Schlüssel prüfen (eine kurze Kimi-Frage je Schlüssel)
+        env:
+          PYTHONPATH: src
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_API_KEY_2: ${{ secrets.LLM_API_KEY_2 }}
+          LLM_API_KEY_3: ${{ secrets.LLM_API_KEY_3 }}
+          LLM_API_KEY_4: ${{ secrets.LLM_API_KEY_4 }}
+          LLM_CALL_BUDGET: "60"
+        run: python scripts/geraete_restlauf.py schluessel >> "$GITHUB_OUTPUT"
       - id: p
         name: Teile planen
+        env:
+          SCHLUESSEL: ${{ steps.s.outputs.schluessel }}
         run: |
           python scripts/geraete_restlauf.py plan --nachtlauf /tmp/nachtlauf/outputs/messlauf \
-            --aus /tmp/restplan --commit "$NACHTLAUF" >> "$GITHUB_OUTPUT"
+            --aus /tmp/restplan --commit "$NACHTLAUF" --schluessel "$SCHLUESSEL" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
@@ -56,14 +80,37 @@ jobs:
           path: /tmp/restplan
           if-no-files-found: error
           retention-days: 14
-  rest-kimi:
+  warte-1:
     needs: plan
-    if: ${{ needs.plan.outputs.kimi != '[]' }}
+    if: ${{ needs.plan.outputs.fenster_nvidia2 != '[]' || needs.plan.outputs.fenster_nvidia3 != '[]' || needs.plan.outputs.fenster_nvidia4 != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Warten bis höchstens 02:00 UTC (ein Job darf nur 6 h)
+        run: |
+          ZIEL=$(date -u -d "02:00" +%s); [ "$ZIEL" -le "$(date +%s)" ] && ZIEL=$(( ZIEL + 86400 ))
+          WARTE=$(( ZIEL - $(date +%s) )); [ "$WARTE" -gt 20400 ] && WARTE=20400
+          [ "$(date -u +%H)" -lt 8 ] && [ "$(date -u +%H)" -ge 2 ] && WARTE=0
+          echo "warte $WARTE s"; sleep "$WARTE"
+  warte-2:
+    needs: warte-1
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Warten bis 02:00 UTC
+        run: |
+          if [ "$(date -u +%H)" -ge 2 ] && [ "$(date -u +%H)" -lt 8 ]; then exit 0; fi
+          ZIEL=$(date -u -d "02:00" +%s); [ "$ZIEL" -le "$(date +%s)" ] && ZIEL=$(( ZIEL + 86400 ))
+          WARTE=$(( ZIEL - $(date +%s) )); [ "$WARTE" -gt 20400 ] && WARTE=20400
+          echo "warte $WARTE s"; sleep "$WARTE"
+  rest-nvidia:
+    needs: plan
+    if: ${{ needs.plan.outputs.nvidia != '[]' }}
     strategy:
       fail-fast: false
       max-parallel: 3
       matrix:
-        include: ${{ fromJson(needs.plan.outputs.kimi) }}
+        include: ${{ fromJson(needs.plan.outputs.nvidia) }}
     uses: ./.github/workflows/geraete-messlauf-job.yml
     with:
       art: rest
@@ -72,17 +119,19 @@ jobs:
       teil: ${{ matrix.teil }}
       teilname: ${{ matrix.teilname }}
       modell: ${{ matrix.modell }}
+      ab: ${{ matrix.ab }}
+      bis: ${{ matrix.bis }}
       minuten: 250
       job_minuten: 290
     secrets: inherit
-  rest-gemini:
+  rest-nvidia2:
     needs: plan
-    if: ${{ needs.plan.outputs.gemini != '[]' }}
+    if: ${{ needs.plan.outputs.nvidia2 != '[]' }}
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 2
       matrix:
-        include: ${{ fromJson(needs.plan.outputs.gemini) }}
+        include: ${{ fromJson(needs.plan.outputs.nvidia2) }}
     uses: ./.github/workflows/geraete-messlauf-job.yml
     with:
       art: rest
@@ -91,12 +140,127 @@ jobs:
       teil: ${{ matrix.teil }}
       teilname: ${{ matrix.teilname }}
       modell: ${{ matrix.modell }}
+      ab: ${{ matrix.ab }}
+      bis: ${{ matrix.bis }}
+      minuten: 250
+      job_minuten: 290
+    secrets: inherit
+  rest-nvidia3:
+    needs: plan
+    if: ${{ needs.plan.outputs.nvidia3 != '[]' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.nvidia3) }}
+    uses: ./.github/workflows/geraete-messlauf-job.yml
+    with:
+      art: rest
+      name: ${{ matrix.name }}
+      slug: ${{ matrix.slug }}
+      teil: ${{ matrix.teil }}
+      teilname: ${{ matrix.teilname }}
+      modell: ${{ matrix.modell }}
+      ab: ${{ matrix.ab }}
+      bis: ${{ matrix.bis }}
+      minuten: 250
+      job_minuten: 290
+    secrets: inherit
+  rest-nvidia4:
+    needs: plan
+    if: ${{ needs.plan.outputs.nvidia4 != '[]' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.nvidia4) }}
+    uses: ./.github/workflows/geraete-messlauf-job.yml
+    with:
+      art: rest
+      name: ${{ matrix.name }}
+      slug: ${{ matrix.slug }}
+      teil: ${{ matrix.teil }}
+      teilname: ${{ matrix.teilname }}
+      modell: ${{ matrix.modell }}
+      ab: ${{ matrix.ab }}
+      bis: ${{ matrix.bis }}
+      minuten: 250
+      job_minuten: 290
+    secrets: inherit
+  fenster-nvidia2:
+    needs: [plan, warte-2]
+    if: ${{ needs.plan.outputs.fenster_nvidia2 != '[]' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.fenster_nvidia2) }}
+    uses: ./.github/workflows/geraete-messlauf-job.yml
+    with:
+      art: rest
+      name: ${{ matrix.name }}
+      slug: ${{ matrix.slug }}
+      teil: ${{ matrix.teil }}
+      teilname: ${{ matrix.teilname }}
+      modell: ${{ matrix.modell }}
+      ab: ${{ matrix.ab }}
+      bis: ${{ matrix.bis }}
+      minuten: 250
+      job_minuten: 290
+    secrets: inherit
+  fenster-nvidia3:
+    needs: [plan, warte-2]
+    if: ${{ needs.plan.outputs.fenster_nvidia3 != '[]' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.fenster_nvidia3) }}
+    uses: ./.github/workflows/geraete-messlauf-job.yml
+    with:
+      art: rest
+      name: ${{ matrix.name }}
+      slug: ${{ matrix.slug }}
+      teil: ${{ matrix.teil }}
+      teilname: ${{ matrix.teilname }}
+      modell: ${{ matrix.modell }}
+      ab: ${{ matrix.ab }}
+      bis: ${{ matrix.bis }}
+      minuten: 250
+      job_minuten: 290
+    secrets: inherit
+  fenster-nvidia4:
+    needs: [plan, warte-2]
+    if: ${{ needs.plan.outputs.fenster_nvidia4 != '[]' }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        include: ${{ fromJson(needs.plan.outputs.fenster_nvidia4) }}
+    uses: ./.github/workflows/geraete-messlauf-job.yml
+    with:
+      art: rest
+      name: ${{ matrix.name }}
+      slug: ${{ matrix.slug }}
+      teil: ${{ matrix.teil }}
+      teilname: ${{ matrix.teilname }}
+      modell: ${{ matrix.modell }}
+      ab: ${{ matrix.ab }}
+      bis: ${{ matrix.bis }}
       minuten: 250
       job_minuten: 290
     secrets: inherit
   messung:
-    needs: [plan, rest-kimi, rest-gemini]
-    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    needs:
+      - plan
+      - rest-nvidia
+      - rest-nvidia2
+      - rest-nvidia3
+      - rest-nvidia4
+      - fenster-nvidia2
+      - fenster-nvidia3
+      - fenster-nvidia4
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -104,33 +268,43 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version-file: .python-version
+      - run: pip install pyyaml
       - name: Nachtlauf holen
         run: |
           git fetch --no-tags --depth=1 origin "$NACHTLAUF"
           mkdir -p /tmp/nachtlauf
           git archive "$NACHTLAUF" outputs/messlauf | tar -x -C /tmp/nachtlauf
       - uses: actions/download-artifact@v4
+        if: ${{ needs.plan.result == 'success' }}
         with:
           name: restplan
           path: /tmp/restplan
       - uses: actions/download-artifact@v4
+        if: ${{ needs.plan.result == 'success' }}
         with:
           pattern: messlauf-rest-*
           path: /tmp/neu
           merge-multiple: true
       - name: Messung und Vollständigkeit je Anbieter
+        env:
+          PLAN_ERGEBNIS: ${{ needs.plan.result }}
         run: |
           mkdir -p outputs/restlauf /tmp/neu
           cp -r /tmp/neu/. outputs/restlauf/
-          cp /tmp/restplan/plan.json outputs/restlauf/plan.json
-          python scripts/geraete_restlauf.py messung --nachtlauf /tmp/nachtlauf/outputs/messlauf \
-            --rest outputs/restlauf --plan /tmp/restplan/plan.json > /tmp/MESSUNG.md
-          mv /tmp/MESSUNG.md outputs/restlauf/MESSUNG.md
-          cat outputs/restlauf/MESSUNG.md
+          if [ -f /tmp/restplan/plan.json ]; then
+            cp /tmp/restplan/plan.json outputs/restlauf/plan.json
+            python scripts/geraete_restlauf_messung.py --nachtlauf /tmp/nachtlauf/outputs/messlauf \
+              --rest outputs/restlauf --plan /tmp/restplan/plan.json
+          else
+            printf 'Kein Plan: Plan-Job %s, nichts gemessen.\n' "$PLAN_ERGEBNIS" \
+              | tee outputs/restlauf/VOLLSTAENDIGKEIT.md
+          fi
+          if [ -f outputs/restlauf/MESSUNG.md ]; then cat outputs/restlauf/MESSUNG.md; fi
       - name: Auf den Probezweig
         run: |
           git config user.name "telco-radar-bot"
           git config user.email "telco-radar-bot@users.noreply.github.com"
+          find outputs/restlauf \( -name '*.png' -o -name 'ki_cache.json' \) -delete
           git add -f outputs/restlauf
           python3 scripts/waechter_leck.py
           git commit -m "probe: Restlauf $(date -u +%F)" || exit 0
