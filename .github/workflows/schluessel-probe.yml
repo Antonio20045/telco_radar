@@ -1,5 +1,5 @@
 name: Schluessel-Probe
-# Reine Diagnose: prueft je eine Anfrage mit LLM_API_KEY (Kimi) und LLM_API_KEY_2 (Mistral Large 4).
+# Reine Diagnose: prueft je eine Kimi-Anfrage mit LLM_API_KEY bis LLM_API_KEY_4.
 # Beruehrt keine Daten, committet nichts.
 on:
   push:
@@ -13,6 +13,8 @@ jobs:
         env:
           K1: ${{ secrets.LLM_API_KEY }}
           K2: ${{ secrets.LLM_API_KEY_2 }}
+          K3: ${{ secrets.LLM_API_KEY_3 }}
+          K4: ${{ secrets.LLM_API_KEY_4 }}
         run: |
           pruefe() {
             name=$1; key=$2; modell=$3
@@ -23,5 +25,7 @@ jobs:
             echo "$name ($modell): HTTP $code $antwort" | tee -a erg.txt
           }
           pruefe LLM_API_KEY "$K1" moonshotai/kimi-k3.1-pro
-          pruefe LLM_API_KEY_2 "$K2" mistralai/mistral-large-4-1t-a52b
+          pruefe LLM_API_KEY_2 "$K2" moonshotai/kimi-k3.1-pro
+          pruefe LLM_API_KEY_3 "$K3" moonshotai/kimi-k3.1-pro
+          pruefe LLM_API_KEY_4 "$K4" moonshotai/kimi-k3.1-pro
           { echo '### Schluessel-Probe'; echo '```'; cat erg.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
