@@ -136,12 +136,13 @@
    "anteil_im_fenster": 0.0,
    "ausfall": [],
    "bestaetigt": 0,
-   "besuche": 20,
-   "buendel_besucht": 23,
-   "buendel_je_besuch": 1.15,
+   "besuche": 30,
+   "buendel_besucht": 33,
+   "buendel_je_besuch": 1.1,
    "erfassungsluecke": 0,
    "gruende": {
-    "Die Seite zeigt einen anderen Tarif": 247
+    "Auswahl nicht gefunden": 1,
+    "Die Seite zeigt einen anderen Tarif": 246
    },
    "heute_geprueft": 0,
    "im_fenster": 0,
@@ -150,11 +151,11 @@
    "name": "Telekom",
    "nicht_pruefbar": 247,
    "pruefbar": 3,
-   "sekunden": 783.5,
-   "sekunden_je_besuch": 39.2,
+   "sekunden": 1015.2,
+   "sekunden_je_besuch": 33.8,
    "teilweise": 0,
    "ueberfaellig": 250,
-   "zurueckgestellt": 416
+   "zurueckgestellt": 609
   },
   "vodafone": {
    "abweichend": 0,
@@ -353,6 +354,16 @@
    "lauf_id": "09656178ec13",
    "sekunden": 54.0,
    "zurueckgestellt": 0
+  },
+  {
+   "anbieter": "telekom",
+   "ausfall": null,
+   "besuche": 10,
+   "buendel": 10,
+   "datum": "2026-12-08",
+   "lauf_id": "bf6fe1f04f2c",
+   "sekunden": 231.7,
+   "zurueckgestellt": 193
   }
  ],
  "summe": {
@@ -362,14 +373,14 @@
   "anteil_im_fenster": 0.9994,
   "ausfall": [],
   "bestaetigt": 4270,
-  "besuche": 2653,
-  "buendel_besucht": 7286,
-  "buendel_je_besuch": 2.75,
+  "besuche": 2663,
+  "buendel_besucht": 7296,
+  "buendel_je_besuch": 2.74,
   "erfassungsluecke": 474,
   "gruende": {
    "Auswahl auf der Seite gesperrt": 116,
-   "Auswahl nicht gefunden": 548,
-   "Die Seite zeigt einen anderen Tarif": 247,
+   "Auswahl nicht gefunden": 549,
+   "Die Seite zeigt einen anderen Tarif": 246,
    "Die Seite übernimmt # Monate nicht": 1,
    "Tarif GigaMobil Young L steht auf der Tarifauswahl nicht zur Wahl": 445,
    "Tarif GigaMobil Young M steht auf der Tarifauswahl nicht zur Wahl": 445,
@@ -383,10 +394,10 @@
   "mit_bild": 3002,
   "nicht_pruefbar": 2843,
   "pruefbar": 4778,
-  "sekunden": 54878.5,
+  "sekunden": 55110.2,
   "sekunden_je_besuch": 20.7,
   "teilweise": 0,
   "ueberfaellig": 2846,
-  "zurueckgestellt": 425
+  "zurueckgestellt": 618
  }
 }
