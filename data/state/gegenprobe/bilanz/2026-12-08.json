@@ -136,9 +136,9 @@
    "anteil_im_fenster": 0.0,
    "ausfall": [],
    "bestaetigt": 0,
-   "besuche": 30,
-   "buendel_besucht": 33,
-   "buendel_je_besuch": 1.1,
+   "besuche": 40,
+   "buendel_besucht": 43,
+   "buendel_je_besuch": 1.07,
    "erfassungsluecke": 0,
    "gruende": {
     "Auswahl nicht gefunden": 1,
@@ -151,11 +151,11 @@
    "name": "Telekom",
    "nicht_pruefbar": 247,
    "pruefbar": 3,
-   "sekunden": 1015.2,
-   "sekunden_je_besuch": 33.8,
+   "sekunden": 1458.5,
+   "sekunden_je_besuch": 36.5,
    "teilweise": 0,
    "ueberfaellig": 250,
-   "zurueckgestellt": 609
+   "zurueckgestellt": 792
   },
   "vodafone": {
    "abweichend": 0,
@@ -364,6 +364,16 @@
    "lauf_id": "bf6fe1f04f2c",
    "sekunden": 231.7,
    "zurueckgestellt": 193
+  },
+  {
+   "anbieter": "telekom",
+   "ausfall": null,
+   "besuche": 10,
+   "buendel": 10,
+   "datum": "2026-12-08",
+   "lauf_id": "9dc36b02c371",
+   "sekunden": 443.3,
+   "zurueckgestellt": 183
   }
  ],
  "summe": {
@@ -373,9 +383,9 @@
   "anteil_im_fenster": 0.9994,
   "ausfall": [],
   "bestaetigt": 4270,
-  "besuche": 2663,
-  "buendel_besucht": 7296,
-  "buendel_je_besuch": 2.74,
+  "besuche": 2673,
+  "buendel_besucht": 7306,
+  "buendel_je_besuch": 2.73,
   "erfassungsluecke": 474,
   "gruende": {
    "Auswahl auf der Seite gesperrt": 116,
@@ -394,10 +404,10 @@
   "mit_bild": 3002,
   "nicht_pruefbar": 2843,
   "pruefbar": 4778,
-  "sekunden": 55110.2,
-  "sekunden_je_besuch": 20.7,
+  "sekunden": 55553.5,
+  "sekunden_je_besuch": 20.8,
   "teilweise": 0,
   "ueberfaellig": 2846,
-  "zurueckgestellt": 618
+  "zurueckgestellt": 801
  }
 }
