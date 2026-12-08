@@ -1,0 +1,384 @@
+=== Medimax: https://www.medimax.de/c/116/telefon-navi/handy-smartphone/smartphones (Kette ['nvidia3:moonshotai/kimi-k3.1-pro', 'nvidia4:moonshotai/kimi-k3.1-pro', 'nvidia2:moonshotai/kimi-k3.1-pro', 'nvidia:moonshotai/kimi-k3.1-pro', 'google:gemini-3.5-flash-lite', 'google:gemma-4-31b-it'])
+Gerät: https://www.medimax.de/p/1477175/galaxy-a56-5g-a566b-128gb
+LLM call failed (attempt 1, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Frage A (Seite, 51 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1495906/galaxy-a17-5g-a176b-128gb
+    Frage A (Seite, 150 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': 'Samsung Galaxy A17 5G A176B 128GB', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 209, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': '209,- €*\n209,- €* UVP  299,- €'}
+Gerät: https://www.medimax.de/p/1498034/galaxy-s25-fe-s731b-128gb
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Frage A (Seite, 142 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1498976/iphone-17-pro-512gb
+    Frage A (Seite, 136 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=True {'geraet': 'iPhone 17 Pro 512GB', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1549, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'iPhone 17 Pro 512GB - Tiefblau\nProduktdatenblatt (PDF) 1.549,- €*'}
+Gerät: https://www.medimax.de/p/1498985/iphone-17-pro-max-512gb
+LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+    Frage A (Seite, 138 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': 'iPhone 17 Pro Max 512GB', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'iPhone 17 Pro Max 512GB - Tiefblau Produktdatenblatt (PDF) 1.699,- €*'}
+Gerät: https://www.medimax.de/p/1500560/15t-256gb
+    Frage A (Seite, 139 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1500564/15t-pro-512gb
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (Seite, 139 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1504717/focus-2-5g-256gb
+LLM call failed (attempt 1, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+    Frage A (Seite, 115 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': ''}
+Gerät: https://www.medimax.de/p/1504812/galaxy-a17-a175f-128gb
+    Frage A (Seite, 150 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1507515/redmi-note-15-pro-5g-256gb
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (206s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (188s budget left)
+    Frage A (Seite, 138 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=True {'geraet': 'Xiaomi Redmi Note 15 Pro+ 5G 256GB', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 429, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Xiaomi Redmi Note 15 Pro+ 5G 256GB\nMehr erfahren Redmi Note 15 Pro+ 5G 256GB - Glacier Blue\nProduktdatenblatt (PDF) 429,- €*'}
+Gerät: https://www.medimax.de/p/1507837/gs6-128gb
+    Frage A (Seite, 114 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1507838/gs6-pro-256gb
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+    Frage A (Seite, 114 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1514136/galaxy-s26-s942b-256gb
+LLM call failed (attempt 1, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+    Frage A (Seite, 141 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1514142/galaxy-s26-s942b-512gb
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (Seite, 141 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': 'Samsung Galaxy S26 S942B 512GB - Sky Blue', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Gesamtbewertung 4,56 von 5 Sternen 1.299,- €*'}
+Gerät: https://www.medimax.de/p/1514167/galaxy-s26-s947b-256gb
+LLM call failed (attempt 1, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Frage A (Seite, 141 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': ''}
+Gerät: https://www.medimax.de/p/1514174/galaxy-s26-ultra-s948b-256gb
+    Frage A (Seite, 142 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1514177/galaxy-s26-ultra-s948b-512gb
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Frage A (Seite, 142 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy S26 Ultra S948B 512GB', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1749, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Gesamtbewertung 4,70 von 5 Sternen 1.749,- €*'}
+Gerät: https://www.medimax.de/p/1514180/17-512gb
+    Frage A (Seite, 139 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1514183/17-ultra-512gb
+    Frage A (Seite, 139 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (206s budget left)
+LLM call failed (attempt 4, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (203s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (183s budget left)
+LLM call failed (attempt 6, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (163s budget left)
+  0: geklickt=True belegt=False {'geraet': 'Xiaomi REDMI 17 5G 128GB', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': ''}
+Gerät: https://www.medimax.de/p/1514628/moto-g17-128gb
+    Frage A (Seite, 122 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1514630/moto-g67-128gb
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (206s budget left)
+    Frage A (Seite, 121 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': 'Motorola Moto G67 128GB', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Motorola Moto G67 128GB Mehr erfahren Moto G67 128GB - PANTONE Nile Produktdatenblatt (PDF) 189,99 €*'}
+Gerät: https://www.medimax.de/p/1514631/moto-g77-256gb
+    Frage A (Seite, 121 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1515876/iphone-17e-256gb
+    Frage A (Seite, 136 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1518879/galaxy-a37-5g-a376b-128gb
+    Frage A (Seite, 146 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy A37 5G A376B 128GB - Awesome White', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 319.0, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Samsung Galaxy Aktionsgeräte Galaxy A37 5G A376B 128GB Mehr erfahren Galaxy A37 5G A376B 128GB - Awesome White Produktdatenblatt (PDF) Bewertungen für Galaxy A37 5G A376B 128GB Gesamtbewertung 4,55 von 5 Sternen 319,- €* 319,- €* UVP  469,- €'}
+Gerät: https://www.medimax.de/p/1518883/galaxy-a37-5g-a376b-256gb
+    Frage A (Seite, 145 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': 'Samsung Galaxy A37 5G A376B 256GB', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': ''}
+Gerät: https://www.medimax.de/p/1518895/galaxy-a57-5g-a576b-128gb
+LLM call failed (attempt 1, busy after 6.2s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 1s (234s budget left)
+    Frage A (Seite, 142 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.3s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.2s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 0.3s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 3s (236s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy A57 5G A576B 128GB - Awesome Icyblue', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 399.0, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Samsung Galaxy Aktionsgeräte Galaxy A57 5G A576B 128GB\nMehr erfahren Galaxy A57 5G A576B 128GB - Awesome Icyblue\nProduktdatenblatt (PDF) Bewertungen für Galaxy A57 5G A576B 128GB\nGesamtbewertung 4,59 von 5 Sternen 399,- €*\n399,- €* UVP  579,- €'}
+Gerät: https://www.medimax.de/p/1518901/galaxy-a57-5g-a576b-256gb
+    Frage A (Seite, 51 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1523805/17t-256gb
+    Frage A (Seite, 138 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': 'Xiaomi 17T 256GB', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Xiaomi 17T 256GB\nMehr erfahren 17T 256GB - Violet\nProduktdatenblatt (PDF) 679,- €*\n679,- €* UVP  749,- €'}
+Gerät: https://www.medimax.de/p/1523808/17t-pro-512gb
+LLM call failed (attempt 1, busy after 0.3s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (223s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (221s budget left)
+    Frage A (Seite, 138 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Xiaomi 17T Pro 512GB', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 909.0, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Xiaomi 17T Pro 512GB\nMehr erfahren 17T Pro 512GB - Deep Violet\nProduktdatenblatt (PDF) 909,- €*\n909,- €* UVP  999,- €'}
+Gerät: https://www.medimax.de/p/1525129/galaxy-a27-5g-a276b-128gb
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (191s budget left)
+    Frage A (Seite, 150 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1526396/redmi-15c-5g-256gb
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (Seite, 150 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=True {'geraet': 'Xiaomi REDMI 15C 5G 256GB', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 159.99, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Xiaomi REDMI 15C 5G 256GB\nMehr erfahren REDMI 15C 5G 256GB - Dusk Purple\nProduktdatenblatt (PDF) 159,99 €*'}
+Gerät: https://www.medimax.de/p/1531849/galaxy-z-flip8-f776b-256gb
+    Frage A (Seite, 141 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1531850/galaxy-z-flip8-f776b-512gb
+    Frage A (Seite, 141 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy Z Flip8 F776B 512GB', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1499, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Samsung Galaxy Z Flip8 F776B 512GB\nMehr erfahren Galaxy Z Flip8 F776B 512GB - Graphite\nProduktdatenblatt (PDF) 1.499,- €*'}
+Gerät: https://www.medimax.de/p/1531859/galaxy-z-fold8-f971b-256gb
+    Frage A (Seite, 140 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy Z Fold8 F971B', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1999, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Samsung Galaxy Z Fold8 F971B 256GB\nMehr erfahren Galaxy Z Fold8 F971B 256GB - Graphite\nProduktdatenblatt (PDF) 1.999,- €*'}
+Gerät: https://www.medimax.de/p/1533158/redmi-note-17-128gb
+    Frage A (Seite, 135 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1533161/redmi-note-17-5g-128gb
+    Frage A (Seite, 135 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1533164/redmi-note-17-pro-5g-256gb
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (206s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (203s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (198s budget left)
+LLM call failed (attempt 6, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (178s budget left)
+LLM call failed (attempt 7, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (155s budget left)
+    Frage A (Seite, 135 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+  0: geklickt=True belegt=False {'geraet': 'Xiaomi REDMI Note 17 Pro 5G 256GB', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': ''}
+Gerät: https://www.medimax.de/p/1533188/redmi-note-17-pro-max-5g-256gb
+    Frage A (Seite, 135 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1535208/galaxy-s26-fe-s741b-128gb
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Frage A (Seite, 139 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': 'Samsung Galaxy S26 FE S741B 128GB', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Samsung Galaxy S26 FE S741B 128GB\nMehr erfahren Galaxy S26 FE S741B 128GB - Pistachio\nProduktdatenblatt (PDF) 799,- €*'}
+Gerät: https://www.medimax.de/p/1536019/redmi-17-5g-128gb
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Frage A (Seite, 150 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=True {'geraet': 'Xiaomi REDMI 17 5G 128GB', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 199.99, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Xiaomi REDMI 17 5G 128GB\nMehr erfahren REDMI 17 5G 128GB - Vivid Orange\nProduktdatenblatt (PDF) 199,99 €*'}
+Gerät: https://www.medimax.de/p/1537085/iphone-18-pro-256gb
+    Frage A (Seite, 134 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1537088/iphone-18-pro-512gb
+    Frage A (Seite, 134 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1537098/iphone-18-pro-max-256gb
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 15.4s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (206s budget left)
+    Frage A (Seite, 131 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1537102/iphone-18-pro-max-512gb
+    Frage A (Seite, 131 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1539283/v80-max-128gb
+LLM call failed (attempt 1, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Frage A (Seite, 140 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1539495/v80-vita-256gb
+    Frage A (Seite, 141 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.medimax.de/p/1539567/galaxy-a18-a185b-128gb
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+    Frage A (Seite, 150 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy A18 A185B', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 219.0, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Samsung Galaxy A18 A185B 128GB\nMehr erfahren Galaxy A18 A185B 128GB - Black\nProduktdatenblatt (PDF) 219,- €*'}
+Gerät: https://www.medimax.de/p/1542743/redmi-17-256gb
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+    Frage A (Seite, 150 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+LLM call failed (attempt 1, busy after 13.6s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 1s (226s budget left)
+LLM call failed (attempt 2, busy after 0.8s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 2s (225s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (222s budget left)
+LLM call failed (attempt 4, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (219s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (214s budget left)
+LLM call failed (attempt 6, busy after 0.3s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 8s (209s budget left)
+LLM call failed (attempt 7, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (186s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (177s budget left)
+LLM call failed (attempt 9, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 15s (167s budget left)
+LLM call failed (attempt 10, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 22s (137s budget left)
+LLM call failed (attempt 11, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 34s (99s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Xiaomi REDMI 17 256GB', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 199.99, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Mehr erfahren REDMI 17 256GB - Black Produktdatenblatt (PDF) 199,99 €*'}
+Gerät: https://www.medimax.de/p/1461423/iphone-16-128gb
+LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (221s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (203s budget left)
+    Frage A (Seite, 133 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Apple iPhone 16 128GB', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 999.0, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Apple iPhone 16 128GB\nMehr erfahren iPhone 16 128GB - Schwarz\nProduktdatenblatt (PDF) 999,- €*'}
+Gerät: https://www.medimax.de/p/1473766/galaxy-s25-ultra-s938b-512gb
+    Frage A (Seite, 51 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': None}
+Gerät: https://www.medimax.de/p/1489601/blade-a56-64gb
+    Frage A (Seite, 51 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': None}
+Gerät: https://www.medimax.de/p/1491746/galaxy-z-flip7-fe-f761b-256gb
+    Frage A (Seite, 51 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': None}
+Gerät: https://www.medimax.de/p/1498694/iphone-17-256gb
+    Frage A (Seite, 135 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (222s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (218s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (213s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Apple iPhone 17', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1099, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Mehr erfahren iPhone 17 256GB - Lavendel\nProduktdatenblatt (PDF) 1.099,- €*\nHerstellerinformationen Apple iPhone 17 — 256 GB · Lavendel'}
+Gerät: https://www.medimax.de/p/1498968/iphone-17-512gb
+    Frage A (Seite, 51 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': None}
+Gerät: https://www.medimax.de/p/1498973/iphone-17-pro-256gb
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (206s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (203s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (198s budget left)
+    Frage A (Seite, 136 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Apple iPhone 17 Pro', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1299.0, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'iPhone17-Produkte iPhone 17 Pro 256GB Mehr erfahren iPhone 17 Pro 256GB - Tiefblau Produktdatenblatt (PDF) 1.299,- €* Herstellerinformationen Apple iPhone 17 Pro — 256 GB (Tiefblau)'}
+Gerät: https://www.medimax.de/p/1498981/iphone-17-pro-max-256gb
+LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (Seite, 138 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=True {'geraet': 'iPhone 17 Pro Max 256GB', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1449.0, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'iPhone 17 Pro Max 256GB - Cosmic Orange Produktdatenblatt (PDF) 1.449,- €*'}
+Gerät: https://www.medimax.de/p/1499003/iphone-air-1tb
+    Frage A (Seite, 51 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': None}
+Gerät: https://www.medimax.de/p/1507518/redmi-note-15-pro-5g-512gb
+    Frage A (Seite, 51 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': None}
+Gerät: https://www.medimax.de/p/1531855/galaxy-z-fold8-ultra-f976b-256gb
+    Frage A (Seite, 51 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': None}
+Gerät: https://www.medimax.de/p/1531857/galaxy-z-fold8-ultra-f976b-512gb
+    Frage A (Seite, 51 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': None}
+Gerät: https://www.medimax.de/p/1537097/iphone-18-pro-2tb
+    Frage A (Seite, 51 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': None}
+Gerät: https://www.medimax.de/p/1538963/blade-a35e-64gb
+    Frage A (Seite, 139 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=True {'geraet': 'ZTE Blade A35e 64GB', 'speicher_gb': 64, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 99.99, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Produktdatenblatt (PDF) 99,99 €*'}
+
+# Gerätepreise, eine Methode
+
+Modell nvidia3:moonshotai/kimi-k3.1-pro; 81 KI-Aufrufe, Eingabe ca. 134698 Token, größter 2398, längster 193 s; Dauer 54.3 min
+
+| Gerät | Achsen | Soll | geklickt | belegt | KI-Ausfall |
+|---|---|---|---|---|---|
+| https://www.medimax.de/p/1477175/galaxy-a56-5g-a566b-128gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1495906/galaxy-a17-5g-a176b-128gb | {} | 1 | 1/1 | 0 | – |
+| https://www.medimax.de/p/1498034/galaxy-s25-fe-s731b-128gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1498976/iphone-17-pro-512gb | {} | 1 | 1/1 | 1 | – |
+| https://www.medimax.de/p/1498985/iphone-17-pro-max-512gb | {} | 1 | 1/1 | 0 | – |
+| https://www.medimax.de/p/1500560/15t-256gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1500564/15t-pro-512gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1504717/focus-2-5g-256gb | {} | 1 | 1/1 | 0 | – |
+| https://www.medimax.de/p/1504812/galaxy-a17-a175f-128gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1507515/redmi-note-15-pro-5g-256gb | {} | 1 | 1/1 | 1 | – |
+| https://www.medimax.de/p/1507837/gs6-128gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1507838/gs6-pro-256gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1514136/galaxy-s26-s942b-256gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1514142/galaxy-s26-s942b-512gb | {} | 1 | 1/1 | 0 | – |
+| https://www.medimax.de/p/1514167/galaxy-s26-s947b-256gb | {} | 1 | 1/1 | 0 | – |
+| https://www.medimax.de/p/1514174/galaxy-s26-ultra-s948b-256gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1514177/galaxy-s26-ultra-s948b-512gb | {} | 1 | 1/1 | 1 | – |
+| https://www.medimax.de/p/1514180/17-512gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1514183/17-ultra-512gb | {} | 1 | 1/1 | 0 | – |
+| https://www.medimax.de/p/1514628/moto-g17-128gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1514630/moto-g67-128gb | {} | 1 | 1/1 | 0 | – |
+| https://www.medimax.de/p/1514631/moto-g77-256gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1515876/iphone-17e-256gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1518879/galaxy-a37-5g-a376b-128gb | {} | 1 | 1/1 | 1 | – |
+| https://www.medimax.de/p/1518883/galaxy-a37-5g-a376b-256gb | {} | 1 | 1/1 | 0 | – |
+| https://www.medimax.de/p/1518895/galaxy-a57-5g-a576b-128gb | {} | 1 | 1/1 | 1 | – |
+| https://www.medimax.de/p/1518901/galaxy-a57-5g-a576b-256gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1523805/17t-256gb | {} | 1 | 1/1 | 0 | – |
+| https://www.medimax.de/p/1523808/17t-pro-512gb | {} | 1 | 1/1 | 1 | – |
+| https://www.medimax.de/p/1525129/galaxy-a27-5g-a276b-128gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1526396/redmi-15c-5g-256gb | {} | 1 | 1/1 | 1 | – |
+| https://www.medimax.de/p/1531849/galaxy-z-flip8-f776b-256gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1531850/galaxy-z-flip8-f776b-512gb | {} | 1 | 1/1 | 1 | – |
+| https://www.medimax.de/p/1531859/galaxy-z-fold8-f971b-256gb | {} | 1 | 1/1 | 1 | – |
+| https://www.medimax.de/p/1533158/redmi-note-17-128gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1533161/redmi-note-17-5g-128gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1533164/redmi-note-17-pro-5g-256gb | {} | 1 | 1/1 | 0 | – |
+| https://www.medimax.de/p/1533188/redmi-note-17-pro-max-5g-256gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1535208/galaxy-s26-fe-s741b-128gb | {} | 1 | 1/1 | 0 | – |
+| https://www.medimax.de/p/1536019/redmi-17-5g-128gb | {} | 1 | 1/1 | 1 | – |
+| https://www.medimax.de/p/1537085/iphone-18-pro-256gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1537088/iphone-18-pro-512gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1537098/iphone-18-pro-max-256gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1537102/iphone-18-pro-max-512gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1539283/v80-max-128gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1539495/v80-vita-256gb | {} | 1 | 0/0 | 0 | – |
+| https://www.medimax.de/p/1539567/galaxy-a18-a185b-128gb | {} | 1 | 1/1 | 1 | – |
+| https://www.medimax.de/p/1542743/redmi-17-256gb | {} | 1 | 1/1 | 1 | – |
+| https://www.medimax.de/p/1461423/iphone-16-128gb | {} | 1 | 1/1 | 1 | – |
+| https://www.medimax.de/p/1473766/galaxy-s25-ultra-s938b-512gb | {} | 1 | 1/1 | 0 | – |
+| https://www.medimax.de/p/1489601/blade-a56-64gb | {} | 1 | 1/1 | 0 | – |
+| https://www.medimax.de/p/1491746/galaxy-z-flip7-fe-f761b-256gb | {} | 1 | 1/1 | 0 | – |
+| https://www.medimax.de/p/1498694/iphone-17-256gb | {} | 1 | 1/1 | 1 | – |
+| https://www.medimax.de/p/1498968/iphone-17-512gb | {} | 1 | 1/1 | 0 | – |
+| https://www.medimax.de/p/1498973/iphone-17-pro-256gb | {} | 1 | 1/1 | 1 | – |
+| https://www.medimax.de/p/1498981/iphone-17-pro-max-256gb | {} | 1 | 1/1 | 1 | – |
+| https://www.medimax.de/p/1499003/iphone-air-1tb | {} | 1 | 1/1 | 0 | – |
+| https://www.medimax.de/p/1507518/redmi-note-15-pro-5g-512gb | {} | 1 | 1/1 | 0 | – |
+| https://www.medimax.de/p/1531855/galaxy-z-fold8-ultra-f976b-256gb | {} | 1 | 1/1 | 0 | – |
+| https://www.medimax.de/p/1531857/galaxy-z-fold8-ultra-f976b-512gb | {} | 1 | 1/1 | 0 | – |
+| https://www.medimax.de/p/1537097/iphone-18-pro-2tb | {} | 1 | 1/1 | 0 | – |
+| https://www.medimax.de/p/1538963/blade-a35e-64gb | {} | 1 | 1/1 | 1 | – |
+
+Quote: 17 von 62 Kombinationen mit belegtem Preis
+KI-Ausfall (nicht gezählt, nicht geklickt): 0 Geräte
+

@@ -1,0 +1,596 @@
+=== Vodafone: https://www.vodafone.de/privat/handys-tablets-tarife/alle-smartphones.html (Kette ['nvidia3:moonshotai/kimi-k3.1-pro', 'nvidia4:moonshotai/kimi-k3.1-pro', 'nvidia2:moonshotai/kimi-k3.1-pro', 'nvidia:moonshotai/kimi-k3.1-pro', 'google:gemini-3.5-flash-lite', 'google:gemma-4-31b-it'])
+Gerät: https://www.vodafone.de/privat/handys/fairphone-6.html
+    Frage A (Seite, 124 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 4}, erst_klicken 28, einmalkauf 21; roh {"speicher": [17], "tarif": [], "zahlweise": [18, 19, 20, 21], "einmalkauf": 21, "erst_klicken": 28}
+  „Zur Tarifauswahl“ öffnet Stufe 1
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Frage A (Seite, 150 Elemente): {'speicher': 0, 'tarif': 5, 'zahlweise': 1}, erst_klicken 52, einmalkauf None; roh {"speicher": [], "tarif": [24, 25, 26, 27, 28], "zahlweise": [39], "einmalkauf": null, "erst_klicken": 52}
+    Frage A (Seite, 150 Elemente): {'speicher': 0, 'tarif': 5, 'zahlweise': 1}, erst_klicken 52, einmalkauf None; roh {"speicher": [], "tarif": [24, 25, 26, 27, 28], "zahlweise": [39], "einmalkauf": null, "erst_klicken": 52}
+  Wahl: zahlweise 4, tarif 5
+    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#ws10-option-picker-item-label-option-picker-gm-tariff-0").first
+  0: geklickt=False belegt=False {}
+    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#ws10-option-picker-item-label-option-picker-gm-tariff-1").first
+  1: geklickt=False belegt=False {}
+    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#ws10-option-picker-item-label-option-picker-gm-tariff-2").first
+  2: geklickt=False belegt=False {}
+    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#ws10-option-picker-item-label-option-picker-gm-tariff-3").first
+  3: geklickt=False belegt=False {}
+    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#ws10-option-picker-item-label-option-picker-gm-tariff-4").first
+  4: geklickt=False belegt=False {}
+    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#ws10-option-picker-item-label-option-picker-gm-tariff-0").first
+  5: geklickt=False belegt=False {}
+    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#ws10-option-picker-item-label-option-picker-gm-tariff-1").first
+  6: geklickt=False belegt=False {}
+    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#ws10-option-picker-item-label-option-picker-gm-tariff-2").first
+  7: geklickt=False belegt=False {}
+    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#ws10-option-picker-item-label-option-picker-gm-tariff-3").first
+  8: geklickt=False belegt=False {}
+    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#ws10-option-picker-item-label-option-picker-gm-tariff-4").first
+  9: geklickt=False belegt=False {}
+    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#ws10-option-picker-item-label-option-picker-gm-tariff-0").first
+  10: geklickt=False belegt=False {}
+    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#ws10-option-picker-item-label-option-picker-gm-tariff-1").first
+  11: geklickt=False belegt=False {}
+    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#ws10-option-picker-item-label-option-picker-gm-tariff-2").first
+  12: geklickt=False belegt=False {}
+    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#ws10-option-picker-item-label-option-picker-gm-tariff-3").first
+  13: geklickt=False belegt=False {}
+    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#ws10-option-picker-item-label-option-picker-gm-tariff-4").first
+  14: geklickt=False belegt=False {}
+    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#ws10-option-picker-item-label-option-picker-gm-tariff-0").first
+  15: geklickt=False belegt=False {}
+    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#ws10-option-picker-item-label-option-picker-gm-tariff-1").first
+  16: geklickt=False belegt=False {}
+    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#ws10-option-picker-item-label-option-picker-gm-tariff-2").first
+  17: geklickt=False belegt=False {}
+    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#ws10-option-picker-item-label-option-picker-gm-tariff-3").first
+  18: geklickt=False belegt=False {}
+    Klick gescheitert: Locator.click: Timeout 8000ms exceeded. | Call log: |   - waiting for locator("#ws10-option-picker-item-label-option-picker-gm-tariff-4").first
+  19: geklickt=False belegt=False {}
+Gerät: https://www.vodafone.de/privat/handys/google-pixel-10a.html
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Frage A (Seite, 150 Elemente): {'speicher': 2, 'tarif': 5, 'zahlweise': 4}, erst_klicken None, einmalkauf 25; roh {"speicher": [20, 21], "tarif": [26, 27, 28, 29, 30], "zahlweise": [22, 23, 24, 25], "einmalkauf": 25, "erst_klicken": null}
+  Wahl: speicher 2, tarif 5, zahlweise 4
+  0: geklickt=True belegt=True {'geraet': 'Google Pixel 10a', 'speicher_gb': 128, 'tarif': '18 GB Mobil XS', 'laufzeit_monate': 24, 'heute_eur': 1, 'anschluss_eur': None, 'rate_eur': 14.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 35.95, 'kasten': 'Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 46,45 € – Angebotspreis 35,95 € pro Monat\nStandardpreis 46,45 € – Angebotspreis 35,95 € pro Monat 46,45 €\n46,45 € 35,95 €\n35,95 € Standard-Versand 9,98 €'}
+  1: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 53,70 € – Angebotspreis 43,20 € pro Monat 53,70 € 43,20 € Standard-Versand 9,98 €'}
+  2: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 75,45 € – Angebotspreis 64,95 € pro Monat 75,45 € 64,95 € Ab dem 13. Monat 21,45 € Standard-Versand 9,98 €'}
+  3: geklickt=True belegt=False {'kasten': 'Einmal 549,90 € einmal 549,90 € Standard-Versand 9,98 €'}
+  4: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 56,45 € – Angebotspreis 44,95 € pro Monat 56,45 € 44,95 € Standard-Versand 9,98 €'}
+  5: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 63,70 € – Angebotspreis 51,70 € pro Monat 63,70 € 51,70 € Standard-Versand 9,98 €'}
+  6: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 85,45 € – Angebotspreis 71,95 € pro Monat 85,45 € 71,95 € Ab dem 13. Monat 31,45 € Standard-Versand 9,98 €'}
+  7: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 549.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Dein neues Smartphone Einmal: 549,90 € einmal. Standard-Versand: 9,98 €.'}
+  8: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 66,45 € – Angebotspreis 44,85 € pro Monat 66,45 € 44,85 € Standard-Versand 9,98 €'}
+  9: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 73,70 € – Angebotspreis 51,60 € pro Monat 73,70 € 51,60 € Standard-Versand 9,98 €'}
+  10: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 95,45 € – Angebotspreis 71,85 € pro Monat 95,45 € 71,85 € Ab dem 13. Monat 31,35 € Standard-Versand 9,98 €'}
+  11: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 549.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Dein neues Smartphone Einmal: 549,90 € einmal. Standard-Versand: 9,98 €.'}
+  12: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 76,45 € – Angebotspreis 51,35 € pro Monat 76,45 € 51,35 € Standard-Versand 9,98 €'}
+  13: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 83,70 € – Angebotspreis 57,85 € pro Monat 83,70 € 57,85 € Standard-Versand 9,98 €'}
+  14: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 105,45 € – Angebotspreis 77,35 € pro Monat 105,45 € 77,35 € Ab dem 13. Monat 38,35 € Standard-Versand 9,98 €'}
+  15: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 549.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Dein neues Smartphone Einmal: 549,90 € einmal. Standard-Versand: 9,98 €.'}
+  16: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 96,45 € – Angebotspreis 63,85 € pro Monat 96,45 € 63,85 € Standard-Versand 9,98 €'}
+  17: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 103,70 € – Angebotspreis 69,60 € pro Monat 103,70 € 69,60 € Standard-Versand 9,98 €'}
+  18: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 125,45 € – Angebotspreis 86,85 € pro Monat 125,45 € 86,85 € Ab dem 13. Monat 52,35 € Standard-Versand 9,98 €'}
+  19: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 549.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Dein neues Smartphone Einmal: 549,90 € einmal. Standard-Versand: 9,98 €.'}
+    Wahl nicht übernommen: „256 GB“
+  20: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  21: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  22: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  23: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  24: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  25: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  26: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  27: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  28: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  29: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  30: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  31: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  32: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  33: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  34: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  35: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  36: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  37: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  38: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  39: geklickt=False belegt=False {}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 39.0s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (185s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (168s budget left)
+LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (165s budget left)
+LLM call failed (attempt 5, busy after 34.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (125s budget left)
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+LLM call failed (attempt 5, busy after 19.7s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (149s budget left)
+LLM call failed (attempt 6, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (129s budget left)
+LLM call failed (attempt 7, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (105s budget left)
+  Kasten vom Code gelesen: 15, davon belegt 15
+Gerät: https://www.vodafone.de/privat/handys/google-pixel-11-pro-xl.html
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+    Frage A (Seite, 140 Elemente): {'speicher': 2, 'tarif': 5, 'zahlweise': 4}, erst_klicken None, einmalkauf 25; roh {"speicher": [20, 21], "tarif": [26, 27, 28, 29, 30], "zahlweise": [22, 23, 24, 25], "einmalkauf": 25, "erst_klicken": null}
+  Wahl: speicher 2, tarif 5, zahlweise 4
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (207s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Google Pixel 11 Pro XL', 'speicher_gb': 256, 'tarif': 'Mobil XS', 'laufzeit_monate': 24, 'heute_eur': 1, 'anschluss_eur': None, 'rate_eur': 34.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 55.95, 'kasten': 'Einmal 1 € einmal 1 € einmal 1 € Pro Monat Standardpreis 66,45 € – Angebotspreis 55,95 € pro Monat Standardpreis 66,45 € – Angebotspreis 55,95 € pro Monat 66,45 € 66,45 € 55,95 € 55,95 € Standard-Versand 9,98 €'}
+  1: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 83,70 € – Angebotspreis 73,20 € pro Monat 83,70 € 73,20 € Standard-Versand 9,98 €'}
+  2: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 135,45 € – Angebotspreis 124,95 € pro Monat 135,45 € 124,95 € Ab dem 13. Monat 21,45 € Standard-Versand 9,98 €'}
+  3: geklickt=True belegt=False {'kasten': 'Einmal 1399,90 € einmal 1399,90 € Standard-Versand 9,98 €'}
+  4: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 76,45 € – Angebotspreis 65,95 € pro Monat 76,45 € 65,95 € Standard-Versand 9,98 €'}
+  5: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 93,70 € – Angebotspreis 83,20 € pro Monat 93,70 € 83,20 € Standard-Versand 9,98 €'}
+  6: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 145,45 € – Angebotspreis 134,95 € pro Monat 145,45 € 134,95 € Ab dem 13. Monat 31,45 € Standard-Versand 9,98 €'}
+  7: geklickt=True belegt=True {'geraet': 'Canyon', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1399.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Einmal 1399,90 € einmal\n1399,90 € einmal 1399,90 €\n1399,90 € Standard-Versand\t9,98 €'}
+  8: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 86,45 € – Angebotspreis 64,85 € pro Monat 86,45 € 64,85 € Standard-Versand 9,98 €'}
+  9: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 103,70 € – Angebotspreis 81,60 € pro Monat 103,70 € 81,60 € Standard-Versand 9,98 €'}
+  10: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 155,45 € – Angebotspreis 131,85 € pro Monat 155,45 € 131,85 € Ab dem 13. Monat 31,35 € Standard-Versand 9,98 €'}
+  11: geklickt=True belegt=True {'geraet': 'Canyon', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1399.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Einmal 1399,90 € einmal\n1399,90 € einmal 1399,90 €\n1399,90 € Standard-Versand\t9,98 €'}
+  12: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 96,45 € – Angebotspreis 71,35 € pro Monat 96,45 € 71,35 € Standard-Versand 9,98 €'}
+  13: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 113,70 € – Angebotspreis 87,85 € pro Monat 113,70 € 87,85 € Standard-Versand 9,98 €'}
+  14: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 165,45 € – Angebotspreis 137,35 € pro Monat 165,45 € 137,35 € Ab dem 13. Monat 38,35 € Standard-Versand 9,98 €'}
+  15: geklickt=True belegt=True {'geraet': 'Canyon', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1399.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Einmal 1399,90 € einmal\n1399,90 € einmal 1399,90 €\n1399,90 € Standard-Versand\t9,98 €'}
+  16: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 116,45 € – Angebotspreis 83,85 € pro Monat 116,45 € 83,85 € Standard-Versand 9,98 €'}
+  17: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 133,70 € – Angebotspreis 99,60 € pro Monat 133,70 € 99,60 € Standard-Versand 9,98 €'}
+  18: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 185,45 € – Angebotspreis 146,85 € pro Monat 185,45 € 146,85 € Ab dem 13. Monat 52,35 € Standard-Versand 9,98 €'}
+  19: geklickt=True belegt=True {'geraet': 'Canyon', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1399.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Einmal 1399,90 € einmal\n1399,90 € einmal 1399,90 €\n1399,90 € Standard-Versand\t9,98 €'}
+  20: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 69,95 € – Angebotspreis 59,45 € pro Monat 69,95 € 59,45 € Standard-Versand 9,98 €'}
+  21: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 88,95 € – Angebotspreis 78,45 € pro Monat 88,95 € 78,45 € Standard-Versand 9,98 €'}
+  22: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 145,95 € – Angebotspreis 135,45 € pro Monat 145,95 € 135,45 € Ab dem 13. Monat 21,45 € Standard-Versand 9,98 €'}
+  23: geklickt=True belegt=False {'kasten': 'Einmal 1529,90 € einmal 1529,90 € Standard-Versand 9,98 €'}
+  24: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 79,95 € – Angebotspreis 69,45 € pro Monat 79,95 € 69,45 € Standard-Versand 9,98 €'}
+  25: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 98,95 € – Angebotspreis 88,45 € pro Monat 98,95 € 88,45 € Standard-Versand 9,98 €'}
+  26: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 155,95 € – Angebotspreis 145,45 € pro Monat 155,95 € 145,45 € Ab dem 13. Monat 31,45 € Standard-Versand 9,98 €'}
+  27: geklickt=True belegt=True {'geraet': 'Canyon', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1529.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Dein neues Smartphone Einmal: 1529,90 € einmal. Standard-Versand: 9,98 €.'}
+  28: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 89,95 € – Angebotspreis 68,35 € pro Monat 89,95 € 68,35 € Standard-Versand 9,98 €'}
+  29: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 108,95 € – Angebotspreis 86,85 € pro Monat 108,95 € 86,85 € Standard-Versand 9,98 €'}
+  30: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 165,95 € – Angebotspreis 142,35 € pro Monat 165,95 € 142,35 € Ab dem 13. Monat 31,35 € Standard-Versand 9,98 €'}
+  31: geklickt=True belegt=True {'geraet': 'Canyon', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1529.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Dein neues Smartphone Einmal: 1529,90 € einmal. Standard-Versand: 9,98 €.'}
+  32: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 99,95 € – Angebotspreis 74,85 € pro Monat 99,95 € 74,85 € Standard-Versand 9,98 €'}
+  33: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 118,95 € – Angebotspreis 93,10 € pro Monat 118,95 € 93,10 € Standard-Versand 9,98 €'}
+  34: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 175,95 € – Angebotspreis 147,85 € pro Monat 175,95 € 147,85 € Ab dem 13. Monat 38,35 € Standard-Versand 9,98 €'}
+  35: geklickt=True belegt=True {'geraet': 'Canyon', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1529.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Dein neues Smartphone Einmal: 1529,90 € einmal. Standard-Versand: 9,98 €.'}
+  36: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 119,95 € – Angebotspreis 87,35 € pro Monat 119,95 € 87,35 € Standard-Versand 9,98 €'}
+  37: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 138,95 € – Angebotspreis 104,85 € pro Monat 138,95 € 104,85 € Standard-Versand 9,98 €'}
+  38: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 195,95 € – Angebotspreis 157,35 € pro Monat 195,95 € 157,35 € Ab dem 13. Monat 52,35 € Standard-Versand 9,98 €'}
+  39: geklickt=True belegt=True {'geraet': 'Canyon', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1529.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Dein neues Smartphone Einmal: 1529,90 € einmal. Standard-Versand: 9,98 €.'}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (207s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (189s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (168s budget left)
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+  Kasten vom Code gelesen: 31, davon belegt 14
+Gerät: https://www.vodafone.de/privat/handys/google-pixel-11-pro.html
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+    Frage A (Seite, 150 Elemente): {'speicher': 2, 'tarif': 5, 'zahlweise': 4}, erst_klicken None, einmalkauf 25; roh {"speicher": [20, 21], "tarif": [26, 27, 28, 29, 30], "zahlweise": [22, 23, 24, 25], "einmalkauf": 25, "erst_klicken": null}
+  Wahl: speicher 2, tarif 5, zahlweise 4
+  1: geklickt=True belegt=True {'geraet': 'Google Pixel 11 Pro', 'speicher_gb': 256, 'tarif': 'Mobil XS', 'laufzeit_monate': 24, 'heute_eur': 1, 'anschluss_eur': None, 'rate_eur': 36, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 67.95, 'kasten': 'Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 67,95 € – Angebotspreis 57,45 € pro Monat\nStandardpreis 67,95 € – Angebotspreis 57,45 € pro Monat 67,95 €\n67,95 € 57,45 €\n57,45 € Standard-Versand\t9,98 €'}
+  2: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 103,95 € – Angebotspreis 93,45 € pro Monat 103,95 € 93,45 € Ab dem 13. Monat 21,45 € Standard-Versand 9,98 €'}
+  3: geklickt=True belegt=False {'kasten': 'Einmal 1199,90 € einmal 1199,90 € Standard-Versand 9,98 €'}
+  4: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 65,95 € – Angebotspreis 55,45 € pro Monat 65,95 € 55,45 € Standard-Versand 9,98 €'}
+  5: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 77,95 € – Angebotspreis 67,45 € pro Monat 77,95 € 67,45 € Standard-Versand 9,98 €'}
+  6: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 113,95 € – Angebotspreis 103,45 € pro Monat 113,95 € 103,45 € Ab dem 13. Monat 31,45 € Standard-Versand 9,98 €'}
+  8: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 75,95 € – Angebotspreis 54,35 € pro Monat 75,95 € 54,35 € Standard-Versand 9,98 €'}
+  9: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 87,95 € – Angebotspreis 65,85 € pro Monat 87,95 € 65,85 € Standard-Versand 9,98 €'}
+  10: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 123,95 € – Angebotspreis 100,35 € pro Monat 123,95 € 100,35 € Ab dem 13. Monat 31,35 € Standard-Versand 9,98 €'}
+  12: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 85,95 € – Angebotspreis 60,85 € pro Monat 85,95 € 60,85 € Standard-Versand 9,98 €'}
+  13: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 97,95 € – Angebotspreis 72,10 € pro Monat 97,95 € 72,10 € Standard-Versand 9,98 €'}
+  14: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 133,95 € – Angebotspreis 105,85 € pro Monat 133,95 € 105,85 € Ab dem 13. Monat 38,35 € Standard-Versand 9,98 €'}
+  16: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 105,95 € – Angebotspreis 73,35 € pro Monat 105,95 € 73,35 € Standard-Versand 9,98 €'}
+  17: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 117,95 € – Angebotspreis 83,85 € pro Monat 117,95 € 83,85 € Standard-Versand 9,98 €'}
+  18: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 153,95 € – Angebotspreis 115,35 € pro Monat 153,95 € 115,35 € Ab dem 13. Monat 52,35 € Standard-Versand 9,98 €'}
+  20: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 59,45 € – Angebotspreis 48,95 € pro Monat 59,45 € 48,95 € Standard-Versand 9,98 €'}
+  21: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 73,20 € – Angebotspreis 62,70 € pro Monat 73,20 € 62,70 € Standard-Versand 9,98 €'}
+  22: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 114,45 € – Angebotspreis 103,95 € pro Monat 114,45 € 103,95 € Ab dem 13. Monat 21,45 € Standard-Versand 9,98 €'}
+  23: geklickt=True belegt=False {'kasten': 'Einmal 1329,90 € einmal 1329,90 € Standard-Versand 9,98 €'}
+  24: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 69,45 € – Angebotspreis 58,95 € pro Monat 69,45 € 58,95 € Standard-Versand 9,98 €'}
+  25: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 83,20 € – Angebotspreis 72,70 € pro Monat 83,20 € 72,70 € Standard-Versand 9,98 €'}
+  26: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 124,45 € – Angebotspreis 113,95 € pro Monat 124,45 € 113,95 € Ab dem 13. Monat 31,45 € Standard-Versand 9,98 €'}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (207s budget left)
+LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (204s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (184s budget left)
+LLM call failed (attempt 6, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (178s budget left)
+LLM call failed (attempt 7, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (155s budget left)
+LLM call failed (attempt 8, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (147s budget left)
+LLM call failed (attempt 9, busy after 14.7s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 15s (123s budget left)
+LLM call failed (attempt 10, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 22s (92s budget left)
+LLM call failed (attempt 11, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 34s (55s budget left)
+Model nvidia3:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 12 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=1500)
+  KI nvidia3:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 12 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue
+  27: geklickt=True belegt=False {'geraet': 'Canyon', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': 0, 'heute_eur': 1329.9, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': 'Canyon\n512 GB 1329,90 € einmal\nEinmal 1329,90 €'}
+  28: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 79,45 € – Angebotspreis 57,85 € pro Monat 79,45 € 57,85 € Standard-Versand 9,98 €'}
+  29: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 93,20 € – Angebotspreis 71,10 € pro Monat 93,20 € 71,10 € Standard-Versand 9,98 €'}
+  30: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 134,45 € – Angebotspreis 110,85 € pro Monat 134,45 € 110,85 € Ab dem 13. Monat 31,35 € Standard-Versand 9,98 €'}
+  31: geklickt=True belegt=False {'geraet': 'Canyon', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': 0, 'heute_eur': 1329.9, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': 'Canyon\n512 GB 1329,90 € einmal\nEinmal 1329,90 €'}
+  32: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 89,45 € – Angebotspreis 64,35 € pro Monat 89,45 € 64,35 € Standard-Versand 9,98 €'}
+  33: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 103,20 € – Angebotspreis 77,35 € pro Monat 103,20 € 77,35 € Standard-Versand 9,98 €'}
+  34: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 144,45 € – Angebotspreis 116,35 € pro Monat 144,45 € 116,35 € Ab dem 13. Monat 38,35 € Standard-Versand 9,98 €'}
+  35: geklickt=True belegt=False {'geraet': 'Canyon', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': 0, 'heute_eur': 1329.9, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': 'Canyon\n512 GB 1329,90 € einmal\nEinmal 1329,90 €'}
+  36: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 109,45 € – Angebotspreis 76,85 € pro Monat 109,45 € 76,85 € Standard-Versand 9,98 €'}
+  37: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 123,20 € – Angebotspreis 89,10 € pro Monat 123,20 € 89,10 € Standard-Versand 9,98 €'}
+  38: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 164,45 € – Angebotspreis 125,85 € pro Monat 164,45 € 125,85 € Ab dem 13. Monat 52,35 € Standard-Versand 9,98 €'}
+  39: geklickt=True belegt=False {'geraet': 'Canyon', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': 0, 'heute_eur': 1329.9, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': 'Canyon\n512 GB 1329,90 € einmal\nEinmal 1329,90 €'}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (188s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (168s budget left)
+LLM call failed (attempt 6, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (163s budget left)
+LLM call failed (attempt 7, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (140s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (132s budget left)
+LLM call failed (attempt 9, busy after 0.4s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 15s (122s budget left)
+LLM call failed (attempt 10, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 22s (92s budget left)
+LLM call failed (attempt 11, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 34s (54s budget left)
+Model nvidia3:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 12 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=1500)
+  KI nvidia3:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 12 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+  KI nvidia3:moonshotai/kimi-k3.1-pro: Antwort ohne JSON: 'Ich brauche die ursprünglichen Kostenkästen, um die angeforderten Informationen zu extrahieren.'
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia3:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall: https://www.vodafone.de/privat/handys/google-pixel-11-pro.html später erneut (1/3)
+Gerät: https://www.vodafone.de/privat/handys/google-pixel-11.html
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (222s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (204s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (184s budget left)
+LLM call failed (attempt 6, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (163s budget left)
+    Frage A (Seite, 150 Elemente): {'speicher': 2, 'tarif': 5, 'zahlweise': 4}, erst_klicken None, einmalkauf 25; roh {"speicher": [20, 21], "tarif": [26, 27, 28, 29, 30], "zahlweise": [22, 23, 24, 25], "einmalkauf": 25, "erst_klicken": null}
+  Wahl: speicher 2, tarif 5, zahlweise 4
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 0.7s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 3s (206s budget left)
+LLM call failed (attempt 4, busy after 0.5s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 5s (203s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (182s budget left)
+LLM call failed (attempt 6, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (177s budget left)
+LLM call failed (attempt 7, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (154s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (146s budget left)
+LLM call failed (attempt 9, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 15s (121s budget left)
+LLM call failed (attempt 10, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 22s (91s budget left)
+LLM call failed (attempt 11, busy after 14.8s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 34s (54s budget left)
+Model nvidia3:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 12 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=1500)
+  KI nvidia3:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 12 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue
+  0: geklickt=True belegt=False {'geraet': 'Google Pixel 11', 'speicher_gb': 256, 'tarif': 'Mobil XS', 'laufzeit_monate': 24, 'heute_eur': 1.0, 'anschluss_eur': 0, 'rate_eur': 18.5, 'raten': 36, 'schlussrate_eur': 0, 'tarif_eur': 39.95, 'monat_gesamt_eur': 0, 'kasten': 'Frost, 256 GB 1 € einmal, 36 Raten 18,50 €, 18 GB Mobil XS, Nein'}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+  1: geklickt=True belegt=True {'geraet': 'Google Pixel 11', 'speicher_gb': 256, 'tarif': 'Mobil XS', 'laufzeit_monate': 24, 'heute_eur': 1, 'anschluss_eur': None, 'rate_eur': 27.75, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 49.2, 'kasten': 'Google Pixel 11 Mobil XS mit 18 GB\nEinmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 59,70 € – Angebotspreis 49,20 € pro Monat\nStandardpreis 59,70 € – Angebotspreis 49,20 € pro Monat 59,70 €\n59,70 € 49,20 €\n49,20 € Standard-Versand\t9,98 €'}
+  2: geklickt=True belegt=False {'kasten': 'Google Pixel 11 Mobil XS mit 18 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 87,45 € – Angebotspreis 76,95 € pro Monat 87,45 € 76,95 € Ab dem 13. Monat 21,45 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern'}
+  3: geklickt=True belegt=False {'kasten': 'Google Pixel 11 ohne Vertrag Preisübersicht Einmal 999,90 € einmal 999,90 € Standard-Versand 9,98 € Weiter mit diesem Angebot Schon Kund:in? Vertrag verlängern'}
+  4: geklickt=True belegt=False {'kasten': 'Google Pixel 11 Mobil S mit 35 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 60,45 € – Angebotspreis 49,95 € pro Monat 60,45 € 49,95 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern'}
+  5: geklickt=True belegt=False {'kasten': 'Google Pixel 11 Mobil S mit 35 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 69,70 € – Angebotspreis 59,20 € pro Monat 69,70 € 59,20 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern'}
+  6: geklickt=True belegt=False {'kasten': 'Google Pixel 11 Mobil S mit 35 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 97,45 € – Angebotspreis 86,95 € pro Monat 97,45 € 86,95 € Ab dem 13. Monat 31,45 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern'}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (207s budget left)
+LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (204s budget left)
+LLM call failed (attempt 5, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (199s budget left)
+LLM call failed (attempt 6, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (194s budget left)
+LLM call failed (attempt 7, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (170s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (162s budget left)
+LLM call failed (attempt 9, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 15s (137s budget left)
+LLM call failed (attempt 10, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 22s (107s budget left)
+LLM call failed (attempt 11, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 34s (69s budget left)
+Model nvidia3:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 12 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=1500)
+  KI nvidia3:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 12 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue
+  7: geklickt=True belegt=True {'geraet': 'Google Pixel 11', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': 0, 'heute_eur': 999.9, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': 'Einmal: 999,90 € einmal.'}
+  8: geklickt=True belegt=False {'kasten': 'Google Pixel 11 Mobil M mit 60 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 70,45 € – Angebotspreis 48,85 € pro Monat 70,45 € 48,85 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern'}
+  9: geklickt=True belegt=False {'kasten': 'Google Pixel 11 Mobil M mit 60 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 79,70 € – Angebotspreis 57,60 € pro Monat 79,70 € 57,60 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern'}
+  10: geklickt=True belegt=False {'kasten': 'Google Pixel 11 Mobil M mit 60 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 107,45 € – Angebotspreis 83,85 € pro Monat 107,45 € 83,85 € Ab dem 13. Monat 31,35 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern'}
+  11: geklickt=True belegt=True {'geraet': 'Google Pixel 11', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': 0, 'heute_eur': 999.9, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': 'Einmal: 999,90 € einmal.'}
+  12: geklickt=True belegt=False {'kasten': 'Google Pixel 11 Mobil L mit 120 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 80,45 € – Angebotspreis 55,35 € pro Monat 80,45 € 55,35 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern'}
+  13: geklickt=True belegt=False {'kasten': 'Google Pixel 11 Mobil L mit 120 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 89,70 € – Angebotspreis 63,85 € pro Monat 89,70 € 63,85 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern'}
+  14: geklickt=True belegt=False {'kasten': 'Google Pixel 11 Mobil L mit 120 GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 117,45 € – Angebotspreis 89,35 € pro Monat 117,45 € 89,35 € Ab dem 13. Monat 38,35 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern'}
+  15: geklickt=True belegt=True {'geraet': 'Google Pixel 11', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': 0, 'heute_eur': 999.9, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': 'Einmal: 999,90 € einmal.'}
+  16: geklickt=True belegt=False {'kasten': 'Google Pixel 11 Mobil XL mit unbegrenzten GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 100,45 € – Angebotspreis 67,85 € pro Monat 100,45 € 67,85 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern'}
+  17: geklickt=True belegt=False {'kasten': 'Google Pixel 11 Mobil XL mit unbegrenzten GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 109,70 € – Angebotspreis 75,60 € pro Monat 109,70 € 75,60 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern'}
+  18: geklickt=True belegt=False {'kasten': 'Google Pixel 11 Mobil XL mit unbegrenzten GB Preisübersicht Einmal 1 € einmal 1 € Pro Monat Standardpreis 137,45 € – Angebotspreis 98,85 € pro Monat 137,45 € 98,85 € Ab dem 13. Monat 52,35 € Standard-Versand 9,98 € Kein Anschlusspreis. Weiter mit diesem Angebot Zur Tarifübersicht Schon Kund:in? Vertrag verlängern'}
+  19: geklickt=True belegt=True {'geraet': 'Google Pixel 11', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': 0, 'heute_eur': 999.9, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': 'Einmal: 999,90 € einmal.'}
+    Wahl nicht übernommen: „512 GB“
+  20: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  21: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  22: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  23: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  24: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  25: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  26: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  27: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  28: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  29: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  30: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  31: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  32: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  33: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  34: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  35: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  36: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  37: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  38: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  39: geklickt=False belegt=False {}
+  Kasten vom Code gelesen: 14, davon belegt 14
+Gerät: https://www.vodafone.de/privat/handys/hmd-fusion-x1.html
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (207s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (188s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (168s budget left)
+LLM call failed (attempt 6, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (148s budget left)
+LLM call failed (attempt 7, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (125s budget left)
+LLM call failed (attempt 8, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15002, limit=15000)","type":"Over - retrying in 10s (102s budget left)
+LLM call failed (attempt 9, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 15s (77s budget left)
+LLM call failed (attempt 10, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 22s (47s budget left)
+Model nvidia3:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 11 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=1500)
+  KI nvidia3:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 11 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue
+    Frage A (Seite, 132 Elemente): {'speicher': 1, 'tarif': 5, 'zahlweise': 5}, erst_klicken None, einmalkauf 21; roh {"speicher": [17], "tarif": [22, 23, 24, 25, 26], "zahlweise": [17, 18, 19, 20, 21], "einmalkauf": 21, "erst_klicken": null}
+  Wahl: tarif 5, zahlweise 5
+LLM call failed (attempt 1, busy after 0.1s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (222s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (203s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (183s budget left)
+  0: geklickt=True belegt=True {'geraet': 'HMD Fusion X1', 'speicher_gb': 128, 'tarif': 'Mobil XS', 'laufzeit_monate': 24, 'heute_eur': 1, 'anschluss_eur': None, 'rate_eur': 22.5, 'raten': 12, 'schlussrate_eur': None, 'tarif_eur': 54.45, 'monat_gesamt_eur': 43.95, 'kasten': 'Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 54,45 € – Angebotspreis 43,95 € pro Monat\nStandardpreis 54,45 € – Angebotspreis 43,95 € pro Monat 54,45 €\n54,45 € 43,95 €\n43,95 € Ab dem 13. Monat 21,45 €\nAb dem 13. Monat 21,45 € Standard-Versand 9,98 €'}
+  1: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 39,45 € – Angebotspreis 28,95 € pro Monat 39,45 € 28,95 € Standard-Versand 9,98 €'}
+  2: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 43,20 € – Angebotspreis 32,70 € pro Monat 43,20 € 32,70 € Standard-Versand 9,98 €'}
+  3: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 54,45 € – Angebotspreis 43,95 € pro Monat 54,45 € 43,95 € Ab dem 13. Monat 21,45 € Standard-Versand 9,98 €'}
+  4: geklickt=True belegt=False {'kasten': 'Einmal 279,90 € einmal 279,90 € Standard-Versand 9,98 €'}
+LLM call failed (attempt 1, busy after 0.2s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (222s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (203s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (183s budget left)
+LLM call failed (attempt 6, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (163s budget left)
+LLM call failed (attempt 7, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (155s budget left)
+  5: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 279.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Einmal 279,90 € einmal\n279,90 € einmal 279,90 €\n279,90 € Standard-Versand\t9,98 €'}
+  6: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 49,45 € – Angebotspreis 37,95 € pro Monat 49,45 € 37,95 € Standard-Versand 9,98 €'}
+  7: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 53,20 € – Angebotspreis 41,20 € pro Monat 53,20 € 41,20 € Standard-Versand 9,98 €'}
+  8: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 64,45 € – Angebotspreis 50,95 € pro Monat 64,45 € 50,95 € Ab dem 13. Monat 31,45 € Standard-Versand 9,98 €'}
+LLM call failed (attempt 1, busy after 0.8s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 1s (239s budget left)
+  9: geklickt=True belegt=True {'geraet': 'HMD Fusion X1', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 279.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Dein neues Smartphone Einmal: 279,90 € einmal. Standard-Versand: 9,98 €.'}
+  10: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 279.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Einmal 279,90 € einmal\n279,90 € einmal 279,90 €\n279,90 € Standard-Versand\t9,98 €'}
+  11: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 59,45 € – Angebotspreis 37,85 € pro Monat 59,45 € 37,85 € Standard-Versand 9,98 €'}
+  12: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 63,20 € – Angebotspreis 41,10 € pro Monat 63,20 € 41,10 € Standard-Versand 9,98 €'}
+  13: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 74,45 € – Angebotspreis 50,85 € pro Monat 74,45 € 50,85 € Ab dem 13. Monat 31,35 € Standard-Versand 9,98 €'}
+  14: geklickt=True belegt=True {'geraet': 'HMD Fusion X1', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 279.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Dein neues Smartphone Einmal: 279,90 € einmal. Standard-Versand: 9,98 €.'}
+  15: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 279.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Einmal 279,90 € einmal\n279,90 € einmal 279,90 €\n279,90 € Standard-Versand\t9,98 €'}
+  16: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 69,45 € – Angebotspreis 44,35 € pro Monat 69,45 € 44,35 € Standard-Versand 9,98 €'}
+  17: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 73,20 € – Angebotspreis 47,35 € pro Monat 73,20 € 47,35 € Standard-Versand 9,98 €'}
+  18: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 84,45 € – Angebotspreis 56,35 € pro Monat 84,45 € 56,35 € Ab dem 13. Monat 38,35 € Standard-Versand 9,98 €'}
+  19: geklickt=True belegt=True {'geraet': 'HMD Fusion X1', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 279.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Dein neues Smartphone Einmal: 279,90 € einmal. Standard-Versand: 9,98 €.'}
+  20: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 279.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Einmal 279,90 € einmal\n279,90 € einmal 279,90 €\n279,90 € Standard-Versand\t9,98 €'}
+  21: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 89,45 € – Angebotspreis 56,85 € pro Monat 89,45 € 56,85 € Standard-Versand 9,98 €'}
+  22: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 93,20 € – Angebotspreis 59,10 € pro Monat 93,20 € 59,10 € Standard-Versand 9,98 €'}
+  23: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 104,45 € – Angebotspreis 65,85 € pro Monat 104,45 € 65,85 € Ab dem 13. Monat 52,35 € Standard-Versand 9,98 €'}
+  24: geklickt=True belegt=True {'geraet': 'HMD Fusion X1', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 279.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Dein neues Smartphone Einmal: 279,90 € einmal. Standard-Versand: 9,98 €.'}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (153s budget left)
+LLM call failed (attempt 6, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (133s budget left)
+LLM call failed (attempt 7, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (110s budget left)
+LLM call failed (attempt 8, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (102s budget left)
+LLM call failed (attempt 9, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 15s (92s budget left)
+Model nvidia3:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 10 attempts / 240s budget: The read operation timed out)
+  KI nvidia3:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 10 attempts / 240s budget: The read operation timed out
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+  Kasten vom Code gelesen: 16, davon belegt 10
+Gerät: https://www.vodafone.de/privat/handys/iphone-16.html
+    Frage A (Seite, 149 Elemente): {'speicher': 1, 'tarif': 5, 'zahlweise': 4}, erst_klicken None, einmalkauf 25; roh {"speicher": [21], "tarif": [26, 27, 28, 29, 30], "zahlweise": [22, 23, 24, 25], "einmalkauf": 25, "erst_klicken": null}
+  Wahl: tarif 5, zahlweise 4
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+  0: geklickt=True belegt=True {'geraet': 'iPhone 16', 'speicher_gb': 128, 'tarif': 'Mobil XS', 'laufzeit_monate': 24, 'heute_eur': 1, 'anschluss_eur': None, 'rate_eur': 27, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 48.45, 'kasten': 'Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 58,95 € – Angebotspreis 48,45 € pro Monat\nStandardpreis 58,95 € – Angebotspreis 48,45 € pro Monat 58,95 €\n58,95 € 48,45 €\n48,45 € Standard-Versand 9,98 €'}
+  1: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 72,45 € – Angebotspreis 61,95 € pro Monat 72,45 € 61,95 € Standard-Versand 9,98 €'}
+  2: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 112,95 € – Angebotspreis 102,45 € pro Monat 112,95 € 102,45 € Ab dem 13. Monat 21,45 € Standard-Versand 9,98 €'}
+  3: geklickt=True belegt=False {'kasten': 'Einmal 999,90 € einmal 999,90 € Standard-Versand 9,98 €'}
+  4: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 68,95 € – Angebotspreis 58,45 € pro Monat 68,95 € 58,45 € Standard-Versand 9,98 €'}
+  5: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 82,45 € – Angebotspreis 71,95 € pro Monat 82,45 € 71,95 € Standard-Versand 9,98 €'}
+  6: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 122,95 € – Angebotspreis 112,45 € pro Monat 122,95 € 112,45 € Ab dem 13. Monat 31,45 € Standard-Versand 9,98 €'}
+  7: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 999.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Einmal 999,90 € einmal\n999,90 € einmal 999,90 €\n999,90 € Standard-Versand\t9,98 €'}
+  8: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 78,95 € – Angebotspreis 57,35 € pro Monat 78,95 € 57,35 € Standard-Versand 9,98 €'}
+  9: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 92,45 € – Angebotspreis 70,35 € pro Monat 92,45 € 70,35 € Standard-Versand 9,98 €'}
+  10: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 132,95 € – Angebotspreis 109,35 € pro Monat 132,95 € 109,35 € Ab dem 13. Monat 31,35 € Standard-Versand 9,98 €'}
+  11: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 999.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Einmal 999,90 € einmal\n999,90 € einmal 999,90 €\n999,90 € Standard-Versand\t9,98 €'}
+  12: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 88,95 € – Angebotspreis 63,85 € pro Monat 88,95 € 63,85 € Standard-Versand 9,98 €'}
+  13: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 102,45 € – Angebotspreis 76,60 € pro Monat 102,45 € 76,60 € Standard-Versand 9,98 €'}
+  14: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 142,95 € – Angebotspreis 114,85 € pro Monat 142,95 € 114,85 € Ab dem 13. Monat 38,35 € Standard-Versand 9,98 €'}
+  15: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 999.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Einmal 999,90 € einmal\n999,90 € einmal 999,90 €\n999,90 € Standard-Versand\t9,98 €'}
+  16: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 108,95 € – Angebotspreis 76,35 € pro Monat 108,95 € 76,35 € Standard-Versand 9,98 €'}
+  17: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 122,45 € – Angebotspreis 88,35 € pro Monat 122,45 € 88,35 € Standard-Versand 9,98 €'}
+  18: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 162,95 € – Angebotspreis 124,35 € pro Monat 162,95 € 124,35 € Ab dem 13. Monat 52,35 € Standard-Versand 9,98 €'}
+  19: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 999.9, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Einmal 999,90 € einmal\n999,90 € einmal 999,90 €\n999,90 € Standard-Versand\t9,98 €'}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (153s budget left)
+LLM call failed (attempt 6, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (133s budget left)
+LLM call failed (attempt 7, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (110s budget left)
+LLM call failed (attempt 8, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (102s budget left)
+LLM call failed (attempt 9, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 15s (77s budget left)
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+  Kasten vom Code gelesen: 15, davon belegt 15
+Gerät: https://www.vodafone.de/privat/handys/iphone-16e.html
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+LLM call failed (attempt 4, busy after 0.3s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 5s (188s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (168s budget left)
+LLM call failed (attempt 6, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (148s budget left)
+LLM call failed (attempt 7, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (125s budget left)
+LLM call failed (attempt 8, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (102s budget left)
+LLM call failed (attempt 9, busy after 0.2s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 15s (91s budget left)
+LLM call failed (attempt 10, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 22s (61s budget left)
+Model nvidia3:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 11 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=1500)
+  KI nvidia3:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 11 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue
+    Frage A (Seite, 148 Elemente): {'speicher': 1, 'tarif': 5, 'zahlweise': 4}, erst_klicken None, einmalkauf 23; roh {"speicher": [18], "tarif": [24, 25, 26, 27, 28], "zahlweise": [20, 21, 22, 23], "einmalkauf": 23, "erst_klicken": null}
+  Wahl: tarif 5, zahlweise 4
+  0: geklickt=True belegt=True {'geraet': 'iPhone 16e', 'speicher_gb': 128, 'tarif': 'Mobil XS', 'laufzeit_monate': 24, 'heute_eur': 1, 'anschluss_eur': None, 'rate_eur': 18.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 39.95, 'kasten': 'Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 50,45 € – Angebotspreis 39,95 € pro Monat\nStandardpreis 50,45 € – Angebotspreis 39,95 € pro Monat 50,45 €\n50,45 € 39,95 €\n39,95 € Standard-Versand 9,98 €'}
+  1: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 59,70 € – Angebotspreis 49,20 € pro Monat 59,70 € 49,20 € Standard-Versand 9,98 €'}
+  2: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 87,45 € – Angebotspreis 76,95 € pro Monat 87,45 € 76,95 € Ab dem 13. Monat 21,45 € Standard-Versand 9,98 €'}
+  3: geklickt=True belegt=False {'kasten': 'Einmal 699,90 € einmal 699,90 € Standard-Versand 9,98 €'}
+  4: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 60,45 € – Angebotspreis 49,95 € pro Monat 60,45 € 49,95 € Standard-Versand 9,98 €'}
+  5: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 69,70 € – Angebotspreis 59,20 € pro Monat 69,70 € 59,20 € Standard-Versand 9,98 €'}
+  6: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 97,45 € – Angebotspreis 86,95 € pro Monat 97,45 € 86,95 € Ab dem 13. Monat 31,45 € Standard-Versand 9,98 €'}
+LLM call failed (attempt 1, busy after 7.8s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 1s (232s budget left)
+LLM call failed (attempt 2, busy after 0.2s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 2s (231s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 3s (229s budget left)
+LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (226s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 5s (221s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 8s (216s budget left)
+LLM call failed (attempt 7, busy after 3.5s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 8s (204s budget left)
+LLM call failed (attempt 8, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (181s budget left)
+LLM call failed (attempt 9, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 15s (171s budget left)
+LLM call failed (attempt 10, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 22s (141s budget left)
+LLM call failed (attempt 11, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 34s (103s budget left)
+LLM call failed (attempt 12, busy after 0.2s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 51s (69s budget left)
+Model nvidia3:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 13 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=1500)
+  KI nvidia3:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 13 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue
+  7: geklickt=True belegt=True {'geraet': 'iPhone 16e', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': 0, 'heute_eur': 699.9, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': '128 GB 699,90 € einmal\nEinmal 699,90 €'}
+  8: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 70,45 € – Angebotspreis 48,85 € pro Monat 70,45 € 48,85 € Standard-Versand 9,98 €'}
+  9: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 79,70 € – Angebotspreis 57,60 € pro Monat 79,70 € 57,60 € Standard-Versand 9,98 €'}
+  10: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 107,45 € – Angebotspreis 83,85 € pro Monat 107,45 € 83,85 € Ab dem 13. Monat 31,35 € Standard-Versand 9,98 €'}
+  11: geklickt=True belegt=True {'geraet': 'iPhone 16e', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': 0, 'heute_eur': 699.9, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': '128 GB 699,90 € einmal\nEinmal 699,90 €'}
+  12: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 80,45 € – Angebotspreis 55,35 € pro Monat 80,45 € 55,35 € Standard-Versand 9,98 €'}
+  13: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 89,70 € – Angebotspreis 63,85 € pro Monat 89,70 € 63,85 € Standard-Versand 9,98 €'}
+  14: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 117,45 € – Angebotspreis 89,35 € pro Monat 117,45 € 89,35 € Ab dem 13. Monat 38,35 € Standard-Versand 9,98 €'}
+  15: geklickt=True belegt=True {'geraet': 'iPhone 16e', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': 0, 'heute_eur': 699.9, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': '128 GB 699,90 € einmal\nEinmal 699,90 €'}
+  16: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 100,45 € – Angebotspreis 67,85 € pro Monat 100,45 € 67,85 € Standard-Versand 9,98 €'}
+  17: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 109,70 € – Angebotspreis 75,60 € pro Monat 109,70 € 75,60 € Standard-Versand 9,98 €'}
+  18: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 137,45 € – Angebotspreis 98,85 € pro Monat 137,45 € 98,85 € Ab dem 13. Monat 52,35 € Standard-Versand 9,98 €'}
+  19: geklickt=True belegt=True {'geraet': 'iPhone 16e', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': 0, 'heute_eur': 699.9, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': '128 GB 699,90 € einmal\nEinmal 699,90 €'}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+LLM call failed (attempt 5, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (168s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (163s budget left)
+LLM call failed (attempt 7, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (140s budget left)
+LLM call failed (attempt 8, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (117s budget left)
+LLM call failed (attempt 9, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 15s (107s budget left)
+LLM call failed (attempt 10, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 22s (77s budget left)
+LLM call failed (attempt 11, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 34s (54s budget left)
+Model nvidia3:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 12 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=1500)
+  KI nvidia3:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 12 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue
+  Kasten vom Code gelesen: 15, davon belegt 15
+Gerät: https://www.vodafone.de/privat/handys/google-pixel-11-pro.html (Wiederholung, 5 schon gelesen)
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+LLM call failed (attempt 5, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (168s budget left)
+LLM call failed (attempt 6, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (148s budget left)
+LLM call failed (attempt 7, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (140s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (132s budget left)
+LLM call failed (attempt 9, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 15s (107s budget left)
+    Frage A (Seite, 148 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 4}, erst_klicken 32, einmalkauf 25; roh {"speicher": [20, 21], "tarif": [], "zahlweise": [22, 23, 24, 25], "einmalkauf": 25, "erst_klicken": 32}
+  „Weiter mit diesem Angebot“ öffnet Stufe 1
+    Frage A (Seite, 114 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: speicher 2, zahlweise 4
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (153s budget left)
+LLM call failed (attempt 6, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (133s budget left)
+LLM call failed (attempt 7, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (110s budget left)
+LLM call failed (attempt 8, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (87s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Google Pixel 11 Pro', 'speicher_gb': 256, 'tarif': 'Mobil XL', 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': None, 'rate_eur': 24, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 73.35, 'kasten': 'Einmal 1 € einmal\n1 € einmal 1 €\nPro Monat Standardpreis 105,95 € – Angebotspreis 73,35 € pro Monat\nStandardpreis 105,95 € – Angebotspreis 73,35 € pro Monat 105,95 €\n105,95 € 73,35 €\n73,35 € Standard-Versand\t9,98 €'}
+  1: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 117,95 € – Angebotspreis 83,85 € pro Monat 117,95 € 83,85 € Standard-Versand 9,98 €'}
+  2: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 153,95 € – Angebotspreis 115,35 € pro Monat 153,95 € 115,35 € Ab dem 13. Monat 52,35 € Standard-Versand 9,98 €'}
+  3: geklickt=True belegt=False {'kasten': 'Einmal 1199,90 € einmal 1199,90 € Standard-Versand 9,98 €'}
+  4: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 109,45 € – Angebotspreis 76,85 € pro Monat 109,45 € 76,85 € Standard-Versand 9,98 €'}
+  5: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 123,20 € – Angebotspreis 89,10 € pro Monat 123,20 € 89,10 € Standard-Versand 9,98 €'}
+  6: geklickt=True belegt=False {'kasten': 'Einmal 1 € einmal 1 € Pro Monat Standardpreis 164,45 € – Angebotspreis 125,85 € pro Monat 164,45 € 125,85 € Ab dem 13. Monat 52,35 € Standard-Versand 9,98 €'}
+  7: geklickt=True belegt=False {'kasten': 'Einmal 1329,90 € einmal 1329,90 € Standard-Versand 9,98 €'}
+  Kasten vom Code gelesen: 7, davon belegt 2
+
+# Gerätepreise, eine Methode
+
+Modell nvidia3:moonshotai/kimi-k3.1-pro; 46 KI-Aufrufe, Eingabe ca. 46003 Token, größter 1453, längster 298 s; Dauer 151.0 min
+
+| Gerät | Achsen | Soll | geklickt | belegt | KI-Ausfall |
+|---|---|---|---|---|---|
+| https://www.vodafone.de/privat/handys/fairphone-6.html | {'zahlweise': ['36 Raten 15 €', '24 Raten 22,50 €', '12 Raten 45 €', 'Einmal 549,90 €'], 'tarif': ['18 GB', '35 GB', 'Beliebt 60 GB', '120 GB', 'Unbegrenzt']} | 20 | 0/20 | 0 | – |
+| https://www.vodafone.de/privat/handys/google-pixel-10a.html | {'speicher': ['128 GB 1 € einmal', '256 GB'], 'tarif': ['18 GB Mobil XS', '35 GB Mobil S', '60 GB Mobil M', '120 GB Mobil L', 'Unbegrenzt Mobil XL'], 'zahlweise': ['36 Raten 14,50 €', '24 Raten 21,75 €', '12 Raten 43,50 €', 'Einmal 549,90 €']} | 40 | 20/40 | 20 | – |
+| https://www.vodafone.de/privat/handys/google-pixel-11-pro-xl.html | {'speicher': ['256 GB 1 € einmal', '512 GB 1 € einmal'], 'tarif': ['18 GB Mobil XS', '35 GB Mobil S', '60 GB Mobil M', '120 GB Mobil L', 'Unbegrenzt Mobil XL'], 'zahlweise': ['36 Raten 34,50 €', '24 Raten 51,75 €', '12 Raten 103,50 €', 'Einmal 1399,90 €']} | 40 | 40/40 | 23 | – |
+| https://www.vodafone.de/privat/handys/google-pixel-11-pro.html | {'speicher': ['256 GB 1199,90 € einmal', '512 GB 1329,90 € einmal'], 'zahlweise': ['36 Raten 24 €', '24 Raten 36 €', '12 Raten 72 €', 'Einmal 1199,90 €']} | 8 | 13/13 | 4 | – |
+| https://www.vodafone.de/privat/handys/google-pixel-11.html | {'speicher': ['256 GB 1 € einmal', '512 GB'], 'tarif': ['18 GB Mobil XS', '35 GB Mobil S', '60 GB Mobil M', '120 GB Mobil L', 'Unbegrenzt Mobil XL'], 'zahlweise': ['36 Raten 18,50 €', '24 Raten 27,75 €', '12 Raten 55,50 €', 'Einmal 999,90 €']} | 40 | 20/40 | 19 | – |
+| https://www.vodafone.de/privat/handys/hmd-fusion-x1.html | {'tarif': ['18 GB Mobil XS', '35 GB Mobil S', '60 GB Mobil M', '120 GB Mobil L', 'Unbegrenzt Mobil XL'], 'zahlweise': ['128 GB 1 € einmal', '36 Raten 7,50 €', '24 Raten 11,25 €', '12 Raten 22,50 €', 'Einmal 279,90 €']} | 25 | 25/25 | 19 | – |
+| https://www.vodafone.de/privat/handys/iphone-16.html | {'tarif': ['18 GB Mobil XS', '35 GB Mobil S', '60 GB Mobil M', '120 GB Mobil L', 'Unbegrenzt Mobil XL'], 'zahlweise': ['36 Raten 27 €', '24 Raten 40,50 €', '12 Raten 81 €', 'Einmal 999,90 €']} | 20 | 20/20 | 20 | – |
+| https://www.vodafone.de/privat/handys/iphone-16e.html | {'tarif': ['18 GB Mobil XS', '35 GB Mobil S', '60 GB Mobil M', '120 GB Mobil L', 'Unbegrenzt Mobil XL'], 'zahlweise': ['36 Raten 18,50 €', '24 Raten 27,75 €', '12 Raten 55,50 €', 'Einmal 699,90 €']} | 20 | 20/20 | 20 | – |
+
+Quote: 125 von 213 Kombinationen mit belegtem Preis
+KI-Ausfall (nicht gezählt, nicht geklickt): 0 Geräte
+

@@ -1,0 +1,901 @@
+{
+ "anbieter": "Blau",
+ "start": "https://www.blau.de/e-shop/neue-handys",
+ "datum": "2026-12-07",
+ "teil": "0/1",
+ "modell": "nvidia3:moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 3,
+ "geraete": [
+  {
+   "url": "https://www.blau.de/e-shop/xiaomi/xiaomi-redmi-note-17-pro-5g-details",
+   "soll": 10,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Xiaomi Redmi Note 17 Pro 5G",
+      "speicher_gb": 256,
+      "tarif": "Allnet S 20 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 16.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 16,99 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 469,00 €\nmonatlich gesamt: 16,99 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "abad976ae8.png",
+     "gewaehlt": [
+      "20 GB monatlich ab16,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich16,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 23.99,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 23,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 469,00 € monatlich gesamt: 23,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "733f73893f.png",
+     "gewaehlt": [
+      "20 GB monatlich ab16,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich23,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 469.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 4.49,
+      "monat_gesamt_eur": 4.49,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 4,49 € monatlich gesamt: 4,49 € Gerät Einmalzahlung: 469,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 475,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "c0cf882054.png",
+     "gewaehlt": [
+      "20 GB monatlich ab16,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 469,00 € Tarif monatlich4,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 16.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 16,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 469,00 € monatlich gesamt: 16,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "9fc4f44fbd.png",
+     "gewaehlt": [
+      "40 GB monatlich ab16,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich16,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi Redmi Note 17 Pro 5G",
+      "speicher_gb": 256,
+      "tarif": "Allnet M 40 GB mit 5G und bis zu 50 MBit/s",
+      "laufzeit_monate": 24,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 23.99,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 23,99 €\nRatenzahlung: 24 Monate Gesamtpreis Gerät: 469,00 €\nmonatlich gesamt: 23,99 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "088666ed1c.png",
+     "gewaehlt": [
+      "40 GB monatlich ab16,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich23,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi Redmi Note 17 Pro 5G",
+      "speicher_gb": 256,
+      "tarif": "40 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 469.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 4.49,
+      "monat_gesamt_eur": null,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 4,49 €\nmonatlich gesamt: 4,49 €\nGerät Einmalzahlung: 469,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 475,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "e02b4ba87f.png",
+     "gewaehlt": [
+      "40 GB monatlich ab16,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 469,00 € Tarif monatlich4,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 18.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 18,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 469,00 € monatlich gesamt: 18,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "0d50f51c84.png",
+     "gewaehlt": [
+      "60 GB monatlich ab18,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich16,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 24.99,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 24,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 469,00 € monatlich gesamt: 24,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "20995e0ea3.png",
+     "gewaehlt": [
+      "60 GB monatlich ab18,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich23,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 22.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 22,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 469,00 € monatlich gesamt: 22,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "e13bcd669f.png",
+     "gewaehlt": [
+      "80 GB monatlich ab22,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich16,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 29.99,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 29,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 469,00 € monatlich gesamt: 29,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "671a6b7834.png",
+     "gewaehlt": [
+      "80 GB monatlich ab22,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich23,99 €"
+     ]
+    }
+   ],
+   "achsen": {
+    "tarif": [
+     "20 GB monatlich ab16,99 €für Gerät & Tarif",
+     "40 GB monatlich ab16,99 €für Gerät & Tarif",
+     "60 GB monatlich ab18,99 €für Gerät & Tarif",
+     "80 GB monatlich ab22,99 €für Gerät & Tarif"
+    ],
+    "zahlweise": [
+     "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich16,99 €",
+     "24 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich23,99 €",
+     "Einmalzahlung Gerät Gerät einmalig: 469,00 € Tarif monatlich4,49 €"
+    ]
+   },
+   "einmalkauf_zusammengefasst": 2
+  },
+  {
+   "url": "https://www.blau.de/e-shop/xiaomi/xiaomi-redmi-note-17-pro-max-256gb-cloud-5g-details",
+   "soll": 12,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Xiaomi Redmi Note 17 Pro Max 5G",
+      "speicher_gb": 256,
+      "tarif": "Blau Allnet S 20 GB mit 5G und bis zu 50 MBit/s",
+      "laufzeit_monate": 36,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 18.99,
+      "kasten": "36 Monate Gerät einmalig: 1,00 €\nGerät einmalig: 1,00 € Gerät & Tarif monatlich18,99 €\nGerät (36 Raten) + Tarif monatlich: 18,99 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 595,00 €\nmonatlich gesamt: 18,99 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 0,00 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "d04760d2f7.png",
+     "gewaehlt": [
+      "20 GB monatlich ab18,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich18,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi Redmi Note 17 Pro Max 5G",
+      "speicher_gb": 256,
+      "tarif": "Blau Allnet S 20 GB mit 5G und bis zu 50 MBit/s",
+      "laufzeit_monate": 24,
+      "heute_eur": 7,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 28.99,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 28,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 595,00 € monatlich gesamt: 28,99 € Gerät Anzahlung: 7,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 13,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "848ad2f014.png",
+     "gewaehlt": [
+      "20 GB monatlich ab18,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich28,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 18.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 18,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 595,00 € monatlich gesamt: 18,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "97a95aa243.png",
+     "gewaehlt": [
+      "20 GB monatlich ab18,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 595,00 € Tarif monatlich4,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi Redmi Note 17 Pro Max 5G",
+      "speicher_gb": 256,
+      "tarif": "Allnet M 40 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 18.99,
+      "kasten": "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich18,99 €\nGerät (36 Raten) + Tarif monatlich: 18,99 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 595,00 €\nmonatlich gesamt: 18,99 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "5780af2c21.png",
+     "gewaehlt": [
+      "40 GB monatlich ab18,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich18,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi Redmi Note 17 Pro Max 5G",
+      "speicher_gb": 256,
+      "tarif": "Allnet M 40 GB mit 5G und bis zu 50 MBit/s",
+      "laufzeit_monate": 24,
+      "heute_eur": 7.0,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 28.99,
+      "kasten": "24 Monate Gerät einmalig: 7,00 €\nGerät einmalig: 7,00 € Gerät & Tarif monatlich28,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "51165b80bc.png",
+     "gewaehlt": [
+      "40 GB monatlich ab18,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich28,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 595.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 4.49,
+      "monat_gesamt_eur": 4.49,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 4,49 € monatlich gesamt: 4,49 € Gerät Einmalzahlung: 595,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 601,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "69ee20e50c.png",
+     "gewaehlt": [
+      "40 GB monatlich ab18,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 595,00 € Tarif monatlich4,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 20.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 20,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 595,00 € monatlich gesamt: 20,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "7e842f410a.png",
+     "gewaehlt": [
+      "60 GB monatlich ab20,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich18,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 29.99,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 29,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 595,00 € monatlich gesamt: 29,99 € Gerät Anzahlung: 7,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 13,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "5b20853853.png",
+     "gewaehlt": [
+      "60 GB monatlich ab20,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich28,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 595.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 5.49,
+      "monat_gesamt_eur": 5.49,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 5,49 € monatlich gesamt: 5,49 € Gerät Einmalzahlung: 595,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 601,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "84bf977299.png",
+     "gewaehlt": [
+      "60 GB monatlich ab20,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 595,00 € Tarif monatlich4,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 24.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 24,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 595,00 € monatlich gesamt: 24,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "fc7e44c6cd.png",
+     "gewaehlt": [
+      "80 GB monatlich ab24,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich18,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi Redmi Note 17 Pro Max 5G",
+      "speicher_gb": 256,
+      "tarif": "Allnet XL 80 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 7.0,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 34.99,
+      "kasten": "24 Monate Gerät einmalig: 7,00 €\nGerät einmalig: 7,00 € Gerät & Tarif monatlich34,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "2708cc0c8b.png",
+     "gewaehlt": [
+      "80 GB monatlich ab24,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich28,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": 24,
+      "heute_eur": 595.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 10.49,
+      "monat_gesamt_eur": 10.49,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 10,49 € monatlich gesamt: 10,49 € Gerät Einmalzahlung: 595,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 601,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "978fac69d4.png",
+     "gewaehlt": [
+      "80 GB monatlich ab24,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 595,00 € Tarif monatlich4,49 €"
+     ]
+    }
+   ],
+   "achsen": {
+    "tarif": [
+     "20 GB monatlich ab18,99 €für Gerät & Tarif",
+     "40 GB monatlich ab18,99 €für Gerät & Tarif",
+     "60 GB monatlich ab20,99 €für Gerät & Tarif",
+     "80 GB monatlich ab24,99 €für Gerät & Tarif"
+    ],
+    "zahlweise": [
+     "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich18,99 €",
+     "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich28,99 €",
+     "Einmalzahlung Gerät Gerät einmalig: 595,00 € Tarif monatlich4,49 €"
+    ]
+   }
+  },
+  {
+   "url": "https://www.blau.de/e-shop/xiaomi/xiaomi-redmi-note-17-pro-max-5g-details",
+   "soll": 12,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Xiaomi Redmi Note 17 Pro Max 5G",
+      "speicher_gb": 256,
+      "tarif": "Allnet S 20 GB mit 5G und bis zu 50 MBit/s",
+      "laufzeit_monate": 36,
+      "heute_eur": 1,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 18.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 18,99 €\nRatenzahlung: 36 Monate Gesamtpreis Gerät: 595,00 €\nmonatlich gesamt: 18,99 €\nGerät Anzahlung: 1,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "f8910fcb36.png",
+     "gewaehlt": [
+      "20 GB monatlich ab18,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich18,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": "20 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 28.99,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 28,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 595,00 € monatlich gesamt: 28,99 € Gerät Anzahlung: 7,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 13,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "2792a67238.png",
+     "gewaehlt": [
+      "20 GB monatlich ab18,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich28,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": "20 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 595.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 4.49,
+      "monat_gesamt_eur": 4.49,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 4,49 € monatlich gesamt: 4,49 € Gerät Einmalzahlung: 595,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 601,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "04275f3343.png",
+     "gewaehlt": [
+      "20 GB monatlich ab18,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 595,00 € Tarif monatlich4,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": "40 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 18.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 18,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 595,00 € monatlich gesamt: 18,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "d64dc3ee2f.png",
+     "gewaehlt": [
+      "40 GB monatlich ab18,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich18,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi Redmi Note 17 Pro Max 5G",
+      "speicher_gb": 256,
+      "tarif": "Allnet M 40 GB mit 5G und bis zu 50 MBit/s",
+      "laufzeit_monate": 24,
+      "heute_eur": 7.0,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 28.99,
+      "kasten": "24 Monate Gerät einmalig: 7,00 €\nGerät einmalig: 7,00 € Gerät & Tarif monatlich28,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "f719ef17bd.png",
+     "gewaehlt": [
+      "40 GB monatlich ab18,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich28,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi Redmi Note 17 Pro Max 5G",
+      "speicher_gb": 256,
+      "tarif": "Allnet M 40 GB mit 5G und bis zu 50 MBit/s",
+      "laufzeit_monate": 24,
+      "heute_eur": 595,
+      "anschluss_eur": 0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 4.49,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmalzahlung Gerät Gerät einmalig: 595,00 €\nGerät einmalig: 595,00 € Tarif monatlich4,49 €\nTarif monatlich (Mindestlaufzeit 24 Monate): 4,49 €\nmonatlich gesamt: 4,49 €\nGerät Einmalzahlung: 595,00 €\neinmaliger Anschlusspreis 0,00 €\nVersandkosten: 6,99 €\neinmalig gesamt: 601,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "575d043f8f.png",
+     "gewaehlt": [
+      "40 GB monatlich ab18,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 595,00 € Tarif monatlich4,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": "60 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 20.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 20,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 595,00 € monatlich gesamt: 20,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "fbc8b10cef.png",
+     "gewaehlt": [
+      "60 GB monatlich ab20,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich18,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": "60 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 29.99,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 29,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 595,00 € monatlich gesamt: 29,99 € Gerät Anzahlung: 7,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 13,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "0ab2f42e8d.png",
+     "gewaehlt": [
+      "60 GB monatlich ab20,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich28,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": "60 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 595.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 5.49,
+      "monat_gesamt_eur": 5.49,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 5,49 € monatlich gesamt: 5,49 € Gerät Einmalzahlung: 595,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 601,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "5c4e93fb47.png",
+     "gewaehlt": [
+      "60 GB monatlich ab20,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 595,00 € Tarif monatlich4,49 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": "80 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 1.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 24.99,
+      "kasten": "Gerät (36 Raten) + Tarif monatlich: 24,99 € Ratenzahlung: 36 Monate Gesamtpreis Gerät: 595,00 € monatlich gesamt: 24,99 € Gerät Anzahlung: 1,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 7,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "f851fafa64.png",
+     "gewaehlt": [
+      "80 GB monatlich ab24,99 €für Gerät & Tarif",
+      "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich18,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": "80 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 7.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": 34.99,
+      "kasten": "Gerät (24 Raten) + Tarif monatlich: 34,99 € Ratenzahlung: 24 Monate Gesamtpreis Gerät: 595,00 € monatlich gesamt: 34,99 € Gerät Anzahlung: 7,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 13,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ef26d20e87.png",
+     "gewaehlt": [
+      "80 GB monatlich ab24,99 €für Gerät & Tarif",
+      "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich28,99 €"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": "80 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 595.0,
+      "anschluss_eur": 0.0,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 10.49,
+      "monat_gesamt_eur": 10.49,
+      "kasten": "Tarif monatlich (Mindestlaufzeit 24 Monate): 10,49 € monatlich gesamt: 10,49 € Gerät Einmalzahlung: 595,00 € einmaliger Anschlusspreis 0,00 € Versandkosten: 6,99 € einmalig gesamt: 601,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "dabc7de573.png",
+     "gewaehlt": [
+      "80 GB monatlich ab24,99 €für Gerät & Tarif",
+      "Einmalzahlung Gerät Gerät einmalig: 595,00 € Tarif monatlich4,49 €"
+     ]
+    }
+   ],
+   "achsen": {
+    "tarif": [
+     "20 GB monatlich ab18,99 €für Gerät & Tarif",
+     "40 GB monatlich ab18,99 €für Gerät & Tarif",
+     "60 GB monatlich ab20,99 €für Gerät & Tarif",
+     "80 GB monatlich ab24,99 €für Gerät & Tarif"
+    ],
+    "zahlweise": [
+     "36 Monate Gerät einmalig: 1,00 € Gerät & Tarif monatlich18,99 €",
+     "24 Monate Gerät einmalig: 7,00 € Gerät & Tarif monatlich28,99 €",
+     "Einmalzahlung Gerät Gerät einmalig: 595,00 € Tarif monatlich4,49 €"
+    ]
+   }
+  }
+ ],
+ "ki": {
+  "kette": [
+   "nvidia3:moonshotai/kimi-k3.1-pro",
+   "nvidia4:moonshotai/kimi-k3.1-pro",
+   "nvidia2:moonshotai/kimi-k3.1-pro",
+   "nvidia:moonshotai/kimi-k3.1-pro",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "nvidia3:moonshotai/kimi-k3.1-pro": 17
+  },
+  "besetzt": {},
+  "unbrauchbar": {},
+  "ohne_json": 0,
+  "sekunden": 625.7
+ }
+}

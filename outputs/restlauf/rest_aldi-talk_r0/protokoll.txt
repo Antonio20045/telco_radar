@@ -1,0 +1,117 @@
+=== ALDI TALK: https://www.alditalk.de/smartphones (Kette ['nvidia2:moonshotai/kimi-k3.1-pro', 'nvidia3:moonshotai/kimi-k3.1-pro', 'nvidia4:moonshotai/kimi-k3.1-pro', 'nvidia:moonshotai/kimi-k3.1-pro', 'google:gemini-3.5-flash-lite', 'google:gemma-4-31b-it'])
+Gerät: https://www.alditalk.de/p/emporia-emporia-simplicityglam-4g-wei-30040964A1
+LLM call failed (attempt 1, busy after 12.8s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 1s (227s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (211s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (209s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (206s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (201s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (196s budget left)
+    Frage A (Seite, 131 Elemente): {'speicher': 0, 'tarif': 3, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [44, 57, 70], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: tarif 3
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (237s budget left)
+  0: geklickt=True belegt=True {'geraet': None, 'speicher_gb': None, 'tarif': 'Tarif S', 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': 9.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 9.99, 'monat_gesamt_eur': None, 'kasten': '9,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  1: geklickt=True belegt=False {'kasten': '14,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  2: geklickt=True belegt=False {'kasten': '19,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+  Kasten vom Code gelesen: 2, davon belegt 2
+Gerät: https://www.alditalk.de/p/fairphone-fairphone-gen-6-256-gb-forest-green-model-fp6-30042279A1
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (Seite, 132 Elemente): {'speicher': 0, 'tarif': 3, 'zahlweise': 0}, erst_klicken 13, einmalkauf None; roh {"speicher": [], "tarif": [44, 57, 70], "zahlweise": [], "einmalkauf": null, "erst_klicken": 13}
+    Frage A (Seite, 132 Elemente): {'speicher': 0, 'tarif': 3, 'zahlweise': 0}, erst_klicken 13, einmalkauf None; roh {"speicher": [], "tarif": [44, 57, 70], "zahlweise": [], "einmalkauf": null, "erst_klicken": 13}
+    Frage A (Seite, 132 Elemente): {'speicher': 0, 'tarif': 3, 'zahlweise': 0}, erst_klicken 13, einmalkauf None; roh {"speicher": [], "tarif": [44, 57, 70], "zahlweise": [], "einmalkauf": null, "erst_klicken": 13}
+  Wahl: tarif 3
+  0: geklickt=True belegt=True {'geraet': None, 'speicher_gb': None, 'tarif': 'Tarif S', 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': 9.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 9.99, 'monat_gesamt_eur': None, 'kasten': '9,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  1: geklickt=True belegt=False {'kasten': '14,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  2: geklickt=True belegt=False {'kasten': '19,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  Kasten vom Code gelesen: 2, davon belegt 2
+Gerät: https://www.alditalk.de/p/motorola-motorola-moto-edge-70-plus-256-gb-mountain-view-xt2627-6-30043381A1
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (Seite, 132 Elemente): {'speicher': 0, 'tarif': 3, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [44, 57, 70], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: tarif 3
+  0: geklickt=True belegt=True {'geraet': None, 'speicher_gb': None, 'tarif': 'Tarif S', 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': 9.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 9.99, 'monat_gesamt_eur': None, 'kasten': '9,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  1: geklickt=True belegt=False {'kasten': '14,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  2: geklickt=True belegt=False {'kasten': '19,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  Kasten vom Code gelesen: 2, davon belegt 2
+Gerät: https://www.alditalk.de/p/motorola-motorola-moto-g37-128-gb-pantone-impenetrable-xt2625-4--moto-buds-glacier-blue-130043771A1
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (207s budget left)
+    Frage A (Seite, 130 Elemente): {'speicher': 0, 'tarif': 3, 'zahlweise': 9}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [42, 55, 68], "zahlweise": [83, 84, 85, 86, 87, 88, 89, 90, 91], "einmalkauf": null, "erst_klicken": null}
+  Wahl: tarif 3, zahlweise 4
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': None}
+  1: geklickt=True belegt=True {'geraet': None, 'speicher_gb': None, 'tarif': 'Tarif S', 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': 9.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 9.99, 'monat_gesamt_eur': None, 'kasten': '9,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  2: geklickt=True belegt=False {'kasten': '9,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  3: geklickt=True belegt=True {'geraet': None, 'speicher_gb': None, 'tarif': 'Tarif S', 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': 9.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 9.99, 'monat_gesamt_eur': None, 'kasten': '9,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  4: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': None}
+  5: geklickt=True belegt=False {'kasten': '14,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  6: geklickt=True belegt=True {'geraet': None, 'speicher_gb': None, 'tarif': 'TARIF M', 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': 9.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 14.99, 'monat_gesamt_eur': None, 'kasten': '14,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  7: geklickt=True belegt=True {'geraet': None, 'speicher_gb': None, 'tarif': 'TARIF M', 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': 9.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 14.99, 'monat_gesamt_eur': None, 'kasten': '14,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  8: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': None}
+  9: geklickt=True belegt=False {'kasten': '19,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  10: geklickt=True belegt=True {'geraet': None, 'speicher_gb': None, 'tarif': 'Tarif L', 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': 9.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 19.99, 'monat_gesamt_eur': None, 'kasten': '19,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  11: geklickt=True belegt=True {'geraet': None, 'speicher_gb': None, 'tarif': 'Tarif L', 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': 9.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 19.99, 'monat_gesamt_eur': None, 'kasten': '19,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  Kasten vom Code gelesen: 3, davon belegt 3
+Gerät: https://www.alditalk.de/p/motorola-motorola-moto-g87-5g-256-gb-pantone-blue-atoll-xt2621-6-30043375A1
+    Frage A (Seite, 132 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+LLM call failed (attempt 1, busy after 15.4s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (223s budget left)
+  0: geklickt=True belegt=True {'geraet': 'MOTOROLA moto g87 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 619.0, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'MOTOROLA moto g87 5G, 256 GB, PANTONE Blue Atoll (XT2621-6) 619,00 €'}
+Gerät: https://www.alditalk.de/p/motorola-motorola-razr-70-256-gb-swarovski-edition-black-xt2657-1-30043385A1
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (222s budget left)
+    Frage A (Seite, 117 Elemente): {'speicher': 0, 'tarif': 4, 'zahlweise': 1}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [12, 16, 19, 20], "zahlweise": [71], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+  0: geklickt=True belegt=True {'geraet': 'MOTOROLA razr 70, 256 GB, Swarovski Edition, Black (XT2657-1)', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 999.0, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'MOTOROLA razr 70, 256 GB, Swarovski Edition, Black (XT2657-1) 999,00 €'}
+Gerät: https://www.alditalk.de/p/oneplus-oneplus-12-europe-512-gb-silky-black-30041897A1
+    Frage A (Seite, 129 Elemente): {'speicher': 0, 'tarif': 6, 'zahlweise': 6}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [37, 38, 50, 51, 63, 64], "zahlweise": [39, 40, 52, 53, 65, 66], "einmalkauf": null, "erst_klicken": null}
+  Wahl: tarif 2
+  0: geklickt=True belegt=True {'geraet': 'ONEPLUS 12 Europe 512 GB, Silky Black', 'speicher_gb': 512, 'tarif': 'Tarif S 25GB', 'laufzeit_monate': None, 'heute_eur': 694, 'anschluss_eur': 9.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 9.99, 'monat_gesamt_eur': None, 'kasten': 'ONEPLUS 12 Europe 512 GB, Silky Black 694,00 €\nTarif S 25GB\n9,99 € / 4 Wochen1\n€ / 4 Wochen1 zzgl. Starter-Set einmalig 9,99 €1\nzzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  1: geklickt=True belegt=True {'geraet': 'ONEPLUS 12 Europe 512 GB, Silky Black', 'speicher_gb': 512, 'tarif': 'Tarif S 25GB', 'laufzeit_monate': None, 'heute_eur': 694, 'anschluss_eur': 9.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 9.99, 'monat_gesamt_eur': None, 'kasten': 'ONEPLUS 12 Europe 512 GB, Silky Black 694,00 €\nTarif S 25GB\n9,99 € / 4 Wochen1\n€ / 4 Wochen1 zzgl. Starter-Set einmalig 9,99 €1\nzzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+Gerät: https://www.alditalk.de/p/samsung-samsung-galaxy-a17-5g-128-gb-black-sm-a176b-ds--beclad-starter-kit-fur-samsung-galaxy-a17-230041613A1
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (221s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (203s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (198s budget left)
+    Frage A (Seite, 140 Elemente): {'speicher': 0, 'tarif': 3, 'zahlweise': 6}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [52, 65, 78], "zahlweise": [93, 97, 98, 99, 100, 101], "einmalkauf": null, "erst_klicken": null}
+  Wahl: tarif 3
+  0: geklickt=True belegt=True {'geraet': None, 'speicher_gb': None, 'tarif': 'Tarif S', 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': 9.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 9.99, 'monat_gesamt_eur': None, 'kasten': '9,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  1: geklickt=True belegt=False {'kasten': '14,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  2: geklickt=True belegt=False {'kasten': '19,99 € / 4 Wochen21 zzgl. Starter-Set einmalig 9,99 €1 inkl. 10,– € Startguthaben'}
+  Kasten vom Code gelesen: 2, davon belegt 2
+Gerät: https://www.alditalk.de/p/samsung-samsung-galaxy-a18-lte-128-gb-black-sm-a185f-ds--beclad-starter-kit-fur-samsung-galaxy-a18-130043501A1
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (Seite, 67 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.alditalk.de/p/sonim-sonim-xp400-128-gb-schwarz-30040267A1
+    Frage A (Seite, 129 Elemente): {'speicher': 0, 'tarif': 3, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [41, 54, 67], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+  0: geklickt=True belegt=True {'geraet': 'SONIM XP400, 128 GB, Schwarz', 'speicher_gb': 128, 'tarif': 'Tarif S 25GB', 'laufzeit_monate': None, 'heute_eur': 229.0, 'anschluss_eur': 9.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 9.99, 'monat_gesamt_eur': None, 'kasten': 'SONIM XP400, 128 GB, Schwarz 229,00 €\nTarif S 25GB\n9,99 € / 4 Wochen1\nzzgl. Starter-Set einmalig 9,99 €1'}
+
+# Gerätepreise, eine Methode
+
+Modell nvidia2:moonshotai/kimi-k3.1-pro; 20 KI-Aufrufe, Eingabe ca. 20045 Token, größter 1324, längster 73 s; Dauer 14.0 min
+
+| Gerät | Achsen | Soll | geklickt | belegt | KI-Ausfall |
+|---|---|---|---|---|---|
+| https://www.alditalk.de/p/emporia-emporia-simplicityglam-4g-wei-30040964A1 | {'tarif': ['Produktdetails zum Tarif S', 'Produktdetails zum Tarif M', 'Produktdetails zum Tarif L']} | 3 | 3/3 | 3 | – |
+| https://www.alditalk.de/p/fairphone-fairphone-gen-6-256-gb-forest-green-model-fp6-30042279A1 | {'tarif': ['Produktdetails zum Tarif S', 'Produktdetails zum Tarif M', 'Produktdetails zum Tarif L']} | 3 | 3/3 | 3 | – |
+| https://www.alditalk.de/p/motorola-motorola-moto-edge-70-plus-256-gb-mountain-view-xt2627-6-30043381A1 | {'tarif': ['Produktdetails zum Tarif S', 'Produktdetails zum Tarif M', 'Produktdetails zum Tarif L']} | 3 | 3/3 | 3 | – |
+| https://www.alditalk.de/p/motorola-motorola-moto-g37-128-gb-pantone-impenetrable-xt2625-4--moto-buds-glacier-blue-130043771A1 | {'tarif': ['Produktdetails zum Tarif S', 'Produktdetails zum Tarif M', 'Produktdetails zum Tarif L'], 'zahlweise': ['Ratenkauf Lastschrift Rechnung', 'Ratenkauf', 'Lastschrift', 'Rechnung']} | 12 | 12/12 | 9 | – |
+| https://www.alditalk.de/p/motorola-motorola-moto-g87-5g-256-gb-pantone-blue-atoll-xt2621-6-30043375A1 | {} | 1 | 1/1 | 1 | – |
+| https://www.alditalk.de/p/motorola-motorola-razr-70-256-gb-swarovski-edition-black-xt2657-1-30043385A1 | {} | 1 | 1/1 | 1 | – |
+| https://www.alditalk.de/p/oneplus-oneplus-12-europe-512-gb-silky-black-30041897A1 | {'tarif': ['1', '2']} | 2 | 2/2 | 2 | – |
+| https://www.alditalk.de/p/samsung-samsung-galaxy-a17-5g-128-gb-black-sm-a176b-ds--beclad-starter-kit-fur-samsung-galaxy-a17-230041613A1 | {'tarif': ['Produktdetails zum Tarif S', 'Produktdetails zum Tarif M', 'Produktdetails zum Tarif L']} | 3 | 3/3 | 3 | – |
+| https://www.alditalk.de/p/samsung-samsung-galaxy-a18-lte-128-gb-black-sm-a185f-ds--beclad-starter-kit-fur-samsung-galaxy-a18-130043501A1 | {} | 1 | 0/0 | 0 | – |
+| https://www.alditalk.de/p/sonim-sonim-xp400-128-gb-schwarz-30040267A1 | {} | 1 | 1/1 | 1 | – |
+
+Quote: 26 von 30 Kombinationen mit belegtem Preis
+KI-Ausfall (nicht gezählt, nicht geklickt): 0 Geräte
+

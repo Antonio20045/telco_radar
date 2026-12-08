@@ -1,0 +1,826 @@
+=== Telekom: https://www.telekom.de/shop/geraete/smartphones (Kette ['nvidia2:moonshotai/kimi-k3.1-pro', 'nvidia3:moonshotai/kimi-k3.1-pro', 'nvidia4:moonshotai/kimi-k3.1-pro', 'nvidia:moonshotai/kimi-k3.1-pro', 'google:gemini-3.5-flash-lite', 'google:gemma-4-31b-it'])
+Gerät: https://www.telekom.de/shop/geraet/xiaomi/xiaomi-17t/violet-256-gb
+    Frage A (Seite, 47 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 3}, erst_klicken 38, einmalkauf 23; roh {"speicher": [20], "tarif": [], "zahlweise": [23, 24, 25], "einmalkauf": 23, "erst_klicken": 38}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+    Frage A (Fenster [role=dialog], [aria-modal=true], 45 Elemente): {'speicher': 0, 'tarif': 5, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [19, 27, 30, 36, 3], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: zahlweise 3, tarif 5
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  0: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (191s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (153s budget left)
+LLM call failed (attempt 6, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (133s budget left)
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (191s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (153s budget left)
+LLM call failed (attempt 6, busy after 6.9s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 8s (141s budget left)
+LLM call failed (attempt 7, busy after 0.9s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 8s (132s budget left)
+LLM call failed (attempt 8, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (109s budget left)
+LLM call failed (attempt 9, busy after 4.1s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 15s (95s budget left)
+LLM call failed (attempt 10, busy after 13.0s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 22s (67s budget left)
+  1: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 679, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Speichergröße 256 GB\ninkl. MwSt. 679 €\nEINMALIGE ZAHLUNG 679 €'}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+  2: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 679, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Speichergröße 256 GB\ninkl. MwSt. 679 €\nEINMALIGE ZAHLUNG 679 €'}
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  5: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+  6: geklickt=True belegt=False {'geraet': None, 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 16, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 65.95, 'kasten': '16 € mtl. x 36 +1 € Anzahlung 49,95 € 49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 65,95 €'}
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  7: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 256, 'tarif': '90 GB', 'laufzeit_monate': None, 'heute_eur': 1.0, 'anschluss_eur': 39.95, 'rate_eur': 18.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 39.95, 'monat_gesamt_eur': 58.45, 'kasten': '18,50 € mtl. x 36 +1 € Anzahlung AUSGEWÄHLTER TARIF 90 GB Produktinformationsblatt 39,95 € 39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 58,45 €'}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+  8: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 18.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 29.95, 'monat_gesamt_eur': 48.45, 'kasten': '18,50 € mtl. x 36 +1 € Anzahlung AUSGEWÄHLTER TARIF 60 GB Produktinformationsblatt 29,95 € 29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 48,45 €'}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Fenster: 45 Elemente, KI wählt 3: Unlimited
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  9: geklickt=True belegt=False {'geraet': None, 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 10.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 84.95, 'monat_gesamt_eur': 95.45, 'kasten': '10,50 € mtl. x 36 +1 € Anzahlung 84,95 € 84,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 95,45 €'}
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  10: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 0.1s): retryable status 503: {"message":"Service is not ready","type":"Service Unavailable","code":503} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 15.6s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (206s budget left)
+LLM call failed (attempt 4, busy after 16.8s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (186s budget left)
+  11: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 24, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 73.95, 'kasten': '24\xa0€ mtl. x 24 +1\xa0€ Anzahlung\nEINMALIGE ZAHLUNG 40,95\xa0€\n40,95\xa0€ inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 73,95\xa0€'}
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 0.1s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 1s (240s budget left)
+  12: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 256, 'tarif': '90 GB', 'laufzeit_monate': None, 'heute_eur': 40.95, 'anschluss_eur': 39.95, 'rate_eur': 28.0, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 39.95, 'monat_gesamt_eur': 67.95, 'kasten': '28 € mtl. x 24 +1 € Anzahlung AUSGEWÄHLTER TARIF 90 GB Produktinformationsblatt 39,95 € 39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 67,95 €'}
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 0.2s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 21.4s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (217s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 3s (215s budget left)
+LLM call failed (attempt 4, busy after 23.8s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (189s budget left)
+  13: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 256, 'tarif': '60 GB', 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 28, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 29.95, 'monat_gesamt_eur': 57.95, 'kasten': '28\xa0€ mtl. x 24 +1\xa0€ Anzahlung\nAUSGEWÄHLTER TARIF 60 GB\nProduktinformationsblatt 29,95\xa0€\n29,95\xa0€ zzgl. 39,95\xa0€ ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95\xa0€\n40,95\xa0€ inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 57,95\xa0€'}
+    Fenster: 45 Elemente, KI wählt 3: Unlimited
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 0.1s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (207s budget left)
+LLM call failed (attempt 4, busy after 0.2s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 5s (203s budget left)
+  14: geklickt=True belegt=False {'geraet': None, 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': 24, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 15.5, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 84.95, 'monat_gesamt_eur': 100.45, 'kasten': '15,50 € mtl. x 24 +1 € Anzahlung 373 € Details 8 € Details 10 € Produktinformationsblatt 84,95 € 84,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 100,45 €'}
+Gerät: https://www.telekom.de/shop/geraet/xiaomi/xiaomi-18-pro-max/velvet-red-256-gb
+    Frage A (Seite, 47 Elemente): {'speicher': 2, 'tarif': 1, 'zahlweise': 3}, erst_klicken 38, einmalkauf 23; roh {"speicher": [19, 20], "tarif": [36], "zahlweise": [23, 24, 25], "einmalkauf": 23, "erst_klicken": 38}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 45 Elemente): {'speicher': 0, 'tarif': 5, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [19, 27, 30, 36, 3], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: speicher 2, zahlweise 3, tarif 5
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  0: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+  1: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1599.0, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Speichergröße 256 GB\n256 GB 512 GB\n512 GB + 200 €\ninkl. MwSt. 1.599 €\nEINMALIGE ZAHLUNG 1.599 €'}
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+  2: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1599.0, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Speichergröße 256 GB\n256 GB 512 GB\n512 GB + 200 €\ninkl. MwSt. 1.599 €\nEINMALIGE ZAHLUNG 1.599 €'}
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  5: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+  6: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 238.95, 'anschluss_eur': 39.95, 'rate_eur': 31, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 80.95, 'kasten': 'EINMALIGE ZAHLUNG 238,95 € 238,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 80,95 €'}
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  7: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 238,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 73,45 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  8: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 238,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 63,45 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 3: Unlimited
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  9: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 138,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 112,95 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  10: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  11: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 238,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 96,45 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  12: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 238,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 90,45 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  13: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 238,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 80,45 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 3: Unlimited
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  14: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 138,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 127,45 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  15: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+  16: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 1.799 €'}
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  20: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  21: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 338,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 83,45 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  22: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 338,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 76,45 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  23: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 338,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 66,45 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 3: Unlimited
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  24: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 238,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 115,95 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  25: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  26: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 338,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 100,45 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  27: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 338,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 94,95 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  28: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 338,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 84,95 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 3: Unlimited
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  29: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 238,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 131,45 € Monatlich'}
+LLM call failed (attempt 1, busy after 14.7s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (174s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15002, limit=15000)","type":"Over - retrying in 5s (154s budget left)
+LLM call failed (attempt 6, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (133s budget left)
+LLM call failed (attempt 7, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (110s budget left)
+LLM call failed (attempt 8, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (87s budget left)
+LLM call failed (attempt 9, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 15s (77s budget left)
+LLM call failed (attempt 10, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 22s (47s budget left)
+Model nvidia2:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 11 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=1500)
+  KI nvidia2:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 11 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue
+  Kasten vom Code gelesen: 16, davon belegt 12
+Gerät: https://www.telekom.de/shop/geraet/xiaomi/xiaomi-18-pro/black-256-gb
+    Frage A (Seite, 47 Elemente): {'speicher': 2, 'tarif': 1, 'zahlweise': 3}, erst_klicken 38, einmalkauf 23; roh {"speicher": [19, 20], "tarif": [36], "zahlweise": [23, 24, 25], "einmalkauf": 23, "erst_klicken": 38}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 45 Elemente): {'speicher': 0, 'tarif': 5, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [19, 27, 30, 36, 3], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: speicher 2, zahlweise 3, tarif 5
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  0: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (191s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (188s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (168s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (163s budget left)
+LLM call failed (attempt 7, busy after 15.7s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (139s budget left)
+LLM call failed (attempt 8, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (131s budget left)
+LLM call failed (attempt 9, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 15s (106s budget left)
+LLM call failed (attempt 10, busy after 5.8s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 22s (85s budget left)
+LLM call failed (attempt 11, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 34s (48s budget left)
+Model nvidia2:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 12 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=1500)
+  KI nvidia2:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 12 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue
+  1: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': 0, 'heute_eur': 1399.0, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': 'inkl. MwSt. 1.399 €\nEINMALIGE ZAHLUNG 1.399 €'}
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+  2: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': 0, 'heute_eur': 1399.0, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': 'inkl. MwSt. 1.399 €\nEINMALIGE ZAHLUNG 1.399 €'}
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  5: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.4s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (208s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (191s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (153s budget left)
+LLM call failed (attempt 6, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (133s budget left)
+LLM call failed (attempt 7, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (110s budget left)
+LLM call failed (attempt 8, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (86s budget left)
+LLM call failed (attempt 9, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 15s (61s budget left)
+LLM call failed (attempt 10, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 22s (31s budget left)
+  6: geklickt=True belegt=False {'geraet': None, 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': 36, 'heute_eur': 138.95, 'anschluss_eur': 39.95, 'rate_eur': 29, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': 78.95, 'kasten': 'Speichergröße 256 GB\nFlexibel bezahlen mit 0 % Zinsen: Anzahlung und bis zu 36 monatliche Raten\n29 € mtl. x 36 +99 € Anzahlung\n49,95 €\n49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 138,95 €\n138,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 78,95 €'}
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+  7: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 256, 'tarif': '90 GB', 'laufzeit_monate': None, 'heute_eur': 238.95, 'anschluss_eur': 39.95, 'rate_eur': 29.0, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 39.95, 'monat_gesamt_eur': 68.95, 'kasten': 'Speichergröße 256 GB\n256 GB 512 GB\n512 GB + 200 €\nFlexibel bezahlen mit 0 % Zinsen: Anzahlung und bis zu 36 monatliche Raten 1.399 €\nEinmalpreis 29 € mtl. x 36\n29 € mtl. x 36 +199 € Anzahlung\n+199 € Anzahlung 44 € mtl. x 24\n44 € mtl. x 24 +199 € Anzahlung\ninkl. MwSt. 240 € Cashback in der MeinMagenta App einlösen\n240 € Cashback in der MeinMagenta App einlösen 1.243 €\nDetails 13 €\nDetails 15 €\nAUSGEWÄHLTER TARIF 90 GB\nProduktinformationsblatt 39,95 €\n39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 238,95 €\n238,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 68,95 €\nIn der MeinMagenta App einlösen 240 €'}
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 2.1s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 1s (238s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (222s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (205s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (186s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (166s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (161s budget left)
+LLM call failed (attempt 7, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (138s budget left)
+LLM call failed (attempt 8, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (115s budget left)
+LLM call failed (attempt 9, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 15s (89s budget left)
+LLM call failed (attempt 10, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 22s (59s budget left)
+LLM call failed (attempt 11, busy after 0.1s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 34s (37s budget left)
+Model nvidia2:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 12 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=1500)
+  KI nvidia2:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 12 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue
+  8: geklickt=True belegt=False {'geraet': '', 'speicher_gb': 256, 'tarif': '', 'laufzeit_monate': 0, 'heute_eur': 199.0, 'anschluss_eur': 39.95, 'rate_eur': 29.0, 'raten': 36, 'schlussrate_eur': 0, 'tarif_eur': 29.95, 'monat_gesamt_eur': 58.95, 'kasten': '29 € mtl. x 36 +199 € Anzahlung'}
+    Fenster: 45 Elemente, KI wählt 3: Unlimited
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 1.4s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 1s (239s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (222s budget left)
+  9: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 99, 'anschluss_eur': 39.95, 'rate_eur': 23.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 84.95, 'monat_gesamt_eur': 108.45, 'kasten': '23,50 € mtl. x 36 +99 € Anzahlung 84,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 138,95 € 138,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 108,45 €'}
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  10: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (191s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+  11: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 138.95, 'anschluss_eur': 39.95, 'rate_eur': 44, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': 93.95, 'kasten': 'Speichergröße 256 GB\n256 GB 512 GB\n512 GB + 200 €\nFlexibel bezahlen mit 0 % Zinsen: Anzahlung und bis zu 36 monatliche Raten 1.399 €\nEinmalpreis 29 € mtl. x 36\n29 € mtl. x 36 +99 € Anzahlung\n+99 € Anzahlung 44 € mtl. x 24\n44 € mtl. x 24 +99 € Anzahlung\ninkl. MwSt. 240 € Cashback in der MeinMagenta App einlösen\n240 € Cashback in der MeinMagenta App einlösen -100 € RABATT ABGEZOGEN\n-100 € RABATT ABGEZOGEN 1.155 €\nDetails 13 €\nDetails 15 €\nProduktinformationsblatt 49,95 €\n49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 138,95 €\n138,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 93,95 €\nANGEWENDET -100 €\nIn der MeinMagenta App einlösen 240 €'}
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  12: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 256, 'tarif': '90 GB', 'laufzeit_monate': 24, 'heute_eur': 238.95, 'anschluss_eur': 39.95, 'rate_eur': 44, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 39.95, 'monat_gesamt_eur': 83.95, 'kasten': '44 € mtl. x 24 +199 € Anzahlung\nAUSGEWÄHLTER TARIF 90 GB\nProduktinformationsblatt 39,95 €\n39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 238,95 €\n238,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 83,95 €'}
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+LLM call failed (attempt 4, busy after 12.6s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 5s (176s budget left)
+LLM call failed (attempt 5, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (156s budget left)
+LLM call failed (attempt 6, slow after 120.2s): The read operation timed out - retrying in 2s (30s budget left)
+LLM call failed (attempt 7, busy after 0.2s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 8s (28s budget left)
+Model nvidia2:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 8 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000)
+  KI nvidia2:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 8 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue 
+  13: geklickt=True belegt=False {'geraet': None, 'speicher_gb': 256, 'tarif': '60 GB', 'laufzeit_monate': 24, 'heute_eur': 199.0, 'anschluss_eur': 39.95, 'rate_eur': 44.0, 'raten': 24, 'schlussrate_eur': 0, 'tarif_eur': 29.95, 'monat_gesamt_eur': 73.95, 'kasten': 'EINMALIGE ZAHLUNG 238,95\xa0€\n238,95\xa0€ inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 73,95\xa0€'}
+    Fenster: 45 Elemente, KI wählt 3: Unlimited
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  14: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 138.95, 'anschluss_eur': 39.95, 'rate_eur': 35.5, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 84.95, 'monat_gesamt_eur': 120.45, 'kasten': '35,50 € mtl. x 24 +99 € Anzahlung 84,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 138,95 € 138,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 120,45 €'}
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  15: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (153s budget left)
+LLM call failed (attempt 6, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (133s budget left)
+LLM call failed (attempt 7, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (110s budget left)
+LLM call failed (attempt 8, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (87s budget left)
+  16: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1599.0, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Speichergröße 256 GB\n256 GB -200 €\n-200 € 512 GB\ninkl. MwSt. 1.599 €\nEINMALIGE ZAHLUNG 1.599 €'}
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  20: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+  21: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 238.95, 'anschluss_eur': 39.95, 'rate_eur': 32, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': 81.95, 'kasten': '32 € mtl. x 36 +199 € Anzahlung Produktinformationsblatt 49,95 € 49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 238,95 € 238,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 81,95 €'}
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+  22: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 512, 'tarif': '90 GB', 'laufzeit_monate': None, 'heute_eur': 338.95, 'anschluss_eur': 39.95, 'rate_eur': 32.0, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 39.95, 'monat_gesamt_eur': 71.95, 'kasten': '32 € mtl. x 36 +299 € Anzahlung\nAUSGEWÄHLTER TARIF 90 GB\nProduktinformationsblatt 39,95 €\n39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 338,95 €\n338,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 71,95 €'}
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (153s budget left)
+LLM call failed (attempt 6, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (133s budget left)
+LLM call failed (attempt 7, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (110s budget left)
+LLM call failed (attempt 8, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (87s budget left)
+LLM call failed (attempt 9, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 15s (62s budget left)
+LLM call failed (attempt 10, busy after 0.1s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 22s (46s budget left)
+Model nvidia2:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 11 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=1500)
+  KI nvidia2:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 11 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue
+  23: geklickt=True belegt=False {'geraet': None, 'speicher_gb': 512, 'tarif': '60 GB', 'laufzeit_monate': 0, 'heute_eur': 299, 'anschluss_eur': 39.95, 'rate_eur': 32, 'raten': 36, 'schlussrate_eur': 0, 'tarif_eur': 29.95, 'monat_gesamt_eur': 61.95, 'kasten': 'EINMALIGE ZAHLUNG 338,95\xa0€\n338,95\xa0€ inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 61,95\xa0€'}
+    Fenster: 45 Elemente, KI wählt 3: Unlimited
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (191s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (153s budget left)
+LLM call failed (attempt 6, busy after 14.0s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 8s (134s budget left)
+LLM call failed (attempt 7, busy after 3.4s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 8s (123s budget left)
+LLM call failed (attempt 8, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (100s budget left)
+  24: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 138.95, 'anschluss_eur': 39.95, 'rate_eur': 29, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 84.95, 'monat_gesamt_eur': 113.95, 'kasten': 'Produktinformationsblatt 84,95 € 84,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 138,95 € 138,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 113,95 €'}
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  25: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (191s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+LLM call failed (attempt 5, busy after 15.4s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (153s budget left)
+LLM call failed (attempt 6, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (133s budget left)
+  26: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 238.95, 'anschluss_eur': 39.95, 'rate_eur': 48, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 97.95, 'kasten': '238,95\xa0€ inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 97,95\xa0€'}
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  27: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 338,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 87,95 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  28: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 338,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 77,95 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 3: Unlimited
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  29: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 138,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 128,95 € Monatlich'}
+LLM call failed (attempt 1, busy after 12.7s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 1s (227s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (211s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (194s budget left)
+  Kasten vom Code gelesen: 3, davon belegt 3
+Gerät: https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-5g/black-128-gb
+LLM call failed (attempt 1, busy after 0.8s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 1s (239s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (223s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (206s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (188s budget left)
+LLM call failed (attempt 5, busy after 9.7s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 5s (173s budget left)
+LLM call failed (attempt 6, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (153s budget left)
+LLM call failed (attempt 7, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (130s budget left)
+LLM call failed (attempt 8, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (107s budget left)
+    Frage A (Seite, 49 Elemente): {'speicher': 1, 'tarif': 1, 'zahlweise': 3}, erst_klicken 40, einmalkauf 25; roh {"speicher": [22], "tarif": [38], "zahlweise": [25, 26, 27], "einmalkauf": 25, "erst_klicken": 40}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.2s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (207s budget left)
+    Frage A (Fenster [role=dialog], [aria-modal=true], 46 Elemente): {'speicher': 0, 'tarif': 5, 'zahlweise': 0}, erst_klicken 45, einmalkauf None; roh {"speicher": [], "tarif": [3, 13, 23, 31, 37], "zahlweise": [], "einmalkauf": null, "erst_klicken": 45}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (191s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 5s (168s budget left)
+    Frage A (Seite, 38 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 3}, erst_klicken None, einmalkauf 25; roh {"speicher": [22], "tarif": [], "zahlweise": [25, 26, 27], "einmalkauf": 25, "erst_klicken": null}
+  Wahl: zahlweise 3, tarif 4
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (153s budget left)
+    Fenster: 46 Elemente, KI wählt 23: TOP-DEAL Unlimited
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (191s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (153s budget left)
+LLM call failed (attempt 6, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (133s budget left)
+LLM call failed (attempt 7, busy after 0.2s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 8s (125s budget left)
+LLM call failed (attempt 8, busy after 0.2s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 10s (117s budget left)
+LLM call failed (attempt 9, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 15s (92s budget left)
+LLM call failed (attempt 10, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 22s (61s budget left)
+Model nvidia2:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 11 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=1500)
+  KI nvidia2:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 11 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 503: {"message":"router policy class \"default\" queue requests limit reached (current=120, limit=120)","type":"Overloaded" - retrying in 5s (188s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (168s budget left)
+LLM call failed (attempt 6, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (148s budget left)
+LLM call failed (attempt 7, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (125s budget left)
+LLM call failed (attempt 8, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (102s budget left)
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+LLM call failed (attempt 1, busy after 7.2s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 1s (233s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Redmi Note 17 5G', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 349, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Speichergröße 128 GB\ninkl. MwSt. 349 €\nEINMALIGE ZAHLUNG 349 €'}
+    Fenster: 46 Elemente, KI wählt 23: TOP-DEAL Unlimited
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+  1: geklickt=True belegt=True {'geraet': 'Redmi Note 17 5G', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 349, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Speichergröße 128 GB\ninkl. MwSt. 349 €\nEINMALIGE ZAHLUNG 349 €'}
+    Fenster: 46 Elemente, KI wählt 23: TOP-DEAL Unlimited
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+  4: geklickt=True belegt=True {'geraet': 'Redmi Note 17 5G', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 7, 'raten': 12, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': 56.95, 'kasten': 'Speichergröße 128 GB\nFlexibel bezahlen mit 0 % Zinsen: Anzahlung und bis zu 36 monatliche Raten 349 €\nEinmalpreis 7 € mtl. x 12\n7 € mtl. x 12 +1 € Anzahlung\n+1 € Anzahlung 14,50 € mtl. x 6\n14,50 € mtl. x 6 +1 € Anzahlung\ninkl. MwSt. 240 € Cashback in der MeinMagenta App einlösen\n240 € Cashback in der MeinMagenta App einlösen -210 € RABATT ABGEZOGEN\n-210 € RABATT ABGEZOGEN 85 €\nDetails 6 €\nDetails 8 €\nProduktinformationsblatt 49,95 €\n49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 56,95 €\nANGEWENDET -100 €\nANGEWENDET -110 €\nIn der MeinMagenta App einlösen 240 €'}
+    Fenster: 46 Elemente, KI wählt 23: TOP-DEAL Unlimited
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+  5: geklickt=True belegt=True {'geraet': 'Redmi Note 17 5G', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 7, 'raten': 12, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': 56.95, 'kasten': 'Speichergröße 128 GB\nFlexibel bezahlen mit 0 % Zinsen: Anzahlung und bis zu 36 monatliche Raten 349 €\nEinmalpreis 7 € mtl. x 12\n7 € mtl. x 12 +1 € Anzahlung\n+1 € Anzahlung 14,50 € mtl. x 6\n14,50 € mtl. x 6 +1 € Anzahlung\ninkl. MwSt. 240 € Cashback in der MeinMagenta App einlösen\n240 € Cashback in der MeinMagenta App einlösen -210 € RABATT ABGEZOGEN\n-210 € RABATT ABGEZOGEN 85 €\nDetails 6 €\nDetails 8 €\nProduktinformationsblatt 49,95 €\n49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 56,95 €\nANGEWENDET -100 €\nANGEWENDET -110 €\nIn der MeinMagenta App einlösen 240 €'}
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+  6: geklickt=True belegt=True {'geraet': 'Redmi Note 17 5G', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 40.95, 'anschluss_eur': 39.95, 'rate_eur': 5.0, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 39.95, 'monat_gesamt_eur': 44.95, 'kasten': '5 € mtl. x 36 +1 € Anzahlung\n39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 44,95 €'}
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+  7: geklickt=True belegt=True {'geraet': 'Redmi Note 17 5G', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': 24, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 29.95, 'monat_gesamt_eur': 34.95, 'kasten': 'Speichergröße 128 GB\nFlexibel bezahlen mit 0 % Zinsen: Anzahlung und bis zu 36 monatliche Raten 349 €\nEinmalpreis 5 € mtl. x 36\n5 € mtl. x 36 +1 € Anzahlung\n+1 € Anzahlung 7,50 € mtl. x 24\n7,50 € mtl. x 24 +1 € Anzahlung\ninkl. MwSt. 240 € Cashback in der MeinMagenta App einlösen\n240 € Cashback in der MeinMagenta App einlösen -110 € RABATT ABGEZOGEN\n-110 € RABATT ABGEZOGEN 181 €\nDetails 6 €\nDetails 8 €\nAUSGEWÄHLTER TARIF 60 GB\nProduktinformationsblatt 29,95 €\n29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 34,95 €\nANGEWENDET -110 €\nIn der MeinMagenta App einlösen 240 €'}
+    Fenster: 46 Elemente, KI wählt 23: TOP-DEAL Unlimited
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+  8: geklickt=True belegt=False {'geraet': 'Redmi Note 17 5G', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 14.5, 'raten': 6, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 64.45, 'kasten': '14,50 € mtl. x 6 +1 € Anzahlung\n49,95 €\n49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 64,45 €'}
+    Fenster: 46 Elemente, KI wählt 23: TOP-DEAL Unlimited
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+  9: geklickt=True belegt=False {'geraet': 'Redmi Note 17 5G', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 14.5, 'raten': 6, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 64.45, 'kasten': '14,50 € mtl. x 6 +1 € Anzahlung\n49,95 €\n49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 64,45 €'}
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+  10: geklickt=True belegt=True {'geraet': 'Redmi Note 17 5G', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 7.5, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 39.95, 'monat_gesamt_eur': 47.45, 'kasten': '7,50 € mtl. x 24 +1 € Anzahlung\nAUSGEWÄHLTER TARIF 90 GB\nProduktinformationsblatt 39,95 €\n39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 47,45 €'}
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+  11: geklickt=True belegt=True {'geraet': 'Redmi Note 17 5G', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': 24, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 7.5, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 29.95, 'monat_gesamt_eur': 37.45, 'kasten': 'Speichergröße 128 GB\n7,50 € mtl. x 24 +1 € Anzahlung\nAUSGEWÄHLTER TARIF 60 GB\n29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 37,45 €'}
+Gerät: https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-pro-5g/black-256-gb
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+    Frage A (Seite, 50 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 3}, erst_klicken 41, einmalkauf 26; roh {"speicher": [23], "tarif": [], "zahlweise": [26, 27, 28], "einmalkauf": 26, "erst_klicken": 41}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 45 Elemente): {'speicher': 0, 'tarif': 5, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [19, 27, 30, 36, 3], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: zahlweise 3, tarif 5
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  0: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (222s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (204s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (183s budget left)
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+LLM call failed (attempt 1, busy after 13.8s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 1s (226s budget left)
+  1: geklickt=True belegt=True {'geraet': 'Redmi Note 17 Pro 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 479, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Speichergröße 256 GB\ninkl. MwSt. 479 €\nEINMALIGE ZAHLUNG 479 €'}
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+  2: geklickt=True belegt=True {'geraet': 'Redmi Note 17 Pro 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 479, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Speichergröße 256 GB\ninkl. MwSt. 479 €\nEINMALIGE ZAHLUNG 479 €'}
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  5: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  6: geklickt=True belegt=True {'geraet': 'Redmi Note 17 Pro 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 8, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': 57.95, 'kasten': 'Speichergröße 256 GB Flexibel bezahlen mit 0 % Zinsen: Anzahlung und bis zu 36 monatliche Raten 8 € mtl. x 36 +1 € Anzahlung Produktinformationsblatt 49,95 € 49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 57,95 €'}
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+  7: geklickt=True belegt=True {'geraet': 'Redmi Note 17 Pro 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 11, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 39.95, 'monat_gesamt_eur': 50.95, 'kasten': 'Einmalpreis 11 € mtl. x 36\n11 € mtl. x 36 +1 € Anzahlung\nAUSGEWÄHLTER TARIF 90 GB\nProduktinformationsblatt 39,95 €\n39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 50,95 €'}
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+  8: geklickt=True belegt=True {'geraet': 'Redmi Note 17 Pro 5G', 'speicher_gb': 256, 'tarif': '60 GB', 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 11, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 29.95, 'monat_gesamt_eur': 40.95, 'kasten': '11 € mtl. x 36 +1 € Anzahlung 29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 40,95 €'}
+    Fenster: 45 Elemente, KI wählt 3: Unlimited
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  9: geklickt=True belegt=True {'geraet': 'Redmi Note 17 Pro 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1.0, 'anschluss_eur': 39.95, 'rate_eur': 8.0, 'raten': 12, 'schlussrate_eur': None, 'tarif_eur': 84.95, 'monat_gesamt_eur': 92.95, 'kasten': 'Speichergröße 256 GB Flexibel bezahlen mit 0 % Zinsen: Anzahlung und bis zu 36 monatliche Raten 479 € Einmalpreis 8 € mtl. x 12 8 € mtl. x 12 +1 € Anzahlung +1 € Anzahlung 16 € mtl. x 6 16 € mtl. x 6 +1 € Anzahlung inkl. MwSt. 240 € Cashback in der MeinMagenta App einlösen 240 € Cashback in der MeinMagenta App einlösen -300 € RABATT ABGEZOGEN -300 € RABATT ABGEZOGEN 97 € Details 8 € Details 10 € Produktinformationsblatt 84,95 € 84,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 92,95 € ANGEWENDET -300 € In der MeinMagenta App einlösen 240 €'}
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  10: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (191s budget left)
+  11: geklickt=True belegt=True {'geraet': 'Redmi Note 17 Pro 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 40.95, 'anschluss_eur': 39.95, 'rate_eur': 12, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 61.95, 'kasten': 'EINMALIGE ZAHLUNG 40,95\xa0€ 40,95\xa0€ inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 61,95\xa0€'}
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  12: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 56,45 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  13: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 46,45 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 3: Unlimited
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  14: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 100,95 € Monatlich'}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (207s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (188s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (168s budget left)
+  Kasten vom Code gelesen: 3, davon belegt 3
+Gerät: https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-pro-max-5g/black-256-gb
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Frage A (Seite, 49 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 3}, erst_klicken 40, einmalkauf 25; roh {"speicher": [22], "tarif": [], "zahlweise": [25, 26, 27], "einmalkauf": 25, "erst_klicken": 40}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 45 Elemente): {'speicher': 0, 'tarif': 5, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [19, 27, 30, 36, 3], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: zahlweise 3, tarif 5
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  0: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (207s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (188s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (183s budget left)
+LLM call failed (attempt 6, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (163s budget left)
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (191s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (168s budget left)
+LLM call failed (attempt 6, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (148s budget left)
+LLM call failed (attempt 7, busy after 15.4s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (125s budget left)
+LLM call failed (attempt 8, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (101s budget left)
+LLM call failed (attempt 9, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 15s (76s budget left)
+LLM call failed (attempt 10, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 22s (61s budget left)
+Model nvidia2:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 11 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=1500)
+  KI nvidia2:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 11 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue
+  1: geklickt=True belegt=True {'geraet': 'Redmi Note 17 Pro Max 5G', 'speicher_gb': 256, 'tarif': 0, 'laufzeit_monate': 0, 'heute_eur': 599.0, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': 'Speichergröße 256 GB\ninkl. MwSt. 599 €\nEINMALIGE ZAHLUNG 599 €'}
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+  2: geklickt=True belegt=True {'geraet': 'Redmi Note 17 Pro Max 5G', 'speicher_gb': 256, 'tarif': 0, 'laufzeit_monate': 0, 'heute_eur': 599.0, 'anschluss_eur': 0, 'rate_eur': 0, 'raten': 0, 'schlussrate_eur': 0, 'tarif_eur': 0, 'monat_gesamt_eur': 0, 'kasten': 'Speichergröße 256 GB\ninkl. MwSt. 599 €\nEINMALIGE ZAHLUNG 599 €'}
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  5: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  6: geklickt=True belegt=True {'geraet': 'Redmi Note 17 Pro Max 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 11.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 61.45, 'kasten': 'EINMALIGE ZAHLUNG 40,95\xa0€ 40,95\xa0€ inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 61,45\xa0€'}
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  7: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 54,45 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  8: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 44,45 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 3: Unlimited
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  9: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 90,95 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 19: Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB 
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster bleibt offen (nach 3 Schritten). 45 angeboten: Wählen Sie Ihren Smartphone-Ta | Verringern mit Eingabetaste od | Verringern mit Eingabetaste od | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 50 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 2 MultiSIM | Tarifdetails | Produktinformationsblatt | Unlimited | Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 25 GB Roaming Jahresvolumen | Auslandstelefonie-Flat | 1 MultiSIM | Unlimited MagentaMobil L Magen | Tarifdetails | Produktinformationsblatt | TOP-DEAL Unlimited | TOP-DEAL Unlimited | Weitere Informationen zum Cash | Weitere Informationen zum Gerä | 10 GB Roaming Jahresvolumen | TOP-DEAL Unlimited MagentaMobi | Tarifdetails | Produktinformationsblatt | 90 GB Datenvolumen | 90 GB Datenvolumen | Weitere Informationen zum Cash | 4 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | 60 GB Datenvolumen | 60 GB Datenvolumen | Weitere Informationen zum Cash | 2 GB Roaming Jahresvolumen | Tarifdetails | Produktinformationsblatt | Springe zur nächsten Tarifkach | Preisliste, Leistungsbeschreib | Tarif auswählen
+  10: geklickt=False belegt=False {}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  11: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 67,45 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  12: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 61,95 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  13: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 51,95 € Monatlich'}
+    Fenster: 45 Elemente, KI wählt 3: Unlimited
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  14: geklickt=True belegt=False {'kasten': 'EINMALIGE ZAHLUNG 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 94,45 € Monatlich'}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+  KI nvidia2:moonshotai/kimi-k3.1-pro: Antwort ohne JSON: 'Ich bin bereit für Ihre Anfrage. Bitte stellen Sie diese erneut.'
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia2:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia2:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia2:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia2:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia2:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia2:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall bei Zuordnen der Kästen: Antwort ohne JSON von nvidia2:moonshotai/kimi-k3.1-pro (nicht gezählt)
+  KI-Ausfall: https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-pro-max-5g/black-256-gb später erneut (1/3)
+Gerät: https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a17-5g/black-128-gb
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Frage A (Seite, 42 Elemente): {'speicher': 1, 'tarif': 1, 'zahlweise': 3}, erst_klicken 34, einmalkauf 19; roh {"speicher": [18], "tarif": [32], "zahlweise": [19, 20, 21], "einmalkauf": 19, "erst_klicken": 34}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 46 Elemente): {'speicher': 0, 'tarif': 5, 'zahlweise': 0}, erst_klicken 45, einmalkauf None; roh {"speicher": [], "tarif": [3, 13, 23, 31, 37], "zahlweise": [], "einmalkauf": null, "erst_klicken": 45}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (191s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (188s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (168s budget left)
+LLM call failed (attempt 6, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (148s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (140s budget left)
+LLM call failed (attempt 8, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (117s budget left)
+LLM call failed (attempt 9, busy after 10.9s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 15s (96s budget left)
+LLM call failed (attempt 10, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 22s (81s budget left)
+LLM call failed (attempt 11, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 34s (43s budget left)
+Model nvidia2:moonshotai/kimi-k3.1-pro did not answer (LLM call failed after 12 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=1500)
+  KI nvidia2:moonshotai/kimi-k3.1-pro antwortet nicht: LLM call failed after 12 attempts / 240s budget: retryable status 503: {"message":"router policy class \"default\" queue
+    Frage A (Seite, 44 Elemente): {'speicher': 1, 'tarif': 1, 'zahlweise': 3}, erst_klicken 35, einmalkauf 19; roh {"speicher": [18], "tarif": [33], "zahlweise": [19, 20, 21], "einmalkauf": 19, "erst_klicken": 35}
+  Wahl: zahlweise 3, tarif 4
+    Fenster: 46 Elemente, KI wählt 23: TOP-DEAL Unlimited
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (207s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (203s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (198s budget left)
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (207s budget left)
+LLM call failed (attempt 4, slow after 120.2s): The read operation timed out - retrying in 2s (83s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (66s budget left)
+  0: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 239, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Speichergröße 128 GB\ninkl. MwSt. 239 €\nEINMALIGE ZAHLUNG 239 €'}
+    Fenster: 46 Elemente, KI wählt 23: TOP-DEAL Unlimited
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+  1: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 239, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Speichergröße 128 GB\ninkl. MwSt. 239 €\nEINMALIGE ZAHLUNG 239 €'}
+    Fenster: 46 Elemente, KI wählt 23: TOP-DEAL Unlimited
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (207s budget left)
+  4: geklickt=True belegt=False {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 5.5, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 55.45, 'kasten': '5,50 € mtl. x 24 +1 € Anzahlung 49,95 € 49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 55,45 €'}
+    Fenster: 46 Elemente, KI wählt 23: TOP-DEAL Unlimited
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+  5: geklickt=True belegt=False {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 5.5, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 55.45, 'kasten': '5,50 € mtl. x 24 +1 € Anzahlung 49,95 € 49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 55,45 €'}
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+  6: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 6.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 39.95, 'monat_gesamt_eur': 46.45, 'kasten': '6,50 € mtl. x 36 +1 € Anzahlung AUSGEWÄHLTER TARIF 90 GB Produktinformationsblatt 39,95 € 39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 46,45 €'}
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+  7: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 6.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 29.95, 'monat_gesamt_eur': 36.45, 'kasten': '6,50 € mtl. x 36 +1 € Anzahlung 29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 36,45 €'}
+    Fenster: 46 Elemente, KI wählt 23: TOP-DEAL Unlimited
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+  8: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 11.5, 'raten': 12, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': 61.45, 'kasten': 'Speichergröße 128 GB 11,50 € mtl. x 12 +1 € Anzahlung Produktinformationsblatt 49,95 € 49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 61,45 €'}
+    Fenster: 46 Elemente, KI wählt 23: TOP-DEAL Unlimited
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+  9: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 11.5, 'raten': 12, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': 61.45, 'kasten': 'Speichergröße 128 GB 11,50 € mtl. x 12 +1 € Anzahlung Produktinformationsblatt 49,95 € 49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 61,45 €'}
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+  10: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 40.95, 'anschluss_eur': 39.95, 'rate_eur': 9.5, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 39.95, 'monat_gesamt_eur': 49.45, 'kasten': '9,50 € mtl. x 24 +1 € Anzahlung\nAUSGEWÄHLTER TARIF 90 GB\n39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 49,45 €'}
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+  11: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 9.5, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 29.95, 'monat_gesamt_eur': 39.45, 'kasten': '9,50 € mtl. x 24 +1 € Anzahlung AUSGEWÄHLTER TARIF 60 GB Produktinformationsblatt 29,95 € 29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 39,45 €'}
+Gerät: https://www.telekom.de/shop/geraet/telekom/telekom-t-phone-3/icy-silver-128-gb
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (Seite, 42 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 3}, erst_klicken 34, einmalkauf 19; roh {"speicher": [18], "tarif": [], "zahlweise": [19, 20, 21], "einmalkauf": 19, "erst_klicken": 34}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (Fenster [role=dialog], [aria-modal=true], 47 Elemente): {'speicher': 0, 'tarif': 10, 'zahlweise': 0}, erst_klicken 46, einmalkauf None; roh {"speicher": [], "tarif": [3, 4, 13, 14, 24, 25, 32, 33, 38, 39], "zahlweise": [], "einmalkauf": null, "erst_klicken": 46}
+    Frage A (Seite, 44 Elemente): {'speicher': 1, 'tarif': 1, 'zahlweise': 3}, erst_klicken 35, einmalkauf 19; roh {"speicher": [18], "tarif": [33], "zahlweise": [19, 20, 21], "einmalkauf": 19, "erst_klicken": 35}
+  Wahl: zahlweise 3, tarif 4
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (237s budget left)
+    Fenster: 47 Elemente, KI wählt 24: TOP-DEAL Unlimited
+    Fenster: 47 Elemente, KI wählt 46: Tarif auswählen
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+  0: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 149, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Speichergröße 128 GB\ninkl. MwSt. 149 €\nEINMALIGE ZAHLUNG 149 €'}
+    Fenster: 47 Elemente, KI wählt 24: TOP-DEAL Unlimited
+    Fenster: 47 Elemente, KI wählt 46: Tarif auswählen
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+  1: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 149, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Speichergröße 128 GB\ninkl. MwSt. 149 €\nEINMALIGE ZAHLUNG 149 €'}
+    Fenster: 47 Elemente, KI wählt 24: TOP-DEAL Unlimited
+    Fenster: 47 Elemente, KI wählt 46: Tarif auswählen
+  4: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 40.95, 'anschluss_eur': 39.95, 'rate_eur': 8.0, 'raten': 6, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': 57.95, 'kasten': '8 € mtl. x 6 +1 € Anzahlung 49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 57,95 €'}
+    Fenster: 47 Elemente, KI wählt 24: TOP-DEAL Unlimited
+    Fenster: 47 Elemente, KI wählt 46: Tarif auswählen
+  5: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 40.95, 'anschluss_eur': 39.95, 'rate_eur': 8.0, 'raten': 6, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': 57.95, 'kasten': '8 € mtl. x 6 +1 € Anzahlung 49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 57,95 €'}
+    Fenster: 47 Elemente, KI wählt 46: Tarif auswählen
+  6: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': '90 GB', 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 6, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 39.95, 'monat_gesamt_eur': 45.95, 'kasten': '6 € mtl. x 24 +1 € Anzahlung AUSGEWÄHLTER TARIF 90 GB Produktinformationsblatt 39,95 € 39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 45,95 €'}
+    Fenster: 47 Elemente, KI wählt 46: Tarif auswählen
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+  7: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 6, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 29.95, 'monat_gesamt_eur': 35.95, 'kasten': '6 € mtl. x 24 +1 € Anzahlung\nAUSGEWÄHLTER TARIF 60 GB\nProduktinformationsblatt 29,95 €\n29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 35,95 €'}
+    Fenster: 47 Elemente, KI wählt 24: TOP-DEAL Unlimited
+    Fenster: 47 Elemente, KI wählt 46: Tarif auswählen
+  8: geklickt=True belegt=False {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 57.1, 'anschluss_eur': 39.95, 'rate_eur': 5.3, 'raten': 6, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': 55.25, 'kasten': '5,30 € mtl. x 6 +17,15 € Anzahlung 49,95 € 49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 57,10 € 57,10 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 55,25 €'}
+    Fenster: 47 Elemente, KI wählt 24: TOP-DEAL Unlimited
+    Fenster: 47 Elemente, KI wählt 46: Tarif auswählen
+  9: geklickt=True belegt=False {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 57.1, 'anschluss_eur': 39.95, 'rate_eur': 5.3, 'raten': 6, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': 55.25, 'kasten': '5,30 € mtl. x 6 +17,15 € Anzahlung 49,95 € 49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 57,10 € 57,10 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 55,25 €'}
+    Fenster: 47 Elemente, KI wählt 46: Tarif auswählen
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (222s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (203s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (198s budget left)
+  10: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': '90 GB', 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 12, 'raten': 12, 'schlussrate_eur': None, 'tarif_eur': 39.95, 'monat_gesamt_eur': 51.95, 'kasten': 'Speichergröße 128 GB\nFlexibel bezahlen mit 0 % Zinsen: Anzahlung und bis zu 36 monatliche Raten 149 €\nEinmalpreis 6 € mtl. x 24\n6 € mtl. x 24 +1 € Anzahlung\n+1 € Anzahlung 12 € mtl. x 12\n12 € mtl. x 12 +1 € Anzahlung\ninkl. MwSt. 240 € Cashback in der MeinMagenta App einlösen\n240 € Cashback in der MeinMagenta App einlösen 145 €\nDetails 6 €\nDetails 8 €\nAUSGEWÄHLTER TARIF 90 GB\nProduktinformationsblatt 39,95 €\n39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 51,95 €\nIn der MeinMagenta App einlösen 240 €'}
+    Fenster: 47 Elemente, KI wählt 46: Tarif auswählen
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+  11: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': '60 GB', 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 12, 'raten': 12, 'schlussrate_eur': None, 'tarif_eur': 29.95, 'monat_gesamt_eur': 41.95, 'kasten': '12 € mtl. x 12 +1 € Anzahlung AUSGEWÄHLTER TARIF 60 GB Produktinformationsblatt 29,95 € 29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 41,95 €'}
+Gerät: https://www.telekom.de/shop/geraet/telekom/telekom-t-phone-3-pro/graphite-gray-256-gb
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (Seite, 46 Elemente): {'speicher': 1, 'tarif': 1, 'zahlweise': 3}, erst_klicken 38, einmalkauf 23; roh {"speicher": [22], "tarif": [36], "zahlweise": [23, 24, 25], "einmalkauf": 23, "erst_klicken": 38}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 47 Elemente): {'speicher': 0, 'tarif': 10, 'zahlweise': 0}, erst_klicken 46, einmalkauf None; roh {"speicher": [], "tarif": [3, 4, 13, 14, 24, 25, 32, 33, 38, 39], "zahlweise": [], "einmalkauf": null, "erst_klicken": 46}
+    Frage A (Seite, 36 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 3}, erst_klicken None, einmalkauf 23; roh {"speicher": [22], "tarif": [], "zahlweise": [23, 24, 25], "einmalkauf": 23, "erst_klicken": null}
+  Wahl: zahlweise 3, tarif 4
+    Fenster: 47 Elemente, KI wählt 24: TOP-DEAL Unlimited
+    Fenster: 47 Elemente, KI wählt 46: Tarif auswählen
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+  0: geklickt=True belegt=True {'geraet': 'T Phone 3 Pro', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 229, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Speichergröße 256 GB\ninkl. MwSt. 229 €\nEINMALIGE ZAHLUNG 229 €'}
+    Fenster: 47 Elemente, KI wählt 24: TOP-DEAL Unlimited
+    Fenster: 47 Elemente, KI wählt 46: Tarif auswählen
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+  1: geklickt=True belegt=True {'geraet': 'T Phone 3 Pro', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 229, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Speichergröße 256 GB\ninkl. MwSt. 229 €\nEINMALIGE ZAHLUNG 229 €'}
+    Fenster: 47 Elemente, KI wählt 24: TOP-DEAL Unlimited
+    Fenster: 47 Elemente, KI wählt 46: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+  4: geklickt=True belegt=False {'geraet': 'T Phone 3 Pro', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 5, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': 54.95, 'kasten': '5 € mtl. x 24 +1 € Anzahlung 49,95 € 49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 54,95 €'}
+    Fenster: 47 Elemente, KI wählt 24: TOP-DEAL Unlimited
+    Fenster: 47 Elemente, KI wählt 46: Tarif auswählen
+  5: geklickt=True belegt=False {'geraet': 'T Phone 3 Pro', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 5, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': 54.95, 'kasten': '5 € mtl. x 24 +1 € Anzahlung 49,95 € 49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 54,95 €'}
+    Fenster: 47 Elemente, KI wählt 46: Tarif auswählen
+  6: geklickt=True belegt=True {'geraet': 'T Phone 3 Pro', 'speicher_gb': 256, 'tarif': '90 GB', 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 6, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 39.95, 'monat_gesamt_eur': 45.95, 'kasten': '6 € mtl. x 36 +1 € Anzahlung AUSGEWÄHLTER TARIF 90 GB Produktinformationsblatt 39,95 € 39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 45,95 €'}
+    Fenster: 47 Elemente, KI wählt 46: Tarif auswählen
+  7: geklickt=True belegt=True {'geraet': 'T Phone 3 Pro', 'speicher_gb': 256, 'tarif': '60 GB', 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 6, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 29.95, 'monat_gesamt_eur': 35.95, 'kasten': '6 € mtl. x 36 +1 € Anzahlung AUSGEWÄHLTER TARIF 60 GB Produktinformationsblatt 29,95 € 29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 35,95 €'}
+    Fenster: 47 Elemente, KI wählt 24: TOP-DEAL Unlimited
+    Fenster: 47 Elemente, KI wählt 46: Tarif auswählen
+  8: geklickt=True belegt=True {'geraet': 'T Phone 3 Pro', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 10.5, 'raten': 12, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': 60.45, 'kasten': '10,50 € mtl. x 12 +1 € Anzahlung inkl. MwSt. 240 € Cashback in der MeinMagenta App einlösen 240 € Cashback in der MeinMagenta App einlösen -100 € RABATT ABGEZOGEN -100 € RABATT ABGEZOGEN 127 € Details 6 € Details 8 € Produktinformationsblatt 49,95 € 49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 60,45 € ANGEWENDET -100 € In der MeinMagenta App einlösen 240 €'}
+    Fenster: 47 Elemente, KI wählt 24: TOP-DEAL Unlimited
+    Fenster: 47 Elemente, KI wählt 46: Tarif auswählen
+  9: geklickt=True belegt=True {'geraet': 'T Phone 3 Pro', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 10.5, 'raten': 12, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': 60.45, 'kasten': '10,50 € mtl. x 12 +1 € Anzahlung inkl. MwSt. 240 € Cashback in der MeinMagenta App einlösen 240 € Cashback in der MeinMagenta App einlösen -100 € RABATT ABGEZOGEN -100 € RABATT ABGEZOGEN 127 € Details 6 € Details 8 € Produktinformationsblatt 49,95 € 49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 60,45 € ANGEWENDET -100 € In der MeinMagenta App einlösen 240 €'}
+    Fenster: 47 Elemente, KI wählt 46: Tarif auswählen
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+  10: geklickt=True belegt=True {'geraet': 'T Phone 3 Pro', 'speicher_gb': 256, 'tarif': '90 GB', 'laufzeit_monate': None, 'heute_eur': 1.0, 'anschluss_eur': 39.95, 'rate_eur': 9.5, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 39.95, 'monat_gesamt_eur': 49.45, 'kasten': '9,50 € mtl. x 24 +1 € Anzahlung AUSGEWÄHLTER TARIF 90 GB Produktinformationsblatt 39,95 € 39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 49,45 €'}
+    Fenster: 47 Elemente, KI wählt 46: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+  11: geklickt=True belegt=False {'geraet': 'T Phone 3 Pro', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': 24, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 9.5, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 29.95, 'monat_gesamt_eur': 39.45, 'kasten': '9,50 € mtl. x 24 +1 € Anzahlung 29,95 € 29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 39,45 €'}
+Gerät: https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-pro-max-5g/black-256-gb (Wiederholung, 6 schon gelesen)
+    Frage A (Seite, 49 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 3}, erst_klicken 40, einmalkauf 25; roh {"speicher": [22], "tarif": [], "zahlweise": [25, 26, 27], "einmalkauf": 25, "erst_klicken": 40}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 45 Elemente): {'speicher': 0, 'tarif': 5, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [19, 27, 30, 36, 3], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: zahlweise 3, tarif 5
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  7: geklickt=True belegt=True {'geraet': 'Redmi Note 17 Pro Max 5G', 'speicher_gb': 256, 'tarif': '90 GB', 'laufzeit_monate': None, 'heute_eur': 1.0, 'anschluss_eur': 39.95, 'rate_eur': 14.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 39.95, 'monat_gesamt_eur': 54.45, 'kasten': '14,50 € mtl. x 36 +1 € Anzahlung\nAUSGEWÄHLTER TARIF 90 GB\n39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 54,45 €'}
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  8: geklickt=True belegt=False {'geraet': 'Redmi Note 17 Pro Max 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 14.5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 29.95, 'monat_gesamt_eur': 44.45, 'kasten': '14,50 € mtl. x 36 +1 € Anzahlung AUSGEWÄHLTER TARIF 60 GB 29,95 € 29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 44,45 €'}
+    Fenster: 45 Elemente, KI wählt 3: Unlimited
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  9: geklickt=True belegt=True {'geraet': 'Redmi Note 17 Pro Max 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 40.95, 'anschluss_eur': 39.95, 'rate_eur': 6.0, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 84.95, 'monat_gesamt_eur': 90.95, 'kasten': 'Speichergröße 256 GB\nFlexibel bezahlen mit 0 % Zinsen: Anzahlung und bis zu 36 monatliche Raten 599 €\nEinmalpreis 6 € mtl. x 36\n6 € mtl. x 36 +1 € Anzahlung\n+1 € Anzahlung 9,50 € mtl. x 24\n9,50 € mtl. x 24 +1 € Anzahlung\ninkl. MwSt. 240 € Cashback in der MeinMagenta App einlösen\n240 € Cashback in der MeinMagenta App einlösen -300 € RABATT ABGEZOGEN\n-300 € RABATT ABGEZOGEN 217 €\nDetails 8 €\nDetails 10 €\nProduktinformationsblatt 84,95 €\n84,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 90,95 €\nANGEWENDET -300 €\nIn der MeinMagenta App einlösen 240 €'}
+    Fenster: 45 Elemente, KI wählt 27: TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ stat
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+  11: geklickt=True belegt=True {'geraet': 'Redmi Note 17 Pro Max 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1.0, 'anschluss_eur': 39.95, 'rate_eur': 17.5, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': 67.45, 'kasten': 'Speichergröße 256 GB\nFlexibel bezahlen mit 0 % Zinsen: Anzahlung und bis zu 36 monatliche Raten 599 €\nEinmalpreis 11,50 € mtl. x 36\n11,50 € mtl. x 36 +1 € Anzahlung\n+1 € Anzahlung 17,50 € mtl. x 24\n17,50 € mtl. x 24 +1 € Anzahlung\ninkl. MwSt. 240 € Cashback in der MeinMagenta App einlösen\n240 € Cashback in der MeinMagenta App einlösen -100 € RABATT ABGEZOGEN\n-100 € RABATT ABGEZOGEN 421 €\nDetails 8 €\nDetails 10 €\nProduktinformationsblatt 49,95 €\n49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 67,45 €\nANGEWENDET -100 €\nIn der MeinMagenta App einlösen 240 €'}
+    Fenster: 45 Elemente, KI wählt 30: 90 GB Datenvolumen
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  12: geklickt=True belegt=True {'geraet': 'Redmi Note 17 Pro Max 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 22, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 39.95, 'monat_gesamt_eur': 61.95, 'kasten': '22 € mtl. x 24 +1 € Anzahlung AUSGEWÄHLTER TARIF 90 GB Produktinformationsblatt 39,95 € 39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 61,95 €'}
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  13: geklickt=True belegt=True {'geraet': 'Redmi Note 17 Pro Max 5G', 'speicher_gb': 256, 'tarif': '60 GB', 'laufzeit_monate': None, 'heute_eur': 1.0, 'anschluss_eur': 39.95, 'rate_eur': 22.0, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 29.95, 'monat_gesamt_eur': 51.95, 'kasten': '22 € mtl. x 24 +1 € Anzahlung\nAUSGEWÄHLTER TARIF 60 GB\nProduktinformationsblatt 29,95 €\n29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 51,95 €'}
+    Fenster: 45 Elemente, KI wählt 3: Unlimited
+    Fenster: 45 Elemente, KI wählt 44: Tarif auswählen
+  14: geklickt=True belegt=True {'geraet': 'Redmi Note 17 Pro Max 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 9.5, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 84.95, 'monat_gesamt_eur': 94.45, 'kasten': '9,50 € mtl. x 24 +1 € Anzahlung\n84,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 94,45 €'}
+
+# Gerätepreise, eine Methode
+
+Modell nvidia2:moonshotai/kimi-k3.1-pro; 122 KI-Aufrufe, Eingabe ca. 67280 Token, größter 925, längster 261 s; Dauer 238.4 min
+
+| Gerät | Achsen | Soll | geklickt | belegt | KI-Ausfall |
+|---|---|---|---|---|---|
+| https://www.telekom.de/shop/geraet/xiaomi/xiaomi-17t/violet-256-gb | {'zahlweise': ['679 € Einmalpreis', '16 € mtl. x 36 +1 € Anzahlung', '24 € mtl. x 24 +1 € Anzahlung'], 'tarif': ['Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB Datenvolumen und 240', 'TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ statt 50 GB Datenvolumen', '90 GB Datenvolumen', '60 GB Datenvolumen', 'Unlimited']} | 13 | 10/13 | 7 | – |
+| https://www.telekom.de/shop/geraet/xiaomi/xiaomi-18-pro-max/velvet-red-256-gb | {'speicher': ['256 GB', '512 GB + 200 €'], 'zahlweise': ['1.599 € Einmalpreis', '31 € mtl. x 36 +199 € Anzahlung', '46,50 € mtl. x 24 +199 € Anzahlung'], 'tarif': ['Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB Datenvolumen und 240', 'TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ statt 50 GB Datenvolumen', '90 GB Datenvolumen', '60 GB Datenvolumen', 'Unlimited']} | 25 | 19/25 | 15 | – |
+| https://www.telekom.de/shop/geraet/xiaomi/xiaomi-18-pro/black-256-gb | {'speicher': ['256 GB', '512 GB + 200 €'], 'zahlweise': ['1.399 € Einmalpreis', '29 € mtl. x 36 +99 € Anzahlung', '44 € mtl. x 24 +99 € Anzahlung'], 'tarif': ['Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB Datenvolumen und 240', 'TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ statt 50 GB Datenvolumen', '90 GB Datenvolumen', '60 GB Datenvolumen', 'Unlimited']} | 25 | 19/25 | 15 | – |
+| https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-5g/black-128-gb | {'zahlweise': ['349 € Einmalpreis', '7 € mtl. x 12 +1 € Anzahlung', '14,50 € mtl. x 6 +1 € Anzahlung'], 'tarif': ['Unlimited', 'TOP-DEAL Unlimited', '90 GB Datenvolumen', '60 GB Datenvolumen']} | 10 | 10/10 | 8 | – |
+| https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-pro-5g/black-256-gb | {'zahlweise': ['479 € Einmalpreis', '8 € mtl. x 36 +1 € Anzahlung', '12 € mtl. x 24 +1 € Anzahlung'], 'tarif': ['Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB Datenvolumen und 240', 'TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ statt 50 GB Datenvolumen', '90 GB Datenvolumen', '60 GB Datenvolumen', 'Unlimited']} | 13 | 10/13 | 10 | – |
+| https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-pro-max-5g/black-256-gb | {'zahlweise': ['599 € Einmalpreis', '11,50 € mtl. x 36 +1 € Anzahlung', '17,50 € mtl. x 24 +1 € Anzahlung'], 'tarif': ['Unlimited MagentaMobil L Magenta Black Days: ∞ statt 100 GB Datenvolumen und 240', 'TOP-DEAL Unlimited MagentaMobil M Magenta Black Days: ∞ statt 50 GB Datenvolumen', '90 GB Datenvolumen', '60 GB Datenvolumen', 'Unlimited']} | 13 | 10/13 | 9 | – |
+| https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a17-5g/black-128-gb | {'zahlweise': ['239 € Einmalpreis', '5,50 € mtl. x 24 +1 € Anzahlung', '11,50 € mtl. x 12 +1 € Anzahlung'], 'tarif': ['Unlimited', 'TOP-DEAL Unlimited', '90 GB Datenvolumen', '60 GB Datenvolumen']} | 10 | 10/10 | 8 | – |
+| https://www.telekom.de/shop/geraet/telekom/telekom-t-phone-3/icy-silver-128-gb | {'zahlweise': ['149 € Einmalpreis', '8 € mtl. x 6 +1 € Anzahlung', '5,30 € mtl. x 6 +17,15 € Anzahlung'], 'tarif': ['Unlimited', 'TOP-DEAL Unlimited', '90 GB Datenvolumen', '60 GB Datenvolumen']} | 10 | 10/10 | 8 | – |
+| https://www.telekom.de/shop/geraet/telekom/telekom-t-phone-3-pro/graphite-gray-256-gb | {'zahlweise': ['229 € Einmalpreis', '5 € mtl. x 24 +1 € Anzahlung', '10,50 € mtl. x 12 +1 € Anzahlung'], 'tarif': ['Unlimited', 'TOP-DEAL Unlimited', '90 GB Datenvolumen', '60 GB Datenvolumen']} | 10 | 10/10 | 7 | – |
+
+Quote: 87 von 129 Kombinationen mit belegtem Preis
+KI-Ausfall (nicht gezählt, nicht geklickt): 0 Geräte
+

@@ -1,0 +1,429 @@
+=== mobilcom-debitel: https://www.freenet.de/handys-smartphones/handys-mit-vertrag/ (Kette ['nvidia:moonshotai/kimi-k3.1-pro', 'nvidia3:moonshotai/kimi-k3.1-pro', 'nvidia4:moonshotai/kimi-k3.1-pro', 'nvidia2:moonshotai/kimi-k3.1-pro', 'google:gemini-3.5-flash-lite', 'google:gemma-4-31b-it'])
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4234664?dcl=smartphones&v=P-4356821&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 103 Elemente): {'speicher': 0, 'tarif': 10, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [22, 23, 24, 25, 26, 27, 28, 29, 30, 31], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': None, 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': ''}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4234679?dcl=smartphones&v=P-4356848&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+    Frage A (ganze Seite statt Fenster, 112 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 10, einmalkauf None; roh {"speicher": [13, 14, 15], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 10}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 112 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 10, einmalkauf None; roh {"speicher": [13, 14, 15], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 10}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 112 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 10, einmalkauf None; roh {"speicher": [13, 14, 15], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 10}
+  Wahl: speicher 3
+    Fenster bleibt offen (KI-Antwort {'klicke': None}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  2: geklickt=False belegt=False {}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4511848?dcl=smartphones&v=P-4635130&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 101 Elemente): {'speicher': 1, 'tarif': 7, 'zahlweise': 1}, erst_klicken 10, einmalkauf None; roh {"speicher": [12], "tarif": [14, 15, 16, 17, 19, 20, 21], "zahlweise": [18], "einmalkauf": null, "erst_klicken": 10}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+    Frage A (ganze Seite statt Fenster, 102 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 10, einmalkauf None; roh {"speicher": [12], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 10}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 102 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 10, einmalkauf None; roh {"speicher": [12], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 10}
+  Wahl: tarif 7
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (222s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (219s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (198s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (193s budget left)
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  2: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  3: geklickt=False belegt=False {}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  4: geklickt=False belegt=False {}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (222s budget left)
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  5: geklickt=False belegt=False {}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (222s budget left)
+    Fenster bleibt offen (KI-Antwort {'klicke': 105}, Escape half nicht). 0 angeboten: 
+  6: geklickt=False belegt=False {}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4511851?dcl=smartphones&v=P-4635154&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 107 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [13], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+  0: geklickt=True belegt=False {'geraet': 'Samsung Galaxy A57 5G 128 GB', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': ''}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4655675?dcl=smartphones&v=P-4763222&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 104 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 1}, erst_klicken 22, einmalkauf None; roh {"speicher": [14, 15, 16, 17], "tarif": [], "zahlweise": [10], "einmalkauf": null, "erst_klicken": 22}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 103 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 22, einmalkauf None; roh {"speicher": [14, 15, 16, 17], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 22}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 103 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 22, einmalkauf None; roh {"speicher": [14, 15, 16, 17], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 22}
+  Wahl: speicher 4
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (222s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (203s budget left)
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (222s budget left)
+    Fenster bleibt offen (KI-Antwort {'klicke': 26}, Escape half nicht). 0 angeboten: 
+  2: geklickt=False belegt=False {}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (222s budget left)
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  3: geklickt=False belegt=False {}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4770064?dcl=smartphones&v=P-4897210&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 121 Elemente): {'speicher': 1, 'tarif': 7, 'zahlweise': 0}, erst_klicken 10, einmalkauf None; roh {"speicher": [12], "tarif": [14, 15, 16, 17, 18, 19, 20], "zahlweise": [], "einmalkauf": null, "erst_klicken": 10}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 121 Elemente): {'speicher': 1, 'tarif': 7, 'zahlweise': 0}, erst_klicken 10, einmalkauf None; roh {"speicher": [12], "tarif": [14, 15, 16, 17, 18, 19, 20], "zahlweise": [], "einmalkauf": null, "erst_klicken": 10}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 121 Elemente): {'speicher': 1, 'tarif': 7, 'zahlweise': 0}, erst_klicken 10, einmalkauf None; roh {"speicher": [12], "tarif": [14, 15, 16, 17, 18, 19, 20], "zahlweise": [], "einmalkauf": null, "erst_klicken": 10}
+  Wahl: tarif 7
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  2: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 26}, Escape half nicht). 0 angeboten: 
+  3: geklickt=False belegt=False {}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (222s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (219s budget left)
+LLM call failed (attempt 5, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (213s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (208s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (200s budget left)
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  4: geklickt=False belegt=False {}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  5: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  6: geklickt=False belegt=False {}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4234655?dcl=smartphones&v=P-4356749&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 121 Elemente): {'speicher': 1, 'tarif': 7, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [12], "tarif": [14, 15, 16, 17, 18, 19, 20], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: tarif 7
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 26}, Escape half nicht). 0 angeboten: 
+  2: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  3: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  4: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  5: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  6: geklickt=False belegt=False {}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4506544?dcl=smartphones&v=P-4630234&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (207s budget left)
+    Frage A (ganze Seite statt Fenster, 110 Elemente): {'speicher': 0, 'tarif': 7, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [12, 13, 14, 15, 16, 17, 18], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: tarif 7
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  2: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 26}, Escape half nicht). 0 angeboten: 
+  3: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  4: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  5: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  6: geklickt=False belegt=False {}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4234658?dcl=smartphones&v=P-4356779&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 112 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [15, 16], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': None}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4466891?dcl=smartphones&v=P-4587257&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (222s budget left)
+LLM call failed (attempt 4, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (203s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (183s budget left)
+LLM call failed (attempt 6, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (163s budget left)
+    Frage A (ganze Seite statt Fenster, 114 Elemente): {'speicher': 1, 'tarif': 8, 'zahlweise': 0}, erst_klicken 10, einmalkauf None; roh {"speicher": [13], "tarif": [15, 16, 17, 18, 19, 20, 21, 22], "zahlweise": [], "einmalkauf": null, "erst_klicken": 10}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 13.1s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 3s (224s budget left)
+    Frage A (ganze Seite statt Fenster, 113 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [13], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: tarif 8
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  2: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  3: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 26}, Escape half nicht). 0 angeboten: 
+  4: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  5: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  6: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  7: geklickt=False belegt=False {}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4475373?dcl=smartphones&v=P-4587323&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 110 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 10, einmalkauf None; roh {"speicher": [14], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 10}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (191s budget left)
+LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (188s budget left)
+    Frage A (ganze Seite statt Fenster, 109 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 10, einmalkauf None; roh {"speicher": [14], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 10}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 109 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 10, einmalkauf None; roh {"speicher": [14], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 10}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': 'Samsung Galaxy S26 Ultra 256 GB', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': ''}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4599813?dcl=smartphones&v=P-4711561&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+    Frage A (ganze Seite statt Fenster, 108 Elemente): {'speicher': 0, 'tarif': 5, 'zahlweise': 0}, erst_klicken 10, einmalkauf None; roh {"speicher": [], "tarif": [12, 13, 14, 15, 16], "zahlweise": [], "einmalkauf": null, "erst_klicken": 10}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 107 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken 10, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 10}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 107 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken 10, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 10}
+  Wahl: tarif 5
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  2: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  3: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  4: geklickt=False belegt=False {}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4230290?dcl=smartphones&v=P-4294650&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 114 Elemente): {'speicher': 1, 'tarif': 3, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [14], "tarif": [25, 26, 27], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: tarif 3
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 105}, Escape half nicht). 0 angeboten: 
+  2: geklickt=False belegt=False {}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4206117?dcl=smartphones&v=P-4292925&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (ganze Seite statt Fenster, 112 Elemente): {'speicher': 1, 'tarif': 10, 'zahlweise': 1}, erst_klicken None, einmalkauf None; roh {"speicher": [13], "tarif": [27, 28, 29, 30, 31, 32, 33, 34, 35, 36], "zahlweise": [10], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+  0: geklickt=True belegt=False {'geraet': 'Google Pixel 10 128 GB', 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': ''}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4206120?dcl=smartphones&v=P-4292946&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (ganze Seite statt Fenster, 111 Elemente): {'speicher': 1, 'tarif': 10, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [12], "tarif": [26, 27, 28, 29, 30, 31, 32, 33, 34, 35], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+  0: geklickt=True belegt=False {'geraet': 'Google Pixel 10 Pro 128 GB', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': ''}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4466927?dcl=smartphones&v=P-4546057&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 112 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 27, einmalkauf None; roh {"speicher": [12, 13], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 27}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 112 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 27, einmalkauf None; roh {"speicher": [12, 13], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 27}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 112 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 27, einmalkauf None; roh {"speicher": [12, 13], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 27}
+  Wahl: speicher 2
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': None}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4622780?dcl=smartphones&v=P-4695169&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 110 Elemente): {'speicher': 0, 'tarif': 7, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [12, 13, 14, 15, 16, 17, 18], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: tarif 7
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  2: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 26}, Escape half nicht). 0 angeboten: 
+  3: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  4: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  5: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  6: geklickt=False belegt=False {}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4548843?dcl=smartphones&v=P-4673016&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 111 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken 10, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 10}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 110 Elemente): {'speicher': 0, 'tarif': 10, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [25, 26, 27, 28, 29, 30, 31, 32, 33, 34], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+  0: geklickt=True belegt=False {'geraet': 'Xiaomi 17T 256 GB', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': ''}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4548846?dcl=smartphones&v=P-4673028&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Frage A (ganze Seite statt Fenster, 109 Elemente): {'speicher': 0, 'tarif': 8, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [12, 13, 14, 15, 16, 17, 18, 19], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: tarif 8
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  2: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  3: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 26}, Escape half nicht). 0 angeboten: 
+  4: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  5: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  6: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  7: geklickt=False belegt=False {}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4408885?dcl=smartphones&v=P-4511551&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (207s budget left)
+    Frage A (ganze Seite statt Fenster, 103 Elemente): {'speicher': 1, 'tarif': 4, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [12], "tarif": [14, 15, 16, 17], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: tarif 4
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  2: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  3: geklickt=False belegt=False {}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4408477?dcl=smartphones&v=P-4515019&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 110 Elemente): {'speicher': 0, 'tarif': 8, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [12, 13, 14, 15, 16, 17, 18, 19], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: tarif 8
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  2: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  3: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 26}, Escape half nicht). 0 angeboten: 
+  4: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  5: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  6: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  7: geklickt=False belegt=False {}
+Gerät: https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4084368?dcl=smartphones&v=P-4204707&fl=bundle&ng=true
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 104 Elemente): {'speicher': 1, 'tarif': 5, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [14], "tarif": [25, 26, 27, 28, 29], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+  0: geklickt=True belegt=False {'geraet': 'Das Fairphone (Gen. 6)', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': ''}
+Gerät: https://www.freenet.de/handys-smartphones/apple/iphone-18-pro-mit-vertrag/b/tariffs_postpaid_voice/P-M-4671712
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 132 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 9, einmalkauf None; roh {"speicher": [16, 17, 18, 19], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 9}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 132 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 9, einmalkauf None; roh {"speicher": [16, 17, 18, 19], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 9}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 132 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 9, einmalkauf None; roh {"speicher": [16, 17, 18, 19], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 9}
+  Wahl: speicher 4
+    Fenster bleibt offen (KI-Antwort {'klicke': None}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  2: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  3: geklickt=False belegt=False {}
+Gerät: https://www.freenet.de/handys-smartphones/apple/iphone-18-pro-max-mit-vertrag/b/tariffs_postpaid_voice/P-M-4671715
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 132 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 9, einmalkauf None; roh {"speicher": [16, 17, 18, 19], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 9}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 132 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 9, einmalkauf None; roh {"speicher": [16, 17, 18, 19], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 9}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 2, 'tarif': 3, 'zahlweise': 4}, erst_klicken None, einmalkauf 11; roh {"speicher": [1, 2], "tarif": [4, 5, 6], "zahlweise": [11, 12, 14, 15], "einmalkauf": 11, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 132 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 9, einmalkauf None; roh {"speicher": [16, 17, 18, 19], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 9}
+  Wahl: speicher 4
+    Fenster bleibt offen (KI-Antwort {'klicke': None}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  2: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  3: geklickt=False belegt=False {}
+
+# Gerätepreise, eine Methode
+
+Modell nvidia:moonshotai/kimi-k3.1-pro; 57 KI-Aufrufe, Eingabe ca. 36394 Token, größter 1212, längster 102 s; Dauer 57.1 min
+
+| Gerät | Achsen | Soll | geklickt | belegt | KI-Ausfall |
+|---|---|---|---|---|---|
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4234664?dcl=smartphones&v=P-4356821&fl=bundle&ng=true | {} | 1 | 1/1 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4234679?dcl=smartphones&v=P-4356848&fl=bundle&ng=true | {'speicher': ['256 GB', '512 GB', '1000 GB']} | 3 | 0/3 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4511848?dcl=smartphones&v=P-4635130&fl=bundle&ng=true | {'tarif': ['5 GB', '10 GB', '15 GB', '20 GB', 'Telekom', 'Vodafone', 'o2 Telefónica']} | 7 | 0/7 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4511851?dcl=smartphones&v=P-4635154&fl=bundle&ng=true | {} | 1 | 1/1 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4655675?dcl=smartphones&v=P-4763222&fl=bundle&ng=true | {'speicher': ['25 GB', '50 GB', '75 GB', '150 GB']} | 4 | 0/4 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4770064?dcl=smartphones&v=P-4897210&fl=bundle&ng=true | {'tarif': ['unlimitiert', '25 GB', '50 GB', '75 GB', '80 GB', '100 GB', '150 GB']} | 7 | 0/7 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4234655?dcl=smartphones&v=P-4356749&fl=bundle&ng=true | {'tarif': ['unlimitiert', '50 GB', '75 GB', '80 GB', '100 GB', '150 GB', '200 GB']} | 7 | 0/7 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4506544?dcl=smartphones&v=P-4630234&fl=bundle&ng=true | {'tarif': ['unlimitiert', '25 GB', '50 GB', '75 GB', '80 GB', '100 GB', '150 GB']} | 7 | 0/7 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4234658?dcl=smartphones&v=P-4356779&fl=bundle&ng=true | {'speicher': ['256 GB', '1000 GB']} | 2 | 0/2 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4466891?dcl=smartphones&v=P-4587257&fl=bundle&ng=true | {'tarif': ['unlimitiert', '25 GB', '30 GB', '50 GB', '75 GB', '80 GB', '100 GB', '150 GB']} | 8 | 0/8 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4475373?dcl=smartphones&v=P-4587323&fl=bundle&ng=true | {} | 1 | 1/1 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4599813?dcl=smartphones&v=P-4711561&fl=bundle&ng=true | {'tarif': ['unlimitiert', '50 GB', '80 GB', '100 GB', '200 GB']} | 5 | 0/5 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4230290?dcl=smartphones&v=P-4294650&fl=bundle&ng=true | {'tarif': ['Telekom', 'Vodafone', 'o2 Telefónica']} | 3 | 0/3 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4206117?dcl=smartphones&v=P-4292925&fl=bundle&ng=true | {} | 1 | 1/1 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4206120?dcl=smartphones&v=P-4292946&fl=bundle&ng=true | {} | 1 | 1/1 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4466927?dcl=smartphones&v=P-4546057&fl=bundle&ng=true | {'speicher': ['128 GB', '256 GB']} | 2 | 0/2 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4622780?dcl=smartphones&v=P-4695169&fl=bundle&ng=true | {'tarif': ['unlimitiert', '25 GB', '50 GB', '75 GB', '80 GB', '100 GB', '150 GB']} | 7 | 0/7 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4548843?dcl=smartphones&v=P-4673016&fl=bundle&ng=true | {} | 1 | 1/1 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4548846?dcl=smartphones&v=P-4673028&fl=bundle&ng=true | {'tarif': ['unlimitiert', '20 GB', '25 GB', '50 GB', '75 GB', '80 GB', '100 GB', '150 GB']} | 8 | 0/8 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4408885?dcl=smartphones&v=P-4511551&fl=bundle&ng=true | {'tarif': ['5 GB', '10 GB', '15 GB', '20 GB']} | 4 | 0/4 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4408477?dcl=smartphones&v=P-4515019&fl=bundle&ng=true | {'tarif': ['unlimitiert', '20 GB', '25 GB', '50 GB', '75 GB', '80 GB', '100 GB', '150 GB']} | 8 | 0/8 | 0 | – |
+| https://www.freenet.de/b/tariffs_postpaid_voice/P-M-4084368?dcl=smartphones&v=P-4204707&fl=bundle&ng=true | {} | 1 | 1/1 | 0 | – |
+| https://www.freenet.de/handys-smartphones/apple/iphone-18-pro-mit-vertrag/b/tariffs_postpaid_voice/P-M-4671712 | {'speicher': ['256 GB', '512 GB', '1000 GB', '2000 GB']} | 4 | 0/4 | 0 | – |
+| https://www.freenet.de/handys-smartphones/apple/iphone-18-pro-max-mit-vertrag/b/tariffs_postpaid_voice/P-M-4671715 | {'speicher': ['256 GB', '512 GB', '1000 GB', '2000 GB']} | 4 | 0/4 | 0 | – |
+
+Quote: 0 von 97 Kombinationen mit belegtem Preis
+KI-Ausfall (nicht gezählt, nicht geklickt): 0 Geräte
+

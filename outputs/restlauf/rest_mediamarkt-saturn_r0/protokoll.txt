@@ -1,0 +1,844 @@
+=== MediaMarkt/Saturn: https://tarife.mediamarkt.de/smartphones/ (Kette ['nvidia4:moonshotai/kimi-k3.1-pro', 'nvidia3:moonshotai/kimi-k3.1-pro', 'nvidia2:moonshotai/kimi-k3.1-pro', 'nvidia:moonshotai/kimi-k3.1-pro', 'google:gemini-3.5-flash-lite', 'google:gemma-4-31b-it'])
+Gerät: https://tarife.mediamarkt.de/smartphones/apple/iphone-17-pro-max/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 106 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 40, einmalkauf None; roh {"speicher": [37, 38, 39], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 40}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 106 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 40, einmalkauf None; roh {"speicher": [37, 38, 39], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 40}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 106 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 40, einmalkauf None; roh {"speicher": [37, 38, 39], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 40}
+  Wahl: speicher 3
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 1050}, Escape half nicht). 0 angeboten: 
+  2: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/apple/iphone-17-pro/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 99 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 39, einmalkauf None; roh {"speicher": [35, 36, 37, 38], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 39}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 99 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 39, einmalkauf None; roh {"speicher": [35, 36, 37, 38], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 39}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 99 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 39, einmalkauf None; roh {"speicher": [35, 36, 37, 38], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 39}
+  Wahl: speicher 3
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 1050}, Escape half nicht). 0 angeboten: 
+  2: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/apple/iphone-17/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (ganze Seite statt Fenster, 97 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 38, einmalkauf None; roh {"speicher": [37], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 38}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 97 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 38, einmalkauf None; roh {"speicher": [37], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 38}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 97 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 38, einmalkauf None; roh {"speicher": [37], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 38}
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Apple iPhone 17', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 99.99, 'anschluss_eur': 39.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 44.99, 'monat_gesamt_eur': None, 'kasten': 'Gerät einmalig 99,99 € Tarif monatlich 44,99 € 44,99 € 39,99 € Anschlussgebühr, ab dem 25. Monat 39,99 €'}
+Gerät: https://tarife.mediamarkt.de/smartphones/apple/iphone-17e/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (237s budget left)
+LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (234s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (214s budget left)
+LLM call failed (attempt 6, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (209s budget left)
+    Frage A (ganze Seite statt Fenster, 89 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 89 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 89 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/apple/iphone-18-pro-max/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+    Frage A (ganze Seite statt Fenster, 112 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 46, einmalkauf None; roh {"speicher": [43, 44], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 46}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 112 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 46, einmalkauf None; roh {"speicher": [43, 44], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 46}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 112 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 46, einmalkauf None; roh {"speicher": [43, 44], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 46}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/apple/iphone-18-pro/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (207s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (189s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (168s budget left)
+LLM call failed (attempt 6, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (148s budget left)
+LLM call failed (attempt 7, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (125s budget left)
+LLM call failed (attempt 8, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 10s (102s budget left)
+LLM call failed (attempt 9, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 15s (92s budget left)
+    Frage A (ganze Seite statt Fenster, 109 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 58, einmalkauf None; roh {"speicher": [43, 44], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 58}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 109 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 58, einmalkauf None; roh {"speicher": [43, 44], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 58}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 109 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 58, einmalkauf None; roh {"speicher": [43, 44], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 58}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/apple/iphone-air/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (207s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (204s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (183s budget left)
+LLM call failed (attempt 6, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (178s budget left)
+LLM call failed (attempt 7, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (170s budget left)
+LLM call failed (attempt 8, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (162s budget left)
+LLM call failed (attempt 9, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 15s (137s budget left)
+LLM call failed (attempt 10, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 22s (107s budget left)
+    Frage A (ganze Seite statt Fenster, 101 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 49, einmalkauf None; roh {"speicher": [38], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 49}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 101 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 49, einmalkauf None; roh {"speicher": [38], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 49}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 101 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 49, einmalkauf None; roh {"speicher": [38], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 49}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/apple/iphone-duo/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (ganze Seite statt Fenster, 99 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 44, einmalkauf None; roh {"speicher": [37], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 44}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 99 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 44, einmalkauf None; roh {"speicher": [37], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 44}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 99 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 44, einmalkauf None; roh {"speicher": [37], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 44}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/google/pixel-10-pro-xl/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+    Frage A (ganze Seite statt Fenster, 94 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 36, einmalkauf None; roh {"speicher": [35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 36}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 94 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 36, einmalkauf None; roh {"speicher": [35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 36}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 94 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 36, einmalkauf None; roh {"speicher": [35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 36}
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Google Pixel 10 Pro XL', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 84.95, 'monat_gesamt_eur': None, 'kasten': 'Gerät einmalig 1,– €\nTarif monatlich 84,95 €\n84,95 € 39,99 € Anschlussgebühr'}
+Gerät: https://tarife.mediamarkt.de/smartphones/google/pixel-10-pro/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 90 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 45, einmalkauf None; roh {"speicher": [33, 34], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 45}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 90 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 45, einmalkauf None; roh {"speicher": [33, 34], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 45}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 90 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 45, einmalkauf None; roh {"speicher": [33, 34], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 45}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/google/pixel-10/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 95 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 36, einmalkauf None; roh {"speicher": [34, 35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 36}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 95 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 36, einmalkauf None; roh {"speicher": [34, 35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 36}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 95 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 36, einmalkauf None; roh {"speicher": [34, 35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 36}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/google/pixel-10a/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 86 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 86 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 86 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/google/pixel-11-pro-xl/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (207s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (204s budget left)
+LLM call failed (attempt 5, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (199s budget left)
+LLM call failed (attempt 6, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (194s budget left)
+    Frage A (ganze Seite statt Fenster, 103 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 51, einmalkauf None; roh {"speicher": [38, 39, 40], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 51}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 103 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 51, einmalkauf None; roh {"speicher": [38, 39, 40], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 51}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 103 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 51, einmalkauf None; roh {"speicher": [38, 39, 40], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 51}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/google/pixel-11-pro/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 100 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 38, einmalkauf None; roh {"speicher": [35, 37], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 38}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 100 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 38, einmalkauf None; roh {"speicher": [35, 37], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 38}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 100 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 38, einmalkauf None; roh {"speicher": [35, 37], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 38}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/google/pixel-11/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 101 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 39, einmalkauf None; roh {"speicher": [35, 36, 37, 38], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 39}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 101 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 39, einmalkauf None; roh {"speicher": [35, 36, 37, 38], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 39}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 101 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 39, einmalkauf None; roh {"speicher": [35, 36, 37, 38], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 39}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/google/pixel-9-pro/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [34, 35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [34, 35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [34, 35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+  Wahl: speicher 3
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  2: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/honor/600-pro/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (ganze Seite statt Fenster, 88 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 30, einmalkauf None; roh {"speicher": [27, 28, 29], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 30}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 88 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 30, einmalkauf None; roh {"speicher": [27, 28, 29], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 30}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 88 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 30, einmalkauf None; roh {"speicher": [27, 28, 29], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 30}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': None}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/honor/600/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+    Frage A (ganze Seite statt Fenster, 89 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 31, einmalkauf None; roh {"speicher": [27, 28, 29, 30], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 31}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 89 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 31, einmalkauf None; roh {"speicher": [27, 28, 29, 30], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 31}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 89 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 31, einmalkauf None; roh {"speicher": [27, 28, 29, 30], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 31}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': None}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/honor/magic-7-pro/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 91 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 32, einmalkauf None; roh {"speicher": [30, 31], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 32}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 91 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 32, einmalkauf None; roh {"speicher": [30, 31], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 32}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 91 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 32, einmalkauf None; roh {"speicher": [30, 31], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 32}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/honor/magic-8-lite/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+    Frage A (ganze Seite statt Fenster, 87 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 31, einmalkauf None; roh {"speicher": [29, 30], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 31}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 87 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 31, einmalkauf None; roh {"speicher": [29, 30], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 31}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 87 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 31, einmalkauf None; roh {"speicher": [29, 30], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 31}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/honor/magic-8-pro/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 82 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 29, einmalkauf None; roh {"speicher": [26, 27, 28], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 29}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 82 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 29, einmalkauf None; roh {"speicher": [26, 27, 28], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 29}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 82 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 29, einmalkauf None; roh {"speicher": [26, 27, 28], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 29}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': None}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/honor/magic-v6/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 92 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [29, 30, 31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 92 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [29, 30, 31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 92 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [29, 30, 31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': None}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/motorola/edge-70/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 9.6s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 2s (229s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (227s budget left)
+    Frage A (ganze Seite statt Fenster, 81 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 27, einmalkauf None; roh {"speicher": [26], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 27}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 81 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 27, einmalkauf None; roh {"speicher": [26], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 27}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 81 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 27, einmalkauf None; roh {"speicher": [26], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 27}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/nubia/flip-5g/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (ganze Seite statt Fenster, 82 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 29, einmalkauf None; roh {"speicher": [26, 27, 28], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 29}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 82 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 29, einmalkauf None; roh {"speicher": [26, 27, 28], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 29}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 82 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 29, einmalkauf None; roh {"speicher": [26, 27, 28], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 29}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': None}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/samsung/flip-7-fe/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Frage A (ganze Seite statt Fenster, 87 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 31, einmalkauf None; roh {"speicher": [30], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 31}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 87 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 31, einmalkauf None; roh {"speicher": [30], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 31}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 87 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 31, einmalkauf None; roh {"speicher": [30], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 31}
+  Wahl: 
+  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy Z Flip7 FE', 'speicher_gb': 128, 'tarif': 'Allnet Flat 200GB', 'laufzeit_monate': None, 'heute_eur': 49.99, 'anschluss_eur': 39.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 54.99, 'monat_gesamt_eur': None, 'kasten': 'Gerät einmalig 49,99 €\nTarif monatlich 54,99 €\n54,99 € 39,99 € Anschlussgebühr\nSamsung Galaxy Z Flip7 FE 49,99 €'}
+Gerät: https://tarife.mediamarkt.de/smartphones/samsung/flip-7/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 88 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 88 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 88 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/samsung/galaxy-a17/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 84 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 38, einmalkauf None; roh {"speicher": [26, 27, 28, 29], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 38}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 84 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 38, einmalkauf None; roh {"speicher": [26, 27, 28, 29], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 38}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 84 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 38, einmalkauf None; roh {"speicher": [26, 27, 28, 29], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 38}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': None}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/samsung/galaxy-a18/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Frage A (ganze Seite statt Fenster, 93 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 93 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 93 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/samsung/galaxy-a26/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 90 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 31, einmalkauf None; roh {"speicher": [27, 28, 29, 30], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 31}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 90 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 31, einmalkauf None; roh {"speicher": [27, 28, 29, 30], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 31}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 90 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 31, einmalkauf None; roh {"speicher": [27, 28, 29, 30], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 31}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': None}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/samsung/galaxy-a37/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Frage A (ganze Seite statt Fenster, 100 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 38, einmalkauf None; roh {"speicher": [36, 37], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 38}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 100 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 38, einmalkauf None; roh {"speicher": [36, 37], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 38}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 100 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 38, einmalkauf None; roh {"speicher": [36, 37], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 38}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/samsung/galaxy-a57/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 100 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 38, einmalkauf None; roh {"speicher": [36, 37], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 38}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 100 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 38, einmalkauf None; roh {"speicher": [36, 37], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 38}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 100 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 38, einmalkauf None; roh {"speicher": [36, 37], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 38}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s25-fe/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s25-ultra/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (237s budget left)
+LLM call failed (attempt 4, busy after 14.3s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 5s (220s budget left)
+    Frage A (ganze Seite statt Fenster, 99 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [34, 35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 99 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [34, 35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 99 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [34, 35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s25/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 99 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 99 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 99 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s26-fe/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s26-plus/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 92 Elemente): {'speicher': 5, 'tarif': 0, 'zahlweise': 0}, erst_klicken 34, einmalkauf None; roh {"speicher": [29, 30, 31, 32, 33], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 34}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 92 Elemente): {'speicher': 5, 'tarif': 0, 'zahlweise': 0}, erst_klicken 34, einmalkauf None; roh {"speicher": [29, 30, 31, 32, 33], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 34}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 92 Elemente): {'speicher': 5, 'tarif': 0, 'zahlweise': 0}, erst_klicken 34, einmalkauf None; roh {"speicher": [29, 30, 31, 32, 33], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 34}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': None}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s26-ultra/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 101 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 50, einmalkauf None; roh {"speicher": [36, 37, 38, 39], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 50}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 101 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 50, einmalkauf None; roh {"speicher": [36, 37, 38, 39], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 50}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 101 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 50, einmalkauf None; roh {"speicher": [36, 37, 38, 39], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 50}
+  Wahl: speicher 3
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 1050}, Escape half nicht). 0 angeboten: 
+  2: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s26/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 101 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 50, einmalkauf None; roh {"speicher": [37, 39], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 50}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 101 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 50, einmalkauf None; roh {"speicher": [37, 39], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 50}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 101 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 50, einmalkauf None; roh {"speicher": [37, 39], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 50}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/samsung/galaxy-z-flip-8/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (192s budget left)
+LLM call failed (attempt 4, busy after 15.4s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 36, einmalkauf None; roh {"speicher": [35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 36}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 36, einmalkauf None; roh {"speicher": [35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 36}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 36, einmalkauf None; roh {"speicher": [35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 36}
+  Wahl: 
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy Z Flip8', 'speicher_gb': 256, 'tarif': 'Magenta Mobil M 5G', 'laufzeit_monate': None, 'heute_eur': 109.99, 'anschluss_eur': 39.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': None, 'kasten': 'Gerät einmalig 109,99 €\nTarif monatlich 49,95 €\n49,95 € 39,99 € Anschlussgebühr, ab dem 25. Monat 59,95 €'}
+Gerät: https://tarife.mediamarkt.de/smartphones/samsung/galaxy-z-fold-8-ultra/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 92 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 39, einmalkauf None; roh {"speicher": [32, 33], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 39}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 92 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 39, einmalkauf None; roh {"speicher": [32, 33], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 39}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 92 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 39, einmalkauf None; roh {"speicher": [32, 33], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 39}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/samsung/galaxy-z-fold-8/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 44, einmalkauf None; roh {"speicher": [35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 44}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 44, einmalkauf None; roh {"speicher": [35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 44}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 44, einmalkauf None; roh {"speicher": [35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 44}
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (237s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy Z Fold8', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1.0, 'anschluss_eur': 39.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 94.95, 'monat_gesamt_eur': None, 'kasten': 'Gerät einmalig 1,– €\nTarif monatlich 94,95 €\n94,95 € 39,99 € Anschlussgebühr\nSamsung Galaxy Z Fold8 1,– €\nCream 256 GB\nLieferung + 5,95 €'}
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/15-ultra/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (237s budget left)
+    Frage A (ganze Seite statt Fenster, 150 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken 92, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 92}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 150 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken 92, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 92}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 150 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken 92, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 92}
+  Wahl: 
+  0: geklickt=True belegt=False {'geraet': 'Xiaomi 23', 'speicher_gb': None, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': ''}
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/15/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Frage A (ganze Seite statt Fenster, 97 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 35, einmalkauf None; roh {"speicher": [33, 34], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 35}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 97 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 35, einmalkauf None; roh {"speicher": [33, 34], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 35}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 97 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 35, einmalkauf None; roh {"speicher": [33, 34], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 35}
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (222s budget left)
+LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (219s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (199s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Xiaomi 15', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 54.99, 'monat_gesamt_eur': None, 'kasten': 'Gerät einmalig 1,– € Tarif monatlich 54,99 € 54,99 € 39,99 € Anschlussgebühr, ab dem 25. Monat 39,99 € Xiaomi 15 1,– € Black 512 GB Lieferung + 5,95 €'}
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/17-ultra/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (ganze Seite statt Fenster, 95 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 36, einmalkauf None; roh {"speicher": [34, 35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 36}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 95 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 36, einmalkauf None; roh {"speicher": [34, 35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 36}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 95 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 36, einmalkauf None; roh {"speicher": [34, 35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 36}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/17/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Frage A (ganze Seite statt Fenster, 94 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 35, einmalkauf None; roh {"speicher": [33, 34], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 35}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 94 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 35, einmalkauf None; roh {"speicher": [33, 34], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 35}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 94 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 35, einmalkauf None; roh {"speicher": [33, 34], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 35}
+  Wahl: 
+  0: geklickt=True belegt=True {'geraet': 'Xiaomi 17', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 59.99, 'monat_gesamt_eur': None, 'kasten': 'Gerät einmalig 1,– €\nTarif monatlich 59,99 €\n59,99 € 39,99 € Anschlussgebühr\nXiaomi 17 1,– €\nIce Blue 512 GB\nLieferung + 5,95 €'}
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/17t-pro/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 34, einmalkauf None; roh {"speicher": [32, 33], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 34}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 34, einmalkauf None; roh {"speicher": [32, 33], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 34}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 34, einmalkauf None; roh {"speicher": [32, 33], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 34}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/17t/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 99 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 99 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 99 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+  Wahl: 
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Xiaomi 17T', 'speicher_gb': 256, 'tarif': 'Allnet Flat 100GB', 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 34.99, 'monat_gesamt_eur': None, 'kasten': 'Gerät einmalig 1,– €\nTarif monatlich 34,99 €\n34,99 € 39,99 € Anschlussgebühr, ab dem 25. Monat 44,99 €'}
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/18-pro-max/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 101 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 39, einmalkauf None; roh {"speicher": [37, 38], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 39}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 101 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 39, einmalkauf None; roh {"speicher": [37, 38], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 39}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 101 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 39, einmalkauf None; roh {"speicher": [37, 38], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 39}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/18-pro/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (222s budget left)
+    Frage A (ganze Seite statt Fenster, 101 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 39, einmalkauf None; roh {"speicher": [37, 38], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 39}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 101 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 39, einmalkauf None; roh {"speicher": [37, 38], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 39}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 101 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 39, einmalkauf None; roh {"speicher": [37, 38], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 39}
+  Wahl: 
+  0: geklickt=True belegt=True {'geraet': 'Xiaomi 18 Pro', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 99, 'anschluss_eur': 39.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 44.99, 'monat_gesamt_eur': None, 'kasten': 'Gerät einmalig 99,– €\nTarif monatlich 44,99 €\n44,99 € 39,99 € Anschlussgebühr, ab dem 25. Monat 39,99 €\nXiaomi 18 Pro 99,– €\nrot 256 GB\nLieferung + 5,95 €'}
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-17-5g/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (ganze Seite statt Fenster, 95 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 95 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 95 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-17-c-5g/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Xiaomi Redmi 17C 5G', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1.0, 'anschluss_eur': 39.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 29.99, 'monat_gesamt_eur': None, 'kasten': 'Gerät einmalig 1,– €\nTarif monatlich 29,99 €\n29,99 € 39,99 € Anschlussgebühr\nXiaomi Redmi 17C 5G 1,– €\nBlack 128 GB\nLieferung + 5,95 €'}
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-17/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 89 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 89 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 89 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-14-5g/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+    Frage A (ganze Seite statt Fenster, 92 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [29, 30, 31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 92 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [29, 30, 31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 92 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [29, 30, 31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': None}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-14-pro-4g/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 97 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 35, einmalkauf None; roh {"speicher": [33, 34], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 35}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 97 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 35, einmalkauf None; roh {"speicher": [33, 34], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 35}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 97 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 35, einmalkauf None; roh {"speicher": [33, 34], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 35}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-14-pro-5g/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (222s budget left)
+    Frage A (ganze Seite statt Fenster, 98 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 46, einmalkauf None; roh {"speicher": [34, 35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 46}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 98 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 46, einmalkauf None; roh {"speicher": [34, 35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 46}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 98 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 46, einmalkauf None; roh {"speicher": [34, 35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 46}
+  Wahl: 
+  0: geklickt=True belegt=True {'geraet': 'Xiaomi Redmi Note 14 Pro 5G', 'speicher_gb': 256, 'tarif': 'Allnet Flat 25GB', 'laufzeit_monate': None, 'heute_eur': 109.99, 'anschluss_eur': 39.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 19.99, 'monat_gesamt_eur': None, 'kasten': 'Gerät einmalig 109,99 €\nTarif monatlich 19,99 €\n19,99 € 39,99 € Anschlussgebühr, ab dem 25. Monat 29,99 €\nXiaomi Redmi Note 14 Pro 5G 109,99 €\nMidnight Black 256 GB\nLieferung + 5,95 €'}
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-14-pro-plus-5g/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (207s budget left)
+LLM call failed (attempt 4, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (189s budget left)
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 34, einmalkauf None; roh {"speicher": [32, 33], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 34}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 34, einmalkauf None; roh {"speicher": [32, 33], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 34}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 34, einmalkauf None; roh {"speicher": [32, 33], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 34}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-15-5g/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 83 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 30, einmalkauf None; roh {"speicher": [27, 28, 29], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 30}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 83 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 30, einmalkauf None; roh {"speicher": [27, 28, 29], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 30}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 83 Elemente): {'speicher': 3, 'tarif': 0, 'zahlweise': 0}, erst_klicken 30, einmalkauf None; roh {"speicher": [27, 28, 29], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 30}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': None}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-15-pro-5g/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (237s budget left)
+    Frage A (ganze Seite statt Fenster, 84 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 31, einmalkauf None; roh {"speicher": [30], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 31}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 84 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 31, einmalkauf None; roh {"speicher": [30], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 31}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 84 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 31, einmalkauf None; roh {"speicher": [30], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 31}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-15-pro-plus-5g/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 89 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 89 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 89 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [31, 32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+  Wahl: 
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Xiaomi Redmi Note 15 Pro+ 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1.0, 'anschluss_eur': 39.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 29.99, 'monat_gesamt_eur': None, 'kasten': 'Gerät einmalig 1,– €\nTarif monatlich 29,99 €\n29,99 € 39,99 € Anschlussgebühr\nXiaomi Redmi Note 15 Pro+ 5G 1,– €\nBlack 256 GB\nLieferung + 5,95 €'}
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-15-pro/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (ganze Seite statt Fenster, 90 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 45, einmalkauf None; roh {"speicher": [33, 34], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 45}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 90 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 45, einmalkauf None; roh {"speicher": [33, 34], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 45}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 90 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 45, einmalkauf None; roh {"speicher": [33, 34], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 45}
+  Wahl: speicher 2
+    Fenster bleibt offen (KI-Antwort {'klicke': 2}, Escape half nicht). 0 angeboten: 
+  0: geklickt=False belegt=False {}
+    Fenster bleibt offen (KI-Antwort {'klicke': 8}, Escape half nicht). 0 angeboten: 
+  1: geklickt=False belegt=False {}
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-15/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (ganze Seite statt Fenster, 84 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 31, einmalkauf None; roh {"speicher": [30], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 31}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 84 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 31, einmalkauf None; roh {"speicher": [30], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 31}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 84 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 31, einmalkauf None; roh {"speicher": [30], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 31}
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Xiaomi Redmi Note 15', 'speicher_gb': 128, 'tarif': 'Allnet Flat 15GB', 'laufzeit_monate': None, 'heute_eur': 1.0, 'anschluss_eur': 39.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 24.99, 'monat_gesamt_eur': None, 'kasten': 'Gerät einmalig 1,– €\nTarif monatlich 14,99 €\n14,99 € 39,99 € Anschlussgebühr, ab dem 25. Monat 24,99 €'}
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-17-5g/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (222s budget left)
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 96 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-17-pro-5g/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (ganze Seite statt Fenster, 89 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 89 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 89 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 0}, erst_klicken 33, einmalkauf None; roh {"speicher": [32], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 33}
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Xiaomi Redmi Note 17 Pro 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1.0, 'anschluss_eur': 39.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 29.99, 'monat_gesamt_eur': None, 'kasten': 'Speicher 256 GB\n256 GB Gewählter Speicher: 256 GB\nGewählter Speicher: 256 GB 256 GB\nGerät einmalig 1,– €\nTarif monatlich 29,99 €\n29,99 € 39,99 € Anschlussgebühr\nXiaomi Redmi Note 17 Pro 5G 1,– €\nBlack 256 GB\nLieferung + 5,95 €'}
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-17-pro-max-5g/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (ganze Seite statt Fenster, 95 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 36, einmalkauf None; roh {"speicher": [34, 35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 36}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 95 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 36, einmalkauf None; roh {"speicher": [34, 35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 36}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 95 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 36, einmalkauf None; roh {"speicher": [34, 35], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 36}
+  Wahl: 
+Gerät: https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-17/
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 9.4s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 2s (214s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (212s budget left)
+LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (209s budget left)
+LLM call failed (attempt 5, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (189s budget left)
+LLM call failed (attempt 6, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (184s budget left)
+    Frage A (ganze Seite statt Fenster, 95 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 95 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+    Frage A (Fenster [role=dialog], [aria-modal=true], 0 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+    Frage A (ganze Seite statt Fenster, 95 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken 37, einmalkauf None; roh {"speicher": [35, 36], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 37}
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Xiaomi Redmi Note 17', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1.0, 'anschluss_eur': 39.99, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': 29.99, 'monat_gesamt_eur': None, 'kasten': 'Gerät einmalig 1,– €\nTarif monatlich 29,99 €\n29,99 € 39,99 € Anschlussgebühr\nXiaomi Redmi Note 17 1,– €\nSky Teal 128 GB\nLieferung + 5,95 €'}
+
+# Gerätepreise, eine Methode
+
+Modell nvidia4:moonshotai/kimi-k3.1-pro; 91 KI-Aufrufe, Eingabe ca. 84344 Token, größter 2242, längster 178 s; Dauer 94.7 min
+
+| Gerät | Achsen | Soll | geklickt | belegt | KI-Ausfall |
+|---|---|---|---|---|---|
+| https://tarife.mediamarkt.de/smartphones/apple/iphone-17-pro-max/ | {'speicher': ['256 GB', '512 GB , nicht verfügbar', '1 TB , nicht verfügbar']} | 3 | 0/3 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/apple/iphone-17-pro/ | {'speicher': ['256 GB , nicht verfügbar', '512 GB', '1 TB , nicht verfügbar']} | 3 | 0/3 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/apple/iphone-17/ | {} | 1 | 1/1 | 1 | – |
+| https://tarife.mediamarkt.de/smartphones/apple/iphone-17e/ | {'speicher': ['256 GB , nicht verfügbar', '512 GB , nicht verfügbar']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/apple/iphone-18-pro-max/ | {'speicher': ['256 GB', '512 GB']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/apple/iphone-18-pro/ | {'speicher': ['256 GB', '512 GB']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/apple/iphone-air/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/apple/iphone-duo/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/google/pixel-10-pro-xl/ | {} | 1 | 1/1 | 1 | – |
+| https://tarife.mediamarkt.de/smartphones/google/pixel-10-pro/ | {'speicher': ['128 GB , nicht verfügbar', '256 GB , nicht verfügbar']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/google/pixel-10/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/google/pixel-10a/ | {'speicher': ['128 GB , nicht verfügbar', '256 GB , nicht verfügbar']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/google/pixel-11-pro-xl/ | {'speicher': ['256 GB', '512 GB']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/google/pixel-11-pro/ | {'speicher': ['256 GB', '512 GB']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/google/pixel-11/ | {'speicher': ['256 GB', '512 GB']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/google/pixel-9-pro/ | {'speicher': ['128 GB', '256 GB , nicht verfügbar', '512 GB , nicht verfügbar']} | 3 | 0/3 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/honor/600-pro/ | {'speicher': [', nicht verfügbar', '512 GB , nicht verfügbar']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/honor/600/ | {'speicher': [', nicht verfügbar', '256 GB , nicht verfügbar']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/honor/magic-7-pro/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/honor/magic-8-lite/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/honor/magic-8-pro/ | {'speicher': [', nicht verfügbar', '512 GB , nicht verfügbar']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/honor/magic-v6/ | {'speicher': [', nicht verfügbar', '512 GB , nicht verfügbar']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/motorola/edge-70/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/nubia/flip-5g/ | {'speicher': [', nicht verfügbar', '256 GB , nicht verfügbar']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/samsung/flip-7-fe/ | {} | 1 | 1/1 | 1 | – |
+| https://tarife.mediamarkt.de/smartphones/samsung/flip-7/ | {'speicher': ['256 GB , nicht verfügbar', '512 GB , nicht verfügbar']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/samsung/galaxy-a17/ | {'speicher': [', nicht verfügbar', '128 GB , nicht verfügbar']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/samsung/galaxy-a18/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/samsung/galaxy-a26/ | {'speicher': [', nicht verfügbar', '128 GB , nicht verfügbar']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/samsung/galaxy-a37/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/samsung/galaxy-a57/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s25-fe/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s25-ultra/ | {'speicher': ['256 GB , nicht verfügbar', '512 GB']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s25/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s26-fe/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s26-plus/ | {'speicher': [', nicht verfügbar', '512 GB , nicht verfügbar']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s26-ultra/ | {'speicher': ['256 GB', '512 GB , nicht verfügbar', '1 TB , nicht verfügbar']} | 3 | 0/3 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s26/ | {'speicher': ['256 GB', '512 GB']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/samsung/galaxy-z-flip-8/ | {} | 1 | 1/1 | 1 | – |
+| https://tarife.mediamarkt.de/smartphones/samsung/galaxy-z-fold-8-ultra/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/samsung/galaxy-z-fold-8/ | {} | 1 | 1/1 | 1 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/15-ultra/ | {} | 1 | 1/1 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/15/ | {} | 1 | 1/1 | 1 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/17-ultra/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/17/ | {} | 1 | 1/1 | 1 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/17t-pro/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/17t/ | {} | 1 | 1/1 | 1 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/18-pro-max/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/18-pro/ | {} | 1 | 1/1 | 1 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-17-5g/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-17-c-5g/ | {} | 1 | 1/1 | 1 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-17/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-14-5g/ | {'speicher': [', nicht verfügbar', '256 GB , nicht verfügbar']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-14-pro-4g/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-14-pro-5g/ | {} | 1 | 1/1 | 1 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-14-pro-plus-5g/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-15-5g/ | {'speicher': [', nicht verfügbar', '128 GB , nicht verfügbar']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-15-pro-5g/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-15-pro-plus-5g/ | {} | 1 | 1/1 | 1 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-15-pro/ | {'speicher': ['128 GB , nicht verfügbar', '256 GB , nicht verfügbar']} | 2 | 0/2 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-15/ | {} | 1 | 1/1 | 1 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-17-5g/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-17-pro-5g/ | {} | 1 | 1/1 | 1 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-17-pro-max-5g/ | {} | 1 | 0/0 | 0 | – |
+| https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-17/ | {} | 1 | 1/1 | 1 | – |
+
+Quote: 15 von 95 Kombinationen mit belegtem Preis
+KI-Ausfall (nicht gezählt, nicht geklickt): 0 Geräte
+

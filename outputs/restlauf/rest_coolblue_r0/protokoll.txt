@@ -1,0 +1,237 @@
+=== Coolblue: https://www.coolblue.de/handys (Kette ['nvidia:moonshotai/kimi-k3.1-pro', 'nvidia3:moonshotai/kimi-k3.1-pro', 'nvidia4:moonshotai/kimi-k3.1-pro', 'nvidia2:moonshotai/kimi-k3.1-pro', 'google:gemini-3.5-flash-lite', 'google:gemma-4-31b-it'])
+Gerät: https://www.coolblue.de/produkt/945017/refurbished-iphone-15-128gb-schwarz-gut.html
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (Seite, 150 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [43, 44], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: speicher 2
+    Wahl nicht übernommen: „256 GB“
+  1: geklickt=False belegt=False {}
+Gerät: https://www.coolblue.de/produkt/945079/refurbished-iphone-15-pro-256gb-titan-schwarz-sehr-gut.html
+    Frage A (Seite, 150 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [40, 41], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: speicher 2
+    Wahl nicht übernommen: „128 GB“
+  0: geklickt=False belegt=False {}
+  1: geklickt=True belegt=True {'geraet': 'Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut)', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 749, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Refurb iPhone 15 Pro 256GB Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut) Speicherkapazität 128 GB 128 GB 256 GB Ladegerät 20 W Weiß € 19,99 € 19,99 € 749,- im Wert von € 94,99 Oder € 65,03 Gesamtbetrag € 780,32 Aktuelles Produkt Refurbished iPhone 15 Pro 256GB Titan Schwarz (Sehr gut) Lade dein Smartphone ohne Kabelsalat auf. € 59,- € 59,- € 56,64 Schließe mit einem Kabeladapter andere Geräte an dein iPhone an. € 75,- € 75,- € 72,75 Gesamtpreis € 883,- € 883,- € 878,39 Speicherkapazität 256 GB'}
+Gerät: https://www.coolblue.de/produkt/960196/refurbished-iphone-15-pro-256gb-titan-blau-wie-neu.html
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+    Frage A (Seite, 150 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [39, 40], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: speicher 2
+    Wahl nicht übernommen: „128 GB“
+  0: geklickt=False belegt=False {}
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (207s budget left)
+  1: geklickt=True belegt=True {'geraet': 'Refurbished iPhone 15 Pro 256GB Titan Blau (Wie neu)', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 669.0, 'anschluss_eur': None, 'rate_eur': 58.08, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP€ 849,- € 669,- im Wert von € 94,99 Oder € 58,08 Gesamtbetrag € 696,97'}
+Gerät: https://www.coolblue.de/produkt/960968/samsung-galaxy-a56-128gb-schwarz-5g.html
+    Frage A (Seite, 150 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy A56 128GB Schwarz 5G', 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 376.95, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP € 479,- € 479,- € 376,95 im Wert von € 94,99 Oder € 32,73 Gesamtbetrag € 392,71'}
+Gerät: https://www.coolblue.de/produkt/960969/samsung-galaxy-a56-128gb-schwarz-5g-enterprise-edition.html
+    Frage A (Seite, 150 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.coolblue.de/produkt/968961/apple-iphone-17-256gb-schwarz.html
+    Frage A (Seite, 150 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [53, 54], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: speicher 2
+  0: geklickt=True belegt=True {'geraet': 'Apple iPhone 17 256GB Schwarz', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1009.0, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP€ 1.099,- € 1.009,- Oder € 87,60 Gesamtbetrag € 1.051,19'}
+    Wahl nicht übernommen: „512 GB“
+  1: geklickt=False belegt=False {}
+Gerät: https://www.coolblue.de/produkt/969423/apple-iphone-17-256gb-blau.html
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (237s budget left)
+    Frage A (Seite, 150 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [52, 53], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: speicher 2
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Apple iPhone 17 256GB Blau', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1019.0, 'anschluss_eur': None, 'rate_eur': 88.47, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP € 1.099,-\n€ 1.099,- € 1.019,-\nOder € 88,47\nGesamtbetrag € 1.061,60'}
+    Wahl nicht übernommen: „512 GB“
+  1: geklickt=False belegt=False {}
+Gerät: https://www.coolblue.de/produkt/975453/samsung-galaxy-s26-256gb-schwarz-5g.html
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 11.5s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 3s (225s budget left)
+    Frage A (Seite, 150 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [52, 53], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: speicher 2
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+  0: geklickt=True belegt=True {'geraet': 'Samsung Galaxy S26 256GB Schwarz 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 689, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP€ 1.099,- € 689,- Oder € 59,82 Gesamtbetrag € 717,81'}
+    Wahl nicht übernommen: „512 GB“
+  1: geklickt=False belegt=False {}
+Gerät: https://www.coolblue.de/produkt/975455/samsung-galaxy-s26-256gb-dunkelblau-5g.html
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 12.6s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 3s (224s budget left)
+LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (221s budget left)
+    Frage A (Seite, 150 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [52, 53], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: speicher 2
+    Wahl nicht übernommen: „512 GB“
+  1: geklickt=False belegt=False {}
+Gerät: https://www.coolblue.de/produkt/978896/refurbished-iphone-16-128gb-schwarz-sehr-gut.html
+    Frage A (Seite, 150 Elemente): {'speicher': 2, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [41, 42], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: speicher 2
+    Wahl nicht übernommen: „256 GB“
+  1: geklickt=False belegt=False {}
+Gerät: https://www.coolblue.de/produkt/983667/fairphone-6-256gb-blau-5g.html
+    Frage A (Seite, 150 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+Gerät: https://www.coolblue.de/produkt/983669/fairphone-6-256gb-schwarz-5g.html
+LLM call failed (attempt 1, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Frage A (Seite, 150 Elemente): {'speicher': 0, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: 
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (237s budget left)
+  0: geklickt=True belegt=False {'geraet': 'Fairphone 6+ 256GB Schwarz 5G', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP € 749,- € 749,- € 649,- Oder € 56,34 Gesamtbetrag € 676,13'}
+Gerät: https://www.coolblue.de/produkt/986121/apple-iphone-18-pro-max-256gb-schwarz.html
+    Frage A (Seite, 150 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [50, 51, 52, 53], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: speicher 4
+    Wahl nicht übernommen: „1 TB“
+  0: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „2 TB“
+  1: geklickt=False belegt=False {}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+  2: geklickt=True belegt=True {'geraet': 'Apple iPhone 18 Pro Max 256GB Schwarz', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1525.0, 'anschluss_eur': None, 'rate_eur': 132.4, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP € 1.599,-\n€ 1.599,- € 1.525,-\nOder € 132,40\nGesamtbetrag € 1.588,76'}
+    Wahl nicht übernommen: „512 GB“
+  3: geklickt=False belegt=False {}
+Gerät: https://www.coolblue.de/produkt/986122/apple-iphone-18-pro-256gb-schwarz.html
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Frage A (Seite, 150 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [50, 51, 52, 53], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: speicher 4
+    Wahl nicht übernommen: „1 TB“
+  0: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „2 TB“
+  1: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  3: geklickt=False belegt=False {}
+Gerät: https://www.coolblue.de/produkt/986131/apple-iphone-18-pro-256gb-silber.html
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (222s budget left)
+    Frage A (Seite, 150 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [50, 51, 52, 53], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: speicher 4
+    Wahl nicht übernommen: „1 TB“
+  0: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „2 TB“
+  1: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  3: geklickt=False belegt=False {}
+Gerät: https://www.coolblue.de/produkt/986132/apple-iphone-18-pro-256gb-hellblau.html
+    Frage A (Seite, 150 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [50, 51, 52, 53], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: speicher 4
+    Wahl nicht übernommen: „1 TB“
+  0: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „2 TB“
+  1: geklickt=False belegt=False {}
+  2: geklickt=True belegt=True {'geraet': 'Apple iPhone 18 Pro 256GB Hellblau', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1405.0, 'anschluss_eur': None, 'rate_eur': 121.98, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP € 1.449,-\n€ 1.449,- € 1.405,-\nOder € 121,98\nGesamtbetrag € 1.463,74'}
+    Wahl nicht übernommen: „512 GB“
+  3: geklickt=False belegt=False {}
+Gerät: https://www.coolblue.de/produkt/986133/apple-iphone-18-pro-256gb-bordeauxrot.html
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+    Frage A (Seite, 150 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 1}, erst_klicken 66, einmalkauf None; roh {"speicher": [50, 51, 52, 53], "tarif": [], "zahlweise": [66], "einmalkauf": null, "erst_klicken": 66}
+    Frage A (Seite, 150 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 1}, erst_klicken 66, einmalkauf None; roh {"speicher": [50, 51, 52, 53], "tarif": [], "zahlweise": [66], "einmalkauf": null, "erst_klicken": 66}
+    Frage A (Seite, 150 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 1}, erst_klicken 66, einmalkauf None; roh {"speicher": [50, 51, 52, 53], "tarif": [], "zahlweise": [66], "einmalkauf": null, "erst_klicken": 66}
+  Wahl: speicher 4
+    Wahl nicht übernommen: „1 TB“
+  0: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „2 TB“
+  1: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  3: geklickt=False belegt=False {}
+Gerät: https://www.coolblue.de/produkt/986134/apple-iphone-18-pro-512gb-schwarz.html
+    Frage A (Seite, 150 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [50, 51, 52, 53], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: speicher 4
+    Wahl nicht übernommen: „1 TB“
+  0: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „2 TB“
+  1: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  2: geklickt=False belegt=False {}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (222s budget left)
+LLM call failed (attempt 4, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (219s budget left)
+  3: geklickt=True belegt=False {'geraet': 'Apple iPhone 18 Pro 512GB Schwarz', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP € 1.699,-\n€ 1.699,- € 1.603,-\nOder € 139,17\nGesamtbetrag € 1.670,02'}
+Gerät: https://www.coolblue.de/produkt/986137/apple-iphone-18-pro-512gb-bordeauxrot.html
+    Frage A (Seite, 150 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [51, 52, 53, 54], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: speicher 4
+    Wahl nicht übernommen: „1 TB“
+  0: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „2 TB“
+  1: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  2: geklickt=False belegt=False {}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+  3: geklickt=True belegt=False {'geraet': 'Apple iPhone 18 Pro 512GB Bordeauxrot', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': None, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP€ 1.699,-\nUVP€ 1.699,- € 1.639,-\nOder € 142,29\nGesamtbetrag € 1.707,53'}
+Gerät: https://www.coolblue.de/produkt/986147/apple-iphone-18-pro-max-256gb-hellblau.html
+LLM call failed (attempt 1, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 0.0s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (239s budget left)
+LLM call failed (attempt 3, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (222s budget left)
+LLM call failed (attempt 4, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (219s budget left)
+    Frage A (Seite, 150 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 66, einmalkauf None; roh {"speicher": [50, 51, 52, 53], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 66}
+    Frage A (Seite, 150 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 66, einmalkauf None; roh {"speicher": [50, 51, 52, 53], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 66}
+    Frage A (Seite, 150 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken 66, einmalkauf None; roh {"speicher": [50, 51, 52, 53], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": 66}
+  Wahl: speicher 4
+    Wahl nicht übernommen: „1 TB“
+  0: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „2 TB“
+  1: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „512 GB“
+  3: geklickt=False belegt=False {}
+Gerät: https://www.coolblue.de/produkt/986148/apple-iphone-18-pro-max-256gb-bordeauxrot.html
+    Frage A (Seite, 150 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [51, 52, 53, 54], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: speicher 4
+    Wahl nicht übernommen: „1 TB“
+  0: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „2 TB“
+  1: geklickt=False belegt=False {}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+  2: geklickt=True belegt=False {'geraet': 'Apple iPhone 18 Pro Max 256GB Bordeauxrot', 'speicher_gb': 256, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1549, 'anschluss_eur': None, 'rate_eur': 134.48, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP€ 1.599,-\nUVP€ 1.599,- € 1.549,-\nOder € 134,48\nGesamtbetrag € 1.613,76'}
+    Wahl nicht übernommen: „512 GB“
+  3: geklickt=False belegt=False {}
+Gerät: https://www.coolblue.de/produkt/986152/apple-iphone-18-pro-max-512gb-bordeauxrot.html
+    Frage A (Seite, 150 Elemente): {'speicher': 4, 'tarif': 0, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [50, 51, 52, 53], "tarif": [], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: speicher 4
+    Wahl nicht übernommen: „1 TB“
+  0: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „2 TB“
+  1: geklickt=False belegt=False {}
+    Wahl nicht übernommen: „256 GB“
+  2: geklickt=False belegt=False {}
+LLM call failed (attempt 1, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (207s budget left)
+  3: geklickt=True belegt=True {'geraet': 'Apple iPhone 18 Pro Max 512GB Bordeauxrot', 'speicher_gb': 512, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1749.0, 'anschluss_eur': None, 'rate_eur': 151.84, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'UVP € 1.849,-\n€ 1.849,- € 1.749,-\nOder € 151,84\nGesamtbetrag € 1.822,13'}
+
+# Gerätepreise, eine Methode
+
+Modell nvidia:moonshotai/kimi-k3.1-pro; 35 KI-Aufrufe, Eingabe ca. 58632 Token, größter 2273, längster 63 s; Dauer 30.8 min
+
+| Gerät | Achsen | Soll | geklickt | belegt | KI-Ausfall |
+|---|---|---|---|---|---|
+| https://www.coolblue.de/produkt/945017/refurbished-iphone-15-128gb-schwarz-gut.html | {'speicher': ['128 GB', '256 GB']} | 2 | 0/1 | 0 | – |
+| https://www.coolblue.de/produkt/945079/refurbished-iphone-15-pro-256gb-titan-schwarz-sehr-gut.html | {'speicher': ['128 GB', '256 GB']} | 2 | 1/2 | 1 | – |
+| https://www.coolblue.de/produkt/960196/refurbished-iphone-15-pro-256gb-titan-blau-wie-neu.html | {'speicher': ['128 GB', '256 GB']} | 2 | 1/2 | 1 | – |
+| https://www.coolblue.de/produkt/960968/samsung-galaxy-a56-128gb-schwarz-5g.html | {} | 1 | 1/1 | 1 | – |
+| https://www.coolblue.de/produkt/960969/samsung-galaxy-a56-128gb-schwarz-5g-enterprise-edition.html | {} | 1 | 0/0 | 0 | – |
+| https://www.coolblue.de/produkt/968961/apple-iphone-17-256gb-schwarz.html | {'speicher': ['256 GB', '512 GB']} | 2 | 1/2 | 1 | – |
+| https://www.coolblue.de/produkt/969423/apple-iphone-17-256gb-blau.html | {'speicher': ['256 GB', '512 GB']} | 2 | 1/2 | 1 | – |
+| https://www.coolblue.de/produkt/975453/samsung-galaxy-s26-256gb-schwarz-5g.html | {'speicher': ['256 GB', '512 GB']} | 2 | 1/2 | 1 | – |
+| https://www.coolblue.de/produkt/975455/samsung-galaxy-s26-256gb-dunkelblau-5g.html | {'speicher': ['256 GB', '512 GB']} | 2 | 0/1 | 0 | – |
+| https://www.coolblue.de/produkt/978896/refurbished-iphone-16-128gb-schwarz-sehr-gut.html | {'speicher': ['128 GB', '256 GB']} | 2 | 0/1 | 0 | – |
+| https://www.coolblue.de/produkt/983667/fairphone-6-256gb-blau-5g.html | {} | 1 | 0/0 | 0 | – |
+| https://www.coolblue.de/produkt/983669/fairphone-6-256gb-schwarz-5g.html | {} | 1 | 1/1 | 0 | – |
+| https://www.coolblue.de/produkt/986121/apple-iphone-18-pro-max-256gb-schwarz.html | {'speicher': ['1 TB', '2 TB', '256 GB', '512 GB']} | 4 | 1/4 | 1 | – |
+| https://www.coolblue.de/produkt/986122/apple-iphone-18-pro-256gb-schwarz.html | {'speicher': ['1 TB', '2 TB', '256 GB', '512 GB']} | 4 | 0/3 | 0 | – |
+| https://www.coolblue.de/produkt/986131/apple-iphone-18-pro-256gb-silber.html | {'speicher': ['1 TB', '2 TB', '256 GB', '512 GB']} | 4 | 0/3 | 0 | – |
+| https://www.coolblue.de/produkt/986132/apple-iphone-18-pro-256gb-hellblau.html | {'speicher': ['1 TB', '2 TB', '256 GB', '512 GB']} | 4 | 1/4 | 1 | – |
+| https://www.coolblue.de/produkt/986133/apple-iphone-18-pro-256gb-bordeauxrot.html | {'speicher': ['1 TB', '2 TB', '256 GB', '512 GB']} | 4 | 0/3 | 0 | – |
+| https://www.coolblue.de/produkt/986134/apple-iphone-18-pro-512gb-schwarz.html | {'speicher': ['1 TB', '2 TB', '256 GB', '512 GB']} | 4 | 1/4 | 0 | – |
+| https://www.coolblue.de/produkt/986137/apple-iphone-18-pro-512gb-bordeauxrot.html | {'speicher': ['1 TB', '2 TB', '256 GB', '512 GB']} | 4 | 1/4 | 0 | – |
+| https://www.coolblue.de/produkt/986147/apple-iphone-18-pro-max-256gb-hellblau.html | {'speicher': ['1 TB', '2 TB', '256 GB', '512 GB']} | 4 | 0/3 | 0 | – |
+| https://www.coolblue.de/produkt/986148/apple-iphone-18-pro-max-256gb-bordeauxrot.html | {'speicher': ['1 TB', '2 TB', '256 GB', '512 GB']} | 4 | 1/4 | 0 | – |
+| https://www.coolblue.de/produkt/986152/apple-iphone-18-pro-max-512gb-bordeauxrot.html | {'speicher': ['1 TB', '2 TB', '256 GB', '512 GB']} | 4 | 1/4 | 1 | – |
+
+Quote: 9 von 60 Kombinationen mit belegtem Preis
+KI-Ausfall (nicht gezählt, nicht geklickt): 0 Geräte
+

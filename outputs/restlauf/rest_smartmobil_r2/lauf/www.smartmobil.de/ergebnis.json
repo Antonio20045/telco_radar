@@ -1,0 +1,4027 @@
+{
+ "anbieter": "smartmobil",
+ "start": "https://www.smartmobil.de/handys",
+ "datum": "2026-12-07",
+ "teil": "0/1",
+ "modell": "nvidia4:moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 9,
+ "geraete": [
+  {
+   "url": "https://www.smartmobil.de/handys/xiaomi/17t",
+   "soll": 12,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Xiaomi 17T 13,00 € mtl.\n13,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\nXiaomi 17T 49,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "eef9a2cf03.png",
+     "gewaehlt": [
+      "36 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T",
+      "speicher_gb": 0,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 13.0,
+      "raten": 36,
+      "schlussrate_eur": 0,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 0,
+      "kasten": "Monatlicher Gesamtpreis Xiaomi 17T 13,00 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 79,98 € Xiaomi 17T 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "b55586f968.png",
+     "gewaehlt": [
+      "36 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T",
+      "speicher_gb": 0,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 13.0,
+      "raten": 36,
+      "schlussrate_eur": 0,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 0,
+      "kasten": "Monatlicher Gesamtpreis Xiaomi 17T 13,00 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 79,98 € Xiaomi 17T 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ab343ecb5f.png",
+     "gewaehlt": [
+      "36 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T",
+      "speicher_gb": 0,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 13.0,
+      "raten": 36,
+      "schlussrate_eur": 0,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 0,
+      "kasten": "Monatlicher Gesamtpreis Xiaomi 17T 13,00 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 79,98 € Xiaomi 17T 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "0ee32dc74c.png",
+     "gewaehlt": [
+      "36 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T",
+      "speicher_gb": 0,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 19.5,
+      "raten": 24,
+      "schlussrate_eur": 0,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 0,
+      "kasten": "Monatlicher Gesamtpreis Xiaomi 17T 19,50 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 79,98 € Xiaomi 17T 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "797c55461f.png",
+     "gewaehlt": [
+      "24 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T",
+      "speicher_gb": 0,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 19.5,
+      "raten": 24,
+      "schlussrate_eur": 0,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 0,
+      "kasten": "Monatlicher Gesamtpreis Xiaomi 17T 19,50 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 79,98 € Xiaomi 17T 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "de46d98904.png",
+     "gewaehlt": [
+      "24 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T",
+      "speicher_gb": 0,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 19.5,
+      "raten": 24,
+      "schlussrate_eur": 0,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 0,
+      "kasten": "Monatlicher Gesamtpreis Xiaomi 17T 19,50 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 79,98 € Xiaomi 17T 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "1fe0678774.png",
+     "gewaehlt": [
+      "24 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T",
+      "speicher_gb": 0,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 19.5,
+      "raten": 24,
+      "schlussrate_eur": 0,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 0,
+      "kasten": "Monatlicher Gesamtpreis Xiaomi 17T 19,50 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 79,98 € Xiaomi 17T 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "e3bdb41711.png",
+     "gewaehlt": [
+      "24 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T",
+      "speicher_gb": 0,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 517.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 0,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 547,98 € Xiaomi 17T 517,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "7be463a19e.png",
+     "gewaehlt": [
+      "Sofort",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T",
+      "speicher_gb": 0,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 517.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 0,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 547,98 € Xiaomi 17T 517,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "05bfa77e20.png",
+     "gewaehlt": [
+      "Sofort",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T",
+      "speicher_gb": 0,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 517.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 0,
+      "raten": 0,
+      "schlussrate_eur": 0,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 0,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 547,98 € Xiaomi 17T 517,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "5fdf7278e0.png",
+     "gewaehlt": [
+      "Sofort",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 517.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 15.99,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 547,98 € Xiaomi 17T 517,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "f77393cae8.png",
+     "gewaehlt": [
+      "Sofort",
+      "70 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "zahlweise": [
+     "36 Monate",
+     "24 Monate",
+     "Sofort"
+    ],
+    "tarif": [
+     "10 GB",
+     "25 GB",
+     "50 GB",
+     "70 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://www.smartmobil.de/handys/xiaomi/17t-pro",
+   "soll": 12,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 16.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "19,99 € mtl.\nXiaomi 17T Pro 16,00 € mtl.\n16,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\nXiaomi 17T Pro 69,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ae23c29b0d.png",
+     "gewaehlt": [
+      "36 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 22.99,
+      "kasten": "22,99 € mtl. Xiaomi 17T Pro 16,00 € mtl. 16,00 € mtl. Allnet Flat 25 GB Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 99,98 € Xiaomi 17T Pro 69,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ea2b456a8d.png",
+     "gewaehlt": [
+      "36 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 25.99,
+      "kasten": "25,99 € mtl.\nXiaomi 17T Pro 16,00 € mtl.\n16,00 € mtl. Allnet Flat 50 GB\nAllnet Flat 50 GB 11,99 € 9,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\nXiaomi 17T Pro 69,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "5282cc2447.png",
+     "gewaehlt": [
+      "36 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 31.99,
+      "kasten": "31,99 € mtl.\nXiaomi 17T Pro 16,00 € mtl.\n16,00 € mtl. Allnet Flat 70 GB\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\nXiaomi 17T Pro 69,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "fedf41ad30.png",
+     "gewaehlt": [
+      "36 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 27.99,
+      "kasten": "27,99 € mtl.\nXiaomi 17T Pro 24,00 € mtl.\n24,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\nXiaomi 17T Pro 69,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "0014941c43.png",
+     "gewaehlt": [
+      "24 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 24.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 30.99,
+      "kasten": "30,99 € mtl. Xiaomi 17T Pro 24,00 € mtl. 24,00 € mtl. Allnet Flat 25 GB Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 99,98 € Xiaomi 17T Pro 69,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "da55a63183.png",
+     "gewaehlt": [
+      "24 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 24.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 33.99,
+      "kasten": "33,99 € mtl.\nXiaomi 17T Pro 24,00 € mtl.\n24,00 € mtl. Allnet Flat 50 GB\nAllnet Flat 50 GB 11,99 € 9,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\nXiaomi 17T Pro 69,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "2ed0ed72fe.png",
+     "gewaehlt": [
+      "24 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 24.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 39.99,
+      "kasten": "39,99 € mtl.\nXiaomi 17T Pro 24,00 € mtl.\n24,00 € mtl. Allnet Flat 70 GB\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\nXiaomi 17T Pro 69,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "9da941d766.png",
+     "gewaehlt": [
+      "24 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 645.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 3.99,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 675,98 €\nXiaomi 17T Pro 645,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "7a9d788a1b.png",
+     "gewaehlt": [
+      "Sofort",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 645.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 6.99,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 675,98 € Xiaomi 17T Pro 645,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "f81310e414.png",
+     "gewaehlt": [
+      "Sofort",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 645.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 9.99,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 675,98 € Xiaomi 17T Pro 645,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "bbbbd5e2a8.png",
+     "gewaehlt": [
+      "Sofort",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 645.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 15.99,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 675,98 € Xiaomi 17T Pro 645,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "0f9086d5f4.png",
+     "gewaehlt": [
+      "Sofort",
+      "70 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "zahlweise": [
+     "36 Monate",
+     "24 Monate",
+     "Sofort"
+    ],
+    "tarif": [
+     "10 GB",
+     "25 GB",
+     "50 GB",
+     "70 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://www.smartmobil.de/handys/xiaomi/18-pro",
+   "soll": 12,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Xiaomi 18 Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 38.99,
+      "kasten": "38,99 € mtl.\nXiaomi 18 Pro 35,00 € mtl.\n35,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\nXiaomi 18 Pro 49,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "18df45fc1c.png",
+     "gewaehlt": [
+      "36 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 18 Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 41.99,
+      "kasten": "41,99 € mtl.\nXiaomi 18 Pro 35,00 € mtl.\n35,00 € mtl. Allnet Flat 25 GB\nAllnet Flat 25 GB 8,99 € 6,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\nXiaomi 18 Pro 49,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "24e1969b68.png",
+     "gewaehlt": [
+      "36 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 18 Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 35.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 44.99,
+      "kasten": "44,99 € mtl. Xiaomi 18 Pro 35,00 € mtl. 35,00 € mtl. Allnet Flat 50 GB Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 79,98 € Xiaomi 18 Pro 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "810958026a.png",
+     "gewaehlt": [
+      "36 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 18 Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 35.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 50.99,
+      "kasten": "50,99 € mtl.\nXiaomi 18 Pro 35,00 € mtl.\n35,00 € mtl. Allnet Flat 70 GB\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\nXiaomi 18 Pro 49,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "d98d0333ca.png",
+     "gewaehlt": [
+      "36 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 18 Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 56.49,
+      "kasten": "56,49 € mtl.\nXiaomi 18 Pro 52,50 € mtl.\n52,50 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\nXiaomi 18 Pro 49,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "90880d2b00.png",
+     "gewaehlt": [
+      "24 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 18 Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 59.49,
+      "kasten": "59,49 € mtl.\nXiaomi 18 Pro 52,50 € mtl.\n52,50 € mtl. Allnet Flat 25 GB\nAllnet Flat 25 GB 8,99 € 6,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\nXiaomi 18 Pro 49,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ec2dfa830f.png",
+     "gewaehlt": [
+      "24 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 18 Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 52.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": 62.49,
+      "kasten": "62,49 € mtl. Xiaomi 18 Pro 52,50 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 79,98 € Xiaomi 18 Pro 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ddace9bac6.png",
+     "gewaehlt": [
+      "24 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 18 Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 52.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 68.49,
+      "kasten": "68,49 € mtl.\nXiaomi 18 Pro 52,50 € mtl.\n52,50 € mtl. Allnet Flat 70 GB\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\nXiaomi 18 Pro 49,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "7e7d7e90bb.png",
+     "gewaehlt": [
+      "24 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 18 Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1309.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 3.99,
+      "kasten": "3,99 € mtl.\nMonatlicher Gesamtpreis Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 1.339,98 €\nXiaomi 18 Pro 1.309,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "7bd3d4f691.png",
+     "gewaehlt": [
+      "Sofort",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 18 Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1309.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 6.99,
+      "kasten": "6,99 € mtl. Monatlicher Gesamtpreis Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 1.339,98 € Xiaomi 18 Pro 1.309,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "5d0a98dd9e.png",
+     "gewaehlt": [
+      "Sofort",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 18 Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1309.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 9.99,
+      "kasten": "9,99 € mtl. Monatlicher Gesamtpreis Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 1.339,98 € Xiaomi 18 Pro 1.309,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "8f3225e68b.png",
+     "gewaehlt": [
+      "Sofort",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Xiaomi 18 Pro",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1309.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": null,
+      "kasten": "15,99 € mtl. Monatlicher Gesamtpreis Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 1.339,98 € Xiaomi 18 Pro 1.309,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "2780a46c55.png",
+     "gewaehlt": [
+      "Sofort",
+      "70 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "zahlweise": [
+     "36 Monate",
+     "24 Monate",
+     "Sofort"
+    ],
+    "tarif": [
+     "10 GB",
+     "25 GB",
+     "50 GB",
+     "70 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://www.smartmobil.de/handys/xiaomi/18-pro-max",
+   "soll": 24,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 37.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 40.99,
+      "kasten": "40,99 € mtl.\n18 Pro Max 37,00 € mtl.\n37,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 89,98 €\n18 Pro Max 59,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "042a8fef52.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 89.98,
+      "anschluss_eur": 29.99,
+      "rate_eur": 37.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 43.99,
+      "kasten": "43,99 € mtl.\n18 Pro Max 37,00 € mtl.\n37,00 € mtl. Allnet Flat 25 GB\nAllnet Flat 25 GB 8,99 € 6,99 € mtl.\nEinmaliger Gesamtpreis 89,98 €\n18 Pro Max 59,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "02ad873047.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "46,99 € mtl. 18 Pro Max 37,00 € mtl. 37,00 € mtl. Allnet Flat 50 GB Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 89,98 € 18 Pro Max 59,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "c1181663b5.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 37.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 52.99,
+      "kasten": "52,99 € mtl.\n18 Pro Max 37,00 € mtl.\n37,00 € mtl. Allnet Flat 70 GB\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 89,98 €\n18 Pro Max 59,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "60f736e254.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 55.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 59.49,
+      "kasten": "59,49 € mtl.\n18 Pro Max 55,50 € mtl.\n55,50 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 89,98 €\n18 Pro Max 59,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "520014a230.png",
+     "gewaehlt": [
+      "256 GB",
+      "24 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 62.49,
+      "kasten": "62,49 € mtl. 18 Pro Max 55,50 € mtl. 55,50 € mtl. Allnet Flat 25 GB Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 89,98 € 18 Pro Max 59,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "539ac27bf3.png",
+     "gewaehlt": [
+      "256 GB",
+      "24 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 55.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": 65.49,
+      "kasten": "65,49 € mtl. 18 Pro Max 55,50 € mtl. 55,50 € mtl. Allnet Flat 50 GB Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 89,98 € 18 Pro Max 59,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "b088aa2fa4.png",
+     "gewaehlt": [
+      "256 GB",
+      "24 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 55.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 71.49,
+      "kasten": "71,49 € mtl.\n18 Pro Max 55,50 € mtl.\n55,50 € mtl. Allnet Flat 70 GB\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 89,98 €\n18 Pro Max 59,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "326c626709.png",
+     "gewaehlt": [
+      "256 GB",
+      "24 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1391.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 3.99,
+      "kasten": "3,99 € mtl.\nMonatlicher Gesamtpreis Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 1.421,98 €\n18 Pro Max 1.391,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "e090a5d43c.png",
+     "gewaehlt": [
+      "256 GB",
+      "Sofort",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1391.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 6.99,
+      "kasten": "6,99 € mtl. Monatlicher Gesamtpreis Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 1.421,98 € 18 Pro Max 1.391,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "cce0f149cd.png",
+     "gewaehlt": [
+      "256 GB",
+      "Sofort",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1391.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 9.99,
+      "kasten": "9,99 € mtl. Monatlicher Gesamtpreis Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 1.421,98 € 18 Pro Max 1.391,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "315c576870.png",
+     "gewaehlt": [
+      "256 GB",
+      "Sofort",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1391.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 15.99,
+      "kasten": "15,99 € mtl. Monatlicher Gesamtpreis Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 1.421,98 € 18 Pro Max 1.391,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "46fe87c1fa.png",
+     "gewaehlt": [
+      "256 GB",
+      "Sofort",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 43.0,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 46.99,
+      "kasten": "46,99 € mtl. Monatlicher Gesamtpreis 18 Pro Max 43,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 89,98 € 18 Pro Max 59,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "acd5a86ae6.png",
+     "gewaehlt": [
+      "512 GB",
+      "36 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 43.0,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 49.99,
+      "kasten": "49,99 € mtl. Monatlicher Gesamtpreis 18 Pro Max 43,00 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 89,98 € 18 Pro Max 59,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "8ebe4f7359.png",
+     "gewaehlt": [
+      "512 GB",
+      "36 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 43.0,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 52.99,
+      "kasten": "52,99 € mtl. Monatlicher Gesamtpreis 18 Pro Max 43,00 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 89,98 € 18 Pro Max 59,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "7e7b7dffd5.png",
+     "gewaehlt": [
+      "512 GB",
+      "36 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 43.0,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 58.99,
+      "kasten": "58,99 € mtl. Monatlicher Gesamtpreis 18 Pro Max 43,00 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 89,98 € 18 Pro Max 59,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "a3c8fde980.png",
+     "gewaehlt": [
+      "512 GB",
+      "36 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 64.5,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 68.49,
+      "kasten": "68,49 € mtl. Monatlicher Gesamtpreis 18 Pro Max 64,50 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 89,98 € 18 Pro Max 59,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "c5a7613aec.png",
+     "gewaehlt": [
+      "512 GB",
+      "24 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 64.5,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 71.49,
+      "kasten": "71,49 € mtl. Monatlicher Gesamtpreis 18 Pro Max 64,50 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 89,98 € 18 Pro Max 59,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "699d4f66ab.png",
+     "gewaehlt": [
+      "512 GB",
+      "24 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 64.5,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 74.49,
+      "kasten": "74,49 € mtl. Monatlicher Gesamtpreis 18 Pro Max 64,50 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 89,98 € 18 Pro Max 59,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "507d59f5db.png",
+     "gewaehlt": [
+      "512 GB",
+      "24 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 64.5,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 80.49,
+      "kasten": "80,49 € mtl. Monatlicher Gesamtpreis 18 Pro Max 64,50 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 89,98 € 18 Pro Max 59,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "3683175e13.png",
+     "gewaehlt": [
+      "512 GB",
+      "24 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1607.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 3.99,
+      "kasten": "3,99 € mtl. Monatlicher Gesamtpreis Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 1.637,98 € 18 Pro Max 1.607,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "e0e59c52dd.png",
+     "gewaehlt": [
+      "512 GB",
+      "Sofort",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1607.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 6.99,
+      "kasten": "6,99 € mtl. Monatlicher Gesamtpreis Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 1.637,98 € 18 Pro Max 1.607,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "b1a7717929.png",
+     "gewaehlt": [
+      "512 GB",
+      "Sofort",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1607.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 9.99,
+      "kasten": "9,99 € mtl. Monatlicher Gesamtpreis Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 1.637,98 € 18 Pro Max 1.607,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "d5685c0d13.png",
+     "gewaehlt": [
+      "512 GB",
+      "Sofort",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "18 Pro Max",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1607.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 15.99,
+      "kasten": "15,99 € mtl. Monatlicher Gesamtpreis Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 1.637,98 € 18 Pro Max 1.607,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "39c696e971.png",
+     "gewaehlt": [
+      "512 GB",
+      "Sofort",
+      "70 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB"
+    ],
+    "zahlweise": [
+     "36 Monate",
+     "24 Monate",
+     "Sofort"
+    ],
+    "tarif": [
+     "10 GB",
+     "25 GB",
+     "50 GB",
+     "70 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://www.smartmobil.de/handys/xiaomi/redmi-17c-5g",
+   "soll": 12,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Redmi 17C 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 3.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Redmi 17C 5G 3,00 € mtl.\n3,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\nRedmi 17C 5G 49,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "6db5012303.png",
+     "gewaehlt": [
+      "36 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Redmi 17C 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 3.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Redmi 17C 5G 3,00 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 79,98 € Redmi 17C 5G 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "395ee916b8.png",
+     "gewaehlt": [
+      "36 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Redmi 17C 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 3.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Redmi 17C 5G 3,00 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 79,98 € Redmi 17C 5G 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "7cff82b6d0.png",
+     "gewaehlt": [
+      "36 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Redmi 17C 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 3.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Redmi 17C 5G 3,00 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 79,98 € Redmi 17C 5G 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "876ed4d3e4.png",
+     "gewaehlt": [
+      "36 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Redmi 17C 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 4.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Redmi 17C 5G 4,50 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 79,98 € Redmi 17C 5G 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "0b29e24798.png",
+     "gewaehlt": [
+      "24 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Redmi 17C 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 4.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Redmi 17C 5G 4,50 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 79,98 € Redmi 17C 5G 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "37ba91a714.png",
+     "gewaehlt": [
+      "24 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Redmi 17C 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 4.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Redmi 17C 5G 4,50 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 79,98 € Redmi 17C 5G 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "68b7afc338.png",
+     "gewaehlt": [
+      "24 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Redmi 17C 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 4.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Redmi 17C 5G 4,50 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 79,98 € Redmi 17C 5G 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "3355696fe5.png",
+     "gewaehlt": [
+      "24 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Redmi 17C 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 157.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 187,98 € Redmi 17C 5G 157,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "dcd4856afe.png",
+     "gewaehlt": [
+      "Sofort",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Redmi 17C 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 157.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 187,98 € Redmi 17C 5G 157,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "f6ec98412c.png",
+     "gewaehlt": [
+      "Sofort",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Redmi 17C 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 157.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 187,98 € Redmi 17C 5G 157,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "533e286620.png",
+     "gewaehlt": [
+      "Sofort",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "Redmi 17C 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 157.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 187,98 € Redmi 17C 5G 157,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "912a81cd1e.png",
+     "gewaehlt": [
+      "Sofort",
+      "70 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "zahlweise": [
+     "36 Monate",
+     "24 Monate",
+     "Sofort"
+    ],
+    "tarif": [
+     "10 GB",
+     "25 GB",
+     "50 GB",
+     "70 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://www.smartmobil.de/handys/xiaomi/redmi-note-17-5g",
+   "soll": 12,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 5.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 3.99,
+      "monat_gesamt_eur": 8.99,
+      "kasten": "8,99 € mtl. REDMI Note 17 5G 5,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 99,98 € REDMI Note 17 5G 69,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "adae3ec4f9.png",
+     "gewaehlt": [
+      "36 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 5G",
+      "speicher_gb": 25,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 11.99,
+      "kasten": "11,99 € mtl.\nREDMI Note 17 5G 5,00 € mtl.\n5,00 € mtl. Allnet Flat 25 GB\nAllnet Flat 25 GB 8,99 € 6,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\nREDMI Note 17 5G 69,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "bb36e3b0b3.png",
+     "gewaehlt": [
+      "36 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 5.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": null,
+      "kasten": "REDMI Note 17 5G 5,00 € mtl.\n5,00 € mtl. Allnet Flat 50 GB\nAllnet Flat 50 GB 11,99 € 9,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\nREDMI Note 17 5G 69,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "6c676844b5.png",
+     "gewaehlt": [
+      "36 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 5G",
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmaliger Gesamtpreis 99,98 € REDMI Note 17 5G 69,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "0e5a151851.png",
+     "gewaehlt": [
+      "36 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 7.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 11.49,
+      "kasten": "11,49 € mtl.\nREDMI Note 17 5G 7,50 € mtl.\n7,50 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\nREDMI Note 17 5G 69,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "a2d51bc471.png",
+     "gewaehlt": [
+      "24 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 7.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 14.49,
+      "kasten": "14,49 € mtl. REDMI Note 17 5G 7,50 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 99,98 € REDMI Note 17 5G 69,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "897ae29bc0.png",
+     "gewaehlt": [
+      "24 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 7.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 17.49,
+      "kasten": "17,49 € mtl.\nREDMI Note 17 5G 7,50 € mtl.\n7,50 € mtl. Allnet Flat 50 GB\nAllnet Flat 50 GB 11,99 € 9,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\nREDMI Note 17 5G 69,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "df69abe2e2.png",
+     "gewaehlt": [
+      "24 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 69.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 7.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 23.49,
+      "kasten": "23,49 € mtl.\nREDMI Note 17 5G 7,50 € mtl.\n7,50 € mtl. Allnet Flat 70 GB\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 99,98 €\nREDMI Note 17 5G 69,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "12f1eb4b1b.png",
+     "gewaehlt": [
+      "24 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 5G",
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 249.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmaliger Gesamtpreis 279,98 € REDMI Note 17 5G 249,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "509996b152.png",
+     "gewaehlt": [
+      "Sofort",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 249.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 6.99,
+      "kasten": "6,99 € mtl.\nMonatlicher Gesamtpreis Allnet Flat 25 GB\nAllnet Flat 25 GB 8,99 € 6,99 € mtl.\nEinmaliger Gesamtpreis 279,98 €\nREDMI Note 17 5G 249,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "605a82cb42.png",
+     "gewaehlt": [
+      "Sofort",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 249.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 9.99,
+      "kasten": "9,99 € mtl.\nMonatlicher Gesamtpreis Allnet Flat 50 GB\nAllnet Flat 50 GB 11,99 € 9,99 € mtl.\nEinmaliger Gesamtpreis 279,98 €\nREDMI Note 17 5G 249,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "0fec9cb89b.png",
+     "gewaehlt": [
+      "Sofort",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 249.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 15.99,
+      "kasten": "15,99 € mtl.\nMonatlicher Gesamtpreis Allnet Flat 70 GB\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 279,98 €\nREDMI Note 17 5G 249,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "c99a0d026a.png",
+     "gewaehlt": [
+      "Sofort",
+      "70 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "zahlweise": [
+     "36 Monate",
+     "24 Monate",
+     "Sofort"
+    ],
+    "tarif": [
+     "10 GB",
+     "25 GB",
+     "50 GB",
+     "70 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://www.smartmobil.de/handys/xiaomi/redmi-note-17-pro-5g",
+   "soll": 12,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 8.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "REDMI Note 17 Pro 5G 8,00 € mtl.\n8,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\nREDMI Note 17 Pro 5G 49,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ad5bcdc1ce.png",
+     "gewaehlt": [
+      "36 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro 5G",
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": 36,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmaliger Gesamtpreis 79,98 € REDMI Note 17 Pro 5G 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "33efc0ec24.png",
+     "gewaehlt": [
+      "36 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 8.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": 17.99,
+      "kasten": "17,99 € mtl. REDMI Note 17 Pro 5G 8,00 € mtl. 8,00 € mtl. Allnet Flat 50 GB Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 79,98 € REDMI Note 17 Pro 5G 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "17da1c6c20.png",
+     "gewaehlt": [
+      "36 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 8.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 23.99,
+      "kasten": "23,99 € mtl.\nREDMI Note 17 Pro 5G 8,00 € mtl.\n8,00 € mtl. Allnet Flat 70 GB\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\nREDMI Note 17 Pro 5G 49,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "e23d46df99.png",
+     "gewaehlt": [
+      "36 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 12.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "15,99 € mtl.\nREDMI Note 17 Pro 5G 12,00 € mtl.\n12,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\nREDMI Note 17 Pro 5G 49,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "f9835d1461.png",
+     "gewaehlt": [
+      "24 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 12.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 18.99,
+      "kasten": "18,99 € mtl.\nREDMI Note 17 Pro 5G 12,00 € mtl.\n12,00 € mtl. Allnet Flat 25 GB\nAllnet Flat 25 GB 8,99 € 6,99 € mtl.\nEinmaliger Gesamtpreis 79,98 €\nREDMI Note 17 Pro 5G 49,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "5f153a9263.png",
+     "gewaehlt": [
+      "24 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro 5G",
+      "speicher_gb": 50,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 21.99,
+      "kasten": "21,99 € mtl. REDMI Note 17 Pro 5G 12,00 € mtl. 12,00 € mtl. Allnet Flat 50 GB Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 79,98 € REDMI Note 17 Pro 5G 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "7a86fc0192.png",
+     "gewaehlt": [
+      "24 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 12.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 27.99,
+      "kasten": "27,99 € mtl. REDMI Note 17 Pro 5G 12,00 € mtl. 12,00 € mtl. Allnet Flat 70 GB Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 79,98 € REDMI Note 17 Pro 5G 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "a829e9dc6a.png",
+     "gewaehlt": [
+      "24 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro 5G",
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 337.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmaliger Gesamtpreis 367,98 € REDMI Note 17 Pro 5G 337,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "543f7bdd7e.png",
+     "gewaehlt": [
+      "Sofort",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 6.99,
+      "kasten": "6,99 € mtl.\nMonatlicher Gesamtpreis Allnet Flat 25 GB\nAllnet Flat 25 GB 8,99 € 6,99 € mtl.\nEinmaliger Gesamtpreis 367,98 €\nREDMI Note 17 Pro 5G 337,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "7bbee3cbaa.png",
+     "gewaehlt": [
+      "Sofort",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": 9.99,
+      "kasten": "9,99 € mtl.\nMonatlicher Gesamtpreis Allnet Flat 50 GB\nAllnet Flat 50 GB 11,99 € 9,99 € mtl.\nEinmaliger Gesamtpreis 367,98 €\nREDMI Note 17 Pro 5G 337,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "64afbf6e54.png",
+     "gewaehlt": [
+      "Sofort",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 337.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 15.99,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 70 GB\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 367,98 €\nREDMI Note 17 Pro 5G 337,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "160a9b47e7.png",
+     "gewaehlt": [
+      "Sofort",
+      "70 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "zahlweise": [
+     "36 Monate",
+     "24 Monate",
+     "Sofort"
+    ],
+    "tarif": [
+     "10 GB",
+     "25 GB",
+     "50 GB",
+     "70 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://www.smartmobil.de/handys/xiaomi/redmi-note-17-pro-max-5g",
+   "soll": 12,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro Max 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "REDMI Note 17 Pro Max 5G 11,00 € mtl.\n11,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 89,98 €\nREDMI Note 17 Pro Max 5G 59,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "00ff34a281.png",
+     "gewaehlt": [
+      "36 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro Max 5G",
+      "speicher_gb": 25,
+      "tarif": null,
+      "laufzeit_monate": 36,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmaliger Gesamtpreis 89,98 € REDMI Note 17 Pro Max 5G 59,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "2429e307f6.png",
+     "gewaehlt": [
+      "36 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro Max 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 89.98,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": 20.99,
+      "kasten": "20,99 € mtl. REDMI Note 17 Pro Max 5G 11,00 € mtl. 11,00 € mtl. Allnet Flat 50 GB Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 89,98 € REDMI Note 17 Pro Max 5G 59,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "89e6fbb4a6.png",
+     "gewaehlt": [
+      "36 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro Max 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 11.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 26.99,
+      "kasten": "26,99 € mtl.\nREDMI Note 17 Pro Max 5G 11,00 € mtl.\n11,00 € mtl. Allnet Flat 70 GB\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 89,98 €\nREDMI Note 17 Pro Max 5G 59,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "e7a8ff0c3a.png",
+     "gewaehlt": [
+      "36 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro Max 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 89.98,
+      "anschluss_eur": 29.99,
+      "rate_eur": 16.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 20.49,
+      "kasten": "20,49 € mtl.\nREDMI Note 17 Pro Max 5G 16,50 € mtl.\n16,50 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 89,98 €\nREDMI Note 17 Pro Max 5G 59,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "b1ca604a39.png",
+     "gewaehlt": [
+      "24 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro Max 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 16.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 23.49,
+      "kasten": "23,49 € mtl.\nREDMI Note 17 Pro Max 5G 16,50 € mtl.\n16,50 € mtl. Allnet Flat 25 GB\nAllnet Flat 25 GB 8,99 € 6,99 € mtl.\nEinmaliger Gesamtpreis 89,98 €\nREDMI Note 17 Pro Max 5G 59,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "f499956a78.png",
+     "gewaehlt": [
+      "24 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro Max 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 16.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": 26.49,
+      "kasten": "26,49 € mtl.\nREDMI Note 17 Pro Max 5G 16,50 € mtl.\n16,50 € mtl. Allnet Flat 50 GB\nAllnet Flat 50 GB 11,99 € 9,99 € mtl.\nEinmaliger Gesamtpreis 89,98 €\nREDMI Note 17 Pro Max 5G 59,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "d637045e78.png",
+     "gewaehlt": [
+      "24 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro Max 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 59.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 32.49,
+      "kasten": "32,49 € mtl.\nREDMI Note 17 Pro Max 5G 16,50 € mtl.\n16,50 € mtl. Allnet Flat 70 GB\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 89,98 €\nREDMI Note 17 Pro Max 5G 59,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "fe83588559.png",
+     "gewaehlt": [
+      "24 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro Max 5G",
+      "speicher_gb": 10,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 455.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": "Einmaliger Gesamtpreis 485,98 € REDMI Note 17 Pro Max 5G 455,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "8d39bfb5a3.png",
+     "gewaehlt": [
+      "Sofort",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro Max 5G",
+      "speicher_gb": 25,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 455.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 6.99,
+      "kasten": "6,99 € mtl.\nMonatlicher Gesamtpreis Allnet Flat 25 GB\nAllnet Flat 25 GB 8,99 € 6,99 € mtl.\nEinmaliger Gesamtpreis 485,98 €\nREDMI Note 17 Pro Max 5G 455,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "dda29fcb28.png",
+     "gewaehlt": [
+      "Sofort",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro Max 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 455.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 9.99,
+      "kasten": "9,99 € mtl.\nMonatlicher Gesamtpreis Allnet Flat 50 GB\nAllnet Flat 50 GB 11,99 € 9,99 € mtl.\nEinmaliger Gesamtpreis 485,98 €\nREDMI Note 17 Pro Max 5G 455,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "f4942355c9.png",
+     "gewaehlt": [
+      "Sofort",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "REDMI Note 17 Pro Max 5G",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 455.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": null,
+      "kasten": "15,99 € mtl.\nMonatlicher Gesamtpreis Allnet Flat 70 GB\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 485,98 €\nREDMI Note 17 Pro Max 5G 455,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "f03f34f550.png",
+     "gewaehlt": [
+      "Sofort",
+      "70 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "zahlweise": [
+     "36 Monate",
+     "24 Monate",
+     "Sofort"
+    ],
+    "tarif": [
+     "10 GB",
+     "25 GB",
+     "50 GB",
+     "70 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://www.smartmobil.de/handys/apple/iphone-duo",
+   "soll": 48,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 129.98,
+      "anschluss_eur": 29.99,
+      "rate_eur": 61.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 3.99,
+      "monat_gesamt_eur": 64.99,
+      "kasten": "64,99 € mtl.\niPhone Duo 61,00 € mtl.\n61,00 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 129,98 €\niPhone Duo 99,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "7293ba3f95.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 99.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": 61.0,
+      "kasten": "67,99 € mtl. iPhone Duo 61,00 € mtl. 61,00 € mtl. Allnet Flat 25 GB Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 129,98 € iPhone Duo 99,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "c0a3c084e6.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 99.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 9.99,
+      "monat_gesamt_eur": 70.99,
+      "kasten": "70,99 € mtl.\niPhone Duo 61,00 € mtl.\n61,00 € mtl. Allnet Flat 50 GB\nAllnet Flat 50 GB 11,99 € 9,99 € mtl.\nEinmaliger Gesamtpreis 129,98 €\niPhone Duo 99,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "f8c2e35fc0.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 99.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 61.0,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 76.99,
+      "kasten": "76,99 € mtl.\niPhone Duo 61,00 € mtl.\n61,00 € mtl. Allnet Flat 70 GB\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 129,98 €\niPhone Duo 99,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "57ceba5c3b.png",
+     "gewaehlt": [
+      "256 GB",
+      "36 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 99.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 95.49,
+      "kasten": "95,49 € mtl.\niPhone Duo 91,50 € mtl.\n91,50 € mtl. Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 129,98 €\niPhone Duo 99,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "2cdc76a865.png",
+     "gewaehlt": [
+      "256 GB",
+      "24 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 99.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 91.5,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 98.49,
+      "kasten": "98,49 € mtl.\niPhone Duo 91,50 € mtl.\n91,50 € mtl. Allnet Flat 25 GB\nAllnet Flat 25 GB 8,99 € 6,99 € mtl.\nEinmaliger Gesamtpreis 129,98 €\niPhone Duo 99,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "2541ce0b58.png",
+     "gewaehlt": [
+      "256 GB",
+      "24 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 129.98,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": 101.49,
+      "kasten": "101,49 € mtl.\niPhone Duo 91,50 € mtl.\n91,50 € mtl. Allnet Flat 50 GB\nAllnet Flat 50 GB 11,99 € 9,99 € mtl.\nEinmaliger Gesamtpreis 129,98 €\niPhone Duo 99,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "183fe445e2.png",
+     "gewaehlt": [
+      "256 GB",
+      "24 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 99.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": 107.49,
+      "kasten": "107,49 € mtl.\niPhone Duo 91,50 € mtl.\n91,50 € mtl. Allnet Flat 70 GB\nAllnet Flat 70 GB 15,99 € mtl.\nEinmaliger Gesamtpreis 129,98 €\niPhone Duo 99,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "d697088f3b.png",
+     "gewaehlt": [
+      "256 GB",
+      "24 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": null,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 2295.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": 3.99,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 10 GB\nAllnet Flat 10 GB 6,99 € 3,99 € mtl.\nEinmaliger Gesamtpreis 2.325,98 €\niPhone Duo 2.295,99 €\nBereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "eef307929f.png",
+     "gewaehlt": [
+      "256 GB",
+      "Sofort",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 2295.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 2.325,98 € iPhone Duo 2.295,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "4609442120.png",
+     "gewaehlt": [
+      "256 GB",
+      "Sofort",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 2295.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 2.325,98 € iPhone Duo 2.295,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "fe2e60ba22.png",
+     "gewaehlt": [
+      "256 GB",
+      "Sofort",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 2295.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 2.325,98 € iPhone Duo 2.295,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "eaff1ab1ae.png",
+     "gewaehlt": [
+      "256 GB",
+      "Sofort",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 29.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 70.0,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 70,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 59,98 € iPhone Duo 29,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "24b14a7b84.png",
+     "gewaehlt": [
+      "512 GB",
+      "36 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 29.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 70.0,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 70,00 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 59,98 € iPhone Duo 29,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "f9461f3c73.png",
+     "gewaehlt": [
+      "512 GB",
+      "36 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 29.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 70.0,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 70,00 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 59,98 € iPhone Duo 29,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "1af6125ee7.png",
+     "gewaehlt": [
+      "512 GB",
+      "36 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 29.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 70.0,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 70,00 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 59,98 € iPhone Duo 29,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "e1095760f4.png",
+     "gewaehlt": [
+      "512 GB",
+      "36 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 29.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 105.0,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 105,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 59,98 € iPhone Duo 29,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "66d8b055b1.png",
+     "gewaehlt": [
+      "512 GB",
+      "24 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 29.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 105.0,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 105,00 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 59,98 € iPhone Duo 29,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "5f32193335.png",
+     "gewaehlt": [
+      "512 GB",
+      "24 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 29.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 105.0,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 105,00 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 59,98 € iPhone Duo 29,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "6e8c372bba.png",
+     "gewaehlt": [
+      "512 GB",
+      "24 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 29.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 105.0,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 105,00 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 59,98 € iPhone Duo 29,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "9b7ece4bfb.png",
+     "gewaehlt": [
+      "512 GB",
+      "24 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 2549.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 2.579,98 € iPhone Duo 2.549,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "6b823559fc.png",
+     "gewaehlt": [
+      "512 GB",
+      "Sofort",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 2549.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 2.579,98 € iPhone Duo 2.549,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "bf678eebee.png",
+     "gewaehlt": [
+      "512 GB",
+      "Sofort",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 2549.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 2.579,98 € iPhone Duo 2.549,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "5d190b702f.png",
+     "gewaehlt": [
+      "512 GB",
+      "Sofort",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": 512,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 2549.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 2.579,98 € iPhone Duo 2.549,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "aec7484de0.png",
+     "gewaehlt": [
+      "512 GB",
+      "Sofort",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": 1000,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 29.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 84.0,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 84,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 59,98 € iPhone Duo 29,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "484f392cfb.png",
+     "gewaehlt": [
+      "1 TB",
+      "36 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": 1000,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 29.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 84.0,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 84,00 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 59,98 € iPhone Duo 29,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "a8b3c8723d.png",
+     "gewaehlt": [
+      "1 TB",
+      "36 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": 1000,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 29.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 84.0,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 84,00 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 59,98 € iPhone Duo 29,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "36cad8730c.png",
+     "gewaehlt": [
+      "1 TB",
+      "36 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": 1000,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 29.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 84.0,
+      "raten": 36,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 84,00 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 59,98 € iPhone Duo 29,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "203c5705f9.png",
+     "gewaehlt": [
+      "1 TB",
+      "36 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": 1000,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 29.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": 126.0,
+      "raten": 24,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 126,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 59,98 € iPhone Duo 29,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "6ad4208b06.png",
+     "gewaehlt": [
+      "1 TB",
+      "24 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 1000,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 29.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 126,00 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 59,98 € iPhone Duo 29,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "7ccec78112.png",
+     "gewaehlt": [
+      "1 TB",
+      "24 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 1000,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 29.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 126,00 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 59,98 € iPhone Duo 29,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "b5fd91944e.png",
+     "gewaehlt": [
+      "1 TB",
+      "24 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 1000,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 29.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 126,00 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 59,98 € iPhone Duo 29,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "cd93f3a3fa.png",
+     "gewaehlt": [
+      "1 TB",
+      "24 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 1000,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 3053.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 3.083,98 € iPhone Duo 3.053,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "6f6a434cae.png",
+     "gewaehlt": [
+      "1 TB",
+      "Sofort",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 1000,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 3053.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 3.083,98 € iPhone Duo 3.053,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "50ad8cb5af.png",
+     "gewaehlt": [
+      "1 TB",
+      "Sofort",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 1000,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 3053.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 3.083,98 € iPhone Duo 3.053,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "bacfc05068.png",
+     "gewaehlt": [
+      "1 TB",
+      "Sofort",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 1000,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 3053.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 3.083,98 € iPhone Duo 3.053,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "49d745b701.png",
+     "gewaehlt": [
+      "1 TB",
+      "Sofort",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 2000,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 104,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone Duo 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "c372feffb8.png",
+     "gewaehlt": [
+      "2 TB",
+      "36 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 2000,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 104,00 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone Duo 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "beb5127a28.png",
+     "gewaehlt": [
+      "2 TB",
+      "36 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": null,
+      "speicher_gb": 2000,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 104,00 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone Duo 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "41f16f43e6.png",
+     "gewaehlt": [
+      "2 TB",
+      "36 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": 2000,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": 36,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 104,00 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone Duo 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "aa4e2c7f32.png",
+     "gewaehlt": [
+      "2 TB",
+      "36 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": 2000,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 156,00 € mtl. Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone Duo 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "2330996641.png",
+     "gewaehlt": [
+      "2 TB",
+      "24 Monate",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": 2000,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 156,00 € mtl. Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone Duo 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "bd53511e78.png",
+     "gewaehlt": [
+      "2 TB",
+      "24 Monate",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": 2000,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 156,00 € mtl. Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone Duo 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "e771470c3c.png",
+     "gewaehlt": [
+      "2 TB",
+      "24 Monate",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": 2000,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": 24,
+      "heute_eur": 49.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis iPhone Duo 156,00 € mtl. Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 79,98 € iPhone Duo 49,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ce2a5bfe41.png",
+     "gewaehlt": [
+      "2 TB",
+      "24 Monate",
+      "70 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": 2000,
+      "tarif": "Allnet Flat 10 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 3793.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 6.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 10 GB 6,99 € 3,99 € mtl. Einmaliger Gesamtpreis 3.823,98 € iPhone Duo 3.793,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "fc769ce26a.png",
+     "gewaehlt": [
+      "2 TB",
+      "Sofort",
+      "10 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": 2000,
+      "tarif": "Allnet Flat 25 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 3793.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 8.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 25 GB 8,99 € 6,99 € mtl. Einmaliger Gesamtpreis 3.823,98 € iPhone Duo 3.793,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "7a31d58943.png",
+     "gewaehlt": [
+      "2 TB",
+      "Sofort",
+      "25 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": 2000,
+      "tarif": "Allnet Flat 50 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 3793.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 11.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 50 GB 11,99 € 9,99 € mtl. Einmaliger Gesamtpreis 3.823,98 € iPhone Duo 3.793,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "8500bd5273.png",
+     "gewaehlt": [
+      "2 TB",
+      "Sofort",
+      "50 GB"
+     ]
+    },
+    {
+     "werte": {
+      "geraet": "iPhone Duo",
+      "speicher_gb": 2000,
+      "tarif": "Allnet Flat 70 GB",
+      "laufzeit_monate": null,
+      "heute_eur": 3793.99,
+      "anschluss_eur": 29.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 15.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Monatlicher Gesamtpreis Allnet Flat 70 GB 15,99 € mtl. Einmaliger Gesamtpreis 3.823,98 € iPhone Duo 3.793,99 € Bereitstellungspreis 29,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "bea374ba4b.png",
+     "gewaehlt": [
+      "2 TB",
+      "Sofort",
+      "70 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB",
+     "1 TB",
+     "2 TB"
+    ],
+    "zahlweise": [
+     "36 Monate",
+     "24 Monate",
+     "Sofort"
+    ],
+    "tarif": [
+     "10 GB",
+     "25 GB",
+     "50 GB",
+     "70 GB"
+    ]
+   }
+  }
+ ],
+ "ki": {
+  "kette": [
+   "nvidia4:moonshotai/kimi-k3.1-pro",
+   "nvidia3:moonshotai/kimi-k3.1-pro",
+   "nvidia2:moonshotai/kimi-k3.1-pro",
+   "nvidia:moonshotai/kimi-k3.1-pro",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "nvidia4:moonshotai/kimi-k3.1-pro": 99,
+   "google:gemini-3.5-flash-lite": 2
+  },
+  "besetzt": {
+   "nvidia4:moonshotai/kimi-k3.1-pro": 2
+  },
+  "unbrauchbar": {},
+  "ohne_json": 0,
+  "sekunden": 4545.4
+ }
+}

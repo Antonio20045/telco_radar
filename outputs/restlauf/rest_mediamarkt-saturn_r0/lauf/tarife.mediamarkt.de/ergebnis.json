@@ -1,0 +1,1514 @@
+{
+ "anbieter": "MediaMarkt/Saturn",
+ "start": "https://tarife.mediamarkt.de/smartphones/",
+ "datum": "2026-12-07",
+ "teil": "0/1",
+ "modell": "nvidia4:moonshotai/kimi-k3.1-pro",
+ "geraete_gefunden": 65,
+ "geraete": [
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/apple/iphone-17-pro-max/",
+   "soll": 3,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "6eaf8739c4.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "9b477204f1.png",
+     "gewaehlt": [
+      "512 GB , nicht verfügbar"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "003fe95b03.png",
+     "gewaehlt": [
+      "1 TB , nicht verfügbar"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB , nicht verfügbar",
+     "1 TB , nicht verfügbar"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/apple/iphone-17-pro/",
+   "soll": 3,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "fb298ee5ce.png",
+     "gewaehlt": [
+      "256 GB , nicht verfügbar"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "adb08a24ab.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "36417b4530.png",
+     "gewaehlt": [
+      "1 TB , nicht verfügbar"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "256 GB , nicht verfügbar",
+     "512 GB",
+     "1 TB , nicht verfügbar"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/apple/iphone-17/",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Apple iPhone 17",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 99.99,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 44.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät einmalig 99,99 € Tarif monatlich 44,99 € 44,99 € 39,99 € Anschlussgebühr, ab dem 25. Monat 39,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "4a1433bf66.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/apple/iphone-17e/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "754e968357.png",
+     "gewaehlt": [
+      "256 GB , nicht verfügbar"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "fbf5f28c28.png",
+     "gewaehlt": [
+      "512 GB , nicht verfügbar"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "256 GB , nicht verfügbar",
+     "512 GB , nicht verfügbar"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/apple/iphone-18-pro-max/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "170f39e4a3.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "a8ee2fdd6e.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/apple/iphone-18-pro/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "264e3c7de3.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "59228b0729.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/apple/iphone-air/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/apple/iphone-duo/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/google/pixel-10-pro-xl/",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Google Pixel 10 Pro XL",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 84.95,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät einmalig 1,– €\nTarif monatlich 84,95 €\n84,95 € 39,99 € Anschlussgebühr"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "9c461d42ee.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/google/pixel-10-pro/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "b857cabe2b.png",
+     "gewaehlt": [
+      "128 GB , nicht verfügbar"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "f4c082f7eb.png",
+     "gewaehlt": [
+      "256 GB , nicht verfügbar"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "128 GB , nicht verfügbar",
+     "256 GB , nicht verfügbar"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/google/pixel-10/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/google/pixel-10a/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "a5e1e1f76c.png",
+     "gewaehlt": [
+      "128 GB , nicht verfügbar"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "0b9c5c9d6c.png",
+     "gewaehlt": [
+      "256 GB , nicht verfügbar"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "128 GB , nicht verfügbar",
+     "256 GB , nicht verfügbar"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/google/pixel-11-pro-xl/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "5e6b32c69b.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "d9482bad4e.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/google/pixel-11-pro/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "7f7fcf2db7.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "6861256d0e.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/google/pixel-11/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "e362f2f5ab.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "f5ff449c2c.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/google/pixel-9-pro/",
+   "soll": 3,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "9759bbde2e.png",
+     "gewaehlt": [
+      "128 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "1e9610741f.png",
+     "gewaehlt": [
+      "256 GB , nicht verfügbar"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "67b20a3cde.png",
+     "gewaehlt": [
+      "512 GB , nicht verfügbar"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "128 GB",
+     "256 GB , nicht verfügbar",
+     "512 GB , nicht verfügbar"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/honor/600-pro/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "fdf7f77899.png",
+     "gewaehlt": [
+      ", nicht verfügbar"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "a007ba786d.png",
+     "gewaehlt": [
+      "512 GB , nicht verfügbar"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     ", nicht verfügbar",
+     "512 GB , nicht verfügbar"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/honor/600/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "375b6a4d91.png",
+     "gewaehlt": [
+      ", nicht verfügbar"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "e483977eca.png",
+     "gewaehlt": [
+      "256 GB , nicht verfügbar"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     ", nicht verfügbar",
+     "256 GB , nicht verfügbar"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/honor/magic-7-pro/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/honor/magic-8-lite/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/honor/magic-8-pro/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "f40b15671a.png",
+     "gewaehlt": [
+      ", nicht verfügbar"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "8dabb7bfd1.png",
+     "gewaehlt": [
+      "512 GB , nicht verfügbar"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     ", nicht verfügbar",
+     "512 GB , nicht verfügbar"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/honor/magic-v6/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "425284fe87.png",
+     "gewaehlt": [
+      ", nicht verfügbar"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "ae555dc038.png",
+     "gewaehlt": [
+      "512 GB , nicht verfügbar"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     ", nicht verfügbar",
+     "512 GB , nicht verfügbar"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/motorola/edge-70/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/nubia/flip-5g/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "49836d99f7.png",
+     "gewaehlt": [
+      ", nicht verfügbar"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "f707ce4d94.png",
+     "gewaehlt": [
+      "256 GB , nicht verfügbar"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     ", nicht verfügbar",
+     "256 GB , nicht verfügbar"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/samsung/flip-7-fe/",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Samsung Galaxy Z Flip7 FE",
+      "speicher_gb": 128,
+      "tarif": "Allnet Flat 200GB",
+      "laufzeit_monate": null,
+      "heute_eur": 49.99,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 54.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät einmalig 49,99 €\nTarif monatlich 54,99 €\n54,99 € 39,99 € Anschlussgebühr\nSamsung Galaxy Z Flip7 FE 49,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "cfdd40b533.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/samsung/flip-7/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "acdb542793.png",
+     "gewaehlt": [
+      "256 GB , nicht verfügbar"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "38013791fa.png",
+     "gewaehlt": [
+      "512 GB , nicht verfügbar"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "256 GB , nicht verfügbar",
+     "512 GB , nicht verfügbar"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/samsung/galaxy-a17/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "fabed5cd16.png",
+     "gewaehlt": [
+      ", nicht verfügbar"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "67efac376b.png",
+     "gewaehlt": [
+      "128 GB , nicht verfügbar"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     ", nicht verfügbar",
+     "128 GB , nicht verfügbar"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/samsung/galaxy-a18/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/samsung/galaxy-a26/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "f95de6b9a3.png",
+     "gewaehlt": [
+      ", nicht verfügbar"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "f7c7468660.png",
+     "gewaehlt": [
+      "128 GB , nicht verfügbar"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     ", nicht verfügbar",
+     "128 GB , nicht verfügbar"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/samsung/galaxy-a37/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/samsung/galaxy-a57/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s25-fe/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s25-ultra/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "2910409108.png",
+     "gewaehlt": [
+      "256 GB , nicht verfügbar"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "1c8a7bdd60.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "256 GB , nicht verfügbar",
+     "512 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s25/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s26-fe/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s26-plus/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "79d596a1f1.png",
+     "gewaehlt": [
+      ", nicht verfügbar"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "06ce94567f.png",
+     "gewaehlt": [
+      "512 GB , nicht verfügbar"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     ", nicht verfügbar",
+     "512 GB , nicht verfügbar"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s26-ultra/",
+   "soll": 3,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "cc189cc5cc.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "88b291fdaf.png",
+     "gewaehlt": [
+      "512 GB , nicht verfügbar"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "bfdf1b9bff.png",
+     "gewaehlt": [
+      "1 TB , nicht verfügbar"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB , nicht verfügbar",
+     "1 TB , nicht verfügbar"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/samsung/galaxy-s26/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "a455a3420a.png",
+     "gewaehlt": [
+      "256 GB"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "2b80eb3e17.png",
+     "gewaehlt": [
+      "512 GB"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "256 GB",
+     "512 GB"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/samsung/galaxy-z-flip-8/",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Samsung Galaxy Z Flip8",
+      "speicher_gb": 256,
+      "tarif": "Magenta Mobil M 5G",
+      "laufzeit_monate": null,
+      "heute_eur": 109.99,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 49.95,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät einmalig 109,99 €\nTarif monatlich 49,95 €\n49,95 € 39,99 € Anschlussgebühr, ab dem 25. Monat 59,95 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "ea8dc9754a.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/samsung/galaxy-z-fold-8-ultra/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/samsung/galaxy-z-fold-8/",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Samsung Galaxy Z Fold8",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 94.95,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät einmalig 1,– €\nTarif monatlich 94,95 €\n94,95 € 39,99 € Anschlussgebühr\nSamsung Galaxy Z Fold8 1,– €\nCream 256 GB\nLieferung + 5,95 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "3f75cf1584.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/15-ultra/",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Xiaomi 23",
+      "speicher_gb": null,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": null,
+      "anschluss_eur": null,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": null,
+      "monat_gesamt_eur": null,
+      "kasten": ""
+     },
+     "nicht_belegt": [
+      "kasten"
+     ],
+     "belegt": false,
+     "geklickt": true,
+     "bild": "56fe81b3b1.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/15/",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Xiaomi 15",
+      "speicher_gb": 512,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 54.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät einmalig 1,– € Tarif monatlich 54,99 € 54,99 € 39,99 € Anschlussgebühr, ab dem 25. Monat 39,99 € Xiaomi 15 1,– € Black 512 GB Lieferung + 5,95 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "a244e4c193.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/17-ultra/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/17/",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Xiaomi 17",
+      "speicher_gb": 512,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 59.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät einmalig 1,– €\nTarif monatlich 59,99 €\n59,99 € 39,99 € Anschlussgebühr\nXiaomi 17 1,– €\nIce Blue 512 GB\nLieferung + 5,95 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "e232ed42b7.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/17t-pro/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/17t/",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Xiaomi 17T",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 100GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 34.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät einmalig 1,– €\nTarif monatlich 34,99 €\n34,99 € 39,99 € Anschlussgebühr, ab dem 25. Monat 44,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "99f829b2ab.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/18-pro-max/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/18-pro/",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Xiaomi 18 Pro",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 99,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 44.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät einmalig 99,– €\nTarif monatlich 44,99 €\n44,99 € 39,99 € Anschlussgebühr, ab dem 25. Monat 39,99 €\nXiaomi 18 Pro 99,– €\nrot 256 GB\nLieferung + 5,95 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "145fcb4b82.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-17-5g/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-17-c-5g/",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Xiaomi Redmi 17C 5G",
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 29.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät einmalig 1,– €\nTarif monatlich 29,99 €\n29,99 € 39,99 € Anschlussgebühr\nXiaomi Redmi 17C 5G 1,– €\nBlack 128 GB\nLieferung + 5,95 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "a6bfc8c474.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-17/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-14-5g/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "9c1cd7705a.png",
+     "gewaehlt": [
+      ", nicht verfügbar"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "061fba167e.png",
+     "gewaehlt": [
+      "256 GB , nicht verfügbar"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     ", nicht verfügbar",
+     "256 GB , nicht verfügbar"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-14-pro-4g/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-14-pro-5g/",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Xiaomi Redmi Note 14 Pro 5G",
+      "speicher_gb": 256,
+      "tarif": "Allnet Flat 25GB",
+      "laufzeit_monate": null,
+      "heute_eur": 109.99,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 19.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät einmalig 109,99 €\nTarif monatlich 19,99 €\n19,99 € 39,99 € Anschlussgebühr, ab dem 25. Monat 29,99 €\nXiaomi Redmi Note 14 Pro 5G 109,99 €\nMidnight Black 256 GB\nLieferung + 5,95 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "f0c14abfff.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-14-pro-plus-5g/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-15-5g/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "4e76527e51.png",
+     "gewaehlt": [
+      ", nicht verfügbar"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "db5e833818.png",
+     "gewaehlt": [
+      "128 GB , nicht verfügbar"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     ", nicht verfügbar",
+     "128 GB , nicht verfügbar"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-15-pro-5g/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-15-pro-plus-5g/",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Xiaomi Redmi Note 15 Pro+ 5G",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 29.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät einmalig 1,– €\nTarif monatlich 29,99 €\n29,99 € 39,99 € Anschlussgebühr\nXiaomi Redmi Note 15 Pro+ 5G 1,– €\nBlack 256 GB\nLieferung + 5,95 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "60fe04c30e.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-15-pro/",
+   "soll": 2,
+   "kombinationen": [
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "3659915331.png",
+     "gewaehlt": [
+      "128 GB , nicht verfügbar"
+     ]
+    },
+    {
+     "werte": {},
+     "nicht_belegt": [],
+     "belegt": false,
+     "geklickt": false,
+     "bild": "d19277e848.png",
+     "gewaehlt": [
+      "256 GB , nicht verfügbar"
+     ]
+    }
+   ],
+   "achsen": {
+    "speicher": [
+     "128 GB , nicht verfügbar",
+     "256 GB , nicht verfügbar"
+    ]
+   }
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-15/",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Xiaomi Redmi Note 15",
+      "speicher_gb": 128,
+      "tarif": "Allnet Flat 15GB",
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 24.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät einmalig 1,– €\nTarif monatlich 14,99 €\n14,99 € 39,99 € Anschlussgebühr, ab dem 25. Monat 24,99 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "6b840078db.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-17-5g/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-17-pro-5g/",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Xiaomi Redmi Note 17 Pro 5G",
+      "speicher_gb": 256,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 29.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Speicher 256 GB\n256 GB Gewählter Speicher: 256 GB\nGewählter Speicher: 256 GB 256 GB\nGerät einmalig 1,– €\nTarif monatlich 29,99 €\n29,99 € 39,99 € Anschlussgebühr\nXiaomi Redmi Note 17 Pro 5G 1,– €\nBlack 256 GB\nLieferung + 5,95 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "322ab3ea12.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-17-pro-max-5g/",
+   "soll": 1,
+   "kombinationen": [],
+   "achsen": {},
+   "schon_belegt": 1
+  },
+  {
+   "url": "https://tarife.mediamarkt.de/smartphones/xiaomi/redmi-note-17/",
+   "soll": 1,
+   "kombinationen": [
+    {
+     "werte": {
+      "geraet": "Xiaomi Redmi Note 17",
+      "speicher_gb": 128,
+      "tarif": null,
+      "laufzeit_monate": null,
+      "heute_eur": 1.0,
+      "anschluss_eur": 39.99,
+      "rate_eur": null,
+      "raten": null,
+      "schlussrate_eur": null,
+      "tarif_eur": 29.99,
+      "monat_gesamt_eur": null,
+      "kasten": "Gerät einmalig 1,– €\nTarif monatlich 29,99 €\n29,99 € 39,99 € Anschlussgebühr\nXiaomi Redmi Note 17 1,– €\nSky Teal 128 GB\nLieferung + 5,95 €"
+     },
+     "nicht_belegt": [],
+     "belegt": true,
+     "geklickt": true,
+     "bild": "d593fff418.png",
+     "gewaehlt": []
+    }
+   ],
+   "achsen": {}
+  }
+ ],
+ "ki": {
+  "kette": [
+   "nvidia4:moonshotai/kimi-k3.1-pro",
+   "nvidia3:moonshotai/kimi-k3.1-pro",
+   "nvidia2:moonshotai/kimi-k3.1-pro",
+   "nvidia:moonshotai/kimi-k3.1-pro",
+   "google:gemini-3.5-flash-lite",
+   "google:gemma-4-31b-it"
+  ],
+  "antworten": {
+   "nvidia4:moonshotai/kimi-k3.1-pro": 91
+  },
+  "besetzt": {},
+  "unbrauchbar": {},
+  "ohne_json": 0,
+  "sekunden": 2949.4
+ }
+}

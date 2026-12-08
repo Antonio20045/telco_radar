@@ -1,0 +1,94 @@
+=== Telekom: https://www.telekom.de/shop/geraete/smartphones (Kette ['nvidia3:moonshotai/kimi-k3.1-pro', 'nvidia4:moonshotai/kimi-k3.1-pro', 'nvidia2:moonshotai/kimi-k3.1-pro', 'nvidia:moonshotai/kimi-k3.1-pro', 'google:gemini-3.5-flash-lite', 'google:gemma-4-31b-it'])
+Gerät: https://www.telekom.de/shop/geraet/motorola/motorola-moto-g37/pantone-impenetrable-128-gb
+    Frage A (Seite, 42 Elemente): {'speicher': 1, 'tarif': 0, 'zahlweise': 3}, erst_klicken 34, einmalkauf 19; roh {"speicher": [18], "tarif": [], "zahlweise": [19, 20, 21], "einmalkauf": 19, "erst_klicken": 34}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Frage A (Fenster [role=dialog], [aria-modal=true], 46 Elemente): {'speicher': 0, 'tarif': 5, 'zahlweise': 0}, erst_klicken None, einmalkauf None; roh {"speicher": [], "tarif": [3, 13, 23, 31, 37], "zahlweise": [], "einmalkauf": null, "erst_klicken": null}
+  Wahl: zahlweise 3, tarif 4
+LLM call failed (attempt 1, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (208s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (191s budget left)
+LLM call failed (attempt 4, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (173s budget left)
+    Fenster: 46 Elemente, KI wählt 23: TOP-DEAL Unlimited
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+LLM call failed (attempt 1, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 1s (240s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (206s budget left)
+LLM call failed (attempt 4, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 5s (188s budget left)
+LLM call failed (attempt 5, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 5s (183s budget left)
+LLM call failed (attempt 6, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (178s budget left)
+LLM call failed (attempt 7, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 8s (154s budget left)
+LLM call failed (attempt 8, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 10s (131s budget left)
+  0: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 309.0, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Speichergröße 128 GB\ninkl. MwSt. 309 €\nEINMALIGE ZAHLUNG 309 €'}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (191s budget left)
+    Fenster: 46 Elemente, KI wählt 23: TOP-DEAL Unlimited
+LLM call failed (attempt 1, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 14.5s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 2s (209s budget left)
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+    Fenster: 4 Elemente, KI wählt 1: Gerät ohne Tarif kaufen
+  1: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 309.0, 'anschluss_eur': None, 'rate_eur': None, 'raten': None, 'schlussrate_eur': None, 'tarif_eur': None, 'monat_gesamt_eur': None, 'kasten': 'Speichergröße 128 GB\ninkl. MwSt. 309 €\nEINMALIGE ZAHLUNG 309 €'}
+    Fenster: 46 Elemente, KI wählt 23: TOP-DEAL Unlimited
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+LLM call failed (attempt 1, busy after 1.0s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 1s (239s budget left)
+LLM call failed (attempt 2, busy after 14.6s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 2s (223s budget left)
+LLM call failed (attempt 3, busy after 0.1s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 3s (221s budget left)
+LLM call failed (attempt 4, busy after 5.8s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 5s (212s budget left)
+LLM call failed (attempt 5, busy after 6.3s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 5s (201s budget left)
+LLM call failed (attempt 6, busy after 15.1s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (181s budget left)
+LLM call failed (attempt 7, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (158s budget left)
+LLM call failed (attempt 8, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 10s (150s budget left)
+LLM call failed (attempt 9, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 15s (125s budget left)
+  4: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': 54.95, 'kasten': 'Speichergröße 128 GB\nFlexibel bezahlen mit 0 % Zinsen: Anzahlung und bis zu 36 monatliche Raten 309 €\nEinmalpreis 5 € mtl. x 36\n5 € mtl. x 36 +1 € Anzahlung\n+1 € Anzahlung 7,50 € mtl. x 24\n7,50 € mtl. x 24 +1 € Anzahlung\ninkl. MwSt. 240 € Cashback in der MeinMagenta App einlösen\n240 € Cashback in der MeinMagenta App einlösen -100 € RABATT ABGEZOGEN\n-100 € RABATT ABGEZOGEN 181 €\nDetails 6 €\nDetails 8 €\nProduktinformationsblatt 49,95 €\n49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 54,95 €\nANGEWENDET -100 €\nIn der MeinMagenta App einlösen 240 €'}
+    Fenster: 46 Elemente, KI wählt 23: TOP-DEAL Unlimited
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+  5: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 5, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': 54.95, 'kasten': 'Speichergröße 128 GB\nFlexibel bezahlen mit 0 % Zinsen: Anzahlung und bis zu 36 monatliche Raten 309 €\nEinmalpreis 5 € mtl. x 36\n5 € mtl. x 36 +1 € Anzahlung\n+1 € Anzahlung 7,50 € mtl. x 24\n7,50 € mtl. x 24 +1 € Anzahlung\ninkl. MwSt. 240 € Cashback in der MeinMagenta App einlösen\n240 € Cashback in der MeinMagenta App einlösen -100 € RABATT ABGEZOGEN\n-100 € RABATT ABGEZOGEN 181 €\nDetails 6 €\nDetails 8 €\nProduktinformationsblatt 49,95 €\n49,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 54,95 €\nANGEWENDET -100 €\nIn der MeinMagenta App einlösen 240 €'}
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+    Fenster: 46 Elemente, KI wählt 31: 90 GB Datenvolumen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 1.8s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 2s (222s budget left)
+LLM call failed (attempt 3, busy after 5.8s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 3s (214s budget left)
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+  6: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1.0, 'anschluss_eur': 39.95, 'rate_eur': 8.0, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 39.95, 'monat_gesamt_eur': 47.95, 'kasten': 'Einmalpreis 8 € mtl. x 36\n8 € mtl. x 36 +1 € Anzahlung\n+1 € Anzahlung 12 € mtl. x 24\n12 € mtl. x 24 +1 € Anzahlung\ninkl. MwSt. 240 € Cashback in der MeinMagenta App einlösen\n240 € Cashback in der MeinMagenta App einlösen 289 €\nDetails 6 €\nDetails 8 €\nAUSGEWÄHLTER TARIF 90 GB\nProduktinformationsblatt 39,95 €\n39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 47,95 €\nIn der MeinMagenta App einlösen 240 €'}
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 2s (224s budget left)
+LLM call failed (attempt 3, busy after 15.4s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (206s budget left)
+LLM call failed (attempt 4, busy after 0.4s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 5s (203s budget left)
+  7: geklickt=True belegt=False {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 8, 'raten': 36, 'schlussrate_eur': None, 'tarif_eur': 29.95, 'monat_gesamt_eur': 37.95, 'kasten': '8 € mtl. x 36 +1 € Anzahlung 29,95 € 29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 37,95 €'}
+    Fenster: 46 Elemente, KI wählt 23: TOP-DEAL Unlimited
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 3s (191s budget left)
+LLM call failed (attempt 4, busy after 0.3s): retryable status 503: {"message":"Service temporarily overloaded","type":"Overloaded","code":503} - retrying in 5s (188s budget left)
+LLM call failed (attempt 5, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 5s (168s budget left)
+LLM call failed (attempt 6, busy after 0.2s): retryable status 429: {"status":429,"title":"Too Many Requests"} - retrying in 8s (163s budget left)
+LLM call failed (attempt 7, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 8s (140s budget left)
+  8: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': 24, 'heute_eur': 1.0, 'anschluss_eur': 39.95, 'rate_eur': 7.5, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': 57.45, 'kasten': 'Speichergröße 128 GB\nFlexibel bezahlen mit 0 % Zinsen: Anzahlung und bis zu 36 monatliche Raten 309\xa0€\nEinmalpreis 5\xa0€ mtl. x 36\n5\xa0€ mtl. x 36 +1\xa0€ Anzahlung\n+1\xa0€ Anzahlung 7,50\xa0€ mtl. x 24\n7,50\xa0€ mtl. x 24 +1\xa0€ Anzahlung\ninkl. MwSt. 240 € Cashback in der MeinMagenta App einlösen\n240 € Cashback in der MeinMagenta App einlösen -100\xa0€ RABATT ABGEZOGEN\n-100\xa0€ RABATT ABGEZOGEN 181\xa0€\nDetails 6\xa0€\nDetails 8\xa0€\nProduktinformationsblatt 49,95\xa0€\n49,95\xa0€ zzgl. 39,95\xa0€ ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95\xa0€\n40,95\xa0€ inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 57,45\xa0€\nANGEWENDET -100\xa0€\nIn der MeinMagenta App einlösen 240 €'}
+    Fenster: 46 Elemente, KI wählt 23: TOP-DEAL Unlimited
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+  9: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': 24, 'heute_eur': 1.0, 'anschluss_eur': 39.95, 'rate_eur': 7.5, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 49.95, 'monat_gesamt_eur': 57.45, 'kasten': 'Speichergröße 128 GB\nFlexibel bezahlen mit 0 % Zinsen: Anzahlung und bis zu 36 monatliche Raten 309\xa0€\nEinmalpreis 5\xa0€ mtl. x 36\n5\xa0€ mtl. x 36 +1\xa0€ Anzahlung\n+1\xa0€ Anzahlung 7,50\xa0€ mtl. x 24\n7,50\xa0€ mtl. x 24 +1\xa0€ Anzahlung\ninkl. MwSt. 240 € Cashback in der MeinMagenta App einlösen\n240 € Cashback in der MeinMagenta App einlösen -100\xa0€ RABATT ABGEZOGEN\n-100\xa0€ RABATT ABGEZOGEN 181\xa0€\nDetails 6\xa0€\nDetails 8\xa0€\nProduktinformationsblatt 49,95\xa0€\n49,95\xa0€ zzgl. 39,95\xa0€ ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95\xa0€\n40,95\xa0€ inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 57,45\xa0€\nANGEWENDET -100\xa0€\nIn der MeinMagenta App einlösen 240 €'}
+    Fenster: 46 Elemente, KI wählt 31: 90 GB Datenvolumen
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+  10: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': 24, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 12, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 39.95, 'monat_gesamt_eur': 51.95, 'kasten': '12 € mtl. x 24 +1 € Anzahlung\nAUSGEWÄHLTER TARIF 90 GB\n39,95 € zzgl. 39,95 € ⌀ pro Karte einmalig\nEINMALIGE ZAHLUNG 40,95 €\n40,95 € inkl. Bereitstellung 39,95 €\nGESAMTPREIS MONATLICH 51,95 €'}
+    Fenster: 46 Elemente, KI wählt 45: Tarif auswählen
+LLM call failed (attempt 1, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 1s (225s budget left)
+LLM call failed (attempt 2, busy after 15.3s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15001, limit=15000)","type":"Over - retrying in 2s (209s budget left)
+LLM call failed (attempt 3, busy after 15.2s): retryable status 503: {"message":"router policy class \"default\" queue max_wait_ms limit reached (current=15000, limit=15000)","type":"Over - retrying in 3s (191s budget left)
+  11: geklickt=True belegt=True {'geraet': None, 'speicher_gb': 128, 'tarif': None, 'laufzeit_monate': None, 'heute_eur': 1, 'anschluss_eur': 39.95, 'rate_eur': 12, 'raten': 24, 'schlussrate_eur': None, 'tarif_eur': 29.95, 'monat_gesamt_eur': 41.95, 'kasten': '12 € mtl. x 24 +1 € Anzahlung 29,95 € zzgl. 39,95 € ⌀ pro Karte einmalig EINMALIGE ZAHLUNG 40,95 € 40,95 € inkl. Bereitstellung 39,95 € GESAMTPREIS MONATLICH 41,95 €'}
+
+# Gerätepreise, eine Methode
+
+Modell nvidia3:moonshotai/kimi-k3.1-pro; 17 KI-Aufrufe, Eingabe ca. 9681 Token, größter 755, längster 185 s; Dauer 25.6 min
+
+| Gerät | Achsen | Soll | geklickt | belegt | KI-Ausfall |
+|---|---|---|---|---|---|
+| https://www.telekom.de/shop/geraet/motorola/motorola-moto-g37/pantone-impenetrable-128-gb | {'zahlweise': ['309 € Einmalpreis', '5 € mtl. x 36 +1 € Anzahlung', '7,50 € mtl. x 24 +1 € Anzahlung'], 'tarif': ['Unlimited', 'TOP-DEAL Unlimited', '90 GB Datenvolumen', '60 GB Datenvolumen']} | 10 | 10/10 | 9 | – |
+
+Quote: 9 von 10 Kombinationen mit belegtem Preis
+KI-Ausfall (nicht gezählt, nicht geklickt): 0 Geräte
+
