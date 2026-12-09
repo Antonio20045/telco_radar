@@ -177,11 +177,12 @@ def test_die_leitzahl_zeitraum_spalte_ist_die_von_tco_24(tco_csv):
     H = größerer Wert aus Ratenlaufzeit und Tarifbindung: 12 und 24 Raten
     tragen 24, 36 Raten 36. Die Gegenprobe bleibt: 12 Raten liegen unter
     ihrem Zeitraum. Seit 22.11.2026 zählt der Tarif bei 36 Raten 36 Monate
-    (Antonio): jede aufgeteilte 36er-Zeile nennt 36 Tarifmonate, und ohne
-    belegten Preis nach Monat 24 trägt sie keine Zahl, sondern die Lücke
-    „Tarifpreis nach Monat 24 nicht belegt“ (der Schnappschuss nennt ihn für
-    keinen Anbieter; die Variante mit Zahl steht in
-    `test_laufzeit_grafik_export`)."""
+    (Antonio): jede aufgeteilte 36er-Zeile nennt 36 Tarifmonate. Der flache
+    Preis gilt bis zur letzten Rate (Antonio, 08.12.2026): die 36er-Zeilen
+    tragen ihre Zahl. Nur eine Phase, die mit Monat 24 endet und keinen
+    Folgepreis nennt, ließe eine Zeile die Lücke „Tarifpreis nach Monat 24
+    nicht belegt“ tragen (im Schnappschuss kommt das bei keiner 36er-Zeile
+    vor; die Variante mit Zahl steht in `test_laufzeit_grafik_export`)."""
     from telco_radar.tco_model import TCO_HORIZONT
 
     kopf, zeilen = tco_csv
@@ -228,12 +229,13 @@ def test_die_leitzahl_zeitraum_spalte_ist_die_von_tco_24(tco_csv):
     assert sechsunddreissig, "keine aufgeteilte 36er im Bestand"
     for z in sechsunddreissig:
         assert z[idx["Tarifmonate in der Summe"]] == "36", z
-        assert not _o4_leitzahl(z, idx), "eine 36er-Zahl ohne belegten Tarifpreis"
-        assert z[idx["Lücke"]], z
-    assert any(
-        z[idx["Lücke"]] == "Tarifpreis nach Monat 24 nicht belegt"
-        for z in sechsunddreissig
-    ), "keine 36er-Zeile nennt die Lücke nach Monat 24"
+        if _o4_leitzahl(z, idx):
+            continue
+        assert z[idx["Lücke"]].strip(), z
+    assert any(_o4_leitzahl(z, idx) for z in sechsunddreissig), (
+        "keine aufgeteilte 36er-Zeile mit Zahl im Bestand - der flache Preis "
+        "gilt seit 08.12.2026 bis zur letzten Rate"
+    )
     assert all(
         z[idx["Tarifmonate in der Summe"]] == "24"
         for z in buendel

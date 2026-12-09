@@ -1,6 +1,6 @@
 # Gesamtkosten eines Bündels (Gerät + Tarif)
 
-Stand 22.11.2026. Gerechnet wird nur in `tco_kosten.kosten_ueber()`. Seite, Export
+Stand 08.12.2026. Gerechnet wird nur in `tco_kosten.kosten_ueber()`. Seite, Export
 (`geraete-tco*.csv`), Preishistorie (`gesamt`), Regel 11, SIM-only-Referenz und
 Belegwahl rufen diese Funktion. `tco_24`, `tco_bindung` und `geraeteanteil` sind
 entfallen.
@@ -13,7 +13,12 @@ Anbieter gleich. Nach der Mindestlaufzeit gilt der Preis, den der Anbieter für 
 nennt („ab dem 25. Monat“, eine Phasentabelle, der Listenpreis nach dem Ende eines
 befristeten Rabatts). Ist dieser Preis nicht belegt, ist die Zahl eine benannte Lücke
 („Preis nach Monat 24 nicht belegt“), nie geschätzt und nie der Aktionspreis
-fortgeschrieben. Der Beschluss vom 10.10.2026 nahm den Tarif nach seiner Bindung aus der
+fortgeschrieben. Seit 08.12.2026 (Antonio) gilt der flache Tarifpreis – ein gemessener
+Preis ohne Phasenangabe – bis zur letzten Rate: Tarife laufen höchstens 24 Monate, die
+36 Monate sind die Finanzierung, und in der Praxis zahlt der Kunde weiter, weil der
+Vertrag automatisch weiterläuft, während die Finanzierung noch läuft. Nur eine Phase,
+die mit Monat 24 endet und keinen Folgepreis nennt, lässt die Zahl eine Lücke sein.
+Der Beschluss vom 10.10.2026 nahm den Tarif nach seiner Bindung aus der
 Zahl („Monat 25–36 nur die Rate“); damit stand 1&1 (36 × Bündelbetrag) bis zu rund 300 €
 schlechter da als jeder Anbieter mit getrennten Posten.
 
@@ -39,9 +44,11 @@ Vergleichsmonate; § 56 TKG erlaubt höchstens 24).
   Danach nur ein Preis, den die Quelle nennt: eine Phase „ab dem 25. Monat“, die
   Phasentabelle des Tarifblatts, eine belegte Phase bis zur letzten Rate (o2, congstar,
   Telekom: kein Rabatt, der Preis läuft ohne Ende) oder der Listenpreis nach dem Ende
-  einer befristeten Aktion (Vodafone). Ein gemessener Preis ohne diese Angabe gilt nur
-  bis zum Ende der Bindung; Monat 25–36 sind dann die Lücke `Tarifgrundpreis Monat
-  25–36` (`Kosten.folgepreis_ab`, Seite: „Tarifpreis nach Monat 24 nicht belegt“).
+  einer befristeten Aktion (Vodafone). Ein gemessener Preis ohne Phasenangabe (flacher
+  Preis) gilt bis zur letzten Rate (Antonio, 08.12.2026). Nur eine Phase, die mit Monat
+  24 endet und keinen Folgepreis nennt, lässt Monat 25–36 die Lücke `Tarifgrundpreis
+  Monat 25–36` sein (`Kosten.folgepreis_ab`, Seite: „Tarifpreis nach Monat 24 nicht
+  belegt“).
 - 1&1 nennt einen Betrag für Tarif und Gerät. Die Preisleiste sagt „Tarifrabatt gilt für
   die Dauer der Handy-Ratenzahlung“ und „Monatliche Gesamtkosten … (1. – 36. Monat)“;
   der Listenpreis folgt „anschließend“. Die 36 Beträge sind der Preis über alle 36
@@ -177,6 +184,19 @@ vollständig bezahlt 1.299,54 € (Fix: 36 × 34,99 + 39,90 = 1.299,54 €).
   bekäme Flex die ID der Fix-Zeile.
 - Die Gegenprobe liest nur „Fix“; ein Flex-Bündel ist dort „nicht prüfbar“ mit Grund.
   Das Soll/Ist (`geraete_vollstaendigkeit`) führt Flex weiter außerhalb.
+
+## Was sich am 08.12.2026 geändert hat
+
+- Der flache Tarifpreis zählt auch für Monat 25–36 (Antonio, 08.12.2026): Tarife laufen
+  höchstens 24 Monate, die 36 Monate sind die Finanzierung, und in der Praxis zahlt der
+  Kunde weiter, weil der Vertrag automatisch weiterläuft. Ein gemessener Preis ohne
+  Phasenangabe gilt bis zur letzten Rate; nur eine Phase, die mit Monat 24 endet und
+  keinen Folgepreis nennt, lässt die 36er-Zahl eine Lücke sein.
+- Beleg, dass der Preis flach ist: Telekom `monthlyTariffFee` mit
+  `recurringChargeOccurrence` −1 (ohne Ende) und leeren `discounts`; o2 flacher Preis
+  mit Ratenplan-Hinweis.
+- Davon geschlossen: 462 Zeilen der PoC-Tabelle (239 Telekom + 223 o2), die vorher die
+  Lücke `Tarifgrundpreis Monat 25–36` trugen.
 
 ## Was sich am 22.11.2026 geändert hat
 

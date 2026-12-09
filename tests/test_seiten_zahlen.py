@@ -628,6 +628,54 @@ def _geraete_kartenzahl_site(tmp_path):
     from telco_radar.report import geraete_view, geraete_zeitreihe
 
     root, state = _baue(tmp_path)
+    # Seit 08.12.2026 traegt die ab-Spalte die Einmalzahlung: die
+    # Leitzahl ist deren guenstigste Summe - die Fixture schreibt drei
+    # gueltige Zeilen (Telekom, Versand 0), damit die Spalte Zahlen hat.
+    import csv as _csv
+
+    tabelle = root / "outputs" / "poc-daten" / "tabelle-alle.csv"
+    tabelle.parent.mkdir(parents=True, exist_ok=True)
+    with tabelle.open("w", newline="", encoding="utf-8") as handle:
+        schreiber = _csv.writer(handle)
+        schreiber.writerow(
+            [
+                "zahlweise",
+                "geraet_zuzahlung",
+                "tarif_monatlich",
+                "anschlusspreis",
+                "gesamtkosten_eur",
+                "speicher_gb",
+                "geraet",
+                "zeitraum_monate",
+                "anbieter",
+                "farbe",
+                "tarif_name",
+                "quelle_url",
+                "abgerufen_am",
+            ]
+        )
+        for geraet, speicher, zuzahlung in (
+            ("iPhone 17 Pro", 256, 999.00),
+            ("Galaxy S26", 256, 799.00),
+            ("Pixel 11", 128, 499.00),
+        ):
+            schreiber.writerow(
+                [
+                    "Einmalzahlung mit Tarif",
+                    zuzahlung,
+                    30.00,
+                    39.95,
+                    round(zuzahlung + 30.00 * 24 + 39.95, 2),
+                    speicher,
+                    geraet,
+                    24,
+                    "Telekom",
+                    "schwarz",
+                    "MagentaMobil M",
+                    "https://example.de/geraet",
+                    ZR_HEUTE,
+                ]
+            )
     reports = root / "data" / "reports"
     reports.mkdir(parents=True, exist_ok=True)
     (reports / f"{ZR_HEUTE}.json").write_text(
@@ -654,12 +702,14 @@ def _geraete_kartenzahl_site(tmp_path):
 
 def test_die_katalog_leitzahl_ist_der_guenstigste_zeilenpreis(tmp_path):
     """P4-Fix (Sicht-Pruefung 18.09., Falz 1): die Katalog-Leitzahl ist der
-    guenstigste Einzelgeraetepreis des Regals - gehalten gegen DIESELBEN
+    guenstigste Zeilenpreis des Regals - gehalten gegen DIESELBEN
     Zahlen, die in den Zeilen stehen (data-s-preis, der Rohwert der
-    ab-Preis-Spalte). Nicht gegen den View-Wert derselben Rechnung: das
+    ab-Spalte). Nicht gegen den View-Wert derselben Rechnung: das
     waere zirkulaer; hier steht Zelle gegen Zelle (CLAUDE.md §6: eine Zahl
     auf der Seite ist erst wahr, wenn ein Test sie gegen die Daten haelt).
-    Ohne Barpreis im ganzen Regal gibt es keine Leitzahl (Gatter)."""
+    Seit 08.12.2026 steht in der ab-Spalte die Einmalzahlung mit Tarif,
+    die Leitzahl ist deren guenstigste Summe. Ohne Einmalzahlung im
+    ganzen Regal gibt es keine Leitzahl (Gatter)."""
     import re
 
     site, _aufbereitung = _geraete_kartenzahl_site(tmp_path)
@@ -675,11 +725,11 @@ def test_die_katalog_leitzahl_ist_der_guenstigste_zeilenpreis(tmp_path):
     ]
     leit = soup.select_one("#tafel-katalog .gr-leit--katalog .gr-leit-zahl")
     assert preise, (
-        "Fixture ohne einen einzigen ab-Preis - Gatterfall, "
+        "Fixture ohne eine einzige Einmalzahlung - Gatterfall, "
         "der Test braeuchte die andere Lage"
     )
     assert leit is not None, (
-        "Katalog ohne Leitzahl, obwohl Zeilen mit ab-Preis dastehen"
+        "Katalog ohne Leitzahl, obwohl Zeilen mit Einmalzahlung dastehen"
     )
     zahl = leit.get_text(" ", strip=True)
     match = re.match(r"^([\d.]+,\d\d) €$", zahl)
@@ -728,10 +778,16 @@ def test_die_panel_posten_kommen_aus_der_aufbereitung(tmp_path):
 
 def _geraete_katalog_site(tmp_path):
     """Eine Katalog-Seite, die ALLE Preisdarstellungen des P3-Katalogs
-    aufspannt: Barpreis mit Beleg, Spanne (wesentlich), Bündel-Modellzeile
-    (nur 1&1, ohne jeden Barpreis) und die 1&1-AUFKLAPPERZEILE mit
-    Bündel-Angabe - ohne den Bündelstore wuerde genau diese Zeile "ohne
-    Preis" sagen, deshalb spannt die Fixture den Fall wirklich auf."""
+    aufspannt: Einmalzahlung mit Beleg, Spanne (wesentlich),
+    Bündel-Modellzeile (nur 1&1, ohne jeden Barpreis) und die
+    1&1-AUFKLAPPERZEILE mit Bündel-Angabe - ohne den Bündelstore wuerde
+    genau diese Zeile "ohne Preis" sagen, deshalb spannt die Fixture den
+    Fall wirklich auf. Seit 08.12.2026 steht in der ab-Spalte die
+    Einmalzahlung, die Spanne ist deren Spanne; das Bündel-Modell
+    bekommt bewusst KEINE Einmalzahlung, damit seine Zelle weiter
+    „nur im Bündel" sagt."""
+    import csv as _csv
+
     import yaml
 
     from telco_radar.geraete_config import lade_katalog, lade_quellen
@@ -942,6 +998,52 @@ def _geraete_katalog_site(tmp_path):
         encoding="utf-8",
     )
     (reports / "2026-09-17.md").write_text("# B\n", encoding="utf-8")
+    # Die Einmalzahlung der Fixture: Apple X traegt zwei Tarife mit
+    # wesentlicher Spanne, Pixel 11 einen - Galaxy S26 Ultra bewusst
+    # keinen (Bündel-Modell, siehe Doku oben).
+    tabelle = root / "outputs" / "poc-daten" / "tabelle-alle.csv"
+    tabelle.parent.mkdir(parents=True, exist_ok=True)
+    with tabelle.open("w", newline="", encoding="utf-8") as handle:
+        schreiber = _csv.writer(handle)
+        schreiber.writerow(
+            [
+                "zahlweise",
+                "geraet_zuzahlung",
+                "tarif_monatlich",
+                "anschlusspreis",
+                "gesamtkosten_eur",
+                "speicher_gb",
+                "geraet",
+                "zeitraum_monate",
+                "anbieter",
+                "farbe",
+                "tarif_name",
+                "quelle_url",
+                "abgerufen_am",
+            ]
+        )
+        for geraet, speicher, tarif, monatlich, zuzahlung in (
+            ("Apple X", 256, "MagentaMobil M", 30.00, 649.00),
+            ("Apple X", 256, "MagentaMobil S", 19.95, 649.00),
+            ("Pixel 11", 128, "MagentaMobil M", 30.00, 499.00),
+        ):
+            schreiber.writerow(
+                [
+                    "Einmalzahlung mit Tarif",
+                    zuzahlung,
+                    monatlich,
+                    39.95,
+                    round(zuzahlung + monatlich * 24 + 39.95, 2),
+                    speicher,
+                    geraet,
+                    24,
+                    "Telekom",
+                    "schwarz",
+                    tarif,
+                    "https://example.de/geraet",
+                    "2026-09-17",
+                ]
+            )
     site = root / "site"
     render_site(site, reports)
     g = geraete_view.aufbereiten(
@@ -1049,7 +1151,7 @@ def test_jede_preisspalte_hat_genau_ein_format(tmp_path):
 
     _pruefe(
         [z.select("td.gr-sp--barpreis")[0] for z in zeilen],
-        "der Einzelgerätepreis-Spalte",
+        "der Einmalzahlungs-Spalte",
     )
     _pruefe(
         [
@@ -1226,7 +1328,8 @@ def test_ein_haendler_heisst_in_der_spanne_ein_preis(tmp_path):
     """Sicht-Pruefung Kleineres 4: 62 von 111 Live-Modellen hatten kein
     "–" als Spanne, weil es nur EINEN Preis gibt - die Zelle sagt das
     jetzt selbst statt stumm zu bleiben. Ein Modell mit mehreren Händlern
-    und unwesentlichem Abstand behält "–" (echte Spanne, nur klein)."""
+    und unwesentlichem Abstand behält "–" (echte Spanne, nur klein).
+    Seit 08.12.2026 ist die Spanne die der Einmalzahlung mit Tarif."""
     site, g = _geraete_katalog_site(tmp_path)
     suppe = _katalog_suppe(site)
     je_modell = {
@@ -1239,7 +1342,7 @@ def test_ein_haendler_heisst_in_der_spanne_ein_preis(tmp_path):
     )
     apple = je_modell["Apple X 256 GB"]
     spannen_text = apple.select("td.gr-sp--barpreis")[2].get_text()
-    assert "1.000,00 € – 1.100,00 €" in spannen_text, (
+    assert "1.167,75 € – 1.408,95 €" in spannen_text, (
         f"die Spanne fehlt: {spannen_text!r}"
     )
     assert "ein Preis" not in spannen_text

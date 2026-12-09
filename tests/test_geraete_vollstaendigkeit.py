@@ -372,51 +372,25 @@ def _vs(site: Path) -> BeautifulSoup:
     return BeautifulSoup(html, "html.parser").select_one("#vollstaendigkeit")
 
 
-def _summary(li) -> str:
-    return li.summary.get_text(" ", strip=True)
+def test_die_vollstaendigkeit_steht_nicht_mehr_auf_der_seite(seite_mit_lauf):
+    """Seit 09.12.2026 (Antonios Auftrag: keine Lücken-Notizen auf der Seite)
+    steht die Sektion „Vollständigkeit je Anbieter" nicht mehr auf der Seite.
+    Die Rechnung dahinter läuft weiter und speist das Tor - sie ist in
+    `test_vollstaendig_nur_bei_unabhaengigem_soll_ohne_luecke_und_ohne_ausfall`
+    und `test_die_seitenzeile_folgt_der_datei_gegenprobe` geprüft."""
+    assert _vs(seite_mit_lauf) is None
 
 
-def test_die_seite_zeigt_je_anbieter_die_zahl_aus_der_lauf_datei(seite_mit_lauf):
-    block = _vs(seite_mit_lauf)
-    lauf = _lauf_fuer_seite(SEITE_HEUTE)["vollstaendigkeit"]
-    zeilen = {li["data-anbieter"]: li for li in block.select("li.gr-vs-z")}
-    assert list(zeilen) == [z["name"] for z in lauf["anbieter"]]
-    for z in lauf["anbieter"]:
-        m = z["ebenen"]["modelle"]
-        li = zeilen[z["name"]]
-        assert li["data-ist"] == str(m["ist"])
-        if m["soll"] is None:
-            assert _summary(li).startswith(f"{z['name']}: {m['ist']} Modelle erfasst")
-            assert "data-soll" not in li.attrs
-        else:
-            assert li["data-soll"] == str(m["soll"])
-            assert li["data-erfasst"] == str(m["erfasst"])
-            assert _summary(li).startswith(
-                f"{z['name']}: {m['erfasst']} von {m['soll']} Modellen"
-            )
-    assert _summary(zeilen["Telekom"]) == "Telekom: 1 von 2 Modellen erfasst · 1 Lücke"
-    assert _summary(zeilen["o2"]) == "o2: 1 von 1 Modellen erfasst · vollständig"
-    assert _summary(zeilen["1&1"]) == (
-        "1&1: 1 von 1 Modellen der Anbieterliste erfasst · Liste nicht unabhängig"
-    )
-    assert _summary(zeilen["Vodafone"]) == (
-        "Vodafone: 0 Modelle erfasst · Angebot noch nicht gezählt"
-    )
-    assert "Abruf gescheitert (HTTP 502)" in zeilen["Vodafone"].get_text(
-        " ", strip=True
-    )
-    assert "Stand vom" not in block.get_text()
-
-
-def test_die_seite_nennt_den_ausfallvermerk_und_sagt_dann_nicht_vollstaendig(
+def test_der_ausfallvermerk_steht_nicht_mehr_auf_der_seite(
     seite_mit_lauf,
 ):
-    """Prüfung PR 201 (``test_seite_sagt_vollstaendig_trotz_ausfallvermerk``)."""
-    li = _vs(seite_mit_lauf).select_one('li.gr-vs-z[data-anbieter="congstar"]')
-    assert "vollständig" not in _summary(li)
-    ausfall = li.select_one(".gr-vs-ausfall")
-    assert ausfall is not None and ausfall.get_text(strip=True) == CONGSTAR_AUSFALL
-    assert li.select_one("details").find(class_="gr-vs-ausfall") is None
+    """Seit 09.12.2026 (Antonios Auftrag: keine Lücken-Notizen) steht der
+    Ausfallvermerk nicht mehr auf der Seite. Die Rechnung vermerkt den
+    Ausfall weiter - siehe
+    `test_vollstaendig_nur_bei_unabhaengigem_soll_ohne_luecke_und_ohne_ausfall`."""
+    html = (seite_mit_lauf / "geraete.html").read_text(encoding="utf-8")
+    assert _vs(seite_mit_lauf) is None
+    assert CONGSTAR_AUSFALL not in html
 
 
 def test_vollstaendig_nur_bei_unabhaengigem_soll_ohne_luecke_und_ohne_ausfall():
@@ -443,12 +417,11 @@ def test_die_seitenzeile_folgt_der_datei_gegenprobe():
     assert alt["stand"].startswith("Stand vom ")
 
 
-def test_ohne_lauf_datei_nennt_die_seite_den_ausfall(tmp_path):
+def test_ohne_lauf_datei_steht_keine_vollstaendigkeit_auf_der_seite(tmp_path):
+    """Seit 09.12.2026 (Antonios Auftrag: keine Lücken-Notizen) zeigt die Seite
+    ohne Lauf-Datei keinen Ausfallvermerk mehr - die Sektion ist ganz weg."""
     site = basis._baue(tmp_path)
-    block = _vs(site)
-    assert block is not None
-    assert block.get_text(" ", strip=True) == seite.FEHLT
-    assert not block.select("li.gr-vs-z")
+    assert _vs(site) is None
 
 
 def test_eine_unlesbare_lauf_datei_ist_ein_ausfall(tmp_path):

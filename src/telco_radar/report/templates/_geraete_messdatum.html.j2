@@ -21,5 +21,8 @@
   {% endfor %}
 </ul>
 {% endif %}
-{% include "_geraete_vollstaendigkeit.html.j2" %}
 {% include "_geraete_gegenprobe_stand.html.j2" %}
+{# Die Sektion "Vollständigkeit je Anbieter" (`_geraete_vollstaendigkeit.html.j2`)
+   steht seit 09.12.2026 nicht mehr auf der Seite (Antonios Auftrag: keine
+   Lücken-Notizen). Die Rechnung selbst (`geraete_vollstaendigkeit.py`) bleibt -
+   sie speist das Tor und die Lauf-Datei, nur die Anzeige ist gefallen. #}

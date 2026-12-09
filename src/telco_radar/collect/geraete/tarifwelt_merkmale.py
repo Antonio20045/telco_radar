@@ -8,8 +8,11 @@ tun hat.
 * Preisintervall: wechselt der Monatspreis innerhalb der 24 Monate
   (`pricingIntervals`, Rabatt nur in den ersten Monaten), ist die Summe nicht
   "24 x Monatspreis". Ein Wechsel ab Monat 25 stoert nicht.
-* `cashback` ungleich 0, `seniors: true`, ein Name mit young, aktion, kids,
+* `cashback` ungleich 0, `seniors: true`, ein Name mit aktion, kids,
   senior, doppelkarte oder 2x.
+* Young-Tarife sind seit 08.12.2026 vergleichbar (Kundengruppe "Young") -
+  sie standen hier bis dahin, weil kein Young-Tarif mit Geraet gelesen
+  wurde; der Shop nennt ihn, also wird er gelesen.
 * Ein Bonus an der Rufnummernmitnahme (`bullets`) wird nie eingerechnet; er steht
   als nicht eingerechnete Aktion an der Zeile ("bis -X EUR mit Rufnummernmitnahme").
 """
@@ -21,7 +24,13 @@ import re
 from ...tco_model import AKTION_WECHSELBONUS, Aktion
 
 LAUFZEIT_MONATE = 24
-NAMENSMERKMALE = ("young", "aktion", "kids", "senior", "doppelkarte", "2x")
+# "young" steht hier NICHT mehr (08.12.2026): Ein Young-Tarif mit Geraet
+# ist eine legitime Kombination - der Shop nennt nur
+# "Magenta Mobil XL Young 5G", 84,95 EUR flach, ohne Preiswechsel in den
+# 24 Monaten. Die Zeile traegt die Kundengruppe "Young"
+# (`tarifwelt_lauf._lies_zeile`); was Young ist, entscheidet nie ueber
+# Sieger oder Abstand - das liegt beim Bericht, nicht beim Sammeln.
+NAMENSMERKMALE = ("aktion", "kids", "senior", "doppelkarte", "2x")
 _BETRAG = re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:€|euro)", re.IGNORECASE)
 
 

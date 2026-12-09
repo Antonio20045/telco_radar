@@ -70,6 +70,28 @@ eine separate Geraeterate gibt es nicht. Deshalb probiert
 Rechnungen aufgeht. Das haengt nicht am Namen `financingType`, der koennte
 sich aendern; es haengt an der Zahl.
 
+DIE ZWEITE PROBE: DER GERAETE-GESAMTBETRAG (08.12.2026)
+-------------------------------------------------------
+Wo die Komposition ihn nennt (`priceByComponent.hardware.priceByType.total.
+onetime.withoutDiscounts.gross`), muss zusaetzlich `Anzahlung + Laufzeit x
+Rate == total` aufgehen (Fixture: 775,00 EUR). Geht sie nicht auf, gibt es
+keinen Satz - die Zeile wird nicht als fertig gemeldet, sondern der Satz
+wird mit Grund verworfen (`proben`). Nennt die Komposition keinen
+Gesamtbetrag (Watch SE 3), ist nur die Monats-Probe prüfbar.
+
+EIN RABATT, DER DEN TARIFPREIS UEBERSTEIGT (Watch SE 3, 08.12.2026)
+------------------------------------------------------------------
+Smart Tech M: Tarif 5,99 EUR, Rabatt -14,99 EUR/Monat (3 Monate) - die
+rabattierte Tarifphase steht in den Daten als -9,00 EUR. Ein negativer
+Preis ist kein Preis: die Phase zählt 0,00 EUR, der Rest (9,00 EUR/Monat)
+mindert die Geräterate (`vodafone_aktion.aktionsphasen` liefert die
+Entlastung getrennt, der Rabatt steht als eigene Aktion daneben,
+`eingerechnet=True`). Die Rate wird nur in den Monaten gezählt, in denen
+sie wirklich gezahlt wird (21 von 24 Raten); die Finanzierung läuft weiter
+24 Monate, die Tarifphasen nennen Monat 1-24. Eine teilweise Entlastung
+(Rate weder voll noch frei) ist mit einer flachen Rate nicht darstellbar
+und wird verworfen, statt geraten.
+
 DIE DETAILANTWORT IST NUR EINE VORSCHAU (Befund 29.09.2026)
 ------------------------------------------------------------
 Die Annahme von P0-B2a ("alle Laufzeiten sind schon erfasst") war falsch.
@@ -132,9 +154,10 @@ alle Tarife mit `tariffName` und allen Laufzeiten. Die Hashes der Vorschau
 stehen dort nur teilweise (Pixel 11, 29.09.2026: 9 von 24) und wechseln
 zwischen Tagen; seitdem ist die Tarifantwort DIE Quelle der Buendel. Welche
 dieser Tarife die Produktseite wirklich anbietet, sagt erst die Seite selbst
-(`vodafone_sicht`, einmal je Lauf). `loese_tarifnamen()` holt je GERAET EINE
-Tarifantwort, ueber den Haken `Adapter.loese_tarifnamen` der Pipeline (nicht in
-`lies_buendel()`: ein Adapter bleibt Text-zu-Daten).
+(`vodafone_sicht`, einmal je Lauf). `loese_tarifnamen()` holt die
+Tarifantwort als EINEN Sammel-Abruf fuer alle `hardwareId` des Laufs
+(`_IDS_JE_ABRUF`), ueber den Haken `Adapter.loese_tarifnamen` der Pipeline
+(nicht in `lies_buendel()`: ein Adapter bleibt Text-zu-Daten).
 """
 
 from __future__ import annotations
@@ -146,7 +169,7 @@ from typing import Callable, Optional
 from urllib.parse import urlsplit
 
 from .basis import GeraeteAbrufFehler, _preis
-from .vodafone_aktion import RABATTPOSTEN, tarif_mit_aktion
+from .vodafone_aktion import RABATTPOSTEN, entlastungs_aktion, tarif_mit_aktion
 from . import vodafone_sicht as sicht
 from . import vodafone_young as young
 
@@ -379,6 +402,39 @@ def _laufzeit(komposition: dict, geraet_monatsrate: Optional[float]) -> Optional
     return _letztes_phasenende(komposition)
 
 
+def _verworfen(proben: Optional[dict], grund: str, modell: str = "", hash_: str = "") -> None:
+    """Einen verworfenen Satz mit Grund merken (Tor Regel 4: kein Sprung ohne
+    Grund) - nur, wenn der Aufrufer Proben mitführt. Die Vorschau (Detailantwort)
+    führt keine: sie wird von der Tarifantwort ersetzt, ihr Verwerfen ist kein
+    Verlust. Gezählt wird nur der Tarifweg."""
+    if proben is None:
+        return
+    proben.setdefault("verworfen", []).append(
+        {"grund": grund, "modell": modell, "hash": hash_}
+    )
+
+
+def _gezahlte_raten(rate: float, laufzeit: int, entlastung: list[dict]) -> Optional[int]:
+    """Die Monate, in denen die Geräterate wirklich gezahlt wird.
+
+    Die Entlastung mindert die Rate in ihren Monaten (Watch SE 3: 9,00 € in
+    Monat 1-3 bei einer Rate von 9,00 € - diese Monate sind frei). Gezählt
+    wird nur, was eine FLACHE Rate ausdrücken kann: volle Entlastung (Rate
+    0,00 € in diesen Monaten, die übrigen Monate voll). Eine teilweise
+    Entlastung (Rate weder voll noch frei) ist mit einer flachen Rate nicht
+    darstellbar - dann None (Lücke, kein geratener Preis). Ebenso, wenn die
+    Entlastung die Rate übersteigt oder gar keine Rate gezahlt wird.
+    """
+    frei: set[int] = set()
+    for eintrag in entlastung:
+        relief = float(eintrag.get("betrag") or 0)
+        if relief <= 0 or relief > rate or not _gleich(relief, rate):
+            return None
+        frei.update(range(int(eintrag["von_monat"]), int(eintrag["bis_monat"]) + 1))
+    gezahlt = laufzeit - len([m for m in frei if 1 <= m <= laufzeit])
+    return gezahlt if gezahlt > 0 else None
+
+
 def _buendelsatz_aus_komposition(
     modell: str,
     hubpage: str,
@@ -386,6 +442,7 @@ def _buendelsatz_aus_komposition(
     farbe: str,
     speicher: Optional[int],
     komposition: dict,
+    proben: Optional[dict] = None,
 ) -> Optional[dict]:
     """Eine Komposition wird ein Buendel-Rohsatz - oder nichts, siehe
     Modulkopf (die Rechenprobe entscheidet, nicht `financingType`)."""
@@ -396,6 +453,7 @@ def _buendelsatz_aus_komposition(
             "(financingType %r) - verworfen",
             komposition.get("financingType"),
         )
+        _verworfen(proben, "Komposition ohne offerCoreHash", modell, hash_)
         return None
 
     periode = _periode0(komposition)
@@ -406,6 +464,7 @@ def _buendelsatz_aus_komposition(
             "totalMonthlyRatePrice - verworfen",
             hash_,
         )
+        _verworfen(proben, "keine Gesamtrate (totalMonthlyRatePrice)", modell, hash_)
         return None
 
     tarif = (
@@ -422,6 +481,7 @@ def _buendelsatz_aus_komposition(
         log.info(
             "Vodafone-Buendel: Komposition %s ohne Tarif-Monatsrate - verworfen", hash_
         )
+        _verworfen(proben, "keine Tarif-Monatsrate", modell, hash_)
         return None
 
     if h_monat is not None and _gleich(t_monat + h_monat, gesamt):
@@ -437,6 +497,12 @@ def _buendelsatz_aus_komposition(
             h_monat,
             gesamt,
         )
+        _verworfen(
+            proben,
+            "Monats-Probe totalMonthlyRatePrice geht nicht auf",
+            modell,
+            hash_,
+        )
         return None
 
     laufzeit = _laufzeit(komposition, geraet_monatsrate)
@@ -451,11 +517,98 @@ def _buendelsatz_aus_komposition(
             _pfad(komposition, *_GERAETERATE, "withoutDiscounts", "recurrenceEnd"),
             [p.get("recurrenceEnd") for p in _perioden(komposition)],
         )
+        _verworfen(proben, "keine bestimmbare Ratenlaufzeit", modell, hash_)
         return None
 
-    tarif, liste, phasen = tarif_mit_aktion(
+    # Geräte-Gesamtbetrag des Shops als harte Probe (Tor Regel 3): Anzahlung
+    # + Laufzeit x Rate muss den Geräte-Gesamtbetrag treffen, wo der Shop ihn
+    # nennt (`priceByComponent.hardware.priceByType.total`). Wo er ihn nicht
+    # nennt (Watch SE 3), ist nur die Monats-Probe prüfbar. Geht die Probe
+    # nicht auf, gibt es keinen Satz - eine benannte Lücke, keine Zeile.
+    total = _preis(
+        _pfad(
+            komposition,
+            "priceByComponent",
+            "hardware",
+            "priceByType",
+            "total",
+            "onetime",
+            "withoutDiscounts",
+            "gross",
+        )
+    )
+    if proben is not None:
+        if total is None:
+            proben["total_fehlt"] = proben.get("total_fehlt", 0) + 1
+        elif (
+            geraet_monatsrate is not None
+            and h_einmalig is not None
+            and _gleich(h_einmalig + laufzeit * geraet_monatsrate, total)
+        ):
+            proben["total_ok"] = proben.get("total_ok", 0) + 1
+    if (
+        total is not None
+        and geraet_monatsrate is not None
+        and h_einmalig is not None
+        and not _gleich(h_einmalig + laufzeit * geraet_monatsrate, total)
+    ):
+        log.info(
+            "Vodafone-Buendel: Komposition %s - Geräte-Gesamtbetrag des Shops "
+            "%s €, Anzahlung + Laufzeit x Rate = %s € - verworfen",
+            hash_,
+            total,
+            round(h_einmalig + laufzeit * geraet_monatsrate, 2),
+        )
+        _verworfen(
+            proben,
+            "Geräte-Gesamtbetrag des Shops geht nicht auf",
+            modell,
+            hash_,
+        )
+        return None
+
+    tarif, liste, phasen, entlastung = tarif_mit_aktion(
         komposition, t_monat, geraet_monatsrate, laufzeit
     )
+    aktionen: list[dict] = []
+    if entlastung:
+        # Der Rabatt deckt auch die Geräterate: die Laufzeit des Satzes ist
+        # die Zahl der wirklich gezahlten Raten (Watch SE 3: 21 von 24, die
+        # Monate 1-3 sind frei). Die Finanzierung läuft weiter 24 Monate,
+        # die Tarifphasen nennen Monat 1-24 - nur die Rate wird 21-mal
+        # gezahlt. Eine teilweise Entlastung ist mit einer flachen Rate
+        # nicht darstellbar (siehe `_gezahlte_raten`).
+        if geraet_monatsrate is None:
+            log.info(
+                "Vodafone-Buendel: Komposition %s - Entlastung ohne "
+                "Geräterate nicht darstellbar - verworfen",
+                hash_,
+            )
+            _verworfen(
+                proben, "Entlastung ohne Geräterate", modell, hash_
+            )
+            return None
+        gezahlt = _gezahlte_raten(geraet_monatsrate, laufzeit, entlastung)
+        if gezahlt is None:
+            log.info(
+                "Vodafone-Buendel: Komposition %s - Entlastung der "
+                "Geräterate nicht darstellbar (Rate %s €, Entlastung %s) "
+                "- verworfen",
+                hash_,
+                geraet_monatsrate,
+                [(e["von_monat"], e["bis_monat"], e["betrag"]) for e in entlastung],
+            )
+            _verworfen(
+                proben,
+                "Entlastung der Geräterate nicht darstellbar",
+                modell,
+                hash_,
+            )
+            return None
+        aktionen = entlastungs_aktion(
+            komposition, entlastung, hubpage, laufzeit, gezahlt
+        )
+        laufzeit = gezahlt
     return {
         "titel": modell,
         "strukturierter_name": modell,
@@ -473,6 +626,7 @@ def _buendelsatz_aus_komposition(
         "laufzeit_monate": laufzeit,
         "url": hubpage,
         "quelle": "vodafone_buendel",
+        "aktionen": aktionen,
     }
 
 
@@ -569,7 +723,16 @@ def _hash_namen_aus_tarifantwort(text: str) -> dict:
 
 _TARIF_RATE_LIMIT = 2.0
 
-_IDS_JE_ABRUF = 16
+_IDS_JE_ABRUF = 500
+"""HARDWARE-IDs je Tarif-Abruf (Sammel-Abfrage, Beleg 08.12.2026: EIN Abruf
+mit allen 164 IDs des Laufs, HTTP 200, alle 164 beantwortet, 2.924
+(Tarif, Komposition)-Paare; URL 1.107 Zeichen). 500 haelt die URL auch bei
+wachsendem Sortiment kurz (ca. 3.500 Zeichen). Vorher 16: je Modell ein
+eigener Abruf - unnoetig, die Schnittstelle nimmt alle IDs auf einmal, und
+die Sichtbarkeits-Filter (`vodafone_sicht`) gelten je Tarifname, nicht je
+Modell. Scheitert der Sammel-Abruf, bleibt je Variante die Vorschau stehen
+(`_hole_angebote` liefert `{}`); eine Variante, die in der Antwort fehlt,
+behaelt ebenfalls ihre Vorschau - „nicht gelesen ist nicht leer"."""
 
 
 def _tarifadresse(hardware_ids: list, kanal: str = young.CONSUMER) -> str:
@@ -610,11 +773,13 @@ def _hole_angebote(
 
 
 def _alle_angebote(
-    vorlage: dict, hwid: str, angebote: list, zusatz: dict | None = None
+    vorlage: dict, hwid: str, angebote: list, zusatz: dict | None = None,
+    proben: Optional[dict] = None,
 ) -> list:
     """Aus den Angeboten einer Variante die Rohsaetze, je (Tarif, Laufzeit)
     einer. Die Felder des Sammlers (`sku_id`, `anbieter`, `zustand`,
-    `quelle_url`) kommen aus der Vorschau DERSELBEN Variante; `zusatz` kommt dazu."""
+    `quelle_url`) kommen aus der Vorschau DERSELBEN Variante; `zusatz` kommt dazu.
+    `proben` merkt verworfene Sätze mit Grund (Tor Regel 4)."""
     out: list = []
     gesehen: set = set()
     for name, komposition in angebote:
@@ -625,6 +790,7 @@ def _alle_angebote(
             str(vorlage.get("farbe") or ""),
             vorlage.get("speicher_gb"),
             komposition,
+            proben,
         )
         if satz is None:
             continue
@@ -644,7 +810,9 @@ def _alle_angebote(
     return out
 
 
-def loese_tarifnamen(hole: Callable, kopfzeilen: dict, rohbuendel: list) -> int:
+def loese_tarifnamen(
+    hole: Callable, kopfzeilen: dict, rohbuendel: list, proben: Optional[dict] = None
+) -> int:
     """Ersetzt die Vorschau-Buendel je Variante durch ALLE Tarifangebote.
 
     WARUM DIE DETAILANTWORT NICHT REICHT (Befund 29.09.2026)
@@ -671,8 +839,10 @@ def loese_tarifnamen(hole: Callable, kopfzeilen: dict, rohbuendel: list) -> int:
     `tariffName` und je Ratenlaufzeit eine eigene Komposition derselben
     Form. Fuer jede Variante, die dort steht, werden ihre Vorschau-Saetze
     durch diese vollstaendige Menge ersetzt; der Name kommt aus
-    `tariffName`, nicht ueber den Hash. Ein Abruf je GERAET (alle
-    `hardwareId` eines Modells, `_IDS_JE_ABRUF`), nicht je Variante.
+    `tariffName`, nicht ueber den Hash. EIN Sammel-Abruf fuer alle
+    `hardwareId` des Laufs (`_IDS_JE_ABRUF`), nicht je Variante und nicht
+    je Geraet (Beleg 08.12.2026: ein Abruf mit allen 164 IDs, HTTP 200,
+    alle beantwortet).
 
     Eine Variante, die in der Antwort fehlt oder deren Abruf scheitert,
     behaelt ihre Vorschau-Saetze (nicht gelesen ist nicht leer); fuer sie
@@ -714,10 +884,10 @@ def loese_tarifnamen(hole: Callable, kopfzeilen: dict, rohbuendel: list) -> int:
     gesetzt = 0
     ersetzt: dict[str, list] = {}
     for hwid in list(vollstaendig):
-        saetze = _alle_angebote(vorschau[hwid][0], hwid, vollstaendig[hwid])
+        saetze = _alle_angebote(vorschau[hwid][0], hwid, vollstaendig[hwid], proben=proben)
         if saetze:
             ersetzt[hwid] = saetze + young.junge_saetze(
-                _alle_angebote, vorschau[hwid][0], hwid, antworten
+                _alle_angebote, vorschau[hwid][0], hwid, antworten, proben
             )
         else:
             log.warning(
