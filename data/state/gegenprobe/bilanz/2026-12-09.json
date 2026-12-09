@@ -7,8 +7,8 @@
    "anteil_im_fenster": 1.0,
    "ausfall": [],
    "bestaetigt": 352,
-   "besuche": 372,
-   "buendel_besucht": 372,
+   "besuche": 382,
+   "buendel_besucht": 382,
    "buendel_je_besuch": 1.0,
    "erfassungsluecke": 0,
    "gruende": {
@@ -21,11 +21,11 @@
    "name": "congstar",
    "nicht_pruefbar": 440,
    "pruefbar": 360,
-   "sekunden": 7803.5,
-   "sekunden_je_besuch": 21.0,
+   "sekunden": 7932.2,
+   "sekunden_je_besuch": 20.8,
    "teilweise": 0,
    "ueberfaellig": 440,
-   "zurueckgestellt": 428
+   "zurueckgestellt": 846
   },
   "o2": {
    "abweichend": 1392,
@@ -136,8 +136,8 @@
    "anteil_im_fenster": 0.0,
    "ausfall": [],
    "bestaetigt": 0,
-   "besuche": 17,
-   "buendel_besucht": 17,
+   "besuche": 27,
+   "buendel_besucht": 27,
    "buendel_je_besuch": 1.0,
    "erfassungsluecke": 0,
    "gruende": {
@@ -151,11 +151,11 @@
    "name": "Telekom",
    "nicht_pruefbar": 247,
    "pruefbar": 6,
-   "sekunden": 604.7,
-   "sekunden_je_besuch": 35.6,
+   "sekunden": 983.6,
+   "sekunden_je_besuch": 36.4,
    "teilweise": 0,
    "ueberfaellig": 253,
-   "zurueckgestellt": 193
+   "zurueckgestellt": 376
   },
   "vodafone": {
    "abweichend": 0,
@@ -324,6 +324,26 @@
    "lauf_id": "cbe7947ce90d",
    "sekunden": 48.2,
    "zurueckgestellt": 0
+  },
+  {
+   "anbieter": "congstar",
+   "ausfall": null,
+   "besuche": 10,
+   "buendel": 10,
+   "datum": "2026-12-09",
+   "lauf_id": "d6c3e9511a05",
+   "sekunden": 128.7,
+   "zurueckgestellt": 418
+  },
+  {
+   "anbieter": "telekom",
+   "ausfall": null,
+   "besuche": 10,
+   "buendel": 10,
+   "datum": "2026-12-09",
+   "lauf_id": "d32e477606c0",
+   "sekunden": 378.9,
+   "zurueckgestellt": 183
   }
  ],
  "summe": {
@@ -333,8 +353,8 @@
   "anteil_im_fenster": 0.9987,
   "ausfall": [],
   "bestaetigt": 2804,
-  "besuche": 1951,
-  "buendel_besucht": 2892,
+  "besuche": 1971,
+  "buendel_besucht": 2912,
   "buendel_je_besuch": 1.48,
   "erfassungsluecke": 271,
   "gruende": {
@@ -354,10 +374,10 @@
   "mit_bild": 2733,
   "nicht_pruefbar": 2844,
   "pruefbar": 4690,
-  "sekunden": 39091.700000000004,
-  "sekunden_je_besuch": 20.0,
+  "sekunden": 39599.3,
+  "sekunden_je_besuch": 20.1,
   "teilweise": 0,
   "ueberfaellig": 2850,
-  "zurueckgestellt": 621
+  "zurueckgestellt": 1222
  }
 }
