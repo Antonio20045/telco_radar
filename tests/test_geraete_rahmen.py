@@ -129,8 +129,9 @@ def test_die_buendel_stehen_als_zeilen_unter_dem_graphen(tmp_path):
     (eine zusammengeklappte Zeile ist eine Zeile hoch).
 
     Seit 10.10.2026 steht die Bündelliste nicht mehr auf der Seite; geprüft
-    wird das Fragment. Unter dem Graphen steht nur die Zeile der fehlenden
-    Anbieter, ohne Titel und ohne Bündelzeile."""
+    wird das Fragment. Seit 09.12.2026 steht unter dem Graphen auch die Zeile
+    der fehlenden Anbieter nicht mehr (Antonios Auftrag: keine Lücken-Notizen
+    auf der Seite)."""
     s = _baue(tmp_path, graphloses_modell=True)
     tafel = s.select_one("#tafel-tco")
     assert tafel is not None
@@ -142,8 +143,8 @@ def test_die_buendel_stehen_als_zeilen_unter_dem_graphen(tmp_path):
     assert not block.select(".gr-kkarte"), "Karten stehen noch"
     assert not block.select(".gr-bnd"), "Bündelzeilen stehen noch auf der Seite"
     assert block.select_one("#gr-bnd-titel") is None, "der Listentitel steht noch"
-    assert block.select("#gr-bnd-gruppe .gr-anb-fehlliste p.gr-anb-fehlt"), (
-        "die Zeile der fehlenden Anbieter fehlt"
+    assert not block.select("#gr-bnd-gruppe .gr-anb-fehlliste"), (
+        "die Zeile der fehlenden Anbieter steht noch"
     )
     etikett = block.get("aria-label", "")
     assert "Karten" not in block.get_text() + etikett, etikett

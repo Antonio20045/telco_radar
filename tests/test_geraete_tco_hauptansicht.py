@@ -206,12 +206,10 @@ def test_telekom_steht_ueberall_mit_ihrem_datenstand(bestand):
     technische Ursache steht in `config/geraete_quellen.yaml`, nicht im
     Nutzer-Sichtbaren.
 
-    Telekom führt nur 36 Raten, und kein Telekom-Blatt dieses Bestands nennt den
-    Tarif ab Monat 25. Seit der Tarif in jedem der 36 Monate zählt (Antonio
-    22.11.2026; 10.10.2026 zählte er nur 24), ist diese Zahl ohne den Preis eine
-    benannte Lücke: alle 45 Bündelkarten nennen „Preis des Tarifs nach Monat 24
-    nicht belegt“ statt einer Zahl, jede andere Karte den fehlenden Bündelpreis.
-    Die Gegenprobe mit einer Phase „ab Monat 25“ steht im Test darunter."""
+    Telekom führt nur 36 Raten. Seit 08.12.2026 gilt der flache Tarifpreis bis
+    zur letzten Rate (Antonio): alle 45 Bündelkarten tragen ihre Zahl. Nur eine
+    Phase, die mit Monat 24 endet, ließe die Zahl eine Lücke sein. Die
+    Gegenprobe mit einer Phase „ab Monat 25“ steht im Test darunter."""
     mit_zahl = leer = luecke_ab_25 = 0
     for modell in bestand["modelle"]:
         karten = [k for k in modell["karten"] if k["anbieter"] == "Telekom"]
@@ -226,15 +224,15 @@ def test_telekom_steht_ueberall_mit_ihrem_datenstand(bestand):
                 for jargon in ("GitHub Actions", "202-Challenge", "Phase T"):
                     assert jargon not in karte["leer_grund"]
                 luecke_ab_25 += "nach Monat 24 nicht belegt" in karte["leer_grund"]
-    assert mit_zahl == 0, f"{mit_zahl} Telekom-Karten mit Zahl"
-    assert luecke_ab_25 == 45, luecke_ab_25
-    assert leer > 0, "kein Telekom-Modell ohne Bündel im Bestand"
+    assert mit_zahl == 45, f"nur {mit_zahl} Telekom-Karten mit Zahl"
+    assert luecke_ab_25 == 0, luecke_ab_25
 
 
 def test_telekom_mit_preis_ab_monat_25_traegt_die_36er_zahl(bestand):
     """Gegenprobe: dasselbe Telekom-Bündel mit einer Phase „ab Monat 25“ (gleicher
     Preis) hat eine Zahl; Anzahlung + 36 × Tarif + 36 × Rate + Anschluss, von Hand
-    aus den Rohwerten des Bestands, ohne Phase die Lücke."""
+    aus den Rohwerten des Bestands. Ohne Phase dieselbe Zahl (flacher Preis,
+    Antonio, 08.12.2026); nur mit einer Phase bis Monat 24 die Lücke."""
     tco = json.loads((ZUSTAND / "geraete_tco.json").read_text(encoding="utf-8"))
     satz = next(s for s in tco["buendel"] if s["anbieter"] == "Telekom")
     felder = dict(
@@ -269,8 +267,20 @@ def test_telekom_mit_preis_ab_monat_25_traegt_die_36er_zahl(bestand):
     ohne = karten._karte(
         Buendel(**felder), None, None, None, {}, zustand="neu", heute=HEUTE
     )
-    assert ohne["gesamt"] is None and not ohne["belastbar"]
-    assert "nach Monat 24 nicht belegt" in ohne["leer_grund"], ohne["leer_grund"]
+    assert ohne["gesamt"] == erwartet and ohne["belastbar"]
+    mit_ende = karten._karte(
+        Buendel(**felder, tarif_phasen=[Preisphase(1, 24, tarif)]),
+        None,
+        None,
+        None,
+        {},
+        zustand="neu",
+        heute=HEUTE,
+    )
+    assert mit_ende["gesamt"] is None and not mit_ende["belastbar"]
+    assert "nach Monat 24 nicht belegt" in mit_ende["leer_grund"], mit_ende[
+        "leer_grund"
+    ]
 
 
 def test_antwortzeile_nennt_je_metrik_die_guenstigste_zahl_mit_anbieter(bestand):
@@ -422,9 +432,10 @@ def test_die_rechenprobe_steht_auf_der_karte(bestand):
     Datenkonzept Geräte 5.3 (H je Ratenlaufzeit): 24 Raten (Zuzahlung 7,00,
     Rate 54,50) rechnen 24 Tarifmonate, 1.794,76 EUR über 24 Monate. 36 Raten
     (1,00 und 36,50) rechnen 36 Tarifmonate (Antonio 22.11.2026; bis dahin nur 24,
-    1.794,76 EUR). Dieses Blatt nennt den Tarif ab Monat 25 nicht: die Zahl ist die
-    benannte Lücke. Mit einer Phase „ab Monat 25“ zu 19,99 € wäre sie
-    1,00 + 36 × 36,50 + 36 × 19,99 = 1 + 1.314 + 719,64 = 2.034,64 EUR."""
+    1.794,76 EUR). Der flache Preis 19,99 € gilt bis zur letzten Rate (Antonio,
+    08.12.2026): die Zahl ist 1,00 + 36 × 36,50 + 36 × 19,99 = 1 + 1.314 + 719,64
+    = 2.034,64 EUR. Nur eine Phase, die mit Monat 24 endet, ließe sie eine Lücke
+    sein."""
     karten_l_plus = {
         k["raten_laufzeit"]: k
         for k in _modell(bestand, "apple-iphone-17-pro-256")["karten"]
@@ -440,9 +451,22 @@ def test_die_rechenprobe_steht_auf_der_karte(bestand):
     assert vier["schnitt_monat"] == 74.78
     assert (sechs["zuzahlung"], sechs["rate"], sechs["monatlich"]) == (1.0, 36.5, 19.99)
     assert sechs["label"] == "Kosten über 36 Monate"
-    assert sechs["gesamt"] is None and not sechs["belastbar"]
-    assert "Tarifgrundpreis Monat 25–36" in sechs["luecken"]
-    assert "nach Monat 24 nicht belegt" in sechs["leer_grund"]
+    assert sechs["gesamt"] == 2034.64 and sechs["belastbar"]
+    assert "Tarifgrundpreis Monat 25–36" not in sechs["luecken"]
+    mit_ende = Buendel(
+        sku_id=sechs["sku_id"],
+        anbieter="o2",
+        tarif_name=sechs["tarif"],
+        tarif_monatlich=19.99,
+        tarif_bindung_monate=24,
+        geraet_zuzahlung=1.0,
+        geraet_monatsrate=36.5,
+        laufzeit_monate=36,
+        anschlusspreis=0.0,
+        tarif_phasen=[Preisphase(1, 24, 19.99)],
+    )
+    assert kosten_ueber(mit_ende).gesamt is None
+    assert kosten_ueber(mit_ende).luecken == ["Tarifgrundpreis Monat 25–36"]
     mit_phase = Buendel(
         sku_id=sechs["sku_id"],
         anbieter="o2",
@@ -1221,10 +1245,10 @@ def test_die_referenz_des_iphone_17_ist_die_aktuelle_messung(bestand):
     Geist-Messung, noch mit 24 statt 36 Raten.
 
     Datenkonzept Geräte 5.3: 12 und 24 Raten tragen dieselbe Zahl über 24 Monate.
-    Die 36er-Karte rechnet seit 22.11.2026 über 36 Monate (Antonio): dieses Blatt
-    nennt den Tarif ab Monat 25 nicht, ihre Zahl ist die benannte Lücke (bis dahin
-    zählte der Tarif nur 24 Monate, auch 1.847,80 EUR); die Referenz bleibt
-    die frische 24er-Zahl."""
+    Die 36er-Karte rechnet seit 22.11.2026 über 36 Monate (Antonio); der flache
+    Preis 31,95 € gilt bis zur letzten Rate (Antonio, 08.12.2026): ihre Zahl ist
+    1,00 + 36 × 31,95 + 36 × 30,00 = 2.231,20 EUR. Die Referenz bleibt die frische
+    24er-Zahl, weil sie die billigste ist."""
     modell = _modell(bestand, "apple-iphone-17-256")
     ref = modell["referenz"]
     assert ref["tarif"] == "Mobil XS"
@@ -1247,9 +1271,11 @@ def test_die_referenz_des_iphone_17_ist_die_aktuelle_messung(bestand):
         assert (k["zuzahlung"], k["rate"], k["monatlich"]) == (1.0, rate, 31.95)
         if k["raten_laufzeit"] == 36:
             assert k["label"] == "Kosten über 36 Monate"
-            assert k["gesamt"] is None and not k["belastbar"]
-            assert "Tarifgrundpreis Monat 25–36" in k["luecken"]
-            assert "nach Monat 24 nicht belegt" in k["leer_grund"]
+            assert (
+                k["gesamt"] == round(1.0 + 36 * 30.0 + 36 * 31.95, 2) == 2231.2
+            )
+            assert k["belastbar"]
+            assert "Tarifgrundpreis Monat 25–36" not in k["luecken"]
         else:
             assert (
                 k["gesamt"]

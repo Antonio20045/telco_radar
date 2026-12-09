@@ -1038,6 +1038,10 @@ def test_der_katalog_ist_eine_tabelle_auf_modellebene(tmp_path):
     Der Weg dorthin: Matrix (bis 30.08.2026) -> flache Listungs-Tabelle
     (30.08.2026 bis 18.09.2026) -> Modell-Tabelle mit Umschalter (P3). Die
     Vorlagen-ID `gr-katalogtabelle` blieb ueber alle drei Stufen dieselbe.
+
+    Seit 08.12.2026 heisst die zweite Spalte „Einmalzahlung mit Tarif"
+    (Antonios Entscheidung) und nennt die Luecke beim Namen, statt den
+    alten Barpreis zu zeigen.
     """
     site = _baue(tmp_path)
     s = _suppe(site, "geraete.html")
@@ -1047,7 +1051,7 @@ def test_der_katalog_ist_eine_tabelle_auf_modellebene(tmp_path):
     ]
     assert kopf == [
         "Modell",
-        "Einzelgerätepreis",
+        "Einmalzahlung mit Tarif",
         "Händler",
         "Spanne",
         "Kosten über 24 Monate",
@@ -1067,7 +1071,11 @@ def test_der_katalog_ist_eine_tabelle_auf_modellebene(tmp_path):
         text = z.get_text(" ", strip=True)
         if z.select_one(".gr-a-datum"):
             continue
-        assert "nur im Bündel" in text or "kein Preis gemessen" in text, (
+        assert (
+            "€" in text
+            or "kein Bündel gemessen" in text
+            or "–" in text
+        ), (
             f"Zeile ohne Preisdarstellung und ohne benannten Leerzustand: {text!r}"
         )
     aufklapp = s.select("#gr-katalogtabelle .gr-a-auf")
@@ -3288,11 +3296,13 @@ def test_geraeteseite_traegt_keine_modellkacheln_und_keine_tarifliste(tmp_path):
     assert "Nicht auf der Tafel, weil kein Gerät zuzuordnen ist" not in text
 
 
-def test_der_satz_zu_buendeln_ohne_geraet_erscheint_nur_mit_solchen(
+def test_der_satz_zu_buendeln_ohne_geraet_steht_nicht_mehr_auf_der_seite(
     tmp_path, monkeypatch
 ):
-    """Gegenprobe zur entfernten Tarifliste: bleibt ein Bündel ohne Gerät
-    außerhalb der Tafel, nennt die Seite den Anbieter einmal in einem Satz."""
+    """Seit 09.12.2026 (Antonios Auftrag: keine Lücken-Notizen) steht der Satz
+    zu Bündeln ohne Gerät nicht mehr auf der Seite. Die Rechnung dahinter
+    (`ohne_zuordnung_satz`) läuft weiter - sie ist in
+    `test_geraete_tco_view.py` geprüft."""
     from test_geraete_glossar import baue_mit_referenzen
 
     from telco_radar.report import geraete_tco_karten as karten
@@ -3308,8 +3318,4 @@ def test_der_satz_zu_buendeln_ohne_geraet_erscheint_nur_mit_solchen(
 
     monkeypatch.setattr(karten, "ergaenze_geraete_aus_katalog", mit_luecke)
     soup = baue_mit_referenzen(tmp_path, weitere=4)
-    satz = soup.select_one(".gr-tco-ohne-zuordnung")
-    assert satz is not None
-    assert " ".join(satz.get_text().split()) == (
-        "Nicht auf der Tafel, weil kein Gerät zuzuordnen ist: 2 Bündel von o2."
-    )
+    assert soup.select_one(".gr-tco-ohne-zuordnung") is None

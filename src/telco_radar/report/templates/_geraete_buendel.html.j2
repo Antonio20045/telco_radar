@@ -552,7 +552,6 @@
   class="gr-anb-fehlt-detail">{{ k.leer_grund }}</span></p>{% endmacro %}
 
 {% macro buendelgruppe(m, ids=false) %}
-      {% set echte24_zeilen = echte24_fehlzeilen(m) %}
       {# A3: „alles alt“ steht als EIN Satz über den Zeilen des Modells
          (`alt_hinweis`, in Python gebaut, mit Datum und Grenze) - nicht
          an jeder Zeile einzeln, und nur wenn wirklich KEINE frische
@@ -566,9 +565,10 @@
         {{ laufzeitkoepfe(m.zeilen_band) }}
         {% for k in m.zeilen_band %}{{ buendelzeile(k) }}{% endfor %}
       </div>
-      {% if m.fehlzeilen or echte24_zeilen %}<div class="gr-anb-fehlliste">{% for f in m.fehlzeilen
-        %}{{ fehlzeile(f) }}{% endfor %}{% for k in echte24_zeilen %}{{
-        echte24luecke(k) }}{% endfor %}</div>{% endif %}
+      {# Die Fehlliste (`fehlzeile` / `echte24luecke`) steht seit 09.12.2026
+         nicht mehr auf der Seite (Antonios Auftrag: keine Lücken-Notizen).
+         Die Makros bleiben - sie sind die eine Stelle, an der die
+         Fehlzeilen gebaut werden, falls die Anzeige je zurückkommt. #}
       {{ belegpaare(m) }}
       {{ preisbelege(m) }}
 

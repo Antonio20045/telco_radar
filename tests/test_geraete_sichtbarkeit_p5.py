@@ -237,23 +237,24 @@ def test_buendel_ohne_listung_mit_einem_mestag_steht_im_katalog(tmp_path):
     assert zeile["anbieterzahl"] == 1
 
 
-def test_buendel_ohne_listung_gerendert_luecke_statt_totem_link(tmp_path):
+def test_buendel_ohne_listung_gerendert_ohne_link_und_ohne_notiz(tmp_path):
     """Dieselbe Lage nach regelkonformem RENDERN: die Katalog-Zeile steht
-    mit „nur im Bündel" und der benannten Lücke „noch keine Zeitreihe" am
-    Modellnamen - kein toter Deep-Link, kein Stummsein. Und sie hat KEINE
-    Detailzeile: es gibt keine Listungs-Details, die Bündel-Angebote
-    stehen im Vergleichs-Reiter und im Radar (keine Doppel-Darstellung)."""
+    ohne Link und ohne Notiz - seit 09.12.2026 nennt sie die Lücke nicht
+    mehr (Antonios Auftrag: keine Lücken-Notizen auf der Seite). Kein toter
+    Deep-Link: sie hat KEINE Detailzeile, es gibt keine Listungs-Details,
+    die Bündel-Angebote stehen im Vergleichs-Reiter und im Radar (keine
+    Doppel-Darstellung)."""
     root, _ = _baue_buendel_modell(tmp_path, ["2026-09-15"])
     suppe, daten = _rendern(root)
 
     zeile = _katalog_zeile(suppe, _MID)
     assert zeile is not None, "Katalog-Zeile fehlt im gerenderten HTML"
     text = _text(zeile)
-    assert "nur im Bündel" in text and "€/Monat" in text
+    assert "nur im Bündel" not in text
     assert zeile.select_one("a.gr-sprung") is None, (
         "toter Graph-Sprung auf ein nicht waehlbares Modell"
     )
-    assert "noch keine Zeitreihe" in text
+    assert "noch keine Zeitreihe" not in text
     assert suppe.select_one(f"#{zeile.get('data-auf')}") is None
     assert "gr-k--ohne-details" in (zeile.get("class") or [])
     erlaubt = {k for k, v in daten["erlaubt"].items() if v}

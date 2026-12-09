@@ -69,7 +69,7 @@
    .html.j2` (alle übrigen Modelle, siehe den Kommentar an `#gr-buendel`).
    E3-Fix (QA 17.09.2026): der G0-Block des Verlaufs-Reiters ist GEFALLEN
    (Doppel-Darstellung zur eigenen Geräteauswahl, §4.6/§4.8). #}
-{% from "_geraete_buendel.html.j2" import belegpaare, preisbelege, fehlzeile, echte24luecke, haendlername %}
+{% from "_geraete_buendel.html.j2" import belegpaare, preisbelege, haendlername %}
 {% from "_geraete_zeitreihe.html.j2" import paarblock %}
 {# E3 Schritt 2: die Radar-Tafel - `with context`, weil das Makro den
    `prefix` der Seite für den Tarifübersichts-Link braucht. P4/2a dazu:
@@ -88,8 +88,7 @@
       <div class="wa-schleier" aria-hidden="true"></div>
       <div class="wa-text">
         <h1 class="gx-held">
-          {% if teurer.tarif_luecke %}<span class="gx-art gx-art--tarif gx-art--luecke"><span class="gx-luecke">{{ teurer.tarif_luecke }}</span></span>
-          {% else %}<span class="gx-art gx-art--tarif"><b>{{ teurer.tarif | length }}</b>
+          {% if not teurer.tarif_luecke %}<span class="gx-art gx-art--tarif"><b>{{ teurer.tarif | length }}</b>
             <span>Geräte sind mit Tarif bei Vodafone über {{ teurer.schwelle | int }}&nbsp;% teurer als beim günstigsten Wettbewerber.</span></span>{% endif %}
           <span class="gx-art gx-art--geraet"><b>{{ teurer.geraet | length }}</b>
             <span>Geräte sind ohne Vertrag bei Vodafone über {{ teurer.schwelle | int }}&nbsp;% teurer als beim günstigsten Wettbewerber.</span></span>
@@ -165,10 +164,8 @@
   <span class="gx-t-haendler"><i aria-hidden="true"></i>{{ haendlername(t.anbieter) }}{% if tarif and t.band_label %} {{ t.band_label }}{% endif %}</span></span>
   <span class="gx-t-plus">+{{ t.abstand | round | int }}&nbsp;€</span></a></li>
 {% endmacro %}
-{% macro teuerliste(zeilen, tarif, luecke=none) %}
-{% if luecke %}
-<p class="gx-leer">{{ luecke }}</p>
-{% elif zeilen %}
+{% macro teuerliste(zeilen, tarif) %}
+{% if zeilen %}
 <ol class="gx-teuer-liste">{% for t in zeilen[:8] %}{{ teuerzeile(t, tarif) }}{% endfor %}</ol>
 {% if zeilen | length > 8 %}
 <details class="gx-mehr"><summary>Alle {{ zeilen | length }} zeigen</summary>
@@ -195,7 +192,7 @@
 
 <section class="gx-teuer" id="teuer">
   <div class="gx-kopf"><h2>Über {{ teurer.schwelle | int }}&nbsp;% teurer</h2></div>
-  <div class="gx-art gx-art--tarif">{{ teuerliste(teurer.tarif, true, teurer.tarif_luecke) }}</div>
+  {% if not teurer.tarif_luecke %}<div class="gx-art gx-art--tarif">{{ teuerliste(teurer.tarif, true) }}</div>{% endif %}
   <div class="gx-art gx-art--geraet">{{ teuerliste(teurer.geraet, false) }}</div>
 </section>
 
@@ -313,13 +310,12 @@
      app.js dort selbst, statt mit dem Block verschwinden zu müssen. #}
   <div class="gr-zr-panel" id="gr-zr-panel" hidden></div>
   {% elif m %}
-  {# Paare ohne Serie: der ehrliche Leer-Satz an derselben Stelle. Hat das
-     Geraet gar keine Stufe (keine Tarifleiter erhoben, kein Buendel), nennt
-     `band_leer` diesen Grund statt einer fehlenden Messreihe. #}
-  <div class="gr-zr-gruppe" id="gr-zr-gruppe"><p class="gr-zr-keine">{% if m.band_leer %}{{
-  m.band_leer }}{% else %}Für dieses Gerät liegt
+  {# Paare ohne Serie: der ehrliche Leer-Satz an derselben Stelle. Seit
+     09.12.2026 nennt er keinen Grund mehr (Antonios Auftrag: keine
+     Lücken-Notizen) - `band_leer` wird nicht mehr gelesen. #}
+  <div class="gr-zr-gruppe" id="gr-zr-gruppe"><p class="gr-zr-keine">Für dieses Gerät liegt
   noch keine Messreihe vor - die Zeitreihe beginnt mit dem ersten
-  nächtlichen Lauf, der sie schreibt, und wächst mit jedem Messtag.{% endif %}</p>
+  nächtlichen Lauf, der sie schreibt, und wächst mit jedem Messtag.</p>
   </div>
   {% endif %}
 
@@ -329,23 +325,12 @@
          Wechsel setzt app.js ihn aus dem JSON-Knoten (fertige Zeichen-
          kette, kein zweiter Satzbaumeister im Browser). #}
   <section class="gr-buendel" id="gr-buendel" aria-label="Fehlende Anbieter">
-    {# Fix B (13.11.2026): dasselbe `echte24_fehlzeilen(m)` wie die lazy
-       geladenen Fragmente (`_geraete_buendel.html.j2 buendelgruppe`) - sonst
-       zeigt nur das Vorgabemodell (serverseitig, hier) die echte
-       24-Monats-Lücke nicht, weil diese Stelle die Teilvorlage nicht über
-       das Makro `buendelgruppe` einbindet, sondern Fehlliste und Belege
-       einzeln wiederholt. #}
-    {% set echte24_zeilen = echte24_fehlzeilen(m) if m else [] %}
-    <div id="gr-bnd-gruppe">{% if m and (m.fehlzeilen or echte24_zeilen) %}<div class="gr-anb-fehlliste">{% for f in m.fehlzeilen
-      %}{{ fehlzeile(f) }}{% endfor %}{% for k in echte24_zeilen %}{{
-      echte24luecke(k) }}{% endfor %}</div>{% endif %}{% if m %}{{ belegpaare(m) }}{{ preisbelege(m) }}{% endif %}</div>
-  {# Ziel 1b: warum ein Anbieter nicht jede Tarifstufe füllt (`geraete_stufen`). #}
-  <p class="gr-belegquote" id="gr-tarifstufen-regel">{{
-  geraete.tco.tarifstufen_regel }}</p>
-  {# Ziel 1d je Preiszeile: `geraete_zeilenbelege.quote` (Python), je Anbieter. #}
+    <div id="gr-bnd-gruppe">{% if m %}{{ belegpaare(m) }}{{ preisbelege(m) }}{% endif %}</div>
+  {# Ziel 1b (`geraete_stufen`): die Regel, warum ein Anbieter nicht jede
+     Tarifstufe füllt, steht seit 09.12.2026 nicht mehr auf der Seite
+     (Antonios Auftrag: keine Lücken-Notizen). #}
   {% if zeilenquote is defined %}{% set zq = zeilenquote(geraete.tco.modelle) %}{% if zq.satz %}
   <p class="gr-belegquote" id="gr-zeilenquote">{{ zq.satz }}</p>
-  {% if zq.gruende %}<details class="gr-belegquote gr-belegquote-gruende" id="gr-zeilenquote-gruende"><summary>Warum Zeilen ohne vollständigen Screenshot</summary><ul>{% for g in zq.gruende %}<li><b>{{ g.anbieter }}</b>: {{ g.ohne }}</li>{% endfor %}</ul></details>{% endif %}
   {% endif %}{% endif %}
   </section>
 
@@ -356,13 +341,9 @@
 
   {# --- 4. Der Fuß der Tafel: keine Tarifliste mehr (Entscheidung 02.11.2026:
          die Endpreise kommen aus dem täglichen Lauf beim Anbieter, nicht aus
-         den Produktinformationsblättern). Übrig bleibt EIN Satz, und nur
-         dann, wenn ein Bündel ohne Gerät-Zuordnung nicht auf der Tafel
-         steht - die Lücke wird genannt, nicht verschwiegen. #}
-  {% if geraete.tco.ohne_zuordnung_satz %}
-  <p class="gr-erklaer gr-basis--duenn gr-tco-ohne-zuordnung">{{
-  geraete.tco.ohne_zuordnung_satz }}</p>
-  {% endif %}
+         den Produktinformationsblättern). Der Satz zu Bündeln ohne
+         Gerät-Zuordnung steht seit 09.12.2026 nicht mehr auf der Seite
+         (Antonios Auftrag: keine Lücken-Notizen). #}
 
   {# Der Client-Knoten: Titel, Zählungen, Erlaubnis - KEINE Beträge. Der
      Zustands-Graph selbst (Antwort-Satz, SVG) kommt nie als Daten, sondern
@@ -685,9 +666,11 @@
    einer zweiten TCO-Liste gibt es EINEN Umschalter über EINER Tabelle.
 
    DIE EINE REGEL (P3): keine Modellzeile sagt "ohne Preis". Jede Zeile
-   trägt einen Barpreis ("ab X bei Y") ODER den benannten Bündel-Zustand
-   ("nur im Bündel, ab X /Monat") - die Zahlen kommen fertig aus
-   `geraete_view.katalog_modellzeilen()` (C1), hier wird nichts gerechnet.
+   trägt eine Einmalzahlung ("ab X bei Y") oder "–" - die Zahlen kommen
+   fertig aus `geraete_view.katalog_modellzeilen()` (C1), hier wird nichts
+   gerechnet. Seit 09.12.2026 steht an der Stelle kein Bündel-Zustand
+   mehr ("nur im Bündel" ist gefallen, Antonios Auftrag: keine
+   Lücken-Notizen).
    Die Listungs-Details (Farbe, Zustand, Beleg) sind NICHT gelöscht: sie
    stehen im Zeilen-Aufklapper (dieselbe `data-auf`-Mechanik wie die
    Radar-Modellliste; Klick auf die Zeile öffnet sie).
@@ -725,16 +708,19 @@
     <span class="rubrik-zahl">{{ geraete.katalog_modelle | length }}</span>
     <span class="rubrik-zahl">Modelle</span></h2>
   {# P4-Fix (Sicht-Pruefung 18.09., Falz 1): DIE LEITZAHL DES KATALOGS -
-     der guenstigste Einzelgeraetepreis des Regals als groesste Schrift
-     der Tafel. Der Katalog war der einzige der vier Reiter ohne Falz-
-     Antwort (groesste Schrift: die h2). Die Zahl kommt fertiggerechnet
-     aus geraete_view (`katalog_ab_preis`, min ueber die Modellzeilen -
-     dort steht die EINE Rechnung); ohne Barpreis im ganzen Regal gibt
-     es keine Leitzahl, dann traegt der Satz darunter die Antwort. #}
-  {% if geraete.katalog_ab_preis is not none %}
+     die guenstigste Einmalzahlung mit Tarif im Regal als groesste
+     Schrift der Tafel. Der Katalog war der einzige der vier Reiter ohne
+     Falz-Antwort (groesste Schrift: die h2). Die Zahl kommt
+     fertiggerechnet aus geraete_view (`katalog_einmal_ab`, min ueber
+     die Modellzeilen - dort steht die EINE Rechnung); ohne
+     Einmalzahlung im ganzen Regal gibt es keine Leitzahl, dann traegt
+     der Satz darunter die Antwort. Seit 08.12.2026 (Antonios
+     Entscheidung) zeigt diese Ansicht die Einmalzahlung, nicht mehr
+     den Barpreis aus den Listungen. #}
+  {% if geraete.katalog_einmal_ab is not none %}
   <div class="gr-leit gr-leit--katalog"><b class="gr-leit-zahl">{{
-    geraete.katalog_ab_preis | euro }}</b><span class="gr-leit-label">günstigster
-    Einzelgerätpreis im Regal</span></div>
+    geraete.katalog_einmal_ab | euro }}</b><span class="gr-leit-label">günstigste
+    Einmalzahlung mit Tarif im Regal</span></div>
   {% endif %}
   {# D4a (24.09.2026): der Erklärsatz ist GEFALLEN (Antonios Regel: keine
      Erklär-Unterzeile unter einer Überschrift). Dieselbe Auskunft - eine
@@ -768,12 +754,15 @@
   <div class="gr-vgruppe gr-kansicht" role="group"
        aria-label="Welcher Preis in der Tabelle steht">
     <button type="button" class="gr-vknopf is-aktiv" data-ansicht="barpreis"
-            aria-pressed="true" title="eine Zeile je Modell, alle Listungen darunter">Einzelgerätpreis</button>
+            aria-pressed="true" title="eine Zeile je Modell, Einmalzahlung mit Tarif darunter">Einzelgerät</button>
     {# Derselbe Zeitraum wie der Spaltenkopf und der Filter der Spalte
        (P0-B-h2) - der Umschalter benennt die Spalte, die er einschaltet. #}
     <button type="button" class="gr-vknopf" data-ansicht="tco"
             aria-pressed="false" title="eine Zeile je Modell, alle Listungen darunter">Kosten über {{ geraete.tco.horizont }} Monate</button>
   </div>
+  {# Die Einmalzahlungs-Tabelle fehlt oder ist leer: die Ansicht zeigt
+     dann keine Notiz mehr dazu (Antonios Auftrag 09.12.2026: keine
+     Lücken-Notizen auf der Seite). #}
 
   <div class="gr-alarm-scroll">
   {# Spaltennamen EINMAL: der Kopf und am Telefon das `data-k`-Etikett
@@ -789,9 +778,12 @@
     <thead><tr>
       <th scope="col"><button type="button" class="gr-sort" data-sort="geraet"
         data-art="text">Modell</button></th>
-      {# Ansicht Einzelgerätpreis: ab-Preis, Händler, Spanne. #}
+      {# Ansicht Einzelgerät: guenstigste Einmalzahlung mit Tarif,
+         Anbieter, Spanne. Seit 08.12.2026 (Antonios Entscheidung) steht
+         hier die Einmalzahlung aus der Tabelle, nicht mehr der Barpreis
+         aus den Listungen. #}
       <th scope="col" class="num gr-sp--barpreis"><button type="button"
-        class="gr-sort" data-sort="preis" data-art="zahl">Einzelgerätepreis</button></th>
+        class="gr-sort" data-sort="preis" data-art="zahl">Einmalzahlung mit Tarif</button></th>
       <th scope="col" class="gr-sp--barpreis"><button type="button"
         class="gr-sort" data-sort="anbieter" data-art="zahl">{{ spalten.anbieter }}</button></th>
       <th scope="col" class="num gr-sp--barpreis"><button type="button"
@@ -823,14 +815,14 @@
          MODELLE, `BLOCK_SICHTBAR` hat auf dieser Ebene keine Bedeutung.
          Hauptzeile und Aufklappzeile tragen ihn PAARWEISE - die
          Sortiermechanik verschiebt beide zusammen (`data-auf`). #}
-      <tr class="gr-a-zeile gr-k-zeile{{ ' gr-a-rest' if m.zeilen_rest }}{{ ' gr-k--ohne-details' if not m.zeilen }}"
+      <tr class="gr-a-zeile gr-k-zeile{{ ' gr-a-rest' if m.zeilen_rest }}{{ ' gr-k--ohne-details' if not m.zeilen and not m.einmal_zeilen }}"
           data-auf="kz-{{ loop.index }}"
           data-modell="{{ m.schluessel }}"
           data-marke="{{ m.hersteller }}" data-speicher="{{ m.speicher or '' }}"
           data-s-geraet="{{ m.titel }}"
-          data-s-preis="{{ m.ab_preis if m.ab_preis is not none else '' }}"
-          data-s-anbieter="{{ m.anbieterzahl }}"
-          data-s-spanne="{{ ((m.spanne[1] - m.spanne[0]) | round(2)) if m.spanne else '' }}"
+          data-s-preis="{{ m.einmal_ab if m.einmal_ab is not none else '' }}"
+          data-s-anbieter="{{ m.einmal_anbieterzahl }}"
+          data-s-spanne="{{ ((m.einmal_spanne[1] - m.einmal_spanne[0]) | round(2)) if m.einmal_spanne else '' }}"
           data-s-tco="{{ m.tco_ab if m.tco_ab is not none else '' }}"
           data-s-monat="{{ m.tco_monat if m.tco_monat is not none else '' }}"
           data-s-delta="{{ m.tco_delta if m.tco_delta is not none else '' }}"
@@ -847,63 +839,46 @@
             href="geraete.html?modell={{ m.schluessel }}{% if m.tco_band %}&amp;band={{ m.tco_band }}{% endif %}"
             data-modell="{{ m.schluessel }}"{% if m.tco_band %} data-band="{{ m.tco_band }}"{% endif %}
             title="Mit Tarif ansehen" aria-label="Mit Tarif ansehen">→</a>
-          {# P5-Auftrag 1 (18.09.): ein Modell MIT Bündel, das (noch) nicht
-             waehlbar ist - Auto-Eintrag unter der Messtag-Schwelle der Wahl
-             (`AUTO_SICHTBAR_AB_MESTAGEN`, gegen Bündel-Messtage gerechnet).
-             Die Zeitreihe BEGINNT mit dem nächsten Messtag, die Lücke heisst
-             beim Namen wie im Radar - kein toter Deep-Link, kein Stummsein.
-             Ein Modell OHNE Bündel nennt die TCO-Spalte den Grund ("kein
-             Bündel gemessen"); derselbe Satz hier waere die zweite Aussage
-             fuer dieselbe Tatsache (Beruhigungsregel: eine Zahl/Aussage je
-             Ort genau EINMAL). #}
-          {% elif m.hat_buendel %}<span class="gr-a-klein">noch keine
-            Zeitreihe</span>{% endif %}</td>
-        {# --- Einzelgeraepreis: DIE EINE REGEL. Barpreis ("ab X bei Y",
-               Beleg verlinkt), sonst der benannte Buendel-Zustand mit
-               Monatspreis - nie eine Rate als Barpreis. Ein Modell ohne
-               beides kann nach C1 nicht vorkommen (0 Zeilen im Bestand);
-               der Zweig steht trotzdem da, weil die Regel lauter ist als
-               der heutige Bestand. #}
+          {% endif %}</td>
+        {# --- Einzelgerät: DIE EINE REGEL. Einmalzahlung mit Tarif
+               ("ab X bei Y", Beleg verlinkt) - Gerät einmalig, Tarif
+               über 24 Monate, Anschluss und Versand stecken in der
+               Summe, Finanzierung 0 Euro. Ein Modell ohne Einmalzahlung
+               trägt seit 09.12.2026 keinen Grund mehr in der Zelle
+               (Antonios Auftrag: keine Lücken-Notizen). #}
         <td class="num gr-sp--barpreis">
-          {%- if m.ab_preis is not none %}
-          {# A3: ein "ab" ohne frischen Beleg ist der LETZTE STAND, kein
-             aktueller - ausgegraut, mit Marke samt Abrufdatum (derselbe
-             Satz wie an der Bündelzeile, gebaut in Python). #}
-          <span class="gr-k-ab{% if m.ab_alt %} gr-k-ab--alt{% endif %}">ab {{
-            m.ab_preis | euro }}</span>
-          {% if m.ab_beleg and m.ab_beleg.quelle_url %}<a
-            class="gr-a-quelle" href="{{ m.ab_beleg.quelle_url }}"
-            rel="noopener" title="Quelle bei {{ haendlername(m.ab_anbieter) }} öffnen">bei
-            {{ haendlername(m.ab_anbieter) }}<span class="gr-a-pfeil" aria-hidden="true">↗</span></a>
-          {% else %}<span class="gr-a-klein">bei {{ haendlername(m.ab_anbieter) }}</span>{% endif %}
-          {% if m.ab_beleg and m.ab_beleg.abgerufen_am %} <span
-            class="gr-a-klein gr-a-datum">{{ m.ab_beleg.abgerufen_am | date_de }}</span>{% if not m.ab_alt %}{% set sv = stand_vom(m.ab_beleg.abgerufen_am, geraete.einzel_stichtag) %}{% if sv %} <span class="gr-kk-marke gr-kk-marke--alt">{{ sv }}</span>{% endif %}{% endif %}{% endif %}
-          {% if m.ab_alt %} <span class="gr-spalten-marke gr-spalten-marke--alt">{{
-            m.ab_alt_marke }}</span>{% endif %}
-          {%- elif m.nur_buendel %}
-          <span class="gr-k-ab">nur im Bündel</span>
-          <span class="gr-a-klein">ab {{ m.buendel_monat | euro }}/Monat{{
-            m.buendel_raten_zusatz }}{% if m.buendel_anbieter %}
-            bei {{ haendlername(m.buendel_anbieter) }}{% endif %}{% if m.buendel_beleg and m.buendel_beleg.quelle_url %} · <a
-            class="gr-a-quelle" href="{{ m.buendel_beleg.quelle_url }}" rel="noopener"
-            title="Bündel beim Anbieter öffnen">Beleg<span class="gr-a-pfeil"
-            aria-hidden="true">↗</span></a>{% endif %}{% if m.buendel_tarif %} · {{ m.buendel_tarif }}{% endif %}</span>
-          {%- else %}<span class="gr-a-klein">kein Preis gemessen</span>
+          {%- if m.einmal_ab is not none %}
+          {# Harte Regel 10 / A3: ein "ab" ohne frischen Beleg ist der
+             LETZTE STAND, kein aktueller - ausgegraut, mit Marke samt
+             Abrufdatum (derselbe Satz wie frueher am Barpreis, gebaut in
+             Python). Die Leitzahl nimmt ihn nicht (geraete_view). #}
+          <span class="gr-k-ab{% if m.einmal_ab_alt %} gr-k-ab--alt{% endif %}">ab {{
+            m.einmal_ab | euro }}</span>
+          {% if m.einmal_ab_beleg and m.einmal_ab_beleg.quelle_url %}<a
+            class="gr-a-quelle" href="{{ m.einmal_ab_beleg.quelle_url }}"
+            rel="noopener" title="Quelle bei {{ haendlername(m.einmal_ab_anbieter) }} öffnen">bei
+            {{ haendlername(m.einmal_ab_anbieter) }}<span class="gr-a-pfeil" aria-hidden="true">↗</span></a>
+          {% else %}<span class="gr-a-klein">bei {{ haendlername(m.einmal_ab_anbieter) }}</span>{% endif %}
+          {% if m.einmal_ab_beleg and m.einmal_ab_beleg.abgerufen_am %} <span
+            class="gr-a-klein gr-a-datum">{{ m.einmal_ab_beleg.abgerufen_am | date_de }}</span>{% if not m.einmal_ab_alt %}{% set sv = stand_vom(m.einmal_ab_beleg.abgerufen_am, geraete.einzel_stichtag) %}{% if sv %} <span class="gr-kk-marke gr-kk-marke--alt">{{ sv }}</span>{% endif %}{% endif %}{% endif %}
+          {% if m.einmal_ab_alt %} <span class="gr-spalten-marke gr-spalten-marke--alt">{{
+            m.einmal_ab_alt_marke }}</span>{% endif %}
+          {%- else %}–
           {%- endif %}</td>
         {# Haendler: die ZAHL fuehrt (sortierbar nach Anzahl), die Namen
            stehen klein dahinter - die Suche der Filterleiste durchsucht
            den Zeilentext und findet damit auch Haendlernamen. #}
         <td class="gr-sp--barpreis" data-k="{{ spalten.anbieter }}"><span class="gr-k-anzahl">{{
-          m.anbieterzahl }}</span>
-          <span class="gr-a-klein">{% for n in m.anbieter %}{{ haendlername(n)
+          m.einmal_anbieterzahl }}</span>
+          <span class="gr-a-klein">{% for n in m.einmal_anbieter %}{{ haendlername(n)
             }}{% if not loop.last %} · {% endif %}{% endfor %}</span></td>
         {# Spanne: nur wenn WESSENTLICH verschieden (C1). Ein Modell mit
            EINEM Händler hat gar keine zweite Zahl, die eine Spanne stellen
            könnte - das sagt die Zelle selbst statt eines stummen "–"
            (Sicht-Prüfung Kleineres 4); bei mehreren Händlern mit
            unwesentlichem Abstand bleibt "–" (echte Spanne, nur klein). #}
-        <td class="num gr-sp--barpreis" data-k="{{ spalten.spanne }}">{% if m.spanne %}{{ m.spanne[0] | euro
-          }} – {{ m.spanne[1] | euro }}{% elif m.anbieterzahl == 1 %}<span
+        <td class="num gr-sp--barpreis" data-k="{{ spalten.spanne }}">{% if m.einmal_spanne %}{{ m.einmal_spanne[0] | euro
+          }} – {{ m.einmal_spanne[1] | euro }}{% elif m.einmal_anbieterzahl == 1 %}<span
             class="gr-a-klein">ein Preis</span>{% else %}–{% endif %}</td>
         {# --- Gesamtkosten: TCO-24 des besten vergleichbaren Angebots,
                Ø €/Monat, Abstand zur Vodafone-Referenz. Der TRAEGER des
@@ -973,9 +948,16 @@
          Bündel-Angebote stehen bereits im Vergleichs-Reiter und im
          Radar (keine Doppel-Darstellung). app.js verschiebt die Paare
          mit `if (p.auf)` - eine Zeile ohne Aufklapper ist dort
-         ausdrücklich vorgesehen. #}
-      {% if m.zeilen %}
+         ausdrücklich vorgesehen.
+         Einmalzahlung (08.12.2026): der Aufklapper trägt zusätzlich die
+         Einmalzahlungs-Zeilen des Modells (eigene Tabelle, nur in der
+         Einzelgerät-Ansicht sichtbar); die Listungs-Tabelle ist in der
+         Einzelgerät-Ansicht ausgeblendet, in der Ansicht mit Tarif
+         umgekehrt die Einmalzahlungs-Tabelle. #}
+      {% if m.zeilen or m.einmal_zeilen %}
       <tr class="gr-a-auf{{ ' gr-a-rest' if m.zeilen_rest }}" id="kz-{{ loop.index }}"><td colspan="8">
+        {% if m.zeilen %}
+        <div class="gr-k-nur-tco">
         <div class="gr-scroll">
         <table class="src-table gr-k-listungen">
           <thead><tr><th>Händler</th><th>Farbe</th>
@@ -1022,6 +1004,42 @@
           </tbody>
         </table>
         </div>
+        </div>
+        {% endif %}
+        {# Die Einmalzahlungs-Zeilen des Modells: Gerät einmalig, Tarif
+           über 24 Monate, Anschluss, Versand, Gesamtkosten. Nur in der
+           Einzelgerät-Ansicht sichtbar - in der Ansicht mit Tarif steht
+           hier die Listungs-Tabelle. #}
+        {% if m.einmal_zeilen %}
+        <div class="gr-k-nur-barpreis">
+        <div class="gr-scroll">
+        <table class="src-table gr-k-einmal">
+          <thead><tr><th>Anbieter</th><th>Farbe</th><th>Tarif</th>
+            <th class="num">Gerät einmalig</th><th class="num">Tarif / Monat</th>
+            <th class="num">Anschluss</th><th class="num">Versand</th>
+            <th class="num">Gesamtkosten</th><th>Abgerufen</th></tr></thead>
+          <tbody>
+          {% for z in m.einmal_zeilen %}
+          <tr>
+            <td>{% if z.quelle_url %}<a class="gr-a-quelle" href="{{ z.quelle_url }}" rel="noopener"
+                 title="Quelle bei {{ haendlername(z.anbieter) }} öffnen">{{ haendlername(z.anbieter) }}<span
+                 class="gr-a-pfeil" aria-hidden="true">↗</span></a>
+              {% else %}{{ haendlername(z.anbieter) }}{% endif %}</td>
+            <td>{{ z.farbe or '–' }}</td>
+            <td>{{ z.tarif or '–' }}</td>
+            <td class="num">{{ z.geraet_einmalig | euro }}</td>
+            <td class="num">{{ z.tarif_monatlich | euro }}</td>
+            <td class="num">{{ z.anschlusspreis | euro }}</td>
+            <td class="num">{{ z.versand | euro }}</td>
+            <td class="num"><b>{{ z.gesamtkosten | euro }}</b></td>
+            <td><span class="gr-a-klein gr-a-datum">{{ z.abgerufen_am | date_de }}</span></td>
+          </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        </div>
+        </div>
+        {% endif %}
       </td></tr>
       {% endif %}
     {% endfor %}

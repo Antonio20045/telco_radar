@@ -177,12 +177,11 @@ def test_kosten_ueber_24_monate_wie_im_shop(o2_bilanz):
 
 
 def test_36_raten_ohne_tarifblatt_sind_eine_benannte_luecke(o2_bilanz):
-    """Ohne Tarifblatt ist der Tarifpreis nach Monat 24 nicht belegt; seit dem
-    22.11.2026 wird er gebraucht (der Tarif zählt 36 Monate), die Zahl ist die Lücke
-    „Tarifgrundpreis Monat 25–36“ und nie der Preis von Monat 24 fortgeschrieben.
-    Gegenprobe: dasselbe Bündel mit einer belegten Phase bis zur letzten Rate (o2:
-    Rabatt über die Ratenlaufzeit) hat eine Zahl: 1 + 36 × 29,99 + 36 × 36,50 + 0 =
-    1 + 1.079,64 + 1.314,00 = 2.394,64 €. 24 Raten rechnen ohne Blatt unverändert."""
+    """Ohne Tarifblatt trägt der flache Preis 29,99 € bis zur letzten Rate (Antonio,
+    08.12.2026): 1 + 36 × 29,99 + 36 × 36,50 + 0 = 1 + 1.079,64 + 1.314,00 =
+    2.394,64 €. Nur eine Phase, die mit Monat 24 endet, lässt die Zahl die Lücke
+    „Tarifgrundpreis Monat 25–36“ sein, nie der Preis von Monat 24 fortgeschrieben.
+    24 Raten rechnen ohne Blatt unverändert."""
     b = _eines(o2_bilanz, _L_PLUS, 256, 36)
     assert (b.geraet_zuzahlung, b.geraet_monatsrate, b.tarif_monatlich) == (
         1.0,
@@ -191,10 +190,16 @@ def test_36_raten_ohne_tarifblatt_sind_eine_benannte_luecke(o2_bilanz):
     )
     assert b.tarif_phasen == []
     kosten = kosten_ueber(b)
-    assert (kosten.monate, kosten.gesamt) == (36, None)
-    assert kosten.luecken == [f"{POSTEN_TARIF} Monat 25–36"]
-    assert kosten.folgepreis_ab == 25
+    assert (kosten.monate, kosten.gesamt) == (36, 2394.64)
+    assert kosten.luecken == []
     assert kosten.posten["Geräteraten über 36 Monate"] == 1314.0
+
+    mit_ende = dataclasses.replace(b, tarif_phasen=[Preisphase(1, 24, 29.99)])
+    ohne = kosten_ueber(mit_ende)
+    assert (ohne.monate, ohne.gesamt) == (36, None)
+    assert ohne.luecken == [f"{POSTEN_TARIF} Monat 25–36"]
+    assert ohne.folgepreis_ab == 25
+    assert ohne.posten["Geräteraten über 36 Monate"] == 1314.0
 
     belegt = dataclasses.replace(b, tarif_phasen=[Preisphase(1, 36, 29.99)])
     k = kosten_ueber(belegt)
@@ -323,24 +328,23 @@ def test_ab_monat_25_ohne_tarifblatt_nennt_keine_tarifquelle(zeilen_der_seite):
     """Prüferbefund zu fb832ba4: die Lücke behauptete eine Tarifquelle, weil die
     Vorlage den Grund an der Tarif-ID festmachte. Gegenprobe: Unlimited L hat ein
     Tarifblatt und behält den Quellengrund. Plus-Zeilen (Zweitprodukt) zeigen
-    seit PR #38 M1 keinen Preis und damit keine Zeile "ab Monat 25". Seit 22.11.2026
-    zeigen die 36-Raten-Zeilen von Special statt „ab Monat 25“ die Lücke „Preis des
-    Tarifs nach Monat 24 nicht belegt“ (ihre Zahl fehlt), ebenfalls ohne Tarifquelle."""
+    seit PR #38 M1 keinen Preis und damit keine Zeile "ab Monat 25". Seit 08.12.2026
+    tragen die 36-Raten-Zeilen von Special ihre Zahl (flacher Preis bis zur
+    letzten Rate, Antonio): sie zeigen statt der Lücke die Zeile „ab Monat 25:
+    nicht belegt – der Tarif steht nicht im Tarifbestand“, ebenfalls ohne
+    Tarifquelle."""
     ab_monat = [(t, n) for t, n, _ in zeilen_der_seite if n]
     ohne = [z for tarif, z in ab_monat if tarif == _SPECIAL]
     mit = [z for tarif, z in ab_monat if tarif == _L]
     assert not [z for tarif, z in ab_monat if tarif == _L_PLUS]
-    assert len(ohne) == 2 and mit
+    assert len(ohne) == 4 and mit
     assert not [z for z in ohne + mit if "ab Monat 37" in z]
     for zeile in ohne:
         assert "Tarifquelle" not in zeile and "nicht im Tarifbestand" in zeile, zeile
     assert not [z for z in mit if "nicht im Tarifbestand" in z]
 
     luecken = [z for tarif, _, z in zeilen_der_seite if tarif == _SPECIAL and z]
-    assert len(luecken) == 2
-    for zeile in luecken:
-        assert "Preis des Tarifs nach Monat 24 nicht belegt" in zeile, zeile
-        assert "Tarifquelle" not in zeile, zeile
+    assert len(luecken) == 0
 
 
 def _bestand_ohne(weg) -> Tarifbestand:
@@ -449,3 +453,4 @@ def test_ein_o2_tarif_ohne_slug_bleibt_offen(bestand):
     bilanz = aus_rohsaetzen([satz], bestand, _HEUTE)
     assert (bilanz.ohne_tarif, bilanz.buendel) == (1, [])
     assert bilanz.offene_tarife == {_SPECIAL: 1}
+

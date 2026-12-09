@@ -139,9 +139,11 @@ def test_widerspruch_pib_und_shopmessung_festgehaltene_messung():
     Bis zum Fix entschieden die Phasen des Blatts den Widerspruch still
     fuer sich: 1.739,79 EUR auf der Karte, 718,80 EUR im Posten - neben
     einer Bauteilezeile, die 'monatlich 31,95 EUR' sagte. Mit 36 Raten
-    zaehlt der Tarif 36 Monate (22.11.2026); die Messung nennt keinen Preis
-    ab Monat 25 und das verworfene Blatt auch nicht: die Zahl ist die Luecke
-    „Tarifgrundpreis Monat 25–36“, nicht 2.297,79 EUR mit 24 Tarifmonaten."""
+    zaehlt der Tarif 36 Monate (22.11.2026); die Messung nennt den flachen
+    Preis 31,95 EUR, der bis zur letzten Rate gilt (Antonio, 08.12.2026):
+    die Zahl ist 0,99 + 36 × 31,95 + 36 × 42,50 = 2.681,19 EUR. Nur eine
+    Phase, die mit Monat 24 endet, ließe sie die Luecke „Tarifgrundpreis
+    Monat 25–36“ sein, nicht 2.297,79 EUR mit 24 Tarifmonaten."""
     tarife = _tarife()
     satz = {
         "anbieter": "Vodafone",
@@ -170,6 +172,9 @@ def test_widerspruch_pib_und_shopmessung_festgehaltene_messung():
 
     lang = _buendel_aus_satz({**satz, "laufzeit_monate": 36})
     lang.tarif_phasen = b.tarif_phasen
+    flach = kosten_ueber(lang)
+    assert (flach.gesamt, flach.luecken) == (2681.19, [])
+    lang.tarif_phasen = [Preisphase(1, 24, 31.95)]
     luecke = kosten_ueber(lang)
     assert (luecke.gesamt, luecke.luecken) == (None, ["Tarifgrundpreis Monat 25–36"])
 
@@ -235,10 +240,11 @@ def test_der_pflichtfall_steht_wirklich_im_bestand():
     """Die Zahl des Auftrags kommt nicht aus dem Kopf: congstar fuehrt das
     iPhone 17 Pro 256 GB zur Allnet Flat XS mit genau den Posten des
     Pflichtfalls (1 € + 15,00 € Tarif + 36 × 30,50 € + 0 €). Der Tarif zaehlt
-    seit 22.11.2026 in allen 36 Monaten, congstar nennt keinen Rabatt (Phase 1
-    bis 36): 1 + 36 × 15,00 + 36 × 30,50 + 0 = 1 + 540,00 + 1.098,00 =
-    1.639,00 € - weder die gekappte 1.093,00 € noch die 1.459,00 € mit 24
-    Tarifmonaten. Ohne die Phase ist die Zahl die Luecke."""
+    seit 22.11.2026 in allen 36 Monaten, der flache Preis 15,00 € gilt bis zur
+    letzten Rate (Antonio, 08.12.2026): 1 + 36 × 15,00 + 36 × 30,50 + 0 = 1 +
+    540,00 + 1.098,00 = 1.639,00 € - weder die gekappte 1.093,00 € noch die
+    1.459,00 € mit 24 Tarifmonaten. Nur eine Phase, die mit Monat 24 endet,
+    ließe die Zahl eine Luecke sein."""
     tco = json.loads((ZUSTAND / "geraete_tco.json").read_text(encoding="utf-8"))
     treffer = [
         s
@@ -262,7 +268,13 @@ def test_der_pflichtfall_steht_wirklich_im_bestand():
         anschlusspreis=satz.get("anschlusspreis"),
     )
     ohne = kosten_ueber(b)
-    assert (ohne.gesamt, ohne.luecken) == (None, ["Tarifgrundpreis Monat 25–36"])
+    assert (ohne.gesamt, ohne.luecken) == (1639.0, [])
+    b.tarif_phasen = [Preisphase(1, 24, 15.0)]
+    mit_ende = kosten_ueber(b)
+    assert (mit_ende.gesamt, mit_ende.luecken) == (
+        None,
+        ["Tarifgrundpreis Monat 25–36"],
+    )
     b.tarif_phasen = [Preisphase(1, 36, 15.0)]
     kennzahl = kosten_ueber(b)
     assert kennzahl.gesamt == 1639.0
