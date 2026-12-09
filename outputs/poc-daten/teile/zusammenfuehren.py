@@ -25,6 +25,7 @@ from __future__ import annotations
 import csv
 import json
 from collections import Counter
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -38,7 +39,7 @@ ANBIETER = [
     ("congstar", "congstar"),
     ("MediaMarkt/Saturn Tarifwelt", "tarifwelt"),
 ]
-HEUTE = "2026-12-08"
+HEUTE = date.today().isoformat()
 
 
 def main() -> int:
