@@ -1,0 +1,72 @@
+name: Preise täglich (neue Lösung)
+
+# Täglicher Gerätepreis-Lauf über die eine Datei `preise_holen.py`:
+# Preise holen -> Tabelle bauen -> Tor prüfen -> Seite bauen.
+#
+# Start: täglich 01:00 UTC (02:00 Uhr bei uns), fertig deutlich vor
+# 07:00 Uhr bei uns. Zusätzlich von Hand auslösbar.
+#
+# Die neuen Daten landen nur, wenn das Tor GRÜN ist. Bei ROT bricht
+# der Lauf laut ab und legt nichts ab - die alten Preise bleiben
+# dann stehen.
+#
+# Der Lauf braucht keine Secrets (keine LLM-Schlüssel mehr) - nur
+# die Schreibrechte, um die neuen Daten abzulegen.
+#
+# WICHTIG: Geplante Läufe starten nur vom Hauptzweig (main). Solange
+# diese Datei nur auf probe/daten-poc liegt, läuft der Plan NICHT
+# von selbst - nur der Handstart (workflow_dispatch) geht dort.
+
+on:
+  schedule:
+    - cron: "0 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Nie einen Datenlauf abbrechen: ein Messtag ist nicht nachholbar.
+concurrency:
+  group: preise-taeglich
+  cancel-in-progress: false
+
+jobs:
+  preise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Das Tor vergleicht mit der Tabelle von gestern (git HEAD~1).
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+
+      - name: Install requirements
+        run: pip install -r requirements.txt
+
+      # Der Telekom-Leser braucht im GitHub-Lauf einen echten Browser
+      # (ohne sichtbares Fenster): telekom.de antwortet einem reinen
+      # Abruf mit einer Prüfseite.
+      - name: Install Chromium for the Telekom browser run
+        run: python -m playwright install --with-deps chromium
+
+      - name: Preise holen, Tabelle bauen, Tor prüfen, Seite bauen
+        run: python preise_holen.py
+
+      # Läuft nur, wenn preise_holen.py erfolgreich war (Tor GRÜN).
+      # Bei ROT bricht der Lauf vorher ab und legt nichts ab.
+      - name: Neue Daten ablegen
+        run: |
+          git config user.name "telco-radar-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add outputs/poc-daten/
+          if git diff --cached --quiet; then
+            echo "Keine neuen Daten - nichts abzulegen."
+          else
+            git commit -m "preise: Stand $(date -u +%Y-%m-%d)"
+            git push
+          fi
