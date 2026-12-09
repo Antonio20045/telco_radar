@@ -1,0 +1,160 @@
+{
+  "anbieter": "congstar",
+  "modelle_soll": 33,
+  "modelle_gefunden": 33,
+  "modelle_gelesen": 32,
+  "zaehlbasis": "32 von 33 aus der Sitemap (devices.xml), Stand 2026-12-08 - Galaxy XCover 7 EE fehlt (Seite antwortet HTTP 307)",
+  "zeilen": 1176,
+  "zeilen_mit_gesamtkosten": 1176,
+  "luecken": {},
+  "fehler": [
+    "https://www.congstar.de/geraete/samsung/samsung-galaxy-xcover-7-ee/: HTTP 307"
+  ],
+  "modelle_ohne_zeilen": [
+    {
+      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-xcover-7-ee/",
+      "grund": "https://www.congstar.de/geraete/samsung/samsung-galaxy-xcover-7-ee/: HTTP 307"
+    }
+  ],
+  "sitemap_aussortiert": [
+    {
+      "url": "https://www.congstar.de/geraete/anio/anio-6/",
+      "grund": "Kinderuhr, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/airpods-5-mit-kabellosem-ladecase/",
+      "grund": "Kopfhörer, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/airpods-5/",
+      "grund": "Kopfhörer, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/airpods-max-2/",
+      "grund": "Kopfhörer, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/airpods-pro-3-neuwertig/",
+      "grund": "Kopfhörer, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/airpods-pro-3/",
+      "grund": "Kopfhörer, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/apple-85-ipad-mini-a20-pro-wifi-5g/",
+      "grund": "Tablet, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/apple-ipad-11-m4-wifi/",
+      "grund": "Tablet, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/apple-ipad-a16-wifi-5g/",
+      "grund": "Tablet, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/apple-ipad-a16-wifi/",
+      "grund": "Tablet, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/apple-ipad-air-13-m4-wifi-5g/",
+      "grund": "Tablet, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/apple-ipad-pro-11-wifi-5g-m5/",
+      "grund": "Tablet, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/apple-ipad-pro-11-wifi-m5/",
+      "grund": "Tablet, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/apple-ipad-pro-13-wifi-m5/",
+      "grund": "Tablet, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/apple-watch-12-5g-42mm-aluminium-sm/",
+      "grund": "Smartwatch, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/apple-watch-12-5g-46mm-aluminium-ml/",
+      "grund": "Smartwatch, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/apple-watch-12-gps-42mm-aluminium-sm/",
+      "grund": "Smartwatch, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/apple-watch-12-gps-46mm-aluminium-ml/",
+      "grund": "Smartwatch, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/apple-watch-ultra-4-5g-49mm-m/",
+      "grund": "Smartwatch, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/apple-watch-ultra-4-5g-49mm-ml/",
+      "grund": "Smartwatch, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/apple-watch-ultra-4-5g-49mm/",
+      "grund": "Smartwatch, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-buds4-pro-neuwertig/",
+      "grund": "Kopfhörer, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-buds4-pro/",
+      "grund": "Kopfhörer, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-buds4/",
+      "grund": "Kopfhörer, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/xplora/xplora-kidswatch-x6play-esim-2025/",
+      "grund": "Kinderuhr, kein Smartphone"
+    }
+  ],
+  "zweite_liste": {
+    "quelle": "https://www.congstar.de/geraete/",
+    "geraete_adressen_im_roh_html": 0,
+    "befund": "Roh-HTML nennt keine Geräte-Adressen (Seite lädt clientseitig) - die Sitemap ist die maßgebliche Liste"
+  },
+  "json_ld": {
+    "seite": "https://www.congstar.de/geraete/apple/apple-iphone-16/",
+    "product_preise": [],
+    "befund": "Kein Product-Block im Roh-HTML (Lauf-Kennung TelcoRadar/1.0) - JSON-LD ist keine zweite Quelle"
+  },
+  "tor_zeilen_geprueft": [
+    {
+      "geraet": "Apple iPhone 16",
+      "tarif": "Allnet Flat L",
+      "zeilen": 2,
+      "geraet_gesamtbetrag": [
+        649.0
+      ],
+      "bestaetigt": true
+    },
+    {
+      "geraet": "Samsung Galaxy S25",
+      "tarif": "Allnet Flat L",
+      "zeilen": 2,
+      "geraet_gesamtbetrag": [
+        483.0
+      ],
+      "bestaetigt": true
+    },
+    {
+      "geraet": "Xiaomi Redmi Note 17 Pro Max 5G",
+      "tarif": "Allnet Flat XS Flex",
+      "zeilen": 2,
+      "geraet_gesamtbetrag": [
+        487.0
+      ],
+      "bestaetigt": true
+    }
+  ]
+}

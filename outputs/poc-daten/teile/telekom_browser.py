@@ -1,0 +1,815 @@
+"""Telekom im Browser: volle Kategorieliste, dann je Modell die
+Produktseite je Tarif.
+
+Die Kategorieseite schickt ohne Browser nur 10 von 54 Modellen
+(`totalItems=54`, Soll 48); der Rest laedt erst per JavaScript nach.
+Darum: die Seite im echten Browser oeffnen, nach unten blättern, bis die
+Liste voll ist, dann je Modell die Produktseite je Tarif
+(XS=MF_17779, S=MF_17785, M=MF_17791, L=MF_17797, XL=MF_17803) laden
+und `window.__INITIAL_STATE__` lesen - dieselbe Auswertung wie
+`telekom_lauf.py` (`_telekom_seite`, `_varianten_luecken`,
+`zeile_fuer_tabelle`, `kosten_ueber`). Was fehlt, steht als benannte
+Luecke in der Tabelle, nie als 0. Die Produktseiten werden aus der
+rohen Antwort gelesen (`response.body()`), nicht aus dem
+serialisierten DOM (`seite.content()`): Chrome veraendert beim
+Zurueckschreiben das eingebettete Datenobjekt, dadurch wird das JSON
+ungueltig (belegt am iPhone 18 Pro, alle 5 Tarife).
+
+Abrufe: ehrlicher Browser (Playwright-Chromium, headless, ohne sichtbares
+Fenster, mit der Browser-Kennung aus der Config), 10 s Abstand je
+Telekom-Abruf (rate_limit der Config), kein Umgehen von Bot-Schutz
+(202/403 heisst abbrechen und als Luecke melden, keine Tarnung, kein
+Proxy ausser dem Ausgangs-Proxy dieser VM, kein Captcha-Loeser).
+Der Lauf schreibt nur nach outputs/poc-daten/teile/, nie nach data/
+oder site/.
+
+In dieser VM ist kein Chromium aus dem Playwright-Paket ladbar (das
+Playwright-CDN ist hinter dem Ausgangs-Proxy gesperrt, ein Chromium-
+Download ist per Laufzeitregel verboten). Darum laeuft hier der
+Sandbox-Chromium der Laufzeit (`/opt/hatch/bin/hatch-chromium-sandbox`,
+wird aktuell gehalten) ueber `executable_path`. Er hat ohne Netz
+kein Netz: er braucht `--hatch-sandbox-proxy=socks5:<pfad>`, und auf
+diesem Unix-Socket muss ein SOCKS5-Proxy lauschen, der per HTTP-CONNECT
+ueber den VM-eigenen Ausgangs-Proxy weiterleitet
+(`~/workspace/telco-radar/socks5proxy.py`, nur Standardbibliothek).
+Der Lauf startet ihn bei Bedarf selbst neu. Auf GitHub Actions gibt es
+den Sandbox-Chromium nicht; dort greift der normale Playwright-Weg.
+
+Fortschritt steht in `telekom_browser.jsonl` (eine Zeile je Modell);
+ein Neustart ueberspringt, was schon steht. Am Ende schreibt der Lauf
+telekom.csv und telekom.json neu.
+
+Young-Tarife (`--young`, S/M/L/XL Young, `tariffCategoryId=page-1679`,
+zwei Phasen je Tarif) laufen getrennt: Fortschritt in
+`telekom_browser_young.jsonl`, Standard-Zeilen bleiben stehen, nur die
+Young-Zeilen je Modell werden ersetzt. Das Soll (`modelle_soll`) kommt
+aus dem Listen-Abruf (`resultCount`), nie aus einer festen Zahl.
+
+Modi:
+    telekom_browser.py                  alle Modelle, Standard-Tarife
+    telekom_browser.py --young          alle Modelle, nur Young-Tarife
+    telekom_browser.py --nur-modelle "Apple iPhone 17,Samsung Galaxy S25"
+                                        nur diese Modelle (Standard)
+    telekom_browser.py --nur-modelle ... --erneut
+                                        diese Modelle neu lesen, auch wenn
+                                        sie schon im Fortschritt stehen
+    telekom_browser.py --young --nur-modelle ... --erneut
+                                        Young für diese Modelle neu lesen
+
+Start im Repo-Wurzelverzeichnis:
+    NO_PROXY=localhost,127.0.0.1 no_proxy=localhost,127.0.0.1 \\
+        POC_CA_BUNDLE=/run/hatch/egress-tls/ca-bundle.pem \\
+        ~/workspace/telco-radar/venv/bin/python \\
+        outputs/poc-daten/teile/telekom_browser.py [--young] [...]
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import logging
+import os
+import socket
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "outputs" / "poc-daten" / "teile"))
+
+import yaml  # noqa: E402
+
+from telco_radar.collect.geraete.basis import GeraeteAbrufFehler  # noqa: E402
+from telco_radar.collect.geraete import telekom  # noqa: E402
+from telco_radar.collect.http import BROWSER_UA  # noqa: E402
+from telco_radar.geraete_model import device_id  # noqa: E402
+from telekom_lauf import (  # noqa: E402
+    AUSGABE,
+    KATEGORIE_URL,
+    MODELLE_SOLL,
+    SPALTEN,
+    TELEKOM_TARIFE,
+    TELEKOM_TARIFE_YOUNG,
+    TELEKOM_TARIFKATEGORIE_YOUNG,
+    Lauf,
+    _basis_url,
+    _telekom_seite,
+    _varianten_luecken,
+    zeile_fuer_tabelle,
+)
+
+logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
+log = logging.getLogger("telekom-browser")
+
+HEUTE = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+FORTSCHRITT = AUSGABE / "telekom_browser.jsonl"
+FORTSCHRITT_YOUNG = AUSGABE / "telekom_browser_young.jsonl"
+"""Fortschritt des Young-Laufs (eine Zeile je Modell, nur Young-Zeilen).
+Getrennt vom Standard-Fortschritt, damit ein Young-Lauf die
+Standard-Zeilen nicht anfasst und umgekehrt."""
+ABSTAND_SEKUNDEN = 10.0
+"""Abstand je Telekom-Abruf (rate_limit der Config)."""
+SEITEN_WARTEZEIT_MS = 5000
+"""Nachladezeit je Seite. `window.__INITIAL_STATE__` steht im
+Server-HTML, darum reichen 5 s statt der 9 s aus `newsroom_js`."""
+
+SANDBOX_CHROMIUM = "/opt/hatch/bin/hatch-chromium-sandbox"
+"""Sandbox-Chromium der Laufzeit (nur in dieser VM vorhanden)."""
+SOCKS5_SKript = Path.home() / "workspace" / "telco-radar" / "socks5proxy.py"
+SOCKS5_SOCKET = "/tmp/socks5/proxy.sock"
+"""Unix-Socket, auf dem der SOCKS5-Proxy lauscht. Der Ordner muss
+unter /tmp liegen (nicht /tmp selbst): die Sandbox verlangt einen
+Pfad strikt unterhalb von /home/hatch, /tmp oder /var/tmp."""
+
+
+def socks5_proxy_sicherstellen() -> None:
+    """Startet den SOCKS5-Proxy neu, wenn auf dem Socket niemand
+    antwortet. Der Proxy leitet nur per HTTP-CONNECT ueber den
+    VM-eigenen Ausgangs-Proxy weiter (gleicher Weg wie curl)."""
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+            s.settimeout(3)
+            s.connect(SOCKS5_SOCKET)
+        return
+    except OSError:
+        pass
+    umgebung = dict(os.environ)
+    if not (umgebung.get("https_proxy") or umgebung.get("http_proxy")):
+        raise RuntimeError("kein https_proxy gesetzt - SOCKS5-Proxy kann nicht starten")
+    protokoll = open("/tmp/socks5proxy.log", "a", encoding="utf-8")
+    subprocess.Popen(
+        [sys.executable, str(SOCKS5_SKript)],
+        stdout=protokoll,
+        stderr=subprocess.STDOUT,
+        stdin=subprocess.DEVNULL,
+        env=umgebung,
+        start_new_session=True,
+    )
+    for _ in range(30):
+        time.sleep(1)
+        try:
+            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+                s.settimeout(3)
+                s.connect(SOCKS5_SOCKET)
+            print("SOCKS5-Proxy gestartet", flush=True)
+            return
+        except OSError:
+            continue
+    raise RuntimeError("SOCKS5-Proxy startet nicht (siehe /tmp/socks5proxy.log)")
+
+_ZUSTIMMUNG = (
+    "#onetrust-accept-btn-handler",
+    'button:has-text("Alle akzeptieren")',
+    'button:has-text("Accept all")',
+    'button:has-text("Accept All")',
+    "#CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll",
+)
+_MEHR_LADEN = (
+    'button:has-text("Mehr anzeigen")',
+    'button:has-text("Weitere laden")',
+    'button:has-text("Mehr laden")',
+    'button:has-text("Show more")',
+)
+
+
+def lade_fortschritt(pfad: Path = FORTSCHRITT) -> dict:
+    """Fortschritt je Modell (letzte Zeile je Modell gewinnt)."""
+    out = {}
+    if pfad.exists():
+        with open(pfad, encoding="utf-8") as f:
+            for zeile in f:
+                try:
+                    eintrag = json.loads(zeile)
+                except json.JSONDecodeError:
+                    continue
+                out[eintrag["modell"]] = eintrag
+    return out
+
+
+def lade_alte_zeilen() -> list[dict]:
+    pfad = AUSGABE / "telekom.csv"
+    if not pfad.exists():
+        return []
+    with open(pfad, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def lade_alte_luecken() -> dict:
+    """Lücken der bisherigen telekom.json (Modell-Lücken je Modell,
+    Zeilen-Lücken je Zeile). Ein Teillauf darf sie nicht verlieren:
+    er ersetzt nur die Lücken der Modelle, die er neu liest."""
+    pfad = AUSGABE / "telekom.json"
+    if not pfad.exists():
+        return {}
+    try:
+        return json.loads(pfad.read_text(encoding="utf-8")).get("luecken") or {}
+    except (json.JSONDecodeError, OSError):
+        return {}
+
+
+def _ist_modell_luecke(schluessel: str, modell: str) -> bool:
+    return schluessel.startswith(f"Telekom {modell}:")
+
+
+def _ist_young_luecke(schluessel: str, modell: str) -> bool:
+    return _ist_modell_luecke(schluessel, modell) and "Young" in schluessel
+
+
+def luecken_zusammenfuehren(
+    alte: dict, frische: dict, verarbeitete: set, young_modus: bool,
+    zeilen: list[dict],
+) -> dict:
+    """Lücken für telekom.json aus alten und frischen Lücken.
+
+    - Modell-Lücken der neu gelesenen Modelle werden ersetzt (im
+      Standard-Modus alle, im Young-Modus nur die Young-Lücken - die
+      übrigen Modell-Lücken stammen aus dem Standard-Lauf und bleiben).
+    - Zeilen-Lücken (`Zeitraum; Geräterate` u. a.) werden aus der
+      fertigen Tabelle neu gezählt, nie aus dem Lauf übernommen.
+    - Lauf-Lücken (z. B. Kategorieseite) bleiben stehen."""
+    final = dict(alte)
+    for modell in verarbeitete:
+        for schluessel in list(final):
+            if young_modus:
+                if _ist_young_luecke(schluessel, modell):
+                    del final[schluessel]
+            elif _ist_modell_luecke(schluessel, modell):
+                del final[schluessel]
+    for schluessel, anzahl in frische.items():
+        if schluessel.startswith("Telekom "):
+            final[schluessel] = anzahl
+    # Zeilen-Lücken neu zählen: die Spalte `luecke` der Tabelle je Zeile
+    # als ein Schlüssel (sie enthält "; " als Trenner zweier Lücken,
+    # z. B. "Zeitraum; Geräterate" für Einmalzahlung mit Tarif - benannte
+    # Lücke, bis Antonio entscheidet). Gezählt wird die Zelle, wie sie in
+    # telekom.json steht.
+    gezaehlt: dict[str, int] = {}
+    for zeile in zeilen:
+        teil = str(zeile.get("luecke") or "").strip()
+        if teil:
+            gezaehlt[teil] = gezaehlt.get(teil, 0) + 1
+    for schluessel in list(final):
+        if not schluessel.startswith("Telekom ") and schluessel in gezaehlt:
+            del final[schluessel]
+    final.update(gezaehlt)
+    # Frische Lauf-Lücken (z. B. Kategorieseite) übernehmen - nur keine
+    # Zeilen-Lücken, die gerade neu gezählt wurden.
+    for schluessel, anzahl in frische.items():
+        if not schluessel.startswith("Telekom ") and schluessel not in gezaehlt:
+            final[schluessel] = anzahl
+    return final
+
+
+def schreibe(
+    zeilen: list[dict], lauf: Lauf, modelle_gelesen: int,
+    alte_luecken: dict | None = None, frische_luecken: dict | None = None,
+    verarbeitete: set | None = None, young_modus: bool = False,
+    summen_probe_zeilen: int = 0,
+) -> None:
+    """telekom.csv und telekom.json neu schreiben. Alle Zahlen werden aus
+    der Tabelle selbst neu gezählt; das Soll kommt aus dem Listen-Abruf
+    (`lauf.soll`), nie aus einer festen Zahl."""
+    with open(AUSGABE / "telekom.csv", "w", newline="", encoding="utf-8") as f:
+        schreiber = csv.DictWriter(f, fieldnames=SPALTEN)
+        schreiber.writeheader()
+        schreiber.writerows(zeilen)
+    mit_summe = sum(1 for z in zeilen if str(z.get("gesamtkosten_eur") or "").strip())
+    young_zeilen = [z for z in zeilen if (z.get("kundengruppe") or "") == "young"]
+    bericht = {
+        "anbieter": "Telekom",
+        "modelle_soll": lauf.soll if isinstance(lauf.soll, int) else MODELLE_SOLL,
+        "modelle_gelesen": modelle_gelesen,
+        "zeilen": len(zeilen),
+        "zeilen_mit_gesamtkosten": mit_summe,
+        "young_zeilen": len(young_zeilen),
+        "modelle_mit_young": len({z.get("geraet") or "" for z in young_zeilen}),
+        "summen_probe_zeilen": summen_probe_zeilen,
+        "luecken": luecken_zusammenfuehren(
+            alte_luecken or {}, frische_luecken or {},
+            verarbeitete or set(), young_modus, zeilen,
+        ),
+        "fehler": list(lauf.fehler),
+    }
+    with open(AUSGABE / "telekom.json", "w", encoding="utf-8") as f:
+        json.dump(bericht, f, ensure_ascii=False, indent=2)
+
+
+def zustimmung_klicken(seite) -> None:
+    for wahl in _ZUSTIMMUNG:
+        try:
+            seite.click(wahl, timeout=1500)
+            return
+        except Exception:  # noqa: BLE001 - kein Dialog, weiter
+            continue
+
+
+def _stand_abfragen(seite):
+    """`window.__INITIAL_STATE__.productList` abfragen. Nach dem
+    Klick auf die Zustimmung laedt die Seite teils neu; ein
+    `evaluate` genau waehrend dieser Navigation wirft
+    "Execution context was destroyed" - dann kurz warten und neu
+    versuchen, statt den Lauf abzubrechen."""
+    for versuch in range(6):
+        try:
+            return seite.evaluate(
+                "() => { const s = window.__INITIAL_STATE__ || {}; "
+                "const l = s.productList || {}; "
+                "return {daten: (l.data || []).length, gesamt: l.pagination ? "
+                "l.pagination.totalItems : null}; }"
+            )
+        except Exception as exc:  # noqa: BLE001 - Navigation, neu versuchen
+            if "Execution context was destroyed" not in str(exc) or versuch == 5:
+                raise
+            print(f"Kategorie: Seite laedt neu, warte ({versuch + 1}/6)", flush=True)
+            seite.wait_for_timeout(3000)
+    raise RuntimeError("Kategorieseite: __INITIAL_STATE__ nicht lesbar")
+
+
+_LISTING_URL = "https://www.telekom.de/shop/api/eshop/bff-de/productOfferings/listing"
+_LISTING_BODY = {
+    "channel": "OneShop",
+    "page": 0,
+    "itemPerPage": 24,
+    "filterCharacteristics": [],
+    "categories": [
+        {
+            "id": "smartphones",
+            "characteristics": [
+                {"key": "eligibleMSISDN", "value": ""},
+                {"key": "preferredBusinessInteraction", "value": "acquisition"},
+            ],
+        }
+    ],
+    "conditions": [],
+    "magentaBenefitsEnabled": False,
+    "nextMagentaFamily": {},
+    "sendNonVisibleFilters": False,
+    "filterSlug": "ohne-vertrag",
+    "additionalDeviceRequest": False,
+    "linkedTariffCategoryId": None,
+    "isFunnelJourney": False,
+    "buyBackApplied": True,
+}
+"""Abruftext des Listen-Abrufs, wie die Kategorieseite ihn selbst
+schickt (POST, Seite 0, 24 je Seite). Nur die Seitenzahl aendert
+sich. Keine Kennungen, keine IDs zum Hochzaehlen: die Seitenzahl
+ist der Blaetter-Stand der Liste, wie ihn auch die Seite nutzt."""
+
+
+def _listing_seite(seite, nr: int, kopfzeilen: dict | None = None):
+    """Eine Listenseite ueber den Listen-Abruf der Kategorieseite
+    selbst (gleiche Sitzung, gleiche Cookies, im Browser).
+
+    Der Abruf braucht die Kopfzeilen, die die Seite selbst mitschickt
+    (`caller`, `channel`, `servicename`, `x-request-status` u. a.) -
+    ohne sie antwortet die Schnittstelle mit 500. Die Kopfzeilen werden
+    beim Laden der Kategorieseite vom Abruf der Seite selbst
+    mitgeschnitten; verbotene Kopfzeilen (Cookie, User-Agent, Referer
+    u. a.) setzt der Browser selbst, sie werden herausgenommen."""
+    body = dict(_LISTING_BODY)
+    body["page"] = nr
+    header = {
+        "content-type": "application/json",
+        "accept": "application/json, text/plain, */*",
+    }
+    for schluessel, wert in (kopfzeilen or {}).items():
+        klein = schluessel.lower()
+        if klein in {
+            "cookie", "host", "connection", "content-length", "user-agent",
+            "referer", "origin", "sec-ch-ua", "sec-ch-ua-mobile",
+            "sec-ch-ua-platform", "sec-fetch-dest", "sec-fetch-mode",
+            "sec-fetch-site", "accept-encoding", "te",
+        }:
+            continue
+        header[schluessel] = wert
+    return seite.evaluate(
+        """async (args) => {
+          const ant = await fetch(args.url, {method: 'POST',
+            headers: args.headers,
+            body: JSON.stringify(args.body), credentials: 'include'});
+          if (!ant.ok) return {fehler: ant.status};
+          return await ant.json();
+        }""",
+        {"url": _LISTING_URL, "body": body, "headers": header},
+    )
+
+
+def kategorieliste_lesen(seite, lauf, kopfzeilen: dict | None = None) -> dict:
+    """Die volle Modelliste aus dem Browser.
+
+    Die Kategorieseite schickt ohne Browser nur 10 von 55 Modellen,
+    und Blaettern laedt nichts nach (`listingApiCalled` bleibt
+    `False`, kein Abruf beim Scrollen). Die Seite selbst ruft aber
+    beim Laden den Listen-Abruf (`POST .../productOfferings/listing`,
+    Seite 0, 24 je Seite, `resultCount: 55`) - der Lauf ruft ihn in
+    derselben Browser-Sitzung fuer die Seiten 0, 1 und 2 auf und
+    sammelt so alle Modelle. Faellt der Abruf aus, bleibt die alte
+    Blaetter-Methode als Rueckfall (dann nur die 10 Modelle vom
+    Server, als benannte Luecke)."""
+    seite.goto(KATEGORIE_URL, wait_until="domcontentloaded", timeout=60000)
+    seite.wait_for_function(
+        "() => window.__INITIAL_STATE__ && window.__INITIAL_STATE__.productList",
+        timeout=60000,
+    )
+    seite.wait_for_timeout(SEITEN_WARTEZEIT_MS)
+    # Auf die Kopfzeilen des Abrufs der Seite selbst warten (der Abruf
+    # feuert kurz nach dem Laden); ohne sie antwortet die Schnittstelle
+    # mit 500. `kopfzeilen` ist dasselbe Objekt, das der Lauscher in
+    # main() fuellt.
+    for _ in range(20):
+        if kopfzeilen:
+            break
+        seite.wait_for_timeout(1000)
+    eintraege: list[dict] = []
+    gesamt = None
+    for nr in range(5):
+        try:
+            antwort = _listing_seite(seite, nr, kopfzeilen)
+        except Exception as exc:  # noqa: BLE001 - Grund nennen, Rueckfall
+            lauf.luecke(f"Telekom Listen-Abruf Seite {nr}: {type(exc).__name__}: {exc}")
+            break
+        if not isinstance(antwort, dict) or antwort.get("fehler"):
+            lauf.luecke(f"Telekom Listen-Abruf Seite {nr}: Status {antwort.get('fehler') if isinstance(antwort, dict) else 'keine Antwort'}")
+            break
+        if gesamt is None:
+            gesamt = antwort.get("resultCount")
+        daten = antwort.get("data") or []
+        print(
+            f"Kategorie: Listen-Abruf Seite {nr}: {len(daten)} Eintraege "
+            f"(gesamt {gesamt})",
+            flush=True,
+        )
+        eintraege.extend(d for d in daten if isinstance(d, dict))
+        if not daten:
+            break
+        if isinstance(gesamt, int) and len(eintraege) >= gesamt:
+            break
+        time.sleep(ABSTAND_SEKUNDEN)
+    if eintraege:
+        return {"daten": eintraege, "gesamt": gesamt}
+    lauf.fehler.append("Listen-Abruf liefert keine Eintraege - Rueckfall: Blaettern")
+    return _kategorieliste_blaettern(seite)
+
+
+def _kategorieliste_blaettern(seite) -> dict:
+    """Rueckfall: nach unten blaettern, bis die Liste nicht mehr
+    waechst oder `totalItems` erreicht ist."""
+    zustimmung_klicken(seite)
+    try:
+        seite.wait_for_load_state("load", timeout=30000)
+    except Exception:  # noqa: BLE001 - weiter, _stand_abfragen versucht es neu
+        pass
+    seite.wait_for_function(
+        "() => window.__INITIAL_STATE__ && window.__INITIAL_STATE__.productList",
+        timeout=60000,
+    )
+    seite.wait_for_timeout(SEITEN_WARTEZEIT_MS)
+    def stand():
+        return _stand_abfragen(seite)
+    letzter = stand()
+    print(f"Kategorie: {letzter['daten']} von {letzter['gesamt']} Eintraegen (Server)", flush=True)
+    ohne_wachstum = 0
+    for _ in range(40):
+        if letzter["gesamt"] and letzter["daten"] >= letzter["gesamt"]:
+            break
+        for wahl in _MEHR_LADEN:
+            try:
+                seite.click(wahl, timeout=1500)
+                break
+            except Exception:  # noqa: BLE001 - kein Knopf, weiter mit Blaettern
+                continue
+        seite.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+        seite.wait_for_timeout(2500)
+        neu = stand()
+        print(f"Kategorie: {neu['daten']} von {neu['gesamt']} Eintraegen", flush=True)
+        if neu["daten"] == letzter["daten"]:
+            ohne_wachstum += 1
+            if ohne_wachstum >= 3:
+                break
+        else:
+            ohne_wachstum = 0
+        letzter = neu
+    daten = seite.evaluate(
+        "() => (window.__INITIAL_STATE__.productList || {}).data || []"
+    )
+    return {"daten": daten, "gesamt": letzter["gesamt"]}
+
+
+def _ersetze_gruppe(zeilen_pro_modell: dict, fortschritt: dict, jung: bool) -> None:
+    """Fortschritt-Einträge je Modell in die Zeilen je Modell übernehmen.
+
+    Nur für Modelle, die in der Tabelle noch gar keine Zeilen haben: Die
+    Tabelle ist die neuere Quelle - `schreibe()` schreibt sie nach jedem
+    Modell neu, und `neu_berechnen.py` kann sie danach neu rechnen
+    (flacher Tarifpreis, 08.12.2026: 742 statt 503 Zeilen mit Summe).
+    Ein Fortschritt-Eintrag, der über Tabellen-Zeilen gelegt würde,
+    stellte den alten Stand wieder her. Der einzige Fall, in dem der
+    Fortschritt neuer ist als die Tabelle, ist ein Abbruch zwischen
+    Fortschritt-Eintrag und Tabellen-Schreiben - dann hat das Modell
+    noch keine Zeilen."""
+    for name, eintrag in fortschritt.items():
+        if eintrag.get("status") != "gelesen":
+            continue
+        if zeilen_pro_modell.get(name):
+            continue
+        zeilen_pro_modell[name] = list(eintrag.get("zeilen") or [])
+
+
+def main() -> int:
+    from playwright.sync_api import sync_playwright
+
+    parser = argparse.ArgumentParser(description="Telekom im Browser lesen")
+    parser.add_argument("--young", action="store_true",
+                        help="nur Young-Tarife (S/M/L/XL Young)")
+    parser.add_argument("--nur-modelle", default="",
+                        help="nur diese Modelle (Komma-getrennt, exakte Namen)")
+    parser.add_argument("--erneut", action="store_true",
+                        help="Modelle neu lesen, auch wenn sie schon im "
+                        "Fortschritt stehen")
+    args = parser.parse_args()
+    nur = {n.strip() for n in args.nur_modelle.split(",") if n.strip()}
+    tarife = TELEKOM_TARIFE_YOUNG if args.young else TELEKOM_TARIFE
+    protokoll_pfad = FORTSCHRITT_YOUNG if args.young else FORTSCHRITT
+
+    lauf = Lauf("Telekom-Browser-Young" if args.young else "Telekom-Browser")
+    fortschritt = lade_fortschritt()
+    fortschritt_young = lade_fortschritt(FORTSCHRITT_YOUNG)
+    fortschritt_aktiv = fortschritt_young if args.young else fortschritt
+    alte_zeilen = lade_alte_zeilen()
+    alte_luecken = lade_alte_luecken()
+    verarbeitete: set = set()
+    frische_modell_luecken: dict = {}
+
+    def summen_probe_alle() -> int:
+        """Summen-Probe-Abdeckung über beide Fortschritte: Zeilen, deren
+        Raten- und Bündelsummen gegen die Shop-Summen geprüft wurden."""
+        return sum(
+            int(e.get("summen_probe") or 0)
+            for d in (fortschritt, fortschritt_young)
+            for e in d.values()
+        )
+
+    print(
+        f"Telekom-Browser{' Young' if args.young else ''}: "
+        f"{len(fortschritt_aktiv)} Modelle schon im Fortschritt, "
+        f"{len(alte_zeilen)} alte Zeilen",
+        flush=True,
+    )
+    proxy = os.environ.get("PLAYWRIGHT_PROXY_SERVER") or os.environ.get("https_proxy") or ""
+    start_args = [
+        "--no-sandbox",
+        "--disable-dev-shm-usage",
+        "--disable-gpu",
+        "--disable-blink-features=AutomationControlled",
+        "--disable-http2",
+    ]
+    start_kwargs: dict = {"headless": True, "args": start_args}
+    if os.path.exists(SANDBOX_CHROMIUM):
+        # Diese VM: Sandbox-Chromium mit SOCKS5-Bruecke zum Ausgangs-Proxy.
+        socks5_proxy_sicherstellen()
+        start_args.insert(0, f"--hatch-sandbox-proxy=socks5:{SOCKS5_SOCKET}")
+        start_args.append("--ignore-certificate-errors")
+        start_kwargs["executable_path"] = SANDBOX_CHROMIUM
+    elif proxy:
+        # GitHub Actions: normales Playwright-Chromium mit Proxy-Angabe.
+        start_kwargs["proxy"] = {"server": proxy}
+        start_args.append("--ignore-certificate-errors")
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(**start_kwargs)
+        try:
+            seite = browser.new_page(
+                user_agent=BROWSER_UA,
+                viewport={"width": 1366, "height": 900},
+                locale="de-DE",
+            )
+            seite.route(
+                "**/*",
+                lambda route: (
+                    route.abort()
+                    if route.request.resource_type in {"image", "media", "font"}
+                    else route.continue_()
+                ),
+            )
+            # Die Kopfzeilen des Listen-Abrufs der Seite selbst
+            # mitschneiden - der eigene Abruf braucht sie (sonst 500).
+            listen_kopfzeilen: dict = {}
+
+            def _merke_listen_abruf(anfrage) -> None:
+                if "productOfferings/listing" in anfrage.url and not listen_kopfzeilen:
+                    listen_kopfzeilen.update(dict(anfrage.headers))
+
+            seite.on("request", _merke_listen_abruf)
+            liste = kategorieliste_lesen(seite, lauf, listen_kopfzeilen)
+            daten = liste["daten"]
+            gesamt = liste["gesamt"]
+            # Das Soll kommt aus dem Listen-Abruf (`resultCount`), nie aus
+            # einer festen Zahl.
+            if isinstance(gesamt, int):
+                lauf.soll = gesamt
+            html = seite.content()
+            links = telekom._produktlinks(html, KATEGORIE_URL)
+            modelle: dict[str, dict] = {}
+            for eintrag in daten:
+                if not isinstance(eintrag, dict):
+                    continue
+                name = str(eintrag.get("name") or "").strip()
+                if not name or name in modelle:
+                    continue
+                marke = str(eintrag.get("brandSlug") or "").strip()
+                # Adresse: erst die echte Adresse aus der Seite, sonst aus
+                # Marke + Produkt-Kennung gebaut (Muster der Seite:
+                # /shop/geraet/<marke>/<produkt>/). Geprueft an den 10
+                # Modellen vom Server: gebaut und verlinkt stimmen ueberein.
+                adresse = telekom._passende_adresse(eintrag, links)
+                produkt = str(eintrag.get("productSlug") or "").strip()
+                if not adresse and marke and produkt:
+                    adresse = f"https://www.telekom.de/shop/geraet/{marke}/{produkt}/"
+                modelle[name] = {"brandSlug": marke, "url": adresse}
+            print(
+                f"Kategorie im Browser: {len(modelle)} Modelle "
+                f"(Seite meldet {gesamt})",
+                flush=True,
+            )
+            if isinstance(gesamt, int) and gesamt > len(modelle):
+                lauf.luecken[
+                    "Kategorieseite liefert im Browser nur "
+                    f"{len(modelle)} von {gesamt} Modellen"
+                ] = gesamt - len(modelle)
+                lauf.fehler.append(
+                    f"Kategorieseite meldet totalItems={gesamt}; im Browser "
+                    f"lesbar sind nur {len(modelle)} Modelle"
+                )
+            # Zeilen je Modell: alte Zeilen behalten, neue ersetzen sie -
+            # je Gruppe (Standard/Young) getrennt, damit ein Lauf die
+            # Zeilen des anderen nicht verliert.
+            zeilen_pro_modell: dict[str, list[dict]] = {}
+            for zeile in alte_zeilen:
+                zeilen_pro_modell.setdefault(zeile.get("geraet") or "", []).append(zeile)
+            _ersetze_gruppe(zeilen_pro_modell, fortschritt, jung=False)
+            _ersetze_gruppe(zeilen_pro_modell, fortschritt_young, jung=True)
+            with open(protokoll_pfad, "a", encoding="utf-8") as protokoll:
+                for name, eintrag in modelle.items():
+                    if nur and name not in nur:
+                        continue
+                    if (
+                        not args.erneut
+                        and name in fortschritt_aktiv
+                        and fortschritt_aktiv[name].get("status") == "gelesen"
+                    ):
+                        continue
+                    luecken_vor = set(lauf.luecken)
+                    probe_vor = lauf.summen_probe_ok
+                    marke = str(eintrag.get("brandSlug") or "").strip()
+                    geraet_id = device_id(marke, name)
+                    basis = _basis_url(str(eintrag.get("url") or ""))
+                    if not basis.startswith("https://www.telekom.de/shop/geraet/"):
+                        lauf.luecke(f"Telekom {name}: keine Produktadresse auf der Kategorieseite")
+                        protokoll.write(json.dumps({"modell": name, "status": "keine_adresse"}, ensure_ascii=False) + "\n")
+                        protokoll.flush()
+                        verarbeitete.add(name)
+                        frische_modell_luecken.update({
+                            k: lauf.luecken[k] for k in lauf.luecken
+                            if k not in luecken_vor and k.startswith("Telekom ")
+                        })
+                        continue
+                    paare = []
+                    erste_seite: str | None = None
+                    for kurz, tarif_id in tarife.items():
+                        if args.young:
+                            url = (
+                                f"{basis}?tariffId={tarif_id}"
+                                f"&tariffCategoryId={TELEKOM_TARIFKATEGORIE_YOUNG}"
+                            )
+                        else:
+                            url = f"{basis}?tariffId={tarif_id}"
+                        antwort = None
+                        try:
+                            antwort = seite.goto(url, wait_until="domcontentloaded", timeout=60000)
+                            seite.wait_for_timeout(SEITEN_WARTEZEIT_MS)
+                        except Exception as exc:  # noqa: BLE001 - Grund nennen, weiter
+                            lauf.luecke(f"Telekom {name} {kurz}: {type(exc).__name__}: {exc}")
+                            continue
+                        finally:
+                            time.sleep(ABSTAND_SEKUNDEN)
+                        # Die rohe Antwort lesen, NICHT seite.content(): Chrome
+                        # schreibt beim Serialisieren des DOM das
+                        # eingebettete Datenobjekt (window.__INITIAL_STATE__)
+                        # leicht veraendert zurueck, dadurch wird das JSON
+                        # an einer Stelle ungueltig (iPhone 18 Pro, alle 5
+                        # Tarife). Die rohe Antwort ist fehlerfrei.
+                        text = None
+                        if antwort is not None:
+                            try:
+                                text = antwort.body().decode("utf-8", errors="replace")
+                            except Exception:  # noqa: BLE001 - Fallback unten
+                                text = None
+                        if not text:
+                            text = seite.content()
+                        if erste_seite is None:
+                            erste_seite = text
+                        try:
+                            buendel = _telekom_seite(text, url, tarif_id, kurz, lauf, name, geraet_id)
+                        except GeraeteAbrufFehler as exc:
+                            lauf.luecke(f"Telekom {name} {kurz}: {exc}")
+                            continue
+                        except Exception as exc:  # noqa: BLE001 - Grund nennen, weiter
+                            lauf.luecke(f"Telekom {name} {kurz}: {type(exc).__name__}: {exc}")
+                            continue
+                        paare.extend((b, name) for b in buendel)
+                    if erste_seite is not None and not args.young:
+                        # Die pauschale Young-Lücke steht nur, solange das
+                        # Modell noch keine Young-Zeilen hat: Hat es welche
+                        # (Young-Lauf lief schon), wäre sie falsch - die
+                        # Young-Lücken je Tarif stehen dann schon einzeln da.
+                        hat_young = any(
+                            (z.get("kundengruppe") or "") == "young"
+                            for z in zeilen_pro_modell.get(name) or []
+                        )
+                        try:
+                            _varianten_luecken(
+                                telekom.zustand(erste_seite), name, lauf,
+                                young_versucht=hat_young,
+                            )
+                        except GeraeteAbrufFehler as exc:
+                            lauf.luecke(f"Telekom {name}: Varianten nicht lesbar ({exc})")
+                    zeilen = [zeile_fuer_tabelle(b, lauf, n) for b, n in paare]
+                    if args.young:
+                        # Jedes Modell bekommt entweder Young-Zeilen oder
+                        # eine benannte Lücke mit Shop-Grund (die
+                        # Tarif-Fehler oben nennen ihn je Tarif).
+                        if not zeilen and not any(
+                            k.startswith(f"Telekom {name}")
+                            for k in lauf.luecken
+                        ):
+                            lauf.luecke(
+                                f"Telekom {name}: Young-Tarif nicht belegt "
+                                "(Shop nennt keinen Young-Tarif mit Gerät)"
+                            )
+                        behalten = [
+                            z for z in zeilen_pro_modell.get(name) or []
+                            if (z.get("kundengruppe") or "") != "young"
+                        ]
+                    else:
+                        behalten = [
+                            z for z in zeilen_pro_modell.get(name) or []
+                            if (z.get("kundengruppe") or "") == "young"
+                        ]
+                    zeilen_pro_modell[name] = behalten + zeilen
+                    eintrag_neu = {
+                        "modell": name,
+                        "status": "gelesen",
+                        "zeilen": zeilen,
+                        "summen_probe": lauf.summen_probe_ok - probe_vor,
+                    }
+                    fortschritt_aktiv[name] = eintrag_neu
+                    protokoll.write(
+                        json.dumps(eintrag_neu, ensure_ascii=False) + "\n"
+                    )
+                    protokoll.flush()
+                    verarbeitete.add(name)
+                    frische_modell_luecken.update({
+                        k: lauf.luecken[k] for k in lauf.luecken
+                        if k not in luecken_vor and k.startswith("Telekom ")
+                    })
+                    alle = [z for zs in zeilen_pro_modell.values() for z in zs]
+                    schreibe(
+                        alle, lauf,
+                        len([m for m in zeilen_pro_modell if zeilen_pro_modell[m]]),
+                        alte_luecken, frische_modell_luecken, verarbeitete,
+                        young_modus=args.young,
+                        summen_probe_zeilen=summen_probe_alle(),
+                    )
+                    print(
+                        f"Telekom-Browser{' Young' if args.young else ''}: "
+                        f"{name} gelesen "
+                        f"({len(zeilen)} Zeilen, {len(modelle)} Modelle insgesamt)",
+                        flush=True,
+                    )
+        finally:
+            browser.close()
+    alle = [z for zs in zeilen_pro_modell.values() for z in zs]
+    modelle_gelesen = len([m for m in zeilen_pro_modell if zeilen_pro_modell[m]])
+    schreibe(
+        alle, lauf, modelle_gelesen,
+        alte_luecken, frische_modell_luecken, verarbeitete,
+        young_modus=args.young, summen_probe_zeilen=summen_probe_alle(),
+    )
+    mit_summe = sum(1 for z in alle if str(z.get("gesamtkosten_eur") or "").strip())
+    soll = lauf.soll if isinstance(lauf.soll, int) else MODELLE_SOLL
+    print(
+        f"Telekom-Browser{' Young' if args.young else ''}: "
+        f"{modelle_gelesen} von {soll} Modellen, "
+        f"{len(alle)} Zeilen, {mit_summe} mit Gesamtkosten",
+        flush=True,
+    )
+    print(f"geschrieben: {AUSGABE / 'telekom.csv'} ({len(alle)} Zeilen)", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

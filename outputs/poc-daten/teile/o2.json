@@ -1,0 +1,339 @@
+{
+  "anbieter": "o2",
+  "modelle_soll": 71,
+  "modelle_gelesen": 71,
+  "zaehlbasis": "71 von 71 aus dem Katalog, Stand 2026-12-08",
+  "zeilen": 1733,
+  "zeilen_mit_gesamtkosten": 1733,
+  "luecken": {},
+  "fehler": [],
+  "modelle_ohne_zeile": [],
+  "young": {
+    "geraete_mit_link": 5,
+    "geraete_ohne_link": 66,
+    "abrufe": 15,
+    "geraete": 5,
+    "referenz_tarife": 6,
+    "angeboten": 60,
+    "gemessen": 10,
+    "abgeleitet": 50,
+    "anschluss_offen": 0,
+    "nicht_erfasst": 0,
+    "zeilen": 60,
+    "frist": 0,
+    "hinweis": "Stand Lauf: 10 Young-S-Zeilen ohne Anschluss. Nachmessung 08.12.2026 hat alle 10 geschlossen (Young S: 39,99 Euro, gemessen; die 50 anderen Young-Zeilen hatten ihren Anschluss 0,00 Euro schon aus den Tarif-Fussnoten). Stand jetzt: 0 offen."
+  },
+  "pruefungen": {
+    "gemessen_am": "2026-12-08",
+    "sitemap": {
+      "status": "gelesen",
+      "url": "https://www.o2online.de/e-shop/sitemap.xml",
+      "adressen_gesamt": 117,
+      "details_seiten": 105,
+      "handy_modelle": 59,
+      "katalog_modelle": 63,
+      "nur_sitemap": [
+        {
+          "slug": "apple-airpods-max-2",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-iphone-18-pro-mit-airpods-pro-3",
+          "grund": "Handy mit Zubehoer-Bundle"
+        },
+        {
+          "slug": "samsung-galaxy-s26-ultra-mit-buds4",
+          "grund": "Handy mit Zubehoer-Bundle"
+        },
+        {
+          "slug": "google-pixel-buds-pro-2",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-ipad-pro-13-m5-wifi",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-ipad-11gen-a16-wifi",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-ipad-11gen-a16-5g",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-tab-s10-lite-5g",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-ipad-air-13-m4-wifi",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-macbook-air-15-m5",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-ipad-air-13-m4-5g",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-ipad-pro-11-m5-wifi",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-tab-s12-ultra-5g",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-macbook-air-13-m5",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-ipad-air-11-m4-wifi",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-ipad-air-11-m4-5g",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-ipad-pro-11-m5-5g",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-ipad-pro-13-m5-5g",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-macbook-neo",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-tab-s11-ultra-5g",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-tab-s11-5g",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-watch8-classic-46-lte",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "meta-quest-3",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-watch-ultra2",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-watch-ultra-64gb",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-ultra-4-5g-schwarz",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-s12-gps-42-alu",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-buds4-pro",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "meta-rayban-gen2-wayfarer-ts-gen2",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-watch9-lte-40",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-se-3-lte-40-alu-2026",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-s12-gps-46-alu",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "xplora-x6-play-kidswatch-2025",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-watch9-lte-44mm",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "meta-quest-3s",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-s12-5g-46-alu",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-ultra-3-schwarz",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-ultra-4-5g-natur",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-buds4",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-s12-5g-42-alu",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        }
+      ],
+      "nur_katalog": [
+        "google pixel 11 pro fold",
+        "samsung galaxy s23",
+        "samsung galaxy xcover 7 ee",
+        "samsung galaxy xcover7 pro ee"
+      ],
+      "hinweis": "Neu gerechnet mit korrigiertem Normalisierer (Klammern wie (4a) bleiben, 5G und + werden angeglichen, Galaxy-Tab als kein Handy) - der Lauf hatte fuenf Sitemap-Modelle faelschlich als fehlend gemeldet. 4 Katalog-Modelle stehen nicht in der Sitemap (Pixel 11 Pro Fold, S23, Xcover 7 EE, XCover7 Pro EE): die Sitemap ist keine vollstaendige Liste, der Katalog versteckt kein Modell."
+    },
+    "json_ld_listen": [
+      {
+        "url": "https://www.o2online.de/e-shop/",
+        "status": "gelesen",
+        "ld_json_bloecke": 0,
+        "itemlist_bloecke": 0,
+        "itemlist_elemente": 0,
+        "hinweis": "kein JSON-LD auf der Seite - keine zweite Quelle hier"
+      },
+      {
+        "url": "https://www.o2online.de/e-shop/handys-ohne-vertrag",
+        "status": "gelesen",
+        "ld_json_bloecke": 0,
+        "itemlist_bloecke": 0,
+        "itemlist_elemente": 0,
+        "hinweis": "kein JSON-LD auf der Seite - keine zweite Quelle hier"
+      }
+    ],
+    "tor_zeilen": [
+      {
+        "geraet": "Apple iPhone 14",
+        "tarif_name": "O2 Mobile L Plus mit 150 GB+ (24 Mon.)",
+        "zeile": {
+          "speicher_gb": "128",
+          "farbe": "mitternacht",
+          "geraet_zuzahlung": 1.0,
+          "geraet_monatsrate": 20.0,
+          "tarif_monatlich": 19.99,
+          "anschlusspreis": null,
+          "gesamtkosten_eur": null
+        },
+        "json_ld_preis": "1.00",
+        "seite_bestaetigt": true,
+        "gemessen": {
+          "rate": 20.0,
+          "tarif_rate": 19.99,
+          "anzahlung": 1.0,
+          "anschluss": 0.0,
+          "summe": 39.99
+        },
+        "monats_probe": {
+          "monthlyCharges": 39.99,
+          "rate_plus_tarif": 39.99,
+          "geht_auf": true
+        },
+        "geraete_total": {
+          "shop_hwonly_totalPrice": 721.0,
+          "shop_probe_einmalig_plus_n_x_rate": true,
+          "tabelle_anzahlung_plus_36_x_rate": 721.0,
+          "stimmt": true
+        },
+        "status": "bestaetigt"
+      },
+      {
+        "geraet": "Google Pixel 11 Pro",
+        "tarif_name": "O2 Mobile Unlimited L mit 300 MBit/s (24 Mon.)",
+        "zeile": {
+          "speicher_gb": "256",
+          "farbe": "canyon",
+          "geraet_zuzahlung": 1.0,
+          "geraet_monatsrate": 33.0,
+          "tarif_monatlich": 41.99,
+          "anschlusspreis": null,
+          "gesamtkosten_eur": null
+        },
+        "json_ld_preis": "1.00",
+        "seite_bestaetigt": true,
+        "gemessen": {
+          "rate": 33.0,
+          "tarif_rate": 41.99,
+          "anzahlung": 1.0,
+          "anschluss": 0.0,
+          "summe": 74.99
+        },
+        "monats_probe": {
+          "monthlyCharges": 74.99,
+          "rate_plus_tarif": 74.99,
+          "geht_auf": true
+        },
+        "geraete_total": {
+          "shop_hwonly_totalPrice": 1189.0,
+          "shop_probe_einmalig_plus_n_x_rate": true,
+          "tabelle_anzahlung_plus_36_x_rate": 1189.0,
+          "stimmt": true
+        },
+        "status": "bestaetigt"
+      },
+      {
+        "geraet": "Xiaomi Redmi Note 17 Pro Max 5G",
+        "tarif_name": "O2 Mobile on Demand M mit 50 GB+ (24 Mon.)",
+        "zeile": {
+          "speicher_gb": "256",
+          "farbe": "cloud-5g",
+          "geraet_zuzahlung": 1.0,
+          "geraet_monatsrate": 16.5,
+          "tarif_monatlich": 20.99,
+          "anschlusspreis": null,
+          "gesamtkosten_eur": null
+        },
+        "json_ld_preis": "40.99",
+        "seite_bestaetigt": true,
+        "gemessen": {
+          "rate": 16.5,
+          "tarif_rate": 20.99,
+          "anzahlung": 1.0,
+          "anschluss": 39.99,
+          "summe": 37.49
+        },
+        "monats_probe": {
+          "monthlyCharges": 37.49,
+          "rate_plus_tarif": 37.49,
+          "geht_auf": true
+        },
+        "geraete_total": {
+          "shop_hwonly_totalPrice": 595.0,
+          "shop_probe_einmalig_plus_n_x_rate": true,
+          "tabelle_anzahlung_plus_36_x_rate": 595.0,
+          "stimmt": true
+        },
+        "status": "bestaetigt"
+      }
+    ]
+  },
+  "nachmessung": {
+    "gemessen_am": "2026-12-08",
+    "adressen_gemessen": 10,
+    "zaehler": {
+      "gemessen": 10,
+      "widerspricht": 0,
+      "nicht_gelesen": 0,
+      "fehler": 0
+    },
+    "reparatur": "08.12.2026: Die dritte Nachmessung uebernahm den gemessenen Young-S-Anschluss (39,99 Euro) wegen der geteilten Beleg-Adresse auf alle 60 Young-Zeilen. 50 Zeilen (Young M/L/Unlimited) frisch aus den Tarif-Fussnoten neu belegt („Einmaliger Anschlusspreis 0 Euro“, Fussnoten tragen, je Geraet neu gelesen), Young S behaelt die gemessenen 39,99 Euro (Fussnote 39,99 Euro bestaetigt). Die Uebernahme ist jetzt auf den gemessenen Tarif begrenzt (tarif_slug)."
+  }
+}

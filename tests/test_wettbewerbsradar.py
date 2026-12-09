@@ -1129,7 +1129,11 @@ def test_am_echten_bestand_steht_jedes_band_paar_auf_der_seite(echt):
 def test_am_echten_bestand_ist_jede_zahl_gegen_die_vf_zahl_im_selben_band(echt):
     """§2b-Zeilenpruefung am Bestand: jede vergleichbare Zeile traegt eine
     VF-Gegenzahl (vf_gesamt), und ihre Formel stimmt gegen die eigenen
-    Felder - zwei Rechnungen fuer dieselbe Zahl waeren zwei Zahlen."""
+    Felder - zwei Rechnungen fuer dieselbe Zahl waeren zwei Zahlen. Die
+    VF-Gegenzahl ist die Vodafone-Karte derselben Ratenlaufzeit im selben
+    Band (seit 08.12.2026 tragen auch 36-Raten-Karten eine Zahl, darum ist
+    die VF-Zahl einer 36er-Zeile die 36er-Vodafone-Karte, nicht die
+    guenstigste Karte des Bandes)."""
     vergleichbare = [
         (g, z)
         for g in echt["radar"]["gruppen"]
@@ -1147,7 +1151,7 @@ def test_am_echten_bestand_ist_jede_zahl_gegen_die_vf_zahl_im_selben_band(echt):
             (z["gesamt"] - z["vf_gesamt"]) / z["vf_gesamt"] * 100, 1
         )
         modell = by_id[g["id"]]
-        je_band = band.karten_je_band(modell, echt["band_je_tarif"])
+        je_band = band.karten_je_band(modell, echt["band_je_tarif"], z.get("laufzeit"))
         vf_echt = (je_band.get(z["band"]) or {}).get("Vodafone")
         if vf_echt is not None and vf_echt.get("vergleichbar", True):
             assert z["vf_gesamt"] == vf_echt["gesamt"]
@@ -1344,3 +1348,4 @@ def test_h3_am_echten_bestand_traegt_keine_prozentzahl_zwei_zeitraeume(echt):
                     f"{vf_monate} Monate"
                 )
     assert geprueft, "keine Prozentzahl im Bestand - der Test prueft nichts"
+

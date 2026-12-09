@@ -2466,6 +2466,13 @@ b,strong{font-weight:700}
 .gr-katalog-mod .gr-sp--tco{display:none}
 .gr-katalog-mod.gr-katalog--tco .gr-sp--tco{display:table-cell}
 .gr-katalog-mod.gr-katalog--tco .gr-sp--barpreis{display:none}
+/* Der Aufklapper traegt zwei Tabellen, eine je Ansicht (08.12.2026):
+   die Listungs-Details gehoeren zur Ansicht mit Tarif, die
+   Einmalzahlungs-Zeilen zur Einzelgeraet-Ansicht. Derselbe Schalter
+   wie oben (`gr-katalog--tco` an der Tabelle), kein neues JS. */
+.gr-katalog-mod .gr-k-nur-tco{display:none}
+.gr-katalog-mod.gr-katalog--tco .gr-k-nur-tco{display:block}
+.gr-katalog-mod.gr-katalog--tco .gr-k-nur-barpreis{display:none}
 /* Die Zeile ist ein Aufklapper (Listungs-Details des Modells) - der
    Zeiger sagt es, bevor P4 den Chevron nachliefert. Eine Zeile OHNE
    Details (P5: nur im Bündel, keine Listung) klappt nichts auf und

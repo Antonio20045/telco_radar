@@ -694,7 +694,7 @@ def _grund(kosten) -> str:
 def _phase_ab(tarif: dict, monat: int) -> float | None:
     """Der Betrag, der im gegebenen Monat laut Pflichtdokument gilt - nur wo die
     Quelle den Monat nennt (`tco_kosten.belegte_phasen`, dieselbe Regel wie H)."""
-    phasen = belegte_phasen(phasen_aus_tarifsatz(tarif), tarif.get("laufzeit_monate"))
+    phasen = belegte_phasen(phasen_aus_tarifsatz(tarif))
     for p in phasen:
         if p.von_monat <= monat and (p.bis_monat is None or monat <= p.bis_monat):
             return round(float(p.betrag), 2)

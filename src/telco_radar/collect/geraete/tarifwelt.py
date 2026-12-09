@@ -120,6 +120,16 @@ def _summe_monat(daten: dict) -> float | None:
     return round(sum(zahlen), 2)
 
 
+def _summe_einmal(daten: dict) -> float | None:
+    """Summe der einmaligen Kostenposten; `None`, wenn keine lesbar sind."""
+    posten = ((daten.get("costs") or {}).get("oneTimeCosts") or {}).get("items") or []
+    betraege = [p.get("amount") for p in posten if isinstance(p, dict)]
+    zahlen = [b for b in betraege if isinstance(b, (int, float))]
+    if not zahlen or len(zahlen) != len(betraege):
+        return None
+    return round(sum(zahlen), 2)
+
+
 def _variante(daten: dict) -> dict:
     """Die Variante, die die Antwort selbst ausweist (`hardware.variants`) -
     Geraet, Speicher, Farbe, Barpreis und Lagerbestand dieser EINEN Hardware.
@@ -201,6 +211,7 @@ def lies_produktdetail(text: str, url: str = "") -> dict | None:
         if label not in (_POSTEN_ANSCHLUSS, _POSTEN_VERSAND)
     ]
     geraet_label, geraet_zuzahlung = geraeteposten[0] if geraeteposten else (None, None)
+    kosten = daten.get("costs") or {}
     return {
         "tarif_id": tarif_id,
         "tarif_name": str(tariff.get("name") or tariff.get("nameSlug") or "").strip()
@@ -214,6 +225,16 @@ def lies_produktdetail(text: str, url: str = "") -> dict | None:
         "geraeteposten": len(geraeteposten),
         "versand": posten.get(_POSTEN_VERSAND),
         "monat_posten": _summe_monat(daten),
+        "einmal_posten": _summe_einmal(daten),
+        # Die eigenen Summen des Shops (Tor, 08.12.2026): `oneTimeCosts`
+        # ist Geraet + Anschluss + Versand, `monthlyCosts` die Monatssumme.
+        # `tarifwelt_pruefung` vergleicht sie gegen unsere Summe.
+        "einmal_summe_shop": _zahl(
+            (kosten.get("oneTimeCosts") or {}).get("totalAmount")
+        ),
+        "monat_summe_shop": _zahl(
+            (kosten.get("monthlyCosts") or {}).get("totalAmount")
+        ),
         "anschlusspreis": posten.get(_POSTEN_ANSCHLUSS),
         "doppelkarte": tariff.get("doubleCardAddendum") is not None,
         "cashback": tariff.get("cashback"),
@@ -230,6 +251,13 @@ _NETZ_LABEL = {
     "o2": "o2-Netz",
     "freenet - Telekom": "Telekom-Netz",
     "freenet - Vodafone": "Vodafone-Netz",
+    # Beide laufen im Telefónica-Netz, also im o2-Netz (belegt 08.12.2026,
+    # Detail-Abrufe): "freenet - Telefónica" trägt
+    # `carrierTitleAddition: "im Telefónica Netz"`; "Super Select" trägt
+    # `carrierTitleAddition: "im Telefónica Netz"`,
+    # `contractPartner: "Telefónica"` und die SIM "TEF O2 Triple".
+    "freenet - Telefónica": "o2-Netz",
+    "Super Select": "o2-Netz",
 }
 
 

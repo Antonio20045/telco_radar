@@ -104,7 +104,10 @@ def _pruefe_kosten(satz: dict) -> tuple[str | None, bool]:
     der Summe der monatlichen Posten (hoechstens `MONAT_TOLERANZ` Abweichung),
     Versandposten gleich dem Betrag in `config/versandkosten.yaml` (Abweichung:
     Luecke und Warnung, Config bleibt unveraendert - sie aendert nur eine
-    neue Messung)."""
+    neue Messung). Dazu das Tor ueber die eigenen Summen des Shops
+    (08.12.2026): `oneTimeCosts.totalAmount` + 24 x
+    `monthlyCosts.totalAmount` muss unsere Gesamtsumme sein - sonst keine
+    Zeile, sondern die benannte Luecke."""
     summe = satz.get("monat_posten")
     if summe is None:
         return "monatliche Kostenposten fehlen", False
@@ -114,6 +117,9 @@ def _pruefe_kosten(satz: dict) -> tuple[str | None, bool]:
             f"Monatsposten {summe} ab",
             False,
         )
+    # Der Versand wird VOR den Shop-Summen geprueft: ein veraenderter
+    # Versandposten veraendert auch die Einmal-Summe, und die Luecke soll
+    # den Versand nennen, nicht die Summe.
     zeile = tarifwelt.anbieter_zeile(satz.get("netz")) or ""
     erwartet = versandkosten.versand_fuer(zeile).betrag
     if erwartet is not None and satz.get("versand") != erwartet:
@@ -123,4 +129,46 @@ def _pruefe_kosten(satz: dict) -> tuple[str | None, bool]:
         )
         log.warning("Tarifwelt: %s: %s - Luecke, neu messen", zeile, grund)
         return grund, False
+    einmal_shop = satz.get("einmal_summe_shop")
+    monat_shop = satz.get("monat_summe_shop")
+    if einmal_shop is None or monat_shop is None:
+        return "Shop-Summe totalAmount fehlt (oneTimeCosts/monthlyCosts)", False
+    if round(abs(summe - monat_shop), 2) > MONAT_TOLERANZ:
+        return (
+            f"Monatssumme des Shops {monat_shop} weicht von der Summe der "
+            f"Monatsposten {summe} ab",
+            False,
+        )
+    einmal_posten = satz.get("einmal_posten")
+    if einmal_posten is not None and (
+        round(abs(einmal_posten - einmal_shop), 2) > MONAT_TOLERANZ
+    ):
+        return (
+            f"Einmalsumme des Shops {einmal_shop} weicht von der Summe der "
+            f"Einmalposten {einmal_posten} ab",
+            False,
+        )
+    # Die Geraeterate steht NICHT in den Shop-Summen: `monthlyCosts` traegt
+    # nur den Tarif ("Grundpreis Tarif"), die Rate steht in
+    # `hardware.variants[].monthlyPrice`. Die Shop-Summe fuer unsere
+    # Gesamtsumme ist darum Einmal-Summe + 24 x (Monats-Summe + Geraeterate).
+    unsere_summe = round(
+        satz["geraet_zuzahlung"]
+        + LAUFZEIT_MONATE
+        * (satz["grundgebuehr"] + (satz["geraet_monatsrate"] or 0.0))
+        + satz["anschlusspreis"]
+        + (satz["versand"] or 0.0),
+        2,
+    )
+    shop_summe = round(
+        einmal_shop
+        + LAUFZEIT_MONATE * (monat_shop + (satz["geraet_monatsrate"] or 0.0)),
+        2,
+    )
+    if abs(unsere_summe - shop_summe) > MONAT_TOLERANZ:
+        return (
+            f"Gesamtsumme {unsere_summe} weicht von der Shop-Summe "
+            f"{shop_summe} ab",
+            False,
+        )
     return None, False

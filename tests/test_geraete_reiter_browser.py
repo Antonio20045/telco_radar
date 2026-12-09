@@ -2289,8 +2289,8 @@ def test_b2_zwei_sortierklicks_lassen_den_deckel_nicht_kollabieren(_b5_seite):
     nicht-passende Zeilen in den Deckel rutschen, waehrend die passenden
     dahinter verschwanden - sichtbar fiel von zwoelf auf eins.
 
-    Seit P3 heisst die (jetzt einzige) Preisspalte "Einzelgerätepreis"
-    (`data-sort="preis"`); sortiert wird die Modellzeile. Zwei Klicks
+    Seit P3 heisst die (jetzt einzige) Preisspalte "Einmalzahlung mit
+    Tarif" (`data-sort="preis"`); sortiert wird die Modellzeile. Zwei Klicks
     deckeln nicht: nach AUF- wie nach ABSTEIGEND bleibt die Zahl der
     sichtbaren Zeilen genau der Deckel.
 

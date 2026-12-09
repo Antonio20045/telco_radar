@@ -149,6 +149,38 @@ def test_telekom_ohne_passende_adresse_bleibt_das_feld_leer():
     assert satz["preis"] == 999.0
 
 
+def test_telekom_adresse_nimmt_kein_laengeres_modell_mit_gleichem_anfang():
+    """Der Slug eines Modells darf kein laengeres Modell mit demselben
+    Anfang treffen: „samsung-galaxy-s26" steht auch in
+    „samsung-galaxy-s26plus" - mit Teiltext bekam das Galaxy S26 die
+    Adresse (und damit die Preise) des Galaxy S26+ (belegt 08.12.2026:
+    drei Laeufe lasen 91,60 € statt 70,80 €). Jeder Slug muss ein
+    ganzes Pfadteil der Adresse sein."""
+    links = [
+        "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s26plus/"
+        "white-256-gb?hardwareOnlySale=true&categoryId=smartphones",
+        "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s26-ultra/"
+        "sky-blue-256-gb?hardwareOnlySale=true&categoryId=smartphones",
+    ]
+    eintrag_s26 = {
+        "brandSlug": "samsung",
+        "productSlug": "samsung-galaxy-s26",
+        "variantSlug": "white-256-gb",
+    }
+    assert telekom._passende_adresse(eintrag_s26, links) == ""
+    eintrag_plus = {
+        "brandSlug": "samsung",
+        "productSlug": "samsung-galaxy-s26plus",
+        "variantSlug": "white-256-gb",
+    }
+    assert telekom._passende_adresse(eintrag_plus, links) == links[0]
+    links_mit_s26 = links + [
+        "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s26/"
+        "white-256-gb?hardwareOnlySale=true&categoryId=smartphones",
+    ]
+    assert telekom._passende_adresse(eintrag_s26, links_mit_s26) == links_mit_s26[2]
+
+
 def test_telekom_terabyte_wird_nicht_als_gigabyte_gelesen():
     html = (
         '<script>window.__INITIAL_STATE__ = {"productList": {"data": '
