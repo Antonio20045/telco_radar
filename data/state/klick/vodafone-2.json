@@ -1,1119 +1,20 @@
 {
  "anbieter": "vodafone-2",
- "datum": "2026-12-08",
- "dauer_sekunden": 540.8,
+ "datum": "2026-12-09",
+ "dauer_sekunden": 2971.9,
  "format": 1,
  "frischegrenze_tage": 3,
- "grund": "https://www.vodafone.de/privat/handys/samsung-galaxy-s26-ultra.html: Folgeseite nach 30000 ms nicht geladen",
+ "grund": null,
  "karte": "vodafone.yaml",
- "laufstatus": "gestoert",
+ "laufstatus": "gelesen",
  "lesefrist_tage": 1,
  "name": "Vodafone",
  "seiten": [
   {
-   "adresse": "https://www.vodafone.de/privat/handys/samsung-galaxy-s26-plus.html",
-   "geraet": "samsung-galaxy-s26-plus",
-   "gescheitert": 0,
-   "grund": null,
-   "http_status": 200,
-   "kombinationen": [
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57777&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "256 GB",
-      "tarif": "267"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "665452fc41c60a437204c7fb02010a69c62823bc3dc35244528dbb3f2d839a46",
-      "bildfolge": [
-       {
-        "ansicht": "46da74308c53",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy S26+ · 256 GB"
-       },
-       {
-        "ansicht": "157fd95979cb",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XS"
-       },
-       {
-        "ansicht": "6d1af71d094d",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 49,95 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:02:54Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil XS"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "256 GB",
-      "tarif": "267"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 28.5,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        21.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57777&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "256 GB",
-      "tarif": "268"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "1b692bd744720088ffa2edc23726883b3ce0971eba65117c573d5fcf51480fca",
-      "bildfolge": [
-       {
-        "ansicht": "46da74308c53",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy S26+ · 256 GB"
-       },
-       {
-        "ansicht": "7191b1ea2ca0",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil S"
-       },
-       {
-        "ansicht": "6d1af71d094d",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 59,95 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:02:55Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil S"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "256 GB",
-      "tarif": "268"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 28.5,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        31.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57777&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "256 GB",
-      "tarif": "269"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "ec8e761fbb9b717614d753d4181cc5c13027fc858799039e245362df2dfa7870",
-      "bildfolge": [
-       {
-        "ansicht": "46da74308c53",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy S26+ · 256 GB"
-       },
-       {
-        "ansicht": "fcef59449e02",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil M"
-       },
-       {
-        "ansicht": "6d1af71d094d",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 58,85 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:02:57Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil M"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "256 GB",
-      "tarif": "269"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 28.5,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        30.35
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57777&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "256 GB",
-      "tarif": "270"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "d83adf84cbf9edfaedb0c64f523699c75129b0482e8da7b5ad030637120706ef",
-      "bildfolge": [
-       {
-        "ansicht": "46da74308c53",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy S26+ · 256 GB"
-       },
-       {
-        "ansicht": "5f8285395ca2",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil L"
-       },
-       {
-        "ansicht": "6d1af71d094d",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 65,35 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:02:58Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil L"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "256 GB",
-      "tarif": "270"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 28.5,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        36.85
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57777&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "256 GB",
-      "tarif": "271"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "08af22dac507d48bd9b51f4d76c30468bd4fa564787d01fd28274a424300a816",
-      "bildfolge": [
-       {
-        "ansicht": "46da74308c53",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy S26+ · 256 GB"
-       },
-       {
-        "ansicht": "02f75b7b4f1b",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
-       },
-       {
-        "ansicht": "6d1af71d094d",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 77,85 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:03:00Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil XL"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "256 GB",
-      "tarif": "271"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 28.5,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        49.35
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57777&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "256 GB",
-      "tarif": "267"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "c6a8a752d7ec89271a7f1e28f51fc2265c256403e87ccd679c55e4d6ebc2bd28",
-      "bildfolge": [
-       {
-        "ansicht": "d7a76123acd1",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy S26+ · 256 GB"
-       },
-       {
-        "ansicht": "000d932ddb08",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XS"
-       },
-       {
-        "ansicht": "e089a429c9d4",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 64,20 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:04:00Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil XS"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "256 GB",
-      "tarif": "267"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 42.75,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        21.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57777&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "256 GB",
-      "tarif": "268"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "d3ce04194220b99196f243dd5675cd925648fb41762ac39cb0bd67a4d55f260e",
-      "bildfolge": [
-       {
-        "ansicht": "d7a76123acd1",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy S26+ · 256 GB"
-       },
-       {
-        "ansicht": "6019e93352a5",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil S"
-       },
-       {
-        "ansicht": "e089a429c9d4",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 74,20 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:04:01Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil S"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "256 GB",
-      "tarif": "268"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 42.75,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        31.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57777&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "256 GB",
-      "tarif": "269"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "1dd3c3519c853742c8c100834d9023f512d43a256cfea26d1fed71e4a8d723ac",
-      "bildfolge": [
-       {
-        "ansicht": "d7a76123acd1",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy S26+ · 256 GB"
-       },
-       {
-        "ansicht": "259fd0d00fa0",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil M"
-       },
-       {
-        "ansicht": "e089a429c9d4",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 72,60 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:04:03Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil M"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "256 GB",
-      "tarif": "269"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 42.75,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        29.85
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57777&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "256 GB",
-      "tarif": "270"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "498d4358c0bfc05a0e968fe8a7f610ac34e9496e215426dc71acaf41e1ab6d09",
-      "bildfolge": [
-       {
-        "ansicht": "d7a76123acd1",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy S26+ · 256 GB"
-       },
-       {
-        "ansicht": "cc3be02d9ccf",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil L"
-       },
-       {
-        "ansicht": "e089a429c9d4",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 78,85 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:04:04Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil L"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "256 GB",
-      "tarif": "270"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 42.75,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        36.1
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57777&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "256 GB",
-      "tarif": "271"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "6f53f7be11858049a601599c592268305ceed0c52900fd39519b0a288c5cdfbd",
-      "bildfolge": [
-       {
-        "ansicht": "d7a76123acd1",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy S26+ · 256 GB"
-       },
-       {
-        "ansicht": "17d5349a4aa9",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
-       },
-       {
-        "ansicht": "e089a429c9d4",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 90,60 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:04:06Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil XL"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "256 GB",
-      "tarif": "271"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 42.75,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        47.85
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57777&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
-     "auswahl": {
-      "laufzeit": "12",
-      "speicher": "256 GB",
-      "tarif": "267"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "89d076f2da232c4ab4b8b9875ce67f2bfb7cf65e9996b9f9d72d0225712969e1",
-      "bildfolge": [
-       {
-        "ansicht": "fc5ca7151bdd",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy S26+ · 256 GB"
-       },
-       {
-        "ansicht": "812b27272df3",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XS"
-       },
-       {
-        "ansicht": "64dfc0e71c97",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 12 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 106,95 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:04:57Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil XS"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 12,
-      "speicher": "256 GB",
-      "tarif": "267"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 85.5,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        21.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57777&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
-     "auswahl": {
-      "laufzeit": "12",
-      "speicher": "256 GB",
-      "tarif": "268"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "948e267ae6a9a967554c7689dee505367d4100144182e6807cad26bf1260d162",
-      "bildfolge": [
-       {
-        "ansicht": "fc5ca7151bdd",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy S26+ · 256 GB"
-       },
-       {
-        "ansicht": "989a32e3fcd5",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil S"
-       },
-       {
-        "ansicht": "64dfc0e71c97",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 12 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 116,95 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:04:58Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil S"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 12,
-      "speicher": "256 GB",
-      "tarif": "268"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 85.5,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        31.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57777&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
-     "auswahl": {
-      "laufzeit": "12",
-      "speicher": "256 GB",
-      "tarif": "269"
-     },
-     "befunde": [
-      {
-       "feld": "rate",
-       "grund": "fehlt im Text, Antwort 85,50"
-      },
-      {
-       "feld": "tarifphasen",
-       "grund": "fehlt im Text, Antwort Monat 1–12: 28,35; Monat 13–24: 31,35"
-      }
-     ],
-     "beleg": {
-      "beleg_id": "3359fa4afd53377a6e9c7f460cc206d9f649820b80fd1330e2ce950a4a2632ed",
-      "bildfolge": [
-       {
-        "ansicht": "fc5ca7151bdd",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy S26+ · 256 GB"
-       },
-       {
-        "ansicht": "20b3ea555930",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil M"
-       },
-       {
-        "ansicht": "64dfc0e71c97",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 12 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:05:00Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": "fehlt im Text, Antwort 85,50",
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "status": "befund",
-     "variante": {
-      "laufzeit": 12,
-      "speicher": "256 GB",
-      "tarif": "269"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": null,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": null,
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57777&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
-     "auswahl": {
-      "laufzeit": "12",
-      "speicher": "256 GB",
-      "tarif": "270"
-     },
-     "befunde": [
-      {
-       "feld": "rate",
-       "grund": "fehlt im Text, Antwort 85,50"
-      },
-      {
-       "feld": "tarifphasen",
-       "grund": "fehlt im Text, Antwort Monat 1–12: 33,85; Monat 13–24: 38,35"
-      }
-     ],
-     "beleg": {
-      "beleg_id": "a7e894c747542f8acbfa2cc4011977d398e58007fa13fa9a6b372df2a37d9246",
-      "bildfolge": [
-       {
-        "ansicht": "fc5ca7151bdd",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy S26+ · 256 GB"
-       },
-       {
-        "ansicht": "99c3c1ff27d1",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil L"
-       },
-       {
-        "ansicht": "64dfc0e71c97",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 12 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:05:02Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": "fehlt im Text, Antwort 85,50",
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "status": "befund",
-     "variante": {
-      "laufzeit": 12,
-      "speicher": "256 GB",
-      "tarif": "270"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": null,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": null,
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57777&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
-     "auswahl": {
-      "laufzeit": "12",
-      "speicher": "256 GB",
-      "tarif": "271"
-     },
-     "befunde": [
-      {
-       "feld": "rate",
-       "grund": "fehlt im Text, Antwort 85,50"
-      },
-      {
-       "feld": "tarifphasen",
-       "grund": "fehlt im Text, Antwort Monat 1–12: 43,35; Monat 13–24: 52,35"
-      }
-     ],
-     "beleg": {
-      "beleg_id": "9e24b84da0789d0a06174db94912b24a846a75fa95e8b983778937c8b2827650",
-      "bildfolge": [
-       {
-        "ansicht": "fc5ca7151bdd",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy S26+ · 256 GB"
-       },
-       {
-        "ansicht": "877e16588a9f",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
-       },
-       {
-        "ansicht": "64dfc0e71c97",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 12 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:05:03Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": "fehlt im Text, Antwort 85,50",
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "status": "befund",
-     "variante": {
-      "laufzeit": 12,
-      "speicher": "256 GB",
-      "tarif": "271"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": null,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": null,
-      "volumen_gb": null
-     }
-    }
-   ],
-   "ladung": {
-    "abstand_s": 2.0,
-    "anfragen": 207,
-    "beendet": 206,
-    "dokument": "complete",
-    "geladen": true,
-    "offen": {
-     "tags.vodafone.de": 1
-    },
-    "ohne_antwort_ms": 0,
-    "sekunden": 15.0,
-    "takte_ms": 12700,
-    "wartet_auf": "load"
-   },
-   "speicher_gb": 256,
-   "sperre": null,
-   "status": "gelesen",
-   "stoerung": null,
-   "struktur": {
-    "anteil_felder": 0.14285714285714285,
-    "anteil_knoepfe": 1.0,
-    "felder_gefunden": 15,
-    "felder_gesucht": 105,
-    "knoepfe_gefunden": 26,
-    "knoepfe_gesucht": 26
-   },
-   "verworfen": 15,
-   "zustand": "neu"
-  },
-  {
    "adresse": "https://www.vodafone.de/privat/handys/samsung-galaxy-s26-ultra.html",
    "geraet": "samsung-galaxy-s26-ultra",
    "gescheitert": 0,
-   "grund": "Folgeseite nach 30000 ms nicht geladen",
+   "grund": null,
    "http_status": 200,
    "kombinationen": [
     {
@@ -1125,7 +26,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "3920765d4906bfb178ef53d03032f6d3bec477b86188be97b2c120ab9a8e027a",
+      "beleg_id": "6929653f437af7c1f31d4e5ac1bfd53368a7fa3c883cfb5d60f6f8345e3a9d03",
       "bildfolge": [
        {
         "ansicht": "578a14356072",
@@ -1149,7 +50,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:05:58Z"
+      "zeitpunkt": "2026-12-09T10:00:42Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1196,7 +97,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "20d336488c011a05a66cba949d22ab53c0df6791555dfbd8d269d20715115197",
+      "beleg_id": "dfc48955d6c81335f6100ea6b6cd2d9c7115c0e012b458fee90dd768b85d6187",
       "bildfolge": [
        {
         "ansicht": "578a14356072",
@@ -1220,7 +121,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:06:00Z"
+      "zeitpunkt": "2026-12-09T10:00:45Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1267,7 +168,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "843d682c01d9ddb6cbe9bbc22e4f7e14f4ebf66573404fad9d43c46a0d7c3025",
+      "beleg_id": "a44433fd26af020b8361eec45ab8c00c4ed63cefea69bf4639b30008ae0c5f6c",
       "bildfolge": [
        {
         "ansicht": "578a14356072",
@@ -1291,7 +192,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:06:01Z"
+      "zeitpunkt": "2026-12-09T10:00:47Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1338,7 +239,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "164c94ed93874f9606887b314b32f92dc70ad370ab2a3847e3c06925ddc3be16",
+      "beleg_id": "cae1f722b9d13a5577fcfc4c9f4770b890bcb522cc559695f071c6ff15f12a9a",
       "bildfolge": [
        {
         "ansicht": "578a14356072",
@@ -1362,7 +263,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:06:03Z"
+      "zeitpunkt": "2026-12-09T10:00:49Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1409,7 +310,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "fbfae7316fad70c9a0d85a326332fd53550db407c92bdd7816c5c2c4f82be125",
+      "beleg_id": "3bf1285599b98bf0bb2e9b862003cc3789c811ff0e103d83f6f26859e1a09a23",
       "bildfolge": [
        {
         "ansicht": "578a14356072",
@@ -1433,7 +334,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:06:04Z"
+      "zeitpunkt": "2026-12-09T10:00:51Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1480,7 +381,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "e46c2daba49ca001f5730fa5b9313be861dc828f9c5281d1edc166cb3ac392dc",
+      "beleg_id": "add8f0072cc09b0d3a32988912029bc41c0d41ccec1b2f2fe1ebbcc9927d2706",
       "bildfolge": [
        {
         "ansicht": "229f459c7511",
@@ -1504,7 +405,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:06:55Z"
+      "zeitpunkt": "2026-12-09T10:01:49Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1551,7 +452,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "ad3d0c9fc847642f08d3d2c43cadabd509a61aeb04b7cf0493c81113030020fd",
+      "beleg_id": "de22c58ede46f715629edc4bc7da1c928da87da80e9c36f08bd586ff06ffbc9c",
       "bildfolge": [
        {
         "ansicht": "229f459c7511",
@@ -1575,7 +476,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:06:56Z"
+      "zeitpunkt": "2026-12-09T10:01:51Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1622,7 +523,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "1e3fb345ed3c2a2affc545b20e4c7c34d4038b8c112b9ccc04b07cef2585226d",
+      "beleg_id": "33b343e57ad97dd75a7045d0faaa61501762ccae086aa927165164e979d42017",
       "bildfolge": [
        {
         "ansicht": "229f459c7511",
@@ -1646,7 +547,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:06:58Z"
+      "zeitpunkt": "2026-12-09T10:01:53Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1693,7 +594,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "4352cbeaffc0d9e9020974ae9f3081f877bf31bdf49b0645fbe42dbfdcddb0ee",
+      "beleg_id": "dffb394fb0a364f67d2ee2945b587036be908e8da7320689b6c048f5d2228516",
       "bildfolge": [
        {
         "ansicht": "229f459c7511",
@@ -1717,7 +618,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:06:59Z"
+      "zeitpunkt": "2026-12-09T10:01:55Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1764,7 +665,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "386741c1ba280300239710541e9bfb320f532fb2ea4abcead7a68157b20061f1",
+      "beleg_id": "74005f82713b7438249ff4604d799ca473407714fdb02e7e56c8a1d77c7aa625",
       "bildfolge": [
        {
         "ansicht": "229f459c7511",
@@ -1788,7 +689,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:07:01Z"
+      "zeitpunkt": "2026-12-09T10:01:57Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1835,7 +736,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "26954356f65be18e132a6843819da4bfbe7596d2d76441ab6d9f3990e43063a4",
+      "beleg_id": "3ffaffc4ee65f88596101ca6b4072b41d62a6b60c0a2d3ff0936c764fce4d857",
       "bildfolge": [
        {
         "ansicht": "7e9f45607184",
@@ -1848,7 +749,7 @@
         "text": "Tarif gewählt: Mobil XS"
        },
        {
-        "ansicht": "802c2bbb9bcf",
+        "ansicht": "fe817f3553fb",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 12 Monate"
        },
@@ -1859,7 +760,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:07:53Z"
+      "zeitpunkt": "2026-12-09T10:02:55Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1906,7 +807,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "5847c627ef9d80dcc7127bf828be8791c21a30e55fe1946135509d3918cb7987",
+      "beleg_id": "18b161d072ba4663b8cef7e2ab835fe0a904ac72a43c34445f392629f22f6301",
       "bildfolge": [
        {
         "ansicht": "7e9f45607184",
@@ -1919,7 +820,7 @@
         "text": "Tarif gewählt: Mobil S"
        },
        {
-        "ansicht": "802c2bbb9bcf",
+        "ansicht": "fe817f3553fb",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 12 Monate"
        },
@@ -1930,7 +831,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:07:55Z"
+      "zeitpunkt": "2026-12-09T10:02:57Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -1986,7 +887,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "badff75807164d03975d5c0711fee4292cd9ddd6e1e4fafce0170fa5cc22dd33",
+      "beleg_id": "54e78c3cdc26776c135b3812bd7cd26c84551637b15660404c1a82568b2f1971",
       "bildfolge": [
        {
         "ansicht": "7e9f45607184",
@@ -1999,7 +900,7 @@
         "text": "Tarif gewählt: Mobil M"
        },
        {
-        "ansicht": "802c2bbb9bcf",
+        "ansicht": "fe817f3553fb",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 12 Monate"
        },
@@ -2010,7 +911,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:07:56Z"
+      "zeitpunkt": "2026-12-09T10:02:59Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2056,7 +957,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "cb00d4e2ea2ef01e6332814f3fabf1f35fbc441151245fc0d84d68d77ad2864b",
+      "beleg_id": "1a1e191461e13cfce442bbb5bb7a930404f1efc0dbf5e0078c8d97ab874b96c9",
       "bildfolge": [
        {
         "ansicht": "7e9f45607184",
@@ -2069,7 +970,7 @@
         "text": "Tarif gewählt: Mobil L"
        },
        {
-        "ansicht": "802c2bbb9bcf",
+        "ansicht": "fe817f3553fb",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 12 Monate"
        },
@@ -2080,7 +981,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:07:58Z"
+      "zeitpunkt": "2026-12-09T10:03:01Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2126,7 +1027,7 @@
       }
      ],
      "beleg": {
-      "beleg_id": "f3f3ecc6bf986675e404474724944f52b8e1c564d09185924821ac3a51c613ab",
+      "beleg_id": "72c25f1f61109592b3dd3014f27dc166eba776582e23579e6951fcbcbd6c28a7",
       "bildfolge": [
        {
         "ansicht": "7e9f45607184",
@@ -2139,7 +1040,7 @@
         "text": "Tarif gewählt: Mobil XL"
        },
        {
-        "ansicht": "802c2bbb9bcf",
+        "ansicht": "fe817f3553fb",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 12 Monate"
        },
@@ -2150,7 +1051,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:07:59Z"
+      "zeitpunkt": "2026-12-09T10:03:03Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2187,7 +1088,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "47f942abdf43aa2fca021891dde3b0e4422f882eb0d4086e5ad4e71beff0c889",
+      "beleg_id": "56b7be2f89e6447487ef9a7fcd7d50b62193b6428a466c5a94261fc7889cde3f",
       "bildfolge": [
        {
         "ansicht": "4a245c638112",
@@ -2200,7 +1101,7 @@
         "text": "Tarif gewählt: Mobil XS"
        },
        {
-        "ansicht": "6ab7b5130659",
+        "ansicht": "3ce0e330dab2",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 36 Monate"
        },
@@ -2211,7 +1112,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:08:55Z"
+      "zeitpunkt": "2026-12-09T10:04:02Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2258,7 +1159,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "784dede44e1b9148a0d90c735ea1d1d0224034efac426d9fd13fe2ace233168c",
+      "beleg_id": "7a7e57e8a7758a5a9bf11b60572dd2e0fa9c91deba06dbc5277ebba78346d6bb",
       "bildfolge": [
        {
         "ansicht": "4a245c638112",
@@ -2271,7 +1172,7 @@
         "text": "Tarif gewählt: Mobil S"
        },
        {
-        "ansicht": "6ab7b5130659",
+        "ansicht": "3ce0e330dab2",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 36 Monate"
        },
@@ -2282,7 +1183,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:08:57Z"
+      "zeitpunkt": "2026-12-09T10:04:04Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2329,7 +1230,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "e192bc98a60d91e2e94d74d84484a2b12472bc70d7b01d3c5b3dbd4f128c33ef",
+      "beleg_id": "6c29a8f24471478e279d4b6ba8f110a25e27a059b7f8a9dc5be37936c439846b",
       "bildfolge": [
        {
         "ansicht": "4a245c638112",
@@ -2342,7 +1243,7 @@
         "text": "Tarif gewählt: Mobil M"
        },
        {
-        "ansicht": "6ab7b5130659",
+        "ansicht": "3ce0e330dab2",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 36 Monate"
        },
@@ -2353,7 +1254,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:08:58Z"
+      "zeitpunkt": "2026-12-09T10:04:06Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2400,7 +1301,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "cee58dd2b7f00116e3a26b63c24bcec759c4143010c945bfd3403398295a5d06",
+      "beleg_id": "7692da82cd34423cbf66b1610931c623e1b0646b4413c3197be10fb144899292",
       "bildfolge": [
        {
         "ansicht": "4a245c638112",
@@ -2413,7 +1314,7 @@
         "text": "Tarif gewählt: Mobil L"
        },
        {
-        "ansicht": "6ab7b5130659",
+        "ansicht": "3ce0e330dab2",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 36 Monate"
        },
@@ -2424,7 +1325,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:09:00Z"
+      "zeitpunkt": "2026-12-09T10:04:08Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2471,7 +1372,7 @@
      },
      "befunde": [],
      "beleg": {
-      "beleg_id": "ffa16f57ba37ce745014152ea0df9a33a066c09695a389bb7f8491127a560932",
+      "beleg_id": "3982b95bef69d5652d0f04431c3c8b80cf10ce2a74e7df9bcb621d90acf4aec0",
       "bildfolge": [
        {
         "ansicht": "4a245c638112",
@@ -2484,7 +1385,7 @@
         "text": "Tarif gewählt: Mobil XL"
        },
        {
-        "ansicht": "6ab7b5130659",
+        "ansicht": "3ce0e330dab2",
         "schritt": "laufzeit",
         "text": "Laufzeit und Raten gewählt: 36 Monate"
        },
@@ -2495,7 +1396,7 @@
       ],
       "bildfolge_fehlt": [],
       "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-08T10:09:02Z"
+      "zeitpunkt": "2026-12-09T10:04:10Z"
      },
      "beleg_status": "offen",
      "buendel": null,
@@ -2532,188 +1433,2552 @@
       ],
       "volumen_gb": null
      }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57790&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512 GB",
+      "tarif": "267"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "799c49daff48f9f8a04cbaa14fd0e5fdf7ac98886c822ae195c166b131426f80",
+      "bildfolge": [
+       {
+        "ansicht": "3a202dc0c53f",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Galaxy S26 Ultra · 512 GB"
+       },
+       {
+        "ansicht": "b39c536279cd",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XS"
+       },
+       {
+        "ansicht": "2b448fec53c5",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 72,45 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-09T10:05:13Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
+      "tarifname": "Mobil XS"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512 GB",
+      "tarif": "267"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": 51.0,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        21.45
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57790&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512 GB",
+      "tarif": "268"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "b83d0f2778539185554729a78035a9739c6629414c3227ac8cebada3ea0f1fe2",
+      "bildfolge": [
+       {
+        "ansicht": "3a202dc0c53f",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Galaxy S26 Ultra · 512 GB"
+       },
+       {
+        "ansicht": "7e5e0a51db47",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil S"
+       },
+       {
+        "ansicht": "2b448fec53c5",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 82,45 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-09T10:05:15Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
+      "tarifname": "Mobil S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512 GB",
+      "tarif": "268"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": 51.0,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        31.45
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57790&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512 GB",
+      "tarif": "269"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "f8f672fd8c2f0566ef71d4df95149dff167af0917c3c2b2fb2cf3bbc4319bcd2",
+      "bildfolge": [
+       {
+        "ansicht": "3a202dc0c53f",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Galaxy S26 Ultra · 512 GB"
+       },
+       {
+        "ansicht": "af2f068c8f54",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil M"
+       },
+       {
+        "ansicht": "2b448fec53c5",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 80,85 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-09T10:05:17Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
+      "tarifname": "Mobil M"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512 GB",
+      "tarif": "269"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": 51.0,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        29.85
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57790&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512 GB",
+      "tarif": "270"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "f44a5580b74bb1e4917679fe6f5d018f7075d25e1e5fd28923959fe18a787f0b",
+      "bildfolge": [
+       {
+        "ansicht": "3a202dc0c53f",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Galaxy S26 Ultra · 512 GB"
+       },
+       {
+        "ansicht": "7200d0a6d221",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil L"
+       },
+       {
+        "ansicht": "2b448fec53c5",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 87,10 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-09T10:05:19Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
+      "tarifname": "Mobil L"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512 GB",
+      "tarif": "270"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": 51.0,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        36.1
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57790&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512 GB",
+      "tarif": "271"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "7f449ea78d9f146f3cf7eb09f5fe0463162abbb3847ea1f3e1345866cf3747f8",
+      "bildfolge": [
+       {
+        "ansicht": "3a202dc0c53f",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Galaxy S26 Ultra · 512 GB"
+       },
+       {
+        "ansicht": "b7bb763ddc47",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "2b448fec53c5",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 24 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 98,85 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-09T10:05:21Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
+      "tarifname": "Mobil XL"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512 GB",
+      "tarif": "271"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": 51.0,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        47.85
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57790&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "512 GB",
+      "tarif": "267"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "96e16110e35eb8ac6182417725868a944d93bc37689e1c25aef338097ee1276a",
+      "bildfolge": [
+       {
+        "ansicht": "bbc4d310d1ba",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Galaxy S26 Ultra · 512 GB"
+       },
+       {
+        "ansicht": "9e3cf81bdfcc",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XS"
+       },
+       {
+        "ansicht": "fe817f3553fb",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 123,45 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-09T10:06:32Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
+      "tarifname": "Mobil XS"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "512 GB",
+      "tarif": "267"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": 102.0,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        21.45
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57790&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "512 GB",
+      "tarif": "268"
+     },
+     "befunde": [],
+     "beleg": {
+      "beleg_id": "4555e01dab7c30517456ad7fffaf43da5f0395fbc8e0fb810a4d8856802080af",
+      "bildfolge": [
+       {
+        "ansicht": "bbc4d310d1ba",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Galaxy S26 Ultra · 512 GB"
+       },
+       {
+        "ansicht": "d0a3f9159e01",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil S"
+       },
+       {
+        "ansicht": "fe817f3553fb",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: monatlich 133,45 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-09T10:06:35Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": null,
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "nachweise": {
+      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
+      "tarifname": "Mobil S"
+     },
+     "status": "erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "512 GB",
+      "tarif": "268"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": 102.0,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": [
+       [
+        1,
+        24,
+        31.45
+       ]
+      ],
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57790&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "512 GB",
+      "tarif": "269"
+     },
+     "befunde": [
+      {
+       "feld": "rate",
+       "grund": "fehlt im Text, Antwort 102,00"
+      },
+      {
+       "feld": "tarifphasen",
+       "grund": "fehlt im Text, Antwort Monat 1–12: 28,35; Monat 13–24: 31,35"
+      }
+     ],
+     "beleg": {
+      "beleg_id": "4e81d5f3d17f9b5808b7101d26daf3ec9fabe73d62374603adcd61bec2c36114",
+      "bildfolge": [
+       {
+        "ansicht": "bbc4d310d1ba",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Galaxy S26 Ultra · 512 GB"
+       },
+       {
+        "ansicht": "f7a8109e1980",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil M"
+       },
+       {
+        "ansicht": "fe817f3553fb",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-09T10:06:37Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": "fehlt im Text, Antwort 102,00",
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "status": "befund",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "512 GB",
+      "tarif": "269"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57790&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "512 GB",
+      "tarif": "270"
+     },
+     "befunde": [
+      {
+       "feld": "rate",
+       "grund": "fehlt im Text, Antwort 102,00"
+      },
+      {
+       "feld": "tarifphasen",
+       "grund": "fehlt im Text, Antwort Monat 1–12: 33,85; Monat 13–24: 38,35"
+      }
+     ],
+     "beleg": {
+      "beleg_id": "77495fcfb085265c241b5e2fb235ca92d84698fac7834f21112708d2df494a74",
+      "bildfolge": [
+       {
+        "ansicht": "bbc4d310d1ba",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Galaxy S26 Ultra · 512 GB"
+       },
+       {
+        "ansicht": "e4cb9edbb06d",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil L"
+       },
+       {
+        "ansicht": "fe817f3553fb",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-09T10:06:39Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": "fehlt im Text, Antwort 102,00",
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "status": "befund",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "512 GB",
+      "tarif": "270"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57790&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "512 GB",
+      "tarif": "271"
+     },
+     "befunde": [
+      {
+       "feld": "rate",
+       "grund": "fehlt im Text, Antwort 102,00"
+      },
+      {
+       "feld": "tarifphasen",
+       "grund": "fehlt im Text, Antwort Monat 1–12: 43,35; Monat 13–24: 52,35"
+      }
+     ],
+     "beleg": {
+      "beleg_id": "f467c2d06f0f730a7cb1b0226c085ea98a27f0f8bb409e9d0ef37132b59abd06",
+      "bildfolge": [
+       {
+        "ansicht": "bbc4d310d1ba",
+        "schritt": "geraet_speicher",
+        "text": "Gerät und Speicher gewählt: Galaxy S26 Ultra · 512 GB"
+       },
+       {
+        "ansicht": "868ce10cbcf9",
+        "schritt": "tarif",
+        "text": "Tarif gewählt: Mobil XL"
+       },
+       {
+        "ansicht": "fe817f3553fb",
+        "schritt": "laufzeit",
+        "text": "Laufzeit und Raten gewählt: 12 Monate"
+       },
+       {
+        "schritt": "preis",
+        "text": "Im Bild: Zuzahlung 1,00 €"
+       }
+      ],
+      "bildfolge_fehlt": [],
+      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
+      "zeitpunkt": "2026-12-09T10:06:41Z"
+     },
+     "beleg_status": "offen",
+     "buendel": null,
+     "grund": "fehlt im Text, Antwort 102,00",
+     "luecken": [
+      "ratenzahl",
+      "tarifbindung",
+      "anschluss",
+      "volumen_gb",
+      "einmalzahlung"
+     ],
+     "status": "befund",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "512 GB",
+      "tarif": "271"
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": 1.0,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "1 TB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knopf für speicher nicht klickbar: Locator.click: Timeout 15000ms exceeded.",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "1 TB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "1 TB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knopf für speicher nicht klickbar: Locator.click: Timeout 15000ms exceeded.",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "1 TB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "1 TB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knopf für speicher nicht klickbar: Locator.click: Timeout 15000ms exceeded.",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "1 TB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
     }
    ],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 213,
-    "beendet": 212,
+    "anfragen": 214,
+    "beendet": 213,
+    "dokument": "complete",
+    "geladen": true,
+    "offen": {
+     "cdn.dimml.io": 1,
+     "collect.vodafone.de": 1,
+     "tags.vodafone.de": 1
+    },
+    "ohne_antwort_ms": 0,
+    "sekunden": 19.4,
+    "takte_ms": 16500,
+    "wartet_auf": "load"
+   },
+   "speicher_gb": 256,
+   "sperre": null,
+   "status": "gelesen",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": 0.14285714285714285,
+    "anteil_knoepfe": 1.0,
+    "felder_gefunden": 30,
+    "felder_gesucht": 210,
+    "knoepfe_gefunden": 53,
+    "knoepfe_gesucht": 53
+   },
+   "verworfen": 36,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://www.vodafone.de/privat/handys/google-pixel-10.html",
+   "geraet": "google-pixel-10",
+   "gescheitert": 0,
+   "grund": "Kanarienwert fehlt: #device-details-offer-summary-card a[aria-label^=\"Zur Tarifauswahl\"] [aria-label] ohne „Pixel 10“",
+   "http_status": 200,
+   "kombinationen": [],
+   "ladung": {
+    "abstand_s": 2.0,
+    "anfragen": 112,
+    "beendet": 113,
+    "dokument": "complete",
+    "geladen": true,
+    "offen": {},
+    "ohne_antwort_ms": 0,
+    "sekunden": 14.3,
+    "takte_ms": 10800,
+    "wartet_auf": "load"
+   },
+   "speicher_gb": 128,
+   "sperre": null,
+   "status": "gestoert",
+   "stoerung": "seitenform",
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": null,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 0,
+    "knoepfe_gesucht": 0
+   },
+   "verworfen": 2,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://www.vodafone.de/privat/handys/google-pixel-10-pro.html",
+   "geraet": "google-pixel-10-pro",
+   "gescheitert": 0,
+   "grund": "Kanarienwert fehlt: #device-details-offer-summary-card a[aria-label^=\"Zur Tarifauswahl\"] [aria-label] ohne „Pixel 10 Pro“",
+   "http_status": 200,
+   "kombinationen": [],
+   "ladung": {
+    "abstand_s": 2.0,
+    "anfragen": 105,
+    "beendet": 104,
+    "dokument": "complete",
+    "geladen": true,
+    "offen": {
+     "cdn.dimml.io": 1,
+     "collect.vodafone.de": 1,
+     "tags.vodafone.de": 1
+    },
+    "ohne_antwort_ms": 0,
+    "sekunden": 12.7,
+    "takte_ms": 9100,
+    "wartet_auf": "load"
+   },
+   "speicher_gb": 128,
+   "sperre": null,
+   "status": "gestoert",
+   "stoerung": "seitenform",
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": null,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 0,
+    "knoepfe_gesucht": 0
+   },
+   "verworfen": 2,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://www.vodafone.de/privat/handys/google-pixel-10-pro-xl.html",
+   "geraet": "google-pixel-10-pro-xl",
+   "gescheitert": 0,
+   "grund": "Kanarienwert fehlt: #device-details-offer-summary-card a[aria-label^=\"Zur Tarifauswahl\"] [aria-label] ohne „Pixel 10 Pro XL“",
+   "http_status": 200,
+   "kombinationen": [],
+   "ladung": {
+    "abstand_s": 2.0,
+    "anfragen": 111,
+    "beendet": 107,
+    "dokument": "complete",
+    "geladen": true,
+    "offen": {
+     "collect.vodafone.de": 1,
+     "tags.vodafone.de": 1,
+     "www.vodafone.de": 4
+    },
+    "ohne_antwort_ms": 450,
+    "sekunden": 15.4,
+    "takte_ms": 11550,
+    "wartet_auf": "load"
+   },
+   "speicher_gb": 256,
+   "sperre": null,
+   "status": "gestoert",
+   "stoerung": "seitenform",
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": null,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 0,
+    "knoepfe_gesucht": 0
+   },
+   "verworfen": 2,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://www.vodafone.de/privat/handys/google-pixel-10a.html",
+   "geraet": "google-pixel-10a",
+   "gescheitert": 0,
+   "grund": null,
+   "http_status": 200,
+   "kombinationen": [
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "128 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "128 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "128 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "128 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "128 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "128 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    }
+   ],
+   "ladung": {
+    "abstand_s": 2.0,
+    "anfragen": 210,
+    "beendet": 209,
+    "dokument": "complete",
+    "geladen": true,
+    "offen": {
+     "cdn.dimml.io": 1,
+     "collect.vodafone.de": 1,
+     "tags.vodafone.de": 1
+    },
+    "ohne_antwort_ms": 200,
+    "sekunden": 20.8,
+    "takte_ms": 17600,
+    "wartet_auf": "load"
+   },
+   "speicher_gb": 128,
+   "sperre": null,
+   "status": "gelesen",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": 0.7272727272727273,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 8,
+    "knoepfe_gesucht": 11
+   },
+   "verworfen": 15,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://www.vodafone.de/privat/handys/google-pixel-11.html",
+   "geraet": "google-pixel-11",
+   "gescheitert": 0,
+   "grund": null,
+   "http_status": 200,
+   "kombinationen": [
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knopf für speicher nicht klickbar: Locator.click: Timeout 15000ms exceeded.",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knopf für speicher nicht klickbar: Locator.click: Timeout 15000ms exceeded.",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knopf für speicher nicht klickbar: Locator.click: Timeout 15000ms exceeded.",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    }
+   ],
+   "ladung": {
+    "abstand_s": 2.0,
+    "anfragen": 187,
+    "beendet": 181,
+    "dokument": "complete",
+    "geladen": true,
+    "offen": {
+     "collect.vodafone.de": 1,
+     "tags.vodafone.de": 1,
+     "www.vodafone.de": 5
+    },
+    "ohne_antwort_ms": 0,
+    "sekunden": 16.0,
+    "takte_ms": 13550,
+    "wartet_auf": "load"
+   },
+   "speicher_gb": 256,
+   "sperre": null,
+   "status": "gelesen",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": 0.7857142857142857,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 11,
+    "knoepfe_gesucht": 14
+   },
+   "verworfen": 22,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://www.vodafone.de/privat/handys/google-pixel-11-pro.html",
+   "geraet": "google-pixel-11-pro",
+   "gescheitert": 0,
+   "grund": null,
+   "http_status": 200,
+   "kombinationen": [
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knopf für speicher nicht klickbar: Locator.click: Timeout 15000ms exceeded.",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knopf für speicher nicht klickbar: Locator.click: Timeout 15000ms exceeded.",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knopf für speicher nicht klickbar: Locator.click: Timeout 15000ms exceeded.",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    }
+   ],
+   "ladung": {
+    "abstand_s": 2.0,
+    "anfragen": 190,
+    "beendet": 188,
+    "dokument": "complete",
+    "geladen": true,
+    "offen": {
+     "collect.vodafone.de": 1,
+     "tags.vodafone.de": 1,
+     "www.vodafone.de": 1
+    },
+    "ohne_antwort_ms": 0,
+    "sekunden": 17.1,
+    "takte_ms": 14600,
+    "wartet_auf": "load"
+   },
+   "speicher_gb": 256,
+   "sperre": null,
+   "status": "gelesen",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": 0.7857142857142857,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 11,
+    "knoepfe_gesucht": 14
+   },
+   "verworfen": 21,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://www.vodafone.de/privat/handys/google-pixel-11-pro-fold.html",
+   "geraet": "google-pixel-11-pro-fold",
+   "gescheitert": 0,
+   "grund": null,
+   "http_status": 200,
+   "kombinationen": [
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    }
+   ],
+   "ladung": {
+    "abstand_s": 2.0,
+    "anfragen": 136,
+    "beendet": 136,
+    "dokument": "complete",
+    "geladen": true,
+    "offen": {},
+    "ohne_antwort_ms": 0,
+    "sekunden": 17.8,
+    "takte_ms": 15350,
+    "wartet_auf": "load"
+   },
+   "speicher_gb": 256,
+   "sperre": null,
+   "status": "gelesen",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": 0.7272727272727273,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 8,
+    "knoepfe_gesucht": 11
+   },
+   "verworfen": 18,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://www.vodafone.de/privat/handys/google-pixel-11-pro-xl.html",
+   "geraet": "google-pixel-11-pro-xl",
+   "gescheitert": 0,
+   "grund": null,
+   "http_status": 200,
+   "kombinationen": [
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    }
+   ],
+   "ladung": {
+    "abstand_s": 2.0,
+    "anfragen": 137,
+    "beendet": 133,
+    "dokument": "complete",
+    "geladen": true,
+    "offen": {
+     "collect.vodafone.de": 1,
+     "www.vodafone.de": 4
+    },
+    "ohne_antwort_ms": 0,
+    "sekunden": 16.6,
+    "takte_ms": 13300,
+    "wartet_auf": "load"
+   },
+   "speicher_gb": 256,
+   "sperre": null,
+   "status": "gelesen",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": 0.7,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 14,
+    "knoepfe_gesucht": 20
+   },
+   "verworfen": 36,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://www.vodafone.de/privat/handys/samsung-galaxy-z-flip7.html",
+   "geraet": "samsung-galaxy-z-flip-7",
+   "gescheitert": 0,
+   "grund": "Kanarienwert fehlt: #device-details-offer-summary-card a[aria-label^=\"Zur Tarifauswahl\"] [aria-label] ohne „Galaxy Z Flip7“ oder „Galaxy Z Flip 7“",
+   "http_status": 200,
+   "kombinationen": [],
+   "ladung": {
+    "abstand_s": 2.0,
+    "anfragen": 118,
+    "beendet": 113,
+    "dokument": "complete",
+    "geladen": true,
+    "offen": {
+     "tags.vodafone.de": 1,
+     "www.vodafone.de": 4
+    },
+    "ohne_antwort_ms": 0,
+    "sekunden": 15.0,
+    "takte_ms": 11500,
+    "wartet_auf": "load"
+   },
+   "speicher_gb": 256,
+   "sperre": null,
+   "status": "gestoert",
+   "stoerung": "seitenform",
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": null,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 0,
+    "knoepfe_gesucht": 0
+   },
+   "verworfen": 2,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://www.vodafone.de/privat/handys/samsung-galaxy-z-flip8.html",
+   "geraet": "samsung-galaxy-z-flip8",
+   "gescheitert": 0,
+   "grund": null,
+   "http_status": 200,
+   "kombinationen": [
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    }
+   ],
+   "ladung": {
+    "abstand_s": 2.0,
+    "anfragen": 219,
+    "beendet": 218,
+    "dokument": "complete",
+    "geladen": true,
+    "offen": {
+     "cdn.dimml.io": 1,
+     "collect.vodafone.de": 1,
+     "tags.vodafone.de": 1
+    },
+    "ohne_antwort_ms": 0,
+    "sekunden": 20.8,
+    "takte_ms": 17850,
+    "wartet_auf": "load"
+   },
+   "speicher_gb": 256,
+   "sperre": null,
+   "status": "gelesen",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": 0.7,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 14,
+    "knoepfe_gesucht": 20
+   },
+   "verworfen": 36,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://www.vodafone.de/privat/handys/samsung-galaxy-z-fold7.html",
+   "geraet": "samsung-galaxy-z-fold-7",
+   "gescheitert": 0,
+   "grund": null,
+   "http_status": 200,
+   "kombinationen": [
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    }
+   ],
+   "ladung": {
+    "abstand_s": 2.0,
+    "anfragen": 197,
+    "beendet": 196,
     "dokument": "complete",
     "geladen": true,
     "offen": {
      "tags.vodafone.de": 1
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 20.9,
-    "takte_ms": 18200,
+    "sekunden": 18.0,
+    "takte_ms": 15300,
     "wartet_auf": "load"
    },
    "speicher_gb": 256,
    "sperre": null,
-   "status": "gestoert",
+   "status": "gelesen",
    "stoerung": null,
    "struktur": {
-    "anteil_felder": 0.14285714285714285,
-    "anteil_knoepfe": 1.0,
-    "felder_gefunden": 20,
-    "felder_gesucht": 140,
-    "knoepfe_gefunden": 36,
-    "knoepfe_gesucht": 36
+    "anteil_felder": null,
+    "anteil_knoepfe": 0.7272727272727273,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 8,
+    "knoepfe_gesucht": 11
    },
-   "verworfen": 24,
-   "zustand": "neu"
-  },
-  {
-   "adresse": "https://www.vodafone.de/privat/handys/google-pixel-10.html",
-   "geraet": "google-pixel-10",
-   "grund": "nach Störung keine weitere Anfrage (CLAUDE.md Regel 4): Folgeseite nach 30000 ms nicht geladen",
-   "http_status": null,
-   "kombinationen": [],
-   "speicher_gb": 128,
-   "sperre": null,
-   "status": "nicht_besucht",
-   "zustand": "neu"
-  },
-  {
-   "adresse": "https://www.vodafone.de/privat/handys/google-pixel-10-pro.html",
-   "geraet": "google-pixel-10-pro",
-   "grund": "nach Störung keine weitere Anfrage (CLAUDE.md Regel 4): Folgeseite nach 30000 ms nicht geladen",
-   "http_status": null,
-   "kombinationen": [],
-   "speicher_gb": 128,
-   "sperre": null,
-   "status": "nicht_besucht",
-   "zustand": "neu"
-  },
-  {
-   "adresse": "https://www.vodafone.de/privat/handys/google-pixel-10-pro-xl.html",
-   "geraet": "google-pixel-10-pro-xl",
-   "grund": "nach Störung keine weitere Anfrage (CLAUDE.md Regel 4): Folgeseite nach 30000 ms nicht geladen",
-   "http_status": null,
-   "kombinationen": [],
-   "speicher_gb": 256,
-   "sperre": null,
-   "status": "nicht_besucht",
-   "zustand": "neu"
-  },
-  {
-   "adresse": "https://www.vodafone.de/privat/handys/google-pixel-10a.html",
-   "geraet": "google-pixel-10a",
-   "grund": "nach Störung keine weitere Anfrage (CLAUDE.md Regel 4): Folgeseite nach 30000 ms nicht geladen",
-   "http_status": null,
-   "kombinationen": [],
-   "speicher_gb": 128,
-   "sperre": null,
-   "status": "nicht_besucht",
-   "zustand": "neu"
-  },
-  {
-   "adresse": "https://www.vodafone.de/privat/handys/google-pixel-11.html",
-   "geraet": "google-pixel-11",
-   "grund": "nach Störung keine weitere Anfrage (CLAUDE.md Regel 4): Folgeseite nach 30000 ms nicht geladen",
-   "http_status": null,
-   "kombinationen": [],
-   "speicher_gb": 256,
-   "sperre": null,
-   "status": "nicht_besucht",
-   "zustand": "neu"
-  },
-  {
-   "adresse": "https://www.vodafone.de/privat/handys/google-pixel-11-pro.html",
-   "geraet": "google-pixel-11-pro",
-   "grund": "nach Störung keine weitere Anfrage (CLAUDE.md Regel 4): Folgeseite nach 30000 ms nicht geladen",
-   "http_status": null,
-   "kombinationen": [],
-   "speicher_gb": 256,
-   "sperre": null,
-   "status": "nicht_besucht",
-   "zustand": "neu"
-  },
-  {
-   "adresse": "https://www.vodafone.de/privat/handys/google-pixel-11-pro-fold.html",
-   "geraet": "google-pixel-11-pro-fold",
-   "grund": "nach Störung keine weitere Anfrage (CLAUDE.md Regel 4): Folgeseite nach 30000 ms nicht geladen",
-   "http_status": null,
-   "kombinationen": [],
-   "speicher_gb": 256,
-   "sperre": null,
-   "status": "nicht_besucht",
-   "zustand": "neu"
-  },
-  {
-   "adresse": "https://www.vodafone.de/privat/handys/google-pixel-11-pro-xl.html",
-   "geraet": "google-pixel-11-pro-xl",
-   "grund": "nach Störung keine weitere Anfrage (CLAUDE.md Regel 4): Folgeseite nach 30000 ms nicht geladen",
-   "http_status": null,
-   "kombinationen": [],
-   "speicher_gb": 256,
-   "sperre": null,
-   "status": "nicht_besucht",
-   "zustand": "neu"
-  },
-  {
-   "adresse": "https://www.vodafone.de/privat/handys/samsung-galaxy-z-flip7.html",
-   "geraet": "samsung-galaxy-z-flip-7",
-   "grund": "nach Störung keine weitere Anfrage (CLAUDE.md Regel 4): Folgeseite nach 30000 ms nicht geladen",
-   "http_status": null,
-   "kombinationen": [],
-   "speicher_gb": 256,
-   "sperre": null,
-   "status": "nicht_besucht",
-   "zustand": "neu"
-  },
-  {
-   "adresse": "https://www.vodafone.de/privat/handys/samsung-galaxy-z-flip8.html",
-   "geraet": "samsung-galaxy-z-flip8",
-   "grund": "nach Störung keine weitere Anfrage (CLAUDE.md Regel 4): Folgeseite nach 30000 ms nicht geladen",
-   "http_status": null,
-   "kombinationen": [],
-   "speicher_gb": 256,
-   "sperre": null,
-   "status": "nicht_besucht",
-   "zustand": "neu"
-  },
-  {
-   "adresse": "https://www.vodafone.de/privat/handys/samsung-galaxy-z-fold7.html",
-   "geraet": "samsung-galaxy-z-fold-7",
-   "grund": "nach Störung keine weitere Anfrage (CLAUDE.md Regel 4): Folgeseite nach 30000 ms nicht geladen",
-   "http_status": null,
-   "kombinationen": [],
-   "speicher_gb": 256,
-   "sperre": null,
-   "status": "nicht_besucht",
+   "verworfen": 18,
    "zustand": "neu"
   },
   {
    "adresse": "https://www.vodafone.de/privat/handys/samsung-galaxy-z-fold8.html",
    "geraet": "samsung-galaxy-z-fold8",
-   "grund": "nach Störung keine weitere Anfrage (CLAUDE.md Regel 4): Folgeseite nach 30000 ms nicht geladen",
-   "http_status": null,
-   "kombinationen": [],
+   "gescheitert": 0,
+   "grund": null,
+   "http_status": 200,
+   "kombinationen": [
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "512 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    }
+   ],
+   "ladung": {
+    "abstand_s": 2.0,
+    "anfragen": 212,
+    "beendet": 211,
+    "dokument": "complete",
+    "geladen": true,
+    "offen": {
+     "cdn.dimml.io": 1,
+     "collect.vodafone.de": 1,
+     "tags.vodafone.de": 1
+    },
+    "ohne_antwort_ms": 0,
+    "sekunden": 18.9,
+    "takte_ms": 15950,
+    "wartet_auf": "load"
+   },
    "speicher_gb": 256,
    "sperre": null,
-   "status": "nicht_besucht",
+   "status": "gelesen",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": 0.7,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 14,
+    "knoepfe_gesucht": 20
+   },
+   "verworfen": 36,
+   "zustand": "neu"
+  },
+  {
+   "adresse": "https://www.vodafone.de/privat/handys/samsung-galaxy-s26-plus.html",
+   "geraet": "samsung-galaxy-s26-plus",
+   "gescheitert": 0,
+   "grund": null,
+   "http_status": 200,
+   "kombinationen": [
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "36",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 36,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "24",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 24,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    },
+    {
+     "antwort_url": null,
+     "auswahl": {
+      "laufzeit": "12",
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
+     "buendel": null,
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
+     "variante": {
+      "laufzeit": 12,
+      "speicher": "256 GB",
+      "tarif": null
+     },
+     "werte": {
+      "anschluss": null,
+      "anzahlung": null,
+      "rate": null,
+      "ratenzahl": null,
+      "tarifbindung": null,
+      "tarifphasen": null,
+      "volumen_gb": null
+     }
+    }
+   ],
+   "ladung": {
+    "abstand_s": 2.0,
+    "anfragen": 203,
+    "beendet": 201,
+    "dokument": "complete",
+    "geladen": true,
+    "offen": {
+     "collect.vodafone.de": 1,
+     "tags.vodafone.de": 1,
+     "www.vodafone.de": 1
+    },
+    "ohne_antwort_ms": 0,
+    "sekunden": 17.6,
+    "takte_ms": 13650,
+    "wartet_auf": "load"
+   },
+   "speicher_gb": 256,
+   "sperre": null,
+   "status": "gelesen",
+   "stoerung": null,
+   "struktur": {
+    "anteil_felder": null,
+    "anteil_knoepfe": 0.7272727272727273,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 8,
+    "knoepfe_gesucht": 11
+   },
+   "verworfen": 18,
    "zustand": "neu"
   }
  ],
  "seitengrund": null,
  "seitenstand": null,
  "ueberfaellig": [
-  "https://www.vodafone.de/privat/handys/samsung-galaxy-s26-ultra.html",
   "https://www.vodafone.de/privat/handys/google-pixel-10.html",
   "https://www.vodafone.de/privat/handys/google-pixel-10-pro.html",
   "https://www.vodafone.de/privat/handys/google-pixel-10-pro-xl.html",
-  "https://www.vodafone.de/privat/handys/google-pixel-10a.html",
-  "https://www.vodafone.de/privat/handys/google-pixel-11.html",
-  "https://www.vodafone.de/privat/handys/google-pixel-11-pro.html",
-  "https://www.vodafone.de/privat/handys/google-pixel-11-pro-fold.html",
-  "https://www.vodafone.de/privat/handys/google-pixel-11-pro-xl.html",
-  "https://www.vodafone.de/privat/handys/samsung-galaxy-z-flip7.html",
-  "https://www.vodafone.de/privat/handys/samsung-galaxy-z-flip8.html",
-  "https://www.vodafone.de/privat/handys/samsung-galaxy-z-fold7.html",
-  "https://www.vodafone.de/privat/handys/samsung-galaxy-z-fold8.html"
+  "https://www.vodafone.de/privat/handys/samsung-galaxy-z-flip7.html"
  ],
  "uebersichten": [],
  "vertragsform": "tarif_plus_ratenkauf",
- "zeitbudget_sekunden": 10279
+ "zeitbudget_sekunden": 10255
 }
