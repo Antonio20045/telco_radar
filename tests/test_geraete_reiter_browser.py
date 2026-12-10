@@ -29,6 +29,7 @@ import contextlib
 import functools
 import http.server
 import json
+import math
 import re
 import shutil
 import socket
@@ -387,6 +388,27 @@ def _seite(tmp_path_factory, chromium):
     )
     (state / "tarife.jsonl").write_text(
         "\n".join(json.dumps(t) for t in mit_leiter(_TARIFE)) + "\n", encoding="utf-8"
+    )
+    # Die Einmalzahlungs-Tabelle (08.12.2026): Seit die Einzelgerät-Ansicht
+    # die Einmalzahlung aus der Tabelle zeigt, trägt `data-s-preis` den
+    # Einmalzahlungs-Rohwert - ohne Tabelle ist er überall leer, und der
+    # Sortier-Test hat nichts zu sortieren (alle NaN). Drei Zeilen für die
+    # drei ersten Katalogmodelle, mit drei verschiedenen Summen; die
+    # Bausteine gehen auf (Gerät einmalig + Tarif x 24 + Anschluss +
+    # Versand = Summe, Versand 0,00 Euro = Telekom-Festwert).
+    tabelle = root / "outputs" / "poc-daten"
+    tabelle.mkdir(parents=True)
+    (tabelle / "tabelle-alle.csv").write_text(
+        "zahlweise,geraet,speicher_gb,farbe,tarif_name,geraet_zuzahlung,"
+        "tarif_monatlich,anschlusspreis,gesamtkosten_eur,zeitraum_monate,"
+        "anbieter,quelle_url,abgerufen_am\n"
+        "Einmalzahlung mit Tarif,iPhone 119,256,,MagentaMobil M,1.00,54.95,"
+        "0.00,1319.80,24,Telekom,https://example.de/einmal/iphone-119,2026-09-04\n"
+        "Einmalzahlung mit Tarif,Galaxy S218,256,,MagentaMobil M,1.00,44.95,"
+        "0.00,1079.80,24,Telekom,https://example.de/einmal/galaxy-s218,2026-09-04\n"
+        "Einmalzahlung mit Tarif,iPhone 117,256,,MagentaMobil M,1.00,34.95,"
+        "0.00,839.80,24,Telekom,https://example.de/einmal/iphone-117,2026-09-04\n",
+        encoding="utf-8",
     )
     reports = root / "data" / "reports"
     reports.mkdir(parents=True)
@@ -1790,15 +1812,27 @@ def test_ein_klick_auf_den_spaltenkopf_sortiert_nach_dem_rohwert(
         der Vorgabe absteigend (so liefert `geraete_alarme.zeilen()`), und
         ein Klick darauf dreht sie folglich auf aufsteigend. Ein Test, der
         auf dem ersten Klick "absteigend" verlangt, misst nicht die
-        Sortierung, sondern die Vorbelegung."""
+        Sortierung, sondern die Vorbelegung.
+
+        P3 (17.09.2026): eine Zeile OHNE Wert in dieser Spalte faellt ans
+        ENDE - in BEIDEN Richtungen. `parseFloat` liefert fuer sie NaN, und
+        NaN ist mit nichts vergleichbar: ein Test, der alle Werte in eine
+        Ordnung zwingt, misst die leeren Zeilen, nicht die Sortierung. Die
+        Ordnung gilt den Zeilen mit Zahl; die wertlosen stehen dahinter."""
         richtung = _seite.get_attribute(wahl, "aria-sort")
         assert richtung in ("ascending", "descending"), richtung
         werte = sichtbare_werte()
         assert len(werte) > 1, f"{tafel}: zu wenige sichtbare Zeilen"
+        zahlen = [w for w in werte if not math.isnan(w)]
+        assert len(zahlen) > 1, f"{tafel}: zu wenige Zeilen mit Rohwert"
+        leer = [i for i, w in enumerate(werte) if math.isnan(w)]
+        assert all(i >= len(zahlen) for i in leer), (
+            f"{tafel}: wertlose Zeilen stehen nicht am Ende: {werte}"
+        )
         if richtung == "descending":
-            assert all(werte[i] >= werte[i + 1] for i in range(len(werte) - 1)), werte
+            assert all(zahlen[i] >= zahlen[i + 1] for i in range(len(zahlen) - 1)), zahlen
         else:
-            assert all(werte[i] <= werte[i + 1] for i in range(len(werte) - 1)), werte
+            assert all(zahlen[i] <= zahlen[i + 1] for i in range(len(zahlen) - 1)), zahlen
         return richtung
 
     _seite.click(wahl)
@@ -2478,7 +2512,10 @@ def test_b5_enter_auf_dem_fokussierten_quelllink_wird_nicht_verhindert(_seite, t
     (`.gr-a-auf`, `display:none`) oder unter dem Zeilendeckel (`.gr-a-rest`)
     liegen und lässt sich dann per Definition nicht fokussieren — das ist
     kein Tastatur-Fehler. Ein echter Fehler auf einem sichtbaren Link fällt
-    weiter.
+    weiter. Im Katalog liegen Quelllinks teils unter dem Deckel (die
+    Bündel-Modelle mit TCO-Beleg) - "alle zeigen" holt alle Zeilen in den
+    sichtbaren Bereich, damit der Test nicht davon abhängt, welche Zeilen
+    gerade einen Link tragen.
     """
     if tafel == "wr-alarme":
         _radar_frisch(_seite)
@@ -2486,6 +2523,8 @@ def test_b5_enter_auf_dem_fokussierten_quelllink_wird_nicht_verhindert(_seite, t
         _frisch(_seite)
         _seite.click(".gr-reiter [data-tafel=tafel-verlauf]")
         _seite.evaluate(f"document.getElementById('{tafel}').scrollIntoView()")
+        _seite.wait_for_timeout(80)
+        _seite.click("#gr-kmehr")
         _seite.wait_for_timeout(80)
     ergebnis = _seite.eval_on_selector_all(
         f"#{tafel} .gr-a-quelle",

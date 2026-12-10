@@ -129,9 +129,12 @@ def test_die_buendel_stehen_als_zeilen_unter_dem_graphen(tmp_path):
     (eine zusammengeklappte Zeile ist eine Zeile hoch).
 
     Seit 10.10.2026 steht die Bündelliste nicht mehr auf der Seite; geprüft
-    wird das Fragment. Seit 09.12.2026 steht unter dem Graphen auch die Zeile
-    der fehlenden Anbieter nicht mehr (Antonios Auftrag: keine Lücken-Notizen
-    auf der Seite)."""
+    wird das Fragment. Die Zeile der fehlenden Anbieter steht seit
+    10.12.2026 wieder unter dem Graphen (Antonios Regel vom 10.10.: jeder
+    fehlende Anbieter steht als eigene Zeile in der Bündelliste) - die
+    Notizen-Entfernung vom 09.12.2026 hatte sie versehentlich mitgenommen,
+    sie ist keine Lücken-Notiz. Was seit 09.12.2026 weg bleibt: Karten,
+    Bündelzeilen, Listentitel und die Lücken-Sätze."""
     s = _baue(tmp_path, graphloses_modell=True)
     tafel = s.select_one("#tafel-tco")
     assert tafel is not None
@@ -143,8 +146,9 @@ def test_die_buendel_stehen_als_zeilen_unter_dem_graphen(tmp_path):
     assert not block.select(".gr-kkarte"), "Karten stehen noch"
     assert not block.select(".gr-bnd"), "Bündelzeilen stehen noch auf der Seite"
     assert block.select_one("#gr-bnd-titel") is None, "der Listentitel steht noch"
-    assert not block.select("#gr-bnd-gruppe .gr-anb-fehlliste"), (
-        "die Zeile der fehlenden Anbieter steht noch"
+    assert block.select_one("#gr-bnd-gruppe .gr-anb-fehlliste") is not None, (
+        "die Zeile der fehlenden Anbieter fehlt - Regel vom 10.10.: jeder "
+        "fehlende Anbieter steht als eigene Zeile in der Bündelliste"
     )
     etikett = block.get("aria-label", "")
     assert "Karten" not in block.get_text() + etikett, etikett

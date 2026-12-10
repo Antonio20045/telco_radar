@@ -2491,8 +2491,16 @@ b,strong{font-weight:700}
   .gr-alarm.gr-katalog-mod{min-width:0}
   /* width:0 plus min-width:100%: die breite Listungstabelle eines
      geoeffneten Aufklappers traegt nichts zur Spaltenbreite bei und rollt
-     in ihrer `gr-scroll`, statt die ganze Tabelle aufzuschieben. */
-  .gr-katalog-mod>tbody>tr.gr-a-auf>td>.gr-scroll{width:0;min-width:100%}
+     in ihrer `gr-scroll`, statt die ganze Tabelle aufzuschieben. Seit
+     08.12.2026 liegt die `gr-scroll` nicht mehr direkt in der Zelle,
+     sondern in `gr-k-nur-tco`/`gr-k-nur-barpreis` (zwei Tabellen je
+     Ansicht) - der Kind-Selektor traf sie nicht mehr, und die 520-px-
+     Listungstabelle schob die Katalogtabelle auf 556 px. Die Regel gilt
+     deshalb der Huelle UND der Rolle. */
+  .gr-katalog-mod>tbody>tr.gr-a-auf>td>.gr-k-nur-tco,
+  .gr-katalog-mod>tbody>tr.gr-a-auf>td>.gr-k-nur-barpreis,
+  .gr-katalog-mod>tbody>tr.gr-a-auf>td>.gr-k-nur-tco>.gr-scroll,
+  .gr-katalog-mod>tbody>tr.gr-a-auf>td>.gr-k-nur-barpreis>.gr-scroll{width:0;min-width:100%}
   /* Betrag und € bleiben zusammen; die Kleinschrift darunter bricht. */
   .gr-katalog-mod .gr-k-listungen td.num{white-space:nowrap}
   .gr-katalog-mod .gr-k-listungen td.num .gr-a-klein{white-space:normal}
