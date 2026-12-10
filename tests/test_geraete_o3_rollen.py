@@ -218,8 +218,13 @@ def test_je_radar_gruppe_ein_querlink_mit_deep_link(radar, geraete):
         "Katalog (Ruhe-Umbau): Linktext nur noch →, „Mit Tarif“ in title/aria-label",
         katalog_beschriftung,
     )
+    # Die Leit-Zahl des Katalogs steht nur da, wenn das Regal eine
+    # Einmalzahlung hat - der Schnappschuss 2026-10-03 hat keine (seine
+    # Bündel kennen keine Einmalzahlung), dann fehlt auch das Etikett.
+    # Wo es steht, trägt es keine Ziffer (reiner Text, keine zweite Zahl).
     label = geraete.select_one("#tafel-katalog .gr-leit--katalog .gr-leit-label")
-    assert label is not None and not any(ch.isdigit() for ch in label.get_text()), label
+    if label is not None:
+        assert not any(ch.isdigit() for ch in label.get_text()), label
     fehlende = [
         a.get("href")
         for a in links
@@ -230,18 +235,15 @@ def test_je_radar_gruppe_ein_querlink_mit_deep_link(radar, geraete):
     )
     zeilen = radar.select("#wr-abweichung tr.gr-a-zeile[data-auf]")
     assert zeilen, "keine Modell-Zeile im Radar - der Test prüft nichts"
-    ohne = [
-        z.get("data-auf")
-        for z in zeilen
-        if z.select_one("a.gr-sprung") is None
-        and "noch keine Zeitreihe"
-        not in " ".join(
-            (
-                z.select("td")[-1].get_text(" ", strip=True) if z.select("td") else ""
-            ).split()
-        )
-    ]
-    assert not ohne, f"{len(ohne)} Modell-Zeilen ohne Sprung und ohne benannte Lücke"
+    # Seit 09.12.2026 (Antonios Auftrag: keine Lücken-Notizen) bleibt eine
+    # Zeile ohne Sprung stumm - kein Link, kein Lückentext in der
+    # Graph-Zelle (vorher nannte sie die Lücke „noch keine Zeitreihe").
+    stumm = [z for z in zeilen if z.select_one("a.gr-sprung") is None]
+    for z in stumm:
+        letzte = z.select("td")[-1] if z.select("td") else None
+        assert letzte is not None and "noch keine Zeitreihe" not in " ".join(
+            letzte.get_text(" ", strip=True).split()
+        ), f"Modell-Zeile nennt die Lücke: {z.get('data-auf')}"
 
 
 def test_tarife_ist_vom_radar_verlinkt(radar):

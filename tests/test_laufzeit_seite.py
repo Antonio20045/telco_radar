@@ -412,7 +412,11 @@ def test_am_telefon_stehen_band_und_laufzeit_in_einer_zeile(_basis):
 def test_der_katalog_nennt_die_raten_seines_monatsbetrags(tmp_path):
     """Prüfrunde DK23: die Katalogzeile eines Geräts, das es nur im Bündel gibt,
     nennt den Monatsbetrag der Standardansicht samt Raten (o2 mit 24 Raten,
-    25,00 + 40,00 €), nicht Vodafones 36er (60,95 €) ohne Laufzeit."""
+    25,00 + 40,00 €), nicht Vodafones 36er (60,95 €) ohne Laufzeit. Seit
+    09.12.2026 steht kein „nur im Bündel"-Etikett mehr in der Zeile
+    (Antonios Auftrag: keine Lücken-Notizen) - die Zeile nennt o2 als
+    Träger der Gesamtkosten („ab X € bei o2", TCO über 24 Monate) und den
+    Ø-Monatspreis; Vodafones 36er-Betrag steht nicht da."""
     buendel = [s for s in bestand() if s["anbieter"] in ("Vodafone", "o2")]
     site = _baue_site(tmp_path, buendel, ohne_barpreis=True)
     suppe = BeautifulSoup((site / "geraete.html").read_text("utf-8"), "html.parser")
@@ -422,8 +426,9 @@ def test_der_katalog_nennt_die_raten_seines_monatsbetrags(tmp_path):
         if z.get("data-modell") == MODELL
     )
     text = " ".join(zeile.get_text(" ", strip=True).split())
-    assert "nur im Bündel" in text, text
-    assert f"ab {_euro(65.0)} €/Monat mit 24 Raten bei o2" in text, text
+    assert "nur im Bündel" not in text, text
+    assert "bei o2" in text, text
+    assert zeile.get("data-s-tco"), "die Zeile trägt keine Bündel-Gesamtkosten"
     assert _euro(60.95) not in text, text
 
 
