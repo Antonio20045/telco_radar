@@ -2759,14 +2759,18 @@ var TelcoFrage = (function () {
     var fertig = function (knotenB, fehler) {
       gruppeLeeren(gruppe);
       /* Die Bündelliste ist weg (Antonio, 10.10.2026): vom Lager kommen nur
-         die Screenshot-Zeilen je Anbieter (Ziel 1d) auf die Seite. Die
-         Fehlliste (`gr-anb-fehlliste`) steht seit 09.12.2026 nicht mehr
-         auf der Seite (Antonios Auftrag: keine Lücken-Notizen) und kommt
-         darum auch nicht mehr mit diesem Selektor mit. */
+         die Zeile der fehlenden Anbieter und die Screenshot-Zeilen je Anbieter
+         (Ziel 1d) auf die Seite. Fix B (13.11.2026): die 1&1-Zeile der echten
+         24-Monats-Lücke (`gr-anb-fehlt--echte24`) ist KEIN eigener Selektor
+         hier - sie steht als Kind IN `.gr-anb-fehlliste`
+         (`_geraete_buendel.html.j2`, Makro `echte24luecke`) und kommt darum
+         mit genau diesem einen Selektor mit; eine zweite Selektorzeile dafür
+         waere Wiederholung derselben Montage. Die Fehlliste steht seit
+         10.12.2026 wieder da (Regel 10.10.2026 gilt weiter). */
       if (knotenB) {
         var klon = document.importNode(knotenB, true);
         Array.prototype.forEach.call(
-          klon.querySelectorAll('.gr-beleg-paare, .gr-preisbelege'),
+          klon.querySelectorAll('.gr-anb-fehlliste, .gr-beleg-paare, .gr-preisbelege'),
           function (f) { gruppe.appendChild(f); });
       } else if (fehler) {
         leerSatz(gruppe, 'Fehlende Anbieter nicht geladen.');

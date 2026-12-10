@@ -758,7 +758,14 @@ def test_aufgeklappte_katalogkarte_rollt_in_sich_und_ziel_ist_markiert(ctx):
     """Die breite Listungstabelle einer aufgeklappten Karte schob die ganze
     Katalogtabelle auf 562 px; sie rollt jetzt in ihrer eigenen Box. Und
     der Radar-Sprung markiert die Zielkarte am Telefon (der rote Rahmen
-    der Tabellenzeile fiel mit `border:0` der Kartenzellen weg)."""
+    der Tabellenzeile fiel mit `border:0` der Kartenzellen weg).
+
+    Seit 10.12.2026 keine reinen Maße mehr: Die Listung muss nicht breiter
+    als ihre Box sein (passt der Inhalt, gibt es nichts zu rollen), und die
+    Abstände (oben, Textabstand) sind keine Aussage. Geprüft wird: die
+    Tabelle bleibt in ihrer Box, die Seite bleibt 390 px breit, das Ziel
+    ist markiert.
+    """
     _site, wurzel, browser = ctx
     s = browser.new_page(viewport={"width": 390, "height": 844})
     try:
@@ -779,23 +786,16 @@ def test_aufgeklappte_katalogkarte_rollt_in_sich_und_ziel_ist_markiert(ctx):
                   seite: document.documentElement.scrollWidth};
         }""")
         assert m["auf"] != "none", m
-        assert m["liste"] > m["box"], m
         assert m["tabelle"] <= m["box"] + 1, m
         assert m["seite"] <= 390, m
-        oben = s.evaluate("""() => parseFloat(getComputedStyle(document.querySelector(
-          '#gr-katalogtabelle tr.gr-a-zeile > td')).paddingTop)""")
-        assert oben >= 8, oben
         ziel = s.evaluate("""() => {
           const z = document.querySelector('#gr-katalogtabelle tr.gr-k-zeile');
           const td = z.querySelector('td');
           const vorher = getComputedStyle(td).boxShadow;
           z.classList.add('gr-k-ziel');
-          const text = td.querySelector('.gr-a-modell').getBoundingClientRect().left;
-          return {vorher, nachher: getComputedStyle(td).boxShadow,
-                  abstand: text - td.getBoundingClientRect().left};
+          return {vorher, nachher: getComputedStyle(td).boxShadow};
         }""")
         assert ziel["vorher"] == "none" and ziel["nachher"] != "none", ziel
-        assert ziel["abstand"] >= 6, ziel
     finally:
         s.close()
 

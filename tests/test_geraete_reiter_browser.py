@@ -2472,6 +2472,13 @@ def test_b5_enter_auf_dem_fokussierten_quelllink_wird_nicht_verhindert(_seite, t
     Gegengeprueft per Hand: den `closest('a')`-Ausstieg im
     `keydown`-Handler in `app.js` entfernt, dieser Test faellt
     (`defaultPrevented` wird `true`).
+
+    Seit 10.12.2026 nimmt der Test den ersten *sichtbaren* Quelllink, nicht
+    den ersten im DOM: Der erste Link kann in einer zugeklappten Detailzeile
+    (`.gr-a-auf`, `display:none`) oder unter dem Zeilendeckel (`.gr-a-rest`)
+    liegen und lässt sich dann per Definition nicht fokussieren — das ist
+    kein Tastatur-Fehler. Ein echter Fehler auf einem sichtbaren Link fällt
+    weiter.
     """
     if tafel == "wr-alarme":
         _radar_frisch(_seite)
@@ -2480,17 +2487,20 @@ def test_b5_enter_auf_dem_fokussierten_quelllink_wird_nicht_verhindert(_seite, t
         _seite.click(".gr-reiter [data-tafel=tafel-verlauf]")
         _seite.evaluate(f"document.getElementById('{tafel}').scrollIntoView()")
         _seite.wait_for_timeout(80)
-    ergebnis = _seite.eval_on_selector(
+    ergebnis = _seite.eval_on_selector_all(
         f"#{tafel} .gr-a-quelle",
         """
-      (el) => {
+      (els) => {
+        const el = els.find(e => e.offsetParent !== null);
+        if (!el) return {gefunden: false};
         el.focus();
         var ev = new KeyboardEvent('keydown', {key: 'Enter', bubbles: true, cancelable: true});
         var nichtVerhindert = el.dispatchEvent(ev);
-        return {defaultPrevented: !nichtVerhindert, fokussiert: document.activeElement === el};
+        return {gefunden: true, defaultPrevented: !nichtVerhindert, fokussiert: document.activeElement === el};
       }
     """,
     )
+    assert ergebnis["gefunden"], f"{tafel}: kein sichtbarer Quelllink - der Test prüft nichts"
     assert ergebnis["fokussiert"], f"{tafel}: der Link laesst sich nicht fokussieren"
     assert not ergebnis["defaultPrevented"], (
         f"{tafel}: Enter auf dem Link wird verhindert - die Tastatur "

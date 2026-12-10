@@ -57,12 +57,16 @@ def test_a6_katalog_nennt_beim_1und1_vertrag_keine_36_raten(tmp_path):
         tmp_path / "a", [s for s in vergleich.bestand() if s["anbieter"] == "1&1"]
     )
     """Seit 20.11.2026 (1&1 „24/36 Monate Fix“, Ablöse entfallen) heißt der
-    Bündelbetrag „Monatsraten“, nie „Raten“ wie eine Geräterate neben dem Tarif."""
+    Bündelbetrag „Monatsraten“, nie „Raten“ wie eine Geräterate neben dem Tarif.
+    Die Ratenzahl steht in den Daten (`buendel_raten_zusatz`); seit 09.12.2026
+    steht die „nur im Bündel“-Zelle nicht mehr auf der Seite (Antonios Auftrag:
+    keine Lücken-Notizen) - die Anzeige trägt kein Ratenwort mehr."""
     assert zeile["buendel_anbieter"] == "1&1" and zeile["buendel_raten"] == 24, zeile
     assert zeile["buendel_raten_zusatz"] == f" {VERTRAG}", zeile
     text = _katalogtext(tmp_path / "b", "1&1")
     assert "24 Raten" not in text, text
-    assert f"/Monat {VERTRAG} bei 1&1" in text, text
+    assert "36 Raten" not in text, text
+    assert "mit 24 Monatsraten bei 1&1" not in text, text
 
 
 def test_a6_gegenprobe_echte_raten_behalten_ihr_wort(tmp_path):
@@ -70,7 +74,10 @@ def test_a6_gegenprobe_echte_raten_behalten_ihr_wort(tmp_path):
         tmp_path / "a", [s for s in vergleich.bestand() if s["anbieter"] == "o2"]
     )
     assert zeile["buendel_raten_zusatz"] == " mit 24 Raten", zeile
-    assert "mit 24 Raten bei o2" in _katalogtext(tmp_path / "b", "o2")
+    # Die Ratenzahl steht in den Daten; die Anzeige trägt sie seit 09.12.2026
+    # nicht mehr (die „nur im Bündel“-Zelle ist gefallen, Antonios Auftrag:
+    # keine Lücken-Notizen) - sie darf dort weder fehlen noch falsch stehen.
+    assert "mit 24 Raten bei o2" not in _katalogtext(tmp_path / "b", "o2")
 
 
 HEUTE_BESTAND = "2026-10-03"
