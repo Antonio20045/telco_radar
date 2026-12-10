@@ -1370,7 +1370,494 @@
   ],
   "tarife_im_bestand": 66,
   "sekunden": 3058.0,
-  "abdeckung_alarme": []
+  "abdeckung_alarme": [],
+  "nachgeholt": [
+   {
+    "anbieter": [
+     "1&1"
+    ],
+    "um": "2026-12-10T05:58:33+00:00",
+    "bilanz": {
+     "status": "ok",
+     "anbieter": [
+      {
+       "anbieter": "1&1",
+       "status": "uebersprungen",
+       "grund": "Preise misst seit 20.11.2026 nur der Klick-Lauf (Tarifauswahl im Bestellweg, alle Tarife je Speicher und Laufzeit); der Gerätelauf ruft 1&1 nicht ab.",
+       "listungen": 0,
+       "neu": 0,
+       "seiten": 0,
+       "gelesen": 0,
+       "produkte_abgerufen": 0,
+       "rohsaetze": 0,
+       "proben": {},
+       "gedeckelt": [],
+       "vollstaendig": false,
+       "nicht_verlinkt": [],
+       "produkte_versucht": null,
+       "tote_adressen": null
+      }
+     ],
+     "abgefragt": 0,
+     "listungen": 0,
+     "neu": 0,
+     "gealtert": 0,
+     "preispunkte": 0,
+     "bestand": 897,
+     "unbekannte_titel": [],
+     "unbekannte_titel_gesamt": 0,
+     "unbekannte_farben": [],
+     "rohbuendel": 0,
+     "buendel": 0,
+     "buendel_neu": 0,
+     "buendel_ohne_tarif": 0,
+     "sichtbarkeit_nicht_geprueft": [],
+     "regel_36_raten_nicht_belegt": [],
+     "klick": {
+      "dateien": [
+       {
+        "anbieter": "1&1",
+        "datum": "2026-12-09",
+        "alter_tage": 1,
+        "laufstatus": "nicht_gelesen",
+        "grund": "robots.txt nicht lesbar (HTTP 403)",
+        "seitengrund": "41 Seiten aus den Übersichten (Übersicht https://mobile.1und1.de/smartphones am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 All-Net-Flat S am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 All-Net-Flat M am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 All-Net-Flat L am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited on demand S am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited on demand M am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited on demand L am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited XL am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; keine Kachel, 41 Seiten des Laufs vom 08.12.2026)",
+        "seitenstand": {
+         "datei": "2026-12-08",
+         "liste": "2026-12-08"
+        },
+        "ueberfaellig": [
+         "https://mobile.1und1.de/xiaomi-17-ultra",
+         "https://mobile.1und1.de/google-pixel-11-pro-xl",
+         "https://mobile.1und1.de/xiaomi-redmi-17c-5g",
+         "https://mobile.1und1.de/nothing-phone-3",
+         "https://mobile.1und1.de/iphone-17",
+         "https://mobile.1und1.de/samsung-galaxy-s25-edge",
+         "https://mobile.1und1.de/iphone-18-pro-max",
+         "https://mobile.1und1.de/samsung-galaxy-z-flip8",
+         "https://mobile.1und1.de/google-pixel-11",
+         "https://mobile.1und1.de/xiaomi-17t-pro",
+         "https://mobile.1und1.de/honor-magic-v6",
+         "https://mobile.1und1.de/xiaomi-redmi-note-17-pro-5g",
+         "https://mobile.1und1.de/samsung-galaxy-a17-5g",
+         "https://mobile.1und1.de/iphone-17-pro-max",
+         "https://mobile.1und1.de/samsung-galaxy-s26-fe",
+         "https://mobile.1und1.de/iphone-duo",
+         "https://mobile.1und1.de/samsung-galaxy-z-fold8-ultra",
+         "https://mobile.1und1.de/google-pixel-11-pro-fold",
+         "https://mobile.1und1.de/xiaomi-18-pro-max",
+         "https://mobile.1und1.de/motorola-razr-70"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+       },
+       {
+        "anbieter": "1&1",
+        "datum": "2026-11-22",
+        "alter_tage": 18,
+        "laufstatus": "gelesen",
+        "grund": null,
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-11-22, älter als 3 Tage"
+       },
+       {
+        "anbieter": "1&1",
+        "datum": "2026-12-10",
+        "alter_tage": 0,
+        "laufstatus": "nicht_gelesen",
+        "grund": "robots.txt nicht lesbar (HTTP 403)",
+        "seitengrund": "41 Seiten aus den Übersichten (Übersicht https://mobile.1und1.de/smartphones am 09.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 All-Net-Flat S am 09.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 All-Net-Flat M am 09.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 All-Net-Flat L am 09.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited on demand S am 09.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited on demand M am 09.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited on demand L am 09.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited XL am 09.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; keine Kachel, 41 Seiten des Laufs vom 09.12.2026)",
+        "seitenstand": {
+         "datei": "2026-12-09",
+         "liste": "2026-12-09"
+        },
+        "ueberfaellig": [
+         "https://mobile.1und1.de/iphone-16",
+         "https://mobile.1und1.de/iphone-18-pro",
+         "https://mobile.1und1.de/google-pixel-10a",
+         "https://mobile.1und1.de/honor-600",
+         "https://mobile.1und1.de/nothing-phone-4a-pro",
+         "https://mobile.1und1.de/samsung-galaxy-s26",
+         "https://mobile.1und1.de/samsung-galaxy-z-fold8",
+         "https://mobile.1und1.de/xiaomi-18-pro",
+         "https://mobile.1und1.de/xiaomi-redmi-note-17-pro-max-5g",
+         "https://mobile.1und1.de/iphone-17e",
+         "https://mobile.1und1.de/fairphone-6",
+         "https://mobile.1und1.de/google-pixel-11-pro-xl",
+         "https://mobile.1und1.de/nothing-phone-3",
+         "https://mobile.1und1.de/samsung-galaxy-s25-edge",
+         "https://mobile.1und1.de/samsung-galaxy-z-flip8",
+         "https://mobile.1und1.de/xiaomi-17t-pro",
+         "https://mobile.1und1.de/xiaomi-redmi-note-17-pro-5g",
+         "https://mobile.1und1.de/iphone-17-pro-max",
+         "https://mobile.1und1.de/iphone-duo",
+         "https://mobile.1und1.de/google-pixel-11-pro-fold",
+         "https://mobile.1und1.de/motorola-razr-70"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Lauf nicht_gelesen: robots.txt nicht lesbar (HTTP 403)"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-09",
+        "alter_tage": 1,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-09",
+        "alter_tage": 1,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-09",
+        "alter_tage": 1,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-09",
+        "alter_tage": 1,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-09",
+        "alter_tage": 1,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-09",
+        "alter_tage": 1,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17737&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-09",
+        "alter_tage": 1,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17743&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-09",
+        "alter_tage": 1,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17749&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-09",
+        "alter_tage": 1,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17779&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-09",
+        "alter_tage": 1,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17785&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-09",
+        "alter_tage": 1,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17791&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-09",
+        "alter_tage": 1,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17797&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-09",
+        "alter_tage": 1,
+        "laufstatus": "leer",
+        "grund": "keine Kombination erfasst",
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17803&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-11-20",
+        "alter_tage": 20,
+        "laufstatus": "gelesen",
+        "grund": null,
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-11-20, älter als 3 Tage"
+       },
+       {
+        "anbieter": "Telekom",
+        "datum": "2026-12-09",
+        "alter_tage": 1,
+        "laufstatus": "gelesen",
+        "grund": null,
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17731&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+       },
+       {
+        "anbieter": "Vodafone",
+        "datum": "2026-12-09",
+        "alter_tage": 1,
+        "laufstatus": "gelesen",
+        "grund": null,
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.vodafone.de/privat/handys/google-pixel-10.html",
+         "https://www.vodafone.de/privat/handys/google-pixel-10-pro.html",
+         "https://www.vodafone.de/privat/handys/google-pixel-10-pro-xl.html",
+         "https://www.vodafone.de/privat/handys/samsung-galaxy-z-flip7.html"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+       },
+       {
+        "anbieter": "Vodafone",
+        "datum": "2026-12-09",
+        "alter_tage": 1,
+        "laufstatus": "gelesen",
+        "grund": null,
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.vodafone.de/privat/handys/xiaomi-redmi-note-15-5g.html"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+       },
+       {
+        "anbieter": "Vodafone",
+        "datum": "2026-12-09",
+        "alter_tage": 1,
+        "laufstatus": "gelesen",
+        "grund": null,
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+       },
+       {
+        "anbieter": "Vodafone",
+        "datum": "2026-12-09",
+        "alter_tage": 1,
+        "laufstatus": "gelesen",
+        "grund": null,
+        "seitengrund": null,
+        "seitenstand": null,
+        "ueberfaellig": [
+         "https://www.vodafone.de/privat/handys/iphone-17-pro.html",
+         "https://www.vodafone.de/privat/handys/iphone-15.html",
+         "https://www.vodafone.de/privat/handys/iphone-16-plus.html"
+        ],
+        "verwendet": false,
+        "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+       }
+      ],
+      "unlesbar": [],
+      "geplant": [
+       "Vodafone",
+       "Vodafone",
+       "Vodafone",
+       "1&1",
+       "1&1",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom",
+       "Telekom"
+      ],
+      "fehlt": [],
+      "klick_rohsaetze": 0,
+      "ersetzt": 0,
+      "unvollstaendig": {
+       "nicht_ersetzt": 0,
+       "felder": {}
+      },
+      "mehrdeutig": [],
+      "ohne_gegenstueck": 0,
+      "je_anbieter": {},
+      "klick_vorrang": 0,
+      "beleg_bindung": {
+       "gebunden": 0,
+       "abweichend": 0,
+       "unvergleichbar": 0,
+       "mehrdeutig": 0,
+       "felder": {},
+       "beispiele": []
+      },
+      "gegenprobe": {
+       "gleich": 0,
+       "abweichend": 0,
+       "ohne_vergleich": 0,
+       "felder": {},
+       "beispiele": []
+      },
+      "gegenprobe_geraet": {
+       "gleich": 0,
+       "abweichend": 0,
+       "ohne_gegenstueck": 0,
+       "ohne_ratenzahl": 0,
+       "beispiele": []
+      },
+      "nachholen": {
+       "veraltet_vorher": [
+        "Vodafone",
+        "1&1",
+        "Telekom"
+       ],
+       "veraltet": [
+        "Vodafone",
+        "1&1",
+        "Telekom"
+       ],
+       "abrufe": 1,
+       "gewartet_s": 16.7,
+       "klicklauf": "keiner",
+       "grund": null,
+       "erneut": {
+        "1&1": {
+         "versuche": 1,
+         "gelesen": true,
+         "grund": null
+        }
+       }
+      }
+     },
+     "tarifwelt": {
+      "status": "nicht_nachgeholt",
+      "grund": "Nachhollauf: Händler werden am selben Tag nicht zweimal gemessen"
+     },
+     "nicht_mehr_im_angebot": {},
+     "kollisionen": 0,
+     "auto_neu": 0,
+     "auto_eintraege": 24,
+     "sim_only_referenzen": 47,
+     "nur": [
+      "1&1"
+     ],
+     "nachholen": [
+      "1&1"
+     ],
+     "tarife_im_bestand": 66,
+     "sekunden": 35.5,
+     "abdeckung_alarme": []
+    }
+   }
+  ]
  },
  "vollstaendigkeit": {
   "datum": "2026-12-10",
@@ -1585,7 +2072,7 @@
      "art": "uebersichtsseite",
      "quelle": "https://mobile.1und1.de/smartphones",
      "gleiche_quelle_wie_sammler": true,
-     "gezaehlt_um": "2026-12-10T01:13:58+00:00"
+     "gezaehlt_um": "2026-12-10T05:58:32+00:00"
     },
     "ist": {
      "buendel": 0,
@@ -1887,6 +2374,12 @@
      "grund": "keine Zählung für den 10.12.2026"
     }
    }
-  ]
+  ],
+  "nachgeholt": {
+   "anbieter": [
+    "1&1"
+   ],
+   "gezaehlt_um": "2026-12-10T05:58:33+00:00"
+  }
  }
 }
