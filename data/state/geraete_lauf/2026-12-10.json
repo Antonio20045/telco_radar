@@ -1,0 +1,1892 @@
+{
+ "format": 1,
+ "datum": "2026-12-10",
+ "bilanz": {
+  "status": "ok",
+  "anbieter": [
+   {
+    "anbieter": "Amazon",
+    "status": "uebersprungen",
+    "grund": "Nicht angebunden - erfordert Zugang zur Product Advertising API 5.0 (PartnerNet-Konto mit qualifizierenden Verkäufen). Scraping von amazon.de verstößt gegen die Nutzungsbedingungen und wird zuverlässig gesperrt. Sobald Zugangsdaten vorliegen, ist das ein Konfigurationsschalter und kein Umbau.",
+    "listungen": 0,
+    "neu": 0,
+    "seiten": 0,
+    "gelesen": 0,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 0,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": false,
+    "nicht_verlinkt": [],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "Telekom",
+    "status": "ok",
+    "grund": "https://www.telekom.de/shop/geraete/smartphones?tariffId=MF_17797: Telekom-Kategorieseite ohne window.__INITIAL_STATE__ (2027 Bytes) - Challenge oder neues Format; https://www.telekom.de/shop/geraete/smartphones?tariffId=MF_17803: Telekom-Kategorieseite ohne window.__INITIAL_STATE__ (2027 Bytes) - C",
+    "listungen": 0,
+    "neu": 0,
+    "seiten": 6,
+    "gelesen": 4,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 0,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": true,
+    "nicht_verlinkt": [
+     "https://www.telekom.de/shop/geraet/apple/apple-iphone-duo/nachthimmel-1-tb?tariffId=MF_17779",
+     "https://www.telekom.de/shop/geraet/apple/apple-iphone-duo/nachthimmel-1-tb?tariffId=MF_17785",
+     "https://www.telekom.de/shop/geraet/apple/apple-iphone-duo/nachthimmel-1-tb?tariffId=MF_17791",
+     "https://www.telekom.de/shop/geraet/apple/apple-iphone-duo/nachthimmel-2-tb?tariffId=MF_17779",
+     "https://www.telekom.de/shop/geraet/apple/apple-iphone-duo/nachthimmel-2-tb?tariffId=MF_17785",
+     "https://www.telekom.de/shop/geraet/apple/apple-iphone-duo/nachthimmel-512-gb?tariffId=MF_17779",
+     "https://www.telekom.de/shop/geraet/apple/apple-iphone-duo/nachthimmel-512-gb?tariffId=MF_17785",
+     "https://www.telekom.de/shop/geraet/apple/apple-iphone-duo/nachthimmel-512-gb?tariffId=MF_17791"
+    ],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "MediaMarkt",
+    "status": "ok",
+    "grund": "https://www.mediamarkt.de/de/search.html?query=iPhone%2018%20Pro: HTTP 403; Schutzantwort, Anbieter fuer diesen Lauf abgebrochen",
+    "listungen": 2,
+    "neu": 1,
+    "seiten": 2,
+    "gelesen": 1,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 24,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": true,
+    "nicht_verlinkt": [],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "MediaMarkt/Saturn Tarifwelt",
+    "status": "uebersprungen",
+    "grund": "Eigener Lauf ueber die Tarifwelt-Schnittstelle, kein Einstieg im Sammellauf (Bilanz `tarifwelt`); heute kein Buendel geliefert.",
+    "listungen": 0,
+    "neu": 0,
+    "seiten": 0,
+    "gelesen": 0,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 0,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": false,
+    "nicht_verlinkt": [],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "Saturn",
+    "status": "ok",
+    "grund": "https://www.saturn.de/de/brand/apple/iphone/iphone-14: HTTP 404; https://www.saturn.de/de/brand/apple/iphone/iphone-14-pro: HTTP 404; https://www.saturn.de/de/brand/apple/iphone/iphone-14-pro-max: HTTP 404; https://www.saturn.de/de/brand/apple/iphone/iphone-15: HTTP 404; https://www.saturn.de/de/bra",
+    "listungen": 19,
+    "neu": 0,
+    "seiten": 18,
+    "gelesen": 9,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 19,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": true,
+    "nicht_verlinkt": [],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "Vodafone",
+    "status": "ok",
+    "grund": "",
+    "listungen": 143,
+    "neu": 0,
+    "seiten": 1,
+    "gelesen": 1,
+    "produkte_abgerufen": 47,
+    "rohsaetze": 143,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": true,
+    "nicht_verlinkt": [],
+    "produkte_versucht": 47,
+    "tote_adressen": 0
+   },
+   {
+    "anbieter": "Coolblue",
+    "status": "uebersprungen",
+    "grund": "Gelesen 02.11.2026: coolblue.de antwortet auf jeden Abruf, auch auf robots.txt, mit HTTP 403 der AWS-WAF (Kopfzeile coolblue-waf-custom- response: blocked-by-aws-waf) und auf die ehrliche Kennung nicht anders. Bot-Schutz wird nicht umgangen; ohne lesbare robots.txt gilt der Host als nicht abrufbar. Wieder aktivieren, sobald die Seite die ehrliche Kennung durchlässt.",
+    "listungen": 0,
+    "neu": 0,
+    "seiten": 0,
+    "gelesen": 0,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 0,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": false,
+    "nicht_verlinkt": [],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "ElectronicPartner",
+    "status": "fehler",
+    "grund": "https://www.ep.de/c/116/telefon-navi/handy-smartphone/smartphones: ausserhalb der Besuchszeit laut robots.txt (02:00-08:00 UTC, Abruf um 00:29 UTC)",
+    "listungen": 0,
+    "neu": 0,
+    "seiten": 1,
+    "gelesen": 0,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 0,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": false,
+    "nicht_verlinkt": [],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "Euronics",
+    "status": "uebersprungen",
+    "grund": "Antwortet auf JEDEN Abruf mit HTTP 403, auch auf die robots.txt selbst - mit nacktem Browser-Absender wie mit vollem Kopfzeilensatz, mit und ohne www, über HTTP/2 wie HTTP/1.1. Das ist eine Sperre gegen den IP-Bereich beziehungsweise den TLS-Fingerabdruck, kein Absenderfilter; dieselbe Lage wie bei Telecompetitor. Kein Kopfzeilentrick löst das, und Bot-Schutz umgehen ist ausgeschlossen.",
+    "listungen": 0,
+    "neu": 0,
+    "seiten": 0,
+    "gelesen": 0,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 0,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": false,
+    "nicht_verlinkt": [],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "Medimax",
+    "status": "fehler",
+    "grund": "https://www.medimax.de/c/116/telefon-navi/handy-smartphone/smartphones: ausserhalb der Besuchszeit laut robots.txt (02:00-08:00 UTC, Abruf um 00:29 UTC)",
+    "listungen": 0,
+    "neu": 0,
+    "seiten": 1,
+    "gelesen": 0,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 0,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": false,
+    "nicht_verlinkt": [],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "expert",
+    "status": "uebersprungen",
+    "grund": "GESPERRT, nicht \"wartet auf einen Adapter\" — nachgemessen am 29.08.2026 am Nuxt-3-Payload selbst. Der Befund vom 11.08.2026 (kein verwertbares ld+json, Preis im <script id=\"__NUXT_DATA__\">) stimmt, war aber unvollständig: der Payload einer Produktseite trägt den Preis DIESES Artikels gar nicht. Der Schlüssel \"pricePds/webcode=<nummer>;storeId=<markt>\" löst im flachen Referenz-Array auf -1 auf, also auf undefined; der Preis wird erst im Browser nachgeladen. Der zugehörige Endpunkt liegt unter /api/, und genau das sperrt expert in seiner robots.txt (\"Disallow: /api/\"). Im Payload stehen ausschließlich SCHWESTERartikel mit eigenem Webcode, Speicher und Preis (28 Objekte auf der geprüften Seite). Ihre Preise ihrem jeweiligen Artikel zuzuordnen ist nicht belegbar — der Webcode der aufgerufenen Seite steht nicht darunter. Eine Zahl, deren Zugehörigkeit man raten muss, gehört nicht in diese Datenbank. Die Sitemap bleibt sauber (16 293 Adressen, davon die Smartphone-Strecke); sobald expert einen Preis serverseitig ausliefert oder /api/ freigibt, ist das ein Adapter und kein Umbau.",
+    "listungen": 0,
+    "neu": 0,
+    "seiten": 0,
+    "gelesen": 0,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 0,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": false,
+    "nicht_verlinkt": [],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "o2",
+    "status": "ok",
+    "grund": "",
+    "listungen": 72,
+    "neu": 2,
+    "seiten": 2,
+    "gelesen": 2,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 73,
+    "proben": {
+     "kandidaten": 71,
+     "bestanden": 71
+    },
+    "gedeckelt": [
+     "https://www.o2online.de/e-shop/rest/catalog/o2shop/privatkunden/ratenzahlung/default/__not-specified__/__not-specified__/__not-specified__: Farbseiten: Deckel erreicht, 16 Geraete ohne Farbpruefung"
+    ],
+    "vollstaendig": true,
+    "nicht_verlinkt": [
+     "https://www.o2online.de/e-shop/apple/apple-iphone-14-128gb-mitternacht-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-14-128gb-mitternacht-erneuert-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-14-pro-128gb-dunkellila-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-14-pro-max-512gb-gold-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-15-128gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-15-128gb-schwarz-erneuert-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-15-plus-128gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-15-pro-128gb-titan-natur-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-15-pro-128gb-titan-natur-erneuert-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-15-pro-max-256gb-titan-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-16-128gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-16-128gb-schwarz-erneuert-b-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-16-plus-128gb-ultramarin-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-16-pro-128gb-titan-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-16-pro-128gb-titan-schwarz-erneuert-b-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-16-pro-max-256gb-titan-weiss-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-16e-128gb-weiss-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-17-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-17-pro-256gb-cosmic-orange-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-17-pro-max-256gb-cosmic-orange-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-17e-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-18-pro-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-18-pro-max-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-air-256gb-himmelblau-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/apple/apple-iphone-duo-256gb-nachthimmel-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/fairphone/fairphone-6-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/google/google-pixel-10-128gb-obsidian-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/google/google-pixel-10-pro-128gb-obsidian-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/google/google-pixel-10a-128gb-obsidian-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/google/google-pixel-11-256gb-frost-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/google/google-pixel-11-pro-256gb-canyon-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/google/google-pixel-11-pro-fold-256gb-olive-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/google/google-pixel-11-pro-xl-256gb-canyon-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/nothing/nothing-phone-3-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/nothing/nothing-phone-4a-128gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/nothing/nothing-phone-4a-pro-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi14aWFvbWktMTctNTEyZ2Itc2Nod2Fyei0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi14aWFvbWktMTctdWx0cmEtNTEyZ2Itc2Nod2Fyei0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi14aWFvbWktMTd0LTI1NmdiLXNjaHdhcnotMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3di0yNG0tMDUtMDA7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi14aWFvbWktMTd0LXByby01MTJnYi12aW9sZXR0LTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3YtMjRtLTA0LTAwLWFwZnJlaTtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi14aWFvbWktMTgtcHJvLTI1NmdiLXNjaHdhcnotMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3di0yNG0tMDMtNTA7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi14aWFvbWktMTgtcHJvLW1heC01MTJnYi1zY2h3YXJ6LTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3YtMjRtLTA0LTUwO3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi14aWFvbWktMTgtcHJvLW1heC01MTJnYi1zY2h3YXJ6LTM2eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3YtMzZtLTA0LTUwO3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi14aWFvbWktMTgtcHJvLW1heC0yNTZnYi1zY2h3YXJ6LTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3YtMjRtLTA0LTUwO3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi14aWFvbWktcmVkbWktbm90ZS0xNS1wcm8tMjU2Z2Itc2Nod2Fyei01Zy0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi14aWFvbWktcmVkbWktbm90ZS0xNy1wcm8tMjU2Z2ItYmx1ZS01Zy0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi14aWFvbWktcmVkbWktbm90ZS0xNy1wcm8tbWF4LTI1NmdiLWNsb3VkLTVnLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3YtMjRtLTAyLTUwO3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTQtMTI4Z2ItbWl0dGVybmFjaHQtMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTQtMTI4Z2ItbWl0dGVybmFjaHQtZXJuZXVlcnQtMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTQtcHJvLTEyOGdiLWR1bmtlbGxpbGEtMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTQtcHJvLW1heC01MTJnYi1nb2xkLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTUtMTI4Z2Itc2Nod2Fyei0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTUtMTI4Z2Itc2Nod2Fyei1lcm5ldWVydC0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTUtcGx1cy0xMjhnYi1zY2h3YXJ6LTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTUtcHJvLTEyOGdiLXRpdGFuLW5hdHVyLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTUtcHJvLTEyOGdiLXRpdGFuLW5hdHVyLWVybmV1ZXJ0LTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTUtcHJvLW1heC0yNTZnYi10aXRhbi1zY2h3YXJ6LTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTYtMTI4Z2Itc2Nod2Fyei0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTYtMTI4Z2Itc2Nod2Fyei1lcm5ldWVydC1iLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTYtcGx1cy0xMjhnYi11bHRyYW1hcmluLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTYtcHJvLTEyOGdiLXRpdGFuLXNjaHdhcnotMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTYtcHJvLTEyOGdiLXRpdGFuLXNjaHdhcnotZXJuZXVlcnQtYi0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTYtcHJvLW1heC01MTJnYi10aXRhbi13ZWlzcy0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTYtcHJvLW1heC01MTJnYi10aXRhbi13ZWlzcy0zNnhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTYtcHJvLW1heC0yNTZnYi10aXRhbi13ZWlzcy0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTZlLTEyOGdiLXdlaXNzLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTctMjU2Z2ItbGF2ZW5kZWwtMzZ4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTctMjU2Z2ItbmViZWxibGF1LTM2eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTctMjU2Z2Itc2FsYmVpLTM2eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTctMjU2Z2Itc2Nod2Fyei0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTctMjU2Z2Itd2Vpc3MtMzZ4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTctcHJvLTI1NmdiLWNvc21pYy1vcmFuZ2UtMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTctcHJvLTI1NmdiLWNvc21pYy1vcmFuZ2UtMzZ4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLW9ubGluZS1wcm9tbzMwO3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTctcHJvLTI1NmdiLWNvc21pYy1vcmFuZ2UtMzZ4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLWwtb25saW5lLXByb21vMzA7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTctcHJvLTI1NmdiLWNvc21pYy1vcmFuZ2UtMzZ4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLWwtcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTctcHJvLTI1NmdiLWNvc21pYy1vcmFuZ2UtMzZ4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLXMtb25saW5lLWh3di0zNm0tMDUtMDA7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTctcHJvLTI1NmdiLWNvc21pYy1vcmFuZ2UtMzZ4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLXVubGltaXRlZC1sLW9ubGluZS1wcm9tbzMwO3BhY2tzPWlua2x1c2l2LXVuYmVncmVuenRlcy1kYXRlbnZvbHVtZW4sdW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTctcHJvLTI1NmdiLWNvc21pYy1vcmFuZ2UtMzZ4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLXVubGltaXRlZC1sLXBsdXMtb25saW5lLWh3di0zNm0tMDUtMDA7cGFja3M9aW5rbHVzaXYtdW5iZWdyZW56dGVzLWRhdGVudm9sdW1lbix1bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTctcHJvLTI1NmdiLWNvc21pYy1vcmFuZ2UtMzZ4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLXVubGltaXRlZC1tLW9ubGluZS1wcm9tbzMwO3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTctcHJvLTI1NmdiLWNvc21pYy1vcmFuZ2UtMzZ4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLXVubGltaXRlZC1tLXBsdXMtb25saW5lLWh3di0zNm0tMDUtMDA7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTctcHJvLTI1NmdiLXRpZWZibGF1LTM2eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTctcHJvLW1heC01MTJnYi1jb3NtaWMtb3JhbmdlLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTctcHJvLW1heC01MTJnYi1jb3NtaWMtb3JhbmdlLTM2eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTctcHJvLW1heC0yNTZnYi10aWVmYmxhdS0zNnhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTctcHJvLW1heC0yNTZnYi1jb3NtaWMtb3JhbmdlLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTdlLTI1NmdiLXNjaHdhcnotMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTdlLTUxMmdiLXNjaHdhcnotMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTdlLTUxMmdiLXNjaHdhcnotMzZ4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTgtcHJvLTF0Yi1zY2h3YXJ6LTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTgtcHJvLTF0Yi1zY2h3YXJ6LTM2eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTgtcHJvLTI1NmdiLXNjaHdhcnotMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTgtcHJvLTJ0Yi1zY2h3YXJ6LTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTgtcHJvLTJ0Yi1zY2h3YXJ6LTM2eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTgtcHJvLTUxMmdiLXNjaHdhcnotMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTgtcHJvLTUxMmdiLXNjaHdhcnotMzZ4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTgtcHJvLW1heC01MTJnYi1zY2h3YXJ6LTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTgtcHJvLW1heC01MTJnYi1zY2h3YXJ6LTM2eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTgtcHJvLW1heC0xdGItc2Nod2Fyei0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTgtcHJvLW1heC0xdGItc2Nod2Fyei0zNnhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTgtcHJvLW1heC0yNTZnYi1zY2h3YXJ6LTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTgtcHJvLW1heC0ydGItc2Nod2Fyei0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtMTgtcHJvLW1heC0ydGItc2Nod2Fyei0zNnhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtYWlyLTI1NmdiLWhpbW1lbGJsYXUtMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtYWlyLTI1NmdiLXNwYWNlLXNjaHdhcnotMzZ4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtZHVvLTF0Yi1uYWNodGhpbW1lbC0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtZHVvLTF0Yi1uYWNodGhpbW1lbC0zNnhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtZHVvLTI1NmdiLW5hY2h0aGltbWVsLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtZHVvLTJ0Yi1uYWNodGhpbW1lbC0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtZHVvLTJ0Yi1uYWNodGhpbW1lbC0zNnhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtZHVvLTUxMmdiLW5hY2h0aGltbWVsLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1hcHBsZS1pcGhvbmUtZHVvLTUxMmdiLW5hY2h0aGltbWVsLTM2eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1mYWlycGhvbmUtNi0yNTZnYi1zY2h3YXJ6LTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTAtMTI4Z2Itb2JzaWRpYW4tMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTAtcHJvLTEyOGdiLW9ic2lkaWFuLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTAtcHJvLTI1NmdiLW9ic2lkaWFuLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTAtcHJvLTI1NmdiLW9ic2lkaWFuLTM2eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3YtMzZtLTAyLTAwO3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTBhLTEyOGdiLW9ic2lkaWFuLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTBhLTI1NmdiLW9ic2lkaWFuLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTBhLTI1NmdiLW9ic2lkaWFuLTM2eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTEtMjU2Z2ItZnJvc3QtMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTEtMjU2Z2ItaGliaXNjdXMtMzZ4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTEtMjU2Z2Itb2JzaWRpYW4tMzZ4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTEtcHJvLTI1NmdiLWNhbnlvbi0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTEtcHJvLTUxMmdiLWNhbnlvbi0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTEtcHJvLTUxMmdiLWNhbnlvbi0zNnhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTEtcHJvLWZvbGQtMjU2Z2Itb2xpdmUtMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTEtcHJvLXhsLTI1NmdiLW9ic2lkaWFuLTM2eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3YtMzZtLTA0LTAwLWFwZnJlaTtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTEtcHJvLXhsLTI1NmdiLWNhbnlvbi0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2LTI0bS0wMy01MC1hcGZyZWk7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTEtcHJvLXhsLTI1NmdiLWNhbnlvbi0zNnhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tb25saW5lLXByb21vMzA7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTEtcHJvLXhsLTI1NmdiLWNhbnlvbi0zNnhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtbC1vbmxpbmUtcHJvbW8zMDtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTEtcHJvLXhsLTI1NmdiLWNhbnlvbi0zNnhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtbC1wbHVzLW9ubGluZS1od3YtMzZtLTA0LTAwO3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTEtcHJvLXhsLTI1NmdiLWNhbnlvbi0zNnhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtcy1vbmxpbmUtaHd2LTM2bS0wNS0wMDtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTEtcHJvLXhsLTI1NmdiLWNhbnlvbi0zNnhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtdW5saW1pdGVkLW0tb25saW5lLXByb21vMzA7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTEtcHJvLXhsLTI1NmdiLWNhbnlvbi0zNnhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtdW5saW1pdGVkLW0tcGx1cy1vbmxpbmUtaHd2LTM2bS0wOS0wMDtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTEtcHJvLXhsLTI1NmdiLWNhbnlvbi0zNnhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtdW5saW1pdGVkLWwtb25saW5lLXByb21vMzA7cGFja3M9aW5rbHVzaXYtdW5iZWdyZW56dGVzLWRhdGVudm9sdW1lbix1bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTEtcHJvLXhsLTI1NmdiLWNhbnlvbi0zNnhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtdW5saW1pdGVkLWwtcGx1cy1vbmxpbmUtaHd2LTM2bS0wOS0wMDtwYWNrcz1pbmtsdXNpdi11bmJlZ3Jlbnp0ZXMtZGF0ZW52b2x1bWVuLHVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTEtcHJvLXhsLTI1NmdiLWZvZy0zNnhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2LTM2bS0wNC0wMC1hcGZyZWk7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTEtcHJvLXhsLTUxMmdiLW9ic2lkaWFuLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3YtMjRtLTAzLTUwLWFwZnJlaTtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1nb29nbGUtcGl4ZWwtMTEtcHJvLXhsLTUxMmdiLW9ic2lkaWFuLTM2eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3YtMzZtLTA0LTAwLWFwZnJlaTtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1ub3RoaW5nLXBob25lLTMtMjU2Z2Itc2Nod2Fyei0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1ub3RoaW5nLXBob25lLTRhLTEyOGdiLXdlaXNzLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1ub3RoaW5nLXBob25lLTRhLXByby0yNTZnYi1zY2h3YXJ6LTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS14Y292ZXItNy1wcm8tNWctZWUtMTI4Z2Itc2Nod2Fyei0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS16LWZsaXA4LTI1NmdiLXBpbmstMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS16LWZsaXA4LTUxMmdiLXBpbmstMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS16LWZsaXA4LTUxMmdiLXBpbmstMzZ4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3di0zNm0tMDEtMDA7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS16LWZvbGQ4LTI1NmdiLWxhdmVuZGVyLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS16LWZvbGQ4LTUxMmdiLWxhdmVuZGVyLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS16LWZvbGQ4LTUxMmdiLWxhdmVuZGVyLTM2eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS16LWZvbGQ4LXVsdHJhLTI1NmdiLXZpb2xldC1zaGFkb3ctMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS16LWZvbGQ4LXVsdHJhLTUxMmdiLXZpb2xldC1zaGFkb3ctMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS16LWZvbGQ4LXVsdHJhLTUxMmdiLXZpb2xldC1zaGFkb3ctMzZ4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1hMzctMTI4Z2ItYXdlc29tZS1jaGFyY29hbC0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1hNTYtMTI4Z2ItYXdlc29tZS1ncmFwaGl0ZS01Zy0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1hNTctMTI4Z2ItYXdlc29tZS1uYXZ5LTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1hNTctMjU2Z2ItYXdlc29tZS1uYXZ5LTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1hNTctMjU2Z2ItYXdlc29tZS1uYXZ5LTM2eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjMtMTI4Z2ItcGluay0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjQtMTI4Z2Itb255eC1ibGFjay0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjQtdWx0cmEtMjU2Z2ItdGl0YW5pdW0tYmxhY2stMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjUtMTI4Z2ItZ3JhdS1lcm5ldWVydC0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjUtMTI4Z2ItbmF2eS0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjUtMjU2Z2ItYmx1ZWJsYWNrLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjUtZmUtMTI4Z2ItbmF2eS0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjUtdWx0cmEtMjU2Z2ItdGl0YW5pdW0tZ3JheS0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjUtdWx0cmEtMjU2Z2ItdGl0YW5pdW0tc2lsdmVyYmx1ZS1lcm5ldWVydC0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2O3BhY2tzPXVtdHMtb3B0aW9u",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjYtMjU2Z2ItY29iYWx0LXZpb2xldC0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2LTI0bS0wNS0wMDtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjYtNTEyZ2ItY29iYWx0LXZpb2xldC0yNHhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2LTI0bS0wNS0wMDtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjYtNTEyZ2ItY29iYWx0LXZpb2xldC0zNnhoaWdoO3RhcmlmZj1vMnNob3A6OnByaXZhdGt1bmRlbi1vMi1tb2JpbGUtb24tZGVtYW5kLW0tcGx1cy1vbmxpbmUtaHd2LTM2bS0wMy01MDtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjYtZWUtMjU2Z2ItYmxhY2stMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3djtwYWNrcz11bXRzLW9wdGlvbg==",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjYtZmUtMTI4Z2ItcGlzdGFjaGlvLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjYtZmUtMjU2Z2ItcGlzdGFjaGlvLTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjYtZmUtMjU2Z2ItcGlzdGFjaGlvLTM2eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjYtcGx1cy01MTJnYi1jb2JhbHQtdmlvbGV0LTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjYtcGx1cy01MTJnYi1jb2JhbHQtdmlvbGV0LTM2eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjYtcGx1cy0yNTZnYi1jb2JhbHQtdmlvbGV0LTI0eGhpZ2g7dGFyaWZmPW8yc2hvcDo6cHJpdmF0a3VuZGVuLW8yLW1vYmlsZS1vbi1kZW1hbmQtbS1wbHVzLW9ubGluZS1od3Y7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjYtdWx0cmEtMjU2Z2Itc2t5LWJsdWUtMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3di0yNG0tMDUtMDA7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjYtdWx0cmEtMjU2Z2Itd2hpdGUtMzZ4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3di0zNm0tMDUtNTA7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjYtdWx0cmEtNTEyZ2Itc2t5LWJsdWUtMjR4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3di0yNG0tMDUtMDA7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/rest/configuration/dHlwZT1NT0JJTEVfSEFSRFdBUkVfVEFSSUZGX0JVTkRMRTtoYXJkd2FyZT1vMnNob3A6OnByaXZhdGt1bmRlbi1zYW1zdW5nLWdhbGF4eS1zMjYtdWx0cmEtNTEyZ2Itc2t5LWJsdWUtMzZ4aGlnaDt0YXJpZmY9bzJzaG9wOjpwcml2YXRrdW5kZW4tbzItbW9iaWxlLW9uLWRlbWFuZC1tLXBsdXMtb25saW5lLWh3di0zNm0tMDUtNTA7cGFja3M9dW10cy1vcHRpb24=",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a37-128gb-awesome-charcoal-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a56-128gb-awesome-graphite-5g-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a57-128gb-awesome-navy-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s23-128gb-pink-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s24-128gb-onyx-black-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s24-ultra-256gb-titanium-black-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-128gb-grau-erneuert-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-128gb-navy-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-256gb-blueblack-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-fe-128gb-navy-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-ultra-256gb-titanium-gray-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-ultra-256gb-titanium-silverblue-erneuert-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-256gb-cobalt-violet-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-ee-256gb-black-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-fe-128gb-pistachio-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-plus-256gb-cobalt-violet-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-ultra-256gb-sky-blue-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-xcover-7-pro-5g-ee-128gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-z-flip8-256gb-pink-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-z-fold8-256gb-lavender-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/samsung/samsung-galaxy-z-fold8-ultra-256gb-violet-shadow-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/xiaomi/xiaomi-17-512gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/xiaomi/xiaomi-17-ultra-512gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/xiaomi/xiaomi-17t-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/xiaomi/xiaomi-17t-pro-512gb-violett-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/xiaomi/xiaomi-18-pro-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/xiaomi/xiaomi-18-pro-max-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-15-pro-256gb-schwarz-5g-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-17-pro-256gb-blue-5g-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+     "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-17-pro-max-256gb-cloud-5g-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus"
+    ],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "1&1",
+    "status": "uebersprungen",
+    "grund": "Preise misst seit 20.11.2026 nur der Klick-Lauf (Tarifauswahl im Bestellweg, alle Tarife je Speicher und Laufzeit); der Gerätelauf ruft 1&1 nicht ab.",
+    "listungen": 0,
+    "neu": 0,
+    "seiten": 0,
+    "gelesen": 0,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 0,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": false,
+    "nicht_verlinkt": [],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "congstar",
+    "status": "fehler",
+    "grund": "Einstieg gelesen, aber unvollstaendig ausgewertet: 36 Produktseiten abgerufen, 118 Listungen",
+    "listungen": 118,
+    "neu": 2,
+    "seiten": 1,
+    "gelesen": 0,
+    "produkte_abgerufen": 36,
+    "rohsaetze": 124,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": false,
+    "nicht_verlinkt": [
+     "https://www.congstar.de/geraete/samsung/?redirectFrom=device-details",
+     "https://www.congstar.de/geraete/xiaomi/?redirectFrom=device-details"
+    ],
+    "produkte_versucht": 37,
+    "tote_adressen": 0
+   },
+   {
+    "anbieter": "mobilcom-debitel",
+    "status": "fehler",
+    "grund": "https://www.freenet.de/sitemap.xml: 13 von 45 Produktadressen tot, gelesen wurden weniger als 75 %",
+    "listungen": 155,
+    "neu": 0,
+    "seiten": 1,
+    "gelesen": 0,
+    "produkte_abgerufen": 32,
+    "rohsaetze": 198,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": false,
+    "nicht_verlinkt": [
+     "https://www.freenet.de/error/404.php?lumen",
+     "https://www.freenet.de/handys-smartphones/apple/apple-watch-series-11-46mm-gps--cellular-ohne-vertrag/p/",
+     "https://www.freenet.de/handys-smartphones/apple/apple-watch-ultra-3-49mm-gps--cellular-ohne-vertrag/p/",
+     "https://www.freenet.de/handys-smartphones/avm/fritzbox-6860-5g-ohne-vertrag/p/",
+     "https://www.freenet.de/handys-smartphones/google/google-pixel-10-pro-fold-ohne-vertrag/p/",
+     "https://www.freenet.de/handys-smartphones/google/google-pixel-10-pro-xl-ohne-vertrag/p/",
+     "https://www.freenet.de/handys-smartphones/google/google-pixel-watch-4-lte-41mm-ohne-vertrag/p/",
+     "https://www.freenet.de/handys-smartphones/p/P-M-3925066",
+     "https://www.freenet.de/handys-smartphones/p/P-M-3926071",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4019765",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4019771",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4042129",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4084368",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4206117",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4206120",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4230290",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4230566",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4230572",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4234652",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4234655",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4234658",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4234664",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4234679",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4259699",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4322174",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4322177",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4408477",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4408885",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4408888",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4466891",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4466900",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4466927",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4475373",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4506544",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4511848",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4511851",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4538352",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4548843",
+     "https://www.freenet.de/handys-smartphones/p/P-M-4548846",
+     "https://www.freenet.de/handys-smartphones/samsung/samsung-galaxy-a36-5g--ray-ban-meta-wayfarer-ohne-vertrag/p/",
+     "https://www.freenet.de/handys-smartphones/samsung/samsung-galaxy-a56-5g--ray-ban-meta-wayfarer-ohne-vertrag/p/",
+     "https://www.freenet.de/handys-smartphones/samsung/samsung-galaxy-a56-5g-ohne-vertrag/p/",
+     "https://www.freenet.de/handys-smartphones/samsung/samsung-galaxy-s25--ray-ban-meta-wayfarer-ohne-vertrag/p/",
+     "https://www.freenet.de/handys-smartphones/samsung/samsung-galaxy-s25-fe-ohne-vertrag/p/",
+     "https://www.freenet.de/handys-smartphones/samsung/samsung-galaxy-s25-ohne-vertrag/p/",
+     "https://www.freenet.de/handys-smartphones/xiaomi/xiaomi-17-ultra-ohne-vertrag/p/"
+    ],
+    "produkte_versucht": 45,
+    "tote_adressen": 13
+   },
+   {
+    "anbieter": "fraenk",
+    "status": "uebersprungen",
+    "grund": "Vermarktet keine Hardware. Gemessen am 10.08.2026: die gesamte Sitemap führt 24 Adressen, keine davon eine Gerätestrecke; die einzigen Preise im ld+json gehören zu den zwei Tarifen.",
+    "listungen": 0,
+    "neu": 0,
+    "seiten": 0,
+    "gelesen": 0,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 0,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": false,
+    "nicht_verlinkt": [],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "klarmobil",
+    "status": "uebersprungen",
+    "grund": "Preis liegt NICHT im Angular-Zustand, und der naheliegende Weg /shop/rest/ ist per robots.txt gesperrt. AM 30.08.2026 an /handys-mit-vertrag/samsung/samsung-galaxy-s26/ nachgemessen: die Sitemap führt sehr wohl Smartphones - aber unter /handys-mit-vertrag/, nicht unter dem hier konfigurierten /handy-kaufen/, das keinen einzigen Treffer hat. Die Produktseite trägt einen ng-state von 129 kB, dessen apollo.state 248 Einträge enthält: Page, MdlLink, StaticContent, Teaser - kein einziges Geräte- oder Preisobjekt. Die beiden einzigen Preisfelder heißen priceElementAllowedCombinations und priceElementPrefixes, sind also Darstellungsregeln. Ein Adapter auf den ng-state hätte nichts zu lesen; die Zahlen holt die Seite aus der gesperrten Schnittstelle nach.",
+    "listungen": 0,
+    "neu": 0,
+    "seiten": 0,
+    "gelesen": 0,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 0,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": false,
+    "nicht_verlinkt": [],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "Edeka smart",
+    "status": "uebersprungen",
+    "grund": "Technisch die einfachste Anbindung von allen (Shopify, products.json), inhaltlich fast leer: der Shop führt 16 Positionen, davon 15 SIM- und eSIM-Tarife und genau EIN Hardware-Bündel. Und dieses eine ist ein Bündelpreis aus Gerät, Jahrespaket und Zubehör - keine Zahl, die neben einem Gerätepreis ohne Vertrag stehen darf.",
+    "listungen": 0,
+    "neu": 0,
+    "seiten": 0,
+    "gelesen": 0,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 0,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": false,
+    "nicht_verlinkt": [],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "Norma Connect",
+    "status": "uebersprungen",
+    "grund": "Wie Edeka smart: sauber abrufbar (products.json, 15 Positionen), aber genau EIN Gerät, und das als Bündel mit Startpaket. Nebenbefund der Messung: die Werbeseite nennt 99,00 EUR, der Shop-Datensatz 99,99 EUR - wer nur eine der beiden liest, meldet einen Preis, den die andere widerlegt.",
+    "listungen": 0,
+    "neu": 0,
+    "seiten": 0,
+    "gelesen": 0,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 0,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": false,
+    "nicht_verlinkt": [],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "otelo",
+    "status": "uebersprungen",
+    "grund": "NACHGEMESSEN AM 29.08.2026 an /handy-mit-vertrag/apple: die Struktur ist da und wäre baubar - was fehlt, ist die Tarifreferenz. In window.INITIAL_STATE stehen unter entities.hardwareEntity 6 Geräte mit Hersteller, Name, Speicher und Farbe, jedes mit einer tariffMap aus fünf Stufen; jede Stufe trägt singlePaymentFee (die Zuzahlung, in Cent) und paymentFee (den Monatspreis). Der TARIFNAME steht dort nicht: entities.tariffEntity und entities.tariffVO sind auf dieser Seite LEER, es bleibt die Kennung (\"N43\"). AM 30.08.2026 NACHGEMESSEN, und das schließt die naheliegende Hoffnung: auf der DETAILSEITE (/handy-mit-vertrag/apple/iphone-17) sind beide Sammlungen ebenfalls leer. Die Tarifnamen kommen per JavaScript nach - es gibt keine statisch lesbare Stelle, an der die Kennung aufgelöst wird. Eine Zuzahlung, deren Tarif nur als \"N43\" dasteht, ist für einen Leser nicht nachprüfbar - und genau das verbietet die Bündelpreis-Regel seit dem 11.08.2026. Wer otelo anbindet, löst zuerst die Kennungen gegen /handytarife/smartphone-tarife auf; das ist ein zweiter Abruf und eine Zuordnung, die veralten kann. Der ursprüngliche Befund bleibt richtig: der Preis liegt unter hardwareEntity[].tariffMap[] als singlePaymentFee je Tarif - also ausschließlich als Bündelzahl, und zwar eine je Tarif. Braucht einen eigenen Adapter und die Tarifreferenz.",
+    "listungen": 0,
+    "neu": 0,
+    "seiten": 0,
+    "gelesen": 0,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 0,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": false,
+    "nicht_verlinkt": [],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "SIMon mobile",
+    "status": "uebersprungen",
+    "grund": "Vermarktet keine Hardware. Gemessen am 10.08.2026: die Sitemap kennt keinen einzigen Geräte- oder Shop-Pfad, die Startseite verlinkt keinen.",
+    "listungen": 0,
+    "neu": 0,
+    "seiten": 0,
+    "gelesen": 0,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 0,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": false,
+    "nicht_verlinkt": [],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "Blau",
+    "status": "uebersprungen",
+    "grund": "Wie o2: das ld+json trägt \"price\":\"1.00\", also die Zuzahlung im Bündel. Der echte Gerätepreis steht nur im eingebetteten Zustandsobjekt.",
+    "listungen": 0,
+    "neu": 0,
+    "seiten": 0,
+    "gelesen": 0,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 0,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": false,
+    "nicht_verlinkt": [],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "smartmobil",
+    "status": "uebersprungen",
+    "grund": "Der Gerätepreis steht im Fließtext der Produktseite, und zwar VIERMAL - einmal je Tarif der Staffel. Das sind vier Bündelpreise, kein Gerätepreis; ohne Tarifreferenz wird keiner davon gespeichert.",
+    "listungen": 0,
+    "neu": 0,
+    "seiten": 0,
+    "gelesen": 0,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 0,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": false,
+    "nicht_verlinkt": [],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "WinSIM",
+    "status": "uebersprungen",
+    "grund": "ld+json vorhanden, aber sein offers.price ist 1 EUR - der Lockpreis im Bündel. Auf der Produktseite steht dazu wörtlich \"Einmaliger Gerätepreis ab: 1,- EUR\"; ein belastbarer Gerätepreis ist dort nicht vorhanden.",
+    "listungen": 0,
+    "neu": 0,
+    "seiten": 0,
+    "gelesen": 0,
+    "produkte_abgerufen": 0,
+    "rohsaetze": 0,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": false,
+    "nicht_verlinkt": [],
+    "produkte_versucht": null,
+    "tote_adressen": null
+   },
+   {
+    "anbieter": "ALDI TALK",
+    "status": "ok",
+    "grund": "",
+    "listungen": 4,
+    "neu": 0,
+    "seiten": 1,
+    "gelesen": 1,
+    "produkte_abgerufen": 11,
+    "rohsaetze": 66,
+    "proben": {},
+    "gedeckelt": [],
+    "vollstaendig": true,
+    "nicht_verlinkt": [],
+    "produkte_versucht": 11,
+    "tote_adressen": 0
+   }
+  ],
+  "abgefragt": 6,
+  "listungen": 513,
+  "neu": 5,
+  "gealtert": 14,
+  "preispunkte": 54,
+  "bestand": 897,
+  "unbekannte_titel": [
+   "APPLE AirTag (2. Gen.) 4er Pack Tracker",
+   "Apple Watch Series 11 (42mm) GPS + Cellular",
+   "Apple Watch Series 11 (42mm) GPS + Cellular Space Grau + Schwarz",
+   "Apple iPad mini 8,5\" (A20 Pro) 128 GB mitternacht",
+   "Apple iPad mini 8,5\" (A20 Pro) 128 GB polarstern",
+   "Apple iPad mini 8,5\" (A20 Pro) 256 GB mitternacht",
+   "EMPORIA SIMPLICITYglam 4G, Weiß",
+   "GARMIN Forerunner 165 Smartwatch Faserverstärktes Polymer Silikon, 20 mm, Schwarz/Schiefergrau",
+   "GOOGLE 45W USB-C Power Adapter Ladegerät Google, Snow",
+   "GOOGLE Case, Backcover, Google, Pixel 11 Pro, Obsidian",
+   "GOOGLE Pixel Case, Backcover, Google, 10a, Berry",
+   "GOOGLE Pixel Case, Backcover, Google, 10a, Fog",
+   "GOOGLE Pixelsnap Ring Stand Handyhalterung Moonstone",
+   "GOOGLE Pixelsnap-Ladegerät mit Standhalterung, Bundle Google, Ladegerät: Fog, Stand: Snow",
+   "GigaCube 4G",
+   "Google Pixel Watch 3 LTE (41mm)",
+   "Google Pixel Watch 3 LTE (45mm)",
+   "Google Pixel Watch 3 LTE 41mm Black/Obsidian",
+   "Google Pixel Watch 3 LTE 41mm Polished Silver / Porcelain",
+   "Google Pixel Watch 3 LTE 45mm Black/Obsidian",
+   "Google Pixel Watch 3 LTE 45mm Polished Silver / Porcelain",
+   "HAMA \"Pocket 20\", 20000mAh, 2x USB-A, Power Pack 20000 mAh Grau",
+   "HAMA \"Travel\" USB-C Powerbank 10000 Grau",
+   "HAMA 201990 SCHNELLLADEGERÃ¤T, 1XUSB-C,3XA, 35W Schnelladegerät Universal, Schwarz",
+   "HAMA Power Pack Performance 24 Powerbank 24000 Grau",
+   "HAMA Super-Mini-Charger Schnellladegerät Samsung, Weiß",
+   "HAMA Super-Mini-Charger Schnellladegerät universal, Weiß",
+   "Home & Go L 25",
+   "Home & Go S 25",
+   "Leica P1S 1TB black",
+   "MOTOROLA Moto Edge 70 Plus, 256 GB, Mountain View (XT2627-6)",
+   "MOTOROLA moto g87 5G, 256 GB, PANTONE Blue Atoll (XT2621-6)",
+   "MOTOROLA moto g87 5G, 256 GB, PANTONE Overture (XT2621-6)",
+   "ONEPLUS 12 Europe 512 GB, Silky Black",
+   "Oakley Meta - HSTN Black + Prizm Black Polarized",
+   "Oakley Meta - HSTN Black Amethyst Transitions",
+   "Oakley Meta - HSTN Prizm Polarized (AI Glasses)",
+   "Oakley Meta - HSTN Transitions (AI Glasses)",
+   "Ray-Ban Meta Wayfarer (Gen 2) - Schwarz matt, Gläser: Klar",
+   "Ray-Ban Meta Wayfarer (Gen 2) - Cosmic Blue glänzend, Gläser: Transitions Saphir"
+  ],
+  "unbekannte_titel_gesamt": 63,
+  "unbekannte_farben": [
+   "5g schwarz",
+   "Awesome Black",
+   "Awesome Charcoal",
+   "Awesome Gray",
+   "Awesome Graygreen",
+   "Awesome Icyblue",
+   "Awesome Lavender",
+   "Awesome Lilac",
+   "Awesome Lime",
+   "Awesome Navy",
+   "Awesome White",
+   "Berry",
+   "Blaugrün",
+   "Burgunder",
+   "Canyon",
+   "Capulet Olive",
+   "Coal Smoke",
+   "Cobalt Violet",
+   "Cosmic Orange",
+   "Cream",
+   "Deep Blue",
+   "Deep Violet",
+   "Fog",
+   "Forest Green",
+   "Frost",
+   "Glacier Blue",
+   "Hellrosa",
+   "Hibiscus",
+   "Himmelblau",
+   "Horizon Black",
+   "Indigo",
+   "Jade",
+   "Jetblack",
+   "Lemongrass",
+   "Lichtgold",
+   "Light Pink",
+   "Mist Blue",
+   "Mitternacht + Sportarmband: Navyblau",
+   "Mocha Brown",
+   "Moonstone"
+  ],
+  "rohbuendel": 6226,
+  "buendel": 6215,
+  "buendel_neu": 16,
+  "buendel_ohne_tarif": 2,
+  "sichtbarkeit_nicht_geprueft": [],
+  "regel_36_raten_nicht_belegt": [
+   "Vodafone"
+  ],
+  "klick": {
+   "dateien": [
+    {
+     "anbieter": "1&1",
+     "datum": "2026-12-09",
+     "alter_tage": 1,
+     "laufstatus": "nicht_gelesen",
+     "grund": "robots.txt nicht lesbar (HTTP 403)",
+     "seitengrund": "41 Seiten aus den Übersichten (Übersicht https://mobile.1und1.de/smartphones am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 All-Net-Flat S am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 All-Net-Flat M am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 All-Net-Flat L am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited on demand S am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited on demand M am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited on demand L am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited XL am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; keine Kachel, 41 Seiten des Laufs vom 08.12.2026)",
+     "seitenstand": {
+      "datei": "2026-12-08",
+      "liste": "2026-12-08"
+     },
+     "ueberfaellig": [
+      "https://mobile.1und1.de/xiaomi-17-ultra",
+      "https://mobile.1und1.de/google-pixel-11-pro-xl",
+      "https://mobile.1und1.de/xiaomi-redmi-17c-5g",
+      "https://mobile.1und1.de/nothing-phone-3",
+      "https://mobile.1und1.de/iphone-17",
+      "https://mobile.1und1.de/samsung-galaxy-s25-edge",
+      "https://mobile.1und1.de/iphone-18-pro-max",
+      "https://mobile.1und1.de/samsung-galaxy-z-flip8",
+      "https://mobile.1und1.de/google-pixel-11",
+      "https://mobile.1und1.de/xiaomi-17t-pro",
+      "https://mobile.1und1.de/honor-magic-v6",
+      "https://mobile.1und1.de/xiaomi-redmi-note-17-pro-5g",
+      "https://mobile.1und1.de/samsung-galaxy-a17-5g",
+      "https://mobile.1und1.de/iphone-17-pro-max",
+      "https://mobile.1und1.de/samsung-galaxy-s26-fe",
+      "https://mobile.1und1.de/iphone-duo",
+      "https://mobile.1und1.de/samsung-galaxy-z-fold8-ultra",
+      "https://mobile.1und1.de/google-pixel-11-pro-fold",
+      "https://mobile.1und1.de/xiaomi-18-pro-max",
+      "https://mobile.1und1.de/motorola-razr-70"
+     ],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+    },
+    {
+     "anbieter": "1&1",
+     "datum": "2026-11-22",
+     "alter_tage": 18,
+     "laufstatus": "gelesen",
+     "grund": null,
+     "seitengrund": null,
+     "seitenstand": null,
+     "ueberfaellig": [],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-11-22, älter als 3 Tage"
+    },
+    {
+     "anbieter": "1&1",
+     "datum": "2026-12-09",
+     "alter_tage": 1,
+     "laufstatus": "nicht_gelesen",
+     "grund": "robots.txt nicht lesbar (HTTP 403)",
+     "seitengrund": "41 Seiten aus den Übersichten (Übersicht https://mobile.1und1.de/smartphones am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 All-Net-Flat S am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 All-Net-Flat M am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 All-Net-Flat L am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited on demand S am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited on demand M am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited on demand L am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; Übersicht 1&1 Unlimited XL am 08.12.2026 nicht ganz gelesen (robots.txt nicht lesbar (HTTP 403)), keine Kacheln jünger als 7 Tage; keine Kachel, 41 Seiten des Laufs vom 08.12.2026)",
+     "seitenstand": {
+      "datei": "2026-12-08",
+      "liste": "2026-12-08"
+     },
+     "ueberfaellig": [
+      "https://mobile.1und1.de/iphone-16",
+      "https://mobile.1und1.de/samsung-galaxy-a57",
+      "https://mobile.1und1.de/iphone-18-pro",
+      "https://mobile.1und1.de/samsung-galaxy-s26-ultra",
+      "https://mobile.1und1.de/google-pixel-10a",
+      "https://mobile.1und1.de/xiaomi-17t",
+      "https://mobile.1und1.de/honor-600",
+      "https://mobile.1und1.de/xiaomi-redmi-note-17-5g",
+      "https://mobile.1und1.de/nothing-phone-4a-pro",
+      "https://mobile.1und1.de/iphone-17-pro",
+      "https://mobile.1und1.de/samsung-galaxy-s26",
+      "https://mobile.1und1.de/iphone-air",
+      "https://mobile.1und1.de/samsung-galaxy-z-fold8",
+      "https://mobile.1und1.de/google-pixel-11-pro",
+      "https://mobile.1und1.de/xiaomi-18-pro",
+      "https://mobile.1und1.de/honor-magic8-lite",
+      "https://mobile.1und1.de/xiaomi-redmi-note-17-pro-max-5g",
+      "https://mobile.1und1.de/samsung-galaxy-a27-5g",
+      "https://mobile.1und1.de/iphone-17e",
+      "https://mobile.1und1.de/samsung-galaxy-s26-plus",
+      "https://mobile.1und1.de/fairphone-6"
+     ],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+    },
+    {
+     "anbieter": "Telekom",
+     "datum": "2026-12-09",
+     "alter_tage": 1,
+     "laufstatus": "leer",
+     "grund": "keine Kombination erfasst",
+     "seitengrund": null,
+     "seitenstand": null,
+     "ueberfaellig": [],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+    },
+    {
+     "anbieter": "Telekom",
+     "datum": "2026-12-09",
+     "alter_tage": 1,
+     "laufstatus": "leer",
+     "grund": "keine Kombination erfasst",
+     "seitengrund": null,
+     "seitenstand": null,
+     "ueberfaellig": [],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+    },
+    {
+     "anbieter": "Telekom",
+     "datum": "2026-12-09",
+     "alter_tage": 1,
+     "laufstatus": "leer",
+     "grund": "keine Kombination erfasst",
+     "seitengrund": null,
+     "seitenstand": null,
+     "ueberfaellig": [],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+    },
+    {
+     "anbieter": "Telekom",
+     "datum": "2026-12-09",
+     "alter_tage": 1,
+     "laufstatus": "leer",
+     "grund": "keine Kombination erfasst",
+     "seitengrund": null,
+     "seitenstand": null,
+     "ueberfaellig": [],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+    },
+    {
+     "anbieter": "Telekom",
+     "datum": "2026-12-09",
+     "alter_tage": 1,
+     "laufstatus": "leer",
+     "grund": "keine Kombination erfasst",
+     "seitengrund": null,
+     "seitenstand": null,
+     "ueberfaellig": [],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+    },
+    {
+     "anbieter": "Telekom",
+     "datum": "2026-12-09",
+     "alter_tage": 1,
+     "laufstatus": "leer",
+     "grund": "keine Kombination erfasst",
+     "seitengrund": null,
+     "seitenstand": null,
+     "ueberfaellig": [
+      "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17737&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false"
+     ],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+    },
+    {
+     "anbieter": "Telekom",
+     "datum": "2026-12-09",
+     "alter_tage": 1,
+     "laufstatus": "leer",
+     "grund": "keine Kombination erfasst",
+     "seitengrund": null,
+     "seitenstand": null,
+     "ueberfaellig": [
+      "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17743&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false"
+     ],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+    },
+    {
+     "anbieter": "Telekom",
+     "datum": "2026-12-09",
+     "alter_tage": 1,
+     "laufstatus": "leer",
+     "grund": "keine Kombination erfasst",
+     "seitengrund": null,
+     "seitenstand": null,
+     "ueberfaellig": [
+      "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17749&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false"
+     ],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+    },
+    {
+     "anbieter": "Telekom",
+     "datum": "2026-12-09",
+     "alter_tage": 1,
+     "laufstatus": "leer",
+     "grund": "keine Kombination erfasst",
+     "seitengrund": null,
+     "seitenstand": null,
+     "ueberfaellig": [
+      "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17779&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false"
+     ],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+    },
+    {
+     "anbieter": "Telekom",
+     "datum": "2026-12-09",
+     "alter_tage": 1,
+     "laufstatus": "leer",
+     "grund": "keine Kombination erfasst",
+     "seitengrund": null,
+     "seitenstand": null,
+     "ueberfaellig": [
+      "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17785&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false"
+     ],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+    },
+    {
+     "anbieter": "Telekom",
+     "datum": "2026-12-09",
+     "alter_tage": 1,
+     "laufstatus": "leer",
+     "grund": "keine Kombination erfasst",
+     "seitengrund": null,
+     "seitenstand": null,
+     "ueberfaellig": [
+      "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17791&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false"
+     ],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+    },
+    {
+     "anbieter": "Telekom",
+     "datum": "2026-12-09",
+     "alter_tage": 1,
+     "laufstatus": "leer",
+     "grund": "keine Kombination erfasst",
+     "seitengrund": null,
+     "seitenstand": null,
+     "ueberfaellig": [
+      "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17797&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false"
+     ],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+    },
+    {
+     "anbieter": "Telekom",
+     "datum": "2026-12-09",
+     "alter_tage": 1,
+     "laufstatus": "leer",
+     "grund": "keine Kombination erfasst",
+     "seitengrund": null,
+     "seitenstand": null,
+     "ueberfaellig": [
+      "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=2&tariffId=MF_17803&itemPerPage=24&excludedCurrentPage=1&categoryId=smartphones&forwardTradeInApplied=false"
+     ],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+    },
+    {
+     "anbieter": "Telekom",
+     "datum": "2026-11-20",
+     "alter_tage": 20,
+     "laufstatus": "gelesen",
+     "grund": null,
+     "seitengrund": null,
+     "seitenstand": null,
+     "ueberfaellig": [],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-11-20, älter als 3 Tage"
+    },
+    {
+     "anbieter": "Telekom",
+     "datum": "2026-12-09",
+     "alter_tage": 1,
+     "laufstatus": "gelesen",
+     "grund": null,
+     "seitengrund": null,
+     "seitenstand": null,
+     "ueberfaellig": [
+      "https://www.telekom.de/shop/geraet/apple/apple-iphone-14-erneuert-premium/mitternacht-128-gb?sortBy=popularityIndex&currentPage=3&tariffId=MF_17731&itemPerPage=24&excludedCurrentPage=1&tariffCategoryId=page-1679&categoryId=smartphones&forwardTradeInApplied=false"
+     ],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+    },
+    {
+     "anbieter": "Vodafone",
+     "datum": "2026-12-09",
+     "alter_tage": 1,
+     "laufstatus": "gelesen",
+     "grund": null,
+     "seitengrund": null,
+     "seitenstand": null,
+     "ueberfaellig": [
+      "https://www.vodafone.de/privat/handys/google-pixel-10.html",
+      "https://www.vodafone.de/privat/handys/google-pixel-10-pro.html",
+      "https://www.vodafone.de/privat/handys/google-pixel-10-pro-xl.html",
+      "https://www.vodafone.de/privat/handys/samsung-galaxy-z-flip7.html"
+     ],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+    },
+    {
+     "anbieter": "Vodafone",
+     "datum": "2026-12-09",
+     "alter_tage": 1,
+     "laufstatus": "gelesen",
+     "grund": null,
+     "seitengrund": null,
+     "seitenstand": null,
+     "ueberfaellig": [
+      "https://www.vodafone.de/privat/handys/xiaomi-redmi-note-15-5g.html"
+     ],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+    },
+    {
+     "anbieter": "Vodafone",
+     "datum": "2026-12-09",
+     "alter_tage": 1,
+     "laufstatus": "gelesen",
+     "grund": null,
+     "seitengrund": null,
+     "seitenstand": null,
+     "ueberfaellig": [],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+    },
+    {
+     "anbieter": "Vodafone",
+     "datum": "2026-12-09",
+     "alter_tage": 1,
+     "laufstatus": "gelesen",
+     "grund": null,
+     "seitengrund": null,
+     "seitenstand": null,
+     "ueberfaellig": [
+      "https://www.vodafone.de/privat/handys/iphone-17-pro.html",
+      "https://www.vodafone.de/privat/handys/iphone-15.html",
+      "https://www.vodafone.de/privat/handys/iphone-16-plus.html"
+     ],
+     "verwendet": false,
+     "warum_nicht": "Datei vom 2026-12-09, nicht von heute"
+    }
+   ],
+   "unlesbar": [],
+   "geplant": [
+    "Vodafone",
+    "Vodafone",
+    "Vodafone",
+    "1&1",
+    "1&1",
+    "Telekom",
+    "Telekom",
+    "Telekom",
+    "Telekom",
+    "Telekom",
+    "Telekom",
+    "Telekom",
+    "Telekom",
+    "Telekom",
+    "Telekom",
+    "Telekom",
+    "Telekom",
+    "Telekom",
+    "Telekom"
+   ],
+   "fehlt": [],
+   "klick_rohsaetze": 0,
+   "ersetzt": 0,
+   "unvollstaendig": {
+    "nicht_ersetzt": 0,
+    "felder": {}
+   },
+   "mehrdeutig": [],
+   "ohne_gegenstueck": 0,
+   "je_anbieter": {},
+   "klick_vorrang": 0,
+   "beleg_bindung": {
+    "gebunden": 0,
+    "abweichend": 0,
+    "unvergleichbar": 0,
+    "mehrdeutig": 0,
+    "felder": {},
+    "beispiele": []
+   },
+   "gegenprobe": {
+    "gleich": 0,
+    "abweichend": 0,
+    "ohne_vergleich": 0,
+    "felder": {},
+    "beispiele": []
+   },
+   "gegenprobe_geraet": {
+    "gleich": 0,
+    "abweichend": 0,
+    "ohne_gegenstueck": 0,
+    "ohne_ratenzahl": 0,
+    "beispiele": []
+   },
+   "nachholen": {
+    "veraltet_vorher": [
+     "Vodafone",
+     "1&1",
+     "Telekom"
+    ],
+    "veraltet": [
+     "Vodafone",
+     "1&1",
+     "Telekom"
+    ],
+    "abrufe": 1,
+    "gewartet_s": 0.8,
+    "klicklauf": "keiner",
+    "grund": null,
+    "erneut": {
+     "1&1": {
+      "versuche": 0,
+      "gelesen": false,
+      "grund": "Restzeit -211 s unter 180 s"
+     }
+    }
+   }
+  },
+  "tarifwelt": {
+   "status": "ok",
+   "buendel": 507,
+   "tarife": 28,
+   "luecken": 15,
+   "nicht_lieferbar": 14,
+   "abrufe": 594,
+   "modelle": 42,
+   "ungelesen": [],
+   "grund": "",
+   "nicht_lieferbar_liste": [
+    [
+     "apple-iphone-17",
+     256
+    ],
+    [
+     "apple-iphone-17-pro",
+     256
+    ],
+    [
+     "apple-iphone-17-pro-max",
+     512
+    ],
+    [
+     "apple-iphone-17e",
+     256
+    ],
+    [
+     "apple-iphone-17e",
+     512
+    ],
+    [
+     "samsung-galaxy-s26-plus",
+     512
+    ],
+    [
+     "google-pixel-10a",
+     128
+    ],
+    [
+     "google-pixel-10a",
+     256
+    ],
+    [
+     "samsung-galaxy-s25-ultra",
+     256
+    ],
+    [
+     "honor-600",
+     256
+    ],
+    [
+     "xiaomi-redmi-17",
+     128
+    ],
+    [
+     "google-pixel-9-pro",
+     256
+    ],
+    [
+     "google-pixel-9-pro",
+     512
+    ],
+    [
+     "motorola-edge-70",
+     512
+    ]
+   ],
+   "luecken_liste": [
+    [
+     "apple-iphone-17 256 GB",
+     "nicht lieferbar"
+    ],
+    [
+     "apple-iphone-17-pro 256 GB",
+     "nicht lieferbar"
+    ],
+    [
+     "apple-iphone-17-pro-max 512 GB",
+     "nicht lieferbar"
+    ],
+    [
+     "apple-iphone-17e 256 GB",
+     "nicht lieferbar"
+    ],
+    [
+     "apple-iphone-17e 512 GB",
+     "nicht lieferbar"
+    ],
+    [
+     "apple-iphone-duo",
+     "Uebersicht nicht lesbar"
+    ],
+    [
+     "samsung-galaxy-s26-plus 512 GB",
+     "nicht lieferbar"
+    ],
+    [
+     "google-pixel-10a 128 GB",
+     "nicht lieferbar"
+    ],
+    [
+     "google-pixel-10a 256 GB",
+     "nicht lieferbar"
+    ],
+    [
+     "samsung-galaxy-s25-ultra 256 GB",
+     "nicht lieferbar"
+    ],
+    [
+     "honor-600 256 GB",
+     "nicht lieferbar"
+    ],
+    [
+     "xiaomi-redmi-17 128 GB",
+     "nicht lieferbar"
+    ],
+    [
+     "google-pixel-9-pro 256 GB",
+     "nicht lieferbar"
+    ],
+    [
+     "google-pixel-9-pro 512 GB",
+     "nicht lieferbar"
+    ],
+    [
+     "motorola-edge-70 512 GB",
+     "nicht lieferbar"
+    ]
+   ]
+  },
+  "nicht_mehr_im_angebot": {},
+  "kollisionen": 3,
+  "auto_neu": 2,
+  "auto_eintraege": 24,
+  "sim_only_referenzen": 47,
+  "nur": [],
+  "nachholen": [
+   "1&1"
+  ],
+  "tarife_im_bestand": 66,
+  "sekunden": 3058.0,
+  "abdeckung_alarme": []
+ },
+ "vollstaendigkeit": {
+  "datum": "2026-12-10",
+  "gezaehlt_um": "2026-12-10T01:14:01+00:00",
+  "fehler": null,
+  "anbieter": [
+   {
+    "name": "Telekom",
+    "soll_quelle": null,
+    "ist": {
+     "buendel": 34,
+     "ohne_modell": 0,
+     "modelle": 9,
+     "modell_speicher": 12,
+     "tarife": 3,
+     "laufzeiten": 2,
+     "kombinationen": 34
+    },
+    "ausfall": null,
+    "ebenen": {
+     "modelle": {
+      "soll": null,
+      "soll_grund": "wird in Stufe 2 im Browser aus der Übersicht gezählt",
+      "ist": 9,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     },
+     "modell_speicher": {
+      "soll": null,
+      "soll_grund": "wird in Stufe 2 im Browser aus der Übersicht gezählt",
+      "ist": 12,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     },
+     "kombinationen": {
+      "soll": null,
+      "soll_grund": "Angebot heute nicht gezählt: keine Zählung für den 10.12.2026",
+      "ist": 34,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     }
+    },
+    "seitenliste": "",
+    "unbenannt": 0,
+    "angebot": {
+     "status": "fehlt",
+     "grund": "keine Zählung für den 10.12.2026"
+    }
+   },
+   {
+    "name": "Vodafone",
+    "soll_quelle": {
+     "art": "uebersicht_api",
+     "quelle": "https://api.vodafone.de/glados/v2/hardware/v2?businessTransaction=newContract&salesChannel=Online.Consumer",
+     "gleiche_quelle_wie_sammler": true,
+     "gezaehlt_um": "2026-12-10T01:13:56+00:00"
+    },
+    "ist": {
+     "buendel": 3822,
+     "ohne_modell": 0,
+     "modelle": 38,
+     "modell_speicher": 60,
+     "tarife": 10,
+     "laufzeiten": 3,
+     "kombinationen": 1560
+    },
+    "ausfall": null,
+    "ebenen": {
+     "modelle": {
+      "soll": 38,
+      "soll_grund": null,
+      "ist": 38,
+      "erfasst": 38,
+      "luecken": [],
+      "luecken_zahl": 0,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": 0
+     },
+     "modell_speicher": {
+      "soll": null,
+      "soll_grund": "Die Liste des Anbieters nennt keine Speichergrößen",
+      "ist": 60,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     },
+     "kombinationen": {
+      "soll": null,
+      "soll_grund": "Angebot heute nicht gezählt: keine Zählung für den 10.12.2026",
+      "ist": 1560,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     }
+    },
+    "seitenliste": "",
+    "unbenannt": 0,
+    "angebot": {
+     "status": "fehlt",
+     "grund": "keine Zählung für den 10.12.2026"
+    }
+   },
+   {
+    "name": "o2",
+    "soll_quelle": {
+     "art": "uebersicht_api",
+     "quelle": "https://www.o2online.de/e-shop/rest/catalog/o2shop/privatkunden/ratenzahlung/default/__not-specified__/__not-specified__/__not-specified__",
+     "gleiche_quelle_wie_sammler": true,
+     "gezaehlt_um": "2026-12-10T01:13:57+00:00"
+    },
+    "ist": {
+     "buendel": 1639,
+     "ohne_modell": 0,
+     "modelle": 58,
+     "modell_speicher": 84,
+     "tarife": 9,
+     "laufzeiten": 2,
+     "kombinationen": 1512
+    },
+    "ausfall": null,
+    "ebenen": {
+     "modelle": {
+      "soll": 63,
+      "soll_grund": null,
+      "ist": 58,
+      "erfasst": 58,
+      "luecken": [
+       {
+        "schluessel": "samsung-galaxy-a17",
+        "name": "Samsung Galaxy A17",
+        "url": "https://www.o2online.de/e-shop/samsung-galaxy-a17-5g",
+        "grund": "unbenannt",
+        "benannt": false
+       },
+       {
+        "schluessel": "samsung-galaxy-a27",
+        "name": "Samsung Galaxy A27",
+        "url": "https://www.o2online.de/e-shop/samsung-galaxy-a27-5g",
+        "grund": "unbenannt",
+        "benannt": false
+       },
+       {
+        "schluessel": "samsung-galaxy-xcover-7-ee",
+        "name": "Samsung Galaxy Xcover 7 EE",
+        "url": "https://www.o2online.de/e-shop/samsung-galaxy-xcover-7-ee-schwarz",
+        "grund": "unbenannt",
+        "benannt": false
+       },
+       {
+        "schluessel": "xiaomi-redmi-17",
+        "name": "Xiaomi Redmi 17",
+        "url": "https://www.o2online.de/e-shop/xiaomi-redmi-17-5g",
+        "grund": "unbenannt",
+        "benannt": false
+       },
+       {
+        "schluessel": "xiaomi-redmi-note-17",
+        "name": "Xiaomi Redmi Note 17",
+        "url": "https://www.o2online.de/e-shop/xiaomi-redmi-note-17-5g",
+        "grund": "unbenannt",
+        "benannt": false
+       }
+      ],
+      "luecken_zahl": 5,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": 0
+     },
+     "modell_speicher": {
+      "soll": null,
+      "soll_grund": "Die Liste des Anbieters nennt keine Speichergrößen",
+      "ist": 84,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     },
+     "kombinationen": {
+      "soll": null,
+      "soll_grund": "Angebot heute nicht gezählt: keine Zählung für den 10.12.2026",
+      "ist": 1512,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     }
+    },
+    "seitenliste": "",
+    "unbenannt": 5,
+    "angebot": {
+     "status": "fehlt",
+     "grund": "keine Zählung für den 10.12.2026"
+    }
+   },
+   {
+    "name": "1&1",
+    "soll_quelle": {
+     "art": "uebersichtsseite",
+     "quelle": "https://mobile.1und1.de/smartphones",
+     "gleiche_quelle_wie_sammler": true,
+     "gezaehlt_um": "2026-12-10T01:13:58+00:00"
+    },
+    "ist": {
+     "buendel": 0,
+     "ohne_modell": 0,
+     "modelle": 0,
+     "modell_speicher": 0,
+     "tarife": 0,
+     "laufzeiten": 0,
+     "kombinationen": 0
+    },
+    "ausfall": null,
+    "ebenen": {
+     "modelle": {
+      "soll": null,
+      "soll_grund": "Abruf gescheitert (GeraeteAbrufFehler: robots.txt nicht lesbar (HTTP 403))",
+      "ist": 0,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     },
+     "modell_speicher": {
+      "soll": null,
+      "soll_grund": "Die Liste des Anbieters nennt keine Speichergrößen",
+      "ist": 0,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     },
+     "kombinationen": {
+      "soll": null,
+      "soll_grund": "Angebot heute nicht gezählt: keine Zählung für den 10.12.2026",
+      "ist": 0,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     }
+    },
+    "seitenliste": "",
+    "unbenannt": 0,
+    "angebot": {
+     "status": "fehlt",
+     "grund": "keine Zählung für den 10.12.2026"
+    }
+   },
+   {
+    "name": "congstar",
+    "soll_quelle": {
+     "art": "sitemap",
+     "quelle": "https://www.congstar.de/sitemap/devices.xml",
+     "gleiche_quelle_wie_sammler": true,
+     "gezaehlt_um": "2026-12-10T01:13:59+00:00"
+    },
+    "ist": {
+     "buendel": 720,
+     "ohne_modell": 0,
+     "modelle": 29,
+     "modell_speicher": 45,
+     "tarife": 8,
+     "laufzeiten": 2,
+     "kombinationen": 720
+    },
+    "ausfall": null,
+    "ebenen": {
+     "modelle": {
+      "soll": 31,
+      "soll_grund": null,
+      "ist": 29,
+      "erfasst": 27,
+      "luecken": [
+       {
+        "schluessel": "https://congstar.de/geraete/xiaomi/leica-leitzphone-powered-by-xiaomi",
+        "name": "Leica Leitzphone Powered By Xiaomi",
+        "url": "https://www.congstar.de/geraete/xiaomi/leica-leitzphone-powered-by-xiaomi/",
+        "grund": "beim Anbieter gelistet, nicht im Katalog",
+        "benannt": true
+       },
+       {
+        "schluessel": "motorola-moto-g37",
+        "name": "Motorola moto g37",
+        "url": "https://www.congstar.de/geraete/motorola/motorola-moto-g37/",
+        "grund": "unbenannt",
+        "benannt": false
+       },
+       {
+        "schluessel": "xiaomi-18-pro",
+        "name": "Xiaomi 18 Pro",
+        "url": "https://www.congstar.de/geraete/xiaomi/xiaomi-18-pro/",
+        "grund": "unbenannt",
+        "benannt": false
+       },
+       {
+        "schluessel": "xiaomi-18-pro-max",
+        "name": "Xiaomi 18 Pro Max",
+        "url": "https://www.congstar.de/geraete/xiaomi/xiaomi-18-pro-max/",
+        "grund": "unbenannt",
+        "benannt": false
+       }
+      ],
+      "luecken_zahl": 4,
+      "nicht_im_soll": [
+       {
+        "schluessel": "fairphone-6-plus",
+        "name": "Fairphone 6 Plus"
+       },
+       {
+        "schluessel": "samsung-galaxy-s26-plus",
+        "name": "Samsung Galaxy S26 Plus"
+       }
+      ],
+      "nicht_im_soll_zahl": 2
+     },
+     "modell_speicher": {
+      "soll": null,
+      "soll_grund": "Die Liste des Anbieters nennt keine Speichergrößen",
+      "ist": 45,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     },
+     "kombinationen": {
+      "soll": null,
+      "soll_grund": "Angebot heute nicht gezählt: keine Zählung für den 10.12.2026",
+      "ist": 720,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     }
+    },
+    "seitenliste": "",
+    "unbenannt": 3,
+    "angebot": {
+     "status": "fehlt",
+     "grund": "keine Zählung für den 10.12.2026"
+    }
+   },
+   {
+    "name": "Saturn/MediaMarkt · Telekom-Netz",
+    "soll_quelle": null,
+    "ist": {
+     "buendel": 240,
+     "ohne_modell": 0,
+     "modelle": 34,
+     "modell_speicher": 45,
+     "tarife": 10,
+     "laufzeiten": 1,
+     "kombinationen": 240
+    },
+    "ausfall": null,
+    "ebenen": {
+     "modelle": {
+      "soll": null,
+      "soll_grund": "Soll je Netz nicht zählbar (Sitemap ohne Netz); Stufe 2 zählt die Tarifwelt-Übersicht je Netz im Browser",
+      "ist": 34,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     },
+     "modell_speicher": {
+      "soll": null,
+      "soll_grund": "Soll je Netz nicht zählbar (Sitemap ohne Netz); Stufe 2 zählt die Tarifwelt-Übersicht je Netz im Browser",
+      "ist": 45,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     },
+     "kombinationen": {
+      "soll": null,
+      "soll_grund": "Angebot heute nicht gezählt: keine Zählung für den 10.12.2026",
+      "ist": 240,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     }
+    },
+    "seitenliste": "",
+    "unbenannt": 0,
+    "angebot": {
+     "status": "fehlt",
+     "grund": "keine Zählung für den 10.12.2026"
+    }
+   },
+   {
+    "name": "Saturn/MediaMarkt · Vodafone-Netz",
+    "soll_quelle": null,
+    "ist": {
+     "buendel": 262,
+     "ohne_modell": 0,
+     "modelle": 33,
+     "modell_speicher": 44,
+     "tarife": 14,
+     "laufzeiten": 1,
+     "kombinationen": 262
+    },
+    "ausfall": null,
+    "ebenen": {
+     "modelle": {
+      "soll": null,
+      "soll_grund": "Soll je Netz nicht zählbar (Sitemap ohne Netz); Stufe 2 zählt die Tarifwelt-Übersicht je Netz im Browser",
+      "ist": 33,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     },
+     "modell_speicher": {
+      "soll": null,
+      "soll_grund": "Soll je Netz nicht zählbar (Sitemap ohne Netz); Stufe 2 zählt die Tarifwelt-Übersicht je Netz im Browser",
+      "ist": 44,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     },
+     "kombinationen": {
+      "soll": null,
+      "soll_grund": "Angebot heute nicht gezählt: keine Zählung für den 10.12.2026",
+      "ist": 262,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     }
+    },
+    "seitenliste": "",
+    "unbenannt": 0,
+    "angebot": {
+     "status": "fehlt",
+     "grund": "keine Zählung für den 10.12.2026"
+    }
+   },
+   {
+    "name": "Saturn/MediaMarkt · o2-Netz",
+    "soll_quelle": null,
+    "ist": {
+     "buendel": 5,
+     "ohne_modell": 0,
+     "modelle": 5,
+     "modell_speicher": 5,
+     "tarife": 4,
+     "laufzeiten": 1,
+     "kombinationen": 5
+    },
+    "ausfall": null,
+    "ebenen": {
+     "modelle": {
+      "soll": null,
+      "soll_grund": "Soll je Netz nicht zählbar (Sitemap ohne Netz); Stufe 2 zählt die Tarifwelt-Übersicht je Netz im Browser",
+      "ist": 5,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     },
+     "modell_speicher": {
+      "soll": null,
+      "soll_grund": "Soll je Netz nicht zählbar (Sitemap ohne Netz); Stufe 2 zählt die Tarifwelt-Übersicht je Netz im Browser",
+      "ist": 5,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     },
+     "kombinationen": {
+      "soll": null,
+      "soll_grund": "Angebot heute nicht gezählt: keine Zählung für den 10.12.2026",
+      "ist": 5,
+      "erfasst": null,
+      "luecken": [],
+      "luecken_zahl": null,
+      "nicht_im_soll": [],
+      "nicht_im_soll_zahl": null
+     }
+    },
+    "seitenliste": "",
+    "unbenannt": 0,
+    "angebot": {
+     "status": "fehlt",
+     "grund": "keine Zählung für den 10.12.2026"
+    }
+   }
+  ]
+ }
+}
