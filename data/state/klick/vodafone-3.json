@@ -1,12 +1,12 @@
 {
  "anbieter": "vodafone-3",
- "datum": "2026-12-09",
- "dauer_sekunden": 2134.6,
+ "datum": "2026-12-10",
+ "dauer_sekunden": 2329.8,
  "format": 1,
  "frischegrenze_tage": 3,
- "grund": null,
+ "grund": "keine Kombination erfasst",
  "karte": "vodafone.yaml",
- "laufstatus": "gelesen",
+ "laufstatus": "leer",
  "lesefrist_tage": 1,
  "name": "Vodafone",
  "seiten": [
@@ -18,920 +18,27 @@
    "http_status": 200,
    "kombinationen": [
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58029&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
+     "antwort_url": null,
      "auswahl": {
       "laufzeit": "36",
       "speicher": "256 GB",
-      "tarif": "267"
+      "tarif": null
      },
      "befunde": [],
-     "beleg": {
-      "beleg_id": "536eccf32f2d3fa2fd670de86b04ae5a6968b2d8866e7cf10fcfb497e391b824",
-      "bildfolge": [
-       {
-        "ansicht": "f9b0ff5b506a",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 256 GB"
-       },
-       {
-        "ansicht": "f7d5e28c501a",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XS"
-       },
-       {
-        "ansicht": "d2ae4655f9ed",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 71,95 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T09:59:54Z"
-     },
-     "beleg_status": "offen",
+     "beleg": null,
+     "beleg_status": "ohne_wert",
      "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil XS"
-     },
-     "status": "erfasst",
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
      "variante": {
       "laufzeit": 36,
       "speicher": "256 GB",
-      "tarif": "267"
+      "tarif": null
      },
      "werte": {
       "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 50.5,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        21.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58029&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "256 GB",
-      "tarif": "268"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "e4cb2ddad5cdb2a36c65d586b4d57d23ae9a11b5e5aba60945518e1e1004c4fd",
-      "bildfolge": [
-       {
-        "ansicht": "f9b0ff5b506a",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 256 GB"
-       },
-       {
-        "ansicht": "5641f6a6999b",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil S"
-       },
-       {
-        "ansicht": "d2ae4655f9ed",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 81,95 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T09:59:56Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil S"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "256 GB",
-      "tarif": "268"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 50.5,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        31.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58029&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "256 GB",
-      "tarif": "269"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "db59804c133bae6d836ff14578e9433371bae8b07fcec685046accd4a24f6383",
-      "bildfolge": [
-       {
-        "ansicht": "f9b0ff5b506a",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 256 GB"
-       },
-       {
-        "ansicht": "6d1c6f0e8f66",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil M"
-       },
-       {
-        "ansicht": "d2ae4655f9ed",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 80,85 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T09:59:58Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil M"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "256 GB",
-      "tarif": "269"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 50.5,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        30.35
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58029&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "256 GB",
-      "tarif": "270"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "0f1f0748a8f983fa3d76b7773e2503996f70ef4e0968d8f6a2bfdf02190865f7",
-      "bildfolge": [
-       {
-        "ansicht": "f9b0ff5b506a",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 256 GB"
-       },
-       {
-        "ansicht": "d976b921fd66",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil L"
-       },
-       {
-        "ansicht": "d2ae4655f9ed",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 87,35 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:00:00Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil L"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "256 GB",
-      "tarif": "270"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 50.5,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        36.85
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58029&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "256 GB",
-      "tarif": "271"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "a5bb851568cdeb52ef3e9e1713c354bee8041d7a8da9da851cdc3447661d5747",
-      "bildfolge": [
-       {
-        "ansicht": "f9b0ff5b506a",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 256 GB"
-       },
-       {
-        "ansicht": "76977381eb98",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
-       },
-       {
-        "ansicht": "d2ae4655f9ed",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 99,85 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:00:02Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil XL"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "256 GB",
-      "tarif": "271"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 50.5,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        49.35
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58029&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "256 GB",
-      "tarif": "267"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "4dabf542a74b0e763636f80b48f53340b0699464d1f041fedb3d2a388caa11e4",
-      "bildfolge": [
-       {
-        "ansicht": "9f7491d8f3b9",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 256 GB"
-       },
-       {
-        "ansicht": "7aa400ec8ce0",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XS"
-       },
-       {
-        "ansicht": "88f336291806",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 97,20 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:00:49Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil XS"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "256 GB",
-      "tarif": "267"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 75.75,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        21.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58029&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "256 GB",
-      "tarif": "268"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "4b84f66c200fc19343843ee25a35907db01763de86b5904a5fff9cff803ff637",
-      "bildfolge": [
-       {
-        "ansicht": "9f7491d8f3b9",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 256 GB"
-       },
-       {
-        "ansicht": "123104b46bc2",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil S"
-       },
-       {
-        "ansicht": "88f336291806",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 107,20 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:00:51Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil S"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "256 GB",
-      "tarif": "268"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 75.75,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        31.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58029&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "256 GB",
-      "tarif": "269"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "3039dd2bd5d64d5b8a5216749aa87afc96cc009bdefad0eccc40aeb7235080f5",
-      "bildfolge": [
-       {
-        "ansicht": "9f7491d8f3b9",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 256 GB"
-       },
-       {
-        "ansicht": "43646c896424",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil M"
-       },
-       {
-        "ansicht": "88f336291806",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 105,60 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:00:53Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil M"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "256 GB",
-      "tarif": "269"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 75.75,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        29.85
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58029&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "256 GB",
-      "tarif": "270"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "4f3b7207e10fba77c92b5fbe1690be6b4cd2d0d4b7ff8ad44a1641e7f9b24af3",
-      "bildfolge": [
-       {
-        "ansicht": "9f7491d8f3b9",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 256 GB"
-       },
-       {
-        "ansicht": "7f59bcfccd1e",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil L"
-       },
-       {
-        "ansicht": "88f336291806",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 111,85 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:00:55Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil L"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "256 GB",
-      "tarif": "270"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 75.75,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        36.1
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58029&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "256 GB",
-      "tarif": "271"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "b6ea64c8648df416f257c15b336857b53de27ec1efaa63d476ff98ddd36f6089",
-      "bildfolge": [
-       {
-        "ansicht": "9f7491d8f3b9",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 256 GB"
-       },
-       {
-        "ansicht": "785a27d4ef59",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
-       },
-       {
-        "ansicht": "88f336291806",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 123,60 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:00:57Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil XL"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "256 GB",
-      "tarif": "271"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 75.75,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        47.85
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58029&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
-     "auswahl": {
-      "laufzeit": "12",
-      "speicher": "256 GB",
-      "tarif": "267"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "eb48f61d1dc6f329de4da9b644793fde759bf046b08bc118052f452a5c6b2f36",
-      "bildfolge": [
-       {
-        "ansicht": "362909d3945a",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 256 GB"
-       },
-       {
-        "ansicht": "5918a77b94ff",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XS"
-       },
-       {
-        "ansicht": "2ad47ddbcdd9",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 12 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 172,95 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:01:46Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil XS"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 12,
-      "speicher": "256 GB",
-      "tarif": "267"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 151.5,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        21.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58029&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
-     "auswahl": {
-      "laufzeit": "12",
-      "speicher": "256 GB",
-      "tarif": "268"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "b61b394bfba2e2cd85123479ab341bb724ed3256301a176c3dc7acb26f86eb48",
-      "bildfolge": [
-       {
-        "ansicht": "362909d3945a",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 256 GB"
-       },
-       {
-        "ansicht": "818b52c8aa20",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil S"
-       },
-       {
-        "ansicht": "2ad47ddbcdd9",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 12 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 182,95 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:01:48Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil S"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 12,
-      "speicher": "256 GB",
-      "tarif": "268"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 151.5,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        31.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58029&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
-     "auswahl": {
-      "laufzeit": "12",
-      "speicher": "256 GB",
-      "tarif": "269"
-     },
-     "befunde": [
-      {
-       "feld": "rate",
-       "grund": "fehlt im Text, Antwort 151,50"
-      },
-      {
-       "feld": "tarifphasen",
-       "grund": "fehlt im Text, Antwort Monat 1–12: 28,35; Monat 13–24: 31,35"
-      }
-     ],
-     "beleg": {
-      "beleg_id": "f45cc033a9b81a6e6cca6266c9c1ac786a8660d774e57948acf44e67500c3b41",
-      "bildfolge": [
-       {
-        "ansicht": "362909d3945a",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 256 GB"
-       },
-       {
-        "ansicht": "eb7028f46c08",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil M"
-       },
-       {
-        "ansicht": "2ad47ddbcdd9",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 12 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:01:50Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": "fehlt im Text, Antwort 151,50",
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "status": "befund",
-     "variante": {
-      "laufzeit": 12,
-      "speicher": "256 GB",
-      "tarif": "269"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
+      "anzahlung": null,
       "rate": null,
       "ratenzahl": null,
       "tarifbindung": null,
@@ -940,68 +47,27 @@
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58029&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "antwort_url": null,
      "auswahl": {
-      "laufzeit": "12",
+      "laufzeit": "24",
       "speicher": "256 GB",
-      "tarif": "270"
+      "tarif": null
      },
-     "befunde": [
-      {
-       "feld": "rate",
-       "grund": "fehlt im Text, Antwort 151,50"
-      },
-      {
-       "feld": "tarifphasen",
-       "grund": "fehlt im Text, Antwort Monat 1–12: 33,85; Monat 13–24: 38,35"
-      }
-     ],
-     "beleg": {
-      "beleg_id": "b8d2c17ec6949e2834e788cec78de8ec7131fde207d18fa43055bb53d2df57a9",
-      "bildfolge": [
-       {
-        "ansicht": "362909d3945a",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 256 GB"
-       },
-       {
-        "ansicht": "e49878453446",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil L"
-       },
-       {
-        "ansicht": "2ad47ddbcdd9",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 12 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:01:52Z"
-     },
-     "beleg_status": "offen",
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
      "buendel": null,
-     "grund": "fehlt im Text, Antwort 151,50",
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "status": "befund",
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
      "variante": {
-      "laufzeit": 12,
+      "laufzeit": 24,
       "speicher": "256 GB",
-      "tarif": "270"
+      "tarif": null
      },
      "werte": {
       "anschluss": null,
-      "anzahlung": 1.0,
+      "anzahlung": null,
       "rate": null,
       "ratenzahl": null,
       "tarifbindung": null,
@@ -1010,68 +76,27 @@
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58029&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "antwort_url": null,
      "auswahl": {
       "laufzeit": "12",
       "speicher": "256 GB",
-      "tarif": "271"
+      "tarif": null
      },
-     "befunde": [
-      {
-       "feld": "rate",
-       "grund": "fehlt im Text, Antwort 151,50"
-      },
-      {
-       "feld": "tarifphasen",
-       "grund": "fehlt im Text, Antwort Monat 1–12: 43,35; Monat 13–24: 52,35"
-      }
-     ],
-     "beleg": {
-      "beleg_id": "6633e218bdfee50278a36b77bd041518d6351b61180c99280ba4ffa5ad293be7",
-      "bildfolge": [
-       {
-        "ansicht": "362909d3945a",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 256 GB"
-       },
-       {
-        "ansicht": "093ef891eebf",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
-       },
-       {
-        "ansicht": "2ad47ddbcdd9",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 12 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:01:54Z"
-     },
-     "beleg_status": "offen",
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
      "buendel": null,
-     "grund": "fehlt im Text, Antwort 151,50",
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "status": "befund",
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
      "variante": {
       "laufzeit": 12,
       "speicher": "256 GB",
-      "tarif": "271"
+      "tarif": null
      },
      "werte": {
       "anschluss": null,
-      "anzahlung": 1.0,
+      "anzahlung": null,
       "rate": null,
       "ratenzahl": null,
       "tarifbindung": null,
@@ -1080,920 +105,27 @@
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58030&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
+     "antwort_url": null,
      "auswahl": {
       "laufzeit": "36",
       "speicher": "512 GB",
-      "tarif": "267"
+      "tarif": null
      },
      "befunde": [],
-     "beleg": {
-      "beleg_id": "3cafd7588a90c611d9edec74136939274640c8943148a461a1d8aa35ff524f23",
-      "bildfolge": [
-       {
-        "ansicht": "87af12f9c23e",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 512 GB"
-       },
-       {
-        "ansicht": "4d991456817d",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XS"
-       },
-       {
-        "ansicht": "97a7d953b6b5",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 77,45 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:02:40Z"
-     },
-     "beleg_status": "offen",
+     "beleg": null,
+     "beleg_status": "ohne_wert",
      "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil XS"
-     },
-     "status": "erfasst",
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
      "variante": {
       "laufzeit": 36,
       "speicher": "512 GB",
-      "tarif": "267"
+      "tarif": null
      },
      "werte": {
       "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 56.0,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        21.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58030&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "512 GB",
-      "tarif": "268"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "2c385e362e33e0a6c9d11a1ce8f6396717ca5daf51f2bbfacece3db330c1b260",
-      "bildfolge": [
-       {
-        "ansicht": "87af12f9c23e",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 512 GB"
-       },
-       {
-        "ansicht": "6f7242e274f4",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil S"
-       },
-       {
-        "ansicht": "97a7d953b6b5",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 87,45 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:02:42Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil S"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "512 GB",
-      "tarif": "268"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 56.0,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        31.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58030&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "512 GB",
-      "tarif": "269"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "70ce958466ce4f030cd6f035b792be4754727e39dda53d321002d13cd0f13485",
-      "bildfolge": [
-       {
-        "ansicht": "87af12f9c23e",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 512 GB"
-       },
-       {
-        "ansicht": "12d346fae143",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil M"
-       },
-       {
-        "ansicht": "97a7d953b6b5",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 86,35 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:02:44Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil M"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "512 GB",
-      "tarif": "269"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 56.0,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        30.35
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58030&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "512 GB",
-      "tarif": "270"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "f6252a3e0707e4f43c42e6b95f4889afb18900b6facd1c29a2f92e0e6bcf9849",
-      "bildfolge": [
-       {
-        "ansicht": "87af12f9c23e",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 512 GB"
-       },
-       {
-        "ansicht": "4aac375131e2",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil L"
-       },
-       {
-        "ansicht": "97a7d953b6b5",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 92,85 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:02:46Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil L"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "512 GB",
-      "tarif": "270"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 56.0,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        36.85
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58030&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "512 GB",
-      "tarif": "271"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "869ead82c6a7d1277042c9359c64c56416d8ea1a4bf9fd51d8f08b396285c905",
-      "bildfolge": [
-       {
-        "ansicht": "87af12f9c23e",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 512 GB"
-       },
-       {
-        "ansicht": "401fd9eaf7b9",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
-       },
-       {
-        "ansicht": "97a7d953b6b5",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 105,35 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:02:49Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil XL"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "512 GB",
-      "tarif": "271"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 56.0,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        49.35
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58030&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "512 GB",
-      "tarif": "267"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "b239986f5f8844a810ad7d73a89cd3fb692a34ee3a7bc396090558f20ee74f51",
-      "bildfolge": [
-       {
-        "ansicht": "768f7ad649bd",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 512 GB"
-       },
-       {
-        "ansicht": "460c2acaa209",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XS"
-       },
-       {
-        "ansicht": "2fe2bf3acf51",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 105,45 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:03:44Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil XS"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "512 GB",
-      "tarif": "267"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 84.0,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        21.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58030&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "512 GB",
-      "tarif": "268"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "1389616c9bffc77d64aa5b97a0dffe4c1016e1a352d7c5dcecf675197b8ecd80",
-      "bildfolge": [
-       {
-        "ansicht": "768f7ad649bd",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 512 GB"
-       },
-       {
-        "ansicht": "c8fc7508265c",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil S"
-       },
-       {
-        "ansicht": "2fe2bf3acf51",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 115,45 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:03:46Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil S"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "512 GB",
-      "tarif": "268"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 84.0,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        31.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58030&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "512 GB",
-      "tarif": "269"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "5706bc1d785245a8d439c28830f2e912235cde4b9c671ee978847dfa4d9d1e0c",
-      "bildfolge": [
-       {
-        "ansicht": "768f7ad649bd",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 512 GB"
-       },
-       {
-        "ansicht": "c9a3f5f79cd9",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil M"
-       },
-       {
-        "ansicht": "2fe2bf3acf51",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 113,85 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:03:48Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil M"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "512 GB",
-      "tarif": "269"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 84.0,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        29.85
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58030&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "512 GB",
-      "tarif": "270"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "6f80e51ba2e40dea5ba0563b683020a1c0935901061763bc8a4327c25f7cca86",
-      "bildfolge": [
-       {
-        "ansicht": "768f7ad649bd",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 512 GB"
-       },
-       {
-        "ansicht": "3db8c42aa398",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil L"
-       },
-       {
-        "ansicht": "2fe2bf3acf51",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 120,10 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:03:50Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil L"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "512 GB",
-      "tarif": "270"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 84.0,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        36.1
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58030&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "512 GB",
-      "tarif": "271"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "b3673deccedfa7df7b9e9c1af0655fbd350137f86e09a3958ca560fe1efafc6c",
-      "bildfolge": [
-       {
-        "ansicht": "768f7ad649bd",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 512 GB"
-       },
-       {
-        "ansicht": "10f98eae772b",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
-       },
-       {
-        "ansicht": "2fe2bf3acf51",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 131,85 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:03:52Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil XL"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "512 GB",
-      "tarif": "271"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 84.0,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        47.85
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58030&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
-     "auswahl": {
-      "laufzeit": "12",
-      "speicher": "512 GB",
-      "tarif": "267"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "8d6d1b7deb9a2792b3c9d4be215749ba82c97acbc7e9c194f9ed1d58f57ef35d",
-      "bildfolge": [
-       {
-        "ansicht": "997fee6067c2",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 512 GB"
-       },
-       {
-        "ansicht": "259c764d16b4",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XS"
-       },
-       {
-        "ansicht": "6c6eab0cee2e",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 12 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 189,45 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:04:39Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil XS"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 12,
-      "speicher": "512 GB",
-      "tarif": "267"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 168.0,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        21.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58030&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
-     "auswahl": {
-      "laufzeit": "12",
-      "speicher": "512 GB",
-      "tarif": "268"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "cf8aeb48c5bcce18db6ee522778ab8f82c064fdee994128c4e36a138c8aac162",
-      "bildfolge": [
-       {
-        "ansicht": "997fee6067c2",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 512 GB"
-       },
-       {
-        "ansicht": "5d48782d5612",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil S"
-       },
-       {
-        "ansicht": "6c6eab0cee2e",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 12 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 199,45 € (Gerät und Tarif zusammen) · Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:04:41Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 240 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus. Das gilt nicht für Tarife mit Selbständigen-Vorteil.4 Mehr Infos zur Aktion",
-      "tarifname": "Mobil S"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 12,
-      "speicher": "512 GB",
-      "tarif": "268"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
-      "rate": 168.0,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        31.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58030&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
-     "auswahl": {
-      "laufzeit": "12",
-      "speicher": "512 GB",
-      "tarif": "269"
-     },
-     "befunde": [
-      {
-       "feld": "rate",
-       "grund": "fehlt im Text, Antwort 168,00"
-      },
-      {
-       "feld": "tarifphasen",
-       "grund": "fehlt im Text, Antwort Monat 1–12: 28,35; Monat 13–24: 31,35"
-      }
-     ],
-     "beleg": {
-      "beleg_id": "22a6cddbe4184909b5e19a755ad07995f9c6fbf63dbda6101de461c5bb95bda3",
-      "bildfolge": [
-       {
-        "ansicht": "997fee6067c2",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 512 GB"
-       },
-       {
-        "ansicht": "882e85220984",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil M"
-       },
-       {
-        "ansicht": "6c6eab0cee2e",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 12 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:04:44Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": "fehlt im Text, Antwort 168,00",
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "status": "befund",
-     "variante": {
-      "laufzeit": 12,
-      "speicher": "512 GB",
-      "tarif": "269"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 1.0,
+      "anzahlung": null,
       "rate": null,
       "ratenzahl": null,
       "tarifbindung": null,
@@ -2002,68 +134,27 @@
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58030&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "antwort_url": null,
      "auswahl": {
-      "laufzeit": "12",
+      "laufzeit": "24",
       "speicher": "512 GB",
-      "tarif": "270"
+      "tarif": null
      },
-     "befunde": [
-      {
-       "feld": "rate",
-       "grund": "fehlt im Text, Antwort 168,00"
-      },
-      {
-       "feld": "tarifphasen",
-       "grund": "fehlt im Text, Antwort Monat 1–12: 33,85; Monat 13–24: 38,35"
-      }
-     ],
-     "beleg": {
-      "beleg_id": "9114896a85498bdf5f0c798a7b33548b69423ce9b054990483de3193143c7320",
-      "bildfolge": [
-       {
-        "ansicht": "997fee6067c2",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 512 GB"
-       },
-       {
-        "ansicht": "f3b3a5e5162b",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil L"
-       },
-       {
-        "ansicht": "6c6eab0cee2e",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 12 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:04:46Z"
-     },
-     "beleg_status": "offen",
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
      "buendel": null,
-     "grund": "fehlt im Text, Antwort 168,00",
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "status": "befund",
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
      "variante": {
-      "laufzeit": 12,
+      "laufzeit": 24,
       "speicher": "512 GB",
-      "tarif": "270"
+      "tarif": null
      },
      "werte": {
       "anschluss": null,
-      "anzahlung": 1.0,
+      "anzahlung": null,
       "rate": null,
       "ratenzahl": null,
       "tarifbindung": null,
@@ -2072,68 +163,27 @@
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=58030&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=12",
+     "antwort_url": null,
      "auswahl": {
       "laufzeit": "12",
       "speicher": "512 GB",
-      "tarif": "271"
+      "tarif": null
      },
-     "befunde": [
-      {
-       "feld": "rate",
-       "grund": "fehlt im Text, Antwort 168,00"
-      },
-      {
-       "feld": "tarifphasen",
-       "grund": "fehlt im Text, Antwort Monat 1–12: 43,35; Monat 13–24: 52,35"
-      }
-     ],
-     "beleg": {
-      "beleg_id": "83d7d5a96881e77356cdc198aba725174d37a69594f20d2b150fc5178b8dd76d",
-      "bildfolge": [
-       {
-        "ansicht": "997fee6067c2",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: Galaxy Z Fold8 Ultra · 512 GB"
-       },
-       {
-        "ansicht": "bbc3ef54450b",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
-       },
-       {
-        "ansicht": "6c6eab0cee2e",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 12 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: Zuzahlung 1,00 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:04:48Z"
-     },
-     "beleg_status": "offen",
+     "befunde": [],
+     "beleg": null,
+     "beleg_status": "ohne_wert",
      "buendel": null,
-     "grund": "fehlt im Text, Antwort 168,00",
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "status": "befund",
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
      "variante": {
       "laufzeit": 12,
       "speicher": "512 GB",
-      "tarif": "271"
+      "tarif": null
      },
      "werte": {
       "anschluss": null,
-      "anzahlung": 1.0,
+      "anzahlung": null,
       "rate": null,
       "ratenzahl": null,
       "tarifbindung": null,
@@ -2144,17 +194,16 @@
    ],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 159,
-    "beendet": 157,
+    "anfragen": 229,
+    "beendet": 228,
     "dokument": "complete",
     "geladen": true,
     "offen": {
-     "api.vodafone.de": 1,
      "www.vodafone.de": 1
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 9.0,
-    "takte_ms": 7150,
+    "sekunden": 18.7,
+    "takte_ms": 16300,
     "wartet_auf": "load"
    },
    "speicher_gb": 256,
@@ -2162,14 +211,14 @@
    "status": "gelesen",
    "stoerung": null,
    "struktur": {
-    "anteil_felder": 0.14285714285714285,
-    "anteil_knoepfe": 1.0,
-    "felder_gefunden": 30,
-    "felder_gesucht": 210,
-    "knoepfe_gefunden": 50,
-    "knoepfe_gesucht": 50
+    "anteil_felder": null,
+    "anteil_knoepfe": 0.7,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 14,
+    "knoepfe_gesucht": 20
    },
-   "verworfen": 42,
+   "verworfen": 48,
    "zustand": "neu"
   },
   {
@@ -2180,712 +229,60 @@
    "http_status": 200,
    "kombinationen": [
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57547&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
+     "antwort_url": null,
      "auswahl": {
       "laufzeit": "36",
       "speicher": "256 GB",
-      "tarif": "267"
+      "tarif": null
      },
      "befunde": [],
-     "beleg": {
-      "beleg_id": "a1f9445296cf7ec846cdd78bb8cb16f609de92c23239620971663de7f8dcdd2f",
-      "bildfolge": [
-       {
-        "ansicht": "7c93541f85ea",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: iPhone Air · 256 GB"
-       },
-       {
-        "ansicht": "175af6a3bfde",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XS"
-       },
-       {
-        "ansicht": "92c26d2a2e5c",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 47,45 € (Gerät und Tarif zusammen) · Zuzahlung 0,99 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:05:41Z"
-     },
-     "beleg_status": "offen",
+     "beleg": null,
+     "beleg_status": "ohne_wert",
      "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
-      "tarifname": "Mobil XS"
-     },
-     "status": "erfasst",
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
      "variante": {
       "laufzeit": 36,
       "speicher": "256 GB",
-      "tarif": "267"
+      "tarif": null
      },
      "werte": {
       "anschluss": null,
-      "anzahlung": 0.99,
-      "rate": 26.0,
+      "anzahlung": null,
+      "rate": null,
       "ratenzahl": null,
       "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        21.45
-       ]
-      ],
+      "tarifphasen": null,
       "volumen_gb": null
      }
     },
     {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57547&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "256 GB",
-      "tarif": "268"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "3bd629d9c52d6a5621d4245b0a6dbdad52cf7a93f4ac59565dfe811704e5f836",
-      "bildfolge": [
-       {
-        "ansicht": "7c93541f85ea",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: iPhone Air · 256 GB"
-       },
-       {
-        "ansicht": "aaaac23b90ae",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil S"
-       },
-       {
-        "ansicht": "92c26d2a2e5c",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 57,45 € (Gerät und Tarif zusammen) · Zuzahlung 0,99 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:05:43Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
-      "tarifname": "Mobil S"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "256 GB",
-      "tarif": "268"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 0.99,
-      "rate": 26.0,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        31.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57547&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "256 GB",
-      "tarif": "269"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "36e31b4b19a555e4a673d44c24c4ef5fa89f678e00bbc9dea032f8d2b832b770",
-      "bildfolge": [
-       {
-        "ansicht": "7c93541f85ea",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: iPhone Air · 256 GB"
-       },
-       {
-        "ansicht": "69c7466807da",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil M"
-       },
-       {
-        "ansicht": "92c26d2a2e5c",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 56,35 € (Gerät und Tarif zusammen) · Zuzahlung 0,99 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:05:45Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
-      "tarifname": "Mobil M"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "256 GB",
-      "tarif": "269"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 0.99,
-      "rate": 26.0,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        30.35
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57547&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "256 GB",
-      "tarif": "270"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "886f503c25319d90c20adc09ac9da22955c024379697915abe81018a89b0210e",
-      "bildfolge": [
-       {
-        "ansicht": "7c93541f85ea",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: iPhone Air · 256 GB"
-       },
-       {
-        "ansicht": "83d67a617bab",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil L"
-       },
-       {
-        "ansicht": "92c26d2a2e5c",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 62,85 € (Gerät und Tarif zusammen) · Zuzahlung 0,99 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:05:47Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
-      "tarifname": "Mobil L"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "256 GB",
-      "tarif": "270"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 0.99,
-      "rate": 26.0,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        36.85
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57547&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=36",
-     "auswahl": {
-      "laufzeit": "36",
-      "speicher": "256 GB",
-      "tarif": "271"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "75c6419d5da8b3576c0c93f021996655d44a42ab5859f49479d9c6600ada4a9d",
-      "bildfolge": [
-       {
-        "ansicht": "7c93541f85ea",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: iPhone Air · 256 GB"
-       },
-       {
-        "ansicht": "bc238afd96ad",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
-       },
-       {
-        "ansicht": "92c26d2a2e5c",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 36 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 75,35 € (Gerät und Tarif zusammen) · Zuzahlung 0,99 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:05:49Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
-      "tarifname": "Mobil XL"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 36,
-      "speicher": "256 GB",
-      "tarif": "271"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 0.99,
-      "rate": 26.0,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        49.35
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57547&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
+     "antwort_url": null,
      "auswahl": {
       "laufzeit": "24",
       "speicher": "256 GB",
-      "tarif": "267"
+      "tarif": null
      },
      "befunde": [],
-     "beleg": {
-      "beleg_id": "f787d1a6964c1e1030c0c313665a6d23f1412a7a17987bbbaaee2fead7975d62",
-      "bildfolge": [
-       {
-        "ansicht": "a40e75270a46",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: iPhone Air · 256 GB"
-       },
-       {
-        "ansicht": "ab35d2795e75",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XS"
-       },
-       {
-        "ansicht": "73959b25114f",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 60,45 € (Gerät und Tarif zusammen) · Zuzahlung 0,99 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:06:37Z"
-     },
-     "beleg_status": "offen",
+     "beleg": null,
+     "beleg_status": "ohne_wert",
      "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
-      "tarifname": "Mobil XS"
-     },
-     "status": "erfasst",
+     "grund": "Knöpfe für tarif nicht gefunden (div:has(> input[name=\"option-picker-gm-tariff\"]))",
+     "luecken": [],
+     "status": "nicht_erfasst",
      "variante": {
       "laufzeit": 24,
       "speicher": "256 GB",
-      "tarif": "267"
+      "tarif": null
      },
      "werte": {
       "anschluss": null,
-      "anzahlung": 0.99,
-      "rate": 39.0,
+      "anzahlung": null,
+      "rate": null,
       "ratenzahl": null,
       "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        21.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57547&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "256 GB",
-      "tarif": "268"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "1b1e39b9f5efc0a839711213bd9cac9b31bc6e8ca28aeb7571658a38fd6616b6",
-      "bildfolge": [
-       {
-        "ansicht": "a40e75270a46",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: iPhone Air · 256 GB"
-       },
-       {
-        "ansicht": "2af4090f452c",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil S"
-       },
-       {
-        "ansicht": "73959b25114f",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 70,45 € (Gerät und Tarif zusammen) · Zuzahlung 0,99 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:06:39Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
-      "tarifname": "Mobil S"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "256 GB",
-      "tarif": "268"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 0.99,
-      "rate": 39.0,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        31.45
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57547&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "256 GB",
-      "tarif": "269"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "835dedab692c4dfd562e69468b36e1f5a1537b975f8bacbc873c5d33829ec4c0",
-      "bildfolge": [
-       {
-        "ansicht": "a40e75270a46",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: iPhone Air · 256 GB"
-       },
-       {
-        "ansicht": "a22631999e19",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil M"
-       },
-       {
-        "ansicht": "73959b25114f",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 68,85 € (Gerät und Tarif zusammen) · Zuzahlung 0,99 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:06:42Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
-      "tarifname": "Mobil M"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "256 GB",
-      "tarif": "269"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 0.99,
-      "rate": 39.0,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        29.85
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57547&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "256 GB",
-      "tarif": "270"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "64c811ad67abe4e3c83fff25e0dc6863b2eed7b59145b0e8ace21f35deaf094c",
-      "bildfolge": [
-       {
-        "ansicht": "a40e75270a46",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: iPhone Air · 256 GB"
-       },
-       {
-        "ansicht": "f073ff6d1ee3",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil L"
-       },
-       {
-        "ansicht": "73959b25114f",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 75,10 € (Gerät und Tarif zusammen) · Zuzahlung 0,99 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:06:44Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
-      "tarifname": "Mobil L"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "256 GB",
-      "tarif": "270"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 0.99,
-      "rate": 39.0,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        36.1
-       ]
-      ],
-      "volumen_gb": null
-     }
-    },
-    {
-     "antwort_url": "https://api.vodafone.de/glados/v2/tariff/v2/hardware?businessTransaction=newContract&salesChannel=Online.Consumer&hardwareId=57547&virtualItemId=267&virtualItemId=268&virtualItemId=269&virtualItemId=270&virtualItemId=271&financingType=rate&financingDuration=24",
-     "auswahl": {
-      "laufzeit": "24",
-      "speicher": "256 GB",
-      "tarif": "271"
-     },
-     "befunde": [],
-     "beleg": {
-      "beleg_id": "b727941ad4b199132dc151f6585c391fba30abe1d0f11a669469dcf5d0e03b14",
-      "bildfolge": [
-       {
-        "ansicht": "a40e75270a46",
-        "schritt": "geraet_speicher",
-        "text": "Gerät und Speicher gewählt: iPhone Air · 256 GB"
-       },
-       {
-        "ansicht": "243a027f4964",
-        "schritt": "tarif",
-        "text": "Tarif gewählt: Mobil XL"
-       },
-       {
-        "ansicht": "73959b25114f",
-        "schritt": "laufzeit",
-        "text": "Laufzeit und Raten gewählt: 24 Monate"
-       },
-       {
-        "schritt": "preis",
-        "text": "Im Bild: monatlich 86,85 € (Gerät und Tarif zusammen) · Zuzahlung 0,99 €"
-       }
-      ],
-      "bildfolge_fehlt": [],
-      "seite": "https://www.vodafone.de/privat/handys-tablets-tarife/alle-tarife-mit-vertrag.html",
-      "zeitpunkt": "2026-12-09T10:06:46Z"
-     },
-     "beleg_status": "offen",
-     "buendel": null,
-     "grund": null,
-     "luecken": [
-      "ratenzahl",
-      "tarifbindung",
-      "anschluss",
-      "volumen_gb",
-      "einmalzahlung"
-     ],
-     "nachweise": {
-      "aktionstext": "Restwert + garantiert 0 € Tauschbonus sichern Verkauf Dein Smartphone. Und sicher Dir zusätzlich zum Restwert den Tauschbonus.4",
-      "tarifname": "Mobil XL"
-     },
-     "status": "erfasst",
-     "variante": {
-      "laufzeit": 24,
-      "speicher": "256 GB",
-      "tarif": "271"
-     },
-     "werte": {
-      "anschluss": null,
-      "anzahlung": 0.99,
-      "rate": 39.0,
-      "ratenzahl": null,
-      "tarifbindung": null,
-      "tarifphasen": [
-       [
-        1,
-        24,
-        47.85
-       ]
-      ],
+      "tarifphasen": null,
       "volumen_gb": null
      }
     },
@@ -3008,18 +405,17 @@
    ],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 227,
-    "beendet": 226,
+    "anfragen": 221,
+    "beendet": 218,
     "dokument": "complete",
     "geladen": true,
     "offen": {
-     "cdn.dimml.io": 1,
-     "collect.vodafone.de": 1,
-     "tags.vodafone.de": 1
+     "tags.vodafone.de": 1,
+     "www.vodafone.de": 2
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 10.5,
-    "takte_ms": 7300,
+    "sekunden": 12.2,
+    "takte_ms": 9100,
     "wartet_auf": "load"
    },
    "speicher_gb": 256,
@@ -3027,14 +423,14 @@
    "status": "gelesen",
    "stoerung": null,
    "struktur": {
-    "anteil_felder": 0.14285714285714285,
-    "anteil_knoepfe": 0.8666666666666667,
-    "felder_gefunden": 10,
-    "felder_gesucht": 70,
-    "knoepfe_gefunden": 26,
-    "knoepfe_gesucht": 30
+    "anteil_felder": null,
+    "anteil_knoepfe": 0.7,
+    "felder_gefunden": 0,
+    "felder_gesucht": 0,
+    "knoepfe_gefunden": 14,
+    "knoepfe_gesucht": 20
    },
-   "verworfen": 30,
+   "verworfen": 36,
    "zustand": "neu"
   },
   {
@@ -3135,13 +531,16 @@
    "ladung": {
     "abstand_s": 2.0,
     "anfragen": 135,
-    "beendet": 135,
+    "beendet": 133,
     "dokument": "complete",
     "geladen": true,
-    "offen": {},
+    "offen": {
+     "tags.vodafone.de": 1,
+     "www.vodafone.de": 1
+    },
     "ohne_antwort_ms": 0,
-    "sekunden": 10.6,
-    "takte_ms": 8750,
+    "sekunden": 14.0,
+    "takte_ms": 11100,
     "wartet_auf": "load"
    },
    "speicher_gb": 128,
@@ -3156,7 +555,7 @@
     "knoepfe_gefunden": 8,
     "knoepfe_gesucht": 11
    },
-   "verworfen": 15,
+   "verworfen": 18,
    "zustand": "neu"
   },
   {
@@ -3256,17 +655,18 @@
    ],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 195,
-    "beendet": 193,
+    "anfragen": 205,
+    "beendet": 203,
     "dokument": "complete",
     "geladen": true,
     "offen": {
+     "collect.vodafone.de": 1,
      "tags.vodafone.de": 1,
      "www.vodafone.de": 1
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 9.9,
-    "takte_ms": 7950,
+    "sekunden": 17.8,
+    "takte_ms": 15600,
     "wartet_auf": "load"
    },
    "speicher_gb": 128,
@@ -3281,7 +681,7 @@
     "knoepfe_gefunden": 8,
     "knoepfe_gesucht": 11
    },
-   "verworfen": 15,
+   "verworfen": 18,
    "zustand": "neu"
   },
   {
@@ -3381,18 +781,17 @@
    ],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 227,
-    "beendet": 226,
+    "anfragen": 157,
+    "beendet": 155,
     "dokument": "complete",
     "geladen": true,
     "offen": {
-     "cdn.dimml.io": 1,
-     "collect.vodafone.de": 1,
-     "tags.vodafone.de": 1
+     "api.vodafone.de": 1,
+     "www.vodafone.de": 1
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 10.2,
-    "takte_ms": 8150,
+    "sekunden": 12.7,
+    "takte_ms": 10300,
     "wartet_auf": "load"
    },
    "speicher_gb": 256,
@@ -3407,7 +806,7 @@
     "knoepfe_gefunden": 8,
     "knoepfe_gesucht": 11
    },
-   "verworfen": 15,
+   "verworfen": 18,
    "zustand": "neu"
   },
   {
@@ -3507,17 +906,14 @@
    ],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 135,
-    "beendet": 131,
+    "anfragen": 140,
+    "beendet": 140,
     "dokument": "complete",
     "geladen": true,
-    "offen": {
-     "tags.vodafone.de": 1,
-     "www.vodafone.de": 3
-    },
+    "offen": {},
     "ohne_antwort_ms": 0,
-    "sekunden": 10.9,
-    "takte_ms": 9050,
+    "sekunden": 15.0,
+    "takte_ms": 12900,
     "wartet_auf": "load"
    },
    "speicher_gb": 512,
@@ -3532,7 +928,7 @@
     "knoepfe_gefunden": 8,
     "knoepfe_gesucht": 11
    },
-   "verworfen": 16,
+   "verworfen": 18,
    "zustand": "neu"
   },
   {
@@ -3633,16 +1029,17 @@
    "ladung": {
     "abstand_s": 2.0,
     "anfragen": 136,
-    "beendet": 135,
+    "beendet": 134,
     "dokument": "complete",
     "geladen": true,
     "offen": {
      "collect.vodafone.de": 1,
+     "tags.vodafone.de": 1,
      "www.vodafone.de": 1
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 17.5,
-    "takte_ms": 15550,
+    "sekunden": 12.9,
+    "takte_ms": 10850,
     "wartet_auf": "load"
    },
    "speicher_gb": 512,
@@ -3657,7 +1054,7 @@
     "knoepfe_gefunden": 8,
     "knoepfe_gesucht": 11
    },
-   "verworfen": 17,
+   "verworfen": 18,
    "zustand": "neu"
   },
   {
@@ -3757,8 +1154,8 @@
    ],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 135,
-    "beendet": 134,
+    "anfragen": 139,
+    "beendet": 138,
     "dokument": "complete",
     "geladen": true,
     "offen": {
@@ -3767,8 +1164,8 @@
      "tags.vodafone.de": 1
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 11.6,
-    "takte_ms": 9700,
+    "sekunden": 13.3,
+    "takte_ms": 11350,
     "wartet_auf": "load"
    },
    "speicher_gb": 256,
@@ -3883,16 +1280,17 @@
    ],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 139,
-    "beendet": 139,
+    "anfragen": 140,
+    "beendet": 135,
     "dokument": "complete",
     "geladen": true,
     "offen": {
-     "collect.vodafone.de": 1
+     "collect.vodafone.de": 1,
+     "www.vodafone.de": 5
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 11.7,
-    "takte_ms": 9700,
+    "sekunden": 13.2,
+    "takte_ms": 11150,
     "wartet_auf": "load"
    },
    "speicher_gb": 512,
@@ -4007,18 +1405,17 @@
    ],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 133,
+    "anfragen": 134,
     "beendet": 132,
     "dokument": "complete",
     "geladen": true,
     "offen": {
-     "cdn.dimml.io": 1,
-     "collect.vodafone.de": 1,
-     "tags.vodafone.de": 1
+     "tags.vodafone.de": 1,
+     "www.vodafone.de": 1
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 11.1,
-    "takte_ms": 9200,
+    "sekunden": 13.8,
+    "takte_ms": 11900,
     "wartet_auf": "load"
    },
    "speicher_gb": 128,
@@ -4045,14 +1442,18 @@
    "kombinationen": [],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 116,
-    "beendet": 117,
+    "anfragen": 109,
+    "beendet": 108,
     "dokument": "complete",
     "geladen": true,
-    "offen": {},
+    "offen": {
+     "cdn.dimml.io": 1,
+     "collect.vodafone.de": 1,
+     "tags.vodafone.de": 1
+    },
     "ohne_antwort_ms": 0,
-    "sekunden": 10.2,
-    "takte_ms": 7100,
+    "sekunden": 11.9,
+    "takte_ms": 8750,
     "wartet_auf": "load"
    },
    "speicher_gb": 256,
@@ -4167,17 +1568,18 @@
    ],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 149,
-    "beendet": 147,
+    "anfragen": 150,
+    "beendet": 149,
     "dokument": "complete",
     "geladen": true,
     "offen": {
-     "tags.vodafone.de": 1,
-     "www.vodafone.de": 1
+     "cdn.dimml.io": 1,
+     "collect.vodafone.de": 1,
+     "tags.vodafone.de": 1
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 10.4,
-    "takte_ms": 8600,
+    "sekunden": 14.9,
+    "takte_ms": 12750,
     "wartet_auf": "load"
    },
    "speicher_gb": 128,
@@ -4292,18 +1694,16 @@
    ],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 153,
-    "beendet": 152,
+    "anfragen": 151,
+    "beendet": 150,
     "dokument": "complete",
     "geladen": true,
     "offen": {
-     "cdn.dimml.io": 1,
-     "collect.vodafone.de": 1,
      "tags.vodafone.de": 1
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 11.2,
-    "takte_ms": 8800,
+    "sekunden": 15.2,
+    "takte_ms": 13150,
     "wartet_auf": "load"
    },
    "speicher_gb": 256,
@@ -4418,18 +1818,16 @@
    ],
    "ladung": {
     "abstand_s": 2.0,
-    "anfragen": 138,
-    "beendet": 137,
+    "anfragen": 136,
+    "beendet": 135,
     "dokument": "complete",
     "geladen": true,
     "offen": {
-     "cdn.dimml.io": 1,
-     "collect.vodafone.de": 1,
      "tags.vodafone.de": 1
     },
     "ohne_antwort_ms": 0,
-    "sekunden": 10.1,
-    "takte_ms": 8300,
+    "sekunden": 15.8,
+    "takte_ms": 13150,
     "wartet_auf": "load"
    },
    "speicher_gb": 256,
@@ -4455,5 +1853,5 @@
  ],
  "uebersichten": [],
  "vertragsform": "tarif_plus_ratenkauf",
- "zeitbudget_sekunden": 10272
+ "zeitbudget_sekunden": 10234
 }
