@@ -29,6 +29,19 @@ Antwort für ihren gewählten Tarif mehr als dessen Fußnote, taugen ihre Fußno
 als Beleg (``fussnoten_tragen``): jeder abgeleitete Anschlusspreis dieser Antwort ist
 die Lücke. Gegenprobe am selben Tag gegen die Klick-Messung: 439 abgeleitete
 Anschlusspreise gleich, 43 Lücke, 0 abweichend.
+
+DER ZWEITE GEGENBEFUND (11.12.2026) - ABLEITUNG ABGESCHALTET
+-----------------------------------------------------------
+Die Fußnoten-Wache reicht nicht: Sie prüft nur den gewählten Tarif der Antwort.
+Wird eine Seite mit einem anderen Tarif gelesen (z. B. o2-mobile-s, Fußnote und
+berechnet je 39,99 €, Fußnoten „tragen"), leitete der Leser für on Demand M aus
+dessen Fußnote 0,00 € ab - berechnet werden für Pixel 11 Pro XL und Xiaomi 17T Pro
+aber 39,99 € (Neuabruf 11.12.2026, beide Geräte, 36 Raten; die 0,00 € stand in der
+Tabelle vom 09.12. und war nie gemessen). Eine Fußnote belegt den berechneten
+Anschlusspreis eines anderen Tarifs also nie. Darum leitet
+``abgeleiteter_anschluss`` nichts mehr ab: Der Anschlusspreis kommt nur noch aus
+der Messung der eigenen Seite (o2_nachmessen.py), sonst bleibt die benannte
+Lücke „Anschlusspreis".
 """
 
 from __future__ import annotations
@@ -66,10 +79,11 @@ def fussnoten_tragen(gewaehlt: dict, berechnet: float | None) -> bool:
 def abgeleiteter_anschluss(
     option: dict, zaehler: dict, fussnoten: bool = True
 ) -> float | None:
-    """Der berechnete Anschlusspreis einer nicht gewählten Tarifoption: 0,00 € bei
-    einem Listenpreis von 0 € und tragenden Fußnoten (``fussnoten_tragen``), sonst
-    ``None`` (gezählt)."""
-    if fussnoten and listen_anschluss(option) == 0:
-        return 0.0
+    """Kein abgeleiteter Anschlusspreis mehr (Gegenbefund 11.12.2026,
+    siehe Modulkopf): Die Fußnote einer nicht gewählten Tarifoption
+    belegt den berechneten Betrag nicht - eine Geräteaktion kann ihn
+    über die Fußnote heben, ohne dass die Antwort das zeigt. Der Wert
+    kommt nur aus der Messung der eigenen Seite; hier bleibt die
+    benannte Lücke (gezählt)."""
     zaehler[ZAEHLER_ANSCHLUSS_OFFEN] = int(zaehler.get(ZAEHLER_ANSCHLUSS_OFFEN, 0)) + 1
     return None
