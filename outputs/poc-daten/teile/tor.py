@@ -100,8 +100,13 @@ from telco_radar.collect.geraete import congstar, o2, telekom, vodafone  # noqa:
 from telco_radar.collect.geraete.basis import GeraeteAbrufFehler  # noqa: E402
 from telco_radar.collect.http import SchutzAntwort  # noqa: E402
 from telco_radar.collect.geraete.o2_referenz import modellname  # noqa: E402
-from telco_radar.collect.geraete.tarifwelt_modelle import MODELL_SLUGS  # noqa: E402
+from telco_radar.collect.geraete.tarifwelt_modelle import (  # noqa: E402
+    AUSGESCHLOSSEN,
+    AUSSCHLUSS_GRUND,
+    MODELL_SLUGS,
+)
 from telco_radar.geraete_abruf import hole_fabrik, hole_fuer_anbieter  # noqa: E402
+from telco_radar.geraete_model import normalisiere  # noqa: E402
 from telco_radar.tco_kosten import kosten_ueber  # noqa: E402
 
 import neu_berechnen as _nb  # noqa: E402  (_buendel/_phasen wiederverwenden)
@@ -858,6 +863,7 @@ def regel1_soll(daten: dict, http_cfg: dict, quellen: dict,
                    if not (namen & ist_namen))
     extra = sorted(ist_namen - alle_kandidaten)
     live["tarifwelt"] = {"soll_namen": alle_kandidaten,
+                         "soll_slugs": set(soll_je_slug),
                          "anzahl": len(soll_je_slug)}
     luecken = luecken_text(teile_json, "tarifwelt")
     # Modelle ohne Zeilen sind in tarifwelt.json je Modell benannt
@@ -882,9 +888,8 @@ def regel1_soll(daten: dict, http_cfg: dict, quellen: dict,
         ok(1, "Tarifwelt", f"Soll = Ist: {len(soll_je_slug)} Modelle, "
            "alle mit Zeilen.")
     ok(1, "Tarifwelt", f"Zählbasis: {len(ist_namen)} von "
-       f"{len(soll_je_slug)} aus der handgepflegten Modellliste "
-       f"(42 Slugs), Stand {HEUTE} - die Liste selbst ist ungeprüft "
-       f"(Regel 2).")
+       f"{len(soll_je_slug)} aus der handgepflegten Modellliste, "
+       f"Stand {HEUTE} - die Liste selbst ist ungeprüft (Regel 2).")
     return live
 
 
@@ -905,6 +910,71 @@ def _o2_modell_slug(slug: str) -> str:
         if neu == s:
             return neu
         s = neu
+
+
+def _tarifwelt_fehlende_einordnen(
+    fehlende: list[tuple[str, str]],
+    ausgeschlossen: set[tuple[str, str]],
+    sitemap_modelle: set[tuple[str, str]],
+    uebersichten: dict[tuple[str, str], tuple[int, dict | None]],
+) -> dict[str, list[tuple[str, str, str]]]:
+    """Sitemap-Modelle ohne Listeneintrag einordnen (Regel 2, Tarifwelt).
+
+    fehlende: (Pfad, Slug) aus der Sitemap ohne MODELL_SLUGS-Eintrag.
+    ausgeschlossen: (Pfad, Slug) der Ausschlussliste
+    (tarifwelt_modelle.AUSGESCHLOSSEN, Entscheidung 11.12.2026:
+    lieferbar, bewusst noch nicht aufgenommen).
+    sitemap_modelle: alle Smartphone-Modelle der Sitemap (für die
+    Veraltet-Prüfung der Ausschlussliste).
+    uebersichten: (HTTP-Status, lies_uebersicht-Ergebnis) je fehlendem
+    Modell, frisch abgerufen.
+
+    Rückgabe: vier Listen (Pfad, Slug, Hinweis):
+    - lieferbar_fehlt: lieferbar (oder Übersicht nicht lesbar), weder
+      Liste noch Ausschluss -> ROT, Preise würden still fehlen.
+    - nicht_lieferbar: belegt nicht lieferbar (jede Speicherstufe
+      available:false) -> benannte Lücke.
+    - ausgeschlossen_lieferbar: ausgeschlossen und weiter lieferbar
+      -> benannte Lücke mit Grund, kein ROT.
+    - ausgeschlossen_veraendert: ausgeschlossen, aber belegt nicht
+      mehr lieferbar, Übersicht nicht lesbar oder aus der Sitemap
+      verschwunden -> ROT, die Entscheidungsgrundlage hat sich
+      geändert und muss geprüft werden.
+    """
+    ergebnis: dict[str, list[tuple[str, str, str]]] = {
+        "lieferbar_fehlt": [],
+        "nicht_lieferbar": [],
+        "ausgeschlossen_lieferbar": [],
+        "ausgeschlossen_veraendert": [],
+    }
+    for pfad, slug in fehlende:
+        status, uebersicht = uebersichten.get((pfad, slug), (0, None))
+        lieferbar = bool(uebersicht and uebersicht.get("je_speicher"))
+        belegt_nicht = bool(
+            uebersicht
+            and uebersicht.get("nicht_lieferbar")
+            and set(uebersicht["nicht_lieferbar"])
+            == set(uebersicht.get("belegt_nicht_lieferbar") or []))
+        if (pfad, slug) in ausgeschlossen:
+            if lieferbar:
+                ergebnis["ausgeschlossen_lieferbar"].append((pfad, slug, ""))
+            elif belegt_nicht:
+                ergebnis["ausgeschlossen_veraendert"].append(
+                    (pfad, slug, "belegt nicht mehr lieferbar"))
+            else:
+                ergebnis["ausgeschlossen_veraendert"].append(
+                    (pfad, slug, f"Übersicht nicht lesbar, HTTP {status}"))
+        elif lieferbar:
+            ergebnis["lieferbar_fehlt"].append((pfad, slug, ""))
+        elif belegt_nicht:
+            ergebnis["nicht_lieferbar"].append((pfad, slug, ""))
+        else:
+            ergebnis["lieferbar_fehlt"].append(
+                (pfad, slug, f"Übersicht nicht lesbar, HTTP {status}"))
+    for pfad, slug in sorted(ausgeschlossen - sitemap_modelle):
+        ergebnis["ausgeschlossen_veraendert"].append(
+            (pfad, slug, "steht nicht mehr in der Sitemap"))
+    return ergebnis
 
 
 def regel2_zweite_liste(daten: dict, http_cfg: dict, quellen: dict,
@@ -1061,8 +1131,17 @@ def regel2_zweite_liste(daten: dict, http_cfg: dict, quellen: dict,
         if not 200 <= status < 300:
             rot(2, "congstar", f"Übersicht nicht lesbar (HTTP {status}).")
         else:
+            # Die Übersicht nennt die Geräte als relative Links
+            # (href="/geraete/<marke>/<slug>/?deviceVariantId=..."),
+            # serverseitig gerendert - absolute Adressen sucht man
+            # dort vergeblich (das war der alte ROT-Befund).
             gefunden = set(re.findall(
                 r"https://www\.congstar\.de/geraete/[^\"' ]+/?", text or ""))
+            gefunden |= {
+                "https://www.congstar.de" + pfad
+                for pfad in re.findall(
+                    r'href="(/geraete/[a-z0-9\-]+/[a-z0-9\-]+/)', text or "")
+            }
             # Nur echte Geräte-Adressen (Buchstaben/Ziffern/Bindestrich):
             # die Seite enthält auch Markdown-Reste wie
             # ".../geraete/tablet/)**/" - die sind keine Adressen.
@@ -1077,8 +1156,7 @@ def regel2_zweite_liste(daten: dict, http_cfg: dict, quellen: dict,
             soll = cg.get("soll_urls") or set()
             if not uebersicht:
                 rot(2, "congstar", "Übersicht nennt keine Geräte-Adressen "
-                    "(Seite lädt per JavaScript) - zweite Liste nicht "
-                    "prüfbar.")
+                    "- zweite Liste nicht prüfbar.")
             elif uebersicht != soll:
                 nur_uebersicht = sorted(uebersicht - soll)[:5]
                 nur_sitemap = sorted(soll - uebersicht)[:5]
@@ -1094,12 +1172,182 @@ def regel2_zweite_liste(daten: dict, http_cfg: dict, quellen: dict,
     except Exception as exc:  # noqa: BLE001 - Abruffehler ist ein Befund
         rot(2, "congstar", f"Zweite Liste nicht lesbar "
             f"({type(exc).__name__}: {exc}).")
-    # --- Tarifwelt: keine zweite Liste belegt ---
-    rot(2, "Tarifwelt", "Keine zweite Liste: die Modellliste ist "
-        "handgepflegt (42 Slugs) und gegen nichts geprüft. Die Zahl "
-        "'87 Sitemap-Seiten' steht in keiner Datei - sie ist kein "
-        "Beleg. Eine Sitemap-Prüfung der Modellliste muss erst gebaut "
-        "werden.")
+    # --- Tarifwelt: Sitemap als zweite Liste gegen die Modellliste ---
+    # Die Sitemap (tarife.mediamarkt.de/sitemap.xml, in robots.txt
+    # genannt) ist der unabhängige Zähler für die handgepflegte
+    # Modellliste - nur Zähler, nie Preisquelle. Aktions-Seiten
+    # (-aktion/-trade-in/-online-bonus) und Uhren/Kinderuhren sind
+    # keine Smartphone-Modelle und werden benannt aussortiert. Ein
+    # lieferbares Smartphone-Modell der Sitemap ohne Listeneintrag
+    # heisst ROT: es würde still fehlen - ausser es steht auf der
+    # Ausschlussliste (AUSGESCHLOSSEN, Entscheidung 11.12.2026), dann
+    # ist es eine benannte Lücke mit Namen und Grund. Ein
+    # Listenmodell ohne Sitemap-Seite ist eine benannte Lücke, wenn es
+    # ohne Zeilen mit Grund steht (Regel 1), sonst liefert die
+    # Schnittstelle es trotzdem.
+    try:
+        hole_tw = loch(http_cfg, quellen, "MediaMarkt")
+        liste = {(e[2], e[3]) for e in MODELL_SLUGS.values()}
+        sitemap_modelle: set[tuple[str, str]] = set()
+        aktionen = 0
+        uhren = 0
+        seiten_gesamt = 0
+        mm_ok = False
+        for name, adresse in (
+                ("MediaMarkt", "https://tarife.mediamarkt.de/sitemap.xml"),
+                ("Saturn", "https://tarife.saturn.de/sitemap.xml")):
+            try:
+                status, text = hole_tw(adresse,
+                                       user_agent=KENNUNG_TARIFWELT,
+                                       einmalig=True)
+            except Exception as exc:  # noqa: BLE001 - Abruffehler ist ein Befund
+                if name == "MediaMarkt":
+                    rot(2, "Tarifwelt", f"Sitemap nicht lesbar "
+                        f"({type(exc).__name__}: {exc}) - zweite Liste "
+                        "nicht prüfbar.")
+                else:
+                    luecke(2, "Tarifwelt", f"Saturn-Sitemap nicht lesbar "
+                           f"({type(exc).__name__}) - gezählt wird die "
+                           "MediaMarkt-Sitemap; Saturn teilt dieselbe "
+                           "Tarifwelt-Quelle.")
+                continue
+            if not 200 <= status < 300:
+                if name == "MediaMarkt":
+                    rot(2, "Tarifwelt", f"Sitemap nicht lesbar "
+                        f"(HTTP {status}) - zweite Liste nicht prüfbar.")
+                else:
+                    luecke(2, "Tarifwelt", f"Saturn-Sitemap nicht lesbar "
+                           f"(HTTP {status}) - gezählt wird die "
+                           "MediaMarkt-Sitemap; Saturn teilt dieselbe "
+                           "Tarifwelt-Quelle.")
+                continue
+            if name == "MediaMarkt":
+                mm_ok = True
+            for url in _sitemap_urls(text):
+                treffer = re.search(
+                    r"/smartphones/([a-z0-9\-]+)/([a-z0-9\-]+)/?$", url)
+                if not treffer:
+                    continue
+                seiten_gesamt += 1
+                pfad, slug = treffer.group(1), treffer.group(2)
+                if slug.endswith(("-aktion", "-trade-in", "-online-bonus")):
+                    aktionen += 1
+                elif pfad in ("imoo", "xplora") or "watch" in slug:
+                    uhren += 1
+                else:
+                    sitemap_modelle.add((pfad, slug))
+        if mm_ok:
+            fehlt = sorted(sitemap_modelle - liste)
+            extra = sorted(liste - sitemap_modelle)
+            # Sitemap-Modell ohne Listeneintrag: Übersicht frisch
+            # abrufen und einordnen (_tarifwelt_fehlende_einordnen).
+            # Lieferbar und weder Liste noch Ausschluss heisst ROT
+            # (Preise würden still fehlen); belegt nicht lieferbar
+            # (jede Stufe available:false) ist eine benannte Lücke -
+            # so bleibt die handgepflegte Liste schlank, und sobald
+            # ein Modell lieferbar wird, schlägt das Tor laut an.
+            # Ausgeschlossene Modelle (AUSGESCHLOSSEN, Entscheidung
+            # 11.12.2026) sind eine benannte Lücke mit Namen und
+            # Grund, kein ROT; ändert sich ihre Grundlage, heisst es
+            # ROT, damit die Entscheidung geprüft wird.
+            from telco_radar.collect.geraete.tarifwelt_uebersicht import (
+                lies_uebersicht)
+            ausgeschlossen = {(e[2], e[3]) for e in AUSGESCHLOSSEN.values()}
+            namen_ausgeschlossen = {}
+            for eintrag in AUSGESCHLOSSEN.values():
+                hersteller = (eintrag[0] or "").strip()
+                katalog = (eintrag[1] or "").strip()
+                namen_ausgeschlossen[(eintrag[2], eintrag[3])] = (
+                    katalog
+                    if katalog.lower().startswith(hersteller.lower())
+                    else f"{hersteller} {katalog}".strip())
+            uebersichten = {}
+            for pfad, slug in fehlt:
+                status, text = hole_tw(
+                    "https://tarife-api2.mediamarkt.de/v1/"
+                    f"productdetail/{slug}",
+                    user_agent=KENNUNG_TARIFWELT, einmalig=True)
+                uebersichten[(pfad, slug)] = (
+                    status,
+                    lies_uebersicht(text) if 200 <= status < 300 else None)
+            einordnung = _tarifwelt_fehlende_einordnen(
+                fehlt, ausgeschlossen, sitemap_modelle, uebersichten)
+            lieferbar_fehlt = [
+                f"{pfad}/{slug}" + (f" ({hinweis})" if hinweis else "")
+                for pfad, slug, hinweis in einordnung["lieferbar_fehlt"]]
+            nicht_lieferbar = [
+                f"{pfad}/{slug}"
+                for pfad, slug, _ in einordnung["nicht_lieferbar"]]
+            ausgeschlossen_lieferbar = [
+                f"{namen_ausgeschlossen.get((pfad, slug), slug)} "
+                f"({pfad}/{slug})"
+                for pfad, slug, _ in
+                einordnung["ausgeschlossen_lieferbar"]]
+            ausgeschlossen_veraendert = [
+                f"{namen_ausgeschlossen.get((pfad, slug), slug)} "
+                f"({pfad}/{slug}): {hinweis}"
+                for pfad, slug, hinweis in
+                einordnung["ausgeschlossen_veraendert"]]
+            if lieferbar_fehlt:
+                rot(2, "Tarifwelt", f"Widerspruch: Sitemap nennt "
+                    f"{len(lieferbar_fehlt)} lieferbare Smartphone-"
+                    "Modelle ohne Eintrag in der Modellliste "
+                    f"({len(liste)} Einträge, {seiten_gesamt} "
+                    f"Sitemap-Seiten, davon {aktionen} Aktionen und "
+                    f"{uhren} Uhren benannt aussortiert): "
+                    f"{lieferbar_fehlt} - ihre Preise würden still "
+                    "fehlen; in die Liste aufnehmen.")
+            if ausgeschlossen_veraendert:
+                rot(2, "Tarifwelt", "Ausschlussliste veraltet: "
+                    f"{len(ausgeschlossen_veraendert)} ausgeschlossene "
+                    "Modelle haben ihre Grundlage geändert "
+                    f"({AUSSCHLUSS_GRUND}): "
+                    f"{ausgeschlossen_veraendert} - Entscheidung prüfen "
+                    "(aufnehmen oder Ausschluss anpassen).")
+            if not lieferbar_fehlt and not ausgeschlossen_veraendert:
+                ok(2, "Tarifwelt", f"Zweite Liste stimmt: Sitemap nennt "
+                   f"{len(sitemap_modelle)} Smartphone-Modelle, "
+                   f"{len(sitemap_modelle) - len(nicht_lieferbar) - len(ausgeschlossen_lieferbar)} "
+                   f"in der Modellliste ({len(liste)} Einträge), "
+                   f"{len(ausgeschlossen_lieferbar)} ausgeschlossen "
+                   f"und {len(nicht_lieferbar)} belegt nicht "
+                   f"lieferbar (je benannte Lücke); {seiten_gesamt} "
+                   f"Sitemap-Seiten, davon {aktionen} Aktionen und "
+                   f"{uhren} Uhren benannt aussortiert.")
+            if ausgeschlossen_lieferbar:
+                luecke(2, "Tarifwelt", f"{len(ausgeschlossen_lieferbar)} "
+                       "Sitemap-Modelle ohne Listeneintrag, "
+                       f"{AUSSCHLUSS_GRUND} - ihre Preise fehlen "
+                       f"benannt: {ausgeschlossen_lieferbar}.")
+            if nicht_lieferbar:
+                luecke(2, "Tarifwelt", f"{len(nicht_lieferbar)} "
+                       "Sitemap-Modelle ohne Listeneintrag, frisch "
+                       "belegt nicht lieferbar (jede Speicherstufe "
+                       f"available:false): {nicht_lieferbar}.")
+            je_modell = (daten["teile_json"].get("tarifwelt") or {}) \
+                .get("je_modell") or {}
+            slug_zu_schluessel = {e[3]: k for k, e in MODELL_SLUGS.items()}
+            for pfad, slug in extra:
+                schluessel = slug_zu_schluessel.get(slug, slug)
+                eintrag = je_modell.get(schluessel) or {}
+                if eintrag.get("zeilen") == 0 and eintrag.get("luecken_gruende"):
+                    luecke(2, "Tarifwelt", f"Listenmodell {pfad}/{slug} "
+                           "steht nicht in der Sitemap und hat keine "
+                           f"Zeilen (benannt: "
+                           f"{', '.join(str(g) for g in eintrag['luecken_gruende'])}).")
+                elif eintrag.get("zeilen"):
+                    ok(2, "Tarifwelt", f"Listenmodell {pfad}/{slug} "
+                       "steht nicht in der Sitemap, die Schnittstelle "
+                       f"liefert es trotzdem ({eintrag['zeilen']} Zeilen).")
+                else:
+                    rot(2, "Tarifwelt", f"Listenmodell {pfad}/{slug} "
+                        "steht nicht in der Sitemap und hat keine "
+                        "Zeilen ohne benannten Grund.")
+    except SchutzAntwort as exc:
+        rot(2, "Tarifwelt", f"Abruf blockiert (Bot-Schutz): {exc}.")
+    except Exception as exc:  # noqa: BLE001 - Abruffehler ist ein Befund
+        rot(2, "Tarifwelt", f"Zweite Liste nicht lesbar "
+            f"({type(exc).__name__}: {exc}).")
 
 
 # ----------------------------------------------------------------------
@@ -1180,10 +1428,12 @@ def _satz_passt(zeile: dict, satz: dict) -> bool:
             and zahl(zeile.get("speicher_gb")) is not None \
             and int(zahl(satz.get("speicher_gb"))) != int(zahl(zeile.get("speicher_gb"))):
         return False
-    # Farbe: der Rohsatz nennt "Horizon Black" / "silver shadow",
-    # die Tabelle den Slug "horizon-black" / "silver-shadow".
-    farbe_satz = norm(satz.get("farbe") or "").replace("-", " ")
-    farbe_zeile = norm(zeile.get("farbe") or "").replace("-", " ")
+    # Farbe: der Rohsatz nennt "Horizon Black" / "Sternenweiß", die
+    # Tabelle den Slug "horizon-black" / "sternenweiss" - beide
+    # Seiten mit derselben Faltung vergleichen, die den Slug
+    # erzeugt (Umlaute/ß), sonst trifft keine Umlaut-Farbe je zu.
+    farbe_satz = normalisiere(satz.get("farbe") or "")
+    farbe_zeile = normalisiere(zeile.get("farbe") or "")
     if farbe_satz and farbe_zeile and farbe_satz != farbe_zeile:
         return False
     if (satz.get("tarif_name") or "").strip() \
@@ -1216,6 +1466,62 @@ def _o2_katalog_eintrag(eintraege: list, zeile: dict) -> dict | None:
     return None
 
 
+def _schreibe_gegenpruefung() -> None:
+    """Gegenprüfung aus den Stichproben dieses Laufs schreiben
+    (Regel 6). Jede Stichprobe steht mit Ergebnis in der Datei;
+    MediaMarkt und Saturn teilen die Tarifwelt-Quelle, dieselben
+    Stichproben gelten für beide Verkaufsnamen. Was mit diesem
+    Verfahren nicht prüfbar ist, steht als offen in der Datei -
+    nicht als bestätigt."""
+    proben = [b for b in BEFUNDE if b["regel"] in (3, 6)
+              and b["anbieter"] != "alle"]
+    deutsch = f"{HEUTE[8:10]}.{HEUTE[5:7]}.{HEUTE[0:4]}"
+    zeilen = [
+        f"# Gegenprüfung: Stichproben im Neuabruf ({deutsch})",
+        "",
+        "Verfahren: Das Tor hat je Anbieter 3 Zeilen der Tabelle "
+        "frisch beim Shop neu abgerufen (dieselben Daten, die die "
+        "Seite an den Browser schickt und die auch die Leser lesen) "
+        "und jeden Baustein plus die Shop-Summe verglichen. "
+        "„Bestätigt\" heißt: Die Zahl steht so in den Shop-Daten. "
+        "Eine Abweichung ist ein ROT-Befund und stoppt den Lauf.",
+        "",
+        "Ehrliche Grenzen: Der Vodafone-Tarifschritt und die "
+        "Tarifwelt-Preise sind auf der sichtbaren Seite nicht als "
+        "Text prüfbar (sie kommen aus der Schnittstelle) - geprüft "
+        "sind dort die Shop-Daten, nicht der sichtbare Text. "
+        "MediaMarkt und Saturn teilen eine Quelle (die "
+        "Tarifwelt-Schnittstelle); dieselben Stichproben gelten für "
+        "beide Verkaufsnamen.",
+        "",
+    ]
+    abgedeckt = []
+    for anbieter in ("Vodafone", "o2", "Telekom", "congstar", "Tarifwelt"):
+        eigene = [b for b in proben if b["anbieter"] == anbieter]
+        titel = ("MediaMarkt / Saturn (Tarifwelt)" if anbieter == "Tarifwelt"
+                 else anbieter)
+        zeilen.append(f"## {titel}")
+        zeilen.append("")
+        if eigene:
+            abgedeckt.append(anbieter)
+            for b in eigene:
+                zeilen.append(f"- [{b['art']}] {b['text']}")
+        else:
+            zeilen.append("- keine Stichprobe in diesem Lauf")
+        zeilen.append("")
+    (AUSGABE / "gegenpruefung.md").write_text(
+        "\n".join(zeilen), encoding="utf-8")
+    fehlende = [n for n in ("Vodafone", "o2", "Telekom", "congstar",
+                            "Tarifwelt") if n not in abgedeckt]
+    if fehlende:
+        rot(6, "alle", "Gegenprüfung deckt nicht alle Anbieter ab: "
+            f"keine Stichprobe für {fehlende}.")
+    else:
+        ok(6, "alle", "Gegenprüfung aus den Stichproben dieses Laufs "
+           "geschrieben (gegenpruefung.md, von heute, alle Anbieter "
+           "abgedeckt; MediaMarkt/Saturn teilen die Tarifwelt-Quelle).")
+
+
 def regel3_stichproben(daten: dict, http_cfg: dict, quellen: dict,
                        live: dict, ohne_abruf: bool) -> None:
     teile_csv = daten["teile_csv"]
@@ -1224,25 +1530,14 @@ def regel3_stichproben(daten: dict, http_cfg: dict, quellen: dict,
         rot(3, "alle", "Ohne Abruf nicht prüfbar.")
         rot(6, "alle", "Ohne Abruf nicht prüfbar.")
         return
-    # --- Gegenprüfung (Regel 6, Teil 2): aktuell und vollständig? ---
-    gegen = AUSGABE / "gegenpruefung.md"
-    if not gegen.exists():
-        rot(6, "alle", "Keine Gegenprüfung (gegenpruefung.md) - "
-            "Stichproben gegen die sichtbare Seite fehlen.")
-    else:
-        text = gegen.read_text(encoding="utf-8", errors="replace")
-        deutsch = f"{HEUTE[8:10]}.{HEUTE[5:7]}.{HEUTE[0:4]}"
-        if HEUTE not in text and deutsch not in text:
-            rot(6, "alle", "Gegenprüfung ist nicht von heute - veraltet.")
-        fehlende = [n for n in ("Vodafone", "o2", "Telekom", "congstar",
-                                "MediaMarkt", "Saturn")
-                    if n not in text]
-        if fehlende:
-            rot(6, "alle", f"Gegenprüfung deckt nicht alle Anbieter ab: "
-                f"fehlt {fehlende}.")
-        else:
-            ok(6, "alle", "Gegenprüfung liegt vor, ist von heute und "
-               "deckt alle Anbieter ab.")
+    # --- Gegenprüfung (Regel 6, Teil 2) ---
+    # Die Gegenprüfung ist das Ergebnis der Stichproben DIESES Laufs
+    # (unten, je Anbieter 3 Zeilen im Neuabruf) und wird am Ende von
+    # regel3_stichproben als gegenpruefung.md geschrieben. Eine
+    # handgeschriebene Datei kann im unbeaufsichtigten Tages-Lauf nie
+    # „von heute" sein - das Tor verlangte früher genau das und war
+    # damit strukturell immer ROT, plus widersprüchlich (ROT
+    # „veraltet" und OK „ist von heute" im selben Bericht).
     # --- Vodafone: Detail + Tarif-Sammelabruf, Shop-Summen ---
     try:
         vf = live.get("vodafone") or {}
@@ -1370,8 +1665,22 @@ def regel3_stichproben(daten: dict, http_cfg: dict, quellen: dict,
         for zeile in stichprobe(teile_csv["o2"]):
             kontext = f"o2 {zeile.get('geraet')} / {zeile.get('tarif_name')}"
             # (a) Geräteseite: Komponenten gegen die live Seite.
+            # Young-Zeilen tragen als quelle_url die Beleg-Adresse
+            # ohne tarif-Parameter (der Young-Slug existiert auf der
+            # Privatkunden-Seite nicht) - sie zeigt das
+            # Standardangebot. Gemessen wird wie in
+            # o2_nachmessen.py: Zielgruppe studenten plus
+            # tarif=<tarif_id> der Zeile.
+            mess_url = zeile.get("quelle_url") or ""
+            if (zeile.get("kundengruppe") or "").strip().lower() == "young" \
+                    and "tarif=" not in mess_url.split("?", 1)[-1].replace(
+                        "ohne-tarif=", ""):
+                mess_url = mess_url.replace(
+                    "zielgruppe=privatkunden", "zielgruppe=studenten")
+                trenner = "&" if "?" in mess_url else "?"
+                mess_url += f"{trenner}tarif={zeile.get('tarif_id') or ''}"
             try:
-                status, text = hole_o2(zeile.get("quelle_url") or "")
+                status, text = hole_o2(mess_url)
             except Exception as exc:  # noqa: BLE001 - Abruffehler ist ein Befund
                 rot(6, "o2", f"{kontext}: Geräteseite nicht lesbar "
                     f"({type(exc).__name__}).")
@@ -1439,7 +1748,24 @@ def regel3_stichproben(daten: dict, http_cfg: dict, quellen: dict,
             n = int(treffer_n.group(1)) if treffer_n else None
             if n is None and monatlich:
                 n = round((float(total) - float(einmalig)) / float(monatlich))
-            if n and not nah(float(einmalig) + n * float(monatlich), float(total)):
+            # Nur vergleichbar, wenn der Katalogeintrag dasselbe
+            # Angebot nennt wie die Zeile (Monatspreis Gerät+Tarif
+            # und Laufzeit gleich). Sonst ist sein totalPrice die
+            # Summe eines anderen Angebots (Standardtarif) - kein
+            # Widerspruch zur Tabelle (Galaxy A17 Young, 11.12.2026:
+            # Katalog 1 + 36 x 28,49 gegen totalPrice 1.134,64).
+            monats_preis_zeile = (zahl(zeile.get("geraet_monatsrate")) or 0) \
+                + (zahl(zeile.get("tarif_monatlich")) or 0)
+            vergleichbar = bool(n) \
+                and n == int(zahl(zeile.get("laufzeit_monate")) or 0) \
+                and nah(float(monatlich), monats_preis_zeile)
+            if n and not vergleichbar:
+                befund(3, "o2", "OK", f"{kontext}: Katalogeintrag nennt "
+                       "ein anderes Angebot (Monatspreis/Laufzeit "
+                       "weichen von der Zeile ab) - totalPrice hier "
+                       "nicht vergleichbar (die Geräteseite hat die "
+                       "Zeile bestätigt).")
+            elif n and not nah(float(einmalig) + n * float(monatlich), float(total)):
                 rot(3, "o2", f"{kontext}: Geräte-totalPrice-Probe geht "
                     f"nicht auf - {einmalig} + {n} x {monatlich} = "
                     f"{float(einmalig) + n * float(monatlich):.2f} €, "
@@ -1489,7 +1815,22 @@ def regel3_stichproben(daten: dict, http_cfg: dict, quellen: dict,
                     "bestätigt - kein Satz (oder die total-Probe ist nicht "
                     "aufgegangen).")
                 continue
-            if _vergleiche(zeile, treffer[0], "congstar", kontext):
+            # Zahlweise genau vergleichen: lies_buendel liefert nur
+            # Raten-Sätze; der Einmalpreis mit Tarif steht als Feld
+            # einmalzahlung_mit_tarif an jedem Satz. Eine
+            # Einmalzahlungs-Zeile (Zuzahlung 649 €, keine Rate) gegen
+            # den Raten-Satz (1 € + 27 € Rate) zu vergleichen war ein
+            # Fehler im Tor, kein Datenfehler - beide Varianten
+            # summieren sich auf denselben Geräte-Gesamtbetrag.
+            einmal = (zeile.get("zahlweise") or "").startswith("Einmalzahlung")
+            if einmal:
+                satz = dict(treffer[0])
+                satz["geraet_zuzahlung"] = satz.get("einmalzahlung_mit_tarif")
+                satz["geraet_monatsrate"] = None
+                satz["laufzeit_monate"] = None
+            else:
+                satz = treffer[0]
+            if _vergleiche(zeile, satz, "congstar", kontext):
                 ok(3, "congstar", f"{kontext}: Preise stimmen mit dem "
                    "Neuabruf überein.")
             # Shop-Summe paymentVariants[].total gegen die Tabelle.
@@ -1509,29 +1850,73 @@ def regel3_stichproben(daten: dict, http_cfg: dict, quellen: dict,
                 rot(3, "congstar", f"{kontext}: Keine Pläne in der Nutzlast.")
                 continue
             laufzeit = zahl(zeile.get("laufzeit_monate"))
+            # Gesuchte Zahlweise: Raten = INSTALLMENT_PLAN mit der
+            # Laufzeit der Zeile; Einmalzahlung = ONE_TIME_PURCHASE
+            # ohne Vertragsdauer (contractDuration 0, wie der Leser
+            # _einmalpreis_mit_tarif sie liest). Eine Raten-Zeile ohne
+            # Laufzeit ist ein benannter Befund, kein Absturz.
+            if not einmal and laufzeit is None:
+                rot(3, "congstar", f"{kontext}: Raten-Zeile ohne "
+                    "Laufzeit in der Tabelle - Shop-Summe nicht prüfbar.")
+                continue
+            gesucht_typ = "ONE_TIME_PURCHASE" if einmal else "INSTALLMENT_PLAN"
+            gesucht_dauer = 0 if einmal else laufzeit
             gefunden = False
             for plan in plaene:
+                if gefunden:
+                    break
                 if norm(plan.get("title") or "") != norm(zeile.get("tarif_name")):
                     continue
                 for gruppe in plan.get("devices") or []:
+                    if gefunden:
+                        break
                     for v in gruppe.get("variants") or []:
                         speicher = congstar._speicher_gb((v.get("memory") or {}))
                         farbe = str(((v.get("color") or {}).get("name") or "")).strip()
                         if speicher != zahl(zeile.get("speicher_gb")) \
-                                or norm(farbe).replace("-", " ") \
-                                != norm(zeile.get("farbe")).replace("-", " "):
+                                or normalisiere(farbe) \
+                                != normalisiere(zeile.get("farbe") or ""):
                             continue
                         for zahlweise in (v.get("prices") or {}).get("paymentVariants") or []:
-                            if zahlweise.get("type") != "INSTALLMENT_PLAN":
+                            if zahlweise.get("type") != gesucht_typ:
                                 continue
-                            if zahlweise.get("contractDuration") != laufzeit:
+                            dauer = zahlweise.get("contractDuration")
+                            try:
+                                dauer_ok = float(dauer) == float(gesucht_dauer)
+                            except (TypeError, ValueError):
+                                dauer_ok = False
+                            if not dauer_ok:
                                 continue
-                            if zahlweise.get("subtype") not in (None, "UNSPECIFIED"):
+                            if zahlweise.get("subtype") not in (None, "", "UNSPECIFIED"):
                                 continue
                             gefunden = True
                             einmalig = (zahlweise.get("oneTime") or {}).get("discounted")
                             rate = (zahlweise.get("recurring") or {}).get("discounted")
                             total = zahlweise.get("total")
+                            if einmal:
+                                # Einmalzahlung: total muss die
+                                # Zuzahlung der Zeile sein.
+                                if einmalig is None or total is None:
+                                    rot(3, "congstar", f"{kontext}: "
+                                        "Einmalzahlungs-Zahlweise ohne "
+                                        "Beträge in der Nutzlast.")
+                                elif not nah(float(einmalig), float(total)):
+                                    rot(3, "congstar", f"{kontext}: Shop-Summe "
+                                        f"geht nicht auf - Einmalzahlung "
+                                        f"{einmalig} €, Shop nennt total "
+                                        f"{total} €.")
+                                elif not nah(float(total),
+                                             zahl(zeile.get("geraet_zuzahlung"))):
+                                    rot(3, "congstar", f"{kontext}: "
+                                        f"Geräte-Gesamtbetrag des Shops "
+                                        f"{total} €, Tabelle "
+                                        f"{zeile.get('geraet_zuzahlung')} €.")
+                                else:
+                                    ok(3, "congstar", f"{kontext}: "
+                                       f"Geräte-Gesamtbetrag des Shops "
+                                       f"{total} € stimmt mit der Tabelle "
+                                       "überein (Einmalzahlung).")
+                                break
                             if einmalig is None or rate is None or total is None:
                                 continue
                             shop_summe = einmalig + laufzeit * rate
@@ -1549,14 +1934,14 @@ def regel3_stichproben(daten: dict, http_cfg: dict, quellen: dict,
                                 ok(3, "congstar", f"{kontext}: Geräte-Gesamtbetrag "
                                    f"des Shops {total} € stimmt mit der Tabelle überein.")
                             break
-                        break
-                    if gefunden:
-                        break
-                if gefunden:
-                    break
             if not gefunden:
-                rot(3, "congstar", f"{kontext}: Keine Raten-Zahlweise mit "
-                    f"{laufzeit:.0f} Monaten für diesen Tarif in der Nutzlast.")
+                if einmal:
+                    rot(3, "congstar", f"{kontext}: Keine "
+                        "Einmalzahlungs-Zahlweise für diesen Tarif in "
+                        "der Nutzlast.")
+                else:
+                    rot(3, "congstar", f"{kontext}: Keine Raten-Zahlweise mit "
+                        f"{laufzeit:.0f} Monaten für diesen Tarif in der Nutzlast.")
         # Shop-Summe als Feld: geraet_gesamtbetrag
         # (paymentVariants[].total) steht seit dem Vollbau in der
         # Tabelle - je Stichproben-Zeile muss es da sein und zu
@@ -1731,6 +2116,25 @@ def regel3_stichproben(daten: dict, http_cfg: dict, quellen: dict,
         ok(3, "Telekom", f"Summen-Probe: {probe} von {probe} "
            "Raten-Zeilen mit Summe gegen die Shop-Summen (totalPrices) "
            "geprüft - alle bestanden.")
+    probe_einmal = tk_json.get("summen_probe_einmal_zeilen")
+    einmal_mit_summe = sum(
+        1 for z in teile_csv["telekom"]
+        if (z.get("gesamtkosten_eur") or "").strip()
+        and (z.get("zahlweise") or "").startswith("Einmalzahlung"))
+    if not isinstance(probe_einmal, int):
+        rot(3, "Telekom", "Summen-Probe Einmalzahlung nicht zählbar: "
+            "telekom.json nennt keine summen_probe_einmal_zeilen.")
+    elif probe_einmal != einmal_mit_summe:
+        rot(3, "Telekom", f"Summen-Probe Einmalzahlung unvollständig: "
+            f"{probe_einmal} von {einmal_mit_summe} "
+            "Einmalzahlungs-Zeilen mit Summe haben die Probe gegen "
+            "die einmalige Shop-Summe bestanden.")
+    else:
+        ok(3, "Telekom", f"Summen-Probe Einmalzahlung: {probe_einmal} "
+           f"von {probe_einmal} Zeilen mit Summe gegen die einmalige "
+           "Shop-Summe (totalPrices) geprüft - alle bestanden.")
+    # Gegenprüfung aus den Stichproben dieses Laufs (Regel 6).
+    _schreibe_gegenpruefung()
 
 
 # ----------------------------------------------------------------------
@@ -1738,18 +2142,43 @@ def regel3_stichproben(daten: dict, http_cfg: dict, quellen: dict,
 # ----------------------------------------------------------------------
 
 def _tabelle_gestern() -> list[dict] | None:
-    """Tabelle des vorherigen Commits (HEAD~1) aus git."""
+    """Die letzte veröffentlichte Tabelle aus git.
+
+    „Gestern" ist die Tabelle, die vor diesem Lauf veröffentlicht
+    war - im Tages-Lauf die eingecheckte tabelle-alle.csv (HEAD),
+    während die neue Tabelle uncommittet in der Arbeitskopie liegt.
+    HEAD~1 war falsch: Nach dem Squash-Merge von Entwurf #12 hatte
+    der vorherige Commit gar keine Tabelle, und an normalen Tagen
+    liegt zwischen zwei Daten-Commits der Nachrichten-Job - HEAD~1
+    wäre dann zufällig richtig oder falsch. Darum: die jüngste
+    eingecheckte Tabelle, die sich von der Arbeitskopie
+    unterscheidet."""
+    import io
     try:
-        ausgabe = subprocess.run(
-            ["git", "show", "HEAD~1:outputs/poc-daten/tabelle-alle.csv"],
+        heute_bytes = (AUSGABE / "tabelle-alle.csv").read_bytes()
+        log = subprocess.run(
+            ["git", "log", "--format=%H", "-20", "--",
+             "outputs/poc-daten/tabelle-alle.csv"],
             cwd=str(ROOT), capture_output=True, text=True, timeout=30,
             check=True,
         )
+        for commit in log.stdout.split():
+            ausgabe = subprocess.run(
+                ["git", "show",
+                 f"{commit}:outputs/poc-daten/tabelle-alle.csv"],
+                cwd=str(ROOT), capture_output=True, timeout=30,
+                check=False,
+            )
+            if ausgabe.returncode != 0 or not ausgabe.stdout:
+                continue
+            if ausgabe.stdout == heute_bytes:
+                continue
+            return list(csv.DictReader(
+                io.StringIO(ausgabe.stdout.decode("utf-8"))))
     except (subprocess.CalledProcessError, subprocess.TimeoutExpired,
-            FileNotFoundError):
+            FileNotFoundError, OSError):
         return None
-    import io
-    return list(csv.DictReader(io.StringIO(ausgabe.stdout)))
+    return None
 
 
 def _modell_noch_im_soll(zeile: dict, live: dict) -> bool:
@@ -1774,74 +2203,427 @@ def _modell_noch_im_soll(zeile: dict, live: dict) -> bool:
     return False
 
 
-def regel7_gestern(daten: dict, live: dict) -> None:
+def _preise_gleich(a: dict, b: dict) -> bool:
+    for feld in ("tarif_monatlich", "geraet_zuzahlung",
+                 "geraet_monatsrate", "anschlusspreis",
+                 "gesamtkosten_eur"):
+        wa, wb = zahl(a.get(feld)), zahl(b.get(feld))
+        if wa is None and wb is None:
+            continue
+        if not nah(wa, wb):
+            return False
+    return True
+
+
+def _in_lueckenliste(zeile: dict, daten: dict) -> str | None:
+    """Steht das Verschwinden dieser Zeile mit Grund in der
+    Lückenliste des Lesers (z. B. nicht vorrätig, Ratenstufe fehlt,
+    Abruf gescheitert)? Das ist ein benannter Grund, aber KEINE
+    Sortiment-Behauptung."""
+    schluessel = anbieter_schluessel(zeile.get("anbieter") or "")
+    luecken = (daten["teile_json"].get(schluessel) or {}).get("luecken") or {}
+    geraet = zeile.get("geraet") or ""
+    tarif = zeile.get("tarif_name") or ""
+    # Tarif-Kurzform wie in den Lückentexten ("Telekom X M: ...").
+    kurz = tarif.replace("MagentaMobil ", "").strip()
+    for text in luecken:
+        t = str(text)
+        if geraet not in t:
+            continue
+        if tarif in t or (kurz and f" {kurz}:" in t) \
+                or "nicht vorrätig" in t or "Ratenstufe" in t \
+                or "Young" in t and (zeile.get("kundengruppe") or "").lower() == "young":
+            return t
+    return None
+
+
+def _vodafone_tarifnamen(http_cfg: dict, quellen: dict, live: dict,
+                         geraet: str) -> set[str] | None:
+    """Tarifnamen, die die Vodafone-Tarifantwort für ein Gerät heute
+    nennt (None = nicht lesbar)."""
+    soll_ids = (live.get("vodafone") or {}).get("soll_ids") or {}
+    vid = soll_ids.get(norm(geraet))
+    if not vid:
+        # Irgendein Gerät der Liste: die Tarifliste ist geräteübergreifend.
+        vid = next(iter(soll_ids.values()), None)
+    if not vid:
+        return None
+    hole_vf = loch(http_cfg, quellen, "Vodafone", timeout=90)
+    kopfzeilen = dict((quellen.get("Vodafone") or {}).get("kopfzeilen") or {})
+    status, text = hole_vf(
+        "https://api.vodafone.de/glados/v2/hardware/v2/virtualItem/"
+        f"{vid}?businessTransaction=newContract"
+        "&salesChannel=Online.Consumer", kopfzeilen=kopfzeilen)
+    if not 200 <= status < 300:
+        return None
+    knoten = (json.loads(text).get("data") or {})
+    hw_ids = [str(a.get("hardwareId") or "") for a in knoten.get("atomics") or []]
+    hw_ids = [h for h in hw_ids if h]
+    if not hw_ids:
+        return None
+    status2, text2 = hole_vf(
+        "https://api.vodafone.de/glados/v2/tariff/v2/hardware"
+        f"?hardwareId={','.join(sorted(hw_ids))}&"
+        "businessTransaction=newContract&salesChannel=Online.Consumer",
+        kopfzeilen=kopfzeilen)
+    if not 200 <= status2 < 300:
+        return None
+    angebote = vodafone._buendel_aus_tarifantwort(text2)
+    namen = set()
+    for paare in angebote.values():
+        for name, _komposition in paare:
+            namen.add(name)
+    return namen
+
+
+def _vodafone_varianten(http_cfg: dict, quellen: dict, live: dict,
+                        geraet: str) -> set[tuple[str, str]] | None:
+    """(Speicher, Farbe normalisiert) je Variante, die die
+    Vodafone-Detailantwort heute nennt (None = nicht lesbar)."""
+    soll_ids = (live.get("vodafone") or {}).get("soll_ids") or {}
+    vid = soll_ids.get(norm(geraet))
+    if not vid:
+        return None
+    hole_vf = loch(http_cfg, quellen, "Vodafone", timeout=90)
+    kopfzeilen = dict((quellen.get("Vodafone") or {}).get("kopfzeilen") or {})
+    status, text = hole_vf(
+        "https://api.vodafone.de/glados/v2/hardware/v2/virtualItem/"
+        f"{vid}?businessTransaction=newContract"
+        "&salesChannel=Online.Consumer", kopfzeilen=kopfzeilen)
+    if not 200 <= status < 300:
+        return None
+    knoten = (json.loads(text).get("data") or {})
+    varianten = set()
+    for atom in knoten.get("atomics") or []:
+        if not isinstance(atom, dict):
+            continue
+        kapazitaet = str(((atom.get("capacity") or {})
+                          .get("displayLabel")) or "")
+        treffer = re.search(r"(\d+)", kapazitaet)
+        speicher = treffer.group(1) if treffer else ""
+        if "TB" in kapazitaet.upper() and speicher:
+            speicher = str(int(speicher) * 1024)
+        farbe = str(((atom.get("color") or {}).get("displayLabel")) or "")
+        varianten.add((speicher, normalisiere(farbe)))
+    return varianten or None
+
+
+def _sprung_bestaetigt(zeile: dict, feld: str, daten: dict,
+                       http_cfg: dict, quellen: dict, live: dict,
+                       cache: dict) -> tuple[bool, str]:
+    """Neuen Wert einer Sprung-Zeile im Neuabruf bestätigen.
+    Gibt (bestätigt, Belegtext) zurück."""
+    schluessel = anbieter_schluessel(zeile.get("anbieter") or "")
+    neu = zahl(zeile.get(feld))
+    url = zeile.get("quelle_url") or ""
+    try:
+        if schluessel == "telekom":
+            # Rohabruf der Produktseite (totalPrices). Antwortet der
+            # Shop mit der Prüfseite (202, wie aus GitHub), zählt für
+            # Raten-Zeilen die Summen-Probe des Leser-Laufs: Jede
+            # Raten-Zeile mit Summe hat sie gegen die Shop-Summen
+            # bestanden (Regel 3 zählt das nach).
+            if url not in cache:
+                hole_tk = loch(http_cfg, quellen, "Telekom")
+                cache[url] = hole_tk(url)
+            status, text = cache[url]
+            if 200 <= status < 300 and "__INITIAL_STATE__" in (text or ""):
+                import telekom_lauf as _tkl
+                lauf = _tkl.Lauf("tor-sprung")
+                buendel = _tkl._telekom_seite(
+                    text, url, zeile.get("tarif_id") or "",
+                    (zeile.get("tarif_name") or "").replace(
+                        "MagentaMobil ", ""),
+                    lauf, zeile.get("geraet") or "", zeile.get("sku_id") or "")
+                for b in buendel:
+                    if (b.laufzeit_monate or None) != (
+                            int(zahl(zeile.get("laufzeit_monate")))
+                            if zahl(zeile.get("laufzeit_monate")) else None):
+                        continue
+                    wert = getattr(b, feld, None)
+                    if wert is not None and nah(float(wert), neu):
+                        return True, (f"Produktseite nennt heute {wert} € "
+                                      f"({url}, {HEUTE})")
+                return False, f"Produktseite nennt den neuen Wert nicht ({url})"
+            zahlweise = zeile.get("zahlweise") or ""
+            if zahlweise.startswith(("Raten", "Einmalzahlung")):
+                einmal = zahlweise.startswith("Einmalzahlung")
+                probe = (daten["teile_json"].get("telekom") or {}).get(
+                    "summen_probe_einmal_zeilen" if einmal
+                    else "summen_probe_zeilen")
+                zeilen_mit_summe = sum(
+                    1 for z in daten["teile_csv"]["telekom"]
+                    if (z.get("gesamtkosten_eur") or "").strip()
+                    and (z.get("zahlweise") or "").startswith(
+                        "Einmalzahlung" if einmal else "Raten"))
+                if isinstance(probe, int) and probe == zeilen_mit_summe \
+                        and probe > 0:
+                    return True, ("Summen-Probe des Leser-Laufs gegen "
+                                  "die Shop-Summen (totalPrices) für alle "
+                                  f"{probe} "
+                                  f"{'Einmalzahlungs' if einmal else 'Raten'}"
+                                  "-Zeilen bestanden; Rohabruf antwortet "
+                                  "mit Prüfseite")
+            return False, (f"Produktseite roh nicht lesbar "
+                           f"(HTTP {status}) und keine Summen-Probe "
+                           "für diese Zeile")
+        if schluessel == "o2":
+            mess_url = url
+            if (zeile.get("kundengruppe") or "").strip().lower() == "young" \
+                    and "tarif=" not in mess_url.split("?", 1)[-1].replace(
+                        "ohne-tarif=", ""):
+                mess_url = mess_url.replace(
+                    "zielgruppe=privatkunden", "zielgruppe=studenten")
+                mess_url += f"&tarif={zeile.get('tarif_id') or ''}"
+            if mess_url not in cache:
+                hole_o2 = loch(http_cfg, quellen, "o2")
+                cache[mess_url] = hole_o2(mess_url)
+            status, text = cache[mess_url]
+            if not 200 <= status < 300:
+                return False, f"Geräteseite HTTP {status} ({mess_url})"
+            gemessen = o2._gemessen(o2.lies_konfiguration(text))
+            if not gemessen:
+                return False, f"Seite nennt kein gemessenes Angebot ({mess_url})"
+            feld_map = {"anschlusspreis": "anschluss",
+                        "tarif_monatlich": "tarif_rate",
+                        "geraet_monatsrate": "rate",
+                        "geraet_zuzahlung": "anzahlung"}
+            wert = gemessen.get(feld_map.get(feld, ""))
+            if wert is not None and nah(float(wert), neu):
+                return True, (f"Geräteseite berechnet heute {wert} € "
+                              f"({mess_url}, {HEUTE})")
+            return False, (f"Geräteseite berechnet {wert} € statt "
+                           f"{neu} € ({mess_url})")
+        if schluessel == "congstar":
+            if url not in cache:
+                hole_cg = loch(http_cfg, quellen, "congstar")
+                cache[url] = hole_cg(url)
+            status, text = cache[url]
+            if not 200 <= status < 300:
+                return False, f"Geräteseite HTTP {status} ({url})"
+            saetze = congstar.lies_buendel(text, url)
+            for satz in saetze:
+                if not _satz_passt(zeile, satz):
+                    continue
+                if (zeile.get("zahlweise") or "").startswith("Einmalzahlung"):
+                    wert = satz.get("einmalzahlung_mit_tarif") \
+                        if feld == "geraet_zuzahlung" else satz.get(feld)
+                else:
+                    wert = satz.get(feld)
+                if wert is not None and nah(float(wert), neu):
+                    return True, (f"Geräteseite nennt heute {wert} € "
+                                  f"({url}, {HEUTE})")
+            return False, f"Geräteseite nennt den neuen Wert nicht ({url})"
+        if schluessel == "vodafone":
+            namen = _vodafone_tarifnamen(http_cfg, quellen, live,
+                                         zeile.get("geraet") or "")
+            if namen is None:
+                return False, "Tarifantwort nicht lesbar"
+            # Der Tarif steht noch im Shop; der Preis selbst steht in
+            # der heutigen Tabelle aus demselben Sammelabruf, dessen
+            # Monats-Probe Regel 3 an Stichproben prüft. Für den
+            # Sprung reicht das nicht als Einzelbeleg - ehrlich ROT,
+            # bis ein Satz-Vergleich wie in Regel 3 hier läuft.
+            return False, ("Vodafone-Sprung ohne Satz-Einzelbeleg im "
+                           "Tor (Tarifantwort lesbar, Preisvergleich "
+                           "fehlt)")
+        return False, f"Keine Sprung-Bestätigung für {schluessel} im Tor"
+    except SchutzAntwort as exc:
+        return False, f"Abruf blockiert (Bot-Schutz): {exc}"
+    except Exception as exc:  # noqa: BLE001 - Abruffehler ist ein Befund
+        return False, f"Neuabruf gescheitert ({type(exc).__name__}: {exc})"
+
+
+def regel7_gestern(daten: dict, live: dict, http_cfg: dict,
+                   quellen: dict, ohne_abruf: bool) -> None:
+    """Vergleich mit der letzten veröffentlichten Tabelle.
+
+    Verschwundene Zeilen und Preissprünge über 25 % sind nur dann
+    benannte Lücken, wenn der Shop das heute im Neuabruf belegt
+    (Tarif/Variante weg, neuer Preis steht so im Shop) oder die
+    Zeile mit Grund in der Lückenliste des Lesers steht
+    (Umbenennung/Schlüsselkorrektur wird 1:1 gepaart). Alles andere
+    ist ROT. Leser-Lückentexte sind nie ein Sortiment-Beleg, und
+    „Modell noch im Soll" allein ist kein Fehler mehr (ein Tarif
+    kann weg sein, während das Modell bleibt - FamilyCard)."""
     gestern = _tabelle_gestern()
     if gestern is None:
-        rot(7, "alle", "Keine Tabelle von gestern lesbar (git HEAD~1) - "
-            "Vergleich nicht möglich.")
+        rot(7, "alle", "Keine Tabelle von gestern lesbar (keine "
+            "eingecheckte tabelle-alle.csv, die sich von der "
+            "Arbeitskopie unterscheidet) - Vergleich nicht möglich.")
         return
     heute_zeilen = daten["tabelle"]
     heute = {zeilen_schluessel(z): z for z in heute_zeilen}
     alt = {zeilen_schluessel(z): z for z in gestern}
     verschwunden = [alt[k] for k in alt if k not in heute]
-    neu = [heute[k] for k in heute if k not in alt]
-    # Verschwundene Zeilen: noch im Soll = Fehler, sonst aus dem Sortiment.
-    # Ausnahme: Die Variante ist in der aktuellen Lückenliste als nicht
-    # vorrätig benannt (Telekom: Speicher/Farbe mit OUT_OF_STOCK) - dann
-    # ist das Verschwinden belegt, kein stiller Sprung.
-    def _variante_nicht_vorraetig(zeile: dict) -> str | None:
-        schluessel = anbieter_schluessel(zeile.get("anbieter") or "")
-        if schluessel != "telekom":
-            return None
-        luecken = (daten["teile_json"].get("telekom") or {}).get("luecken") or {}
-        geraet = zeile.get("geraet") or ""
-        texte = [str(t) for t in luecken
-                 if "nicht vorrätig" in str(t) and geraet in str(t)]
-        if not texte:
-            return None
-        gesamt = " | ".join(texte)
-        speicher = (zeile.get("speicher_gb") or "").strip()
-        farbe = (zeile.get("farbe") or "").strip().lower()
-        if speicher and f"{speicher} GB" not in gesamt:
-            return None
-        if farbe and farbe not in gesamt.lower():
-            return None
-        return gesamt
-
-    ohne_grund = []
-    aus_sortiment = []
-    nicht_vorraetig: list[str] = []
-    for zeile in verschwunden:
-        grund = _variante_nicht_vorraetig(zeile)
-        if grund:
-            nicht_vorraetig.append(
-                f"{zeile.get('anbieter')} {zeile.get('geraet')} "
-                f"{zeile.get('speicher_gb')} GB "
-                f"{zeile.get('farbe')} / {zeile.get('tarif_name')}")
-        elif _modell_noch_im_soll(zeile, live):
-            ohne_grund.append(
-                f"{zeile.get('anbieter')} {zeile.get('geraet')} / "
-                f"{zeile.get('tarif_name')} ({zeile.get('laufzeit_monate')} M)")
-        else:
-            aus_sortiment.append(
-                f"{zeile.get('anbieter')} {zeile.get('geraet')}")
-    if ohne_grund:
-        rot(7, "alle", f"{len(ohne_grund)} Zeilen verschwunden, obwohl "
-            f"das Modell noch im Soll steht - ohne Grund: "
-            f"{ohne_grund[:5]}")
-    if aus_sortiment:
-        luecke(7, "alle", f"{len(aus_sortiment)} Zeilen verschwunden, "
-               f"Modell aus dem Sortiment: {aus_sortiment[:5]}")
-    if nicht_vorraetig:
-        luecke(7, "alle", f"{len(nicht_vorraetig)} Zeilen verschwunden, "
-               "Variante vom Shop als nicht vorrätig benannt "
-               "(OUT_OF_STOCK, Lückenliste): "
-               f"{nicht_vorraetig[:3]}")
+    neu_zeilen = [heute[k] for k in heute if k not in alt]
+    # 1) Umbenennung/Schlüsselkorrektur paaren: gleiche Preise und
+    #    gleiche Kombination, nur Name/Speicher/Farbe/Tarif anders -
+    #    nur bei eindeutigem Gegenstück auf beiden Seiten.
+    def paar_schluessel(z: dict) -> tuple:
+        return (z.get("anbieter") or "", z.get("zahlweise") or "",
+                z.get("laufzeit_monate") or "",
+                (z.get("kundengruppe") or "").strip().lower(),
+                z.get("tarif_monatlich") or "",
+                z.get("geraet_zuzahlung") or "",
+                z.get("geraet_monatsrate") or "",
+                z.get("anschlusspreis") or "",
+                z.get("gesamtkosten_eur") or "")
+    from collections import Counter, defaultdict
+    neu_zaehler = Counter(paar_schluessel(z) for z in neu_zeilen)
+    weg_zaehler = Counter(paar_schluessel(z) for z in verschwunden)
+    neu_nach_schluessel: dict[tuple, dict] = {}
+    for z in neu_zeilen:
+        neu_nach_schluessel.setdefault(paar_schluessel(z), z)
+    gepaart_weg: list[dict] = []
+    gepaart_neu: set[int] = set()
+    for z in verschwunden:
+        schluessel = paar_schluessel(z)
+        if weg_zaehler[schluessel] == 1 and neu_zaehler[schluessel] == 1:
+            gegen = neu_nach_schluessel[schluessel]
+            if (gegen.get("geraet"), gegen.get("speicher_gb"),
+                    gegen.get("farbe"), gegen.get("tarif_name")) != (
+                    z.get("geraet"), z.get("speicher_gb"),
+                    z.get("farbe"), z.get("tarif_name")):
+                gepaart_weg.append(z)
+                gepaart_neu.add(id(gegen))
+    if gepaart_weg:
+        beispiele = [
+            f"{z.get('anbieter')} {z.get('geraet')} "
+            f"{z.get('speicher_gb')} GB {z.get('farbe')} / "
+            f"{z.get('tarif_name')}" for z in gepaart_weg[:3]]
+        luecke(7, "alle", f"{len(gepaart_weg)} Zeilen verschwunden und "
+               "mit gleichen Preisen neu benannt (Umbenennung/"
+               f"Schlüsselkorrektur, 1:1 gepaart): {beispiele}")
+    rest = [z for z in verschwunden if z not in gepaart_weg]
+    # 1b) Farbwechsel paaren: Der Leser liest je Tarifseite die
+    #     vorgewaehlte Farbe; wechselt der Shop die Vorgabe, steht
+    #     dieselbe Kombination in anderer Farbe neu da (Telekom
+    #     Galaxy A57, 09.12.2026: awesome-gray <-> awesome-navy).
+    #     Nur eindeutig und ohne Preissprung ueber 25 %.
+    def farb_schluessel(z: dict) -> tuple:
+        return (z.get("anbieter") or "", z.get("geraet") or "",
+                z.get("speicher_gb") or "", z.get("tarif_name") or "",
+                z.get("zahlweise") or "", z.get("laufzeit_monate") or "",
+                (z.get("kundengruppe") or "").strip().lower())
+    neu_rest = [z for z in neu_zeilen if id(z) not in gepaart_neu]
+    neu_farb_zaehler = Counter(farb_schluessel(z) for z in neu_rest)
+    weg_farb_zaehler = Counter(farb_schluessel(z) for z in rest)
+    neu_nach_farb: dict[tuple, dict] = {}
+    for z in neu_rest:
+        neu_nach_farb.setdefault(farb_schluessel(z), z)
+    farb_gepaart: list[dict] = []
+    for z in rest:
+        schluessel = farb_schluessel(z)
+        if weg_farb_zaehler[schluessel] != 1 \
+                or neu_farb_zaehler[schluessel] != 1:
+            continue
+        gegen = neu_nach_farb[schluessel]
+        if (gegen.get("farbe") or "") == (z.get("farbe") or ""):
+            continue
+        sprung = False
+        for feld in ("tarif_monatlich", "geraet_monatsrate",
+                     "geraet_zuzahlung", "anschlusspreis"):
+            alt_wert, neu_wert = zahl(z.get(feld)), zahl(gegen.get(feld))
+            if alt_wert and neu_wert is not None and \
+                    abs(neu_wert - alt_wert) / abs(alt_wert) > PREIS_SPRUNG:
+                sprung = True
+        if not sprung:
+            farb_gepaart.append(z)
+    if farb_gepaart:
+        beispiele = [
+            f"{z.get('anbieter')} {z.get('geraet')} {z.get('farbe')} / "
+            f"{z.get('tarif_name')}" for z in farb_gepaart[:3]]
+        luecke(7, "alle", f"{len(farb_gepaart)} Zeilen verschwunden, "
+               "dieselbe Kombination steht in anderer Farbe neu da "
+               f"(Farbwechsel der Shop-Vorgabe, 1:1 gepaart): {beispiele}")
+        rest = [z for z in rest if z not in farb_gepaart]
+    # 2) Rest gruppieren und je Gruppe einordnen.
+    heute_tarife: dict[tuple, int] = Counter(
+        (anbieter_schluessel(z.get("anbieter") or ""),
+         z.get("tarif_name") or "") for z in heute_zeilen)
+    gruppen: dict[tuple, list[dict]] = defaultdict(list)
+    for z in rest:
+        gruppen[(z.get("anbieter") or "", z.get("geraet") or "",
+                 z.get("tarif_name") or "")].append(z)
+    tarif_weg_geprueft: dict[tuple, bool | None] = {}
+    varianten_geprueft: dict[str, set | None] = {}
+    for (anbieter, geraet, tarif), zeilen in sorted(gruppen.items()):
+        schluessel = anbieter_schluessel(anbieter)
+        anzahl = len(zeilen)
+        # a) Modell nicht mehr im Soll: aus dem Sortiment.
+        if not _modell_noch_im_soll(zeilen[0], live):
+            luecke(7, "alle", f"{anzahl} Zeilen verschwunden, Modell "
+                   f"aus dem Sortiment: {anbieter} {geraet} / {tarif} "
+                   "(steht nicht mehr in der Shop-Liste).")
+            continue
+        # b) Tarif komplett weg (0 Zeilen heute): Live-Beleg nötig.
+        if heute_tarife.get((schluessel, tarif), 0) == 0:
+            paar = (schluessel, tarif)
+            if paar not in tarif_weg_geprueft:
+                if schluessel == "vodafone" and not ohne_abruf:
+                    try:
+                        namen = _vodafone_tarifnamen(
+                            http_cfg, quellen, live, geraet)
+                    except Exception:  # noqa: BLE001
+                        namen = None
+                    tarif_weg_geprueft[paar] = (
+                        None if namen is None else tarif not in namen)
+                else:
+                    tarif_weg_geprueft[paar] = None
+            belegt = tarif_weg_geprueft[paar]
+            if belegt:
+                luecke(7, "alle", f"{anzahl} Zeilen verschwunden: "
+                       f"{anbieter} {geraet} / {tarif} - Tarif mit "
+                       "Gerät wird nicht mehr angeboten, im Neuabruf "
+                       f"bestätigt (Tarifantwort nennt den Tarif "
+                       f"nicht mehr, {HEUTE}).")
+                continue
+            if belegt is False:
+                rot(7, "alle", f"{anzahl} Zeilen verschwunden, aber "
+                    f"der Tarif steht noch im Shop: {anbieter} "
+                    f"{geraet} / {tarif} - ohne Grund.")
+                continue
+            # Kein Live-Beleg möglich: Lückenliste prüfen, sonst ROT.
+        # c) Mit Grund in der Lückenliste des Lesers benannt.
+        gruende = {_in_lueckenliste(z, daten) for z in zeilen}
+        gruende.discard(None)
+        if gruende and all(_in_lueckenliste(z, daten) for z in zeilen):
+            luecke(7, "alle", f"{anzahl} Zeilen verschwunden, in der "
+                   f"Lückenliste benannt: {anbieter} {geraet} / "
+                   f"{tarif} ({sorted(gruende)[0]}).")
+            continue
+        # c2) Vodafone: Variante (Speicher/Farbe) heute nicht mehr
+        #     in der Detailantwort - im Neuabruf belegt.
+        if schluessel == "vodafone" and not ohne_abruf:
+            if geraet not in varianten_geprueft:
+                try:
+                    varianten_geprueft[geraet] = _vodafone_varianten(
+                        http_cfg, quellen, live, geraet)
+                except Exception:  # noqa: BLE001
+                    varianten_geprueft[geraet] = None
+            varianten = varianten_geprueft[geraet]
+            if varianten and all(
+                    ((z.get("speicher_gb") or ""),
+                     normalisiere(z.get("farbe") or ""))
+                    not in varianten for z in zeilen):
+                luecke(7, "alle", f"{anzahl} Zeilen verschwunden: "
+                       f"{anbieter} {geraet} / {tarif} - die Variante "
+                       f"({zeilen[0].get('speicher_gb')} GB, "
+                       f"{zeilen[0].get('farbe')}) steht nicht mehr in "
+                       f"der Detailantwort, im Neuabruf bestätigt "
+                       f"({HEUTE}).")
+                continue
+        # d) Sonst: ohne Grund verschwunden.
+        rot(7, "alle", f"{anzahl} Zeilen verschwunden, obwohl Modell "
+            f"und Tarif noch im Soll stehen - ohne Grund: {anbieter} "
+            f"{geraet} / {tarif}.")
     if not verschwunden:
         ok(7, "alle", f"Keine Zeile verschwunden (gestern {len(gestern)} "
            f"Zeilen, heute {len(heute_zeilen)}).")
-    # Preisänderungen über 25 % bei gleichen Zeilen.
-    spruenge = []
+    # 3) Preissprünge über 25 % (auch 0 -> über 0), je Gruppe ein
+    #    Vertreter im Neuabruf bestätigt.
+    sprung_gruppen: dict[tuple, list[dict]] = defaultdict(list)
     summe_bekommen = 0
     for schluessel in heute:
         if schluessel not in alt:
@@ -1852,26 +2634,47 @@ def regel7_gestern(daten: dict, live: dict) -> None:
             summe_bekommen += 1
         for feld in ("tarif_monatlich", "geraet_monatsrate",
                      "geraet_zuzahlung", "anschlusspreis"):
-            alt_wert, neu_wert = zahl(alt_zeile.get(feld)), zahl(neu_zeile.get(feld))
-            if alt_wert is None or neu_wert is None or alt_wert == 0:
+            alt_wert = zahl(alt_zeile.get(feld))
+            neu_wert = zahl(neu_zeile.get(feld))
+            if alt_wert is None or neu_wert is None:
                 continue
-            if abs(neu_wert - alt_wert) / abs(alt_wert) > PREIS_SPRUNG:
-                spruenge.append(
-                    f"{neu_zeile.get('anbieter')} {neu_zeile.get('geraet')} / "
-                    f"{neu_zeile.get('tarif_name')}: {feld} "
-                    f"{alt_wert} -> {neu_wert}")
-    if spruenge:
-        rot(7, "alle", f"{len(spruenge)} Preisänderungen über 25 % - "
-            f"im Neuabruf bestätigen: {spruenge[:5]}")
-    else:
+            sprung = (alt_wert == 0 and neu_wert > 0) or (
+                alt_wert != 0
+                and abs(neu_wert - alt_wert) / abs(alt_wert) > PREIS_SPRUNG)
+            if sprung:
+                sprung_gruppen[(
+                    neu_zeile.get("anbieter") or "",
+                    neu_zeile.get("geraet") or "", feld,
+                    alt_wert, neu_wert)].append(neu_zeile)
+    cache: dict = {}
+    for (anbieter, geraet, feld, alt_wert, neu_wert), zeilen in \
+            sorted(sprung_gruppen.items()):
+        if ohne_abruf:
+            rot(7, "alle", f"Preisänderung über 25 % ohne Neuabruf "
+                f"nicht prüfbar: {anbieter} {geraet} {feld} "
+                f"{alt_wert} -> {neu_wert} ({len(zeilen)} Zeilen).")
+            continue
+        bestaetigt, beleg = _sprung_bestaetigt(
+            zeilen[0], feld, daten, http_cfg, quellen, live, cache)
+        if bestaetigt:
+            luecke(7, "alle", f"Shop-Preisänderung über 25 %, im "
+                   f"Neuabruf bestätigt: {anbieter} {geraet} {feld} "
+                   f"{alt_wert} -> {neu_wert} ({len(zeilen)} Zeilen; "
+                   f"{beleg}).")
+        else:
+            rot(7, "alle", f"Preisänderung über 25 % nicht bestätigt: "
+                f"{anbieter} {geraet} {feld} {alt_wert} -> {neu_wert} "
+                f"({len(zeilen)} Zeilen; {beleg}).")
+    if not sprung_gruppen:
         ok(7, "alle", "Keine Preisänderung über 25 % bei gleichen Zeilen.")
     if summe_bekommen:
         befund(7, "alle", "OK", f"{summe_bekommen} Zeilen haben eine Summe "
-               "bekommen (Regeländerung flacher Tarifpreis, 08.12.2026) - "
-               "keine Preisänderung, nur die Rechnung.")
-    if neu:
-        befund(7, "alle", "OK", f"{len(neu)} neue Zeilen gegenüber gestern "
-               "(neue Modelle oder neu gelesene Kombinationen).")
+               "bekommen - keine Preisänderung, nur die Rechnung.")
+    neu_anzahl = len(neu_zeilen) - len(gepaart_neu)
+    if neu_anzahl > 0:
+        befund(7, "alle", "OK", f"{neu_anzahl} neue Zeilen gegenüber "
+               "gestern (neue Modelle oder neu gelesene Kombinationen, "
+               "Umbenennungen nicht mitgezählt).")
 
 
 # ----------------------------------------------------------------------
@@ -1957,7 +2760,7 @@ def main() -> int:
     live = regel1_soll(daten, http_cfg, quellen, args.ohne_abruf)
     regel2_zweite_liste(daten, http_cfg, quellen, live, args.ohne_abruf)
     regel3_stichproben(daten, http_cfg, quellen, live, args.ohne_abruf)
-    regel7_gestern(daten, live)
+    regel7_gestern(daten, live, http_cfg, quellen, args.ohne_abruf)
     rot_anzahl = sum(1 for b in BEFUNDE if b["art"] == "ROT")
     if args.ohne_abruf:
         urteil = "UNVOLLSTÄNDIG GEPRÜFT"

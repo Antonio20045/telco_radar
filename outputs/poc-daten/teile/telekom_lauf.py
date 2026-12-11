@@ -138,6 +138,10 @@ class Lauf:
         self.summen_probe_ok = 0
         """Zeilen, bei denen die Summen-Probe (Ratenprobe + recurringFee
         + einmalige Zahlung gegen die Shop-Summen) aufgegangen ist."""
+        self.summen_probe_einmal_ok = 0
+        """Einmalzahlungs-Zeilen, deren Preis gegen die einmalige
+        Shop-Summe (totalPrices, upfrontPrice-Eintrag) aufgegangen
+        ist: Basispreis + Anschlusspreis."""
 
     def luecke(self, grund: str) -> None:
         self.luecken[grund] = self.luecken.get(grund, 0) + 1
@@ -497,6 +501,33 @@ def _telekom_seite(
         gesamt_preis = _preis(str(eintrag.get("basePrice") or ""))
         if schluessel == "0":
             anzahlung, rate, laufzeit = gesamt_preis, None, None
+            # Summen-Probe auch für die Einmalzahlung: Die einmalige
+            # Shop-Summe (totalPrices, upfrontPrice-Eintrag mit
+            # -Price-Id) ist Basispreis + Anschlusspreis (gemessen
+            # 11.12.2026 an 5 Geräten). Geht sie nicht auf, ist die
+            # Zeile eine benannte Lücke, keine fertige Zeile.
+            upfront = [
+                p for p in pdd.get("totalPrices") or []
+                if isinstance(p, dict)
+                and p.get("priceType") == "upfrontPrice"
+                and str(p.get("id") or "").endswith("-Price")
+            ]
+            probe_ok = False
+            if gesamt_preis is not None and anschluss is not None:
+                for p in upfront:
+                    try:
+                        wert = float(p.get("actualValue"))
+                    except (TypeError, ValueError):
+                        continue
+                    if abs(wert - (gesamt_preis + float(anschluss))) <= 0.01:
+                        probe_ok = True
+            if not probe_ok:
+                lauf.luecke(
+                    f"Telekom {geraet} {kurz}: Summen-Probe "
+                    "Einmalzahlung geht nicht auf"
+                )
+                continue
+            lauf.summen_probe_einmal_ok += 1
         else:
             laufzeit = int(schluessel)
             if (
@@ -752,6 +783,7 @@ def main() -> int:
         "zeilen": len(zeilen),
         "zeilen_mit_gesamtkosten": mit_summe,
         "summen_probe_zeilen": lauf.summen_probe_ok,
+        "summen_probe_einmal_zeilen": lauf.summen_probe_einmal_ok,
         "luecken": lauf.luecken,
         "fehler": lauf.fehler,
     }

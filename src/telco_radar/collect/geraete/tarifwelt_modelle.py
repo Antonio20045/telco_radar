@@ -43,6 +43,14 @@ Handeintraege in `config/geraete_katalog.yaml`), `Redmi Note 14 Pro` (Seiten 4G
 und 5G getrennt), `Redmi 17` und `Redmi Note 17` (je eine Seite mit und ohne
 "5G"). Weiter ohne lieferbare Variante: Flip7, Flip7 FE, A17, A26, Magic V6,
 Pixel 10 Pro, Redmi Note 15, Redmi Note 15 Pro.
+
+Nachmessung 11.12.2026 (Sitemap gegen diese Liste, ein GET je Slug): 22
+Sitemap-Modelle standen nicht hier, 8 davon lieferbar (Galaxy A18, Xiaomi 18
+Pro/Max, Redmi 17 5G, Redmi Note 14 Pro/Pro 5G/Pro Plus, Redmi Note 17 5G).
+Sie stehen bewusst noch nicht hier, sondern auf der Ausschlussliste
+AUSGESCHLOSSEN am Dateiende (Entscheidung 11.12.2026); das Tor meldet sie
+taeglich als benannte Luecke statt ROT. Die uebrigen 14 sind belegt nicht
+lieferbar und bleiben draussen.
 """
 
 from __future__ import annotations
@@ -210,5 +218,71 @@ MODELL_SLUGS: dict[str, ModellEintrag] = {
         "motorola",
         "edge-70",
         "Edge 70",
+    ),
+}
+
+# Ausschlussliste (Entscheidung 11.12.2026): Nachmessung 11.12.2026
+# (Sitemap gegen MODELL_SLUGS, ein GET je Slug) fand 22 Sitemap-Modelle
+# ohne Listeneintrag; 14 davon sind belegt nicht lieferbar (jede Stufe
+# available:false) und stehen nirgends - das Tor (Regel 2) prueft sie
+# taeglich frisch und schlaegt ROT an, sobald eines lieferbar wird.
+# Diese 8 sind lieferbar, werden aber bewusst noch NICHT aufgenommen:
+# keine Zeilen, keine Katalog-Handeintraege. Das Tor meldet sie
+# taeglich als benannte Luecke (Anzahl, Namen, Grund) statt ROT und
+# prueft sie frisch: Wird eines nicht mehr lieferbar, ist seine
+# Uebersicht nicht lesbar oder verschwindet es aus der Sitemap, meldet
+# das Tor ROT, damit die Entscheidung geprueft wird. Ein neues
+# lieferbares Sitemap-Modell, das weder in MODELL_SLUGS noch hier
+# steht, bleibt ROT. Die 5G-Seiten sind eigene Geraete (anderer Name,
+# andere hardware.id, anderer Speicher als die Seite ohne Zusatz),
+# keine Dubletten. Aufnehmen heisst: Eintrag von hier nach
+# MODELL_SLUGS verschieben und Katalog-Handeintrag anlegen, wo er
+# fehlt (Speicher laut Messung 11.12.2026: Galaxy A18 128 GB, uebrige
+# 256 GB; Marktstart nicht belegt, darum leer).
+AUSSCHLUSS_GRUND = (
+    "lieferbar, bewusst noch nicht aufgenommen "
+    "(Entscheidung 11.12.2026)"
+)
+AUSGESCHLOSSEN: dict[str, ModellEintrag] = {
+    "samsung-galaxy-a18": (
+        "Samsung",
+        "Galaxy A18",
+        "samsung",
+        "galaxy-a18",
+        "Galaxy A18 LTE",
+    ),
+    "xiaomi-18-pro": ("Xiaomi", "Xiaomi 18 Pro", "xiaomi", "18-pro", "18 Pro"),
+    "xiaomi-18-pro-max": (
+        "Xiaomi",
+        "Xiaomi 18 Pro Max",
+        "xiaomi",
+        "18-pro-max",
+        "18 Pro Max",
+    ),
+    "xiaomi-redmi-17-5g": ("Xiaomi", "Redmi 17 5G", "xiaomi", "redmi-17-5g"),
+    "xiaomi-redmi-note-14-pro": (
+        "Xiaomi",
+        "Redmi Note 14 Pro",
+        "xiaomi",
+        "redmi-note-14-pro-4g",
+    ),
+    "xiaomi-redmi-note-14-pro-5g": (
+        "Xiaomi",
+        "Redmi Note 14 Pro 5G",
+        "xiaomi",
+        "redmi-note-14-pro-5g",
+    ),
+    "xiaomi-redmi-note-14-pro-plus": (
+        "Xiaomi",
+        "Redmi Note 14 Pro Plus",
+        "xiaomi",
+        "redmi-note-14-pro-plus-5g",
+        "Redmi Note 14 Pro+ 5G",
+    ),
+    "xiaomi-redmi-note-17-5g": (
+        "Xiaomi",
+        "Redmi Note 17 5G",
+        "xiaomi",
+        "redmi-note-17-5g",
     ),
 }

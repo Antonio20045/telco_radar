@@ -96,14 +96,19 @@ def test_ohne_angabe_in_der_antwort_ist_der_anschluss_eine_luecke(saetze):
     assert saetze["saetze"][_SPECIAL]["anschlusspreis"] is None
 
 
-def test_listenpreis_null_ist_der_berechnete_betrag(saetze):
-    """Eine Aktion kann den Anschlusspreis nur senken; 0 € in der Fußnote ist 0 €."""
-    assert saetze["saetze"][_L_PLUS]["anschlusspreis"] == 0.0
+def test_listenpreis_null_ist_kein_beleg_mehr(saetze):
+    """Gegenbefund 11.12.2026: Fußnote „Einmaliger Anschlusspreis 0 €“ bei
+    on Demand M, berechnet werden 39,99 € (Pixel 11 Pro XL, Xiaomi 17T Pro,
+    Seite mit anderem gewählten Tarif gelesen). Auch 0 € aus der Fußnote
+    ist damit kein Beleg - der Anschlusspreis kommt nur noch aus der
+    eigenen Messung (o2_nachmessen), sonst benannte Lücke."""
+    assert saetze["saetze"][_L_PLUS]["anschlusspreis"] is None
 
 
 def test_jede_luecke_ist_gezaehlt(saetze):
     offen = [s for s in saetze["saetze"].values() if s["anschlusspreis"] is None]
-    assert len(offen) == 3
+    # Alle abgeleiteten Tarife sind offen, nur der gewählte ist gemessen.
+    assert len(offen) == len(saetze["saetze"]) - 1
     assert saetze["zaehler"][o2_anschluss.ZAEHLER_ANSCHLUSS_OFFEN] == len(offen)
 
 

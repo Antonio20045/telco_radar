@@ -316,8 +316,12 @@ def test_rechnung_24_raten_young(saetze):
 
     kosten = kosten_ueber(b)
 
-    assert (kosten.monate, kosten.luecken) == (24, [])
-    assert kosten.gesamt == round(24 * 24.99 + 24 * 65.0 + 7.0 + 0.0, 2) == 2166.76
+    # Anschlusspreis: seit dem Gegenbefund 11.12.2026 (Fußnote „0 €“,
+    # berechnet 39,99 €) ist auch die 0 aus der Fußnote kein Beleg mehr.
+    # Ohne eigene Messung (o2_nachmessen im Lauf) bleibt die benannte
+    # Lücke statt einer Summe mit geratenem Anschlusspreis.
+    assert (kosten.monate, kosten.luecken) == (24, ["Anschlusspreis"])
+    assert kosten.gesamt is None
 
 
 def test_36_raten_young_zaehlt_den_flachen_preis(saetze):
