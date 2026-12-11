@@ -190,6 +190,22 @@ def lade_fortschritt(pfad: Path = FORTSCHRITT) -> dict:
     return out
 
 
+def summen_probe_alle(fortschritte, feld: str = "summen_probe") -> int:
+    """Summen-Probe-Abdeckung über beide Fortschritte (Standard und
+    Young): Zeilen, deren Summen gegen die Shop-Summen geprüft
+    wurden - Raten-Zeilen (`summen_probe`) und Einmalzahlungs-Zeilen
+    (`summen_probe_einmal`) getrennt, weil das Tor beide gegen ihre
+    Zeilenzahl zählt. Alte Fortschritt-Einträge ohne das Einmal-Feld
+    zählen 0: Ihre Zeilen sind dann ehrlich nicht als geprüft
+    gezählt, und der Tages-Lauf liest mit --erneut ohnehin jedes
+    Modell neu."""
+    return sum(
+        int(e.get(feld) or 0)
+        for d in fortschritte
+        for e in d.values()
+    )
+
+
 def lade_alte_zeilen() -> list[dict]:
     pfad = AUSGABE / "telekom.csv"
     if not pfad.exists():
@@ -268,7 +284,7 @@ def schreibe(
     zeilen: list[dict], lauf: Lauf, modelle_gelesen: int,
     alte_luecken: dict | None = None, frische_luecken: dict | None = None,
     verarbeitete: set | None = None, young_modus: bool = False,
-    summen_probe_zeilen: int = 0,
+    summen_probe_zeilen: int = 0, summen_probe_einmal_zeilen: int = 0,
 ) -> None:
     """telekom.csv und telekom.json neu schreiben. Alle Zahlen werden aus
     der Tabelle selbst neu gezählt; das Soll kommt aus dem Listen-Abruf
@@ -288,6 +304,13 @@ def schreibe(
         "young_zeilen": len(young_zeilen),
         "modelle_mit_young": len({z.get("geraet") or "" for z in young_zeilen}),
         "summen_probe_zeilen": summen_probe_zeilen,
+        # Immer schreiben, auch als 0: Das Tor (Regel 3) vergleicht den
+        # Zaehler mit den Einmalzahlungs-Zeilen mit Summe. Fehlt das
+        # Feld, ist die Probe nicht zaehlbar und der Lauf ROT - genau
+        # das war Befund 1 des Beweis-Laufs vom 11.12.2026: Der
+        # Browser-Leser schrieb den Zaehler nie, nur telekom_lauf.py
+        # tat es, und der laeuft im Tages-Lauf nicht.
+        "summen_probe_einmal_zeilen": summen_probe_einmal_zeilen,
         "luecken": luecken_zusammenfuehren(
             alte_luecken or {}, frische_luecken or {},
             verarbeitete or set(), young_modus, zeilen,
@@ -544,15 +567,6 @@ def main() -> int:
     verarbeitete: set = set()
     frische_modell_luecken: dict = {}
 
-    def summen_probe_alle() -> int:
-        """Summen-Probe-Abdeckung über beide Fortschritte: Zeilen, deren
-        Raten- und Bündelsummen gegen die Shop-Summen geprüft wurden."""
-        return sum(
-            int(e.get("summen_probe") or 0)
-            for d in (fortschritt, fortschritt_young)
-            for e in d.values()
-        )
-
     print(
         f"Telekom-Browser{' Young' if args.young else ''}: "
         f"{len(fortschritt_aktiv)} Modelle schon im Fortschritt, "
@@ -664,6 +678,7 @@ def main() -> int:
                         continue
                     luecken_vor = set(lauf.luecken)
                     probe_vor = lauf.summen_probe_ok
+                    probe_einmal_vor = lauf.summen_probe_einmal_ok
                     marke = str(eintrag.get("brandSlug") or "").strip()
                     geraet_id = device_id(marke, name)
                     basis = _basis_url(str(eintrag.get("url") or ""))
@@ -765,6 +780,8 @@ def main() -> int:
                         "status": "gelesen",
                         "zeilen": zeilen,
                         "summen_probe": lauf.summen_probe_ok - probe_vor,
+                        "summen_probe_einmal": (
+                            lauf.summen_probe_einmal_ok - probe_einmal_vor),
                     }
                     fortschritt_aktiv[name] = eintrag_neu
                     protokoll.write(
@@ -782,7 +799,11 @@ def main() -> int:
                         len([m for m in zeilen_pro_modell if zeilen_pro_modell[m]]),
                         alte_luecken, frische_modell_luecken, verarbeitete,
                         young_modus=args.young,
-                        summen_probe_zeilen=summen_probe_alle(),
+                        summen_probe_zeilen=summen_probe_alle(
+                            (fortschritt, fortschritt_young)),
+                        summen_probe_einmal_zeilen=summen_probe_alle(
+                            (fortschritt, fortschritt_young),
+                            "summen_probe_einmal"),
                     )
                     print(
                         f"Telekom-Browser{' Young' if args.young else ''}: "
@@ -797,7 +818,11 @@ def main() -> int:
     schreibe(
         alle, lauf, modelle_gelesen,
         alte_luecken, frische_modell_luecken, verarbeitete,
-        young_modus=args.young, summen_probe_zeilen=summen_probe_alle(),
+        young_modus=args.young,
+        summen_probe_zeilen=summen_probe_alle(
+            (fortschritt, fortschritt_young)),
+        summen_probe_einmal_zeilen=summen_probe_alle(
+            (fortschritt, fortschritt_young), "summen_probe_einmal"),
     )
     mit_summe = sum(1 for z in alle if str(z.get("gesamtkosten_eur") or "").strip())
     soll = lauf.soll if isinstance(lauf.soll, int) else MODELLE_SOLL
