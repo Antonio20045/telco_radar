@@ -96,7 +96,9 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(TEILE))
 
 import yaml  # noqa: E402
-from telco_radar.collect.geraete import congstar, o2, telekom, vodafone  # noqa: E402
+from telco_radar.collect.geraete import (  # noqa: E402
+    congstar, o2, tarifwelt, telekom, vodafone,
+)
 from telco_radar.collect.geraete.basis import GeraeteAbrufFehler  # noqa: E402
 from telco_radar.collect.http import SchutzAntwort  # noqa: E402
 from telco_radar.collect.geraete.o2_referenz import modellname  # noqa: E402
@@ -233,6 +235,29 @@ def loch(http_cfg: dict, quellen: dict, name: str, timeout: int | None = None):
         rate_limit_sekunden=float(eintrag.get("rate_limit_sekunden") or 0.0),
     )
     return hole_fuer_anbieter(roh, anbieter, uhr)
+
+
+def _tarifwelt_detail_url(zeile: dict) -> str:
+    """Detail-Adresse der Tarifwelt-Schnittstelle zu einer Tabellen-
+    Zeile: Modell-Slug aus der Beleg-Adresse, Speicher und die IDs
+    (ogi/ofi/tfi/hwi) aus ihren Fragen - dieselbe Adresse, die der
+    Leser abgerufen hat. Regel 3 (Stichprobe) und Regel 7 (Sprung-
+    Bestätigung) rufen sie erneut ab."""
+    url = zeile.get("quelle_url") or ""
+    teile = urlparse(url)
+    slug = teile.path.rstrip("/").rsplit("/", 1)[-1]
+    fragen = parse_qs(teile.query)
+
+    def _eins(name: str) -> str:
+        werte = fragen.get(name) or []
+        return werte[0] if werte else ""
+
+    speicher = _eins("speicher") or str(
+        int(zahl(zeile.get("speicher_gb")) or 0))
+    return (DETAIL_TARIFWELT.format(slug=slug)
+            + f"?storage={speicher}"
+            + f"&ogi={_eins('ogi')}&ofi={_eins('ofi')}"
+            + f"&tfi={_eins('tfi')}&hwi={_eins('hwi')}")
 
 
 def zeilen_schluessel(zeile: dict) -> tuple:
@@ -1982,18 +2007,7 @@ def regel3_stichproben(daten: dict, http_cfg: dict, quellen: dict,
         for zeile in stichprobe(teile_csv["tarifwelt"]):
             kontext = (f"Tarifwelt {zeile.get('geraet')} / "
                        f"{zeile.get('tarif_name')}")
-            url = zeile.get("quelle_url") or ""
-            teile = urlparse(url)
-            slug = teile.path.rstrip("/").rsplit("/", 1)[-1]
-            fragen = parse_qs(teile.query)
-            def _eins(name: str) -> str:
-                werte = fragen.get(name) or []
-                return werte[0] if werte else ""
-            speicher = _eins("speicher") or str(int(zahl(zeile.get("speicher_gb")) or 0))
-            api_url = (DETAIL_TARIFWELT.format(slug=slug)
-                       + f"?storage={speicher}"
-                       + f"&ogi={_eins('ogi')}&ofi={_eins('ofi')}"
-                       + f"&tfi={_eins('tfi')}&hwi={_eins('hwi')}")
+            api_url = _tarifwelt_detail_url(zeile)
             try:
                 status, text = hole_mm(api_url, user_agent=KENNUNG_TARIFWELT,
                                        einmalig=True)
@@ -2414,6 +2428,52 @@ def _sprung_bestaetigt(zeile: dict, feld: str, daten: dict,
                     return True, (f"Geräteseite nennt heute {wert} € "
                                   f"({url}, {HEUTE})")
             return False, f"Geräteseite nennt den neuen Wert nicht ({url})"
+        if schluessel == "tarifwelt":
+            # Neuabruf derselben Konfiguration über die Tarifwelt-
+            # Schnittstelle (Modell-Slug, Speicher, ogi/ofi/tfi/hwi
+            # aus der Beleg-Adresse der Zeile) und Auswertung mit
+            # demselben Leser wie im Lauf - eine echte Anzahlungs-
+            # Änderung (Pixel 11 Pro XL 199 -> 99 €, Beweis-Lauf
+            # 11.12.2026) wird so bestätigt statt blockiert.
+            api_url = _tarifwelt_detail_url(zeile)
+            if api_url not in cache:
+                hole_mm = loch(http_cfg, quellen, "MediaMarkt")
+                cache[api_url] = hole_mm(
+                    api_url, user_agent=KENNUNG_TARIFWELT, einmalig=True)
+            status, text = cache[api_url]
+            if status in (403, 406, 429):
+                return False, (f"Detailabruf blockiert (HTTP {status}) - "
+                               "harter Abbruch, kein Umgehen")
+            if not 200 <= status < 300:
+                return False, f"Detailabruf HTTP {status} ({api_url})"
+            satz = tarifwelt.lies_produktdetail(text, api_url)
+            if not satz:
+                return False, (f"Detailantwort nennt kein lesbares "
+                               f"Produktdetail ({api_url})")
+            # Dieselbe Konfiguration? Tarif-ID aus der Beleg-Adresse
+            # und Speicher der gelieferten Variante müssen zur Zeile
+            # passen, sonst bestätigt die Antwort eine andere Zeile.
+            tfi = (parse_qs(urlparse(url).query).get("tfi") or [""])[0]
+            if tfi and satz.get("tarif_id") != tfi:
+                return False, (f"Detailantwort nennt einen anderen Tarif "
+                               f"({satz.get('tarif_id')} statt {tfi})")
+            variante_speicher = satz.get("variante_speicher")
+            zeilen_speicher = zahl(zeile.get("speicher_gb"))
+            if variante_speicher is not None \
+                    and zeilen_speicher is not None \
+                    and int(variante_speicher) != int(zeilen_speicher):
+                return False, (f"Detailantwort nennt {variante_speicher} "
+                               f"GB statt {int(zeilen_speicher)} GB")
+            feld_map = {"tarif_monatlich": "grundgebuehr",
+                        "geraet_zuzahlung": "geraet_zuzahlung",
+                        "geraet_monatsrate": "geraet_monatsrate",
+                        "anschlusspreis": "anschlusspreis"}
+            wert = satz.get(feld_map.get(feld, ""))
+            if wert is not None and nah(float(wert), neu):
+                return True, (f"Tarifwelt-Detail nennt heute {wert} € "
+                              f"({api_url}, {HEUTE})")
+            return False, (f"Tarifwelt-Detail nennt {wert} € statt "
+                           f"{neu} € ({api_url})")
         if schluessel == "vodafone":
             namen = _vodafone_tarifnamen(http_cfg, quellen, live,
                                          zeile.get("geraet") or "")
@@ -2538,6 +2598,76 @@ def regel7_gestern(daten: dict, live: dict, http_cfg: dict,
                "dieselbe Kombination steht in anderer Farbe neu da "
                f"(Farbwechsel der Shop-Vorgabe, 1:1 gepaart): {beispiele}")
         rest = [z for z in rest if z not in farb_gepaart]
+    # 1c) Varianten-Identität paaren: Gestern stand die Zeile ohne
+    #     Speicher/Farbe in der Tabelle (Leser konnte die Variante
+    #     aus dem Angebotsnamen nicht lesen), heute steht dieselbe
+    #     Kombination mit Speicher und Farbe da - gleiche Preise,
+    #     gleicher Tarif, gleiche Laufzeit. Das ist eine Korrektur
+    #     der Zeilen-Identität, kein verschwundenes Angebot
+    #     (o2 Galaxy S25 (gebraucht), Beweis-Lauf 11.12.2026: 18
+    #     Zeilen ohne Variante, heute 128 GB grau-erneuert; die
+    #     Preis-Paarung 1) scheiterte an Tarifen mit gleichen
+    #     Preisen, die Farb-Paarung 1b) am fehlenden Speicher).
+    #     Nur eindeutig: genau eine leere Zeile je Kombination und
+    #     genau ein gefülltes Gegenstück mit gleichen Preisen.
+    #     Stand gestern zusätzlich schon die gefüllte Zeile da
+    #     (Doppelzeile), ist das Verschwinden der leeren Zeile
+    #     dieselbe Korrektur.
+    def _variante_leer(z: dict) -> bool:
+        return not (z.get("speicher_gb") or "").strip() \
+            or not (z.get("farbe") or "").strip()
+
+    def _kombi_schluessel(z: dict) -> tuple:
+        return (z.get("anbieter") or "", z.get("geraet") or "",
+                z.get("tarif_name") or "", z.get("zahlweise") or "",
+                z.get("laufzeit_monate") or "",
+                (z.get("kundengruppe") or "").strip().lower())
+
+    def _preise_exakt_gleich(a: dict, b: dict) -> bool:
+        for feld in ("tarif_monatlich", "geraet_zuzahlung",
+                     "geraet_monatsrate", "anschlusspreis",
+                     "gesamtkosten_eur"):
+            wert_a, wert_b = zahl(a.get(feld)), zahl(b.get(feld))
+            if wert_a is None or wert_b is None:
+                if wert_a is not wert_b:
+                    return False
+                continue
+            if not nah(wert_a, wert_b):
+                return False
+        return zahl(a.get("tarif_monatlich")) is not None \
+            and zahl(a.get("geraet_zuzahlung")) is not None
+
+    heute_gefuellt: dict[tuple, list[dict]] = defaultdict(list)
+    for z in heute_zeilen:
+        if not _variante_leer(z):
+            heute_gefuellt[_kombi_schluessel(z)].append(z)
+    leer_zaehler = Counter(
+        _kombi_schluessel(z) for z in rest if _variante_leer(z))
+    identitaet_gepaart: list[tuple[dict, dict]] = []
+    for z in rest:
+        if not _variante_leer(z):
+            continue
+        schluessel = _kombi_schluessel(z)
+        if leer_zaehler[schluessel] != 1:
+            continue
+        kandidaten = [g for g in heute_gefuellt.get(schluessel) or []
+                      if _preise_exakt_gleich(z, g)]
+        if len(kandidaten) == 1:
+            identitaet_gepaart.append((z, kandidaten[0]))
+    if identitaet_gepaart:
+        beispiele = [
+            f"{z.get('anbieter')} {z.get('geraet')} / "
+            f"{z.get('tarif_name')} ({z.get('laufzeit_monate')} Mon.) "
+            f"heute {g.get('speicher_gb')} GB {g.get('farbe')}"
+            for z, g in identitaet_gepaart[:3]]
+        luecke(7, "alle", f"{len(identitaet_gepaart)} Zeilen "
+               "verschwunden, dieselbe Kombination steht heute mit "
+               "Speicher und Farbe da, gleiche Preise "
+               f"(Varianten-Identität korrigiert, 1:1 gepaart): "
+               f"{beispiele}")
+        gepaart_ids = {id(z) for z, _ in identitaet_gepaart}
+        gepaart_neu.update(id(g) for _, g in identitaet_gepaart)
+        rest = [z for z in rest if id(z) not in gepaart_ids]
     # 2) Rest gruppieren und je Gruppe einordnen.
     heute_tarife: dict[tuple, int] = Counter(
         (anbieter_schluessel(z.get("anbieter") or ""),
