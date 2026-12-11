@@ -1,13 +1,14 @@
 """Preisphase über die ganze Ratenlaufzeit, nur wo der Anbieter sie fürs Bündel nennt.
 
-Datenkonzept Geräte 5.3, Regel 8. Ein gemessener Tarifpreis ohne Phase ist nur für die
-Bindung belegt. Die Summe über 36 Monate zählt den Tarif in allen 36 Monaten
-(Antonio, 22.11.2026), also nur mit einer belegten Phase, die Monat 36 nennt; ohne sie
-ist die Zahl die Lücke „Tarifgrundpreis Monat 25–36“. o2 nennt im
-Ratenplan-Hinweis den Tarifrabatt „über die
-gesamte Laufzeit deines Geräte-Ratenplans“, und der Tarif der Konfiguration trägt die
-Ratenzahl („…-hwv-36m-05-00“); congstar führt den Tarifpreis ohne Rabattphase. Dann
-trägt das Bündel eine Phase von Monat 1 bis N mit Beleg, nie darüber hinaus.
+Datenkonzept Geräte 5.3, Regel 8. Die Summe über 36 Monate zählt den Tarif in allen
+36 Monaten (Antonio, 22.11.2026). Ein flacher Tarifpreis ohne Ende gilt bis zur
+letzten Rate (Antonio, 08.12.2026: der Vertrag läuft nach der Bindung zum selben Preis
+weiter, solange die Finanzierung läuft); nur ein Preis mit einem Ende ist danach die
+Lücke „Tarifgrundpreis Monat 25–36“. o2 nennt im Ratenplan-Hinweis den Tarifrabatt
+„über die gesamte Laufzeit deines Geräte-Ratenplans“, und der Tarif der Konfiguration
+trägt die Ratenzahl („…-hwv-36m-05-00“); congstar führt den Tarifpreis ohne
+Rabattphase. Dann trägt das Bündel eine Phase von Monat 1 bis N mit Beleg, nie
+darüber hinaus.
 
 Fixtures: `o2_ratenplan_galaxy_s26_20261007.json.gz` (Auszug aus der Klick-Erkundung vom
 07.10.2026, zwei Konfigurationsantworten mit dem Hinweis), `o2_vertiefung_iphone17pro.
@@ -212,13 +213,14 @@ def _ueber_36(b: Buendel) -> tuple:
     )
 
 
-def test_mit_beleg_traegt_die_phase_monat_36_die_summe_zaehlt_36_tarifmonate():
+def test_der_flache_preis_traegt_die_summe_ueber_36_monate():
     """Allnet Flat XS zu 15,00 € mit 36 Raten: das Tarifblatt nennt nur den Grundpreis
     (eine Phase ohne Ende), die Messung die Phase 1 bis 36 - sie bleibt stehen und
     trägt die Summe über 36 Monate: 19 + 36 × 15,00 + 36 × 28,50 = 19 + 540 + 1.026 =
-    1.585,00 €. Ohne den Beleg (Allnet Flat M ohne Phase, XS mit geleerten Phasen) ist
-    die Zahl die Lücke „Tarifgrundpreis Monat 25–36“, nie die alte Zahl mit 24
-    Tarifmonaten (1.405,00 €)."""
+    1.585,00 €. Allnet Flat M ohne Phase trägt dieselbe Summe aus dem flachen Preis
+    (Antonio, 08.12.2026): 19 + 36 × 24,00 + 36 × 26,50 = 19 + 864 + 954 =
+    1.837,00 €. Auch XS mit geleerten Phasen rechnet so: der flache Preis gilt bis
+    zur letzten Rate."""
     bestand = _bestand()
     xs = _buendel(_congstar_roh("Allnet Flat XS", 36), bestand)
     assert _ueber_36(xs) == (1585.0, True)
@@ -226,13 +228,14 @@ def test_mit_beleg_traegt_die_phase_monat_36_die_summe_zaehlt_36_tarifmonate():
     assert [(p.von_monat, p.bis_monat) for p in xs.tarif_phasen] == [(1, 36)]
 
     m = _buendel(_congstar_roh("Allnet Flat M", 36), bestand)
-    assert _ueber_36(m) == (None, False)
-    assert kosten_ueber(m).luecken == ["Tarifgrundpreis Monat 25–36"]
+    assert _ueber_36(m) == (1837.0, True)
+    assert kosten_ueber(m).gesamt == 1837.0
+    assert m.tarif_phasen == [] and m.tarif_monatlich == 24.0
     xs_ohne = _buendel(
         {**_congstar_roh("Allnet Flat XS", 36), "tarif_phasen": []}, bestand
     )
-    assert _ueber_36(xs_ohne) == (None, False)
-    assert kosten_ueber(xs_ohne).luecken == ["Tarifgrundpreis Monat 25–36"]
+    assert _ueber_36(xs_ohne) == (1585.0, True)
+    assert kosten_ueber(xs_ohne).luecken == []
 
 
 def test_ein_24_raten_buendel_bekommt_keine_36er_phase():
@@ -256,16 +259,23 @@ def test_ein_24_raten_buendel_bekommt_keine_36er_phase():
         {"von_monat": 1, "bis_monat": 36, "betrag": None, "beleg": "x"},
     ],
 )
-def test_eine_phase_ohne_beleg_oder_monate_belegt_nichts(phase):
+def test_eine_phase_ohne_beleg_oder_monate_wird_uebergangen(phase):
+    """Eine Phase ohne Beleg, ohne Monate oder ohne Betrag wird übergangen: sie steht
+    nicht als belegte Phase [1, 36] im Bündel. Die Zahl über 36 Monate trägt trotzdem
+    der flache Preis (Antonio, 08.12.2026): 19 + 36 × 15,00 + 36 × 28,50 =
+    1.585,00 €."""
     roh = {**_congstar_roh("Allnet Flat XS", 36), "tarif_phasen": [phase]}
     b = _buendel(roh, _bestand())
-    assert _ueber_36(b) == (None, False)
-    assert kosten_ueber(b).luecken == ["Tarifgrundpreis Monat 25–36"]
+    assert [(p.von_monat, p.bis_monat) for p in b.tarif_phasen] == [(1, None)]
+    assert _ueber_36(b) == (1585.0, True)
+    assert kosten_ueber(b).luecken == []
 
 
 def test_die_phase_geht_durch_speicher_historie_und_ansicht(tmp_path):
     """Gespeichert wird die Phase mit Beleg; Karte, Prüfstelle und Zeitreihe lesen sie
-    zurück. Ein Lauf ohne Beleg löscht sie wieder (eine Messung, alle Felder)."""
+    zurück. Ein Lauf ohne Beleg löscht sie wieder aus dem Speicher (eine Messung, alle
+    Felder); die Zahl über 36 Monate trägt danach der flache Preis
+    (Antonio, 08.12.2026)."""
     bestand = _bestand()
     roh = _congstar_roh("Allnet Flat XS", 36)
     [b] = aus_rohsaetzen([roh], bestand, "2026-09-29").buendel
@@ -304,4 +314,4 @@ def test_die_phase_geht_durch_speicher_historie_und_ansicht(tmp_path):
         [satz], Buendel, geraete_tco_view._BUENDEL_FELDER
     )
     tarif_anreichern(karte, blatt)
-    assert _ueber_36(karte) == (None, False)
+    assert _ueber_36(karte) == (1585.0, True)

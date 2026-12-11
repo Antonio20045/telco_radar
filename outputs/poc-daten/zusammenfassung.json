@@ -1,0 +1,62 @@
+{
+  "geraet": "Apple iPhone 17",
+  "abgerufen_am": "2026-12-07",
+  "anbieter": {
+    "Vodafone": {
+      "status": "fehler",
+      "abrufe": 2,
+      "zeilen": 0,
+      "zeilen_mit_gesamtkosten": 0,
+      "zeilen_mit_luecke": 0,
+      "luecken": {},
+      "fehler": [
+        "Vodafone-Liste: HTTP 403"
+      ]
+    },
+    "o2": {
+      "status": "ok",
+      "abrufe": 12,
+      "zeilen": 18,
+      "zeilen_mit_gesamtkosten": 1,
+      "zeilen_mit_luecke": 17,
+      "luecken": {
+        "Tarifgrundpreis Monat 25–36": 1,
+        "Anschlusspreis": 11,
+        "Tarifgrundpreis Monat 25–36; Anschlusspreis": 5
+      },
+      "fehler": []
+    },
+    "congstar": {
+      "status": "ok",
+      "abrufe": 2,
+      "zeilen": 16,
+      "zeilen_mit_gesamtkosten": 16,
+      "zeilen_mit_luecke": 0,
+      "luecken": {},
+      "fehler": []
+    },
+    "MediaMarkt/Saturn Tarifwelt": {
+      "status": "ok",
+      "abrufe": 2,
+      "zeilen": 0,
+      "zeilen_mit_gesamtkosten": 0,
+      "zeilen_mit_luecke": 0,
+      "luecken": {
+        "apple-iphone-17 256 GB: nicht lieferbar": 1
+      },
+      "fehler": []
+    },
+    "Telekom": {
+      "status": "ok",
+      "abrufe": 6,
+      "zeilen": 20,
+      "zeilen_mit_gesamtkosten": 10,
+      "zeilen_mit_luecke": 10,
+      "luecken": {
+        "Zeitraum; Geräterate": 5,
+        "Tarifgrundpreis Monat 25–36": 5
+      },
+      "fehler": []
+    }
+  }
+}

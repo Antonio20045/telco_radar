@@ -122,16 +122,41 @@ def ausgeblendete_tarife(html: str, kanal: str = KANAL_DER_SEITE) -> frozenset |
 
 
 def _hole_seite(hole: Callable, url: str) -> str | None:
-    """Den Text der Seite oder None - bei jedem Scheitern MIT Protokoll."""
-    try:
-        status, text = hole(url, kopfzeilen={"Accept": "text/html"})
-    except (GeraeteAbrufFehler, OSError) as exc:
-        log.warning("Vodafone-Produktseite %s: Abruf gescheitert (%s)", url, exc)
-        return None
-    if not (200 <= int(status) < 300):
-        log.warning("Vodafone-Produktseite %s: HTTP %s", url, status)
-        return None
-    return text
+    """Den Text der Seite oder None - bei jedem Scheitern MIT Protokoll.
+
+    Eine Seite, die mit HTTP 200, aber ohne `sailsPageOptions` kommt, ist keine
+    verstandene Seite: sie wird EINMAL neu angefordert. Die Antwort ist
+    flüchtig unvollständig (gemessen 08.12.2026: in zwei Läufen kamen
+    Übersicht und Produktseiten so zurück, und jedes betroffene Gerät verlor
+    seine Young-Zeilen, weil `lesung_des_laufs` dann kein Young liest - die
+    Seite selbst antwortet Minuten später wieder vollständig). Kein zweiter
+    Versuch danach; eine HTTP-Ablehnung (403 und andere, `GeraeteAbrufFehler`)
+    wird nicht wiederholt - das ist kein Umgehen, nur ein neuer Abruf derselben
+    öffentlichen Seite.
+    """
+    for versuch in (1, 2):
+        try:
+            status, text = hole(url, kopfzeilen={"Accept": "text/html"})
+        except GeraeteAbrufFehler as exc:
+            log.warning("Vodafone-Produktseite %s: Abruf gescheitert (%s)", url, exc)
+            return None
+        except OSError as exc:
+            log.warning("Vodafone-Produktseite %s: Abruf gescheitert (%s)", url, exc)
+            if versuch == 1:
+                continue
+            return None
+        if not (200 <= int(status) < 300):
+            log.warning("Vodafone-Produktseite %s: HTTP %s", url, status)
+            return None
+        if SEITENOPTIONEN in (text or ""):
+            return text
+        if versuch == 1:
+            log.warning(
+                "Vodafone-Produktseite %s: ohne %s - einmal neu angefordert",
+                url,
+                SEITENOPTIONEN,
+            )
+    return None
 
 
 _HAUSHALT_RE = re.compile(

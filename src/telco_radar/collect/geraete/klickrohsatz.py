@@ -16,7 +16,8 @@ als Zuzahlung, wenn keine Anzahlung gelesen ist. Tarifphasen werden zu Bündelph
 („ab dem 25. Monat …“) bleibt offen (``bis_monat`` ``None``): ihr Ende steht nicht
 auf der Seite, und ``buendelphasen_aus`` behält sie als Folgepreis (Antonio,
 22.11.2026); ein einzelner Preis ohne Phasen ist keine, außer der Ratenplan-Beleg
-(``klickratenplan``) bindet ihn bis zur letzten Rate. Quelle ist die Seitenadresse des
+(``klickratenplan``) bindet ihn bis zur letzten Rate - und seit 08.12.2026 gilt
+ohnehin jeder flache Preis bis zur letzten Rate (Antonio). Quelle ist die Seitenadresse des
 Belegs, sonst die der Produktseite; ``quelle_art`` ist ``klick``. ``herleitung`` trägt
 nur ein Satz mit übernommenem Wert (``klickraster.HERLEITUNG_SCHLUSSZAHLUNG``).
 

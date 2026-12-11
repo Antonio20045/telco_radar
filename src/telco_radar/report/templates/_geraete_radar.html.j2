@@ -147,13 +147,12 @@
        die Zahlen eines ANDEREN Geraets, ohne Meldung. Der Link steht nur
        noch, wo die Wahl-Menge der Zeitreihe das Modell kennt (derselbe
        `erlaubt`-Knoten, aus dem app.js waehlt - keine zweite Menge);
-       sonst nennt die Zeile die Luecke: "noch keine Zeitreihe" ist die
-       Aussage, kein toter Sprung. #}
+       sonst steht kein Link da (seit 09.12.2026 auch keine Notiz mehr,
+       Antonios Auftrag: keine Lücken-Notizen). #}
     <td>{% if z.id in zr_ids %}<a class="gr-sprung"
       href="geraete.html?modell={{ z.id }}{% if z.sprung_band %}&amp;band={{ z.sprung_band }}{% endif %}"
            data-modell="{{ z.id }}"{% if z.sprung_band %} data-band="{{ z.sprung_band }}"{% endif %}
-           >Mit Tarif&nbsp;→</a>{% else %}<span class="gr-a-klein"
-      >noch keine Zeitreihe</span>{% endif %}</td>
+           >Mit Tarif&nbsp;→</a>{% endif %}</td>
   </tr>
   <tr class="gr-a-auf{% if rest %} gr-a-rest{% endif %}" id="mw-{{ nr }}"><td colspan="7">
     {# Die Detailzeile: die GANZE Gruppe - jede Anbieter-Zeile aus

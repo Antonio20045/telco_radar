@@ -54,14 +54,17 @@ def hole_je_geraet(
     Young (wenn die Produktseite eine Young-Liste hat und die Restzeit des Jobs
     reicht), gefiltert nach dem, was die Seite zeigt. `abruf(geraet, hardware_ids,
     kanal)` liefert `hwid -> Paare` (leer bei Scheitern); zwischen zwei Abrufen
-    liegen mindestens `takt` Sekunden, hoechstens `je_abruf` `hardwareId` stehen in
-    einem. Young kommt nach den Standardtarifen, damit ein Zeitmangel sie nie kostet;
+    liegen mindestens `takt` Sekunden. Die Abrufe sind SAMMEL-ABRUFE ueber alle
+    `hardwareId` des Laufs (Beleg 08.12.2026: ein Abruf mit allen 164 IDs, HTTP
+    200, alle beantwortet); `je_abruf` ist nur noch die Obergrenze je Abruf
+    (URL-Laenge), keine Stueckelung je Geraet mehr. Young kommt nach den
+    Standardtarifen, damit ein Zeitmangel sie nie kostet;
     reicht die Restzeit nicht, bleiben die uebrigen Geraete „Young nicht gelesen“."""
     antworten = Antworten()
+    alle_ids = sorted({hwid for geraet in je_geraet for hwid in je_geraet[geraet]})
     teile = [
-        (geraet[0], sorted(je_geraet[geraet])[i : i + je_abruf])
-        for geraet in sorted(je_geraet)
-        for i in range(0, len(je_geraet[geraet]), je_abruf)
+        (f"alle ({len(alle_ids)} IDs)", alle_ids[i : i + je_abruf])
+        for i in range(0, len(alle_ids), je_abruf)
     ]
     letzter = 0.0
     for kanal in (CONSUMER, sicht.SALES_CHANNEL_YOUNG):
@@ -106,15 +109,17 @@ def _lies(antworten: Antworten, antwort: dict, teil: list, kanal: str, lesung) -
                 antworten.hash_namen[h] = name
 
 
-def junge_saetze(alle_angebote: Callable, vorlage: dict, hwid: str, antworten) -> list:
+def junge_saetze(alle_angebote: Callable, vorlage: dict, hwid: str, antworten,
+                 proben: dict | None = None) -> list:
     """Die Young-Rohsaetze einer Variante mit `kundengruppe` (`alle_angebote` ist
-    `vodafone._alle_angebote`)."""
+    `vodafone._alle_angebote`). `proben` merkt verworfene Sätze mit Grund."""
     return nur_young(
         alle_angebote(
             vorlage,
             hwid,
             antworten.junge.get(hwid, []),
             {"kundengruppe": KUNDENGRUPPE_YOUNG},
+            proben,
         )
     )
 

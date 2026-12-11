@@ -51,6 +51,7 @@ from ..geraete_model import (
 from . import (
     geraete_alarme,
     geraete_bereinigung,
+    geraete_einmal,
     geraete_katalog_neu,
     geraete_luecken_beleg,
     geraete_portfolio,
@@ -866,6 +867,139 @@ def katalog_leitzahl(katalog_modelle: list) -> float | None:
     )
 
 
+def _einmal_spanne(zeilen: list) -> list:
+    """Die Spanne der Einmalzahlungs-Summen - nur wenn wesentlich.
+
+    Dieselbe Wesentlichkeits-Regel wie die Spanne der Barpreise
+    (`katalog_modellzeilen`): unter 15 Euro und unter 3 Prozent ist der
+    Abstand keine Spanne, sondern ein Preis.
+    """
+    if len(zeilen) < 2:
+        return []
+    betraege = [z["gesamtkosten"] for z in zeilen]
+    von, bis = min(betraege), max(betraege)
+    abstand = bis - von
+    if abstand >= geraete_vergleich.WESENTLICH_EURO or (
+        von > 0 and abstand / von * 100 >= geraete_vergleich.WESENTLICH_PROZENT
+    ):
+        return [round(von, 2), round(bis, 2)]
+    return []
+
+
+def _einmal_felder(gruppe: dict, heute: str = "") -> dict:
+    """Die Einmalzahlungs-Felder einer Modellzeile aus einer Gruppe.
+
+    Harte Regel 10 (wie beim Barpreis): ein „ab" ohne frischen Beleg
+    ist der LETZTE STAND, kein aktueller - `einmal_ab_alt` mit Marke,
+    und die Leitzahl nimmt ihn nicht (siehe `aufbereiten`). Frisch
+    heißt dieselbe eine Definition wie überall
+    (`geraete_tco_karten.ist_frisch`, 3 Tage); ohne `heute` altert
+    nichts.
+    """
+    ab_beleg = gruppe["ab_beleg"]
+    ab_alt = not geraete_tco_karten.ist_frisch(
+        ab_beleg.get("abgerufen_am", ""), heute
+    )
+    return {
+        "einmal_ab": gruppe["ab_gesamt"],
+        "einmal_ab_anbieter": gruppe["ab_anbieter"],
+        "einmal_ab_beleg": ab_beleg,
+        "einmal_ab_alt": ab_alt,
+        "einmal_ab_alt_marke": (
+            geraete_tco_karten.alt_marke_fuer(ab_beleg.get("abgerufen_am", ""))
+            if ab_alt
+            else ""
+        ),
+        "einmal_zeilen": gruppe["zeilen"],
+        "einmal_anbieter": gruppe["anbieter"],
+        "einmal_anbieterzahl": len(gruppe["anbieter"]),
+        "einmal_spanne": _einmal_spanne(gruppe["zeilen"]),
+    }
+
+
+def _einmal_neue_zeile(gruppe: dict, heute: str = "") -> dict:
+    """Eine Modellzeile nur aus einer Einmalzahlungs-Gruppe.
+
+    Kein alter Bestand, kein Buendel im TCO-Store: die TCO-Spalte nennt
+    den Grund („kein Buendel gemessen"), die Einzelgeraet-Spalte die
+    Einmalzahlung. Der Schluessel traegt das Praefix „einmal:" - er
+    kann mit keiner Katalog-ID kollidieren.
+    """
+    return {
+        "schluessel": gruppe["schluessel"],
+        "zr": False,
+        "hat_buendel": False,
+        "device_id": "",
+        "modell": gruppe["geraet"],
+        "hersteller": gruppe["hersteller"],
+        "titel": geraete_tco_karten.titel(gruppe["hersteller"], gruppe["titel"]),
+        "generation": None,
+        "serie": serie_aus_modell(gruppe["geraet"]),
+        "segment": "",
+        "speicher": gruppe["speicher"],
+        "ab_preis": None,
+        "ab_anbieter": None,
+        "ab_beleg": None,
+        "ab_alt": False,
+        "ab_alt_marke": "",
+        "anbieterzahl": len(gruppe["anbieter"]),
+        "anbieter": gruppe["anbieter"],
+        "farben": gruppe["farben"],
+        "spanne": [],
+        "nur_buendel": False,
+        "buendel_monat": None,
+        "buendel_raten": None,
+        "buendel_raten_zusatz": "",
+        "buendel_anbieter": None,
+        "buendel_tarif": "",
+        "buendel_beleg": None,
+        **geraete_delta_wort.ergaenze(_tco_leer(TCO_LEER_KEIN_BUNDEL), None),
+        **_einmal_felder(gruppe, heute),
+        "zeilen": [],
+        "listungen": 0,
+    }
+
+
+def _einmal_anfuegen(modelle: list, gruppen: list, heute: str = "") -> dict:
+    """Haengt die Einmalzahlungs-Gruppen an die Modellzeilen.
+
+    Eine Gruppe gehoert genau dann an eine Modellzeile, wenn Name
+    (normiert) und Speicher genau EINMAL passen. Eine Gruppe, die auf
+    zwei Modellzeilen passt, wird eigene Zeile; passt eine zweite
+    Gruppe auf eine Modellzeile, die schon eine traegt, wird auch sie
+    eigene Zeile - die erste bleibt. Keine Zeile geht verloren, keine
+    landet am falschen Modell. Gibt die Zaehlung zurueck.
+    """
+
+    def schluessel(modell):
+        return (
+            geraete_einmal.norm_modellname(modell.get("modell") or ""),
+            modell.get("speicher"),
+        )
+
+    je_schluessel: dict[tuple, list] = {}
+    for modell in modelle:
+        je_schluessel.setdefault(schluessel(modell), []).append(modell)
+    zugeordnet = neu = 0
+    for gruppe in gruppen:
+        kandidat = je_schluessel.get(
+            (geraete_einmal.norm_modellname(gruppe["geraet"]), gruppe["speicher"]),
+            [],
+        )
+        if len(kandidat) == 1 and not kandidat[0].get("einmal_zeilen"):
+            kandidat[0].update(_einmal_felder(gruppe, heute))
+            zugeordnet += 1
+        else:
+            modelle.append(_einmal_neue_zeile(gruppe, heute))
+            neu += 1
+    return {
+        "gruppen": len(gruppen),
+        "zeilen": sum(len(g["zeilen"]) for g in gruppen),
+        "zugeordnet_gruppen": zugeordnet,
+        "neu_gruppen": neu,
+    }
+
+
 def katalog_modellzeilen(
     eintraege: list,
     katalog,
@@ -873,6 +1007,7 @@ def katalog_modellzeilen(
     buendel=None,
     zr_erlaubt: dict | None = None,
     heute: str = "",
+    einmal=None,
 ) -> list[dict]:
     """Der Katalog auf MODELL-Ebene: eine Zeile je (Geraet, Speicher).
 
@@ -932,6 +1067,19 @@ def katalog_modellzeilen(
     die Luecke "noch keine Zeitreihe" (Bündel vorhanden, aber noch nicht
     waehlbar - die Wahl der Zeitreihe greift erst ab 2 Bündel-Messtagen,
     `geraete_zeitreihe.AUTO_SICHTBAR_AB_MESTAGEN`).
+
+    EINMALZAHLUNG (08.12.2026, Antonios Entscheidung): die Ansicht
+    „Einzelgerät" zeigt die Einmalzahlungs-Zeilen der Tabelle
+    (``geraete_einmal``), nicht mehr den Barpreis aus den Listungen.
+    `einmal` ist die Gruppenliste aus dem Loader; jede Modellzeile
+    traegt die Felder `einmal_ab` (guenstigste Gesamtsumme),
+    `einmal_ab_anbieter`, `einmal_ab_beleg`, `einmal_zeilen` (alle
+    Zeilen des Modells), `einmal_anbieter`/`einmal_anbieterzahl` und
+    `einmal_spanne`. Eine Gruppe haengt nur an einer Modellzeile, wenn
+    Name und Speicher genau einmal passen - sonst wird sie eine eigene
+    Modellzeile, damit keine Zeile verloren geht und keine am falschen
+    Modell landet. Die TCO-Felder (`tco_ab` usw.) bleiben, wie sie
+    waren: die Hauptansicht aendert sich nicht.
     """
     belege = geraete_tco_karten.barpreise(eintraege)
     buendel_je, buendel_geraete = buendel_je_anbieter_modell(
@@ -1095,10 +1243,22 @@ def katalog_modellzeilen(
                     else None
                 ),
                 **tco_felder,
+                "einmal_ab": None,
+                "einmal_ab_anbieter": None,
+                "einmal_ab_beleg": None,
+                "einmal_ab_alt": False,
+                "einmal_ab_alt_marke": "",
+                "einmal_zeilen": [],
+                "einmal_anbieter": [],
+                "einmal_anbieterzahl": 0,
+                "einmal_spanne": [],
                 "zeilen": zeilen,
                 "listungen": len(zeilen),
             }
         )
+
+    if einmal:
+        _einmal_anfuegen(ergebnis, einmal, heute)
 
     ergebnis = _interleave_modelle_je_hersteller(ergebnis)
     sichtbar_zaehler = 0
@@ -1332,6 +1492,9 @@ def leer(fehler: str = "") -> dict:
         "ausfaelle": [],
         "katalog_modelle": [],
         "katalog_ab_preis": None,
+        "katalog_einmal_ab": None,
+        "einmal_fehler": "",
+        "einmal_zeilen": 0,
         "katalog_sichtbar": KATALOG_SICHTBAR,
         "lifecycle_sichtbar": LIFECYCLE_SICHTBAR,
         "nachfolger_sichtbar": NACHFOLGER_SICHTBAR,
@@ -1621,6 +1784,9 @@ def aufbereiten(state_dir: Path, quellen, katalog, heute: str = "") -> dict:
     zr_daten = zeitreihe.get("daten") or {}
     zr_erlaubt = {k: b for k, b in (zr_daten.get("erlaubt") or {}).items() if b}
 
+    einmal_gruppen, einmal_fehler = geraete_einmal.lies_einmalzahlung(
+        Path(state_dir).parent.parent
+    )
     katalog_modelle = katalog_modellzeilen(
         bestand,
         katalog,
@@ -1628,8 +1794,18 @@ def aufbereiten(state_dir: Path, quellen, katalog, heute: str = "") -> dict:
         sichtbar if tco_db.lesbar else _buendel_aus_listungen(bestand),
         zr_erlaubt=zr_erlaubt,
         heute=bestand_heute,
+        einmal=einmal_gruppen,
     )
     katalog_ab_preis = katalog_leitzahl(katalog_modelle)
+    katalog_einmal_ab = min(
+        (
+            m["einmal_ab"]
+            for m in katalog_modelle
+            if m.get("einmal_ab") is not None and not m.get("einmal_ab_alt")
+        ),
+        default=None,
+    )
+    einmal_zeilen = sum(len(m.get("einmal_zeilen") or []) for m in katalog_modelle)
     katalog_neu = geraete_katalog_neu.liste(katalog_modelle)
     if isinstance((zeitreihe or {}).get("daten"), dict):
         zeitreihe["daten"]["katalog_neu"] = katalog_neu
@@ -1644,6 +1820,9 @@ def aufbereiten(state_dir: Path, quellen, katalog, heute: str = "") -> dict:
         ),
         "katalog_modelle": katalog_modelle,
         "katalog_ab_preis": katalog_ab_preis,
+        "katalog_einmal_ab": katalog_einmal_ab,
+        "einmal_fehler": einmal_fehler,
+        "einmal_zeilen": einmal_zeilen,
         "katalog_sichtbar": KATALOG_SICHTBAR,
         "lifecycle_sichtbar": LIFECYCLE_SICHTBAR,
         "nachfolger_sichtbar": NACHFOLGER_SICHTBAR,

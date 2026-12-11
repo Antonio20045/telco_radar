@@ -2466,6 +2466,13 @@ b,strong{font-weight:700}
 .gr-katalog-mod .gr-sp--tco{display:none}
 .gr-katalog-mod.gr-katalog--tco .gr-sp--tco{display:table-cell}
 .gr-katalog-mod.gr-katalog--tco .gr-sp--barpreis{display:none}
+/* Der Aufklapper traegt zwei Tabellen, eine je Ansicht (08.12.2026):
+   die Listungs-Details gehoeren zur Ansicht mit Tarif, die
+   Einmalzahlungs-Zeilen zur Einzelgeraet-Ansicht. Derselbe Schalter
+   wie oben (`gr-katalog--tco` an der Tabelle), kein neues JS. */
+.gr-katalog-mod .gr-k-nur-tco{display:none}
+.gr-katalog-mod.gr-katalog--tco .gr-k-nur-tco{display:block}
+.gr-katalog-mod.gr-katalog--tco .gr-k-nur-barpreis{display:none}
 /* Die Zeile ist ein Aufklapper (Listungs-Details des Modells) - der
    Zeiger sagt es, bevor P4 den Chevron nachliefert. Eine Zeile OHNE
    Details (P5: nur im Bündel, keine Listung) klappt nichts auf und
@@ -2484,8 +2491,16 @@ b,strong{font-weight:700}
   .gr-alarm.gr-katalog-mod{min-width:0}
   /* width:0 plus min-width:100%: die breite Listungstabelle eines
      geoeffneten Aufklappers traegt nichts zur Spaltenbreite bei und rollt
-     in ihrer `gr-scroll`, statt die ganze Tabelle aufzuschieben. */
-  .gr-katalog-mod>tbody>tr.gr-a-auf>td>.gr-scroll{width:0;min-width:100%}
+     in ihrer `gr-scroll`, statt die ganze Tabelle aufzuschieben. Seit
+     08.12.2026 liegt die `gr-scroll` nicht mehr direkt in der Zelle,
+     sondern in `gr-k-nur-tco`/`gr-k-nur-barpreis` (zwei Tabellen je
+     Ansicht) - der Kind-Selektor traf sie nicht mehr, und die 520-px-
+     Listungstabelle schob die Katalogtabelle auf 556 px. Die Regel gilt
+     deshalb der Huelle UND der Rolle. */
+  .gr-katalog-mod>tbody>tr.gr-a-auf>td>.gr-k-nur-tco,
+  .gr-katalog-mod>tbody>tr.gr-a-auf>td>.gr-k-nur-barpreis,
+  .gr-katalog-mod>tbody>tr.gr-a-auf>td>.gr-k-nur-tco>.gr-scroll,
+  .gr-katalog-mod>tbody>tr.gr-a-auf>td>.gr-k-nur-barpreis>.gr-scroll{width:0;min-width:100%}
   /* Betrag und € bleiben zusammen; die Kleinschrift darunter bricht. */
   .gr-katalog-mod .gr-k-listungen td.num{white-space:nowrap}
   .gr-katalog-mod .gr-k-listungen td.num .gr-a-klein{white-space:normal}

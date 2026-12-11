@@ -2758,14 +2758,15 @@ var TelcoFrage = (function () {
     if (!gruppe) return;
     var fertig = function (knotenB, fehler) {
       gruppeLeeren(gruppe);
-      /* Die Bündelliste ist weg (Antonio, 10.10.2026): vom Lager kommt nur
+      /* Die Bündelliste ist weg (Antonio, 10.10.2026): vom Lager kommen nur
          die Zeile der fehlenden Anbieter und die Screenshot-Zeilen je Anbieter
          (Ziel 1d) auf die Seite. Fix B (13.11.2026): die 1&1-Zeile der echten
          24-Monats-Lücke (`gr-anb-fehlt--echte24`) ist KEIN eigener Selektor
          hier - sie steht als Kind IN `.gr-anb-fehlliste`
          (`_geraete_buendel.html.j2`, Makro `echte24luecke`) und kommt darum
          mit genau diesem einen Selektor mit; eine zweite Selektorzeile dafür
-         waere Wiederholung derselben Montage. */
+         waere Wiederholung derselben Montage. Die Fehlliste steht seit
+         10.12.2026 wieder da (Regel 10.10.2026 gilt weiter). */
       if (knotenB) {
         var klon = document.importNode(knotenB, true);
         Array.prototype.forEach.call(
@@ -4235,16 +4236,10 @@ grFilterleiste('wr-abweichung', 'gr-wmehr');
      derselben Listung fehlen in den Reihen - `geraete_verlauf.messtage` hat
      sie herausgenommen -, und ohne diesen Satz laese sich die Luecke als
      "unveraendert". */
-  function mehrdeutigSatz(g) {
-    if (!g || !g.mehrdeutig || !g.mehrdeutig.length) return '';
-    return g.mehrdeutig.map(function (m) {
-      var n = m.tage.length;
-      return ' ' + m.anbieter + ' nannte an ' + n +
-        (n === 1 ? ' Messtag' : ' Messtagen') +
-        ' zwei Preise derselben Listung – diese Tage sind als Messlücke ' +
-        'ausgelassen, nicht als Preisänderung gezählt.';
-    }).join('');
-  }
+  /* Der Messluecken-Satz (`mehrdeutigSatz`) stand seit 09.12.2026 nicht
+     mehr auf der Seite (Antonios Auftrag: keine Lücken-Notizen). Die
+     Daten (`g.mehrdeutig`) bleiben in der Lauf-Datei; nur die Anzeige
+     ist gefallen. */
   /* `tagDE` endet auf einem Punkt ("30.8."). Ein Satzpunkt dahinter ergibt
      "30.8.." - im ersten Anlauf genau so auf der Seite gestanden, an ZWEI
      Stellen. Deshalb setzt `punkt()` das Satzende, nicht der Aufrufer. */
@@ -4296,7 +4291,7 @@ grFilterleiste('wr-abweichung', 'gr-wmehr');
     }
     stand.hidden = false;
     stand.textContent = punkt('Für dieses Gerät ' + termine(tage.length) +
-      ' vor, ' + spanne(tage)) + mehrdeutigSatz(g);
+      ' vor, ' + spanne(tage));
   }
 
   function zeichne(g) {
@@ -4477,8 +4472,7 @@ grFilterleiste('wr-abweichung', 'gr-wmehr');
                  versprach dort etwas, das es nicht gibt. */
               (raster === 'woche' ? '.' : '. Ein feineres Raster zeigt mehr.')
             : ' Ein Verlauf entsteht ab ' + AB_TERMINEN + '.') +
-          ' Bis dahin stehen die Preise als Tabelle darunter.' +
-          mehrdeutigSatz(g);
+          ' Bis dahin stehen die Preise als Tabelle darunter.';
       }
       tabelleBauen(reihen);
       return;

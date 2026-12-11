@@ -196,6 +196,36 @@ def test_jede_ratenform_geht_gegen_die_rohantwort_auf():
         assert s["geraet_monatsrate"] == float(zahlweise["recurring"]["discounted"])
 
 
+def test_geraet_gesamtbetrag_und_einmalpreis_reisen_mit():
+    """Tor Regel 3 (08.12.2026): `paymentVariants[].total` steht als Feld
+    `geraet_gesamtbetrag` an jeder Zeile - es ist Zuzahlung + N x Rate.
+    Der tarifabhaengige Einmalpreis steht als `einmalzahlung_mit_tarif`
+    daneben (Fixture iPhone 17, 256 GB weiss, Allnet Flat M, 24 Monate:
+    811,00 EUR)."""
+    zeilen = lies_buendel(
+        _fixture("congstar_produkt_iphone17.html.gz"),
+        url="https://www.congstar.de/geraete/apple/apple-iphone-17/",
+    )
+    assert zeilen
+    for z in zeilen:
+        assert z["geraet_gesamtbetrag"] == pytest.approx(
+            z["geraet_zuzahlung"]
+            + z["laufzeit_monate"] * z["geraet_monatsrate"],
+            abs=0.005,
+        )
+        assert z["einmalzahlung_mit_tarif"] is not None
+    m24 = [
+        z
+        for z in zeilen
+        if z["tarif_name"] == "Allnet Flat M"
+        and z["laufzeit_monate"] == 24
+        and z["speicher_gb"] == 256
+    ]
+    assert m24
+    assert all(z["geraet_gesamtbetrag"] == 811.0 for z in m24)
+    assert all(z["einmalzahlung_mit_tarif"] == 811.0 for z in m24)
+
+
 def test_ein_geraet_mit_einem_terabyte_traegt_1024_gb():
     """`size` des 1-TB-Galaxy S26 Ultra ist 1 - nur `referenceGB` trägt die
     Einheit. 1 GB wäre eine SKU, die kein Katalogeintrag trifft."""

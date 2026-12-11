@@ -439,18 +439,34 @@ TELEKOM_BELEG = "Tarifpreis ohne Rabattphase, Ratenplan-Antwort 07.11.2026"
 def test_36_raten_ohne_belegten_folgepreis_sind_eine_benannte_luecke():
     """Live-Befund 08.11.2026 („Tarif 24 × 29,95 € unter Kosten über 36 Monate“ las
     sich wie ein Rechenfehler) ist seit 22.11.2026 anders gelöst: bei 36 Raten zählt
-    der Tarif 36 Monate, und nennt die Quelle für Monat 25 bis 36 keinen Preis, gibt es
-    keine Zahl. Die Lücke ist benannt (`Tarifgrundpreis Monat 25–36`, Folgepreis ab
+    der Tarif 36 Monate. Der flache Preis 29,95 € gilt bis zur letzten Rate
+    (Antonio, 08.12.2026): 399,00 + 39,95 + 36 × 29,95 + 36 × 51,10 = 3.356,75 €.
+    Nur eine Phase, die mit Monat 24 endet und keinen Folgepreis nennt, lässt die
+    Zahl eine benannte Lücke sein (`Tarifgrundpreis Monat 25–36`, Folgepreis ab
     Monat 25); weder wird 29,95 € fortgeschrieben noch ein Hinweis über 24 Monate
     gezeigt."""
     m = _messung(TELEKOM_DUO_XS, anbieter="Telekom", tarif="MagentaMobil XS")
     kosten = kosten_ueber(zr._buendel_aus_messung(m))
+    assert kosten.gesamt == 3356.75 and kosten.luecken == []
+    satz = dict(
+        TELEKOM_DUO_XS,
+        tarif_phasen=[
+            {
+                "von_monat": 1,
+                "bis_monat": 24,
+                "betrag": 29.95,
+                "beleg": TELEKOM_BELEG,
+            }
+        ],
+    )
+    m_ende = _messung(satz, anbieter="Telekom", tarif="MagentaMobil XS")
+    kosten = kosten_ueber(zr._buendel_aus_messung(m_ende))
     assert kosten.gesamt is None
     assert kosten.luecken == ["Tarifgrundpreis Monat 25–36"]
     assert kosten.folgepreis_ab == 25
-    assert zr._rechung(m) is None
-    assert zr._messwert(m) == (None, None)
-    assert zr._rechung_html("Telekom", m) == ""
+    assert zr._rechung(m_ende) is None
+    assert zr._messwert(m_ende) == (None, None)
+    assert zr._rechung_html("Telekom", m_ende) == ""
 
 
 def test_36_raten_mit_belegter_phase_bis_zur_letzten_rate_rechnen_36_tarifmonate():

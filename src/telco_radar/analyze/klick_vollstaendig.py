@@ -5,12 +5,11 @@ Adaptersatz nennt (``WERTFELDER``); zwei Messungen werden nie feldweise gemischt
 Angaben des Adapters sagen dabei nichts über seine übrigen Felder hinaus:
 
 - Eine einzige Preisphase ab Monat 1 zum Grundpreis ``tarif_monatlich`` auf den Cent,
-  offen oder bis zum Ende der Bindung (ohne Bindung oder bei 0 Monaten
-  ``ZEITRAUM_OHNE_BINDUNG``), ist die Phase, die ``tco_kosten.tarifphasen`` ohne
-  Phasen selbst rechnet. Reicht sie über die Bindung hinaus (o2 1–36 bei 24 Monaten
-  Bindung) oder nennt der Satz einen anderen Listenpreis (Vodafone: Aktionspreis
-  35,86 € statt 61,95 €, Rechenweise 2), ist sie gemessen und hält den Klick-Satz
-  zurück; der Listenpreis selbst ist Wertfeld.
+  offen, ist die Phase, die ``tco_kosten.tarifphasen`` ohne Phasen selbst rechnet
+  (flacher Preis bis zur letzten Rate, Antonio, 08.12.2026). Reicht sie über die
+  Bindung hinaus (o2 1–36 bei 24 Monaten Bindung) oder nennt der Satz einen anderen
+  Listenpreis (Vodafone: Aktionspreis 35,86 € statt 61,95 €, Rechenweise 2), ist sie
+  gemessen und hält den Klick-Satz zurück; der Listenpreis selbst ist Wertfeld.
 - Eine nicht eingerechnete Aktion (Trade-in) ändert keinen Preis. Der Klick liest
   keine Aktionen; der ersetzende Satz trägt die nicht eingerechneten des Adaptersatzes
   weiter (``begleitend``), damit die Seite sie weiter nennt. Eine eingerechnete oder

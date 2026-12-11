@@ -556,6 +556,41 @@ def _trade_in_aktion(trade_in: dict, gesamt_ohne: float, url: str) -> Optional[d
     }
 
 
+def _einmalpreis_mit_tarif(variante: dict, url: str = "") -> Optional[float]:
+    """Der Einmalpreis MIT Tarif dieser Planvariante - `oneTime.discounted`
+    der Zahlweise `ONE_TIME_PURCHASE` mit `contractDuration == 0` aus
+    derselben planabhaengigen Preisliste wie die Raten (08.12.2026:
+    iPhone 17 256 GB: XS 973, S 865, M 721, L 685 EUR; Flex-Varianten
+    ohne Rabatt = Listenpreis 1.063 EUR). Der Preis gehoert zum Tarif,
+    nicht zur Ratenlaufzeit - er steht deshalb an JEDER Zeile dieser
+    Planvariante, wird aber NIE in die Rechnung aufgenommen (kein Zeitraum
+    ohne Raten; Entscheidung Antonio, offen). Stimmt `total` nicht mit
+    `discounted` ueberein, ist der Preis mehrdeutig und bleibt leer."""
+    for zahlweise in (variante.get("prices") or {}).get("paymentVariants") or []:
+        if not isinstance(zahlweise, dict):
+            continue
+        if zahlweise.get("type") != "ONE_TIME_PURCHASE":
+            continue
+        if not _ist_ohne_vertrag(zahlweise):
+            continue
+        subtyp = str(zahlweise.get("subtype") or "").upper()
+        if subtyp not in ("UNSPECIFIED", ""):
+            continue
+        wert = _preis((zahlweise.get("oneTime") or {}).get("discounted"))
+        gesamt = _preis(zahlweise.get("total"))
+        if wert is None:
+            continue
+        if gesamt is not None and abs(gesamt - wert) > _TRADE_IN_TOLERANZ_EUR:
+            log.info(
+                "congstar-Einmalpreis: total %.2f != discounted %.2f - leer",
+                gesamt,
+                wert,
+            )
+            return None
+        return wert
+    return None
+
+
 def _buendelzahlweisen(variante: dict, url: str = "") -> dict:
     """Zuzahlung und Rate JEDER erlaubten Zahlweise (`_RATENLAUFZEITEN`) -
     nur wenn ihre Probe aufgeht (Modulkopf: die Nachrechnung ist
@@ -842,6 +877,7 @@ def _saetze_eines_plans(plan: dict, url: str, quelle: str) -> list[dict]:
             sku = str(variante.get("id") or "").strip()
             ean = str(variante.get("gtin") or "").strip()
             zustand_hinweis = str(variante.get("condition") or "")
+            einmal_mit_tarif = _einmalpreis_mit_tarif(variante, url)
             for laufzeit in sorted(formen):
                 form = formen[laufzeit]
                 out.append(
@@ -858,6 +894,8 @@ def _saetze_eines_plans(plan: dict, url: str, quelle: str) -> list[dict]:
                         "tarif_bindung_monate": _bindung(plan),
                         "geraet_zuzahlung": form["zuzahlung"],
                         "geraet_monatsrate": form["rate"],
+                        "geraet_gesamtbetrag": form["gesamt"],
+                        "einmalzahlung_mit_tarif": einmal_mit_tarif,
                         "anschlusspreis": anschluss,
                         "laufzeit_monate": laufzeit,
                         "aktionen": [

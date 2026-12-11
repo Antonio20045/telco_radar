@@ -189,14 +189,16 @@ def test_reines_buendel_ohne_listung_steht_im_katalog(tmp_path):
     dieser Test bis P5 (Vorher-rot bewiesen: seine Fixture-Voraussetzung
     `ziel not in katalog_ids` fiel als ERSTE an der neuen Regel, noch
     bevor er umgestellt wurde). Jetzt: das Modell MIT Buendel und OHNE
-    Listung HAT seine Katalog-Zeile - mit der Buendel-Angabe in der
-    Preiszelle statt eines Barpreises - und der Radar-Sprung „im Katalog
-    ->" trifft sie.
+    Listung HAT seine Katalog-Zeile - mit den Gesamtkosten des Bündels
+    (TCO und Ø €/Monat) statt eines Barpreises - und der Radar-Sprung
+    „im Katalog ->" trifft sie. Seit 09.12.2026 steht kein „nur im
+    Bündel"-Etikett mehr in der Zeile (Antonios Auftrag: keine
+    Lücken-Notizen); die Preiszelle trägt „–".
 
     Der Graph-Sprung bleibt fail-closed (P4-Fix, Sicht-Pruefung 18.09.):
     das Buendel der Fixture loest auf KEIN Band auf (`erlaubt` leer,
-    nachgemessen), der Deep-Link faelle auf das Startgeraet - die Luecke
-    heisst weiterhin 'noch keine Zeitreihe'."""
+    nachgemessen), der Deep-Link faelle auf das Startgeraet - die Zeile
+    bleibt seit 09.12.2026 stumm (kein Link, kein Lückentext)."""
     s = _baue_zustand(tmp_path, graphloses_modell=True)
     katalog_ids = {
         z.get("data-modell") for z in s.select("#gr-katalogtabelle tr.gr-k-zeile")
@@ -217,12 +219,14 @@ def test_reines_buendel_ohne_listung_steht_im_katalog(tmp_path):
         if z.get("data-modell") == ziel
     )
     ktext = _text(kzeile)
-    assert "nur im Bündel" in ktext, f"Katalog-Zeile ohne Buendel-Angabe: {ktext[:200]}"
-    assert "€/Monat" in ktext, "Buendel-Angabe ohne Monatspreis"
+    assert "nur im Bündel" not in ktext, f"Katalog-Zeile mit altem Etikett: {ktext[:200]}"
+    assert kzeile.get("data-s-tco"), "Katalog-Zeile ohne Bündel-Gesamtkosten"
+    assert kzeile.get("data-s-monat"), "Katalog-Zeile ohne Ø-Monatspreis"
+    assert not kzeile.get("data-s-preis"), "Katalog-Zeile mit Einmalzahlungspreis"
     assert kzeile.select_one("a.gr-sprung") is None, (
         "Graph-Sprung auf ein nicht waehlbares Modell (toter Deep-Link)"
     )
-    assert "noch keine Zeitreihe" in ktext
+    assert "noch keine Zeitreihe" not in ktext
 
     zeile = next(
         z
@@ -244,7 +248,9 @@ def test_reines_buendel_ohne_listung_steht_im_katalog(tmp_path):
     assert "nicht im Katalog" not in kleins, (
         "die alte Luecke steht neben einer existierenden Katalog-Zeile"
     )
-    assert "noch keine Zeitreihe" in kleins
+    assert "noch keine Zeitreihe" not in kleins, (
+        "die Zeile nennt die Lücke - seit 09.12.2026 bleibt sie stumm"
+    )
 
 
 def test_katalog_graph_sprung_trifft_die_wahlmenge(tmp_path):
@@ -302,7 +308,7 @@ def test_zr_feld_ohne_erlaubnis_bleibt_false(tmp_path):
     assert wahr == teil, f"zr trifft nicht die uebergebene Menge: {wahr} != {teil}"
 
 
-def test_radar_graph_sprung_ohne_zeitreihe_nennt_die_luecke(tmp_path):
+def test_radar_graph_sprung_ohne_zeitreihe_bleibt_stumm(tmp_path):
     """Der Live-Befund der P4-Sichtpruefung: die Radar-Tabelle verlinkte
     "im Graph ansehen" auf JEDE Modell-Zeile - kennt die Zeitreihe das
     Modell nicht (10 iPhone-18-Pro/Pro-Max-Zeilen am 18.09., Auto-Modell
@@ -311,8 +317,9 @@ def test_radar_graph_sprung_ohne_zeitreihe_nennt_die_luecke(tmp_path):
     Geraets, ohne Meldung. Die schlimmste Art eines toten Sprungs.
 
     Seit dem Fix steht der Link nur auf der WAHL-Menge (`daten.erlaubt`,
-    nicht-leer - dieselbe Quelle wie der Katalog-Sprung), und jede Zeile
-    ausserhalb nennt die Luecke "noch keine Zeitreihe". Fixture:
+    nicht-leer - dieselbe Quelle wie der Katalog-Sprung); eine Zeile
+    ausserhalb bleibt seit 09.12.2026 stumm (Antonios Auftrag: keine
+    Lücken-Notizen - kein Link, kein „noch keine Zeitreihe"). Fixture:
     `_baue_mit_auto(..., ["2026-09-15"])` haengt genau den Live-Fall an -
     ein AUTO-iPhone-18-Pro mit EINEM Messtag (nicht waehlbar) neben dem
     waehlbaren iPhone 17 Pro (Gegenprobe: der Link steht dort)."""
@@ -327,22 +334,25 @@ def test_radar_graph_sprung_ohne_zeitreihe_nennt_die_luecke(tmp_path):
         zellen = z.select("td")
         return zellen[-1] if zellen else None
 
-    luecken, links = [], []
+    stumm, links = [], []
     for z in zeilen:
         a = z.select_one("a.gr-sprung[data-modell]")
         if a is not None:
             links.append(a.get("data-modell"))
-        elif "noch keine Zeitreihe" in _text(_graph_zelle(z) or z):
-            luecken.append(z)
+        else:
+            assert "noch keine Zeitreihe" not in _text(_graph_zelle(z) or z), (
+                "die Zeile nennt die Lücke - seit 09.12.2026 bleibt sie stumm"
+            )
+            stumm.append(z)
     tote = [m for m in links if m not in erlaubt]
     assert not tote, f"Graph-Sprung ausserhalb der Wahlmenge: {tote}"
-    assert luecken, (
-        "keine Zeile mit 'noch keine Zeitreihe' - die Fixture deckt den Fall nicht"
+    assert stumm, (
+        "keine Zeile ohne Graph-Sprung - die Fixture deckt den Fall nicht"
     )
-    achtzehn = [z for z in luecken if "iPhone 18" in _text(z.select_one("td"))]
-    assert achtzehn, "das Auto-iPhone-18 der Fixture hat keine Luecken-Zeile"
-    assert not any(z.select_one("a.gr-sprung") for z in luecken), (
-        "Luecken-Zeile mit Link - der dritte Zustand ist zurueck"
+    achtzehn = [z for z in stumm if "iPhone 18" in _text(z.select_one("td"))]
+    assert achtzehn, "das Auto-iPhone-18 der Fixture hat keine stumme Zeile"
+    assert not any(z.select_one("a.gr-sprung") for z in stumm), (
+        "stumme Zeile mit Link - der dritte Zustand ist zurueck"
     )
     assert any(m and "iphone-17-pro" in m for m in links), (
         "waehlbares Modell ohne Graph-Sprung"

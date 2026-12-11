@@ -95,6 +95,68 @@ _BUENDEL_RE = re.compile(r"\bmit\b", re.IGNORECASE)
 _RATEN_RE = re.compile(r"-(?P<raten>\d+)x\w+$")
 
 
+_PREISSPRUNG_RE = re.compile(r"ab\s+(\d+)\.\s*Mon\.\s*([\d.,]+)\s*€")
+
+
+def _phasen_aus_preissprung(
+    preisblock: dict,
+    anzahlung: Optional[float],
+    monatlich: Optional[float],
+    laufzeit: int,
+    gesamt: Optional[float],
+    geraet_rate: Optional[float],
+) -> Optional[list[dict]]:
+    """Die Tarifphasen eines Katalogeintrags, dessen Monatssumme ab Monat X springt.
+
+    `price.nextMonthlyPrices` nennt die Monatssumme (Gerät + Tarif) ab dem
+    Sprungmonat, z. B. "ab 25. Mon. 37,49 €" (Samsung Galaxy A17 5G,
+    08.12.2026: Monate 1-24 28,49 €, ab Monat 25 37,49 €). Der Eintrag wird
+    nur genommen, wenn die gestückelte Summe aufgeht: Anzahlung + Monate
+    vor dem Sprung × Monatssumme + Monate ab dem Sprung × neue Summe ==
+    totalPrice. Die Phasenbeträge sind Tarifpreise (Monatssumme minus
+    Geräterate). Ohne aufgegangene Probe kein Satz - wie bei der flachen
+    Probe auch. Gemessen 08.12.2026: 1 + 24 × 28,49 + 12 × 37,49 =
+    1.134,64 € (A17 5G).
+    """
+    spruenge = []
+    for eintrag in (preisblock or {}).get("nextMonthlyPrices") or []:
+        m = _PREISSPRUNG_RE.search(str(eintrag or ""))
+        if not m:
+            return None
+        spruenge.append(
+            (int(m.group(1)), float(m.group(2).replace(".", "").replace(",", ".")))
+        )
+    if not spruenge or monatlich is None or geraet_rate is None:
+        return None
+    spruenge.sort()
+    segmente: list[tuple[int, int, float]] = []
+    von, summe = 1, monatlich
+    for monat, betrag in spruenge:
+        if monat <= von or monat > laufzeit:
+            return None
+        segmente.append((von, monat - 1, summe))
+        von, summe = monat, betrag
+    segmente.append((von, laufzeit, summe))
+    probe = (anzahlung or 0.0) + sum(
+        (bis - ab + 1) * betrag for ab, bis, betrag in segmente
+    )
+    if gesamt is None or not _gleich(probe, gesamt):
+        return None
+    beleg = (
+        "o2-Katalog nextMonthlyPrices: "
+        + "; ".join(str(e) for e in (preisblock or {}).get("nextMonthlyPrices") or [])
+    )
+    return [
+        {
+            "von_monat": ab,
+            "bis_monat": bis,
+            "betrag": round(betrag - geraet_rate, 2),
+            "beleg": beleg,
+        }
+        for ab, bis, betrag in segmente
+    ]
+
+
 def _laufzeit(
     angebot: str,
     anzahlung: Optional[float],
@@ -259,8 +321,20 @@ def _buendelsatz(h: dict, proben: Optional[dict] = None) -> Optional[dict]:
 
     dauer = _DAUER_RE.search(str(h.get("rateDurationValue") or ""))
     laufzeit = int(dauer.group(1)) if dauer else None
-    if laufzeit is None or not probe_geht_auf(anzahlung, monatlich, laufzeit, gesamt):
+    if laufzeit is None:
         return None
+    # Flache Monatssumme - oder ein Preissprung ab Monat X
+    # (`nextMonthlyPrices`): Der Gesamtpreis des Katalogs rechnet den
+    # Sprung mit (A17 5G: 1 + 24 × 28,49 + 12 × 37,49 = 1.134,64 €);
+    # die flache Probe allein würfe den Eintrag weg und das Gerät hätte
+    # keine einzige Zeile.
+    phasen = None
+    if not probe_geht_auf(anzahlung, monatlich, laufzeit, gesamt):
+        phasen = _phasen_aus_preissprung(
+            preisblock, anzahlung, monatlich, laufzeit, gesamt, geraet_rate
+        )
+        if phasen is None:
+            return None
 
     if geraet_rate is None or tarif_rate is None:
         return None
@@ -277,7 +351,7 @@ def _buendelsatz(h: dict, proben: Optional[dict] = None) -> Optional[dict]:
     ziel = ((h.get("detailWwwAbsoluteCall") or {}).get("constantPayload") or {}).get(
         "link"
     ) or {}
-    return {
+    satz = {
         "titel": " ".join(
             x for x in (modell, f"{speicher} GB" if speicher else "", farbe) if x
         ),
@@ -296,6 +370,9 @@ def _buendelsatz(h: dict, proben: Optional[dict] = None) -> Optional[dict]:
         "url": str(ziel.get("uri") or "").strip(),
         "quelle": "o2_buendel",
     }
+    if phasen is not None:
+        satz["tarif_phasen"] = phasen
+    return satz
 
 
 def lies_buendel(text: str, url: str = "", proben: Optional[dict] = None) -> list[dict]:
@@ -647,6 +724,13 @@ def vertiefe_buendel(
             stand.ergaenze(pv, url)
             beleg = url if "/e-shop/rest/" in pv_url else pv_url
             out.extend(saetze_aus_konfiguration(pv, basis, stand.tarife, beleg, z))
+    # Young-Nachweis (08.12.2026): Wie viele der vertieften Geräte tragen
+    # überhaupt einen Young-Link ("Unter 29 Jahre") auf ihrer Startseite -
+    # ohne diese Zähler ist nicht unterscheidbar, ob o2 kein Young mit
+    # Gerät anbietet, die Zeit aufgebraucht war oder die Young-Referenz
+    # scheiterte. `geraete` zählt die gelesenen Startseiten.
+    z["young_geraete_mit_link"] = len(jung)
+    z["young_geraete_ohne_link"] = int(z.get("geraete", 0)) - len(jung)
     return out + vertiefe_young(
         jung,
         weiter,

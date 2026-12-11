@@ -958,11 +958,15 @@ def test_katalog_ohne_heute_liest_weiter_den_billigsten():
 
 
 def test_render_site_traegt_die_katalog_marke_in_die_seite(tmp_path):
-    """Harte Regel 10 am Markup, durch `render_site`: Sind die Barpreis-
-    Belege EINES Modells alle älter als die Grenze, zeigt die Katalog-
-    zeile den letzten Stand AUSGEGRAUT mit Marke - und die Leitzahl des
-    Regals („günstigster Einzelgerätpreis im Regal“) bleibt weg, statt
-    einen 37 Tage alten Preis als großen Tagessatz zu führen."""
+    """Harte Regel 10 am Markup, durch `render_site`: Sind die
+    Einmalzahlungs-Belege EINES Modells alle älter als die Grenze
+    (3 Tage), zeigt die Katalogzeile den letzten Stand AUSGEGRAUT mit
+    Marke - und die Leitzahl des Regals („günstigste Einmalzahlung mit
+    Tarif im Regal") bleibt weg, statt einen 33 Tage alten Preis als
+    großen Tagessatz zu führen. Seit 08.12.2026 steht in dieser Spalte
+    die Einmalzahlung aus der Tabelle, nicht mehr der Barpreis aus den
+    Listungen - die Regel gilt dem Beleg, der die Zahl trägt."""
+    import csv
     import json
 
     root, _ = _buendel_welt(tmp_path)
@@ -971,6 +975,44 @@ def test_render_site_traegt_die_katalog_marke_in_die_seite(tmp_path):
     for e in roh["listungen"]:
         e["abgerufen_am"] = DEBITEL_TAG
     pfad.write_text(json.dumps(roh), encoding="utf-8")
+    tabelle = root / "outputs" / "poc-daten" / "tabelle-alle.csv"
+    tabelle.parent.mkdir(parents=True, exist_ok=True)
+    with tabelle.open("w", newline="", encoding="utf-8") as handle:
+        schreiber = csv.writer(handle)
+        schreiber.writerow(
+            [
+                "zahlweise",
+                "geraet_zuzahlung",
+                "tarif_monatlich",
+                "anschlusspreis",
+                "gesamtkosten_eur",
+                "speicher_gb",
+                "geraet",
+                "zeitraum_monate",
+                "anbieter",
+                "farbe",
+                "tarif_name",
+                "quelle_url",
+                "abgerufen_am",
+            ]
+        )
+        schreiber.writerow(
+            [
+                "Einmalzahlung mit Tarif",
+                649.00,
+                30.00,
+                39.95,
+                1408.95,
+                256,
+                "Apple X",
+                24,
+                "Telekom",
+                "schwarz",
+                "MagentaMobil M",
+                "https://example.de/geraet",
+                DEBITEL_TAG,
+            ]
+        )
     html = _weltsite(root)
     assert "gr-k-ab--alt" in html
     assert "kein aktueller Stand seit 14.08.2026" in html

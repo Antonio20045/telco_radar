@@ -112,6 +112,59 @@ def test_fehlende_monatsposten_sind_eine_luecke():
     assert "monatliche Kostenposten fehlen" in _grund(lauf)
 
 
+def test_shop_summen_werden_gelesen_und_gegen_die_summe_geprueft():
+    """Tor (08.12.2026): `oneTimeCosts.totalAmount` + 24 x
+    `monthlyCosts.totalAmount` ist die Shop-Summe - sie steht an der Zeile
+    und muss unsere Gesamtsumme sein. Die Fixture-Antworten liefern je
+    Zeile Geraet + Anschluss + Versand einmalig und den Tarif monatlich."""
+    lauf = _lies(lambda d: None)
+    assert len(lauf.buendel) == 2
+    for b in lauf.buendel:
+        assert b.shop_einmal_summe == round(
+            b.geraet_zuzahlung + b.anschlusspreis + 5.95, 2
+        )
+        assert b.shop_monat_summe == b.tarif_monatlich
+    assert {b.shop_einmal_summe for b in lauf.buendel} == {465.93, 415.93}
+
+
+def test_shop_summe_weicht_ab_ist_luecke():
+    def faelsch(d):
+        d["costs"]["oneTimeCosts"]["totalAmount"] += 1.0
+
+    lauf = _lies(faelsch)
+    assert lauf.buendel == []
+    assert "Einmalsumme des Shops" in _grund(lauf)
+
+
+def test_fehlende_shop_summe_ist_luecke():
+    def weg(d):
+        d["costs"]["oneTimeCosts"].pop("totalAmount", None)
+
+    lauf = _lies(weg)
+    assert lauf.buendel == []
+    assert "totalAmount fehlt" in _grund(lauf)
+
+
+def test_telefonica_und_super_select_laufen_im_o2_netz():
+    """Beide Netznamen aus den Tariflisten sind das Telefónica-Netz
+    (belegt 08.12.2026, Detail-Abrufe: `carrierTitleAddition`
+    "im Telefónica Netz", Vertragspartner Telefónica, SIM "TEF O2")."""
+    from telco_radar.collect.geraete import tarifwelt
+
+    assert (
+        tarifwelt.anbieter_zeile("freenet - Telefónica")
+        == "Saturn/MediaMarkt · o2-Netz"
+    )
+    assert (
+        tarifwelt.anbieter_zeile("Super Select") == "Saturn/MediaMarkt · o2-Netz"
+    )
+    assert (
+        tarifwelt.anbieter_zeile("freenet - Telekom")
+        == "Saturn/MediaMarkt · Telekom-Netz"
+    )
+    assert tarifwelt.anbieter_zeile("unbekanntes Netz") is None
+
+
 class _Roh:
     def __init__(self):
         self.aufrufe: list[tuple[str, dict]] = []

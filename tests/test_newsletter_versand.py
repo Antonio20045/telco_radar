@@ -11,12 +11,13 @@ Zwei Fehler sind hier teurer als alle anderen:
 """
 
 import json
-import subprocess
+import sys
 from datetime import UTC, datetime, timezone
 from pathlib import Path
 
 import pytest
-from bestand_pfad import BESTAND, lese_wurzel
+from bestand_pfad import lese_wurzel
+from test_waechter import projekt
 
 from telco_radar.newsletter import store as st
 from telco_radar.newsletter import subscription as sub
@@ -30,6 +31,11 @@ from telco_radar.newsletter.transport import Ergebnis, Trockenlauf
 JETZT = datetime(2026, 7, 15, 12, tzinfo=UTC)
 
 WURZEL = Path(__file__).resolve().parents[1]
+
+
+waechter_leck = sys.modules["waechter_leck"]
+
+__all__ = ["projekt"]
 
 
 @pytest.fixture(scope="module")
@@ -596,32 +602,11 @@ def test_die_zustellquote_rechnet_gegen_die_versuchten():
 def test_keine_jsonl_im_repo_enthaelt_ein_adressmuster():
     """Ein Commit mit einer Adressliste ist ueber Git-Historie und Forks
     dauerhaft oeffentlich - und ein meldepflichtiger Vorfall nach Art. 33
-    DSGVO mit 72-Stunden-Frist, kein Bug, den man wegrebased."""
-    import re
+    DSGVO mit 72-Stunden-Frist, kein Bug, den man wegrebased.
 
-    muster = re.compile(r"[\w.+-]+@[\w-]+\.[a-z]{2,}", re.I)
-    erlaubt = {"antonio.fotiadis.francisco@gmail.com", "noreply@anthropic.com"}
-    getrackt = subprocess.run(
-        ["git", "ls-files", "-z", "--", "*.jsonl"],
-        cwd=WURZEL,
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout.split("\0")
-    kandidaten = [
-        WURZEL / name
-        for name in getrackt
-        if name and name.split("/")[0] not in {"data", "site"}
-    ]
-    kandidaten += sorted(BESTAND.rglob("*.jsonl"))
-    assert any(p.is_relative_to(BESTAND) for p in kandidaten)
-    treffer = []
-    for pfad in kandidaten:
-        try:
-            inhalt = pfad.read_text(encoding="utf-8")
-        except (OSError, UnicodeDecodeError):
-            continue
-        gefunden = {t.lower() for t in muster.findall(inhalt)} - erlaubt
-        if gefunden:
-            treffer.append((str(pfad.relative_to(WURZEL)), sorted(gefunden)[:3]))
-    assert not treffer, f"Adressen in einer JSONL des oeffentlichen Repos: {treffer}"
+    Der Scan selbst steht in `scripts/waechter_leck.py` (`adressen_in_jsonl`):
+    Tests lesen keinen Quelltext als Text (Hermetik), darum liest der
+    Produktionscode. Geprüft wird jede getrackte JSONL außerhalb von `data/`
+    (dort prüft Stufe 0, `lecks`) - Beweis- und Fixture-JSONL eingeschlossen.
+    """
+    assert waechter_leck.adressen_in_jsonl(WURZEL) == []

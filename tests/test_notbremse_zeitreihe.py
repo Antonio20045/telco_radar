@@ -256,16 +256,18 @@ def test_panel_von_eins_und_eins_nennt_nie_geraeteraten(gerendert):
 
 def test_panel_von_o2_traegt_nur_die_24er_zahl_ohne_preis_nach_monat_24(gerendert):
     """Gegenprobe: die aufgeteilte Preisform trägt mit 24 Raten 24 Monate. Mit 36
-    Raten rechnet sie 36 Monate (Antonio, 22.11.2026), doch o2 nennt im Bestand
-    keinen Tarifpreis nach Monat 24: die 36er-Zeilen sind Lücken ohne Zahl und
-    haben darum kein Rechenweg-Panel (früher „24 Tarifmonate und 36 Geräteraten“)."""
+    Raten rechnet sie 36 Monate (Antonio, 22.11.2026). Seit 08.12.2026 (Antonio:
+    flacher Preis zählt bis zur letzten Rate) nennt o2 auch für die 36er-Zeilen
+    einen Preis nach Monat 24 - sie haben darum ein Rechenweg-Panel mit
+    „Kosten über 36 Monate“ (früher waren sie Lücken ohne Zahl und hatten kein
+    Panel)."""
     _, fragment = gerendert
     etiketten = {
         etikett.get_text(strip=True)
         for anbieter, inhalt in _panels(fragment)
         if anbieter == "o2" and (etikett := inhalt.select_one(".gr-zr-plabel"))
     }
-    assert etiketten == {"Kosten über 24 Monate"}, etiketten
+    assert etiketten == {"Kosten über 24 Monate", "Kosten über 36 Monate"}, etiketten
 
 
 def test_monatsnamen_sind_deutsch_auch_unter_englischem_locale(gerendert):

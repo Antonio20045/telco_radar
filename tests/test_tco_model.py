@@ -222,8 +222,16 @@ def test_36_raten_zaehlen_alle():
         1 + (24 × 29,99 + 12 × 34,99) + 36 × 30,00 + 39,99
       = 1 + (719,76 + 419,88) + 1.080,00 + 39,99 = 2.260,63 €
 
-    Ohne Preis ab Monat 25 ist die Zahl die Lücke „Tarifgrundpreis Monat 25–36“."""
+    Der flache Preis 29,99 € gilt bis zur letzten Rate (Antonio, 08.12.2026):
+    ohne Phase ist die Zahl 1 + 36 × 29,99 + 36 × 30,00 + 39,99 = 2.200,63 €.
+    Nur eine Phase, die mit Monat 24 endet, lässt die Zahl die Lücke
+    „Tarifgrundpreis Monat 25–36“ sein."""
     b = _buendel(laufzeit_monate=36)
+    flach = kosten_ueber(b)
+    assert (flach.gesamt, flach.luecken) == (2200.63, [])
+    assert flach.posten["Geräteraten über 36 Monate"] == 1080.0
+
+    b.tarif_phasen = [Preisphase(1, 24, 29.99)]
     ohne = kosten_ueber(b)
     assert (ohne.gesamt, ohne.luecken) == (None, ["Tarifgrundpreis Monat 25–36"])
     assert ohne.folgepreis_ab == 25
@@ -325,7 +333,9 @@ def test_der_pflichtfall_des_auftrags_congstar_xs_ergibt_1639_euro():
         1 + 36 × 15,00 + 36 × 30,50 + 0 = 1 + 540,00 + 1.098,00 = 1.639,00 €
 
     Weder 1.093,00 € (24 statt 36 Raten gerechnet) noch 1.459,00 € (nur 24
-    Tarifmonate, bis 22.11.2026) darf als Leitzahl auftauchen."""
+    Tarifmonate, bis 22.11.2026) darf als Leitzahl auftauchen. Der flache Preis
+    15,00 € gilt bis zur letzten Rate (Antonio, 08.12.2026); nur eine Phase, die
+    mit Monat 24 endet, ließe die Zahl eine Lücke sein."""
     b = _buendel(
         anbieter="congstar",
         tarif_name="Allnet Flat XS",
@@ -338,7 +348,14 @@ def test_der_pflichtfall_des_auftrags_congstar_xs_ergibt_1639_euro():
         sku_id="apple-iphone-17-pro-256gb-cosmic-orange",
     )
     ohne = kosten_ueber(b)
-    assert (ohne.gesamt, ohne.luecken) == (None, ["Tarifgrundpreis Monat 25–36"])
+    assert (ohne.gesamt, ohne.luecken) == (1639.0, [])
+
+    b.tarif_phasen = [Preisphase(1, 24, 15.0)]
+    mit_ende = kosten_ueber(b)
+    assert (mit_ende.gesamt, mit_ende.luecken) == (
+        None,
+        ["Tarifgrundpreis Monat 25–36"],
+    )
 
     b.tarif_phasen = [Preisphase(1, 36, 15.0)]
     ergebnis = kosten_ueber(b)

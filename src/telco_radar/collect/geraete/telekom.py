@@ -269,7 +269,7 @@ import json
 import logging
 import re
 from typing import Optional
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
@@ -323,10 +323,14 @@ def _produktlinks(html: str, basis_url: str) -> list[str]:
 def _passende_adresse(eintrag: dict, links: list[str]) -> str:
     """Die verlinkte Adresse DIESES Geraets - oder nichts.
 
-    Verglichen werden die drei Slugs, die der Eintrag selbst nennt. Damit
-    ist die Zuordnung eine Pruefung und keine Konstruktion: passt keine
-    der geernteten Adressen, bleibt das Feld leer und der Satz erbt die
-    Kategorieseite.
+    Verglichen werden die drei Slugs, die der Eintrag selbst nennt, je
+    als GANZES Pfadteil der Adresse. Ein blosser Teiltext reicht nicht:
+    „samsung-galaxy-s26" steht auch in „samsung-galaxy-s26plus" - mit
+    Teiltext bekam das Galaxy S26 die Adresse (und damit die Preise)
+    des Galaxy S26+ (belegt 08.12.2026, drei Laeufe lasen 91,60 € statt
+    70,80 €). Damit ist die Zuordnung eine Pruefung und keine
+    Konstruktion: passt keine der geernteten Adressen, bleibt das Feld
+    leer und der Satz erbt die Kategorieseite.
     """
     teile = [
         str(eintrag.get(feld) or "").strip()
@@ -335,7 +339,8 @@ def _passende_adresse(eintrag: dict, links: list[str]) -> str:
     if not all(teile):
         return ""
     for link in links:
-        if all(f"/{teil}" in link for teil in teile):
+        segmente = [s for s in urlparse(link).path.split("/") if s]
+        if all(teil in segmente for teil in teile):
             return link
     return ""
 

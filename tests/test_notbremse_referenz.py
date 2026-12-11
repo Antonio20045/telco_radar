@@ -9,9 +9,10 @@ Gerendert aus dem Bestand vom 2026-10-03; darin werden die Vodafone-Bündel zwei
 Modelle zur Schätzung bzw. zum Satz mit abgelaufener Aktion. Orakel ist diese
 Änderung selbst, die übrigen Vodafone-Zeilen bleiben „Referenz“ (Gegenprobe).
 Gelesen werden die Zeilen MIT Zahl. Zeilen ohne Zahl sind im Bestand die mit
-veraltetem Preis („Preis veraltet“) und die mit 36 Raten ohne belegten Tarifpreis
-nach Monat 24 („Tarifpreis nach Monat 24 nicht belegt“, Antonio 22.11.2026), beides
-benannte Lücken.
+veraltetem Preis („Preis veraltet“), eine benannte Lücke. Seit 08.12.2026
+(Antonio: flacher Preis zählt bis zur letzten Rate) gibt es die 36er-Lücke
+(„Tarifpreis nach Monat 24 nicht belegt“) nicht mehr - die 36-Raten-Zeilen
+haben jetzt eine Zahl und stehen in den gelesenen Zeilen.
 """
 
 from __future__ import annotations
@@ -68,8 +69,8 @@ def delta_zellen(tmp_path_factory) -> dict[str, list[str]]:
         for z in liste
         if not z.get("data-gesamt")
     }
-    assert ohne_zahl <= {"Preis veraltet", LUECKE_NACH_24}, ohne_zahl
-    assert LUECKE_NACH_24 in ohne_zahl, "die 36er-Lücke fehlt - der Fall prüft nichts"
+    assert ohne_zahl <= {"Preis veraltet"}, ohne_zahl
+    assert "Preis veraltet" in ohne_zahl, "keine Zeile ohne Zahl - der Fall prüft nichts"
     return {
         modell: [
             z.select_one(".gr-bnd-delta").get_text(" ", strip=True)

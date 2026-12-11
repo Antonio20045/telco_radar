@@ -320,8 +320,9 @@ def test_rechnung_24_raten_young(saetze):
     assert kosten.gesamt == round(24 * 24.99 + 24 * 65.0 + 7.0 + 0.0, 2) == 2166.76
 
 
-def test_36_raten_young_nennt_die_luecke_statt_den_preis_zu_raten(saetze):
-    """Kein Preis ab Monat 25 belegt: keine Zahl, die Lücke - nie 29,99 € über 36."""
+def test_36_raten_young_zaehlt_den_flachen_preis(saetze):
+    """Der flache Young-Preis gilt bis zur letzten Rate (Antonio, 08.12.2026):
+    1 + 36 × 29,99 + 36 × 43,50 + 0 = 1 + 1.079,64 + 1.566,00 = 2.646,64 €."""
     b = next(
         b
         for b in _buendel(saetze).buendel
@@ -330,7 +331,8 @@ def test_36_raten_young_nennt_die_luecke_statt_den_preis_zu_raten(saetze):
 
     kosten = kosten_ueber(b)
 
-    assert kosten.gesamt is None and kosten.folgepreis_ab == 25
+    assert (kosten.monate, kosten.luecken) == (36, [])
+    assert kosten.gesamt == 2646.64
 
 
 def _baue_seite(tmp_path, saetze, billig: bool | None):

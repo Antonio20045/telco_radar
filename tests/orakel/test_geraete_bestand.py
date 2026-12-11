@@ -155,7 +155,7 @@ def gw_zeitraum(buendel: dict, blaetter: dict) -> int | None:
 def _gw_nur_grundpreis(phasen: list[dict]) -> bool:
     """Eine einzige Phase ab Monat 1 ohne Ende ist keine Phasentabelle, sondern der
     Grundpreis, wie der Leser eines Produktinformationsblatts ohne Tabelle ihn
-    schreibt: sie nennt keinen Monat nach der Bindung."""
+    schreibt: der flache Preis, der bis zur letzten Rate gilt (Antonio, 08.12.2026)."""
     return (
         len(phasen) == 1
         and int(phasen[0].get("von_monat") or 1) == 1
@@ -165,11 +165,12 @@ def _gw_nur_grundpreis(phasen: list[dict]) -> bool:
 
 def _gw_tarif_cent(buendel: dict, blaetter: dict, monate: int) -> int | None:
     """Der Tarif in jedem Monat 1 bis `monate` zum Preis der EINEN Phase, die den
-    Monat nennt, in Cent. Ohne Blatt-Phasen gilt der gemessene Preis bis zum Ende
-    der Bindung (ohne Bindung 24 Monate), ebenso der Betrag einer einzigen Phase
-    ab Monat 1 ohne Ende (`_gw_nur_grundpreis`) - für jeden Anbieter gleich. Ein
-    Monat ohne genau eine Phase ist eine Lücke (None), nie der fortgeschriebene
-    letzte Preis."""
+    Monat nennt, in Cent. Ohne Blatt-Phasen gilt der gemessene Preis als flacher
+    Preis bis zur letzten Rate (Antonio, 08.12.2026), ebenso der Betrag einer
+    einzigen Phase ab Monat 1 ohne Ende (`_gw_nur_grundpreis`) - für jeden
+    Anbieter gleich. Ein Monat ohne genau eine Phase ist eine Lücke (None), nie
+    der fortgeschriebene letzte Preis: eine Phase, die mit Monat 24 endet, nennt
+    den Preis danach nicht."""
     phasen = _gw_phasen(buendel, blaetter)
     grundpreis = buendel.get("tarif_monatlich")
     if _gw_nur_grundpreis(phasen):
@@ -177,9 +178,7 @@ def _gw_tarif_cent(buendel: dict, blaetter: dict, monate: int) -> int | None:
     if not phasen:
         if grundpreis is None:
             return None
-        bindung = _gw_bindung(buendel, blaetter)
-        bis = bindung if bindung else _GW_HORIZONT
-        phasen = [{"von_monat": 1, "bis_monat": bis, "betrag": grundpreis}]
+        phasen = [{"von_monat": 1, "bis_monat": None, "betrag": grundpreis}]
     summe = 0
     for monat in range(1, monate + 1):
         nennen = [
@@ -216,10 +215,11 @@ def _gw_leitzahl(buendel: dict, blaetter: dict) -> tuple:
 
     Kosten über H Monate = Anzahlung + Anschlusspreis + Versand + alle N Geräteraten
     + Tarif in jedem Monat 1 bis H (Antonio, 22.11.2026: was der Kunde in H Monaten
-    zahlt, bei 36 Raten also 36 Tarifmonate). Den Tarifpreis eines Monats nach der
-    Bindung gibt es nur, wo eine Phase den Monat nennt (`_gw_tarif_cent`), sonst ist
-    die Zahl eine Lücke. Ein zusammengelegter Bündelbetrag (1&1) trägt H × Betrag und
-    gilt nur für H = N. Fehlt ein Posten, gibt es keine Zahl."""
+    zahlt, bei 36 Raten also 36 Tarifmonate). Der flache Tarifpreis gilt bis zur
+    letzten Rate (Antonio, 08.12.2026); nur wo eine Phase mit Monat 24 endet, ohne
+    dass ein Folgepreis genannt wird, nennt `_gw_tarif_cent` den Preis danach
+    nicht - dann ist die Zahl eine Lücke. Ein zusammengelegter Bündelbetrag (1&1)
+    trägt H × Betrag und gilt nur für H = N. Fehlt ein Posten, gibt es keine Zahl."""
     monate = gw_zeitraum(buendel, blaetter)
     if monate is None:
         return None, None
@@ -567,13 +567,13 @@ _GW_PFLICHT_TARIF = "Allnet Flat S"
 _GW_PFLICHT_BAND = "m"
 _GW_PFLICHT_LEITZAHL = "1.220,99 €"
 _GW_PFLICHT_RATEN = {24: 3000, 36: 2000}
-_GW_PFLICHT_SOLL = {24: 122099, 36: None}
+_GW_PFLICHT_SOLL = {24: 122099, 36: 146099}
 """Je Zahlweise die Kosten über H Monate. 24 Raten (H 24): 1 + 24 × 20,00 +
 24 × 30,00 + 15,00 + 4,99 Pflichtversand congstar (Ziel 1b, 05.11.2026) = 1.220,99 €.
-36 Raten (H 36): eine Lücke, weil das Produktinformationsblatt keine Phasentabelle
-trägt und den Tarif ab Monat 25 nicht nennt (`_gw_nur_grundpreis`); der Bestand hat am
-Bündel keine Phase. Mit einer belegten Phase 1 bis 36 wären es 1 + 36 × 20,00 +
-36 × 20,00 + 15,00 + 4,99 = 1.460,99 € (`test_gw_leitzahl_...`)."""
+36 Raten (H 36): der flache Preis 20,00 € gilt bis zur letzten Rate (Antonio,
+08.12.2026): 1 + 36 × 20,00 + 36 × 20,00 + 15,00 + 4,99 = 1.460,99 €. Das
+Produktinformationsblatt trägt keine Phasentabelle, der Bestand hat am Bündel
+keine Phase - der Preis ist flach, keine Lücke."""
 _GW_LUECKE_AB_25 = "Tarifpreis nach Monat {} nicht belegt"
 """Die Lücke der Seite hinter der Mindestlaufzeit; `{}` ist das letzte belegte Monat."""
 
@@ -688,9 +688,8 @@ def test_leitzahl_des_pflichtfalls_am_bestand(gw_seite):
 
     Der Pflichtfall trägt zwei Zahlweisen (24 x 30,00 EUR und 36 x 20,00 EUR).
     Jede rechnet über ihren Zeitraum: 24 Raten 1.220,99 EUR über 24 Monate; 36
-    Raten über 36 Monate - der Tarif zählt dann 36 Monate, und weil das Blatt den
-    Preis ab Monat 25 nicht nennt, ist die Zahl eine benannte Lücke (Antonio,
-    22.11.2026), die Zeile nennt „Tarifpreis nach Monat 24 nicht belegt“. Der
+    Raten 1.460,99 EUR über 36 Monate - der Tarif zählt dann 36 Monate, und der
+    flache Preis 20,00 € gilt bis zur letzten Rate (Antonio, 08.12.2026). Der
     Rechenweg der jüngsten Messung nennt die des Horizonts
     (24): die Zeitreihe führt je (Anbieter, Tag) ein Bündel, und bei zwei
     Zeiträumen am selben Tag gewinnt der des Horizonts."""
@@ -705,7 +704,7 @@ def test_leitzahl_des_pflichtfalls_am_bestand(gw_seite):
     soll_je = _gw_pflicht_soll(je_laufzeit, blaetter)
     assert {n: c for n, (c, _h) in soll_je.items()} == _GW_PFLICHT_SOLL
     assert {n: h for n, (_c, h) in soll_je.items()} == {24: 24, 36: 36}
-    assert soll_je[36][0] is None, "36 Raten: ohne belegten Folgepreis keine Zahl"
+    assert soll_je[36][0] == 146099, "36 Raten: flacher Preis 20,00 € über 36 Monate"
 
     block = _gw_paar_block(gw_seite["fragment"], _GW_PFLICHT_MODELL, _GW_PFLICHT_BAND)
     assert block, f"Paar {_GW_PFLICHT_MODELL}/{_GW_PFLICHT_BAND} fehlt im Fragment"
@@ -843,15 +842,16 @@ def test_monatsschnitt_und_restschuld_des_pflichtfalls_am_bestand(gw_seite):
     eine Restschuld-Zeile wäre eine erfundene Schuld. Geprüft wird je Zahlweise
     Ø/Monat = Kosten ÷ H im Rechenweg der Zeile und im Rechenweg-Panel der
     Zeitreihe, jedes Panel mit dem Etikett seines Zeitraums - und nirgends eine
-    Restschuld. Die 36er-Zahlweise hat seit 22.11.2026 keine Zahl (Preis nach Monat
-    24 nicht belegt): ihre Zeile trägt weder Ø/Monat noch eine Restschuld, und es
-    gibt keinen Rechenweg zu ihr."""
+    Restschuld. Die 36er-Zahlweise hatte bis 08.12.2026 keine Zahl (Preis nach
+    Monat 24 nicht belegt); seitdem trägt sie ihre Zahl (1.460,99 €,
+    Ø 40,58 €/Monat): der flache Preis gilt bis zur letzten Rate (Antonio,
+    08.12.2026)."""
     tco, blaetter, _db = _gw_rohdaten(gw_seite["bestand"])
     _soll, je_laufzeit, _tage = _gw_pflichtbuendel(tco, blaetter)
     soll_je = _gw_pflicht_soll(je_laufzeit, blaetter)
     assert {
         n: None if c is None else _gw_o_monat(c, h) for n, (c, h) in soll_je.items()
-    } == {24: {_gw_Dez("50.87")}, 36: None}
+    } == {24: {_gw_Dez("50.87")}, 36: {_gw_Dez("40.58")}}
 
     block = _gw_paar_block(gw_seite["fragment"], _GW_PFLICHT_MODELL, _GW_PFLICHT_BAND)
     vorlagen = re.findall(
@@ -1235,9 +1235,10 @@ def test_geraete_tco_csv_gegen_die_eigene_rechnung(gw_seite):
     """site/exporte/geraete-tco.csv desselben Renders: Jede Bündel-Zeile
     aus ihren eigenen Postenspalten nachgerechnet (Zuzahlung + 24 × Tarif
     + Rate × Laufzeit + Anschluss + Versand, Zeitraum H = 24; bei 36 Raten ist H 36
-    und der Tarif zählt 36 Monate, Antonio 22.11.2026: dort trägt die Zeile nur dann
-    eine Zahl, wenn die Quelle den Tarifpreis nach Monat 24 belegt, sonst keine
-    Zahl und die Lücke „Tarifpreis nach Monat 24 nicht belegt“; Bündelform:
+    und der Tarif zählt 36 Monate - der flache Preis gilt bis zur letzten Rate
+    (Antonio, 08.12.2026). Nur wo eine Phase mit Monat 24 endet und kein
+    Folgepreis genannt wird, trägt die Zeile keine Zahl, sondern die Lücke
+    „Tarifpreis nach Monat 24 nicht belegt“; Bündelform:
     Bündelbetrag × Laufzeit + Zuzahlung + Anschluss), und ihr Zeitraum H
     steht in der Spalte „Leitzahl-Zeitraum Monate“. SIM-only-Zeilen prüft der
     EIGENE Test mit dem fachlichen Soll inklusive Anschlusspreis (P0.8/A4) -
@@ -1282,9 +1283,21 @@ def test_geraete_tco_csv_gegen_die_eigene_rechnung(gw_seite):
                 + _gw_versand(r["Anbieter"])
             )
         elif lz and tarif is not None and rate is not None:
-            soll = None
-            if r["Status"] != "Aktion abgelaufen" and "veraltet" not in r["Lücke"]:
+            # 36 Raten: der flache Preis gilt bis zur letzten Rate (Antonio,
+            # 08.12.2026). Nur wo die Zeile die Lücke "Tarifpreis nach Monat 24
+            # nicht belegt" nennt (eine Phase endet mit Monat 24, kein
+            # Folgepreis), gibt es keine Zahl.
+            if "Tarifpreis nach Monat 24 nicht belegt" in r["Lücke"]:
+                soll = None
                 ohne_folgepreis.append(r)
+            else:
+                soll = (
+                    (zu or 0)
+                    + tarif * monate
+                    + rate * int(lz)
+                    + (anschluss or 0)
+                    + _gw_versand(r["Anbieter"])
+                )
         else:
             soll = None
         ist = _n(_gw_leitzahl_aus_zeile(r))
@@ -1310,10 +1323,12 @@ def test_geraete_tco_csv_gegen_die_eigene_rechnung(gw_seite):
     assert not abweich, (
         f"{len(abweich)} CSV-Zeilen widersprechen ihren eigenen Posten: {abweich[:5]}"
     )
-    assert len(ohne_folgepreis) >= 1500, (
-        f"nur {len(ohne_folgepreis)} Zeilen mit 36 Raten ohne belegten Folgepreis - "
-        "der Test greift nicht mehr"
-    )
+    # Im Bestand vom 03.10.2026 nennt keine 36-Raten-Zeile mehr die Lücke
+    # "Tarifpreis nach Monat 24 nicht belegt" - der flache Preis gilt seit
+    # 08.12.2026 bis zur letzten Rate. Die Lückenliste bleibt, damit eine Zeile
+    # mit echter Phasen-Ende (Phase bis Monat 24, kein Folgepreis) hier weiter
+    # ohne Zahl und mit benannter Lücke stehen muss; der Pfad ist in den
+    # Einheitstests belegt (test_geraete_rechnung_zeile.py).
     stumm = [
         (r["Anbieter"], r["Tarif"])
         for r in ohne_folgepreis
@@ -2195,13 +2210,11 @@ def test_pr_fuenf_leitzahlen_gegen_die_historie_nachgerechnet(gw_seite):
 
     Definition (Antonio, 22.11.2026): Kosten ueber H = max(Ratenlaufzeit, Tarifbindung)
     Monate = Anzahlung + Tarif in JEDEM der H Monate + ALLE Geraeteraten +
-    Anschlusspreis + Versand. Den Tarifpreis eines Monats nach der Bindung gibt es
-    nur, wo eine Phase ihn nennt; sonst ist die Zahl eine Luecke (None), die Seite
-    zeigt keine Zahl. Der Bestand hat am Buendel keine Phase und sein Blatt keinen
-    Preis ab Monat 25: jede 36er-Zahlweise ausser 1&1 ist eine Luecke
-    (`test_pr_mit_belegter_phase_...` rechnet dieselben Saetze mit Phase). Bei einem
-    zusammengelegten Buendelmonatspreis (1&1) tritt dieser Betrag ueber H an die
-    Stelle von Tarif UND Rate (seit 20.11.2026 alle Monate
+    Anschlusspreis + Versand. Der flache Tarifpreis gilt bis zur letzten Rate
+    (Antonio, 08.12.2026); nur wo eine Phase mit Monat 24 endet und kein
+    Folgepreis genannt wird, ist die Zahl eine Luecke (None), die Seite zeigt
+    keine Zahl. Bei einem zusammengelegten Buendelmonatspreis (1&1) tritt dieser
+    Betrag ueber H an die Stelle von Tarif UND Rate (seit 20.11.2026 alle Monate
     der Laufzeit; die Abloese „24 + 12“ ist entfallen).
 
     Rundung offen benannt: jeder Monatsbetrag wird als ganze Cent gelesen
@@ -2211,19 +2224,19 @@ def test_pr_fuenf_leitzahlen_gegen_die_historie_nachgerechnet(gw_seite):
     Nachgerechnet am Schnappschuss, je juengste Messung der Laufzeit:
       congstar / iPhone 18 Pro 256 / Allnet Flat XS
         24 Raten: 199,00 + 24 x 15,00 + 24 x 49,50 + 15,00 + 4,99  = 1.766,99 EUR
-        36 Raten: Luecke (Tarifpreis nach Monat 24 nicht belegt)
+        36 Raten: 199,00 + 36 x 15,00 + 36 x 33,00 + 15,00 + 4,99  = 1.946,99 EUR
       o2 / iPhone 18 Pro 256 / Unlimited M
         24 Raten: 7,00 + 24 x 24,99 + 24 x 65,00 + 0,00 + 6,99  = 2.173,75 EUR
-        36 Raten: Luecke
+        36 Raten: 1,00 + 36 x 24,99 + 36 x 43,50 + 0,00 + 6,99  = 2.473,63 EUR
       Vodafone / iPhone 18 Pro 256 / Mobil XS
         12 Raten: 0,99 + 24 x 31,95 + 12 x 120,00 + 0,00 + 9,98 = 2.217,77 EUR
         24 Raten: 0,99 + 24 x 31,95 + 24 x 60,00 + 0,00 + 9,98 = 2.217,77 EUR
-        36 Raten: Luecke
+        36 Raten: 0,99 + 36 x 31,95 + 36 x 40,00 + 0,00 + 9,98 = 2.601,17 EUR
       1&1 / iPhone 18 Pro 256 / All-Net-Flat S, Buendelbetrag
         36 Monate:  420,00 einmalig + 36 x 49,99 + 39,90    = 2.259,54 EUR
       congstar / Galaxy S26 Ultra 256 / Allnet Flat S
         24 Raten: 119,00 + 24 x 20,00 + 24 x 43,50 + 15,00 + 4,99  = 1.662,99 EUR
-        36 Raten: Luecke
+        36 Raten: 119,00 + 36 x 20,00 + 36 x 29,00 + 15,00 + 4,99  = 1.902,99 EUR
     Verglichen wird nur mit der Zeile derselben Ratenlaufzeit.
     """
     historie = _pf_historie(gw_seite["bestand"])
@@ -2231,15 +2244,15 @@ def test_pr_fuenf_leitzahlen_gegen_die_historie_nachgerechnet(gw_seite):
     o2_tarif = "o2-mobile-unlimited-m-mit-100-mbit-s-24-mon"
     faelle = (
         ("apple-iphone-18-pro-256", "congstar", "allnet-flat-xs", 24, 176699),
-        ("apple-iphone-18-pro-256", "congstar", "allnet-flat-xs", 36, None),
+        ("apple-iphone-18-pro-256", "congstar", "allnet-flat-xs", 36, 194699),
         ("apple-iphone-18-pro-256", "o2", o2_tarif, 24, 217375),
-        ("apple-iphone-18-pro-256", "o2", o2_tarif, 36, None),
+        ("apple-iphone-18-pro-256", "o2", o2_tarif, 36, 247363),
         ("apple-iphone-18-pro-256", "vodafone", "mobil-xs", 12, 221777),
         ("apple-iphone-18-pro-256", "vodafone", "mobil-xs", 24, 221777),
-        ("apple-iphone-18-pro-256", "vodafone", "mobil-xs", 36, None),
+        ("apple-iphone-18-pro-256", "vodafone", "mobil-xs", 36, 260117),
         ("apple-iphone-18-pro-256", "1-1", "1-1-all-net-flat-s", 36, 225954),
         ("samsung-galaxy-s26-ultra-256", "congstar", "allnet-flat-s", 24, 166299),
-        ("samsung-galaxy-s26-ultra-256", "congstar", "allnet-flat-s", 36, None),
+        ("samsung-galaxy-s26-ultra-256", "congstar", "allnet-flat-s", 36, 190299),
     )
     zeilen = _pr_buendelzeilen(gw_seite)
     geprueft, luecken, fehler = 0, 0, []
@@ -2277,7 +2290,7 @@ def test_pr_fuenf_leitzahlen_gegen_die_historie_nachgerechnet(gw_seite):
             )
             if not gezeigt or ist != soll:
                 fehler.append((modell, slug, laufzeit, gezeigt, soll))
-    assert geprueft >= 6 and luecken >= 4, (
+    assert geprueft >= 10 and luecken == 0, (
         f"nur {geprueft} Zahlen und {luecken} Luecken geprueft - der Lookup greift "
         "ins Leere"
     )
@@ -2301,7 +2314,9 @@ def test_pr_mit_belegter_phase_hat_jede_36er_zahlweise_eine_handrechnung(gw_seit
       Vodafone Mobil XS, Phase 1-24 zu 31,95 und ab Monat 25 zu 49,95 (Beispielpreis):
         0,99 + 24 x 31,95 + 12 x 49,95 + 36 x 40,00 + 0,00 + 9,98 = 0,99 + 766,80
         + 599,40 + 1.440 + 9,98 = 2.817,17 EUR
-      Gegenprobe: ohne die Phase bleibt es eine Luecke.
+      Gegenprobe: eine Phase, die mit Monat 24 endet und keinen Folgepreis nennt,
+      bleibt eine Lücke - nur der flache Preis trägt bis zur letzten Rate
+      (Antonio, 08.12.2026).
     """
     historie = _pf_historie(gw_seite["bestand"])
     _tco, blaetter, _db = _gw_rohdaten(gw_seite["bestand"])
@@ -2333,7 +2348,6 @@ def test_pr_mit_belegter_phase_hat_jede_36er_zahlweise_eine_handrechnung(gw_seit
     )
     for modell, slug, tarifteil, phasen, soll in faelle:
         satz = _pf_letzte_messung(historie, modell, slug, tarifteil, 36)
-        assert pf_leitzahl_cent(satz, blaetter) is None, (slug, tarifteil)
         mit = dict(
             satz,
             tarif_phasen=[
@@ -2342,11 +2356,36 @@ def test_pr_mit_belegter_phase_hat_jede_36er_zahlweise_eine_handrechnung(gw_seit
             ],
         )
         assert pf_leitzahl_cent(mit, blaetter) == soll, (slug, tarifteil, phasen)
-        ohne_beleg = dict(
-            mit, tarif_phasen=[dict(p, beleg="") for p in mit["tarif_phasen"]]
+        # Der nackte Satz trägt seit 08.12.2026 seine Zahl über den flachen Preis
+        # (Antonio, 08.12.2026) - eine Phase ohne Beleg ist keine: eine unbelegte
+        # Phase mit falschem Preis darf das Ergebnis nicht ändern, es bleibt die
+        # flache Zahl.
+        flach = pf_leitzahl_cent(satz, blaetter)
+        assert flach is not None, (slug, tarifteil)
+        falsch = dict(
+            mit,
+            tarif_phasen=[
+                dict(p, betrag=99.0, beleg="") for p in mit["tarif_phasen"]
+            ],
         )
-        assert pf_leitzahl_cent(ohne_beleg, blaetter) is None, (
+        assert pf_leitzahl_cent(falsch, blaetter) == flach, (
             "eine Phase ohne Beleg ist keine",
+            slug,
+        )
+        # Gegenprobe: eine Phase nur bis Monat 24 nennt den Preis danach nicht.
+        nur_bis_24 = dict(
+            satz,
+            tarif_phasen=[
+                {
+                    "von_monat": 1,
+                    "bis_monat": 24,
+                    "betrag": phasen[0][2],
+                    "beleg": beleg,
+                }
+            ],
+        )
+        assert pf_leitzahl_cent(nur_bis_24, blaetter) is None, (
+            "eine Phase bis Monat 24 ohne Folgepreis ist weiter eine Lücke",
             slug,
         )
 
@@ -2942,3 +2981,4 @@ def test_der_name_der_grafik_nennt_die_zeitraeume_die_darin_liegen(gw_seite):
         f"{len(falsch)} Grafiken nennen einen anderen Zeitraum als ihre Kurven: "
         f"{falsch[:3]}"
     )
+

@@ -4,14 +4,16 @@ Gerechnet wird über H = größerer Wert aus Ratenlaufzeit N und Tarifbindung (1
 24 → 24, 36 → 36; 1&1 ein Vertrag über 36). Die Karte, die Zeitreihe und der Export
 lesen dieselbe Zahl aus `tco_kosten.kosten_ueber`. Der Tarif zählt in jedem der H
 Monate (Antonio, 22.11.2026, ersetzt „Monat 25 bis 36 nur die Rate“ vom 10.10.2026):
-bei 36 Raten 36 Monate Tarif und 36 Raten. Den Preis nach der Bindung muss die
-Quelle nennen; ohne ihn ist die 36er-Zahl eine benannte Lücke, nie geschätzt.
+bei 36 Raten 36 Monate Tarif und 36 Raten. Der flache Preis gilt bis zur letzten
+Rate (Antonio, 08.12.2026); nur eine Phase, die mit Monat 24 endet und keinen
+Folgepreis nennt, lässt die 36er-Zahl eine benannte Lücke sein, nie geschätzt.
 Gegenproben: 12 und 24 Raten tragen weiter dieselbe Zahl wie bisher, 1&1 ebenso.
 
 Prüfrunde DK23: für jeden Anbieter gilt dieselbe Regel für die Monate nach der
 Bindung. Eine einzige Phase „ab Monat 1, ohne Ende“ (so schreibt der Leser eines
-Produktinformationsblatts ohne Phasentabelle den Grundpreis) belegt Monat 25 bis 36
-nicht und ergibt bei jedem Anbieter dieselbe Lücke; eine Tabelle, die Monat 25
+Produktinformationsblatts ohne Phasentabelle den Grundpreis) gilt als flacher Preis
+bis zur letzten Rate und ergibt bei jedem Anbieter dieselbe Zahl; eine Phase, die
+mit Monat 24 endet, ergibt dieselbe Lücke; eine Tabelle, die Monat 25
 ausdrücklich nennt, dieselbe Zahl.
 """
 
@@ -109,16 +111,30 @@ def test_36_raten_rechnen_36_tarifmonate():
 
 
 def test_ohne_preis_ab_monat_25_ist_die_36er_karte_eine_benannte_luecke():
-    """Gegenprobe: nennt keine Phase Monat 25 bis 36, gibt es keine Zahl; die Lücke
-    heißt „Tarifgrundpreis Monat 25–36“, die Seite „nicht belegt“ (vorher trug die
-    Karte 1 + 24 × 15 + 36 × 30,50 = 1.459,00 €)."""
+    """Gegenprobe: nennt eine Phase nur Monat 1 bis 24, gibt es keine Zahl; die Lücke
+    heißt „Tarifgrundpreis Monat 25–36“, die Seite „nicht belegt“. Der flache Preis
+    15,00 € gilt bis zur letzten Rate (Antonio, 08.12.2026): ohne Phase trägt die
+    Karte 1 + 36 × 15 + 36 × 30,50 = 1.639,00 € (vorher 1.459,00 € mit 24
+    Tarifmonaten)."""
     k = _karte(_getrennt(36, 30.5, phasen=False))
-    assert k["gesamt"] is None
-    assert not k["belastbar"]
-    assert f"{POSTEN_TARIF} Monat 25–36" in k["luecken"]
-    assert "nach Monat 24 nicht belegt" in k["leer_grund"], k["leer_grund"]
-    assert k["luecke_kurz"] == "Tarifpreis nach Monat 24 nicht belegt"
-    assert kosten_ueber(_getrennt(36, 30.5, phasen=False)).folgepreis_ab == 25
+    assert k["gesamt"] == 1639.0
+    assert k["belastbar"]
+    mit_ende = _karte(
+        _getrennt(36, 30.5, phasen=False, tarif_phasen=[Preisphase(1, 24, 15.0)])
+    )
+    assert mit_ende["gesamt"] is None
+    assert not mit_ende["belastbar"]
+    assert f"{POSTEN_TARIF} Monat 25–36" in mit_ende["luecken"]
+    assert "nach Monat 24 nicht belegt" in mit_ende["leer_grund"], mit_ende[
+        "leer_grund"
+    ]
+    assert mit_ende["luecke_kurz"] == "Tarifpreis nach Monat 24 nicht belegt"
+    assert (
+        kosten_ueber(
+            _getrennt(36, 30.5, phasen=False, tarif_phasen=[Preisphase(1, 24, 15.0)])
+        ).folgepreis_ab
+        == 25
+    )
 
 
 def test_12_und_24_raten_tragen_weiter_24_monate():
@@ -240,12 +256,13 @@ def _karten_je_anbieter(tarife: dict, laufzeit: int) -> dict:
     }
 
 
-def test_dieselbe_auskunft_ergibt_bei_jedem_anbieter_dieselbe_36er_luecke():
+def test_dieselbe_auskunft_ergibt_bei_jedem_anbieter_dieselbe_36er_zahl():
     """congstar: das Produktinformationsblatt ohne Phasentabelle, gelesen vom
     PIB-Leser (er schreibt den Grundpreis als Phase „ab Monat 1, ohne Ende“);
     o2: dieselben Angaben ohne Phasen. Beide nennen 15,00 €, 24 Monate Bindung und
-    nichts zu Monat 25 bis 36; beide haben keine 36er-Zahl, sondern dieselbe
-    benannte Lücke (vorher 1.459,00 € bzw. 1.639,00 € und eine Lücke bei o2)."""
+    nichts zu Monat 25 bis 36; beide tragen seit 08.12.2026 dieselbe Zahl
+    1.639,00 € (flacher Preis bis zur letzten Rate, Antonio) - vorher dieselbe
+    benannte Lücke (1.459,00 € bzw. 1.639,00 € und eine Lücke bei o2)."""
     congstar = lies_text(PIB_OHNE_PHASEN, url="https://example.de/pib").als_dict()
     assert congstar["preisphasen"] == [
         {"von_monat": 1, "bis_monat": None, "betrag": 15.0}
@@ -254,10 +271,15 @@ def test_dieselbe_auskunft_ergibt_bei_jedem_anbieter_dieselbe_36er_luecke():
     sechsunddreissig = _karten_je_anbieter(tarife, 36)
     for anbieter in ("congstar", "o2"):
         k = sechsunddreissig[anbieter]
-        assert k["gesamt"] is None, (anbieter, k["gesamt"])
-        assert f"{POSTEN_TARIF} Monat 25–36" in k["luecken"], k["luecken"]
-        assert k["luecke_kurz"] == "Tarifpreis nach Monat 24 nicht belegt"
-        assert k["nach_bindung"] is None, (anbieter, k["nach_bindung"])
+        assert k["gesamt"] == 1639.0, (anbieter, k["gesamt"])
+        # „Boni und Rabatte“ ist ein Hinweis, keine Lücke: die Karte trägt ihn auch
+        # mit Zahl. Entscheidend ist, dass die Lücke nach Monat 24 weg ist.
+        assert f"{POSTEN_TARIF} Monat 25–36" not in k["luecken"], k["luecken"]
+    # Der Folgepreis nach der Bindung ist bei beiden der flache Preis 15,00 €
+    # (congstar aus der Blatt-Phase „ab Monat 1, ohne Ende“, o2 aus dem flachen
+    # Monatspreis); die Lückenliste ist bei beiden dieselbe.
+    assert sechsunddreissig["congstar"]["nach_bindung"] == 15.0
+    assert sechsunddreissig["o2"]["nach_bindung"] == 15.0
     assert sechsunddreissig["congstar"]["luecken"] == sechsunddreissig["o2"]["luecken"]
     vierundzwanzig = _karten_je_anbieter(tarife, 24)
     assert {a: k["gesamt"] for a, k in vierundzwanzig.items()} == {

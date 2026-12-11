@@ -90,13 +90,18 @@ def test_36_raten_mit_belegtem_dauerpreis_zaehlen_36_tarifmonate():
 
 
 def test_36_raten_ohne_beleg_fuer_monat_25_bis_36_sind_eine_luecke():
-    """Der gemessene Preis ist nur bis zum Ende der Bindung belegt; Monat 25 bis 36
-    stehen nicht da. Nicht geschätzt, nicht fortgeschrieben (vorher 2.631,75 €)."""
+    """Der flache Preis 59,95 € gilt bis zur letzten Rate (Antonio, 08.12.2026):
+    1 + 36 × 59,95 + 36 × 32,00 + 39,95 = 3.351,15 €. Nur eine Phase, die mit
+    Monat 24 endet, nennt den Preis danach nicht: dann ist die Zahl die Lücke,
+    nicht geschätzt, nicht fortgeschrieben (vorher 2.631,75 €)."""
     k = kosten_ueber(_telekom(36))
-    assert k.gesamt is None
-    assert k.luecken == [LUECKE_AB_25]
-    assert k.folgepreis_ab == 25
+    assert (k.gesamt, k.luecken) == (3351.15, [])
     assert k.tarifmonate == 36
+    mit_ende = kosten_ueber(_telekom(36, [_dauerhaft(59.95, 24)]))
+    assert mit_ende.gesamt is None
+    assert mit_ende.luecken == [LUECKE_AB_25]
+    assert mit_ende.folgepreis_ab == 25
+    assert mit_ende.tarifmonate == 36
 
 
 def test_der_aktionspreis_wird_nie_ueber_die_aktion_hinaus_fortgeschrieben():
@@ -180,8 +185,9 @@ def test_ein_zeitraum_unter_der_bindung_bleibt_eine_luecke():
 
 
 def test_seite_nennt_36_monate_und_bei_luecke_den_grund():
-    """Karte: Etikett „Kosten über 36 Monate“ mit Zahl; ohne Preis nach Monat 24 keine
-    Zahl und der Satz, der es benennt."""
+    """Karte: Etikett „Kosten über 36 Monate“ mit Zahl - der flache Preis gilt bis
+    zur letzten Rate (Antonio, 08.12.2026); nur eine Phase, die mit Monat 24
+    endet, lässt die Karte ohne Zahl und mit dem Satz, der es benennt."""
     mit = karten._karte(
         _telekom(36, [_dauerhaft(59.95, 36)]),
         None,
@@ -194,9 +200,19 @@ def test_seite_nennt_36_monate_und_bei_luecke_den_grund():
     assert mit["label"] == "Kosten über 36 Monate"
     assert mit["gesamt"] == 3351.15
     ohne = karten._karte(_telekom(36), None, None, None, {}, zustand="neu", heute=HEUTE)
-    assert ohne["gesamt"] is None
-    assert "nach Monat 24 nicht belegt" in ohne["leer_grund"]
-    assert ohne["rechnung_luecken"] == ["Tarifpreis nach Monat 24 nicht belegt"]
+    assert ohne["gesamt"] == 3351.15 and ohne["belastbar"]
+    mit_ende = karten._karte(
+        _telekom(36, [_dauerhaft(59.95, 24)]),
+        None,
+        None,
+        None,
+        {},
+        zustand="neu",
+        heute=HEUTE,
+    )
+    assert mit_ende["gesamt"] is None
+    assert "nach Monat 24 nicht belegt" in mit_ende["leer_grund"]
+    assert mit_ende["rechnung_luecken"] == ["Tarifpreis nach Monat 24 nicht belegt"]
 
 
 def test_die_rechenweise_trennt_36_raten_von_den_alten_zeilen():

@@ -80,17 +80,27 @@ def test_terme_ergeben_die_zahl_der_zeile(form):
 
 
 def test_36_raten_rechnen_den_tarif_ueber_36_monate():
-    """1 + 36 × 19,95 + 36 × 38 = 1 + 718,20 + 1.368 = 2.087,20 € (Phase „ab Monat
-    25“ belegt den Tarif nach der Bindung, Antonio 22.11.2026). Ohne diese Phase
-    gibt es keine Zahl und keinen Rechenweg, nur die benannte Lücke."""
+    """1 + 36 × 19,95 + 36 × 38 = 1 + 718,20 + 1.368 = 2.087,20 € (der flache Preis
+    gilt bis zur letzten Rate, Antonio 08.12.2026; die Phase „ab Monat 25“ belegt den
+    Tarif nach der Bindung genauso). Eine Phase nur bis Monat 24 nennt den Preis
+    danach nicht: keine Zahl und keinen Rechenweg, nur die benannte Lücke."""
     kosten = kosten_ueber(FORMEN["36 Raten"])
     assert kosten.gesamt == 2087.2
     weg = pb.rechenweg(felder(kosten)["rechnung_einzeln"], kosten.gesamt)
     assert "36 × 19,95 € Tarif" in weg["text"], weg["text"]
     ohne = kosten_ueber(_buendel(laufzeit_monate=36, geraet_monatsrate=38.0))
-    assert ohne.gesamt is None and ohne.folgepreis_ab == 25
-    assert ohne.luecken == ["Tarifgrundpreis Monat 25–36"]
-    assert pb.rechenweg(felder(ohne)["rechnung_einzeln"], ohne.gesamt) is None
+    assert ohne.gesamt == 2087.2
+    assert ohne.luecken == []
+    mit_ende = kosten_ueber(
+        _buendel(
+            laufzeit_monate=36,
+            geraet_monatsrate=38.0,
+            tarif_phasen=[Preisphase(1, 24, 19.95)],
+        )
+    )
+    assert mit_ende.gesamt is None and mit_ende.folgepreis_ab == 25
+    assert mit_ende.luecken == ["Tarifgrundpreis Monat 25–36"]
+    assert pb.rechenweg(felder(mit_ende)["rechnung_einzeln"], mit_ende.gesamt) is None
 
 
 def test_rechenweg_wie_ihn_ein_kunde_liest():

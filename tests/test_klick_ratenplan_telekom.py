@@ -20,7 +20,7 @@ import pytest
 from telco_radar.collect.geraete.klickantwort import lies_antwort
 from telco_radar.collect.geraete.klickkarte import lade_klickkarte
 from telco_radar.collect.geraete.klickratenplan import NACHWEIS, ratenplan_phasen
-from telco_radar.tarif_model import buendelphasen_aus
+from telco_radar.tarif_model import Preisphase, buendelphasen_aus
 from telco_radar.tco_kosten import kosten_ueber
 from telco_radar.tco_model import Buendel
 
@@ -91,7 +91,9 @@ def test_ohne_rabattphase_gilt_der_preis_bis_zur_letzten_rate():
 
 def test_die_phase_traegt_die_36er_zahl_und_ohne_sie_gibt_es_eine_luecke():
     """Telekom MagentaMobil L, 36 Raten à 5,50 €: mit der belegten Phase 1 + 36 × 59,95
-    + 198 + 39,95 = 2.397,15 €, ohne Phase die benannte Lücke."""
+    + 198 + 39,95 = 2.397,15 €; ohne Phase dieselbe Zahl (flacher Preis bis zur
+    letzten Rate, Antonio, 08.12.2026). Nur eine Phase, die mit Monat 24 endet,
+    lässt die Zahl eine benannte Lücke sein."""
     phase = ratenplan_phasen("Telekom", {"nachweise": {NACHWEIS: "[]"}}, 36, 59.95)
     felder = dict(
         sku_id="xiaomi-redmi-note-17-pro-256gb-ohne-farbe",
@@ -108,7 +110,11 @@ def test_die_phase_traegt_die_36er_zahl_und_ohne_sie_gibt_es_eine_luecke():
     ohne = kosten_ueber(Buendel(**felder))
     assert (mit.gesamt, mit.luecken) == (round(1 + 36 * 59.95 + 198 + 39.95, 2), [])
     assert mit.gesamt == 2397.15
-    assert (ohne.gesamt, ohne.folgepreis_ab) == (None, 25)
+    assert (ohne.gesamt, ohne.luecken) == (2397.15, [])
+    mit_ende = kosten_ueber(
+        Buendel(tarif_phasen=[Preisphase(1, 24, 59.95)], **felder)
+    )
+    assert (mit_ende.gesamt, mit_ende.folgepreis_ab) == (None, 25)
 
 
 @pytest.mark.parametrize("quelle", [0, 1])

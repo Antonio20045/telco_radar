@@ -1,0 +1,720 @@
+{
+  "anbieter": "MediaMarkt/Saturn Tarifwelt",
+  "modelle_soll": 42,
+  "modelle_gelesen": 42,
+  "zaehlbasis": "35 von 42 aus der handgepflegten Modellliste (42 Slugs), Stand 2026-12-08 - die Liste selbst ist ungeprueft (keine zweite Liste)",
+  "modelle_mit_zeilen": 35,
+  "zeilen": 613,
+  "zeilen_mit_gesamtkosten": 613,
+  "luecken": {
+    "nicht lieferbar": 14
+  },
+  "fehler": [],
+  "je_modell": {
+    "apple-iphone-17": {
+      "name": "Apple iPhone 17",
+      "zeilen": 0,
+      "zeilen_mit_gesamtkosten": 0,
+      "luecken_gruende": [
+        "nicht lieferbar"
+      ],
+      "fehler": []
+    },
+    "apple-iphone-17-pro": {
+      "name": "Apple iPhone 17 Pro",
+      "zeilen": 13,
+      "zeilen_mit_gesamtkosten": 13,
+      "luecken_gruende": [
+        "nicht lieferbar"
+      ],
+      "fehler": []
+    },
+    "apple-iphone-17-pro-max": {
+      "name": "Apple iPhone 17 Pro Max",
+      "zeilen": 14,
+      "zeilen_mit_gesamtkosten": 14,
+      "luecken_gruende": [
+        "nicht lieferbar"
+      ],
+      "fehler": []
+    },
+    "apple-iphone-17e": {
+      "name": "Apple iPhone 17e",
+      "zeilen": 0,
+      "zeilen_mit_gesamtkosten": 0,
+      "luecken_gruende": [
+        "nicht lieferbar"
+      ],
+      "fehler": []
+    },
+    "apple-iphone-18-pro": {
+      "name": "Apple iPhone 18 Pro",
+      "zeilen": 15,
+      "zeilen_mit_gesamtkosten": 15,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "apple-iphone-18-pro-max": {
+      "name": "Apple iPhone 18 Pro Max",
+      "zeilen": 10,
+      "zeilen_mit_gesamtkosten": 10,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "apple-iphone-air": {
+      "name": "Apple iPhone Air",
+      "zeilen": 17,
+      "zeilen_mit_gesamtkosten": 17,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "apple-iphone-duo": {
+      "name": "Apple iPhone Duo",
+      "zeilen": 1,
+      "zeilen_mit_gesamtkosten": 1,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "google-pixel-10": {
+      "name": "Google Pixel 10",
+      "zeilen": 14,
+      "zeilen_mit_gesamtkosten": 14,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "google-pixel-10-pro-xl": {
+      "name": "Google Pixel 10 Pro XL",
+      "zeilen": 4,
+      "zeilen_mit_gesamtkosten": 4,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "google-pixel-10a": {
+      "name": "Google Pixel 10a",
+      "zeilen": 0,
+      "zeilen_mit_gesamtkosten": 0,
+      "luecken_gruende": [
+        "nicht lieferbar"
+      ],
+      "fehler": []
+    },
+    "google-pixel-11": {
+      "name": "Google Pixel 11",
+      "zeilen": 30,
+      "zeilen_mit_gesamtkosten": 30,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "google-pixel-11-pro": {
+      "name": "Google Pixel 11 Pro",
+      "zeilen": 24,
+      "zeilen_mit_gesamtkosten": 24,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "google-pixel-11-pro-xl": {
+      "name": "Google Pixel 11 Pro XL",
+      "zeilen": 15,
+      "zeilen_mit_gesamtkosten": 15,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "google-pixel-9-pro": {
+      "name": "Google Pixel 9 Pro",
+      "zeilen": 8,
+      "zeilen_mit_gesamtkosten": 8,
+      "luecken_gruende": [
+        "nicht lieferbar"
+      ],
+      "fehler": []
+    },
+    "honor-600": {
+      "name": "HONOR 600",
+      "zeilen": 0,
+      "zeilen_mit_gesamtkosten": 0,
+      "luecken_gruende": [
+        "nicht lieferbar"
+      ],
+      "fehler": []
+    },
+    "honor-magic7-pro": {
+      "name": "HONOR Magic7 Pro",
+      "zeilen": 8,
+      "zeilen_mit_gesamtkosten": 8,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "honor-magic8-lite": {
+      "name": "HONOR Magic8 Lite",
+      "zeilen": 28,
+      "zeilen_mit_gesamtkosten": 28,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "motorola-edge-70": {
+      "name": "Motorola edge 70",
+      "zeilen": 0,
+      "zeilen_mit_gesamtkosten": 0,
+      "luecken_gruende": [
+        "nicht lieferbar"
+      ],
+      "fehler": []
+    },
+    "samsung-galaxy-a37": {
+      "name": "Samsung Galaxy A37",
+      "zeilen": 28,
+      "zeilen_mit_gesamtkosten": 28,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "samsung-galaxy-a57": {
+      "name": "Samsung Galaxy A57",
+      "zeilen": 27,
+      "zeilen_mit_gesamtkosten": 27,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "samsung-galaxy-s25": {
+      "name": "Samsung Galaxy S25",
+      "zeilen": 13,
+      "zeilen_mit_gesamtkosten": 13,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "samsung-galaxy-s25-fe": {
+      "name": "Samsung Galaxy S25 FE",
+      "zeilen": 14,
+      "zeilen_mit_gesamtkosten": 14,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "samsung-galaxy-s25-ultra": {
+      "name": "Samsung Galaxy S25 Ultra",
+      "zeilen": 3,
+      "zeilen_mit_gesamtkosten": 3,
+      "luecken_gruende": [
+        "nicht lieferbar"
+      ],
+      "fehler": []
+    },
+    "samsung-galaxy-s26": {
+      "name": "Samsung Galaxy S26",
+      "zeilen": 37,
+      "zeilen_mit_gesamtkosten": 37,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "samsung-galaxy-s26-fe": {
+      "name": "Samsung Galaxy S26 FE",
+      "zeilen": 51,
+      "zeilen_mit_gesamtkosten": 51,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "samsung-galaxy-s26-plus": {
+      "name": "Samsung Galaxy S26 Plus",
+      "zeilen": 0,
+      "zeilen_mit_gesamtkosten": 0,
+      "luecken_gruende": [
+        "nicht lieferbar"
+      ],
+      "fehler": []
+    },
+    "samsung-galaxy-s26-ultra": {
+      "name": "Samsung Galaxy S26 Ultra",
+      "zeilen": 27,
+      "zeilen_mit_gesamtkosten": 27,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "samsung-galaxy-z-flip8": {
+      "name": "Samsung Galaxy Z Flip8",
+      "zeilen": 12,
+      "zeilen_mit_gesamtkosten": 12,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "samsung-galaxy-z-fold8": {
+      "name": "Samsung Galaxy Z Fold8",
+      "zeilen": 3,
+      "zeilen_mit_gesamtkosten": 3,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "samsung-galaxy-z-fold8-ultra": {
+      "name": "Samsung Galaxy Z Fold8 Ultra",
+      "zeilen": 1,
+      "zeilen_mit_gesamtkosten": 1,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "xiaomi-15": {
+      "name": "Xiaomi 15",
+      "zeilen": 14,
+      "zeilen_mit_gesamtkosten": 14,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "xiaomi-17": {
+      "name": "Xiaomi 17",
+      "zeilen": 12,
+      "zeilen_mit_gesamtkosten": 12,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "xiaomi-17-ultra": {
+      "name": "Xiaomi 17 Ultra",
+      "zeilen": 5,
+      "zeilen_mit_gesamtkosten": 5,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "xiaomi-17t": {
+      "name": "Xiaomi 17T",
+      "zeilen": 19,
+      "zeilen_mit_gesamtkosten": 19,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "xiaomi-17t-pro": {
+      "name": "Xiaomi 17T Pro",
+      "zeilen": 16,
+      "zeilen_mit_gesamtkosten": 16,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "xiaomi-redmi-17": {
+      "name": "Xiaomi Redmi 17",
+      "zeilen": 0,
+      "zeilen_mit_gesamtkosten": 0,
+      "luecken_gruende": [
+        "nicht lieferbar"
+      ],
+      "fehler": []
+    },
+    "xiaomi-redmi-17c": {
+      "name": "Xiaomi Redmi 17C",
+      "zeilen": 29,
+      "zeilen_mit_gesamtkosten": 29,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "xiaomi-redmi-note-15-pro-plus": {
+      "name": "Xiaomi Redmi Note 15 Pro Plus",
+      "zeilen": 24,
+      "zeilen_mit_gesamtkosten": 24,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "xiaomi-redmi-note-17": {
+      "name": "Xiaomi Redmi Note 17",
+      "zeilen": 29,
+      "zeilen_mit_gesamtkosten": 29,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "xiaomi-redmi-note-17-pro": {
+      "name": "Xiaomi Redmi Note 17 Pro",
+      "zeilen": 24,
+      "zeilen_mit_gesamtkosten": 24,
+      "luecken_gruende": [],
+      "fehler": []
+    },
+    "xiaomi-redmi-note-17-pro-max": {
+      "name": "Xiaomi Redmi Note 17 Pro Max",
+      "zeilen": 24,
+      "zeilen_mit_gesamtkosten": 24,
+      "luecken_gruende": [],
+      "fehler": []
+    }
+  },
+  "slug_abgleich": {
+    "iphone-18-pro": "apple-iphone-18-pro",
+    "iphone-18-pro-max": "apple-iphone-18-pro-max",
+    "iphone-17": "apple-iphone-17",
+    "iphone-17-pro": "apple-iphone-17-pro",
+    "iphone-17-pro-max": "apple-iphone-17-pro-max",
+    "iphone-17e": "apple-iphone-17e",
+    "iphone-duo": "apple-iphone-duo",
+    "iphone-air": "apple-iphone-air",
+    "galaxy-s26": "samsung-galaxy-s26",
+    "galaxy-s26-plus": "samsung-galaxy-s26-plus",
+    "galaxy-s26-ultra": "samsung-galaxy-s26-ultra",
+    "galaxy-z-fold-8": "samsung-galaxy-z-fold8",
+    "galaxy-z-flip-8": "samsung-galaxy-z-flip8",
+    "galaxy-a57": "samsung-galaxy-a57",
+    "pixel-11": "google-pixel-11",
+    "pixel-11-pro": "google-pixel-11-pro",
+    "pixel-11-pro-xl": "google-pixel-11-pro-xl",
+    "pixel-10a": "google-pixel-10a",
+    "pixel-10": "google-pixel-10",
+    "pixel-10-pro-xl": "google-pixel-10-pro-xl",
+    "galaxy-a37": "samsung-galaxy-a37",
+    "galaxy-s25": "samsung-galaxy-s25",
+    "galaxy-s25-fe": "samsung-galaxy-s25-fe",
+    "galaxy-s25-ultra": "samsung-galaxy-s25-ultra",
+    "galaxy-s26-fe": "samsung-galaxy-s26-fe",
+    "galaxy-z-fold-8-ultra": "samsung-galaxy-z-fold8-ultra",
+    "600": "honor-600",
+    "magic-8-lite": "honor-magic8-lite",
+    "17": "xiaomi-17",
+    "17-ultra": "xiaomi-17-ultra",
+    "17t": "xiaomi-17t",
+    "17t-pro": "xiaomi-17t-pro",
+    "redmi-17": "xiaomi-redmi-17",
+    "redmi-17-c-5g": "xiaomi-redmi-17c",
+    "redmi-note-15-pro-plus-5g": "xiaomi-redmi-note-15-pro-plus",
+    "redmi-note-17": "xiaomi-redmi-note-17",
+    "redmi-note-17-pro-5g": "xiaomi-redmi-note-17-pro",
+    "redmi-note-17-pro-max-5g": "xiaomi-redmi-note-17-pro-max",
+    "pixel-9-pro": "google-pixel-9-pro",
+    "magic-7-pro": "honor-magic7-pro",
+    "15": "xiaomi-15",
+    "edge-70": "motorola-edge-70"
+  },
+  "sitemap_abgleich": {
+    "liste": [
+      [
+        "apple",
+        "iphone-17"
+      ],
+      [
+        "apple",
+        "iphone-17-pro"
+      ],
+      [
+        "apple",
+        "iphone-17-pro-max"
+      ],
+      [
+        "apple",
+        "iphone-17e"
+      ],
+      [
+        "apple",
+        "iphone-18-pro"
+      ],
+      [
+        "apple",
+        "iphone-18-pro-max"
+      ],
+      [
+        "apple",
+        "iphone-air"
+      ],
+      [
+        "apple",
+        "iphone-duo"
+      ],
+      [
+        "google",
+        "pixel-10"
+      ],
+      [
+        "google",
+        "pixel-10-pro-xl"
+      ],
+      [
+        "google",
+        "pixel-10a"
+      ],
+      [
+        "google",
+        "pixel-11"
+      ],
+      [
+        "google",
+        "pixel-11-pro"
+      ],
+      [
+        "google",
+        "pixel-11-pro-xl"
+      ],
+      [
+        "google",
+        "pixel-9-pro"
+      ],
+      [
+        "honor",
+        "600"
+      ],
+      [
+        "honor",
+        "magic-7-pro"
+      ],
+      [
+        "honor",
+        "magic-8-lite"
+      ],
+      [
+        "motorola",
+        "edge-70"
+      ],
+      [
+        "samsung",
+        "galaxy-a37"
+      ],
+      [
+        "samsung",
+        "galaxy-a57"
+      ],
+      [
+        "samsung",
+        "galaxy-s25"
+      ],
+      [
+        "samsung",
+        "galaxy-s25-fe"
+      ],
+      [
+        "samsung",
+        "galaxy-s25-ultra"
+      ],
+      [
+        "samsung",
+        "galaxy-s26"
+      ],
+      [
+        "samsung",
+        "galaxy-s26-fe"
+      ],
+      [
+        "samsung",
+        "galaxy-s26-plus"
+      ],
+      [
+        "samsung",
+        "galaxy-s26-ultra"
+      ],
+      [
+        "samsung",
+        "galaxy-z-flip-8"
+      ],
+      [
+        "samsung",
+        "galaxy-z-fold-8"
+      ],
+      [
+        "samsung",
+        "galaxy-z-fold-8-ultra"
+      ],
+      [
+        "xiaomi",
+        "15"
+      ],
+      [
+        "xiaomi",
+        "17"
+      ],
+      [
+        "xiaomi",
+        "17-ultra"
+      ],
+      [
+        "xiaomi",
+        "17t"
+      ],
+      [
+        "xiaomi",
+        "17t-pro"
+      ],
+      [
+        "xiaomi",
+        "redmi-17"
+      ],
+      [
+        "xiaomi",
+        "redmi-17-c-5g"
+      ],
+      [
+        "xiaomi",
+        "redmi-note-15-pro-plus-5g"
+      ],
+      [
+        "xiaomi",
+        "redmi-note-17"
+      ],
+      [
+        "xiaomi",
+        "redmi-note-17-pro-5g"
+      ],
+      [
+        "xiaomi",
+        "redmi-note-17-pro-max-5g"
+      ]
+    ],
+    "media_markt": {
+      "sitemap_seiten": 83,
+      "in_liste_nicht_in_sitemap": [],
+      "in_sitemap_nicht_in_liste": [
+        [
+          "apple",
+          "iphone-17-aktion"
+        ],
+        [
+          "apple",
+          "iphone-17-pro-aktion"
+        ],
+        [
+          "apple",
+          "iphone-17-pro-max-aktion"
+        ],
+        [
+          "google",
+          "pixel-10-pro"
+        ],
+        [
+          "google",
+          "pixel-10-pro-aktion"
+        ],
+        [
+          "google",
+          "pixel-10-pro-xl-aktion"
+        ],
+        [
+          "google",
+          "pixel-11-pro-xl-trade-in"
+        ],
+        [
+          "honor",
+          "600-pro"
+        ],
+        [
+          "honor",
+          "magic-8-pro"
+        ],
+        [
+          "honor",
+          "magic-v6"
+        ],
+        [
+          "imoo",
+          "imoo-watch-phone-z7"
+        ],
+        [
+          "imoo",
+          "watch-phone-x10"
+        ],
+        [
+          "imoo",
+          "watch-phone-z1"
+        ],
+        [
+          "imoo",
+          "watch-phone-z3"
+        ],
+        [
+          "imoo",
+          "watchphone-x10-minions"
+        ],
+        [
+          "nubia",
+          "flip-5g"
+        ],
+        [
+          "samsung",
+          "flip-7"
+        ],
+        [
+          "samsung",
+          "flip-7-fe"
+        ],
+        [
+          "samsung",
+          "galaxy-a17"
+        ],
+        [
+          "samsung",
+          "galaxy-a18"
+        ],
+        [
+          "samsung",
+          "galaxy-a26"
+        ],
+        [
+          "samsung",
+          "galaxy-s25-aktion"
+        ],
+        [
+          "samsung",
+          "galaxy-s25-fe-aktion"
+        ],
+        [
+          "samsung",
+          "galaxy-s25-ultra-aktion"
+        ],
+        [
+          "samsung",
+          "galaxy-s26-aktion"
+        ],
+        [
+          "samsung",
+          "galaxy-s26-ultra-aktion"
+        ],
+        [
+          "samsung",
+          "galaxy-watch9-lte"
+        ],
+        [
+          "xiaomi",
+          "18-pro"
+        ],
+        [
+          "xiaomi",
+          "18-pro-max"
+        ],
+        [
+          "xiaomi",
+          "redmi-17-5g"
+        ],
+        [
+          "xiaomi",
+          "redmi-note-14-5g"
+        ],
+        [
+          "xiaomi",
+          "redmi-note-14-pro-4g"
+        ],
+        [
+          "xiaomi",
+          "redmi-note-14-pro-5g"
+        ],
+        [
+          "xiaomi",
+          "redmi-note-14-pro-plus-5g"
+        ],
+        [
+          "xiaomi",
+          "redmi-note-15"
+        ],
+        [
+          "xiaomi",
+          "redmi-note-15-5g"
+        ],
+        [
+          "xiaomi",
+          "redmi-note-15-pro"
+        ],
+        [
+          "xiaomi",
+          "redmi-note-15-pro-5g"
+        ],
+        [
+          "xiaomi",
+          "redmi-note-17-5g"
+        ],
+        [
+          "xplora",
+          "lets-go-kinder-smartwatch"
+        ],
+        [
+          "xplora",
+          "x6-play-2nd-gen-e-sim"
+        ]
+      ]
+    },
+    "saturn": {
+      "fehler": "nicht zu öffnen: GeraeteAbrufFehler: RemoteProtocolError: Server disconnected without sending a response."
+    }
+  }
+}

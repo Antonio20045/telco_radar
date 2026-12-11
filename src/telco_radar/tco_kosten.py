@@ -13,13 +13,16 @@ H ist der größere Wert aus Ratenlaufzeit N und Mindestlaufzeit des Tarifs
 der Tarif 36 Monate, für jeden Anbieter gleich. Nach der Mindestlaufzeit gilt der Preis,
 den der Anbieter für danach nennt: eine Phase der Quelle, die den Monat ausdrücklich
 nennt („ab dem 25. Monat“, Tabelle des Tarifblatts, Listenpreis nach einer befristeten
-Aktion) oder eine belegte Phase bis zur letzten Rate (`belegte_phasen`). Ein gemessener
-Grundpreis ohne Phasen gilt nur bis zum Ende der Bindung; Monate danach sind die Lücke
-„Tarifgrundpreis Monat 25–36“ (`Kosten.folgepreis_ab`), nie geschätzt und nie der
-Aktionspreis fortgeschrieben. Nennen Blatt und Anbieter verschiedene Preise, ist es
-der Widerspruch `Kosten.preiswiderspruch`. Fehlt ein Posten, ist `Kosten.gesamt` None
-und die Lücke benannt; Boni und Aktionen gehen nie ein. Seite, Export, Historie, Regel
-11, SIM-only-Referenz und Belegwahl rufen nur diese Funktion.
+Aktion), eine belegte Phase bis zur letzten Rate (`belegte_phasen`) oder ein flacher
+Tarifpreis ohne Ende (Antonio, 08.12.2026): der Vertrag läuft nach der Bindung zum
+selben Preis weiter, solange die Finanzierung läuft, also gilt der flache Preis bis zur
+letzten Rate. Ein Preis mit einem Ende (Phase bis Monat 24, ohne dass der Shop einen
+Folgepreis nennt) ist danach weiter die Lücke „Tarifgrundpreis Monat 25–36“
+(`Kosten.folgepreis_ab`), nie geschätzt und nie der Aktionspreis fortgeschrieben.
+Nennen Blatt und Anbieter verschiedene Preise, ist es der Widerspruch
+`Kosten.preiswiderspruch`. Fehlt ein Posten, ist `Kosten.gesamt` None und die Lücke
+benannt; Boni und Aktionen gehen nie ein. Seite, Export, Historie, Regel 11,
+SIM-only-Referenz und Belegwahl rufen nur diese Funktion.
 
 Ein Vertrag (1&1: ein Betrag für Tarif und Gerät) zählt alle N Beträge; die Preisleiste
 nennt den Tarifrabatt „für die Dauer der Handy-Ratenzahlung“ (1. bis 36. Monat).
@@ -207,11 +210,11 @@ def _vertrag(k: Kosten, betrag: float, laufzeit: int | None, h: int) -> None:
 def _tarif(k: Kosten, buendel: Buendel, h: int) -> None:
     """Der Tarif in jedem Monat 1 bis H zum Preis der einen Phase, die ihn nennt.
 
-    Ohne Phasen ist der gemessene Grundpreis eine Phase bis zum Ende der Bindung.
-    Ein Monat ohne genau eine Phase wird nicht gefüllt, sondern Lücke; liegen alle
-    Monate der Mindestlaufzeit belegt da und fehlt erst der erste danach,
-    merkt `Kosten.folgepreis_ab` ihn („Preis nach Monat 24 nicht belegt“). Ebenso jeder
-    geschuldete Tarifmonat der Bindung nach Monat H.
+    Ohne Phasen ist der gemessene Grundpreis eine Phase ohne Ende (flacher Preis,
+    Antonio 08.12.2026). Ein Monat ohne genau eine Phase wird nicht gefüllt, sondern
+    Lücke; liegen alle Monate der Mindestlaufzeit belegt da und fehlt erst der erste
+    danach, merkt `Kosten.folgepreis_ab` ihn („Preis nach Monat 24 nicht belegt“).
+    Ebenso jeder geschuldete Tarifmonat der Bindung nach Monat H.
     """
     from .tco_model import POSTEN_TARIF, phasensumme
 
@@ -250,17 +253,17 @@ def tarifmonate(buendel: Buendel, h: int | None = None) -> int:
 def mindestlaufzeit(buendel: Buendel) -> int:
     """Die Mindestlaufzeit des Tarifs: seine Bindung, ohne Angabe oder ohne Bindung (0)
     `ZEITRAUM_OHNE_BINDUNG` Vergleichsmonate (§ 56 TKG: höchstens 24). Bis dahin ist der
-    gemessene Preis belegt; danach gilt nur ein Preis, den die Quelle nennt."""
+    gemessene Preis belegt; ein flacher Preis ohne Ende gilt darüber hinaus bis zur
+    letzten Rate (Antonio, 08.12.2026), ein Preis mit einem Ende nennt danach nichts."""
     bindung = buendel.tarif_bindung_monate
     return bindung if bindung else ZEITRAUM_OHNE_BINDUNG
 
 
 def tarifphasen(buendel: Buendel) -> list[Preisphase]:
     """Die Phasen, mit denen `kosten_ueber` den Tarif rechnet: die belegten, sonst der
-    gemessene Grundpreis bis zum Ende der Mindestlaufzeit."""
-    pflicht = mindestlaufzeit(buendel)
-    return belegte_phasen(buendel.tarif_phasen, pflicht) or _grundpreis_als_phase(
-        buendel.tarif_monatlich, pflicht
+    gemessene Grundpreis ohne Ende (flacher Preis, Antonio 08.12.2026)."""
+    return belegte_phasen(buendel.tarif_phasen) or _grundpreis_als_phase(
+        buendel.tarif_monatlich
     )
 
 
@@ -275,29 +278,24 @@ def tarifpreis_im_monat(buendel: Buendel, monat: int) -> float | None:
     return round(float(treffer[0].betrag), 2) if len(treffer) == 1 else None
 
 
-def belegte_phasen(phasen: list[Preisphase], bindung: int | None) -> list[Preisphase]:
+def belegte_phasen(phasen: list[Preisphase]) -> list[Preisphase]:
     """Die Preisphasen, soweit die Quelle ihre Monate wirklich nennt.
 
-    Eine einzige Phase ab Monat 1 ohne Ende ist keine Phasentabelle, sondern der
-    Grundpreis: so schreibt ihn der Leser eines Produktinformationsblatts, das keine
-    Phasen nennt. Sie gilt wie `_grundpreis_als_phase` nur bis zum Ende der Bindung
-    (ohne Bindung 24 Monate). Über die Bindung hinaus trägt nur eine Tabelle, die
-    einen späteren Monat ausdrücklich nennt - für jeden Anbieter dieselbe Regel
-    (Datenkonzept Geräte 5.3: nennt die Quelle den Preis ab Monat 25 nicht, ist das
-    Bündel in der 36er-Ansicht eine Lücke).
+    Eine einzige Phase ab Monat 1 ohne Ende ist der flache Preis ohne Ende
+    (Antonio, 08.12.2026): der Vertrag läuft nach der Bindung zum selben Preis
+    weiter, solange die Finanzierung läuft – er gilt in jedem Monat, nicht nur bis
+    zum Ende der Bindung. Eine Phase mit einem Ende (bis Monat 24) nennt danach
+    nichts; Monate dahinter bleiben eine Lücke, nie fortgeschrieben.
     """
-    if len(phasen) == 1 and phasen[0].von_monat == 1 and phasen[0].bis_monat is None:
-        pflicht = ZEITRAUM_OHNE_BINDUNG if bindung is None else bindung
-        return _grundpreis_als_phase(phasen[0].betrag, pflicht)
     return list(phasen)
 
 
-def _grundpreis_als_phase(preis: float | None, bindung: int) -> list[Preisphase]:
-    """Der gemessene Grundpreis als Phase bis zum Ende der Bindung; ohne Bindung
-    (0 Monate) gilt er `ZEITRAUM_OHNE_BINDUNG` Monate wie bei unbekannter Bindung."""
+def _grundpreis_als_phase(preis: float | None) -> list[Preisphase]:
+    """Der gemessene Grundpreis als Phase ohne Ende: ein flacher Preis
+    (Antonio, 08.12.2026)."""
     if preis is None:
         return []
-    return [Preisphase(1, bindung if bindung > 0 else ZEITRAUM_OHNE_BINDUNG, preis)]
+    return [Preisphase(1, None, preis)]
 
 
 def _nachraten(k: Kosten, buendel: Buendel) -> None:

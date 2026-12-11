@@ -628,6 +628,54 @@ def _geraete_kartenzahl_site(tmp_path):
     from telco_radar.report import geraete_view, geraete_zeitreihe
 
     root, state = _baue(tmp_path)
+    # Seit 08.12.2026 traegt die ab-Spalte die Einmalzahlung: die
+    # Leitzahl ist deren guenstigste Summe - die Fixture schreibt drei
+    # gueltige Zeilen (Telekom, Versand 0), damit die Spalte Zahlen hat.
+    import csv as _csv
+
+    tabelle = root / "outputs" / "poc-daten" / "tabelle-alle.csv"
+    tabelle.parent.mkdir(parents=True, exist_ok=True)
+    with tabelle.open("w", newline="", encoding="utf-8") as handle:
+        schreiber = _csv.writer(handle)
+        schreiber.writerow(
+            [
+                "zahlweise",
+                "geraet_zuzahlung",
+                "tarif_monatlich",
+                "anschlusspreis",
+                "gesamtkosten_eur",
+                "speicher_gb",
+                "geraet",
+                "zeitraum_monate",
+                "anbieter",
+                "farbe",
+                "tarif_name",
+                "quelle_url",
+                "abgerufen_am",
+            ]
+        )
+        for geraet, speicher, zuzahlung in (
+            ("iPhone 17 Pro", 256, 999.00),
+            ("Galaxy S26", 256, 799.00),
+            ("Pixel 11", 128, 499.00),
+        ):
+            schreiber.writerow(
+                [
+                    "Einmalzahlung mit Tarif",
+                    zuzahlung,
+                    30.00,
+                    39.95,
+                    round(zuzahlung + 30.00 * 24 + 39.95, 2),
+                    speicher,
+                    geraet,
+                    24,
+                    "Telekom",
+                    "schwarz",
+                    "MagentaMobil M",
+                    "https://example.de/geraet",
+                    ZR_HEUTE,
+                ]
+            )
     reports = root / "data" / "reports"
     reports.mkdir(parents=True, exist_ok=True)
     (reports / f"{ZR_HEUTE}.json").write_text(
@@ -654,12 +702,14 @@ def _geraete_kartenzahl_site(tmp_path):
 
 def test_die_katalog_leitzahl_ist_der_guenstigste_zeilenpreis(tmp_path):
     """P4-Fix (Sicht-Pruefung 18.09., Falz 1): die Katalog-Leitzahl ist der
-    guenstigste Einzelgeraetepreis des Regals - gehalten gegen DIESELBEN
+    guenstigste Zeilenpreis des Regals - gehalten gegen DIESELBEN
     Zahlen, die in den Zeilen stehen (data-s-preis, der Rohwert der
-    ab-Preis-Spalte). Nicht gegen den View-Wert derselben Rechnung: das
+    ab-Spalte). Nicht gegen den View-Wert derselben Rechnung: das
     waere zirkulaer; hier steht Zelle gegen Zelle (CLAUDE.md §6: eine Zahl
     auf der Seite ist erst wahr, wenn ein Test sie gegen die Daten haelt).
-    Ohne Barpreis im ganzen Regal gibt es keine Leitzahl (Gatter)."""
+    Seit 08.12.2026 steht in der ab-Spalte die Einmalzahlung mit Tarif,
+    die Leitzahl ist deren guenstigste Summe. Ohne Einmalzahlung im
+    ganzen Regal gibt es keine Leitzahl (Gatter)."""
     import re
 
     site, _aufbereitung = _geraete_kartenzahl_site(tmp_path)
@@ -675,11 +725,11 @@ def test_die_katalog_leitzahl_ist_der_guenstigste_zeilenpreis(tmp_path):
     ]
     leit = soup.select_one("#tafel-katalog .gr-leit--katalog .gr-leit-zahl")
     assert preise, (
-        "Fixture ohne einen einzigen ab-Preis - Gatterfall, "
+        "Fixture ohne eine einzige Einmalzahlung - Gatterfall, "
         "der Test braeuchte die andere Lage"
     )
     assert leit is not None, (
-        "Katalog ohne Leitzahl, obwohl Zeilen mit ab-Preis dastehen"
+        "Katalog ohne Leitzahl, obwohl Zeilen mit Einmalzahlung dastehen"
     )
     zahl = leit.get_text(" ", strip=True)
     match = re.match(r"^([\d.]+,\d\d) €$", zahl)
@@ -728,10 +778,16 @@ def test_die_panel_posten_kommen_aus_der_aufbereitung(tmp_path):
 
 def _geraete_katalog_site(tmp_path):
     """Eine Katalog-Seite, die ALLE Preisdarstellungen des P3-Katalogs
-    aufspannt: Barpreis mit Beleg, Spanne (wesentlich), Bündel-Modellzeile
-    (nur 1&1, ohne jeden Barpreis) und die 1&1-AUFKLAPPERZEILE mit
-    Bündel-Angabe - ohne den Bündelstore wuerde genau diese Zeile "ohne
-    Preis" sagen, deshalb spannt die Fixture den Fall wirklich auf."""
+    aufspannt: Einmalzahlung mit Beleg, Spanne (wesentlich),
+    Bündel-Modellzeile (nur 1&1, ohne jeden Barpreis) und die
+    1&1-AUFKLAPPERZEILE mit Bündel-Angabe - ohne den Bündelstore wuerde
+    genau diese Zeile "ohne Preis" sagen, deshalb spannt die Fixture den
+    Fall wirklich auf. Seit 08.12.2026 steht in der ab-Spalte die
+    Einmalzahlung, die Spanne ist deren Spanne; das Bündel-Modell
+    bekommt bewusst KEINE Einmalzahlung, damit seine Zelle weiter
+    „nur im Bündel" sagt."""
+    import csv as _csv
+
     import yaml
 
     from telco_radar.geraete_config import lade_katalog, lade_quellen
@@ -942,6 +998,52 @@ def _geraete_katalog_site(tmp_path):
         encoding="utf-8",
     )
     (reports / "2026-09-17.md").write_text("# B\n", encoding="utf-8")
+    # Die Einmalzahlung der Fixture: Apple X traegt zwei Tarife mit
+    # wesentlicher Spanne, Pixel 11 einen - Galaxy S26 Ultra bewusst
+    # keinen (Bündel-Modell, siehe Doku oben).
+    tabelle = root / "outputs" / "poc-daten" / "tabelle-alle.csv"
+    tabelle.parent.mkdir(parents=True, exist_ok=True)
+    with tabelle.open("w", newline="", encoding="utf-8") as handle:
+        schreiber = _csv.writer(handle)
+        schreiber.writerow(
+            [
+                "zahlweise",
+                "geraet_zuzahlung",
+                "tarif_monatlich",
+                "anschlusspreis",
+                "gesamtkosten_eur",
+                "speicher_gb",
+                "geraet",
+                "zeitraum_monate",
+                "anbieter",
+                "farbe",
+                "tarif_name",
+                "quelle_url",
+                "abgerufen_am",
+            ]
+        )
+        for geraet, speicher, tarif, monatlich, zuzahlung in (
+            ("Apple X", 256, "MagentaMobil M", 30.00, 649.00),
+            ("Apple X", 256, "MagentaMobil S", 19.95, 649.00),
+            ("Pixel 11", 128, "MagentaMobil M", 30.00, 499.00),
+        ):
+            schreiber.writerow(
+                [
+                    "Einmalzahlung mit Tarif",
+                    zuzahlung,
+                    monatlich,
+                    39.95,
+                    round(zuzahlung + monatlich * 24 + 39.95, 2),
+                    speicher,
+                    geraet,
+                    24,
+                    "Telekom",
+                    "schwarz",
+                    tarif,
+                    "https://example.de/geraet",
+                    "2026-09-17",
+                ]
+            )
     site = root / "site"
     render_site(site, reports)
     g = geraete_view.aufbereiten(
@@ -975,17 +1077,19 @@ def test_keine_katalogzeile_sagt_ohne_preis(tmp_path):
     assert nur_buendel, "kein Modell im Bündel-Zustand - Test prüft nichts"
 
 
-def test_der_buendel_zustand_steht_wortlich_auf_der_seite(tmp_path):
-    """Die 1&1-Bündel-Angabe muss WORTLICH da stehen: "nur im Bündel" nebst
-    Monatspreis in der MODELLZEILE, "ab X €/Monat" mit Beleg-Link in der
-    AUFKLAPPERZEILE der Listung - jede Zahl gegen die Aufbereitung, nicht
-    gegen die Vorlage. Zahlen ohne get_text-Trenner gelesen."""
+def test_der_buendel_preis_steht_wortlich_im_aufklapper(tmp_path):
+    """Die 1&1-Bündel-Angabe steht WORTLICH da - seit 09.12.2026 nicht mehr
+    als Etikett in der Modellzeile (Antonios Auftrag: keine Lücken-Notizen,
+    „nur im Bündel" ist gefallen). Die Modellzeile trägt die Gesamtkosten
+    des Bündels; „ab X €/Monat" mit Beleg-Link steht in der AUFKLAPPERZEILE
+    der Listung - jede Zahl gegen die Aufbereitung, nicht gegen die Vorlage.
+    Zahlen ohne get_text-Trenner gelesen."""
     site, g = _geraete_katalog_site(tmp_path)
     suppe = _katalog_suppe(site)
     modell = next(m for m in g["katalog_modelle"] if m["nur_buendel"])
     erwartet_monat = f"{modell['buendel_monat']:.2f}".replace(".", ",")
     text_seite = suppe.select_one("#tafel-katalog").get_text()
-    assert "nur im Bündel" in text_seite
+    assert "nur im Bündel" not in text_seite
     assert f"ab {erwartet_monat} €/Monat" in text_seite, (
         f"der Bündel-Monatspreis {erwartet_monat} fehlt wortlich"
     )
@@ -1049,7 +1153,7 @@ def test_jede_preisspalte_hat_genau_ein_format(tmp_path):
 
     _pruefe(
         [z.select("td.gr-sp--barpreis")[0] for z in zeilen],
-        "der Einzelgerätepreis-Spalte",
+        "der Einmalzahlungs-Spalte",
     )
     _pruefe(
         [
@@ -1146,7 +1250,9 @@ def test_der_katalog_uebersteht_einen_unlesbaren_tco_store(tmp_path):
         'der unlesbare Store darf keine Zeile auf "ohne Preis" fallen lassen'
     )
     text = tafel.get_text()
-    assert "nur im Bündel" in text
+    # Seit 09.12.2026 steht kein „nur im Bündel"-Etikett mehr da (Antonios
+    # Auftrag: keine Lücken-Notizen) - der Bündel-Monatspreis selbst schon.
+    assert "nur im Bündel" not in text
     erwartet = f"{mit_store['buendel_monat']:.2f}".replace(".", ",")
     assert f"ab {erwartet} €/Monat" in text, (
         f"der Bündel-Monatspreis {erwartet} fehlt ohne Store"
@@ -1156,7 +1262,11 @@ def test_der_katalog_uebersteht_einen_unlesbaren_tco_store(tmp_path):
         for z in suppe.select("#gr-katalogtabelle .gr-k-zeile")
         if "Galaxy S26 Ultra" in (z.get("data-s-geraet") or "")
     )
-    links = [a.get("href") for a in zeile.select("a.gr-a-quelle")]
+    # Seit 09.12.2026 steht der Bündel-Beleg nicht mehr in der Modellzeile
+    # (die Preiszelle trägt „–"), sondern in der Aufklapperzeile der Listung.
+    auf = suppe.select_one(f"#{zeile['data-auf']}")
+    assert auf is not None, "der Aufklapper der Modellzeile fehlt"
+    links = [a.get("href") for a in auf.select("a.gr-a-quelle")]
     assert any("/samsung-galaxy-s26-ultra" in h for h in links), (
         f"der Beleg der Listung fehlt: {links}"
     )
@@ -1226,7 +1336,8 @@ def test_ein_haendler_heisst_in_der_spanne_ein_preis(tmp_path):
     """Sicht-Pruefung Kleineres 4: 62 von 111 Live-Modellen hatten kein
     "–" als Spanne, weil es nur EINEN Preis gibt - die Zelle sagt das
     jetzt selbst statt stumm zu bleiben. Ein Modell mit mehreren Händlern
-    und unwesentlichem Abstand behält "–" (echte Spanne, nur klein)."""
+    und unwesentlichem Abstand behält "–" (echte Spanne, nur klein).
+    Seit 08.12.2026 ist die Spanne die der Einmalzahlung mit Tarif."""
     site, g = _geraete_katalog_site(tmp_path)
     suppe = _katalog_suppe(site)
     je_modell = {
@@ -1239,7 +1350,7 @@ def test_ein_haendler_heisst_in_der_spanne_ein_preis(tmp_path):
     )
     apple = je_modell["Apple X 256 GB"]
     spannen_text = apple.select("td.gr-sp--barpreis")[2].get_text()
-    assert "1.000,00 € – 1.100,00 €" in spannen_text, (
+    assert "1.167,75 € – 1.408,95 €" in spannen_text, (
         f"die Spanne fehlt: {spannen_text!r}"
     )
     assert "ein Preis" not in spannen_text
@@ -1391,12 +1502,14 @@ def test_pf_beide_ratenlaufzeiten_eines_congstar_abrufs_werden_zwei_zeilen(
     Seit Datenkonzept Geraete Schritt 2 rechnet jede Zeile ueber ihren eigenen
     Zeitraum H (24 Raten: 24 Monate, 36 Raten: 36 Monate, der Tarif zaehlt in
     jedem Monat, Antonio 22.11.2026). Das Tarifblatt nennt 24,00 EUR ohne
-    Phasentabelle, also nur fuer die 24 Monate Bindung: die 24er-Zeile traegt
-    97 + 24 x 24 + 24 x 50,25 + 4,99 Versand = 97 + 576 + 1.206 + 4,99 =
-    1.883,99 EUR, die 36er-Zeile hat keine Zahl, sondern die benannte Luecke
-    „Tarifpreis nach Monat 24 nicht belegt“ (vorher auch 1.883,99 EUR). Nennt
-    das Blatt eine Phase „ab Monat 25“ zu 24,00 EUR, traegt sie
+    Phasentabelle: ein flacher Preis ohne Ende zaehlt bis zur letzten Rate
+    (Antonio, 08.12.2026). Die 24er-Zeile traegt 97 + 24 x 24 + 24 x 50,25 +
+    4,99 Versand = 97 + 576 + 1.206 + 4,99 = 1.883,99 EUR, die 36er-Zeile
     97 + 36 x 24 + 36 x 33,50 + 4,99 = 97 + 864 + 1.206 + 4,99 = 2.171,99 EUR.
+    Nennt das Blatt eine Phase „ab Monat 25" zu 24,00 EUR, traegt sie
+    dieselben 2.171,99 EUR. Eine benannte Luecke („Tarifpreis nach Monat 24
+    nicht belegt") gibt es nur, wenn eine Rabattphase mit Monat 24 endet und
+    kein Folgepreis genannt ist - das prueft test_tarif_ueber_horizont.py.
     Unterscheidbar bleiben die Zeilen an Rate und Ratenzahl; eine Restschuld
     gibt es nicht. Geprueft werden Zahl, Rate, Ratenzahl und Zeitraum je
     Zeile, damit der Test nicht auf zwei identischen Zeilen gruen wird.
@@ -1497,43 +1610,38 @@ def test_pf_beide_ratenlaufzeiten_eines_congstar_abrufs_werden_zwei_zeilen(
     )
 
     blaetter = {_PF_CS_BLATT: [blatt]}
+    erwartet = {24: 188399, 36: 217199}
     for satz in rohsaetze:
         laufzeit = satz["laufzeit_monate"]
         zeile = je_laufzeit[laufzeit]
         soll = pf_leitzahl_cent(
             {**satz, "id": f"congstar/{laufzeit}m", "tarif_id": _PF_CS_BLATT}, blaetter
         )
-        if laufzeit == 24:
-            assert soll == 188399, f"{laufzeit} Raten: eigene Rechnung {soll}"
-            gw_vergleiche(
-                Decimal(zeile["gesamt_cent"]) / 100,
-                soll,
-                f"congstar {_PF_CS_TARIF}, {laufzeit} Raten",
-            )
-        else:
-            assert soll is None, (
-                f"{laufzeit} Raten: eigene Rechnung {soll} - ohne Preis nach "
-                "Monat 24 gibt es keine Zahl"
-            )
-            assert zeile["gesamt_cent"] is None, zeile["gesamt_cent"]
-            continue
+        assert soll == erwartet[laufzeit], (
+            f"{laufzeit} Raten: eigene Rechnung {soll}"
+        )
+        gw_vergleiche(
+            Decimal(zeile["gesamt_cent"]) / 100,
+            soll,
+            f"congstar {_PF_CS_TARIF}, {laufzeit} Raten",
+        )
         rate_cent = gw_cent(satz["geraet_monatsrate"])
         rate = f"{rate_cent // 100},{rate_cent % 100:02d}"
         assert f"in {laufzeit} Raten à {rate} €" in zeile["bau"], (
             f"die {laufzeit}-Monats-Zeile nennt ihre Rate nicht: {zeile['bau']}"
         )
     assert je_laufzeit[24]["gesamt_cent"] == 188399
-    assert je_laufzeit[36]["gesamt_cent"] is None
+    assert je_laufzeit[36]["gesamt_cent"] == 217199
 
     inline = (site / "geraete.html").read_text(encoding="utf-8")
     fragment = (site / "data" / "geraete-buendel.html").read_text(encoding="utf-8")
     for text in (inline, fragment):
         assert "danach noch offen" not in text, "eine Restschuld gibt es nicht mehr"
-    assert "Tarifpreis nach Monat 24 nicht belegt" in fragment, (
-        "die 36er nennt ihre Luecke nicht"
+    assert "Tarifpreis nach Monat 24 nicht belegt" not in fragment, (
+        "der flache Tarifpreis zaehlt bis Monat 36 (Antonio, 08.12.2026)"
     )
     assert "Kosten über 24 Monate" in fragment, "die 24er nennt ihren Zeitraum nicht"
-    assert "Kosten über 36 Monate" not in fragment, "eine Zahl ohne Beleg"
+    assert "Kosten über 36 Monate" in fragment, "die 36er nennt ihren Zeitraum nicht"
 
     mit_phase = {
         **blatt,
@@ -1570,16 +1678,14 @@ def test_pf_beide_ratenlaufzeiten_eines_congstar_abrufs_werden_zwei_zeilen(
     assert "nach Monat 24 nicht belegt" not in fragment2
 
 
-def test_pf_ohne_tarifleiter_nennt_die_seite_den_grund(tmp_path, bestand):
+def test_pf_ohne_tarifleiter_nennt_die_seite_keinen_grund(tmp_path, bestand):
     """Fehlt die Vodafone-Leiter im Bestand, hat kein Geraet eine Stufe.
-    Die Seite sagt dann genau das (`LEITER_FEHLT_TEXT`) und nicht, es gebe
-    noch keine Messreihe - darunter stehen ja gemessene Buendel (Regel 9).
-
-    Gegen den alten Stand rot: `band_leer` stand nur im JSON-Knoten, keine
-    Vorlage las es; die Seite zeigte den Messreihen-Satz."""
+    Seit 09.12.2026 nennt die Seite KEINEN Grund mehr (Antonios Auftrag:
+    keine Lücken-Notizen) - der Graphbereich sagt nur, dass noch keine
+    Messreihe vorliegt; die gemessenen Bündel stehen darunter (Regel 9
+    gilt für die Bündel, nicht für den Graphen)."""
     from telco_radar.analyze.tco_buendel import aus_rohsaetzen
     from telco_radar.collect.geraete.congstar import lies_buendel
-    from telco_radar.report.geraete_tco_band import LEITER_FEHLT_TEXT
     from telco_radar.tarif_bezug import Tarifbestand
 
     pfad = Path(__file__).parent / "fixtures" / "geraete" / _PF_CS_FIXTURE
@@ -1613,5 +1719,9 @@ def test_pf_ohne_tarifleiter_nennt_die_seite_den_grund(tmp_path, bestand):
     leer = seite.select_one("#gr-zr-gruppe .gr-zr-keine")
     assert leer is not None, "kein Leersatz im Graphbereich"
     text = " ".join(leer.get_text().split())
-    assert text == LEITER_FEHLT_TEXT, text
-    assert "Messreihe" not in text
+    assert text == (
+        "Für dieses Gerät liegt noch keine Messreihe vor - die Zeitreihe "
+        "beginnt mit dem ersten nächtlichen Lauf, der sie schreibt, und "
+        "wächst mit jedem Messtag."
+    ), text
+    assert "Tarifleiter" not in text

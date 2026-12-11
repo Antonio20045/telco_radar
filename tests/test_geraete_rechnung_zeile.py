@@ -142,10 +142,17 @@ def test_ohne_phase_fuer_monat_25_bis_36_ist_die_rechnung_eine_luecke():
 def test_die_luecke_nach_monat_24_heisst_im_lesbaren_text_wie_auf_der_seite():
     """Die Felder der Karte: ohne Preis nach der Mindestlaufzeit steht keine Summe, die
     Lücke heißt „Tarifpreis nach Monat 24 nicht belegt“ (nicht „Tarifgrundpreis Monat
-    25–36 nicht genannt“); mit belegter Phase gibt es die Zahl und keine Lücke."""
+    25–36 nicht genannt“); mit belegter Phase gibt es die Zahl und keine Lücke. Der
+    flache Preis ohne Ende trägt die Zahl genauso (Antonio, 08.12.2026)."""
     from telco_radar.report.geraete_rechnung import felder
 
-    ohne = felder(kosten_ueber(_buendel(laufzeit_monate=36)))
+    ohne = felder(
+        kosten_ueber(
+            _buendel(
+                laufzeit_monate=36, tarif_phasen=[Preisphase(1, 24, 14.99)]
+            )
+        )
+    )
     assert ohne["rechnung_luecken"] == ["Tarifpreis nach Monat 24 nicht belegt"]
     phase = Buendelphase(1, 36, 14.99, beleg="Ratenplan-Hinweis")
     mit = felder(kosten_ueber(_buendel(laufzeit_monate=36, tarif_phasen=[phase])))
@@ -183,14 +190,22 @@ def test_ohne_gesamtpreis_nur_die_gemessenen_posten():
     assert k.luecken == ["Geräterate"]
 
 
-def test_36_raten_ohne_folgepreis_sind_eine_luecke_mit_ihrem_namen():
-    """Antonio, 22.11.2026: bei 36 Raten zählt der Tarif 36 Monate. Der gemessene Preis
-    14,99 € ist nur bis zum Ende der Bindung (24 Monate) belegt; für Monat 25 bis 36
-    nennt die Quelle nichts, also gibt es keine Zahl (kein Fortschreiben)."""
+def test_36_raten_mit_flachem_preis_sind_eine_zahl_ueber_36_monate():
+    """Antonio, 08.12.2026: bei 36 Raten zählt der Tarif 36 Monate. Der flache Preis
+    14,99 € gilt bis zur letzten Rate: 36 × 54,50 € + 36 × 14,99 € + 7,00 € + 39,99 €
+    = 2.548,63 €. Nur eine Phase, die mit Monat 24 endet, nennt den Preis danach
+    nicht: dann gibt es keine Zahl (kein Fortschreiben)."""
     k = kosten_ueber(_buendel(laufzeit_monate=36))
-    assert k.gesamt is None
-    assert k.luecken == ["Tarifgrundpreis Monat 25–36"]
-    assert k.folgepreis_ab == 25 and k.tarifmonate == 36
+    assert k.gesamt == 2548.63 and k.luecken == []
+    assert k.folgepreis_ab is None and k.tarifmonate == 36
+    mit_ende = kosten_ueber(
+        _buendel(
+            laufzeit_monate=36, tarif_phasen=[Preisphase(1, 24, 14.99)]
+        )
+    )
+    assert mit_ende.gesamt is None
+    assert mit_ende.luecken == ["Tarifgrundpreis Monat 25–36"]
+    assert mit_ende.folgepreis_ab == 25 and mit_ende.tarifmonate == 36
 
 
 def test_36_raten_mit_belegter_phase_sind_ein_monatspreis_ueber_36_monate():
@@ -339,9 +354,9 @@ def test_o2_zeile_rechnet_wie_die_karte(bestand):
 
 def test_zeile_ohne_kernzahl_nennt_was_fehlt(bestand):
     """Eine Zeile ohne belastbare Zahl zeigt die gemessenen Posten und benennt
-    den fehlenden, ohne Summe: „Anzahlung nicht genannt“ (1&1) oder, bei 36 Raten ohne
-    belegten Preis nach Monat 24, „Tarifpreis nach Monat 24 nicht belegt“ (Telekom,
-    Vodafone, o2, congstar im Bestand vom 03.10.2026)."""
+    den fehlenden, ohne Summe: „Anzahlung nicht genannt“ (1&1). Die 36-Raten-Zeilen
+    von Telekom, Vodafone, o2 und congstar tragen seit 08.12.2026 ihre Zahl: der
+    flache Preis gilt bis zur letzten Rate (Antonio, 08.12.2026)."""
     _, karten, soup = bestand
     offen = [
         k
@@ -350,12 +365,8 @@ def test_zeile_ohne_kernzahl_nennt_was_fehlt(bestand):
     ]
     assert offen, "Bestand ohne Zeile mit Lücke – der Test prüft nichts"
     texte = [_text(r) for r in soup.select(".gr-bnd-rechnung") if "=" not in _text(r)]
-    luecke = "Tarifpreis nach Monat 24 nicht belegt"
-    assert texte and all("nicht genannt" in t or t.endswith(luecke) for t in texte), (
-        texte[:3]
-    )
+    assert texte and all("nicht genannt" in t for t in texte), texte[:3]
     assert any("Anzahlung nicht genannt" in t for t in texte), texte[:3]
-    assert any(t.endswith(luecke) for t in texte), texte[:3]
     assert not any("Monat 25–36" in t for t in texte), texte[:3]
     folge = [
         k
@@ -365,12 +376,8 @@ def test_zeile_ohne_kernzahl_nennt_was_fehlt(bestand):
     ]
     assert folge, "Bestand ohne 36 Raten dieser Anbieter - der Test prüft nichts"
     for k in folge:
-        assert k["gesamt"] is None and not k["belastbar"], k["tarif"]
-        assert k["luecke_kurz"] == luecke, k["tarif"]
-        assert k["leer_grund"].startswith(
-            "Preis des Tarifs nach Monat 24 nicht belegt:"
-        ), k["tarif"]
-        assert k["rechnung_luecken"] == [luecke], k["tarif"]
+        assert k["gesamt"] is not None and k["belastbar"], k["tarif"]
+        assert k["luecke_kurz"] == "", k["tarif"]
     kurz = [
         k
         for k in karten
@@ -465,3 +472,4 @@ def test_summanden_der_karten_ergeben_die_kernzahl(bestand):
     for k in belastbar:
         summe = sum(s["betrag"] * (s["anzahl"] or 1) for s in k["rechnung"])
         assert round(summe, 2) == pytest.approx(k["gesamt"], abs=0.011), k["tarif"]
+

@@ -362,9 +362,9 @@ def test_die_rechenprobe_der_tco_am_echten_satz():
     A1 (alle Raten der eigenen Laufzeit) und die Regel vom 22.11.2026 (der Tarif
     zaehlt in jedem der 36 Monate): 1,00 EUR Zuzahlung + 36 x 14,99 EUR Tarif
     + 36 x 34,00 EUR Geraeteraten + 39,99 EUR Anschlusspreis
-    = 1 + 539,64 + 1.224,00 + 39,99 = 1.804,63 EUR - sobald der Preis ab Monat
-    25 belegt ist (o2: der Ratenplan-Hinweis, hier als Phase 1 bis 36 gesetzt).
-    Der Rohsatz allein nennt ihn nicht: dann ist die Zahl die Luecke
+    = 1 + 539,64 + 1.224,00 + 39,99 = 1.804,63 EUR. Der flache Preis 14,99 €
+    gilt bis zur letzten Rate (Antonio, 08.12.2026); nur eine Phase, die mit
+    Monat 24 endet, nennt den Preis danach nicht - dann ist die Zahl die Luecke
     „Tarifgrundpreis Monat 25–36“, nie 1.624,75 EUR mit 24 Tarifmonaten.
 
     14,99 EUR IST DER TARIFPREIS DIESES BUENDELS. Am 21.09.2026 stand hier
@@ -380,17 +380,21 @@ def test_die_rechenprobe_der_tco_am_echten_satz():
     """
     buendel = aus_rohsaetzen([_rohsatz()], _bestand(), "2026-09-04").buendel[0]
     assert buendel.tarif_monatlich == pytest.approx(14.99, abs=0.005)
-    ohne_phase = kosten_ueber(buendel)
-    assert (ohne_phase.gesamt, ohne_phase.luecken) == (
-        None,
-        ["Tarifgrundpreis Monat 25–36"],
-    )
-    belegt = dataclasses.replace(buendel, tarif_phasen=[Preisphase(1, 36, 14.99)])
-    tco = kosten_ueber(belegt)
+    tco = kosten_ueber(buendel)
     assert tco.gesamt == pytest.approx(1.0 + 36 * 14.99 + 36 * 34.0 + 39.99, abs=0.005)
     assert tco.gesamt == pytest.approx(1804.63, abs=0.005)
     assert tco.posten["Tarif über 36 Monate"] == pytest.approx(539.64)
     assert tco.posten["Geräteraten über 36 Monate"] == pytest.approx(36 * 34.0)
+    belegt = dataclasses.replace(buendel, tarif_phasen=[Preisphase(1, 36, 14.99)])
+    assert kosten_ueber(belegt).gesamt == pytest.approx(1804.63, abs=0.005)
+    mit_ende = dataclasses.replace(
+        buendel, tarif_phasen=[Preisphase(1, 24, 14.99)]
+    )
+    ohne_phase = kosten_ueber(mit_ende)
+    assert (ohne_phase.gesamt, ohne_phase.luecken) == (
+        None,
+        ["Tarifgrundpreis Monat 25–36"],
+    )
 
 
 def test_kein_rabatt_wird_aus_der_simonly_kachel_gebaut():
@@ -463,7 +467,12 @@ def test_der_ganze_weg_an_der_echten_antwort():
     }
     assert {b.laufzeit_monate for b in bilanz.buendel} == {36}
     for b in bilanz.buendel:
-        ohne = kosten_ueber(b)
+        flach = kosten_ueber(b)
+        assert flach.gesamt is not None and flach.luecken == []
+        mit_ende = dataclasses.replace(
+            b, tarif_phasen=[Preisphase(1, 24, b.tarif_monatlich)]
+        )
+        ohne = kosten_ueber(mit_ende)
         assert (ohne.gesamt, ohne.luecken) == (None, ["Tarifgrundpreis Monat 25–36"])
         belegt = dataclasses.replace(
             b, tarif_phasen=[Preisphase(1, 36, b.tarif_monatlich)]

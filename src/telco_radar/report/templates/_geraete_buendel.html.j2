@@ -552,6 +552,10 @@
   class="gr-anb-fehlt-detail">{{ k.leer_grund }}</span></p>{% endmacro %}
 
 {% macro buendelgruppe(m, ids=false) %}
+      {# Die Fehlliste steht wieder da (10.12.2026): Antonios Regel vom
+         10.10.2026 - jeder fehlende Anbieter steht als eigene Zeile in der
+         Bündelliste - gilt weiter; die Notizen-Entfernung vom 09.12.2026
+         hatte die Zeilen fälschlich mitgenommen. #}
       {% set echte24_zeilen = echte24_fehlzeilen(m) %}
       {# A3: „alles alt“ steht als EIN Satz über den Zeilen des Modells
          (`alt_hinweis`, in Python gebaut, mit Datum und Grenze) - nicht

@@ -291,10 +291,62 @@ def _ab_zellen(site) -> list[str]:
     ]
 
 
-def test_stand_vom_in_alle_geraete_bei_altem_messtag(tmp_path):
+def _einmal_gruppe(beleg_datum: str) -> dict:
+    """Eine Einmalzahlungs-Gruppe für das Fixture-Modell (iPhone 17 Pro 256 GB).
+
+    Die Fixture baut aus dem Bestand auf der Platte - eine Einmalzahlungs-Tabelle
+    gibt es dort nicht, die Zelle bliebe „–“. Die Gruppe kommt darum hier aus
+    dem Test (statt aus der Tabelle): ein Telekom-Bündel, 1.000 € einmalig,
+    49,95 € Tarif über 24 Monate, gesamt 2.198,80 €. Das Belegdatum steuert der
+    Fall: älter als der Stichtag (07.11. neben 08.11.) trägt die Marke,
+    gleich alt (08.11.) nicht.
+    """
+    return {
+        "schluessel": "einmal:iphone-17-pro-256",
+        "geraet": "Apple iPhone 17 Pro",
+        "speicher": 256,
+        "hersteller": "Apple",
+        "titel": "Apple iPhone 17 Pro 256 GB",
+        "zeilen": [
+            {
+                "anbieter": "Telekom",
+                "geraet": "Apple iPhone 17 Pro",
+                "speicher": 256,
+                "farbe": "Schwarz",
+                "tarif": "MagentaMobil M",
+                "geraet_einmalig": 1000.0,
+                "tarif_monatlich": 49.95,
+                "anschlusspreis": 0.0,
+                "versand": 0.0,
+                "gesamtkosten": 2198.80,
+                "zeitraum_monate": 24,
+                "quelle_url": "https://example.de/telekom/iphone17pro",
+                "abgerufen_am": beleg_datum,
+            }
+        ],
+        "ab_gesamt": 2198.80,
+        "ab_anbieter": "Telekom",
+        "ab_beleg": {
+            "quelle_url": "https://example.de/telekom/iphone17pro",
+            "abgerufen_am": beleg_datum,
+        },
+        "anbieter": ["Telekom"],
+        "farben": ["Schwarz"],
+    }
+
+
+def test_stand_vom_in_alle_geraete_bei_altem_messtag(tmp_path, monkeypatch):
     """Rot gegen main: die Tabelle „Alle Geräte“ nannte nur das Datum. Die Zeile mit
     älterem Messtag (hier der günstigste Preis, 07.11. neben dem Stichtag 08.11.) trägt
-    jetzt „Stand vom TT.MM.“; ohne älteren Messtag steht keine Marke da."""
+    jetzt „Stand vom TT.MM.“; ohne älteren Messtag steht keine Marke da.
+
+    Seit 08.12.2026 ist die Zelle die Einmalzahlung mit Tarif - die Fixture hat
+    keine Tabelle, die Gruppe kommt aus dem Test (`_einmal_gruppe`).
+    """
+    monkeypatch.setattr(
+        "telco_radar.report.geraete_view.geraete_einmal.lies_einmalzahlung",
+        lambda wurzel: ([_einmal_gruppe("2026-11-07")], ""),
+    )
     alt = _ab_zellen(
         messdatum._baue_wie_live(tmp_path / "alt", ["2026-11-08", "2026-11-07"])
     )
@@ -302,6 +354,10 @@ def test_stand_vom_in_alle_geraete_bei_altem_messtag(tmp_path):
     assert all(
         "7. November 2026" in z and z.endswith("Stand vom 07.11.") for z in alt
     ), alt
+    monkeypatch.setattr(
+        "telco_radar.report.geraete_view.geraete_einmal.lies_einmalzahlung",
+        lambda wurzel: ([_einmal_gruppe("2026-11-08")], ""),
+    )
     gleich = _ab_zellen(
         messdatum._baue_wie_live(tmp_path / "gleich", ["2026-11-08", "2026-11-08"])
     )

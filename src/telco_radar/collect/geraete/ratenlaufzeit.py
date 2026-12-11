@@ -1,9 +1,8 @@
 """Der Tarifpreis über die ganze Ratenlaufzeit - nur, wo der Anbieter ihn nennt.
 
 Datenkonzept Geräte 5.3, Regel 8: die 36er-Ansicht rechnet 36 Tarifmonate. Ein
-gemessener Tarifpreis ohne Phase ist nur bis zum Ende der Bindung belegt
-(`tco_kosten.belegte_phasen`), Monat 25 bis 36 sind dann eine Lücke. Zwei Anbieter
-nennen den Preis bis zur letzten Rate selbst:
+gemessener Tarifpreis ohne Phase gilt als flacher Preis bis zur letzten Rate
+(Antonio, 08.12.2026). Zwei Anbieter nennen den Preis bis zur letzten Rate selbst:
 
 o2        Der Ratenplan-Hinweis der Konfiguration (`hardware.contents.` +
           `RATENPLAN_HINWEIS`), gemessen am 07.10.2026 beim Galaxy S26 und beim

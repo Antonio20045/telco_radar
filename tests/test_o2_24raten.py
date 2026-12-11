@@ -83,16 +83,23 @@ def test_beide_gemessenen_zeilen_haben_gleichen_geraetepreis_und_gleiche_kosten(
     """Gleiche Kosten über 24 Monate: 7,00 + 24 × 19,99 + 24 × 54,50 + 39,99 = 7 +
     479,76 + 1.308,00 + 39,99 = 1.834,75 € und 1,00 + 479,76 + 36 × 36,50 + 39,99 = 1 +
     479,76 + 1.314,00 + 39,99 = 1.834,75 €. Über den eigenen Zeitraum der 36-Raten-Zeile
-    (36 Monate, Tarif in jedem Monat) fehlt der Tarifpreis ab Monat 25, solange ihn
-    o2 nicht nennt: Lücke. Mit belegter Phase bis zur letzten Rate: 1 + 36 × 19,99 +
-    1.314,00 + 39,99 = 1 + 719,64 + 1.314,00 + 39,99 = 2.074,63 €."""
+    (36 Monate, Tarif in jedem Monat) gilt der flache Preis 19,99 € bis zur letzten
+    Rate (Antonio, 08.12.2026): 1 + 36 × 19,99 + 1.314,00 + 39,99 = 1 + 719,64 +
+    1.314,00 + 39,99 = 2.074,63 €. Nur eine Phase, die mit Monat 24 endet, lässt die
+    Zahl eine Lücke sein."""
     k24, k36 = kosten_ueber(_b24()), kosten_ueber(_b36())
     assert 7.0 + 54.5 * 24 == 1315.0 == 1.0 + 36.5 * 36
     assert k24.gesamt == 1834.75
     assert kosten_ueber(_b36(), 24).gesamt == 1834.75
     assert (k24.monate, k36.monate) == (24, 36)
-    assert (k36.gesamt, k36.luecken) == (None, ["Tarifgrundpreis Monat 25–36"])
+    assert (k36.gesamt, k36.luecken) == (2074.63, [])
     b36 = _b36()
+    b36.tarif_phasen = [Preisphase(1, 24, 19.99)]
+    mit_ende = kosten_ueber(b36)
+    assert (mit_ende.gesamt, mit_ende.luecken) == (
+        None,
+        ["Tarifgrundpreis Monat 25–36"],
+    )
     b36.tarif_phasen = [Preisphase(1, 36, 19.99)]
     assert kosten_ueber(b36).gesamt == 2074.63
     falsch = _buendel_o2(

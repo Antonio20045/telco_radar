@@ -254,3 +254,33 @@ def test_ein_commit_ohne_vorheriges_add_braucht_einen_scan(repo):
     text = "steps:\n  - run: python scripts/waechter_leck.py\n" + text[7:]
     _getrackt(repo, ".github/workflows/lauf.yml", text)
     assert waechter_leck.lecks(repo) == []
+
+
+@pytest.mark.parametrize(
+    "pfad",
+    ["outputs/poc-daten/teile/o2_nachmessung.jsonl", "tests/fixtures/bestand/x.jsonl"],
+)
+def test_adresse_in_jsonl_ausserhalb_data_ist_rot(repo, pfad):
+    _getrackt(repo, pfad, f'{{"an": "{ADRESSE}"}}\n')
+    assert waechter_leck.adressen_in_jsonl(repo) == [
+        f"{pfad}: E-Mail-Adresse in JSONL"
+    ]
+
+
+@pytest.mark.parametrize(
+    "adresse",
+    ["antonio.fotiadis.francisco@gmail.com", "noreply@anthropic.com"],
+)
+def test_erlaubte_adresse_in_jsonl_ist_gruen(repo, adresse):
+    _getrackt(repo, "outputs/poc-daten/teile/x.jsonl", f'{{"an": "{adresse}"}}\n')
+    assert waechter_leck.adressen_in_jsonl(repo) == []
+
+
+def test_adresse_in_jsonl_unter_data_ist_hier_nicht_rot(repo):
+    _getrackt(repo, "data/state/seen.jsonl", f'{{"an": "{ADRESSE}"}}\n')
+    assert waechter_leck.adressen_in_jsonl(repo) == []
+
+
+def test_adresse_in_json_ist_hier_nicht_rot(repo):
+    _getrackt(repo, "outputs/poc-daten/teile/x.json", f'{{"an": "{ADRESSE}"}}\n')
+    assert waechter_leck.adressen_in_jsonl(repo) == []

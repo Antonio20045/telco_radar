@@ -38,9 +38,10 @@ ALLE VERGLEICHBAREN TARIFE (20.11.2026): je Modell, Speicher und Tarif genau
 eine Anfrage, dazu je Modell eine Uebersicht und je Speicher eine Tarifliste.
 Frueher kam je Netz und Band nur EIN Tarif dran (vier bis acht Tarife je Netz
 und Speicher blieben ungemessen). Vergleichbar heisst: keiner der Gruende aus
-`tarifwelt_merkmale.unvergleichbar_grund` (Doppelkarte, Aktion, Young, Kids,
+`tarifwelt_merkmale.unvergleichbar_grund` (Doppelkarte, Aktion, Kids,
 Senioren, Cashback, Preiswechsel vor Monat 25), ein bekanntes Netz und ein Band
-der Vodafone-Leiter. Welcher Tarif eines Bandes der Seite gehoert, entscheidet
+der Vodafone-Leiter. Young-Tarife sind seit 08.12.2026 vergleichbar
+(Kundengruppe "Young"). Welcher Tarif eines Bandes der Seite gehoert, entscheidet
 der Bericht, nicht das Sammeln. Zwischen zwei Anfragen liegt `PAUSE_SEKUNDEN`;
 die Laufzeit waechst damit mit der Zahl der Tarife, das Zeitbudget der Stufe
 steht in `geraete_tarifwelt` (`stufen_frist`).
@@ -159,9 +160,11 @@ def vergleichbare_tarife(liste: list[dict], leiter_gb) -> list[dict]:
     """ALLE Tarife einer Tarifliste, die fuer den Vergleich taugen - je Netz
     und Speicher nicht mehr nur einer je Band. Es fallen nur weg (Regel,
     unveraendert aus der Zeit der Bandauswahl): unvergleichbare Tarife
-    (`tarifwelt_merkmale.unvergleichbar_grund`: Doppelkarte, Aktion, Young,
-    Kids, Senioren, Cashback, Preiswechsel vor Monat 25), unbekannte Netze
-    und Tarife ohne Band (`tarifwelt.tarife_mit_band`). Reihenfolge: Netz, dann
+    (`tarifwelt_merkmale.unvergleichbar_grund`: Doppelkarte, Aktion, Kids,
+    Senioren, Cashback, Preiswechsel vor Monat 25), unbekannte Netze
+    und Tarife ohne Band (`tarifwelt.tarife_mit_band`). Young-Tarife fallen
+    seit 08.12.2026 NICHT mehr weg - sie sind vergleichbar und tragen die
+    Kundengruppe "Young" (`_lies_zeile`). Reihenfolge: Netz, dann
     Datenvolumen, Monatspreis, ID."""
     brauchbar = [
         s
@@ -344,25 +347,32 @@ def _lies_zeile(
         "grundgebuehr": satz["grundgebuehr"],
     }
     quelle_url = shop_url(zeile.pfad, slug, speicher, kandidat["tarif_id"], ids)
-    lauf.buendel.append(
-        Buendel(
-            sku_id=sku_id(zeile.geraet, KATALOG_SPEICHER.get(speicher, speicher), None),
-            anbieter=tarifwelt.anbieter_zeile(satz["netz"]) or "",
-            tarif_name=tarif_name,
-            tarif_id=f"mediamarkt_tarifwelt:{satz['tarif_id']}",
-            tarif_id_guete="niedrig",
-            tarif_monatlich=satz["grundgebuehr"],
-            geraet_zuzahlung=satz["geraet_zuzahlung"],
-            geraet_monatsrate=satz["geraet_monatsrate"],
-            laufzeit_monate=LAUFZEIT_MONATE,
-            anschlusspreis=satz["anschlusspreis"],
-            quelle_url=quelle_url,
-            abgerufen_am=abgerufen_am,
-            herleitung="tarifwelt_productdetail",
-            zustand="neu",
-            aktionen=wechselbonus_aktionen(satz.get("hinweise"), quelle_url),
-        )
+    buendel = Buendel(
+        sku_id=sku_id(zeile.geraet, KATALOG_SPEICHER.get(speicher, speicher), None),
+        anbieter=tarifwelt.anbieter_zeile(satz["netz"]) or "",
+        tarif_name=tarif_name,
+        tarif_id=f"mediamarkt_tarifwelt:{satz['tarif_id']}",
+        tarif_id_guete="niedrig",
+        tarif_monatlich=satz["grundgebuehr"],
+        geraet_zuzahlung=satz["geraet_zuzahlung"],
+        geraet_monatsrate=satz["geraet_monatsrate"],
+        laufzeit_monate=LAUFZEIT_MONATE,
+        anschlusspreis=satz["anschlusspreis"],
+        quelle_url=quelle_url,
+        abgerufen_am=abgerufen_am,
+        herleitung="tarifwelt_productdetail",
+        zustand="neu",
+        aktionen=wechselbonus_aktionen(satz.get("hinweise"), quelle_url),
+        kundengruppe=(
+            "Young" if "young" in (satz["tarif_name"] or "").lower() else None
+        ),
     )
+    # Die Shop-Summen als Felder ans Buendel - sie gehoeren nicht ins
+    # Rechenmodell, sondern in die Tabelle, wo das Tor sie gegen unsere
+    # Summe prueft (`tarifwelt_pruefung` hat sie schon verglichen).
+    buendel.shop_einmal_summe = satz.get("einmal_summe_shop")
+    buendel.shop_monat_summe = satz.get("monat_summe_shop")
+    lauf.buendel.append(buendel)
 
 
 def _lies_tarif(

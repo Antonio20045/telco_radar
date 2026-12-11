@@ -139,8 +139,14 @@ def vertiefe_young(
     `folge(weiter, zaehler)(seite, art)` (Folgeseiten eines Schalters),
     `referenz(abruf, weiter, zaehler)` (Referenzstand) und
     `saetze_aus(pv, basis, tarife, url, zaehler)`. Zähler landen mit Vorsatz
-    `young_` in `z`."""
+    `young_` in `z` - auch wenn kein Gerät einen Young-Link trägt
+    (`young_zeilen: 0`, `young_frist: 0`): Dann ist belegbar, dass der
+    Young-Lauf stattfand und nichts fand, statt dass er nie lief."""
     if not geraete:
+        # Kein Gerät mit Young-Link: Der Lauf fand statt und fand nichts -
+        # das steht als Zähler, damit es vom Ausfall unterscheidbar ist.
+        z["young_zeilen"] = 0
+        z["young_frist"] = 0
         return []
     zy: dict = {}
     beginn, rest = uhr(), getattr(weiter, "restzeit", None)
@@ -188,5 +194,8 @@ def vertiefe_young(
                 _als_young(s, pv, beleg)
                 for s in saetze_aus(pv, basis, stand.tarife, beleg, zy)
             )
+    zy["zeilen"] = len(out)
+    # 0 heißt: die Zeitreserve reichte, kein Gerät fiel der Frist zum Opfer.
+    zy.setdefault("frist", 0)
     z.update({f"young_{k}": v for k, v in zy.items()})
     return out

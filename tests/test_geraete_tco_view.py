@@ -227,9 +227,10 @@ def test_widerspruch_zwischen_blatt_und_messung_entscheidet_die_messung():
     vorgehen: die Karte sagte 'monatlich 31,95 EUR', die Postenliste
     rechnete 24 x 29,95 = 718,80 EUR - die Leitzahl war mit der eigenen
     Karte nicht nachrechenbar (473 Vodafone-Bündel, um je 48,00 EUR zu
-    niedrig, samt Delta zur Vodafone-Referenz). Mit 36 Raten nennt weder die
-    Messung noch das (verworfene) Blatt einen Preis ab Monat 25: die Zahl über 36
-    Monate ist die Lücke, nicht 2.297,79 EUR mit 24 Tarifmonaten."""
+    niedrig, samt Delta zur Vodafone-Referenz). Mit 36 Raten zählt der flache
+    Preis 31,95 EUR bis zur letzten Rate (Antonio, 08.12.2026): die Zahl über
+    36 Monate ist 0,99 + 36 x 31,95 + 36 x 42,50 = 2.681,19 EUR. Nur eine
+    Phase, die mit Monat 24 endet, ließe sie die Lücke sein."""
     tarife = {"vodafone:vodafone-mobil-xs": _PIB_MOBIL_XS}
     b24 = dict(_fold8_xs(), laufzeit_monate=24)
     zeile = aufbereiten([b24], [], [], katalog=None, tarife=tarife)["export"][
@@ -241,8 +242,8 @@ def test_widerspruch_zwischen_blatt_und_messung_entscheidet_die_messung():
     zeile = aufbereiten([_fold8_xs()], [], [], katalog=None, tarife=tarife)["export"][
         "buendel"
     ][0]
-    assert zeile["tco24"] is None
-    assert zeile["luecke"] == "Tarifpreis nach Monat 24 nicht belegt"
+    assert zeile["tco24"] == 2681.19
+    assert zeile["luecke"] == ""
 
 
 def test_phasen_innerhalb_der_preisspanne_bleiben_phasengewichtet():

@@ -106,14 +106,23 @@ def test_widerspruch_nur_hinter_dem_zeitraum_der_zahl_stoert_nicht():
 @pytest.mark.parametrize(("bindung", "raten"), [(12, 24), (6, 12)])
 def test_kuerzere_bindung_zaehlt_den_tarif_ueber_h_monate_nur_mit_beleg(bindung, raten):
     """Verhaltensänderung 22.11.2026: bei Bindung 12 und 24 Raten (H = 24) zählt der
-    Tarif 24 Monate, bei Bindung 6 und 12 Raten (H = 12) zwölf. Der gemessene Preis ist
-    nur bis zum Ende der Bindung belegt, also ist der Rest die Lücke (vorher nur die
-    Bindung und eine Zahl). Mit belegter Phase bis H rechnet die Zahl, z. B.
-    19 + 24 × 15 + 24 × 28,50 + 4,99 = 1.067,99 € bei 24 Raten."""
+    Tarif 24 Monate, bei Bindung 6 und 12 Raten (H = 12) zwölf. Der flache Preis
+    gilt bis zur letzten Rate (Antonio, 08.12.2026): 19 + 24 × 15 + 24 × 28,50 +
+    4,99 = 1.067,99 € bei 24 Raten. Nur eine Phase, die mit der Bindung endet,
+    lässt den Rest die Lücke sein."""
     h = max(raten, bindung)
-    ohne = kosten_ueber(_congstar(raten=raten, bindung=bindung))
-    assert ohne.gesamt is None
-    assert ohne.folgepreis_ab == bindung + 1
+    flach = kosten_ueber(_congstar(raten=raten, bindung=bindung))
+    assert flach.gesamt == round(19 + h * 15 + raten * 28.5 + 4.99, 2)
+    assert flach.luecken == []
+    mit_ende = kosten_ueber(
+        _congstar(
+            raten=raten,
+            bindung=bindung,
+            phasen=[Buendelphase(1, bindung, 15.0, beleg=BELEG)],
+        )
+    )
+    assert mit_ende.gesamt is None
+    assert mit_ende.folgepreis_ab == bindung + 1
     mit = kosten_ueber(
         _congstar(
             raten=raten,

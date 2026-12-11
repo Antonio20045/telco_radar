@@ -128,6 +128,51 @@ def _blobs(wurzel: Path, shas: list[str]) -> list[bytes]:
     return blobs
 
 
+ADRESSEN_ERLAUBT = frozenset(
+    {
+        "antonio.fotiadis.francisco@gmail.com",
+        "noreply@anthropic.com",
+    }
+)
+"""Adressen, die in einer JSONL stehen dürfen: die des Newsletters selbst
+(Absender/Empfänger). Gilt nur für `adressen_in_jsonl`; `lecks` selbst
+kennt keine Ausnahmeliste."""
+
+
+def adressen_in_jsonl(wurzel: Path) -> list[str]:
+    """Meldet je getrackter ``.jsonl`` außerhalb von ``data/`` eine E-Mail-Adresse.
+
+    Der Newsletter-Test ruft sie: Stufe 0 (``lecks``) prüft Adressen nur in
+    ``data/``-JSONL, doch eine Adressliste in einer Beweis-JSONL unter
+    ``outputs/`` oder in einer Fixture wäre derselbe meldepflichtige Vorfall
+    (Art. 33 DSGVO, 72-Stunden-Frist). Die zwei erlaubten Adressen sind die
+    des Newsletters selbst (Absender/Empfänger) und dürfen in den Daten
+    stehen. Der Scan steht hier statt im Test, weil Tests keinen Quelltext
+    als Text lesen (Hermetik) - der Produktionscode darf es.
+    """
+    try:
+        eintraege = _index(wurzel)
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        return ["Adressprüfung: getrackte Dateien nicht lesbar (git ls-files)"]
+    meldungen = []
+    for name, _sha, _modus in sorted(eintraege):
+        if not name.endswith(ADRESSEN_ENDUNG):
+            continue
+        if name.startswith(ADRESSEN_ORDNER) or name.startswith("site/"):
+            continue
+        pfad = wurzel / name
+        try:
+            inhalt = pfad.read_bytes()
+        except OSError:
+            continue
+        gefunden = {
+            treffer.decode().lower() for treffer in ADRESSE.findall(inhalt)
+        } - ADRESSEN_ERLAUBT
+        if gefunden:
+            meldungen.append(f"{name}: E-Mail-Adresse in JSONL")
+    return meldungen
+
+
 def _adressdatei(name: str) -> bool:
     return name.startswith(ADRESSEN_ORDNER) and name.endswith(ADRESSEN_ENDUNG)
 

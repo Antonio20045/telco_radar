@@ -725,8 +725,10 @@ def test_jede_karte_mit_zahl_nennt_den_preis_nach_der_laufzeit_oder_die_luecke(
 ):
     """F5: "ab Monat 25" steht auf JEDER Zeile mit Zahl - als Betrag, wo das
     Pflichtdokument eine Preisphase nennt (Vodafone Mobil XS: 29,95 EUR),
-    sonst als benannte Luecke (o2: `preisphasen: []`). Eine stumme
-    Auslassung liest sich als "es aendert sich nichts".
+    sonst als flacher Preis: o2 nennt keine Preisphase (`preisphasen: []`),
+    doch seit 08.12.2026 (Antonio: flacher Preis zählt bis zur letzten Rate)
+    fällt die Rechnung auf den gemessenen Grundpreis zurück (o2: 14,99 EUR) -
+    die benannte Lücke „ab Monat 25: nicht belegt“ gibt es hier nicht mehr.
 
     Seit 10.10.2026 steht die Bündelliste nicht mehr auf der Seite; geprüft
     wird das Fragment."""
@@ -742,9 +744,10 @@ def test_jede_karte_mit_zahl_nennt_den_preis_nach_der_laufzeit_oder_die_luecke(
         referenz.select_one(".gr-kk-nach")
     )
     o2 = tafel.select_one('.gr-bnd[data-anbieter="o2"][data-zustand="neu"]')
-    luecke = o2.select_one(".gr-kk-nach--luecke")
-    assert luecke is not None
-    assert "ab Monat 25: nicht belegt" in vorlage_text(luecke)
+    assert "ab Monat 25: 14,99 € Tarifgrundpreis" in vorlage_text(
+        o2.select_one(".gr-kk-nach")
+    )
+    assert o2.select_one(".gr-kk-nach--luecke") is None
 
     hinweis = vorlage_text(referenz.select_one(".gr-kk-hinweis"))
     assert "noch nicht erhoben" in hinweis

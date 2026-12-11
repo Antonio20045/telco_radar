@@ -223,7 +223,10 @@ def test_band_regel_ist_dieselbe_wie_im_bericht():
         assert band.band_von_gb(gb, leiter) == stufe_fuer(gb, LEITER), gb
 
 
-def test_alle_vergleichbaren_tarife_je_netz_ohne_doppelkarte_aktion_young():
+def test_alle_vergleichbaren_tarife_je_netz_ohne_doppelkarte_aktion_young_ist_dabei():
+    """Aktion und Doppelkarte fallen weiter weg; Young faellt seit 08.12.2026
+    NICHT mehr weg - der Tarif mit Geraet ist eine legitime Kombination
+    (Kundengruppe "Young")."""
     from telco_radar.collect.geraete import tarifwelt_lauf
 
     liste = _tarifliste()
@@ -243,12 +246,13 @@ def test_alle_vergleichbaren_tarife_je_netz_ohne_doppelkarte_aktion_young():
             "datenvolumen_gb": 50.0,
             "grundgebuehr": 9.98,
             "doppelkarte": False,
+            "preiswechsel": False,
         },
     ]
     gewaehlt = tarifwelt_lauf.vergleichbare_tarife(liste + zusatz, LEITER)
     ids = [s["tarif_id"] for s in gewaehlt]
     assert len(ids) == len(set(ids))
-    assert "aktion" not in ids and "young" not in ids
+    assert "aktion" not in ids and "young" in ids
     assert not any(s["doppelkarte"] for s in gewaehlt)
     telekom = [s for s in gewaehlt if s["netz"] == "freenet - Telekom"]
     assert len(telekom) > 3

@@ -182,8 +182,9 @@ def test_1und1_36_fix_als_vertrag_und_getrennt():
     """Getrennt gelesen (Tarif 11,99 € über 36 Monate + 36 × 28 € Raten + 39,90 €) ist
     es dieselbe Zahl wie der Vertrag mit 36 × 39,99 € + 39,90 €: 431,64 + 1.008,00 +
     39,90 = 1.479,54 €. Seit 22.11.2026 zählt der Tarif auch getrennt 36 Monate, der
-    Unterschied von früher (12 × 11,99 €) ist weg. Ohne belegten Tarifpreis ab Monat 25
-    ist die getrennte Zahl eine Lücke, nie die alte Zahl mit 24 Tarifmonaten."""
+    Unterschied von früher (12 × 11,99 €) ist weg. Der flache Preis gilt bis zur
+    letzten Rate (Antonio, 08.12.2026); nur eine Phase, die mit Monat 24 endet,
+    lässt die getrennte Zahl eine Lücke sein, nie die alte Zahl mit 24 Tarifmonaten."""
     felder = dict(
         tarif_name="1&1 All-Net-Flat S",
         tarif_monatlich=11.99,
@@ -197,23 +198,30 @@ def test_1und1_36_fix_als_vertrag_und_getrennt():
     vertrag = kosten_ueber(_einsundeins_36_fix()).gesamt
     assert vertrag == kosten_ueber(getrennt).gesamt == 1479.54
 
-    ohne_folgepreis = kosten_ueber(_b("1&1", **felder))
+    flach = kosten_ueber(_b("1&1", **felder))
+    assert flach.gesamt == 1479.54 and flach.luecken == []
+
+    ohne_folgepreis = kosten_ueber(
+        _b("1&1", tarif_phasen=[Preisphase(1, 24, 11.99)], **felder)
+    )
     assert ohne_folgepreis.gesamt is None
     assert ohne_folgepreis.luecken == ["Tarifgrundpreis Monat 25–36"]
 
 
 @pytest.mark.parametrize("fall", ["vodafone_36", "congstar_36"])
 def test_36_raten_ohne_belegten_folgepreis_ist_eine_luecke(fall):
-    """Dieselben Anbieterzahlen ohne die Phase ab Monat 25 (Vodafone: Listenpreis,
-    congstar: Phase bis zur letzten Rate): keine Zahl, die Lücke trägt ihren Namen und
-    die Seite zeigt sie statt einer Summe mit 24 Tarifmonaten."""
+    """Dieselben Anbieterzahlen mit einer Phase nur bis Monat 24 (Vodafone:
+    Listenpreis, congstar: flacher Preis mit Ende): keine Zahl, die Lücke trägt
+    ihren Namen und die Seite zeigt sie statt einer Summe mit 24 Tarifmonaten.
+    Der flache Preis ohne Ende zählt bis zur letzten Rate (Antonio, 08.12.2026)."""
     bauen = FAELLE[fall][0]
     b = bauen()
-    b.tarif_phasen = [
-        p for p in b.tarif_phasen if p.von_monat == 1 and p.bis_monat == 24
-    ]
     if fall == "congstar_36":
-        b.tarif_phasen = []
+        b.tarif_phasen = [Preisphase(1, 24, b.tarif_monatlich)]
+    else:
+        b.tarif_phasen = [
+            p for p in b.tarif_phasen if p.von_monat == 1 and p.bis_monat == 24
+        ]
     k = kosten_ueber(b)
     assert (k.gesamt, k.luecken, k.folgepreis_ab) == (
         None,

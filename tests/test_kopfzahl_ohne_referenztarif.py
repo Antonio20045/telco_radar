@@ -167,18 +167,22 @@ def kopf(tmp_path, monkeypatch):
     return bauen
 
 
-def test_seite_nennt_im_kopf_und_in_der_liste_denselben_grund(kopf):
+def test_seite_nennt_im_kopf_und_in_der_liste_keinen_grund_mehr(kopf):
+    """Seit 09.12.2026 steht der Grund (die Lücken-Notiz) weder im Kopf noch in
+    der Liste (Antonios Auftrag: keine Lücken-Notizen): Der Held zeigt keine
+    Tarif-Kunst und keine große Zahl, die Liste keine Tarif-Spalte; die
+    Geräte-Seite zeigt weiter ihre Zahl. Die Lücke selbst steht weiter in den
+    Daten (`gt.listen` liefert `tarif_luecke`, geprüft in
+    `test_vodafone_m_nicht_mehr_im_angebot_ist_eine_benannte_luecke_mit_grund`)."""
     satz = (
         f"Kein Vergleich: Vodafone bietet Tarif M nicht mehr an "
         f"(zuletzt genannt am {ZULETZT_DE})."
     )
     s = kopf({"tarif": [], "tarif_luecke": satz})
     held = s.select_one("h1.gx-held .gx-art--tarif")
-    assert held.select_one("b") is None, "keine große Zahl ohne Basis"
-    assert " ".join(held.get_text(" ", strip=True).split()) == satz
+    assert held is None, "keine Tarif-Kunst ohne Vergleich"
     liste = s.select_one("#teuer > div.gx-art--tarif")
-    assert " ".join(liste.get_text(" ", strip=True).split()) == satz
-    assert "Kein Gerät" not in liste.get_text()
+    assert liste is None, "keine Tarif-Spalte ohne Vergleich"
     assert s.select_one("h1.gx-held .gx-art--geraet b") is not None
 
 

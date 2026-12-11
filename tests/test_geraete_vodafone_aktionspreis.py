@@ -24,13 +24,19 @@ from pathlib import Path
 import pytest
 from vodafone_ohne_sperren import ohne_sperren
 
-from telco_radar.collect.geraete.vodafone import lies_buendel, loese_tarifnamen
+from telco_radar.collect.geraete.vodafone import (
+    _buendel_aus_tarifantwort,
+    _buendelsatz_aus_komposition,
+    _gezahlte_raten,
+    lies_buendel,
+    loese_tarifnamen,
+)
 from telco_radar.collect.geraete.vodafone_aktion import (
     BEDINGTE_POSTEN,
     NICHT_GELESEN,
     ist_bedingt,
 )
-from telco_radar.tarif_model import buendelphasen_aus
+from telco_radar.tarif_model import Preisphase, buendelphasen_aus
 from telco_radar.tco_kosten import kosten_ueber, tarifpreis_im_monat
 from telco_radar.tco_model import POSTEN_TARIF, Buendel
 
@@ -176,8 +182,9 @@ def test_nach_dem_aktionsende_gilt_der_listenpreis_und_zaehlt_36_monate():
 
 def test_gegenprobe_ohne_aktion_steht_kein_preis_nach_monat_24_da():
     """Ein Tarif ohne Aktionspreis (im Test `withDiscounts` entfernt): der Listenpreis
-    ist der Preis in Monat 1 bis 24, einen Preis danach nennt die Antwort nicht. Es gibt
-    keine Phase, und Monat 25 bis 36 sind die benannte Lücke, nichts geschätzt."""
+    31,95 € ist der flache Preis und gilt bis zur letzten Rate (Antonio, 08.12.2026):
+    1,00 + 36 x 31,95 + 36 x 33,00 + 0,00 = 2.339,20 EUR. Nur eine Phase, die mit
+    Monat 24 endet, lässt Monat 25 bis 36 die benannte Lücke sein, nichts geschätzt."""
     daten = _daten(_IPHONE_TARIFE)
     monat = _komposition(daten, "Mobil XS", 36)["priceByComponent"]["tariff"][
         "priceByType"
@@ -188,8 +195,18 @@ def test_gegenprobe_ohne_aktion_steht_kein_preis_nach_monat_24_da():
     rechnung = kosten_ueber(
         Buendel(**{**_buendel_felder(satz), "tarif_bindung_monate": 24})
     )
-    assert rechnung.gesamt is None
-    assert f"{POSTEN_TARIF} Monat 25–36" in rechnung.luecken
+    assert (rechnung.gesamt, rechnung.luecken) == (2339.2, [])
+    mit_ende = kosten_ueber(
+        Buendel(
+            **{
+                **_buendel_felder(satz),
+                "tarif_bindung_monate": 24,
+                "tarif_phasen": [Preisphase(1, 24, 31.95)],
+            }
+        )
+    )
+    assert mit_ende.gesamt is None
+    assert f"{POSTEN_TARIF} Monat 25–36" in mit_ende.luecken
 
 
 def test_zwoelf_raten_tragen_zwei_rabattphasen():
@@ -431,3 +448,160 @@ def test_gegenprobe_vorteil_laenger_als_das_fenster_keine_folgephase():
     monat["withoutDiscounts"]["recurrenceEnd"] = 12
     satz = _xs_iphone(daten)
     assert all(p["bis_monat"] is not None for p in satz["tarif_phasen"])
+
+
+def _watchartig(daten: dict) -> dict:
+    """Mobil XS (36 Raten) wird zur Watch SE 3 mit Smart Tech M (08.12.2026):
+    Tarif 5,99 €, Rabatt −14,99 € in Monat 1–3, die rabattierte Phase steht als
+    −9,00 € in den Daten, Rate 9,00 €, Zuzahlung 99,90 €, Finanzierung 24 Monate.
+    Die Monatssummen des Shops: 0,00 € in Monat 1–3, 14,99 € in Monat 4–24."""
+    [xs] = [
+        t for e in daten["data"] for t in e["tariffs"] if t["tariffName"] == "Mobil XS"
+    ]
+    xs["atomics"][0]["discount"]["monetary"] = [
+        {
+            "gross": -14.99,
+            "net": -12.6,
+            "displayLabel": (
+                "3 Monate Rabatt auf den monatlichen Tarifpreis des Smart Tech M"
+            ),
+            "discountId": "11089",
+            "mandatory": True,
+            "isFinancingDiscount": False,
+        }
+    ]
+    k = _komposition(daten, "Mobil XS", 36)
+    k["financingDuration"] = 24
+    tarif = k["priceByComponent"]["tariff"]["priceByType"]["rate"]
+    tarif["month"]["withoutDiscounts"] = dict(
+        tarif["month"]["withoutDiscounts"], gross=5.99
+    )
+    tarif["month"]["withDiscounts"] = [
+        {
+            "recurrenceUnit": "month",
+            "recurrenceStart": 1,
+            "recurrenceEnd": 3,
+            "gross": -9.0,
+            "net": -7.56,
+        },
+        {
+            "recurrenceUnit": "month",
+            "recurrenceStart": 4,
+            "recurrenceEnd": 24,
+            "gross": 5.99,
+            "net": 5.03,
+        },
+    ]
+    k["totalMonthlyRatePrice"] = {
+        "withoutDiscounts": [
+            {
+                "recurrenceUnit": "month",
+                "recurrenceStart": 1,
+                "recurrenceEnd": 24,
+                "gross": 14.99,
+                "net": 14.99,
+            }
+        ],
+        "withDiscounts": [
+            {
+                "recurrenceUnit": "month",
+                "recurrenceStart": 1,
+                "recurrenceEnd": 3,
+                "gross": 0.0,
+                "net": 0.0,
+            },
+            {
+                "recurrenceUnit": "month",
+                "recurrenceStart": 4,
+                "recurrenceEnd": 24,
+                "gross": 14.99,
+                "net": 14.99,
+            },
+        ],
+    }
+    hw = k["priceByComponent"]["hardware"]["priceByType"]
+    hw["rate"]["month"]["withoutDiscounts"] = dict(
+        hw["rate"]["month"]["withoutDiscounts"], gross=9.0, recurrenceEnd=24
+    )
+    hw["rate"]["onetime"]["withoutDiscounts"] = dict(
+        hw["rate"]["onetime"]["withoutDiscounts"], gross=99.9
+    )
+    hw["total"] = {
+        "onetime": {
+            "withoutDiscounts": {"gross": 315.9, "net": 265.46, "recurrenceUnit": "onetime"}
+        }
+    }
+    return daten
+
+
+def test_rabatt_der_den_tarifpreis_uebersteigt_mindert_die_rate():
+    """Watch SE 3, Smart Tech M (08.12.2026): kein negativer Preis. Monat 1–3
+    kostet der Tarif 0,00 €, der Rest des Rabatts (9,00 €/Monat) mindert die
+    Geräterate - 21 von 24 Raten werden gezahlt, der Rabatt steht als eigene
+    Aktion daneben (eingerechnet). Summe hier 414,69 € (99,90 + 21 x 14,99);
+    der Lauf addiert 9,98 € Versand und meldet 424,67 € (conftest stellt den
+    Versand in diesem Test auf 0, wie in den anderen Rechentests hier)."""
+    satz = _angebote(_watchartig(_daten(_IPHONE_TARIFE)), _IPHONE_HW)[("Mobil XS", 21)]
+    assert _spannen(satz) == [(1, 3, 0.0), (4, 24, 5.99), (25, None, 5.99)]
+    assert (
+        satz["tarif_monatlich"],
+        satz["tarif_listenpreis"],
+        satz["geraet_monatsrate"],
+        satz["geraet_zuzahlung"],
+        satz["laufzeit_monate"],
+    ) == (0.0, 5.99, 9.0, 99.9, 21)
+    assert all(p["betrag"] >= 0 for p in satz["tarif_phasen"])
+    assert "-9,00" in satz["tarif_phasen"][0]["beleg"]
+    [aktion] = satz["aktionen"]
+    assert aktion["art"] == "tarifrabatt"
+    assert aktion["eingerechnet"] is True
+    assert (aktion["betrag"], aktion["betrag_monatlich"]) == (44.97, 14.99)
+    assert "21 von 24 Raten gezahlt" in aktion["bedingung"]
+    assert "Smart Tech M" in aktion["bedingung"]
+    rechnung = kosten_ueber(
+        Buendel(**{**_buendel_felder(satz), "tarif_bindung_monate": 24})
+    )
+    assert (rechnung.gesamt, rechnung.luecken) == (414.69, [])
+    assert rechnung.posten["Tarif über 24 Monate"] == 125.79
+
+
+def test_gezahlte_raten_nur_wenn_die_entlastung_voll_ist():
+    """Eine teilweise Entlastung (4,00 € von 9,00 € Rate) ist mit einer flachen
+    Rate nicht darstellbar: keine gezahlten Raten, keine Rechnung."""
+    voll = [{"von_monat": 1, "bis_monat": 3, "betrag": 9.0}]
+    assert _gezahlte_raten(9.0, 24, voll) == 21
+    assert _gezahlte_raten(9.0, 24, [{"von_monat": 1, "bis_monat": 3, "betrag": 4.0}]) is None
+    assert _gezahlte_raten(9.0, 24, [{"von_monat": 1, "bis_monat": 3, "betrag": 10.0}]) is None
+    assert _gezahlte_raten(9.0, 24, []) == 24
+
+
+def test_geraete_gesamtbetrag_probe_verwirft_bei_abweichung():
+    """Der Geräte-Gesamtbetrag der Antwort ist die harte Probe (Vodafone, Regel 6):
+    Anzahlung + Raten x Rate muss aufgehen, sonst gibt es keinen Satz. iPhone 17 Pro,
+    Mobil XS, 36 Raten: 1,00 + 36 x 33,00 = 1.189,00 €."""
+    daten = _daten(_IPHONE_TARIFE)
+    [(name, komposition)] = [
+        (n, k)
+        for paare in _buendel_aus_tarifantwort(json.dumps(daten)).values()
+        for n, k in paare
+        if n == "Mobil XS" and k.get("financingDuration") == 36
+    ]
+    assert name == "Mobil XS"
+    proben: dict = {"verworfen": [], "total_ok": 0, "total_fehlt": 0}
+    satz = _buendelsatz_aus_komposition(
+        "iPhone 17 Pro", _SEITE, _IPHONE_HW, "Cosmic Orange", 256, komposition, proben
+    )
+    assert satz is not None and satz["tarif_monatlich"] == 23.95
+    assert proben["total_ok"] == 1
+    falsch = copy.deepcopy(komposition)
+    falsch["priceByComponent"]["hardware"]["priceByType"]["total"] = {
+        "onetime": {"withoutDiscounts": {"gross": 99999.0}}
+    }
+    proben = {"verworfen": [], "total_ok": 0, "total_fehlt": 0}
+    assert (
+        _buendelsatz_aus_komposition(
+            "iPhone 17 Pro", _SEITE, _IPHONE_HW, "Cosmic Orange", 256, falsch, proben
+        )
+        is None
+    )
+    assert proben["verworfen"] and "Gesamtbetrag" in proben["verworfen"][0]["grund"]

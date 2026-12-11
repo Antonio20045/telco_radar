@@ -204,11 +204,18 @@ def _zwei_geraete():
 
 
 def _hole_zwei(andere_antwort: str, seiten: dict):
+    """Sammel-Abruf: die Schnittstelle beantwortet ALLE angefragten IDs in
+    einem Abruf (Beleg 08.12.2026: ein Abruf mit allen 164 IDs, HTTP 200,
+    alle beantwortet) - die Antwort traegt darum beide Varianten."""
+    beide = json.loads(_tarifantwort())
+    zweite = json.loads(andere_antwort)
+    beide["data"] = beide.get("data", []) + zweite.get("data", [])
+    text = json.dumps(beide)
     seitenabrufe: list[str] = []
 
     def hole(url, kopfzeilen=None, **_):
         if url.startswith("https://api.vodafone.de/"):
-            return 200, andere_antwort if "57460" in url else _tarifantwort()
+            return 200, text
         seitenabrufe.append(url)
         return seiten.get(url, (404, ""))
 
@@ -265,3 +272,69 @@ def test_gegenprobe_gelesene_seite_kennzeichnet_nichts():
     hole, _ = _hole(_seite(), _tarifantwort())
     loese_tarifnamen(hole, {}, rohbuendel)
     assert not any(UNGEPRUEFT in s for s in rohbuendel)
+
+
+def test_seite_ohne_sailspageoptions_wird_einmal_neu_angefordert():
+    """Flüchtig unvollständige Seite (08.12.2026): Übersicht und Produktseiten
+    kamen in zwei Läufen mit HTTP 200, aber ohne `sailsPageOptions` zurück, und
+    jedes betroffene Gerät verlor seine Young-Zeilen. Einmal neu anfordern;
+    kommt sie dann, gilt sie."""
+    from telco_radar.collect.geraete.vodafone_sicht import _hole_seite
+
+    aufrufe: list[str] = []
+    antworten = iter([(200, "ohne den Block"), (200, _seite())])
+
+    def hole(url, kopfzeilen=None, **_):
+        aufrufe.append(url)
+        return next(antworten)
+
+    assert _hole_seite(hole, _SEITE) == _seite()
+    assert len(aufrufe) == 2
+
+
+def test_seite_bleibt_ohne_sailspageoptions_unlesbar():
+    """Kommt der Block auch beim zweiten Versuch nicht, ist die Seite unlesbar
+    - kein dritter Versuch."""
+    from telco_radar.collect.geraete.vodafone_sicht import _hole_seite
+
+    aufrufe: list[str] = []
+
+    def hole(url, kopfzeilen=None, **_):
+        aufrufe.append(url)
+        return 200, "ohne den Block"
+
+    assert _hole_seite(hole, _SEITE) is None
+    assert len(aufrufe) == 2
+
+
+def test_http_ablehnung_wird_nicht_wiederholt():
+    """Eine HTTP-Ablehnung (403) ist kein flüchtiger Fehler: kein zweiter Abruf."""
+    from telco_radar.collect.geraete.vodafone_sicht import _hole_seite
+    from telco_radar.collect.geraete.basis import GeraeteAbrufFehler
+
+    aufrufe: list[str] = []
+
+    def hole(url, kopfzeilen=None, **_):
+        aufrufe.append(url)
+        raise GeraeteAbrufFehler("gesperrt", status=403)
+
+    assert _hole_seite(hole, _SEITE) is None
+    assert len(aufrufe) == 1
+
+
+def test_netzfehler_wird_einmal_wiederholt():
+    """Ein abgebrochener Abruf (Timeout) darf einmal wiederholt werden."""
+    from telco_radar.collect.geraete.vodafone_sicht import _hole_seite
+
+    aufrufe: list[str] = []
+    antworten = iter([OSError("Timeout"), (200, _seite())])
+
+    def hole(url, kopfzeilen=None, **_):
+        aufrufe.append(url)
+        naechste = next(antworten)
+        if isinstance(naechste, Exception):
+            raise naechste
+        return naechste
+
+    assert _hole_seite(hole, _SEITE) == _seite()
+    assert len(aufrufe) == 2

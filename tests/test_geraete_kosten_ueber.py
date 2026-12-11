@@ -1,11 +1,13 @@
 """`kosten_ueber`: was ein Bündel über H Monate kostet (Datenkonzept Geräte 5.3).
 
 H ist der größere Wert aus Ratenlaufzeit N und Tarifbindung (ohne Bindung 24 Monate).
-Der Tarif zählt in jedem der H Monate (Antonio, 22.11.2026, ersetzt den Beschluss vom
-10.10.2026): bei 36 Raten 36 Monate Tarif, aber nur mit einem belegten Preis ab Monat
-25; ohne ihn ist die Zahl die Lücke „Tarifgrundpreis Monat 25–36“. Am Schnappschuss
-gegen eine Handrechnung aus den Rohfeldern geprüft (`_von_hand`); die einzige Rechnung
-(`docs/geraete/gesamtkosten.md`). Die Tests importieren
+Der Tarif zählt in jedem der H Monate (Antonio, 22.11.2026): bei 36 Raten 36 Monate
+Tarif. Ein flacher Tarifpreis ohne Ende gilt bis zur letzten Rate (Antonio,
+08.12.2026: der Vertrag läuft nach der Bindung zum selben Preis weiter, solange die
+Finanzierung läuft); nur ein Preis mit einem Ende (Phase bis Monat 24, ohne dass der
+Shop einen Folgepreis nennt) ist die Lücke „Tarifgrundpreis Monat 25–36“. Am
+Schnappschuss gegen eine Handrechnung aus den Rohfeldern geprüft (`_von_hand`); die
+einzige Rechnung (`docs/geraete/gesamtkosten.md`). Die Tests importieren
 `kosten_ueber` in der Testfunktion, damit ein fehlender Bau ein roter Test ist.
 """
 
@@ -61,8 +63,9 @@ def _o2(**kw) -> Buendel:
 
 def _blatt(betrag: float) -> list[Preisphase]:
     """Ein Tarifblatt, dessen Phasentabelle den Preis ab Monat 25 ausdrücklich nennt:
-    belegt auch ab Monat 25. Eine einzige Phase „ab Monat 1, ohne Ende“ nennt ihn
-    nicht (`test_eine_phase_ohne_ende_ist_der_grundpreis_der_bindung`)."""
+    belegt auch ab Monat 25. Eine einzige Phase „ab Monat 1, ohne Ende“ ist der
+    flache Preis und nennt ihn genauso
+    (`test_eine_phase_ohne_ende_ist_der_flache_preis`)."""
     return [Preisphase(1, 24, betrag), Preisphase(25, None, betrag)]
 
 
@@ -83,9 +86,10 @@ def _einsundeins(**kw) -> Buendel:
 
 def test_36_raten_bei_24_monaten_bindung_zaehlen_36_tarifmonate():
     """1 + 36 × 19,99 + 36 × 36,50 + 0 = 1 + 719,64 + 1.314,00 = 2.034,64 €: der Tarif
-    zählt in allen 36 Monaten, weil das Tarifblatt den Preis ab Monat 25 nennt (Antonio,
-    22.11.2026). Über 24 Monate gerechnet bleibt es bei 1 + 479,76 + 1.314,00 =
-    1.794,76 € (alle 36 Raten bleiben geschuldet); der Unterschied sind 12 × 19,99."""
+    zählt in allen 36 Monaten, weil der flache Preis ohne Ende bis zur letzten Rate
+    gilt (Antonio, 08.12.2026). Über 24 Monate gerechnet bleibt es bei 1 + 479,76 +
+    1.314,00 = 1.794,76 € (alle 36 Raten bleiben geschuldet); der Unterschied sind
+    12 × 19,99."""
     from telco_radar.tco_model import kosten_ueber
 
     b = _o2(tarif_phasen=_blatt(19.99))
@@ -107,9 +111,9 @@ def test_36_raten_bei_24_monaten_bindung_zaehlen_36_tarifmonate():
     assert ausstieg.posten[TARIF_24] == 479.76
     assert ausstieg.posten[RATEN_36] == 1314.00, "alle 36 Raten bleiben geschuldet"
 
-    ohne_folgepreis = kosten_ueber(_o2(), 36)
-    assert (ohne_folgepreis.gesamt, ohne_folgepreis.luecken) == (None, [AB_25])
-    assert ohne_folgepreis.folgepreis_ab == 25
+    ohne_phasen = kosten_ueber(_o2(), 36)
+    assert (ohne_phasen.gesamt, ohne_phasen.luecken) == (2034.64, [])
+    assert ohne_phasen.folgepreis_ab is None
 
 
 @pytest.mark.parametrize(
@@ -121,22 +125,19 @@ def test_36_raten_bei_24_monaten_bindung_zaehlen_36_tarifmonate():
         (36, None, [AB_25]),
     ],
 )
-def test_der_tarif_zaehlt_ohne_folgepreis_nur_bis_zum_ende_der_bindung(
+def test_der_flache_tarifpreis_zaehlt_bis_zur_letzten_rate(
     bindung, gesamt_24, luecken_24
 ):
-    """Ohne Phasen gilt der gemessene Preis als Phase 1 bis Bindung, ohne Bindung bis
-    24. Über 36 Monate fehlt bei 24 Monaten Bindung (oder ohne Angabe) der Preis ab
-    Monat 25: eine Lücke, kein fortgeschriebener Preis. Nur eine Bindung über 36 Monate
-    trägt den Tarif bis Monat 36: 1 + 36 × 19,99 + 36 × 36,50 + 0 = 2.034,64 €. Über 24
-    Monate fehlen bei 36 Monaten Bindung die geschuldeten Monate 25 bis 36."""
+    """Der flache Preis ohne Ende gilt bis zur letzten Rate (Antonio, 08.12.2026):
+    über 36 Monate 1 + 36 × 19,99 + 36 × 36,50 + 0 = 2.034,64 €, bei jeder Bindung.
+    Nur ein Preis mit einem Ende (Phase bis Monat 24, ohne Folgepreis) ist danach
+    weiter die Lücke „Tarifgrundpreis Monat 25–36“. Über 24 Monate fehlen bei 36
+    Monaten Bindung die geschuldeten Monate 25 bis 36."""
     from telco_radar.tco_model import kosten_ueber
 
     b = _o2(tarif_bindung_monate=bindung)
     k = kosten_ueber(b, 36)
-    if bindung == 36:
-        assert (k.gesamt, k.luecken, k.folgepreis_ab) == (2034.64, [], None)
-    else:
-        assert (k.gesamt, k.luecken, k.folgepreis_ab) == (None, [AB_25], 25)
+    assert (k.gesamt, k.luecken, k.folgepreis_ab) == (2034.64, [], None)
 
     als_phase = _o2(
         tarif_bindung_monate=bindung, tarif_phasen=[Preisphase(1, 24, 19.99)]
@@ -148,7 +149,7 @@ def test_der_tarif_zaehlt_ohne_folgepreis_nur_bis_zum_ende_der_bindung(
         tarif_bindung_monate=bindung, tarif_phasen=[Preisphase(1, None, 19.99)]
     )
     k_ohne_ende = kosten_ueber(ohne_ende, 36)
-    assert (k_ohne_ende.gesamt, k_ohne_ende.luecken) == (k.gesamt, k.luecken)
+    assert (k_ohne_ende.gesamt, k_ohne_ende.luecken) == (2034.64, [])
 
     belegt = _o2(tarif_bindung_monate=bindung, tarif_phasen=_blatt(19.99))
     assert kosten_ueber(belegt, 36).gesamt == 2034.64
@@ -512,14 +513,14 @@ def _von_hand_36(b: Buendel, folgepreis: float) -> float:
     )
 
 
-def test_am_bestand_sind_36_raten_ohne_preis_nach_monat_24_eine_benannte_luecke():
+def test_am_bestand_zaehlt_der_flache_preis_ueber_36_monate():
     """Jedes 36-Raten-Bündel mit höchstens 24 Monaten Bindung: der Schnappschuss nennt
-    keinen Preis ab Monat 25 (Phasen sind höchstens der Grundpreis „ab Monat 1, ohne
-    Ende“). Die Zahl über 36 Monate ist die Lücke „Tarifgrundpreis Monat 25–36“, nicht
-    Anzahlung + 24 Tarifmonate + Raten (die alte Rechnung) und kein fortgeschriebener
-    Preis. Gegenprobe: dasselbe Bündel mit einer Folgephase „ab Monat 25“ zum Preis
-    seines Grundpreises rechnet 1 Anzahlung + 36 × Tarif + 36 × Rate + Anschluss von
-    Hand; über 24 Monate rechnet es unverändert."""
+    den Tarifpreis nur als Grundpreis (keine Phasen oder eine Phase „ab Monat 1, ohne
+    Ende“). Der flache Preis gilt bis zur letzten Rate (Antonio, 08.12.2026): die Zahl
+    über 36 Monate ist Anzahlung + 36 × Tarif + 36 × Rate + Anschluss, von Hand
+    nachgerechnet. Gegenprobe: dasselbe Bündel mit einer Folgephase „ab Monat 25“ zum
+    Preis seines Grundpreises rechnet dieselbe Zahl; über 24 Monate rechnet es
+    unverändert."""
     from telco_radar.tco_model import kosten_ueber
 
     auswahl = [
@@ -531,15 +532,17 @@ def test_am_bestand_sind_36_raten_ohne_preis_nach_monat_24_eine_benannte_luecke(
     ]
     grundpreis = 0
     for b in auswahl:
+        preis = b.tarif_phasen[0].betrag if b.tarif_phasen else b.tarif_monatlich
         k = kosten_ueber(b, 36)
         assert (k.monate, k.ratenlaufzeit, k.tarifmonate) == (36, 36, 36), b.id
-        assert (k.gesamt, k.monatlich, k.luecken) == (None, None, [AB_25]), b.id
-        assert k.folgepreis_ab == 25, b.id
+        assert (k.gesamt, k.luecken) == (_von_hand_36(b, preis), []), b.id
+        assert k.monatlich == round(k.gesamt / 36, 2), b.id
+        assert k.folgepreis_ab is None, b.id
         assert kosten_ueber(b).luecken == k.luecken, b.id
         assert k.posten[RATEN_36] == round(36 * b.geraet_monatsrate, 2), b.id
+        assert k.posten[TARIF_36] == round(36 * preis, 2), b.id
         grundpreis += _nur_grundpreis(b)
 
-        preis = b.tarif_phasen[0].betrag if b.tarif_phasen else b.tarif_monatlich
         mit_folge = dataclasses.replace(
             b, tarif_phasen=[Preisphase(1, 24, preis), Preisphase(25, None, preis)]
         )
@@ -561,17 +564,17 @@ def _nur_grundpreis(b: Buendel) -> bool:
     return [(p.von_monat, p.bis_monat) for p in b.tarif_phasen] == [(1, None)]
 
 
-def test_eine_phase_ohne_ende_ist_der_grundpreis_der_bindung():
+def test_eine_phase_ohne_ende_ist_der_flache_preis():
     """Prüfrunde DK23: dieselbe Auskunft ergibt bei jedem Anbieter dieselbe Zahl. Ein
     Blatt mit dem Grundpreis als einzige Phase „ab Monat 1, ohne Ende“ und eines ohne
-    Phasen rechnen über 36 Monate gleich: der Preis ab Monat 25 ist nicht belegt, die
-    Zahl die Lücke „Tarifgrundpreis Monat 25–36“. Eine Tabelle mit Monat 25 nennt ihn:
-    1 + 36 × 19,99 + 36 × 36,50 + 0 = 2.034,64 €."""
+    Phasen rechnen über 36 Monate gleich: der flache Preis gilt bis zur letzten Rate
+    (Antonio, 08.12.2026), die Zahl ist 1 + 36 × 19,99 + 36 × 36,50 + 0 =
+    2.034,64 €. Eine Tabelle mit Monat 25 nennt ihn genauso."""
     from telco_radar.tco_model import kosten_ueber
 
     ohne_ende = kosten_ueber(_o2(tarif_phasen=[Preisphase(1, None, 19.99)]), 36)
     ohne_phasen = kosten_ueber(_o2(), 36)
-    assert (ohne_ende.gesamt, ohne_ende.luecken) == (None, [AB_25])
+    assert (ohne_ende.gesamt, ohne_ende.luecken) == (2034.64, [])
     assert (ohne_ende.posten, ohne_ende.luecken, ohne_ende.folgepreis_ab) == (
         ohne_phasen.posten,
         ohne_phasen.luecken,

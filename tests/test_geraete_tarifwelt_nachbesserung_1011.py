@@ -2,7 +2,9 @@
 
 M1  eine nicht lieferbare Variante bekommt nie einen Preis,
 (2) ein Preiswechsel innerhalb der 24 Monate macht die Zeile unvergleichbar,
-(3) Cashback, Senioren und Namen (young, aktion, kids, ...) ebenso,
+(3) Cashback, Senioren und Namen (aktion, kids, ...) ebenso - Young steht
+    seit 08.12.2026 NICHT mehr hier: der Young-Tarif mit Geraet ist eine
+    legitime Kombination (Kundengruppe "Young"),
 (4) ein Bonus an der Rufnummernmitnahme wird nicht eingerechnet, steht aber als Hinweis,
 (6) Händlerzeilen älter als ein Tag zählen nicht für Sieger oder Abstand,
 S3  der Anbietertyp der Händlerzeilen steht im Export,
@@ -198,7 +200,6 @@ def test_rabatt_nur_in_den_ersten_monaten_ist_nicht_vergleichbar():
     [
         ("cashback", 100, "Cashback"),
         ("seniors", True, "Senioren"),
-        ("name", "Allnet Flat Young", "young"),
         ("name", "Allnet Flat Aktion", "aktion"),
         ("name", "Allnet Flat Kids", "kids"),
         ("name", "Allnet Flat Senior", "senior"),
@@ -215,6 +216,24 @@ def test_cashback_senioren_und_namen_sind_nicht_vergleichbar(feld, wert, stichwo
     assert any(stichwort.lower() in grund.lower() for _, grund in lauf.luecken), (
         lauf.luecken
     )
+
+
+def test_young_tarif_ist_vergleichbar_und_traegt_die_kundengruppe_young():
+    """Seit 08.12.2026: Der Young-Tarif mit Geraet wird gelesen - er faellt
+    nicht mehr weg, sondern bekommt Zeilen mit Kundengruppe "Young"."""
+    from telco_radar.collect.geraete.tarifwelt_merkmale import unvergleichbar_grund
+
+    assert unvergleichbar_grund(
+        {"tarif_name": "Magenta Mobil XL Young 5G", "preiswechsel": False}
+    ) is None
+
+    def jung(tariff):
+        tariff["name"] = "Magenta Mobil XL Young 5G"
+
+    lauf = _lauf(detail=_detail_mit(jung))
+    telekom = _band_m_telekom(lauf)
+    assert telekom
+    assert all(b.kundengruppe == "Young" for b in telekom)
 
 
 def test_gegenprobe_vergleichbarer_tarif_hat_keinen_grund():

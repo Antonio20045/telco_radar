@@ -250,12 +250,13 @@ def test_seite_gegenprobe_in_xs_hat_jeder_gemessene_anbieter_einen_tarif(seite):
     ]
 
 
-def test_seite_traegt_den_erklaersatz_der_regel(site):
+def test_seite_traegt_den_erklaersatz_der_regel_nicht_mehr(site):
+    """Die Regel selbst steht weiter in Python (`geraete_stufen.TARIFSTUFEN_REGEL`,
+    geprüft in `test_erklaersatz_nennt_datenvolumen_und_leere_stufe_trotz_vieler_tarife`)
+    - aber seit 09.12.2026 steht der Erklärsatz nicht mehr auf der Seite
+    (Antonios Auftrag: keine Lücken-Notizen). Die Zeilen fehlender Anbieter
+    selbst bleiben (Regel 10.10.2026); nur der Satz zur Regel ist gefallen."""
     html = BeautifulSoup(
         (site / "geraete.html").read_text(encoding="utf-8"), "html.parser"
     )
-    absatz = html.select_one("#gr-tarifstufen-regel")
-    assert absatz is not None
-    text = absatz.get_text(" ", strip=True)
-    assert "Datenvolumen" in text
-    assert "nicht nach dem Namen" in text
+    assert html.select_one("#gr-tarifstufen-regel") is None

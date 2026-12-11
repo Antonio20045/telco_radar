@@ -201,12 +201,11 @@ def test_telekom_congstar_und_11_stehen_als_benannte_luecke(bestand):
     Anbieter - und beide Telekom-Zustaende treten wirklich ein
     (Lookup-Zeile, sonst pruefte der Test nur einen von beiden).
     Datenkonzept Geräte 5.4: der Graph zeichnet je Ratenlaufzeit - die Regel
-    gilt deshalb je Laufzeit, gegen die Karten DIESER Laufzeit. Seit der
-    Tarif in jedem der 36 Monate zählt (Antonio, 22.11.2026), hat Telekom mit
-    36 Raten in diesem Bestand keinen belegten Preis nach Monat 24 und ist
-    in jedem Band benannt fehlend; die Gegenprobe mit einer Phase „ab Monat 25“
-    steht im Test darunter. Die Lookup-Zeile verlangt einen Anbieter in
-    BEIDEN Zuständen."""
+    gilt deshalb je Laufzeit, gegen die Karten DIESER Laufzeit. Seit 08.12.2026
+    gilt der flache Tarifpreis bis zur letzten Rate (Antonio): Telekom ist mit
+    36 Raten in den Bändern gezeichnet, wo der flache Preis trägt, und benannt
+    fehlend, wo ein anderer Posten fehlt (Einmalzahlung ohne Zeitraum). Die
+    Lookup-Zeile verlangt einen Anbieter in BEIDEN Zuständen."""
     modell = _modell(bestand, VORGABE_MODELL)
     je_laufzeit = [
         (
@@ -242,13 +241,16 @@ def test_telekom_congstar_und_11_stehen_als_benannte_luecke(bestand):
         f"kein Anbieter gezeichnet UND benannt - der Test prüft einen Zustand: "
         f"{zustaende}"
     )
-    assert zustaende.get("Telekom") == {"fehlend"}, zustaende.get("Telekom")
+    assert zustaende.get("Telekom") == {"gezeichnet", "fehlend"}, zustaende.get(
+        "Telekom"
+    )
 
 
 def test_telekom_mit_preis_ab_monat_25_wird_im_36er_band_gezeichnet(bestand):
-    """Gegenprobe zur benannten Lücke: gibt eine Phase „ab Monat 25“ den Tarifpreis
-    nach der Bindung, trägt Telekom mit 36 Raten im Band XS eine Linie und steht
-    nicht mehr unter den fehlenden Anbietern; mit 24 Raten bleibt sie fehlend."""
+    """Gegenprobe zur benannten Lücke: Der flache Preis gilt bis zur letzten Rate
+    (Antonio, 08.12.2026) - Telekom trägt mit 36 Raten im Band XS eine Linie,
+    auch ohne Phase „ab Monat 25“; mit der Phase ebenso. Mit 24 Raten bleibt sie
+    fehlend."""
     mit = _bestand_bauen(telekom_ab_monat_25=True)
     modell = _modell(mit, VORGABE_MODELL)
     eintrag = next(
@@ -272,7 +274,8 @@ def test_telekom_mit_preis_ab_monat_25_wird_im_36er_band_gezeichnet(bestand):
         )
         if b["key"] == "xs"
     )
-    assert "Telekom" in {f["anbieter"] for f in ohne["fehlend"]}
+    assert "Telekom" in {z["anbieter"] for z in ohne["grafik"]["linien"]}
+    assert "Telekom" not in {f["anbieter"] for f in ohne["fehlend"]}
 
 
 def test_leerzustand_modell_ohne_buendel_in_keinem_band(bestand, tarife):
