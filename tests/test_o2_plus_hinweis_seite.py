@@ -89,18 +89,6 @@ def mit_betrag(tmp_path_factory):
     return _seite(tmp_path_factory.mktemp("plus5"), True)
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "Mit Gegenstück in der Tabelle zählt dieses im Vergleich, und die "
-        "Δ-Zelle der Modellzeile trägt seinen Abstand zur Vodafone-Referenz "
-        "statt des Plus-Hinweises (geraete_view._tco_spalte wählt den "
-        "zählenden Träger). Der Hinweis steht an der Plus-Zeile im "
-        "Bündel-Fragment, nicht statisch in geraete.html. Fix gehört in "
-        "geraete_view.py (Plus-Zustand zusätzlich zum Δ nennen), nicht in "
-        "Adapter oder Fixture."
-    ),
-)
 def test_geraeteseite_nennt_den_plus_abstand_statt_nur_mit_zweitprodukt(mit_betrag):
     html = (mit_betrag / "geraete.html").read_text(encoding="utf-8")
     assert HINWEIS in html

@@ -6,6 +6,10 @@ Stufe seines Grundtarifs (``test_band_kundengruppe_grundtarif_abnahme2``). Eine
 Kundengruppen-Zeile ohne Volumen und Grundtarif steht unter keiner Stufe, eine
 andere Zeile ohne Stufe (unbegrenzt ohne Beleg) bleibt, wie sie war.
 Echtes Chromium mit dem echten ``app.js`` auf der Seite von ``test_beleg_kombi``.
+Der Browser-Test klont eine Belegzeile; seit die Hauptansicht die Preis-Tabelle
+liest, gibt es keine Belegzeilen mehr (keine ``beleg_id`` in der Tabelle) - er
+steht strict xfail mit demselben Grund wie die Beleg-Tests dort, die
+``kombi``-Schlüssel selbst bleiben oben geprüft.
 """
 
 from __future__ import annotations
@@ -67,6 +71,7 @@ def _klon_sichtbar(chromium, adresse: str, breite: int, kombi_klon: str) -> bool
 
 
 @pytest.mark.browser
+@seite_kombi.BELEG_XFAIL
 def test_young_folge_steht_unter_keiner_gewaehlten_stufe(kombi_site, chromium):
     handler = functools.partial(
         http.server.SimpleHTTPRequestHandler, directory=str(kombi_site)

@@ -51,7 +51,9 @@ def _aktionen_text(aktionen) -> str:
     """Alle Aktionen der Zeile, eine je Zeile der Zelle.
 
     Form wie im Adapter (`geraete_tabelle._aktionen`): Zeilenumbruch
-    als Trenner, „gültig bis“ nur, wenn die Aktion es trägt. Eine
+    als Trenner, „gültig bis“ und „Quelle“ nur, wenn die Aktion sie
+    trägt - die eigene Beleg-Adresse der Aktion geht nicht verloren
+    und wird nicht durch die Zeilen-Adresse ersetzt. Eine
     Aktion ohne Betrag kann die Tabellenform nicht tragen und fällt
     weg - wie bisher."""
     teile = []
@@ -63,10 +65,15 @@ def _aktionen_text(aktionen) -> str:
             if aktion.get("gueltig_bis")
             else ""
         )
+        quelle = (
+            f", Quelle: {aktion['quelle_url']}"
+            if aktion.get("quelle_url")
+            else ""
+        )
         teile.append(
             f"{aktion['art']} ({float(aktion['betrag']):.2f} EUR, "
             f"eingerechnet: {'ja' if aktion.get('eingerechnet') else 'nein'}"
-            f"{gueltig}): {aktion.get('bedingung', '')}"
+            f"{gueltig}{quelle}): {aktion.get('bedingung', '')}"
         )
     return "\n".join(teile)
 
