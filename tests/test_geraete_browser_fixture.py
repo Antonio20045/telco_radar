@@ -20,6 +20,7 @@ import threading
 
 import pytest
 
+from tabelle_testbestand import schreibe_tabelle
 from tarifleiter_testbestand import mit_leiter
 import yaml
 
@@ -204,6 +205,21 @@ def _baue(tmp_path: pathlib.Path):
     (state / "tarife.jsonl").write_text(
         "\n".join(json.dumps(t) for t in tarife) + "\n", encoding="utf-8"
     )
+    # Die Hauptansicht liest die Preis-Tabelle (seit 12.12.2026).
+    namen = {
+        _sku(device_id, speicher): (
+            next(
+                f"{g['hersteller']} {g['modell']}"
+                for g in _KATALOG["geraete"]
+                if f"{g['hersteller']}-{g['modell']}".lower().replace(" ", "-")
+                == device_id
+            ),
+            speicher,
+            "schwarz",
+        )
+        for device_id, speicher, *_rest in _BAENDER_BUENDEL
+    }
+    schreibe_tabelle(root, buendel, namen, tarife)
     reports = root / "data" / "reports"
     reports.mkdir(parents=True)
     (reports / f"{HEUTE}.json").write_text(

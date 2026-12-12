@@ -31,6 +31,7 @@ import re
 import pytest
 import yaml
 from bs4 import BeautifulSoup
+from tabelle_testbestand import schreibe_tabelle
 from tarifleiter_testbestand import mit_leiter
 from test_geraete_browser_fixture import (
     _FARBEN,
@@ -171,6 +172,14 @@ def _baue(tmp_path: pathlib.Path, ab_monat_25: bool = True) -> pathlib.Path:
     (state / "tarife.jsonl").write_text(
         "\n".join(json.dumps(t) for t in tarife) + "\n", encoding="utf-8"
     )
+    # Die Hauptansicht liest die Preis-Tabelle (seit 12.12.2026); die
+    # Phase ab Monat 25 steht dort an der Zeile.
+    schreibe_tabelle(
+        root,
+        buendel,
+        {_sku(DEVICE, 256): ("Apple iPhone 17 Pro", 256, "schwarz")},
+        tarife,
+    )
     reports = root / "data" / "reports"
     reports.mkdir(parents=True)
     (reports / f"{HEUTE}.json").write_text(
@@ -217,7 +226,10 @@ def lager(site):
 
 
 def _zeilen(lager):
-    return lager.select("#gr-bnd-vorgabe #gr-bndliste .gr-bnd")
+    # Seit 12.12.2026 kommen die Bündel aus der Preis-Tabelle ohne
+    # Tarifstamm - die Zeilen stehen in der Gruppe „Ohne Tarifstufe“
+    # statt in der Bandliste. Geprüft wird die Zeile, nicht ihr Regal.
+    return lager.select("#gr-bnd-vorgabe .gr-bnd")
 
 
 def _gruppen(lager) -> dict[str, list]:
@@ -330,7 +342,10 @@ def test_auch_die_gruppe_ohne_tarifband_nennt_die_spalte_ohne_zeitraum(site):
         if not datei.exists():
             continue
         suppe = BeautifulSoup(datei.read_text(encoding="utf-8"), "html.parser")
-        texte += [k.get_text(" ", strip=True) for k in suppe.select(".gr-bnd-kopf")]
+        texte += [
+            " ".join(k.get_text(" ", strip=True).split())
+            for k in suppe.select(".gr-bnd-kopf")
+        ]
     texte.append(_ohneband_kopf())
     assert all("Monate" not in t for t in texte), texte
     assert all("Kosten mit Tarif" in t for t in texte), texte
@@ -427,7 +442,7 @@ def test_die_sortierung_stellt_zwei_zeitraeume_nicht_in_einen_rang(lager):
     assert reihe == ["congstar", "o2", "Vodafone", "Telekom"], reihe
     koepfe = [
         h.get("data-lz-kopf")
-        for h in lager.select("#gr-bnd-vorgabe #gr-bndliste h4[data-lz-kopf]")
+        for h in lager.select("#gr-bnd-vorgabe h4[data-lz-kopf]")
     ]
     assert koepfe == ["24", "36"], koepfe
     etikett = gruppen["36"][-1].select_one(".gr-bnd-label").get_text(strip=True)

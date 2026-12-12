@@ -33,6 +33,7 @@ import pathlib
 import pytest
 import yaml
 from bs4 import BeautifulSoup
+from tabelle_testbestand import schreibe_tabelle
 
 from telco_radar.report.html import render_site
 
@@ -149,10 +150,11 @@ def _text(knoten) -> str:
     return " ".join(knoten.get_text(" ", strip=True).split())
 
 
-def _seite(tmp_path: pathlib.Path, listungen: list) -> dict:
+def _seite(tmp_path: pathlib.Path, listungen: list, buendel: list = ()) -> dict:
     """Eine komplette Site aus gestelltem Bestand. `listungen == []` ist
     der Leer-Fall (kein Gerät erfasst, kein Bündel); die Vorlage-Listung
-    ist der Ohne-Alarm-Fall (Vodafone ist am günstigsten)."""
+    ist der Ohne-Alarm-Fall (Vodafone ist am günstigsten). Bündel stehen
+    seit 12.12.2026 in der Preis-Tabelle, nicht im alten Bestand."""
     root = tmp_path / "leer-seite"
     (root / "config").mkdir(parents=True)
     for name, daten in (
@@ -197,6 +199,10 @@ def _seite(tmp_path: pathlib.Path, listungen: list) -> dict:
     (state / "geraete_tco.json").write_text(
         json.dumps({"updated": HEUTE, "buendel": [], "sim_only": []}), encoding="utf-8"
     )
+    if buendel:
+        schreibe_tabelle(
+            root, buendel, {SKU: ("Apple iPhone 15", 128, "schwarz")}
+        )
     (state / "tarife.jsonl").write_text("", encoding="utf-8")
     reports = root / "data" / "reports"
     reports.mkdir(parents=True)
@@ -250,6 +256,32 @@ def ohne_alarm(tmp_path_factory) -> BeautifulSoup:
         [
             _listung("Vodafone", SKU, 679.90),
             _listung("Saturn", SKU, 709.90),
+        ],
+    )
+    return _suppe(seite)
+
+
+@pytest.fixture(scope="module")
+def mit_katalog(tmp_path_factory) -> BeautifulSoup:
+    """Der volle Katalog: ein Bündel in der Preis-Tabelle (seit
+    12.12.2026 die Quelle der Hauptansicht und des Katalogs)."""
+    seite = _seite(
+        tmp_path_factory.mktemp("leer-katalog"),
+        [_listung("Vodafone", SKU, 679.90)],
+        buendel=[
+            {
+                "sku_id": SKU,
+                "anbieter": "Vodafone",
+                "tarif_name": "GigaMobil XS",
+                "tarif_id": "vf:xs",
+                "tarif_monatlich": 24.99,
+                "geraet_zuzahlung": 1.0,
+                "geraet_monatsrate": 20.0,
+                "laufzeit_monate": 24,
+                "anschlusspreis": 0.0,
+                "quelle_url": "https://example.de/vodafone/iphone-15",
+                "abgerufen_am": HEUTE,
+            }
         ],
     )
     return _suppe(seite)
@@ -327,7 +359,7 @@ def test_radar_ohne_abweichung_nennt_den_leerzustand(ohne_alarm):
     )
 
 
-def test_katalog_leer_nennt_den_leerzustand(leer, ohne_alarm):
+def test_katalog_leer_nennt_den_leerzustand(leer, mit_katalog):
     """Ohne jeden Bestand sagt die SEITE benannt, dass nichts erfasst
     ist (die Reiter-Tafeln fehlen dann alle - der Leerzustand ist der
     ganze Seitenkörper). Und der Tabellen-Leersatz des Katalogs ist ein
@@ -341,13 +373,13 @@ def test_katalog_leer_nennt_den_leerzustand(leer, ohne_alarm):
         "der Katalog trägt Zeilen, obwohl kein Bestand da ist"
     )
 
-    satz = ohne_alarm.select_one("#tafel-katalog .gr-a-leer")
+    satz = mit_katalog.select_one("#tafel-katalog .gr-a-leer")
     assert satz is not None, "der Filter-Leersatz fehlt am vollen Katalog"
     assert satz.has_attr("hidden"), (
         "am vollen Katalog steht der Leer-Satz offen - er gehört der "
         "Filterung, nicht dem Vorgabestand"
     )
-    assert ohne_alarm.select("#gr-katalogtabelle .gr-k-zeile"), (
+    assert mit_katalog.select("#gr-katalogtabelle .gr-k-zeile"), (
         "der Katalog trägt keine Zeile, obwohl der Bestand eine hat - "
         "Lookup ins Leere, der Test würde sonst nichts prüfen"
     )

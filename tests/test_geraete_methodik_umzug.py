@@ -21,18 +21,46 @@ dorthin.
 
 from __future__ import annotations
 
+import json
 import pathlib
 from unittest import mock
 
 from bs4 import BeautifulSoup
 
 from telco_radar.report import geraete_radar
-from test_geraete_radar_tafel import _seite
+from telco_radar.report.html import render_site
+from test_geraete_radar_tafel import SKU_IP15, _buendel, _seite, _state
 
 
-def _gebaut(tmp_path: pathlib.Path) -> tuple[BeautifulSoup, BeautifulSoup]:
-    """geraete.html UND geraete-quellen.html derselben Site."""
+def _gebaut(
+    tmp_path: pathlib.Path, zusatz_buendel=()
+) -> tuple[BeautifulSoup, BeautifulSoup]:
+    """geraete.html UND geraete-quellen.html derselben Site.
+
+    `zusatz_buendel` baut eine EIGENE Variante dieser Datei: die Sätze
+    kommen in den Bestand der Fixture, die daraus gebrückte Preis-
+    Tabelle wird gelöscht und die Site neu gerendert. Die geteilte
+    Radar-Fixture (`_state`) bleibt unverändert - ihre Lücke (keine
+    vergleichbare Radar-Zeile) darf hier nicht versteckt werden."""
     seiten = _seite(tmp_path)
+    if zusatz_buendel:
+        root = tmp_path / "site-bau"
+        tco_pfad = root / "data" / "state" / "geraete_tco.json"
+        tco = json.loads(tco_pfad.read_text(encoding="utf-8"))
+        tco["buendel"].extend(zusatz_buendel)
+        tco_pfad.write_text(json.dumps(tco), encoding="utf-8")
+        (root / "outputs" / "poc-daten" / "tabelle-alle.csv").unlink(
+            missing_ok=True
+        )
+        render_site(root / "site", root / "data" / "reports")
+        seiten = {
+            "geraete.html": (root / "site" / "geraete.html").read_text(
+                encoding="utf-8"
+            ),
+            "geraete-radar.html": (
+                root / "site" / "data" / "geraete-radar.html"
+            ).read_text(encoding="utf-8"),
+        }
     geraete = BeautifulSoup(seiten["geraete.html"], "html.parser")
     inhalt = geraete.select_one("#gr-radar-inhalt")
     if inhalt is not None:
@@ -47,6 +75,25 @@ def _sichtbarer_text(suppe: BeautifulSoup) -> str:
     """Wie ein Leser die Seite sieht: ohne title-Attribute, ohne Markup -
     `get_text()` liest nur, was zwischen Tags steht, nie ein Attribut."""
     return " ".join(suppe.get_text(" ", strip=True).split())
+
+
+def _vodafone_buendel() -> list[dict]:
+    """Echte Vodafone-Bündel je SKU der Fixture (Tarif vf:xs).
+
+    Die geteilte Radar-Fixture trägt o2-Bündel plus eine Vodafone-
+    SIM-only-Referenz; seit die Hauptansicht die Preis-Tabelle liest
+    (12.12.2026), gibt es keine SIM-only-Basis mehr - die Produktion
+    misst Vodafone-Bündel direkt. Nur diese Datei bekommt sie, als
+    eigene Variante (siehe `_gebaut`), damit die Radar-Lücke in der
+    geteilten Fixture sichtbar bleibt."""
+    skus = {
+        b["sku_id"]
+        for b in _state(geraete_radar.MODELLISTE_SICHTBAR + 2)["buendel"]
+    }
+    return [
+        _buendel(sku, "vf:xs", "Vodafone Mobil XS", 29.95, 25.0, anbieter="Vodafone")
+        for sku in sorted(skus)
+    ]
 
 
 _ENTFERNTE_LESEHILFEN = [
@@ -171,7 +218,11 @@ def test_daten_aussagen_bleiben_sichtbar_auf_der_geraeteseite(tmp_path):
         return zeilen
 
     with mock.patch.object(geraete_radar, "grafik_zeilen", side_effect=_erfasst):
-        geraete, _ = _gebaut(tmp_path)
+        # Eigene Variante mit echten Vodafone-Bündeln je SKU: ohne sie
+        # hat keine Radar-Zeile eine Vodafone-Basis (die SIM-only-
+        # Referenz der geteilten Fixture trägt seit 12.12.2026 nicht
+        # mehr) und der Beleglink unten prüfte nichts.
+        geraete, _ = _gebaut(tmp_path, _vodafone_buendel())
     assert echte_basis, (
         "grafik_zeilen() wurde beim Bauen der Seite nicht "
         "aufgerufen - der Test prüfte nichts"
@@ -238,7 +289,15 @@ def test_methodik_nennt_bei_leerer_ausnahmeliste_derzeit_kein_tarif(tmp_path):
 
 
 def test_tooltip_ohne_tarifband_nennt_den_stand_der_ausnahmeliste(tmp_path):
-    _gebaut(tmp_path)
+    """Eigene Variante mit einer Zeile ohne Tarifband: ihre tarif_id
+    steht nicht im Tarif-Stamm (wie die Shop-IDs der Preis-Tabelle,
+    Stand 12.12.2026) und trägt kein Datenvolumen - alle o2-Zeilen der
+    geteilten Fixture bekommen ihr Band über die Volumina in
+    tarife.jsonl, darum trug kein Fragment „Ohne Tarifstufe“."""
+    _gebaut(
+        tmp_path,
+        [_buendel(SKU_IP15, "shop:o2-4711", "O2 Mobile S (Shop)", 9.99, 30.0)],
+    )
     kopf = [
         k
         for f in (tmp_path / "site-bau" / "site" / "data").rglob("*.html")

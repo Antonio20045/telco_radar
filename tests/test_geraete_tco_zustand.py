@@ -31,6 +31,7 @@ import pathlib
 import yaml
 from bestand_pfad import lese_wurzel
 from bs4 import BeautifulSoup
+from tabelle_testbestand import schreibe_tabelle
 from tarifleiter_testbestand import mit_leiter
 
 from telco_radar.analyze.tco_buendel import aus_rohsaetzen
@@ -587,6 +588,19 @@ def _baue(
     (state / "tarife.jsonl").write_text(
         "\n".join(json.dumps(t) for t in tarife) + "\n", encoding="utf-8"
     )
+    # Die Hauptansicht liest die Preis-Tabelle (seit 12.12.2026). Das
+    # 1&1-Bündel ohne Aufteilung (`buendel_monatlich`) kann die Tabelle
+    # nicht tragen - 1&1 steht als fehlender Anbieter auf der Seite.
+    schreibe_tabelle(
+        root,
+        [_speicherform(b) for b in buendel if b.buendel_monatlich is None],
+        {
+            SKU_NEU: ("Apple iPhone 15", 128, "schwarz"),
+            SKU_ERNEUERT: ("Apple iPhone 15", 128, "schwarz"),
+            SKU_GRAPHLOS: ("Apple iPhone 16 Pro Max", 256, "schwarz"),
+        },
+        tarife,
+    )
     neu_b = _buendel(SKU_NEU, 30.0, zustand="neu")
     historie = []
     for tag, gesamt in (
@@ -723,35 +737,34 @@ def test_ohne_erneuertes_buendel_kein_etikett(tmp_path):
 def test_jede_karte_mit_zahl_nennt_den_preis_nach_der_laufzeit_oder_die_luecke(
     tmp_path,
 ):
-    """F5: "ab Monat 25" steht auf JEDER Zeile mit Zahl - als Betrag, wo das
-    Pflichtdokument eine Preisphase nennt (Vodafone Mobil XS: 29,95 EUR),
-    sonst als flacher Preis: o2 nennt keine Preisphase (`preisphasen: []`),
-    doch seit 08.12.2026 (Antonio: flacher Preis zählt bis zur letzten Rate)
-    fällt die Rechnung auf den gemessenen Grundpreis zurück (o2: 14,99 EUR) -
-    die benannte Lücke „ab Monat 25: nicht belegt“ gibt es hier nicht mehr.
+    """F5: "ab Monat 25" steht auf JEDER Zeile mit Zahl - als flacher Preis,
+    wo keine Preisphase belegt ist: o2 nennt keine Preisphase
+    (`preisphasen: []`), doch seit 08.12.2026 (Antonio: flacher Preis zählt
+    bis zur letzten Rate) fällt die Rechnung auf den gemessenen Grundpreis
+    zurück (o2: 14,99 EUR) - die benannte Lücke „ab Monat 25: nicht belegt“
+    gibt es hier nicht mehr. Die frühere Vodafone-Referenzzeile aus dem
+    SIM-only-Bestand ist ein Artefakt der alten Klick-Methode; die
+    Preis-Tabelle trägt keine SIM-only-Referenzen.
 
     Seit 10.10.2026 steht die Bündelliste nicht mehr auf der Seite; geprüft
     wird das Fragment."""
     _baue(tmp_path)
     tafel = lager(tmp_path)
     mit_zahl = [k for k in tafel.select(".gr-bnd") if k.get("data-gesamt")]
-    assert len(mit_zahl) == 3
+    tabelle = (
+        tmp_path / "mit" / "outputs" / "poc-daten" / "tabelle-alle.csv"
+    ).read_text(encoding="utf-8")
+    quellen_zeilen = len([z for z in tabelle.splitlines() if z.strip()]) - 1
+    assert quellen_zeilen > 0, "Tabelle ohne Zeilen - der Test prüft nichts"
+    assert len(mit_zahl) == quellen_zeilen
     for k in mit_zahl:
         assert k.select_one(".gr-kk-nach") is not None, k["data-anbieter"]
 
-    referenz = tafel.select_one('.gr-bnd[data-anbieter="Vodafone"]')
-    assert "ab Monat 25: 29,95 € Tarifgrundpreis" in vorlage_text(
-        referenz.select_one(".gr-kk-nach")
-    )
     o2 = tafel.select_one('.gr-bnd[data-anbieter="o2"][data-zustand="neu"]')
     assert "ab Monat 25: 14,99 € Tarifgrundpreis" in vorlage_text(
         o2.select_one(".gr-kk-nach")
     )
     assert o2.select_one(".gr-kk-nach--luecke") is None
-
-    hinweis = vorlage_text(referenz.select_one(".gr-kk-hinweis"))
-    assert "noch nicht erhoben" in hinweis
-    assert "weist zu diesem Gerät keinen Bündelpreis aus" not in vorlage_text(tafel)
 
 
 def _xs_buendel(sku, rate, tag, zuzahlung=1.0, anschluss=0.0, tarif_monatlich=31.95):

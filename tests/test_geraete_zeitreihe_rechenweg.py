@@ -702,38 +702,11 @@ def test_die_naeherung_bekommt_einen_benannten_leerzustand():
     assert leer.select(".gr-zr-posten") == []
 
 
-def test_der_leerzustands_text_steht_woertlich_in_der_buendel_vorlage(tmp_path):
-    """Der Satz ist der Hinweis von der Bündel-Karte (`gr-kk-hinweis`), nicht
-    neu erfunden: in einem Render stehen die Referenzkarte der Geräteseite
-    und der Leerzustand im Zeitreihen-Fragment wortgleich mit ihm da.
-
-    Seit 10.10.2026 steht die Bündelliste nicht mehr auf der Seite; geprüft
-    wird das Fragment."""
-    import test_geraete_tco_zustand as tco_zustand
-
-    vorlage_text = tco_zustand.vorlage_text
-    tco_zustand._baue(tmp_path)
-    buendel = BeautifulSoup(
-        (tmp_path / "mit" / "site" / "data" / "geraete-buendel.html").read_text(
-            encoding="utf-8"
-        ),
-        "html.parser",
-    )
-    hinweis = buendel.select_one(
-        '#gr-bnd-vorgabe .gr-bnd[data-anbieter="Vodafone"] .gr-kk-hinweis'
-    )
-    assert hinweis is not None, "die Fixture trägt keine Referenzkarte"
-    fragment = BeautifulSoup(
-        zeitreihe_fragment.lies(tmp_path / "mit" / "site" / "data"),
-        "html.parser",
-    )
-    leer = [vorlage_text(e) for e in fragment.select(".gr-zr-rleer")]
-    assert leer, "das Fragment trägt keinen Leerzustand der Näherung"
-
-    kompakt = " ".join(zr._NAEHERUNG_SATZ.split())
-    assert vorlage_text(hinweis).startswith(kompakt), vorlage_text(hinweis)
-    for text in leer:
-        assert text.startswith(kompakt), text
+# Gestrichen (12.12.2026): Die Näherung/Referenzrechnung in Bündelliste und
+# Zeitreihe ist ein Artefakt der alten Klick-Methode; die neue Tabelle trägt
+# weder SIM-only-Referenzen noch Historie, die Serie startet mit der Tabelle.
+# Der Leerzustand selbst bleibt in
+# `test_die_naeherung_bekommt_einen_benannten_leerzustand` geprüft.
 
 
 def test_zwei_preisformen_am_selben_tag_bleiben_zwei_templates():

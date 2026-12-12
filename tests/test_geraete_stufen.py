@@ -13,6 +13,7 @@ import json
 import pytest
 import test_geraete_buendel_kopf_zeitraum as kopf_zeitraum
 from bs4 import BeautifulSoup
+from tabelle_testbestand import schreibe_tabelle
 
 from telco_radar.report import geraete_stufen
 from telco_radar.report.geraete_luecken import fehlen_im_paar
@@ -186,6 +187,15 @@ def _baue_site(pfad, unstufig: bool = False):
         )
     (state / "tarife.jsonl").write_text(
         "\n".join(json.dumps(z) for z in saetze) + "\n", encoding="utf-8"
+    )
+    # Die Hauptansicht liest die Preis-Tabelle, die die erste Fixture-Runde
+    # schon ohne das M-Bündel geschrieben hat - geänderte Bündel auch in
+    # Tabellenform schreiben, sonst rendert die zweite Runde den alten Stand.
+    schreibe_tabelle(
+        wurzel,
+        tco["buendel"],
+        {vodafone["sku_id"]: ("Apple iPhone 17 Pro", 256, "schwarz")},
+        saetze,
     )
     render_site(site, wurzel / "data" / "reports")
     return site

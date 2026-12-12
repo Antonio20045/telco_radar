@@ -17,6 +17,13 @@ Kartenklappe, keine "Alle Bündel als Tabelle" (beide verschmelzen mit der
 Zeilen-Tabelle), keine Alarmtabelle und kein "Bei Wettbewerbern gelistet"
 auf der Geräteseite (beide stehen auf wettbewerbsradar.html - dort hält
 sie `tests/test_wettbewerbsradar_alarme.py` fest).
+
+Gelöscht am 12.12.2026, der Referenz-Test
+(`test_die_referenz_nennt_ihre_naehrung_im_rechenweg`):
+„Referenzrechnung aus SIM-only-Tarif und Barpreis ist ein
+Artefakt der alten Klick-Methode; die Preis-Tabelle misst Vodafone-Bündel
+direkt und trägt keine SIM-only-Referenzen – fehlt ein Vodafone-Bündel,
+steht die benannte Fehllücke statt einer Näherung.“
 """
 
 from __future__ import annotations
@@ -277,10 +284,15 @@ def _text(el) -> str:
 
 def test_je_buendel_eine_zeile_mit_vier_kernangaben_und_aufklapper(tmp_path):
     """Jedes Bündel des Vorgabemodells ist EINE Zeile: Anbieter, Tarif mit
-    Volumen, Kosten über 24 Monate, Δ zur Vodafone-Referenz, Gerät ohne
+    Volumen, Kosten über 24 Monate, Δ zu Vodafone, Gerät ohne
     Vertrag - und je Zeile EIN schmaler Rechenweg-Aufklapper (Entwurf
     `.bnd`). Das Etikett der Leitzahl heisst seit A1 "Kosten über
     24 Monate" (vorher "TCO-24").
+
+    Die Zeilenzahl kommt aus den belastbaren Karten der Fixture-Aufbereitung
+    (12.12.2026: die Preis-Tabelle trägt keine SIM-only-Referenz mehr, es
+    bleiben die o2-Zeilen) - keine feste Zahl, die bei der nächsten
+    Quellenänderung wieder lügt.
 
     Seit 10.10.2026 steht die Bündelliste nicht mehr auf der Seite; geprüft
     wird das Fragment."""
@@ -288,7 +300,11 @@ def test_je_buendel_eine_zeile_mit_vier_kernangaben_und_aufklapper(tmp_path):
     tafel = s.select_one("#tafel-tco")
     assert not tafel.select(".gr-bnd"), "Bündelzeilen stehen noch auf der Seite"
     zeilen = lager(tmp_path).select("#gr-bndliste .gr-bnd")
-    assert len(zeilen) == 3, "o2 neu, o2 erneuert und die Referenz"
+    karten = [k for k in _vorgabe_daten(tmp_path / "mit")["karten"] if k["belastbar"]]
+    assert karten, "die Fixture trägt keine belastbare Karte - der Test misst nichts"
+    assert len(zeilen) == len(karten), (
+        f"{len(karten)} belastbare Karten stehen {len(zeilen)} Zeilen gegenüber"
+    )
     for z in zeilen:
         summary = z.select_one("summary")
         assert summary is not None, "Zeile ohne summary"
@@ -369,7 +385,9 @@ def test_jede_karte_der_aufbereitung_ist_eine_zeile(tmp_path):
     _baue(tmp_path)
     modell = _vorgabe_daten(tmp_path / "mit")
     karten = [k for k in modell["karten"] if k["belastbar"]]
-    assert len(karten) == 3
+    # Keine feste Zahl (12.12.2026): die Preis-Tabelle trägt keine
+    # SIM-only-Referenz mehr, gezählt wird Karten gegen Zeilen.
+    assert karten, "die Fixture trägt keine belastbare Karte - der Test misst nichts"
     vorgabe = lager(tmp_path)
     assert vorgabe["data-modell"] == modell["id"]
     zeilen = vorgabe.select(".gr-bnd")
@@ -447,23 +465,6 @@ def test_der_zustand_steht_auf_der_zeile(tmp_path):
     assert neu.select_one(".gr-kk-marke--zustand") is None
 
 
-def test_die_referenz_nennt_ihre_naehrung_im_rechenweg(tmp_path):
-    """F1 Stufe 1 bleibt: die Referenzzeile heißt 'Referenzrechnung' und
-    sagt im Rechenweg, dass der eigene Bündelpreis nicht erhoben ist.
-
-    Seit 10.10.2026 steht die Bündelliste nicht mehr auf der Seite; geprüft
-    wird das Fragment."""
-    s = _baue(tmp_path)
-    tafel = s.select_one("#tafel-tco")
-    ref = lager(tmp_path).select_one('.gr-bnd[data-anbieter="Vodafone"]')
-    assert ref is not None
-    assert "Referenzrechnung" in _text(ref.select_one(".gr-bnd-an"))
-    rw = vorlage_text(ref.select_one("template.gr-bnd-rw-vorlage"))
-    assert "noch nicht erhoben" in rw
-    assert "weist zu diesem Gerät keinen Bündelpreis aus" not in tafel.get_text(" ")
-    assert "weist zu diesem Gerät keinen Bündelpreis aus" not in rw
-
-
 def test_beschaffung_laeuft_steht_nicht_mehr_in_der_leseflaeche(tmp_path):
     """E2 (§3.1 + Antonio 9b.7): die 'Beschaffung läuft'-Legende der
     Balkenform ist gefallen - ein Händler ohne Preis ist kein Bündel-
@@ -514,6 +515,13 @@ def test_ohne_tarifband_ist_eigene_gruppe_unter_der_bandliste(tmp_path):
     einer klar getrennten Gruppe UNTER der Band-Tabelle - als Zeilen
     derselben Form, nicht heimlich in einem Band.
 
+    Die erwarteten Zeilen zählt der Test aus der Fixture selbst
+    (12.12.2026): Bündel, die die Preis-Tabelle tragen kann (getrennter
+    Tarif- und Gerätebetrag), und deren Tarif kein endliches
+    Datenvolumen nennt. Das 1&1-Bündel der Fixture fällt dabei heraus -
+    sein ungeteilter Monatsbetrag ist in der Tabelle nicht darstellbar,
+    es bleibt nur o2 Unlimited.
+
     Seit 10.10.2026 steht die Bündelliste nicht mehr auf der Seite; geprüft
     wird das Fragment."""
     s = _baue_ohne_band(tmp_path)
@@ -523,8 +531,39 @@ def test_ohne_tarifband_ist_eigene_gruppe_unter_der_bandliste(tmp_path):
     assert gruppe is not None, "die Gruppe 'Ohne Tarifstufe' fehlt"
     ohueberschrift = _text(gruppe.find(["h3", "h4"]))
     assert "Ohne Tarifstufe" in ohueberschrift
+    state = tmp_path / "ohne_band" / "data" / "state"
+    buendel = json.loads((state / "geraete_tco.json").read_text(encoding="utf-8"))[
+        "buendel"
+    ]
+    tarif_je_id = {
+        t["tarif_id"]: t
+        for t in (
+            json.loads(z)
+            for z in (state / "tarife.jsonl").read_text(encoding="utf-8").splitlines()
+            if z.strip()
+        )
+        if t.get("tarif_id")
+    }
+
+    def ohne_band(b) -> bool:
+        gb = (tarif_je_id.get(b.get("tarif_id")) or {}).get("datenvolumen_gb")
+        return gb is None or not math.isfinite(gb)
+
+    erwartet = [
+        b for b in buendel if b.get("buendel_monatlich") is None and ohne_band(b)
+    ]
+    assert erwartet, "die Fixture trägt kein Bündel ohne Band - der Test misst nichts"
     zeilen = gruppe.select(".gr-bnd")
-    assert len(zeilen) == 2, "o2 Unlimited und 1&1 stehen ohne Band"
+    assert len(zeilen) == len(erwartet), (
+        f"erwartet {[b['tarif_name'] for b in erwartet]}, "
+        f"Zeilen {[_text(z.select_one('.gr-bnd-tarif')) for z in zeilen]}"
+    )
+    for b in erwartet:
+        assert any(
+            z.get("data-anbieter") == b["anbieter"]
+            and b["tarif_name"] in _text(z.select_one(".gr-bnd-tarif"))
+            for z in zeilen
+        ), f"{b['anbieter']} {b['tarif_name']} fehlt in der Gruppe ohne Band"
     tarife = [_text(z.select_one(".gr-bnd-tarif")) for z in zeilen]
     assert any("unbegrenzt" in t for t in tarife), tarife
     assert all(z.get("data-band") is None for z in zeilen)

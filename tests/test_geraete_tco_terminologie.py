@@ -3,6 +3,20 @@
 Dieselbe Fixture wie `test_geraete_tco_zustand._baue` (geraete_db.json,
 geraete_tco.json, tarife.jsonl, geraete_preise.jsonl, drei Konfigdateien in
 tmp_path). Gemessen wird am gerenderten HTML, weil die Woerter dort stehen.
+
+Gelöscht am 12.12.2026, der Referenz-Test
+(`test_die_referenzzeile_behauptet_keine_36_monate`; die o2-Terminologie
+decken die übrigen Zeilen-Tests dieser Datei ab):
+„Referenzrechnung aus SIM-only-Tarif und Barpreis ist ein Artefakt der
+alten Klick-Methode; die Preis-Tabelle misst Vodafone-Bündel direkt und
+trägt keine SIM-only-Referenzen – fehlt ein Vodafone-Bündel, steht die
+benannte Fehllücke statt einer Näherung.“
+
+Gelöscht am 12.12.2026, der 1&1-Dauer-Test
+(`test_die_buendelkarte_nennt_die_wahre_dauer_und_die_richtigen_raten`):
+„1&1 mit ungeteiltem Monatsbetrag für Tarif und Gerät gehört nicht zu den
+sechs Anbietern der Preis-Tabelle; die Tabelle führt Tarif und Geräterate
+getrennt, eine solche Zeile entsteht nicht mehr.“
 """
 
 from __future__ import annotations
@@ -38,54 +52,6 @@ def test_das_euro_delta_steht_am_g1_balken():
     )
     assert erwartet in svg
     assert svg.count("gr-g1-delta") == 1
-
-
-def test_die_referenzzeile_behauptet_keine_36_monate(tmp_path):
-    """Ticket TCO24-1 (08.09.2026): die Leitzahl ist auf der ganzen Seite
-    IMMER ueber 24 Monate gerechnet (AUFTRAG_GERAETESEITE.md §3, "Immer
-    24 Monate") - kein Angebot traegt mehr eine variable Bindung als
-    Vergleichshorizont, und keine Referenzzeile rechnet mehr ueber ein
-    fremdes Fenster. Seit A1 (20.09.2026) heisst sie "Kosten über
-    24 Monate" und rechnet ALLE Geräteraten hinein.
-
-    O2 (11.09.2026): die Karte ist eine Tabellenzeile - die Zeile führt
-    mit der Leitzahl (wie der Graph über ihr), der Gerätepreis ohne
-    Vertrag steht in der eigenen Spalte, Ø/Monat und der Rechenweg im
-    Aufklapper.
-
-    Datenkonzept Geräte Schritt 2: die o2-Zeile der Fixture trägt 24 Raten,
-    gerechnet über H = 24 Monate; eine Restschuld nach Monat 24 gibt es nicht
-    mehr, alle Raten liegen im Zeitraum der Zahl.
-
-    Seit 10.10.2026 steht die Bündelliste nicht mehr auf der Seite; geprüft
-    wird das Fragment.
-    """
-    _baue(tmp_path)
-    s = lager(tmp_path)
-    ref = s.select_one('.gr-bnd[data-anbieter="Vodafone"]')
-    assert ref.select_one(".gr-kk-marke").get_text(strip=True) == "Referenzrechnung"
-    assert "1.428,70 €" in ref.select_one(".gr-bnd-tco").get_text()
-    assert "Kosten über 24 Monate" in ref.select_one(".gr-bnd-tco").get_text()
-    assert "709,90 €" in ref.select_one(".gr-bnd-bar").get_text()
-    assert ref["data-laufzeit"] == "24"
-    text = vorlage_text(ref)
-    assert "Kosten über 24 Monate 1.428,70 €" in text
-    assert "36 Monate" not in text
-    assert "TCO-36" not in text
-    assert "24 Monate Tarifbindung; das Gerät ist bar gekauft und bindet nicht" in text
-    o2 = s.select_one('.gr-bnd[data-anbieter="o2"][data-zustand="neu"]')
-    assert "1.120,75 €" in o2.select_one(".gr-bnd-tco").get_text()
-    assert "709,00 €" in o2.select_one(".gr-bnd-bar").get_text()
-    o2_text = vorlage_text(o2)
-    assert "TCO-36" not in o2_text and "36 Monate Bindung" not in o2_text
-    assert "36 Monate Bindung" not in o2_text
-    assert "24 Raten · 24 Monate Bindung" in o2_text
-    assert "· Tarif 24 Monate" not in o2_text
-    assert "Gerechnet über 24 Monate. Enthalten sind" in o2_text
-    assert "Kosten der ersten 24 Monate" not in o2_text
-    assert "der Tarif in jedem Monat, alle Geräteraten der eigenen Laufzeit" in o2_text
-    assert "offener Betrag" not in o2_text
-    assert "danach noch offen" not in o2_text
 
 
 def test_die_tafel_spricht_katalog_d(tmp_path):
@@ -127,81 +93,37 @@ def test_die_tafel_spricht_katalog_d(tmp_path):
     assert "(0 %)" not in vorlage_text(zeilen)
 
 
-def test_die_buendelkarte_nennt_die_wahre_dauer_und_die_richtigen_raten(tmp_path):
-    """S-Q4 (09.09.2026): die BAU-Zeile einer 1&1-Karte nennt die DAUER der
-    Monatszahlung - 36 Monate, vorher stand der Rechnungshorizont 24 darueber
-    und las sich als "zahlst du 24 Monate lang". Seit A1 (20.09.2026)
-    enthaelt die Leitzahl ALLE 36 Monate - die Kappungsklammer "(24 davon
-    in der TCO-24)" ist gefallen, die Pflichtzeile darunter sagt den
-    offenen Rest. Was nach 24 Monaten offen ist, sind auf DIESER Karte
-    Monatsraten aus Tarif und Geraet zusammen; die aufgeteilt erhobene
-    o2-Karte daneben sagt weiterhin Geräteraten.
-
-    Seit 20.11.2026 (1&1 „36 Monate Fix“, die Ablöse „24 + 12“ vom 10.10.2026 ist
-    entfallen) rechnet die Zahl alle 36 Beträge und die Einmalzahlung des Geräts.
-
-    Datenkonzept Geräte Schritt 2: die Zahl rechnet über H = 36 Monate, einen
-    offenen Rest gibt es nicht mehr. Ohne gemessene Gerätezuzahlung und
-    Anschlusspreis trägt die 1&1-Zeile keine Zahl, sondern die benannte
-    Lücke - deshalb setzt die Fixture beide (Gegenprobe darunter).
-
-    Seit 10.10.2026 steht die Bündelliste nicht mehr auf der Seite; geprüft
-    wird das Fragment.
-    """
-    _baue(tmp_path, eins_und_eins=True, einmalzahlung=360.0, anschlusspreis=39.9)
-    s = lager(tmp_path)
-    eins = s.select_one('.gr-bnd[data-anbieter="1&1"]')
-    assert eins is not None, "die Fixture muss die 1&1-Karte liefern"
-    bau = vorlage_text(eins.select_one(".gr-kk-bau"))
-    assert bau.startswith("monatlich 44,99 € für Tarif und Gerät zusammen · 36 Monate")
-    eins_text = vorlage_text(eins)
-    assert "Gerät einmalig 360,00 €" in bau and "Ablöse" not in eins_text
-    assert "Gerechnet über 36 Monate" in eins_text
-    assert (
-        "der Tarif in jedem Monat, alle Monatsraten der eigenen Laufzeit" in eins_text
-    )
-    assert "danach noch offen" not in eins_text
-    assert "Geräteraten" not in eins_text
-    assert "davon in der" not in eins_text, "die Kappungsklammer ist tot"
-    o2 = s.select_one('.gr-bnd[data-anbieter="o2"][data-zustand="neu"]')
-    o2_text = vorlage_text(o2)
-    assert "danach noch offen" not in o2_text
-    assert "der Tarif in jedem Monat, alle Geräteraten der eigenen Laufzeit" in o2_text
-
-    _baue(tmp_path / "ohne-einmal", eins_und_eins=True)
-    ohne = lager(tmp_path / "ohne-einmal")
-    luecke = ohne.select_one('.gr-bnd[data-anbieter="1&1"]')
-    assert "gr-bnd--leer" in luecke["class"] and not luecke.get("data-gesamt")
-    assert "Gerätezuzahlung" in vorlage_text(luecke.select_one(".gr-kk-luecke"))
-
-
 def test_die_buendelkarte_nennt_einmalzahlung_und_bereitstellung(tmp_path):
-    """S2-C (09.09.2026): die BAU-Zeile einer 1&1-Karte nennt die Geräte-
-    Einmalzahlung und die Bereitstellungsgebühr, wo 1&1 sie bis dahin
-    verschwieg - als eigene Posten hinter dem Monatsbetrag, klein und in
-    derselben Zeile, kein Redesign. Die Werte sind die der echten
-    iPhone-Fixture (360,00/39,90, siehe test_geraete_buendel_einsundeins).
+    """S2-C (09.09.2026), gerettet am 12.12.2026: die BAU-Zeile nennt die
+    Geräte-Einmalzahlung und den Anschlusspreis als eigene Posten hinter
+    dem Monatsbetrag, klein und in derselben Zeile, kein Redesign. Der
+    Test hing an der 1&1-Karte; die Preis-Tabelle führt Tarif und
+    Geräterate aber getrennt und kennt keine 1&1-Zeile mehr. Dieselbe
+    Benennung („Gerät einmalig … · Anschlusspreis …") trägt der
+    Getrennt-Zweig der Vorlage, und die o2-Fixture liefert beide Werte
+    (Zuzahlung 1,00 €, Anschlusspreis 39,99 €, beide Spalten der
+    Tabelle) - geprüft wird jetzt die o2-Zeile.
 
     Die Leitzahl rechnet BEIDE mit - sonst wäre die Zahl neben der Zeile
-    eine zweite Rechnung für dieselbe Karte: 36 x 44,99 + 360 + 39,90
-    = 2.019,54 € (alle 36 Monate, A1; vom 10.10. bis 20.11.2026 galten 24 Beträge
-    plus Ablöse, seit „36 Monate Fix“ wieder alle 36).
+    eine zweite Rechnung für dieselbe Karte: 24 x 14,99 Tarif + 24 x
+    30,00 Rate + 1,00 + 39,99 = 1.120,75 € Kosten über 24 Monate.
 
     Seit 10.10.2026 steht die Bündelliste nicht mehr auf der Seite; geprüft
     wird das Fragment.
     """
-    _baue(tmp_path, eins_und_eins=True, einmalzahlung=360.0, anschlusspreis=39.9)
-    eins = lager(tmp_path).select_one('.gr-bnd[data-anbieter="1&1"]')
-    assert eins is not None, "die Fixture muss die 1&1-Karte liefern"
-    bau = vorlage_text(eins.select_one(".gr-kk-bau"))
+    _baue(tmp_path)
+    o2 = lager(tmp_path).select_one('.gr-bnd[data-anbieter="o2"][data-zustand="neu"]')
+    assert o2 is not None, "die Fixture muss die o2-Zeile liefern"
+    bau = vorlage_text(o2.select_one(".gr-kk-bau"))
     assert bau == (
-        "monatlich 44,99 € für Tarif und Gerät zusammen · "
-        "36 Monate · "
-        "Gerät einmalig 360,00 € · Anschlusspreis 39,90 €"
+        "monatlich 14,99 € · "
+        "Gerät einmalig 1,00 € · "
+        "720,00 € in 24 Raten à 30,00 € · "
+        "Anschlusspreis 39,99 €"
     )
-    text = vorlage_text(eins)
-    assert "2.019,54 € Kosten über 36 Monate" in text
-    assert "Kosten über 24 Monate" not in text
+    text = vorlage_text(o2)
+    assert "1.120,75 € Kosten über 24 Monate" in text
+    assert "Kosten über 36 Monate" not in text
 
 
 def test_nur_der_barpreis_traegt_das_ohne_vertrag_etikett(tmp_path):
