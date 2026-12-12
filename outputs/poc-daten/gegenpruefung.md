@@ -27,8 +27,8 @@ Ehrliche Grenzen: Der Vodafone-Tarifschritt und die Tarifwelt-Preise sind auf de
 
 ## Telekom
 
-- [OK] Summen-Probe: 1343 von 1343 Raten-Zeilen mit Summe gegen die Shop-Summen (totalPrices) geprüft - alle bestanden.
-- [OK] Summen-Probe Einmalzahlung: 494 von 494 Zeilen mit Summe gegen die einmalige Shop-Summe (totalPrices) geprüft - alle bestanden.
+- [OK] Summen-Probe: 1346 von 1346 Raten-Zeilen mit Summe gegen die Shop-Summen (totalPrices) geprüft - alle bestanden.
+- [OK] Summen-Probe Einmalzahlung: 495 von 495 Zeilen mit Summe gegen die einmalige Shop-Summe (totalPrices) geprüft - alle bestanden.
 
 ## congstar
 
