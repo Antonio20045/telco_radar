@@ -704,6 +704,7 @@ def _tco_leer(grund: str) -> dict:
         "tco_delta_anbieter": None,
         "tco_delta_leer": None,
         "tco_delta_leer_grund": None,
+        "tco_plus_kurz": None,
     }
 
 
@@ -812,6 +813,12 @@ def _tco_spalte(modell_tco: dict | None, heute: str = "") -> dict:
         "tco_delta_traeger": delta_traeger,
         "tco_delta_leer": delta_leer,
         "tco_delta_leer_grund": delta_leer_grund,
+        # Trägt ein zählendes Angebot das Δ, steht der Plus-Zustand
+        # daneben statt zu fehlen; ohne Träger nennt ihn schon
+        # `delta_leer` (kein Doppel).
+        "tco_plus_kurz": (
+            notbremse.plus_kurz(vergleichbare) if traeger is not None else None
+        ),
         "tco_band": bester.get("band"),
         "tco_band_label": band_label(bester.get("band")),
         "tco_beleg": {

@@ -92,7 +92,8 @@ _HERSTELLER = {
 _PHASEN_RE = re.compile(r"Monat (\d+)-(\d+|offen):\s*([\d.]+)")
 _AKTION_RE = re.compile(
     r"^(\w+) \(([\d.]+) EUR, eingerechnet: (ja|nein)"
-    r"(?:, gültig bis: (\d{4}-\d{2}-\d{2}))?\): (.*)$",
+    r"(?:, gültig bis: (\d{4}-\d{2}-\d{2}))?"
+    r"(?:, Quelle: (\S+))?\): (.*)$",
     re.S,
 )
 # Trenner mehrerer Aktionen in einer Zelle: der Zeilenumbruch vor dem
@@ -101,7 +102,8 @@ _AKTION_RE = re.compile(
 # enthalten) bleibt unverändert lesbar.
 _AKTION_TRENNER_RE = re.compile(
     r"\n(?=\w+ \([\d.]+ EUR, eingerechnet: (?:ja|nein)"
-    r"(?:, gültig bis: \d{4}-\d{2}-\d{2})?\): )"
+    r"(?:, gültig bis: \d{4}-\d{2}-\d{2})?"
+    r"(?:, Quelle: \S+)?\): )"
 )
 _SPEICHER_RE = re.compile(r"(\d+)\s*gb")
 
@@ -244,16 +246,18 @@ def _aktionen(text: str, quelle_url: str) -> list[dict]:
     """Die Aktions-Spalte der Tabelle als Aktions-Sätze.
 
     Form je Aktion: „wechselbonus (50.00 EUR, eingerechnet: nein):
-    <Bedingung>“, optional „, gültig bis: JJJJ-MM-TT“ vor der
-    schließenden Klammer (die echte Tabelle nennt das Datum bisher
-    nicht - ohne es bleibt `gueltig_bis` leer, nicht geraten).
-    Mehrere Aktionen einer Zeile stehen je auf einer eigenen Zeile
+    <Bedingung>“, optional „, gültig bis: JJJJ-MM-TT“ und „, Quelle:
+    <Adresse>“ vor der schließenden Klammer (die echte Tabelle nennt
+    beides bisher nicht - ohne Datum bleibt `gueltig_bis` leer, nicht
+    geraten). Mehrere Aktionen einer Zeile stehen je auf einer eigenen Zeile
     der Zelle (Zeilenumbruch als Trenner, `_AKTION_TRENNER_RE`); die
     echte Tabelle trägt eine Aktion je Zeile und bleibt unverändert
     lesbar, auch wenn ihre Bedingung „; “ enthält. Was nicht in
     dieser Form steht, fällt mit Protokoll weg - eine unlesbare
     Aktion darf keinen gemessenen Preis kosten, und erfunden wird
-    keine. Quelle ist die Beleg-Adresse der Zeile.
+    keine. Quelle ist die eigene Beleg-Adresse der Aktion, wo die
+    Zelle sie nennt, sonst die Beleg-Adresse der Zeile - nie eine
+    andere: eine erfundene Adresse im Beleg wäre eine Unwahrheit.
     """
     text = (text or "").strip()
     if not text:
@@ -266,14 +270,16 @@ def _aktionen(text: str, quelle_url: str) -> list[dict]:
                 "Tabellen-Aktion unlesbar, uebergangen: %r", teil.strip()[:80]
             )
             continue
-        art, betrag, eingerechnet, gueltig_bis, bedingung = treffer.groups()
+        art, betrag, eingerechnet, gueltig_bis, quelle, bedingung = (
+            treffer.groups()
+        )
         aktionen.append(
             {
                 "art": art,
                 "betrag": float(betrag),
                 "eingerechnet": eingerechnet == "ja",
                 "bedingung": bedingung.strip(),
-                "quelle_url": quelle_url,
+                "quelle_url": quelle or quelle_url,
                 "gueltig_bis": gueltig_bis or "",
             }
         )
