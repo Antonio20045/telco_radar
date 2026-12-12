@@ -352,6 +352,7 @@ def test_o2_zeile_rechnet_wie_die_karte(bestand):
         for k in karten
         if k["anbieter"] == "o2"
         and k["belastbar"]
+        and not k.get("bedingter_tarif")
         and k["rate"] is not None
         and k["raten_laufzeit"] == 24
     ]

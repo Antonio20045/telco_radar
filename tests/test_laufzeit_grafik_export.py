@@ -77,7 +77,10 @@ def test_die_standardansicht_des_bandgraphen_hat_24_raten(g):
     xs = next(b for b in modell["baender"] if b["key"] == "xs")
     werte = {w["anbieter"]: w["gesamt"] for w in xs["werte"]}
     assert werte["congstar"] == SOLL[24]["congstar"] != SOLL[12]["congstar"]
-    assert "Telekom" not in werte and werte["1&1"] == SOLL[24]["1&1"]
+    # 1&1 ist nicht unter den sechs Anbietern der Preis-Tabelle und hat
+    # hier kein Buendel (test_laufzeit_vergleich, SOLL ohne 1&1); Telekom
+    # hat nur 36 Raten. Beide fehlen im 24er-Graphen benannt (s. unten).
+    assert "Telekom" not in werte and "1&1" not in werte
 
 
 def test_das_delta_des_bandgraphen_gilt_nur_gegen_vodafone_derselben_laufzeit(g):
@@ -95,18 +98,25 @@ def test_das_delta_des_bandgraphen_gilt_nur_gegen_vodafone_derselben_laufzeit(g)
 
 
 def test_ein_anbieter_ohne_buendel_dieser_laufzeit_heisst_nicht_erfasst(g):
+    """Zwei Saetze, je nach Lage (`geraete_tco_band._grund`): Wer ein Buendel
+    in einer anderen Laufzeit hat, heisst mit dieser Laufzeit "nicht
+    erfasst"; wer gar keins hat (1&1, nicht unter den sechs Anbietern der
+    Preis-Tabelle), "noch nicht erhoben" - der gewollte Wortlaut fuer
+    diesen Fall, keine fehlende Erfassung einer Laufzeit."""
     fehlend = {f["anbieter"]: f["grund"] for f in _band(g, 24)["fehlend"]}
     assert fehlend == {
         "Telekom": "Telekom ist mit 24 Raten nicht erfasst.",
+        "1&1": "Bündel seitens 1&1 noch nicht erhoben.",
     }
     zwoelf = {f["anbieter"]: f["grund"] for f in _band(g, 12)["fehlend"]}
     assert zwoelf == {
-        a: f"{a} ist mit 12 Raten nicht erfasst." for a in ("Telekom", "1&1", "o2")
+        **{a: f"{a} ist mit 12 Raten nicht erfasst." for a in ("Telekom", "o2")},
+        "1&1": "Bündel seitens 1&1 noch nicht erhoben.",
     }
     sechsunddreissig = {f["anbieter"]: f["grund"] for f in _band(g, 36)["fehlend"]}
     assert sechsunddreissig == {
         "o2": "o2 ist mit 36 Raten nicht erfasst.",
-        "1&1": "1&1 ist mit 36 Raten nicht erfasst.",
+        "1&1": "Bündel seitens 1&1 noch nicht erhoben.",
     }
 
 

@@ -1,15 +1,24 @@
 """Notbremse an der Bündelzeile: die Zeile sagt selbst, dass ihr Preis nicht zählt.
 
-Eine Schätzung (Bündel mit ``herleitung`` außerhalb der Preisliste, o2 aus
-Tarifsumme minus Geräterate) trägt an ihrer Zeile die Marke „nicht direkt genannt“
-oder, mit Rechnung, den Satz, wie der Preis berechnet ist (Antonio 07.10.2026), ein Satz
-mit abgelaufener eingerechneter Aktion (congstar) die Marke „Aktion abgelaufen“.
-Gemessene Zeilen tragen keine. Gerendert wird der Bestand vom 2026-10-03 mit
-``render_site``; die Karten zum Abgleich kommen über den öffentlichen Eingang
+Ein Satz mit abgelaufener eingerechneter Aktion (congstar) trägt an seiner
+Zeile die Marke „Aktion abgelaufen“. Gemessene Zeilen tragen keine.
+Gerendert wird der Bestand vom 2026-10-03 mit ``render_site``; die Karten
+zum Abgleich kommen über den öffentlichen Eingang
 ``geraete_view.aufbereiten`` mit demselben Bezugstag wie der Render (Datum der
 jüngsten Ausgabe). Die Zeilen stehen auf ``geraete.html`` (Startmodell) und im
 Fragment ``data/geraete-buendel.html`` (alle übrigen Modelle), je Modell in der
 Folge Bandliste, dann „Ohne Tarifband“.
+
+Seit 12.12.2026 liest die Hauptansicht die Preis-Tabelle. Deren
+Aktions-Spalte kann das Ablaufdatum tragen („gültig bis: …“, Adapter
+``geraete_tabelle._aktionen``), die Fixture-Brücke schreibt es aus dem
+Bestand mit - die Marke bleibt prüfbar; die echte Tabelle des Tageslaufs
+nennt das Datum bisher nicht. Die frühere
+Schätzungs-Marke („nicht direkt genannt“, ``herleitung`` der alten
+Klick-Methode) ist mit dieser Methode tot: die Tabelle hat keine
+``herleitung``-Spalte, ihr Test ist gestrichen (12.12.2026); die
+Gegenprobe unten hält weiter fest, dass keine Zeile eine Marke ohne
+Grund trägt.
 """
 
 from __future__ import annotations
@@ -95,16 +104,10 @@ def _beschreibung(karte: dict) -> str:
     return f"{karte['anbieter']} {karte['tarif']} {karte.get('raten_laufzeit')}"
 
 
-def test_schaetzung_traegt_marke_an_der_zeile(paare):
-    geschaetzt = [(k, m) for k, m in paare if k.get("schaetzung")]
-    assert {k["anbieter"] for k, _ in geschaetzt} == {"o2"}, (
-        "Schätzungen erwartet nur bei o2; 1&1 rechnet seine Preisliste exakt nach"
-    )
-    ohne = [_beschreibung(k) for k, m in geschaetzt if SCHAETZUNG not in m]
-    assert not ohne, (
-        f"Schätzung: erwartet Marke an der Zeile – {len(ohne)} von "
-        f"{len(geschaetzt)} Zeilen ohne Marke (z. B. {ohne[:3]})"
-    )
+# Gestrichen (12.12.2026): test_schaetzung_traegt_marke_an_der_zeile - die
+# Schätzung (herleitung, o2 aus Tarifsumme minus Geräterate) war ein
+# Artefakt der alten Klick-Methode; die Preis-Tabelle trägt keine
+# herleitung, also entsteht keine Schätzungs-Karte und keine Marke mehr.
 
 
 def test_abgelaufene_aktion_traegt_marke_an_der_zeile(paare):

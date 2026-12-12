@@ -48,15 +48,27 @@ def _phasen_text(phasen) -> str:
 
 
 def _aktionen_text(aktionen) -> str:
+    """Alle Aktionen der Zeile, eine je Zeile der Zelle.
+
+    Form wie im Adapter (`geraete_tabelle._aktionen`): Zeilenumbruch
+    als Trenner, „gültig bis“ nur, wenn die Aktion es trägt. Eine
+    Aktion ohne Betrag kann die Tabellenform nicht tragen und fällt
+    weg - wie bisher."""
+    teile = []
     for aktion in aktionen or ():
         if aktion.get("betrag") is None:
             continue
-        return (
-            f"{aktion['art']} ({float(aktion['betrag']):.2f} EUR, "
-            f"eingerechnet: {'ja' if aktion.get('eingerechnet') else 'nein'}): "
-            f"{aktion.get('bedingung', '')}"
+        gueltig = (
+            f", gültig bis: {aktion['gueltig_bis']}"
+            if aktion.get("gueltig_bis")
+            else ""
         )
-    return ""
+        teile.append(
+            f"{aktion['art']} ({float(aktion['betrag']):.2f} EUR, "
+            f"eingerechnet: {'ja' if aktion.get('eingerechnet') else 'nein'}"
+            f"{gueltig}): {aktion.get('bedingung', '')}"
+        )
+    return "\n".join(teile)
 
 
 def schreibe_tabelle(root, buendel, namen, tarife=()) -> pathlib.Path:
@@ -81,7 +93,16 @@ def schreibe_tabelle(root, buendel, namen, tarife=()) -> pathlib.Path:
     zeilen = []
     for b in buendel:
         geraet, speicher, farbe = namen[b["sku_id"]]
-        if b.get("zustand") == "refurbished" and "gebraucht" not in geraet:
+        # Gebraucht-Kennzeichnung auch aus SKU/Name: der Bestand fuehrt
+        # Saetze mit zustand=None, deren SKU auf -refurbished endet -
+        # ohne Kennzeichnung laese der Adapter "neu" und das gebrauchte
+        # Geraet verdraengte das neue (12.12.2026).
+        gebraucht = (
+            b.get("zustand") == "refurbished"
+            or b["sku_id"].endswith("-refurbished")
+            or "refurbished" in geraet.lower()
+        )
+        if gebraucht and "gebraucht" not in geraet:
             geraet = f"{geraet} (gebraucht)"
         laufzeit = b.get("laufzeit_monate")
         zeile = {spalte: "" for spalte in SPALTEN}

@@ -1,16 +1,23 @@
 """Notbremse in der Zeitreihe der Geräteseite (Datenkonzept Geräteradar, Schritt 1).
 
 Sieger, Antwortsatz und Alternativ-Beträge der Zeitreihe nehmen nur Karten, die
-zählen: eine Schätzung oder ein Satz mit abgelaufener Aktion stellt nie den
-günstigsten Preis. Ein Band, in dem nur solche Karten stehen, bleibt wählbar und
-nennt den Grund. Das Rechenweg-Panel nennt den Zeitraum seiner Zahl mit demselben
-Etikett wie die Karten (1&1: „Kosten über 24 Monate“) und schreibt Monatsnamen
-deutsch, auch unter englischem Locale. Gerendert aus dem Bestand vom 2026-10-03;
-der Bezugstag kommt aus dem Bestand, nie vom heutigen Datum.
+zählen: eine gesperrte Karte (o2 „Plus“ mit Zweitprodukt-Rabatt, Young, Satz
+mit abgelaufener Aktion) stellt nie den günstigsten Preis. Ein Band, in dem
+nur solche Karten stehen, bleibt wählbar und nennt den Grund. Das
+Rechenweg-Panel nennt den Zeitraum seiner Zahl mit demselben Etikett wie die
+Karten (1&1: „Kosten über 24 Monate“) und schreibt Monatsnamen deutsch, auch
+unter englischem Locale. Gerendert aus dem Bestand vom 2026-10-03; der
+Bezugstag kommt aus dem Bestand, nie vom heutigen Datum.
+
+Seit 12.12.2026 liest die Hauptansicht die Preis-Tabelle; gesperrt ist dort
+o2 über den Tarifnamen („Plus“), die Schätzung (``herleitung``) der alten
+Klick-Methode ist tot. Die Fixtures legen den Bestand als ``data/state``
+unter eine Wurzel, damit die Tabellen-Brücke ihn übersetzen kann.
 """
 
 from __future__ import annotations
 
+import json
 import locale
 import re
 import shutil
@@ -60,16 +67,39 @@ def gerendert(tmp_path_factory):
     return seite, BeautifulSoup(fragment, "html.parser")
 
 
+def _bestand(tmp_path_factory, name: str):
+    """Der Bestand als ``data/state`` unter einer Wurzel, mit einem Modell,
+    dessen o2-Bündel alle „Plus“ heißen.
+
+    Die Hauptansicht liest die Preis-Tabelle unter ``outputs/poc-daten``
+    derselben Wurzel (Fixture-Brücke); ein bloßes ``state`` daneben fände
+    keine Tabelle. Im Bestand selbst hat o2 fast überall auch einen
+    zählenden Tarif im Band, also keine „Nicht im Vergleich“-Fehlzeile -
+    die Plus-Mutation am Fairphone 6 (Tarifname ist eine Tabellen-Spalte)
+    stellt diesen Fall her, ohne andere Modelle zu berühren."""
+    zustand = tmp_path_factory.mktemp(name) / "data" / "state"
+    shutil.copytree(ZUSTAND, zustand)
+    datei = zustand / "geraete_tco.json"
+    tco = json.loads(datei.read_text(encoding="utf-8"))
+    for b in tco["buendel"]:
+        if (
+            b["anbieter"] == "o2"
+            and b["sku_id"].startswith("fairphone-6-256gb-")
+            and "Plus" not in b["tarif_name"].split()
+        ):
+            b["tarif_name"] = b["tarif_name"].replace(" mit ", " Plus mit ", 1)
+    datei.write_text(json.dumps(tco), encoding="utf-8")
+    wurzel = lese_wurzel()
+    return geraete_view.aufbereiten(
+        zustand, lade_quellen(wurzel), lade_katalog(wurzel), heute=HEUTE
+    )
+
+
 @pytest.fixture(scope="module")
 def karten(tmp_path_factory):
     """Die Karten je (Modell, Band, Ratenlaufzeit) mit ``zaehlt`` aus dem
     öffentlichen Eingang; Näherung und 1&1 stehen in der 24er-Ansicht."""
-    zustand = tmp_path_factory.mktemp("notbremse-zr-karten") / "state"
-    shutil.copytree(ZUSTAND, zustand)
-    wurzel = lese_wurzel()
-    geraete = geraete_view.aufbereiten(
-        zustand, lade_quellen(wurzel), lade_katalog(wurzel), heute=HEUTE
-    )
+    geraete = _bestand(tmp_path_factory, "notbremse-zr-karten")
     je_band: dict[tuple, list] = {}
     for modell in geraete["tco"]["modelle"]:
         for karte in modell["karten"]:
@@ -128,8 +158,8 @@ def test_sieger_der_zeitreihe_zaehlt(gerendert, karten):
             k = traeger[0]
             gesperrt.append(f"{paar}: {k['anbieter']} {k['tarif']} {k['gesamt']}")
     assert not gesperrt, (
-        f"Sieger zählt nicht: {len(gesperrt)} Antwortsätze nennen eine Schätzung "
-        f"oder abgelaufene Aktion (z. B. {gesperrt[:3]})"
+        f"Sieger zählt nicht: {len(gesperrt)} Antwortsätze nennen eine gesperrte "
+        f"Karte (z. B. {gesperrt[:3]})"
     )
 
 
@@ -146,7 +176,7 @@ def test_gemessene_sieger_bleiben(gerendert, karten):
     assert {"Vodafone", "o2", "congstar"} <= gemessen, gemessen
 
 
-def test_band_nur_mit_schaetzungen_bleibt_und_nennt_den_grund(gerendert, karten):
+def test_band_nur_mit_gesperrten_bleibt_und_nennt_den_grund(gerendert, karten):
     """Eine Datenqualitätsheuristik schaltet nie die Navigation: das Band bleibt
     wählbar, der Satz nennt den Grund statt eines Preises."""
     _, fragment = gerendert
@@ -155,7 +185,7 @@ def test_band_nur_mit_schaetzungen_bleibt_und_nennt_den_grund(gerendert, karten)
         brauchbar = [k for k in karten.get(paar, []) if _brauchbar(k)]
         if brauchbar and not any(k.get("zaehlt", True) for k in brauchbar):
             nur_gesperrt.append((paar, antwort))
-    assert nur_gesperrt, "Bänder nur mit Schätzungen fehlen in der Zeitreihe"
+    assert nur_gesperrt, "Bänder nur mit gesperrten Karten fehlen in der Zeitreihe"
     ohne_grund = [
         paar
         for paar, antwort in nur_gesperrt
@@ -168,7 +198,7 @@ def test_band_nur_mit_schaetzungen_bleibt_und_nennt_den_grund(gerendert, karten)
     ]
     mit_preis = [paar for paar, antwort in nur_gesperrt if "gr-zr-zahl" in antwort]
     assert not ohne_grund and not mit_preis, (
-        f"Band nur mit Schätzungen: {len(ohne_grund)} ohne Grund "
+        f"Band nur mit gesperrten Karten: {len(ohne_grund)} ohne Grund "
         f"(z. B. {ohne_grund[:3]}), {len(mit_preis)} mit Preis ({mit_preis[:3]})"
     )
 
@@ -176,19 +206,14 @@ def test_band_nur_mit_schaetzungen_bleibt_und_nennt_den_grund(gerendert, karten)
 @pytest.fixture(scope="module")
 def fehlen(tmp_path_factory):
     """Die Zeilen fehlender Anbieter je (Modell, Band, Ratenlaufzeit)."""
-    zustand = tmp_path_factory.mktemp("notbremse-zr-fehlen") / "state"
-    shutil.copytree(ZUSTAND, zustand)
-    wurzel = lese_wurzel()
-    geraete = geraete_view.aufbereiten(
-        zustand, lade_quellen(wurzel), lade_katalog(wurzel), heute=HEUTE
-    )
+    geraete = _bestand(tmp_path_factory, "notbremse-zr-fehlen")
     return {
         (p["modell"], p["band"], p["laufzeit"]): p["fehlen"]
         for p in geraete["zeitreihe"]["paare"]
     }
 
 
-def test_luecke_nennt_schaetzung_nicht_als_fehlendes_buendel(fehlen, karten):
+def test_luecke_nennt_gesperrte_nicht_als_fehlendes_buendel(fehlen, karten):
     falsch, benannt = [], 0
     for paar, zeilen in fehlen.items():
         gesperrt = {
@@ -201,7 +226,7 @@ def test_luecke_nennt_schaetzung_nicht_als_fehlendes_buendel(fehlen, karten):
             if f["anbieter"] in gesperrt and f["kurz"].startswith("Nur in anderen"):
                 falsch.append(f"{paar}: {f}")
     assert not falsch, (
-        f"Lücke: {len(falsch)} Zeilen nennen eine Schätzung „kein Bündel“ "
+        f"Lücke: {len(falsch)} Zeilen nennen eine gesperrte Karte „kein Bündel“ "
         f"(z. B. {falsch[:2]})"
     )
     assert benannt, "Lücke: erwartet „Nicht im Vergleich“ im Bestand"
@@ -224,7 +249,7 @@ def test_alternativen_der_fehlzeilen_zaehlen(fehlen, karten):
                     gesperrt.append(f"{modell} {anbieter} {stufe}")
                 gemessen += bool(traeger) and anbieter == "congstar"
     assert not gesperrt, (
-        f"Alternative zählt nicht: {len(gesperrt)} Beträge aus Schätzungen "
+        f"Alternative zählt nicht: {len(gesperrt)} Beträge aus gesperrten Karten "
         f"(z. B. {gesperrt[:3]})"
     )
     assert gemessen, "keine gemessene Alternative in den Fehlzeilen - Fall fehlt"

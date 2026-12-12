@@ -1,12 +1,17 @@
 """Notbremse im Bündel-Export: ``geraete-tco.csv`` trägt dieselbe Marke wie die Zeile.
 
-Eine Schätzung oder ein Satz mit abgelaufener Aktion steht in der Spalte „Status“
-mit „Schätzung“ bzw. „Aktion abgelaufen“, eine gemessene Zeile mit leerer Zelle -
-sonst sortiert der Leser die Datei nach Kosten und nimmt die Schätzung als
-günstigstes Angebot (Clean Code 1: Seite und Export lesen dasselbe Feld).
+Ein gesperrter Satz (o2 „Plus“ mit Zweitprodukt-Rabatt oder abgelaufene
+Aktion) steht in der Spalte „Status“ mit seiner Marke, eine zählende Zeile
+mit leerer Zelle - sonst sortiert der Leser die Datei nach Kosten und nimmt
+den gesperrten Preis als günstigstes Angebot (Clean Code 1: Seite und Export
+lesen dasselbe Feld).
 
+Seit 12.12.2026 kommt der Export aus der Preis-Tabelle; die Schätzung
+(``herleitung``) der toten Klick-Methode steht darin nicht mehr, ihre Marke
+„nicht direkt genannt“ hat keine Zeile mehr (gelöscht 12.12.2026).
 Gerendert aus dem Bestand vom 2026-10-03; eigenes Orakel aus den Rohsätzen
-(``herleitung``, eingerechnete Aktion mit ``gueltig_bis`` vor dem Bezugstag).
+(``ist_bedingter_tarif``, eingerechnete Aktion mit ``gueltig_bis`` vor dem
+Bezugstag), nur über Sätze, die die Tabelle tragen kann.
 """
 
 from __future__ import annotations
@@ -18,10 +23,7 @@ import json
 import pytest
 from bestand_pfad import abbild
 
-from telco_radar.analyze.geraete_pruefstatus import (
-    ist_bedingter_tarif,
-    ist_schaetzung,
-)
+from telco_radar.analyze.geraete_pruefstatus import ist_bedingter_tarif
 from telco_radar.config import load_config
 from telco_radar.report.html import render_site
 
@@ -46,8 +48,6 @@ def export(tmp_path_factory):
 
 
 def _grund(roh: dict, heute: str) -> str:
-    if ist_schaetzung(str(roh.get("herleitung") or "")):
-        return "nicht direkt genannt"
     if ist_bedingter_tarif(roh["anbieter"], roh["tarif_name"]):
         return "Rabatt nur mit Zweitprodukt"
     for a in roh.get("aktionen") or []:
@@ -61,6 +61,11 @@ def _gruende_je_zeile(export) -> list[tuple[dict, set[str]]]:
     zeilen, roh, heute = export
     gruende: dict[tuple, set[str]] = {}
     for b in roh["buendel"]:
+        # Schätzungen (herleitung, tote Klick-Methode) und Sätze ohne
+        # Aufteilung (buendel_monatlich, 1&1) stehen nicht in der
+        # Preis-Tabelle und damit in keiner Exportzeile.
+        if b.get("herleitung") or b.get("buendel_monatlich") is not None:
+            continue
         schluessel = (
             b["sku_id"],
             b["anbieter"],
@@ -85,9 +90,11 @@ def test_der_export_hat_eine_statusspalte(export):
     assert zeilen and STATUS in zeilen[0], sorted(zeilen[0]) if zeilen else zeilen
 
 
+# Der Fall „nicht direkt genannt“ (Schätzung) ist gelöscht: die neue
+# Quelle enthält nur Gemessenes, keine Exportzeile trägt diese Marke mehr.
 @pytest.mark.parametrize(
     "grund",
-    ["nicht direkt genannt", "Rabatt nur mit Zweitprodukt", "Aktion abgelaufen"],
+    ["Rabatt nur mit Zweitprodukt", "Aktion abgelaufen"],
 )
 def test_buendel_das_nicht_zaehlt_ist_markiert(export, grund):
     betroffen = [z for z, g in _gruende_je_zeile(export) if g == {grund}]

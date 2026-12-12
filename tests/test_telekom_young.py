@@ -30,6 +30,7 @@ import pytest
 import test_geraete_buendel_kopf_zeitraum as basis
 from bestand_pfad import KACHELN, ZUSTAND, kachel_wurzel, lese_wurzel
 from bs4 import BeautifulSoup
+from tabelle_testbestand import schreibe_tabelle
 from test_geraete_browser_fixture import HEUTE as SEITEN_HEUTE
 
 from telco_radar.analyze.klick_ablage import lege_ab
@@ -382,6 +383,25 @@ def _baue_seite(tmp_path, katalog, bestand, billig: bool | None, quarantaene=Fal
             if satz["anbieter"] == "Telekom" and "Young" not in satz["tarif_name"]:
                 satz["pruefung"] = "quarantaene 11"
         pfad.write_text(json.dumps(daten, ensure_ascii=False), encoding="utf-8")
+    # Die Hauptansicht liest die Preis-Tabelle, die basis._baue schon ohne
+    # die Young-Buendel geschrieben hat; sie hier aus dem Bestand neu
+    # schreiben, sonst fehlen die Young-Zeilen (kundengruppe steht an der
+    # Tabellenzeile, wie im Tageslauf).
+    state = wurzel / "data" / "state"
+    buendel = json.loads((state / "geraete_tco.json").read_text(encoding="utf-8"))[
+        "buendel"
+    ]
+    tarife = [
+        json.loads(z)
+        for z in (state / "tarife.jsonl").read_text(encoding="utf-8").splitlines()
+        if z.strip()
+    ]
+    schreibe_tabelle(
+        wurzel,
+        buendel,
+        {f"{basis.DEVICE}-256gb-schwarz": ("Apple iPhone 17 Pro", 256, "schwarz")},
+        tarife,
+    )
     shutil.rmtree(site)
     render_site(site, wurzel / "data" / "reports")
     return site
@@ -462,6 +482,18 @@ def _telekom_zeilen_im_radar(site):
     return [" ".join(z.split()) for z in zeilen if "Telekom" in z]
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "Entscheidung offen: Die Quarantaene (pruefung='quarantaene 11') "
+        "stand am Buendel im alten geraete_tco.json; die Preis-Tabelle "
+        "traegt keine Pruef-/Quarantaene-Kennzeichnung je Zeile - das Tor "
+        "des Tageslaufs stoppt die Veroeffentlichung, statt eine Zeile zu "
+        "quarantaenisieren. Ob die Young-Rueckfall-Regel ohne Quarantaene "
+        "noch einen Fall braucht (und welchen), ist nicht entschieden. "
+        "Die Young-Zeilen selbst pruefen die Tests oben."
+    ),
+)
 def test_young_karte_ersetzt_den_grund_des_standardpreises_im_radar_nicht(
     tmp_path_factory, katalog, bestand
 ):

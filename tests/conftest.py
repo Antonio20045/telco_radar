@@ -380,7 +380,7 @@ def _tabellen_namen(root: Path, buendel: list) -> dict:
     return namen
 
 
-@pytest.fixture(autouse=True, scope="module")
+@pytest.fixture(autouse=True, scope="session")
 def _tabelle_aus_alter_fixture():
     """Fixture-Brücke auf die neue Quelle (12.12.2026).
 
@@ -392,6 +392,9 @@ def _tabelle_aus_alter_fixture():
     Produktion hat KEINEN solchen Rückfall: ohne Tabelle ist die
     Hauptansicht benannt leer (`geraete_tabelle`, fail-closed), und
     Fixtures, die eine Tabelle schreiben, gehen unverändert durch.
+    Session-Scope, damit auch Sitzungs-Fixtures, die einmal rendern
+    (Orakel ``gw_seite``), die Brücke sehen - modul-skopiert lief der
+    Render vor ihr und die Hauptansicht blieb leer.
     """
     if importlib.util.find_spec("telco_radar") is None:
         yield
@@ -413,7 +416,14 @@ def _tabelle_aus_alter_fixture():
                 buendel = []
             # Ohne Aufteilung (`buendel_monatlich`, 1&1) kann die
             # Tabelle eine Zeile nicht tragen - sie fehlt benannt.
-            buendel = [b for b in buendel if b.get("buendel_monatlich") is None]
+            # Dasselbe gilt fuer Schaetzungen (`herleitung`): die neue
+            # Quelle enthaelt nur Gemessenes, und die Bruecke darf eine
+            # Schaetzung nicht zur Messung waschen (12.12.2026).
+            buendel = [
+                b
+                for b in buendel
+                if b.get("buendel_monatlich") is None and not b.get("herleitung")
+            ]
             tarife = []
             tarif_pfad = root / "data" / "state" / "tarife.jsonl"
             if tarif_pfad.exists():

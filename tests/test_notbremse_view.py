@@ -1,11 +1,17 @@
-"""Notbremse in der Modellzeile: bestes Bündel und Spanne ohne Schätzung.
+"""Notbremse in der Modellzeile: bestes Bündel und Spanne ohne gesperrte Karte.
 
 Die Modellzeile des Gerätekatalogs nennt je Modell das beste Bündel
 („Kosten über 24 Monate ab X bei Y“) und die Spanne der Einzelgerätepreise.
-Eine Karte, die nicht zählt (Schätzung oder abgelaufene Aktion, Feld
-``zaehlt``), stellt keins von beiden; fehlt danach ein bestes Bündel, nennt
-die Zeile die Lücke. Gemessen am Bestand vom 2026-10-03 über den öffentlichen
-Eingang ``geraete_view.aufbereiten`` und an der gerenderten Seite.
+Eine Karte, die nicht zählt (o2 „Plus“ mit Zweitprodukt-Rabatt oder
+abgelaufene Aktion, Feld ``zaehlt``), stellt keins von beiden; fehlt danach
+ein bestes Bündel, nennt die Zeile die Lücke. Gemessen am Bestand vom
+2026-10-03 über den öffentlichen Eingang ``geraete_view.aufbereiten`` und an
+der gerenderten Seite.
+
+Seit 12.12.2026 liest die Hauptansicht die Preis-Tabelle; die Schätzung
+(``herleitung``) der toten Klick-Methode steht darin nicht mehr. Die
+Fixtures legen den Bestand als ``data/state`` unter eine Wurzel, damit die
+Tabellen-Brücke ihn übersetzen kann.
 """
 
 from __future__ import annotations
@@ -17,18 +23,20 @@ import pytest
 from bestand_pfad import ZUSTAND, abbild, lese_wurzel
 from bs4 import BeautifulSoup
 
+from telco_radar.analyze.geraete_pruefstatus import ist_bedingter_tarif
 from telco_radar.config import load_config
 from telco_radar.geraete_config import lade_katalog, lade_quellen
 from telco_radar.report import geraete_view
 from telco_radar.report.html import render_site
 
 HEUTE = "2026-10-03"
-MELDUNG_BESTES = "Bestes Bündel: erwartet ohne Schätzung"
-MELDUNG_SPANNE = "Spanne: erwartet ohne Schätzung"
+MELDUNG_BESTES = "Bestes Bündel: erwartet ohne gesperrte Karte"
+MELDUNG_SPANNE = "Spanne: erwartet ohne gesperrte Karte"
 
 
-MODELL_NUR_SCHAETZUNG = "xiaomi-redmi-note-15-256"
-"""Gemessene Bündel von Vodafone und o2, geschätzte von o2 (Bestand 2026-10-03)."""
+MODELL_NUR_GESPERRT = "fairphone-6-256"
+"""Zählende Bündel und o2-„Plus“-Bündel (Bestand 2026-10-03); der Test unten
+nimmt die zählenden weg, sodass nur die gesperrten bleiben."""
 
 
 def _aufbereiten(zustand):
@@ -40,7 +48,7 @@ def _aufbereiten(zustand):
 
 @pytest.fixture(scope="module")
 def daten(tmp_path_factory):
-    zustand = tmp_path_factory.mktemp("notbremse-view") / "state"
+    zustand = tmp_path_factory.mktemp("notbremse-view") / "data" / "state"
     shutil.copytree(ZUSTAND, zustand)
     return _aufbereiten(zustand)
 
@@ -88,7 +96,7 @@ def test_bestes_buendel_nur_aus_zaehlenden_karten(daten):
     )
 
 
-def test_gerenderte_zeile_zeigt_kein_geschaetztes_buendel(daten, tco_zellen):
+def test_gerenderte_zeile_zeigt_kein_gesperrtes_buendel(daten, tco_zellen):
     karten = _karten_je_modell(daten)
     assert tco_zellen, "Katalogtabelle ohne Modellzeilen"
     assert any(wert for _, wert in tco_zellen), "keine Zeile zeigt ein bestes Bündel"
@@ -97,7 +105,7 @@ def test_gerenderte_zeile_zeigt_kein_geschaetztes_buendel(daten, tco_zellen):
         if not wert:
             continue
         traeger = _traeger(karten.get(modell, []), None, float(wert))
-        if traeger and all(k.get("schaetzung") for k in traeger):
+        if traeger and all(not k.get("zaehlt", True) for k in traeger):
             falsch.append(f"{modell}: {wert}")
     assert not falsch, f"{MELDUNG_BESTES} – auf der Seite: {falsch[:3]}"
 
@@ -112,30 +120,36 @@ def test_ohne_bestes_buendel_benannte_luecke(daten):
     assert not null, f"Bestes Bündel als 0 statt Lücke: {null[:3]}"
 
 
-def test_nur_geschaetzte_buendel_heissen_schaetzung(tmp_path):
-    """Bleiben einem Modell nur Schätzungen, nennt die Zeile die Lücke beim
-    Namen der Karte, statt eine Schätzung als bestes Bündel zu zeigen."""
-    zustand = tmp_path / "state"
+def test_nur_gesperrte_buendel_heissen_rabatt_nur_mit_zweitprodukt(tmp_path):
+    """Bleiben einem Modell nur gesperrte Bündel (o2 „Plus“), nennt die Zeile
+    die Lücke beim Namen der Karte, statt ein gesperrtes Bündel als bestes
+    zu zeigen. Früher stellte die Schätzung (``herleitung``, tote
+    Klick-Methode) diesen Fall; die steht nicht mehr in der Tabelle."""
+    zustand = tmp_path / "data" / "state"
     shutil.copytree(ZUSTAND, zustand)
     datei = zustand / "geraete_tco.json"
     roh = json.loads(datei.read_text(encoding="utf-8"))
-    praefix = f"{MODELL_NUR_SCHAETZUNG}gb-"
+    praefix = f"{MODELL_NUR_GESPERRT}gb-"
     vorher = len(roh["buendel"])
     roh["buendel"] = [
         b
         for b in roh["buendel"]
-        if not b["sku_id"].startswith(praefix) or (b.get("herleitung") or "").strip()
+        if not b["sku_id"].startswith(praefix)
+        or ist_bedingter_tarif(b["anbieter"], b["tarif_name"])
     ]
-    assert len(roh["buendel"]) < vorher, "Modell ohne gemessene Bündel im Bestand"
+    assert len(roh["buendel"]) < vorher, "Modell ohne zählende Bündel im Bestand"
     datei.write_text(json.dumps(roh, ensure_ascii=False), encoding="utf-8")
     zeile = next(
         z
         for z in _aufbereiten(zustand)["katalog_modelle"]
-        if z["schluessel"] == MODELL_NUR_SCHAETZUNG
+        if z["schluessel"] == MODELL_NUR_GESPERRT
     )
-    assert zeile["hat_buendel"], "Modell verliert mit den Messungen die Zeile"
-    assert (zeile["tco_ab"], zeile["tco_leer"]) == (None, "nicht direkt genannt"), (
-        f"{MELDUNG_BESTES} – {MODELL_NUR_SCHAETZUNG}: "
+    assert zeile["hat_buendel"], "Modell verliert mit den zählenden Bündeln die Zeile"
+    assert (zeile["tco_ab"], zeile["tco_leer"]) == (
+        None,
+        "Rabatt nur mit Zweitprodukt",
+    ), (
+        f"{MELDUNG_BESTES} – {MODELL_NUR_GESPERRT}: "
         f"{zeile['tco_anbieter']} {zeile['tco_ab']}, Lücke {zeile['tco_leer']!r}"
     )
 
@@ -160,8 +174,8 @@ def test_gemessene_karten_liefern_weiter_ein_bestes_buendel(daten):
 
 def test_spanne_nur_aus_einzelgeraetepreisen(daten):
     """Die Spanne der Modellzeile reicht vom günstigsten zum teuersten
-    Einzelgerätepreis der Händler; keine Bündelkarte, also keine Schätzung,
-    stellt eine ihrer Grenzen."""
+    Einzelgerätepreis der Händler; keine Bündelkarte, also keine gesperrte
+    Karte, stellt eine ihrer Grenzen."""
     mit_spanne = [z for z in daten["katalog_modelle"] if z["spanne"]]
     assert mit_spanne, "keine Modellzeile trägt eine Spanne"
     karten = _karten_je_modell(daten)

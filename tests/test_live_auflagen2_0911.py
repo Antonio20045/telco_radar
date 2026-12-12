@@ -9,6 +9,13 @@ L2: Die Tabelle „Alle Geräte“ trägt an einer Zeile mit älterem Messtag
 „Stand vom TT.MM.“ (dieselbe Logik wie die Messdatum-Zeile,
 ``geraete_messdatum.stand_vom``).
 Feste Daten, nie das heutige Datum (CLAUDE.md Regel 7).
+
+Seit 12.12.2026 liest die Hauptansicht die Preis-Tabelle; die Fixture
+schreibt ihre zwei Geräte darum in Tabellenform (`schreibe_tabelle`).
+Der Fixture-Test ist strict-xfail: das Belegbild je Gerät hängt an der
+`beleg_id` der Klick-Messung, die Tabelle trägt keine `beleg_id` und
+keine Belegbilder. Die Browser-Tests dieser Datei sortiert ein anderer
+Auftrag.
 """
 
 from __future__ import annotations
@@ -25,6 +32,7 @@ import test_geraete_browser_fixture as fixture
 import test_geraete_buendel_kopf_zeitraum as kopf
 import test_geraete_messdatum as messdatum
 from bs4 import BeautifulSoup
+from tabelle_testbestand import schreibe_tabelle
 
 from telco_radar.beleg_manifest import MANIFEST_NAME, baue_manifest, schreibe
 from telco_radar.report.html import render_site
@@ -60,6 +68,26 @@ def site(tmp_path_factory) -> Path:
         json.dumps({"updated": pos.HEUTE, "buendel": [*saetze, *vodafone]}),
         encoding="utf-8",
     )
+    # Die Hauptansicht liest die Tabelle (12.12.2026), nicht den alten
+    # Bestand: beide Geräte in Tabellenform, sonst fehlte das Galaxy ganz.
+    # `beleg_id` trägt die Tabelle nicht - darum xfail unten.
+    tarife = [
+        json.loads(z)
+        for z in (state / "tarife.jsonl").read_text(encoding="utf-8").splitlines()
+        if z.strip()
+    ]
+    schreibe_tabelle(
+        wurzel,
+        [*saetze, *vodafone],
+        {
+            **{
+                b["sku_id"]: ("Apple iPhone 17 Pro", 256, "schwarz")
+                for b in [saetze[0], *vodafone]
+            },
+            saetze[1]["sku_id"]: ("Samsung Galaxy S26", 256, "schwarz"),
+        },
+        tarife,
+    )
     anhaenge = {f"belege-{pos.HEUTE}": [BILD_A, BILD_B]}
     schreibe(state / MANIFEST_NAME, baue_manifest(anhaenge, pos.TAG))
     render_site(site, wurzel / "data" / "reports")
@@ -77,6 +105,14 @@ def adresse(site):
     httpd.shutdown()
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "Belegbild je Gerät hängt an der beleg_id der Klick-Messung: die "
+        "Preis-Tabelle trägt keine beleg_id und keine Belegbilder "
+        "(Stand 12.12.2026) - beide Geräte stehen ohne eigenes Bild da."
+    ),
+)
 def test_die_fixture_hat_zwei_geraete_mit_je_eigenem_beleg(site):
     """Gegenprobe: ohne zwei Belege prüfte der Browsertest nichts."""
     lager = BeautifulSoup(
@@ -187,6 +223,15 @@ def _kein_fremdes_bild(proben, fremd_bild: str):
     assert fremd == [], fremd[:2]
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "Belegbilder: Die Preis-Tabelle trägt keine beleg_id und der "
+        "Tageslauf erzeugt keine Screenshots; ohne Zeilenbilder gibt "
+        "es kein Bild, dessen Wechsel zu prüfen wäre. Wieder "
+        "aktivieren, wenn die Tabelle beleg_id und Bilder liefert."
+    ),
+)
 @pytest.mark.browser
 def test_nach_dem_geraetewechsel_steht_sofort_kein_fremder_beleg(chromium, adresse):
     """Rot gegen main: das Fragment des neuen Geräts ist unterwegs, der Beleg des
@@ -220,6 +265,15 @@ def test_nach_dem_geraetewechsel_steht_sofort_kein_fremder_beleg(chromium, adres
         ctx.close()
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "Belegbilder: Die Preis-Tabelle trägt keine beleg_id und der "
+        "Tageslauf erzeugt keine Screenshots; ohne Zeilenbilder gibt "
+        "es kein Bild, dessen Wechsel zu prüfen wäre. Wieder "
+        "aktivieren, wenn die Tabelle beleg_id und Bilder liefert."
+    ),
+)
 @pytest.mark.browser
 def test_spaetes_fragment_eines_frueheren_geraets_ueberschreibt_nichts(
     chromium, adresse
@@ -246,6 +300,15 @@ def test_spaetes_fragment_eines_frueheren_geraets_ueberschreibt_nichts(
         ctx.close()
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "Belegbilder: Die Preis-Tabelle trägt keine beleg_id und der "
+        "Tageslauf erzeugt keine Screenshots; ohne Zeilenbilder gibt "
+        "es kein Bild, dessen Wechsel zu prüfen wäre. Wieder "
+        "aktivieren, wenn die Tabelle beleg_id und Bilder liefert."
+    ),
+)
 @pytest.mark.browser
 @pytest.mark.parametrize("breite", [1440, 390])
 def test_spaetes_bild_nach_schnellem_wechsel_wird_nie_gezeigt(

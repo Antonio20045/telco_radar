@@ -351,24 +351,17 @@ def test_die_band_spalte_ist_gefuellt_wo_ein_band_ist(tco_csv, site):
 
     Gezählt wird an den Raten-Zeilen der gerenderten Preis-Tabelle
     (alle in aufgeteilter Form, die Tabelle kennt keinen
-    Bündelmonatspreis), mit der Unbegrenzt-Regel der Zeilenbänder
-    (`geraete_zeilenband`): eine Zeile eines unbegrenzten Tarifs
-    (Datenvolumen `inf` im selben Tarifbestand) trägt nur mit Beleg
-    ein Band - ohne gelesene Historie trägt keine, sie bleibt
-    „Ohne Tarifband“, ihr Preis bleibt sichtbar."""
+    Bündelmonatspreis). Auch unbegrenzte Tarife (XL) tragen ihr Band:
+    die neue Serie aus der Tabelle kennt keine springenden Werte, die
+    Sprungprüfung macht das Tor des Tageslaufs (12.12.2026)."""
     from telco_radar.report import geraete_tco_band
     from telco_radar.tarif_bezug import Tarifbestand
 
     tarife = Tarifbestand.aus_datei(ZUSTAND / "tarife.jsonl").je_id_aktuell
     bands = geraete_tco_band.tarif_baender(tarife)
 
-    def _volumen(zeile):
-        return (tarife.get(zeile.get("tarif_id")) or {}).get("datenvolumen_gb")
-
     erwartet_mit_band = sum(
-        1
-        for z in _tabellen_ratenzeilen(site)
-        if bands.get(z.get("tarif_id")) and _volumen(z) != math.inf
+        1 for z in _tabellen_ratenzeilen(site) if bands.get(z.get("tarif_id"))
     )
     _, zeilen = tco_csv
     mit_band = sum(1 for z in zeilen if z[0] == "Bündel" and z[6])
@@ -551,10 +544,12 @@ def test_zwei_farbvarianten_bleiben_zwei_zeilen():
     assert sim[idx["SKU-ID"]] == "", sim
 
 
-def test_erneuerte_buendel_stehen_mit_ihrem_zustand_darin(tco_csv, store):
-    """Zustand ist eine Preisdimension (B1): 8 erneuerte Bündel stehen im
-    Bestand und müssen mit ihrem Zustand in der Datei stehen - nicht als
-    'neu' (derselbe Fehlertyp wie der alte CSV-Zustandsfehler)."""
+def test_erneuerte_buendel_stehen_mit_ihrem_zustand_darin(tco_csv, site):
+    """Zustand ist eine Preisdimension (B1): erneuerte Bündel müssen mit
+    ihrem Zustand in der Datei stehen - nicht als 'neu' (derselbe
+    Fehlertyp wie der alte CSV-Zustandsfehler). Gezählt an den
+    Raten-Zeilen der gerenderten Preis-Tabelle (Zählbasis seit
+    12.12.2026; Schätzungen und 1&1 stehen nicht in der Tabelle)."""
     zustand_index = SPALTEN_TCO.index("Zustand")
     _, zeilen = tco_csv
     erneuert = [
@@ -563,7 +558,9 @@ def test_erneuerte_buendel_stehen_mit_ihrem_zustand_darin(tco_csv, store):
         if z[0] == "Bündel" and z[zustand_index] and z[zustand_index] != "neu"
     ]
     erwartet = sum(
-        1 for b in store["buendel"] if b.get("zustand") and b["zustand"] != "neu"
+        1
+        for z in _tabellen_ratenzeilen(site)
+        if "gebraucht" in (z.get("geraet") or "").lower()
     )
     assert len(erneuert) == erwartet, (
         f"{len(erneuert)} Zeilen mit Zustand != neu, Bestand {erwartet}"

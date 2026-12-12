@@ -1,10 +1,16 @@
 """Notbremse: die Preisspanne eines Modells nimmt nur Karten, die zählen.
 
-Datenkonzept Geräteradar, Abschnitt 4 Regel 1: eine Schätzung oder ein Satz mit
-abgelaufener Aktion geht nie in Sieger oder Kernzahl ein. Günstigster Tarif und
-Spanne teilen dieselbe Definition, also ist das untere Ende der Spanne der
-günstigste Tarif. Gemessen am Bestand vom 2026-10-03 über den öffentlichen
-Eingang ``geraete_view.aufbereiten``.
+Datenkonzept Geräteradar, Abschnitt 4 Regel 1: eine gesperrte Karte (o2
+„Plus“ mit Zweitprodukt-Rabatt oder Satz mit abgelaufener Aktion) geht nie
+in Sieger oder Kernzahl ein. Günstigster Tarif und Spanne teilen dieselbe
+Definition, also ist das untere Ende der Spanne der günstigste Tarif.
+Gemessen am Bestand vom 2026-10-03 über den öffentlichen Eingang
+``geraete_view.aufbereiten``.
+
+Seit 12.12.2026 liest die Hauptansicht die Preis-Tabelle; die Schätzung
+(``herleitung``) der toten Klick-Methode steht darin nicht mehr. Die Fixture
+legt den Bestand als ``data/state`` unter eine Wurzel, damit die
+Tabellen-Brücke ihn übersetzen kann.
 """
 
 from __future__ import annotations
@@ -22,7 +28,7 @@ HEUTE = "2026-10-03"
 
 @pytest.fixture(scope="module")
 def modelle(tmp_path_factory):
-    zustand = tmp_path_factory.mktemp("notbremse-spanne") / "state"
+    zustand = tmp_path_factory.mktemp("notbremse-spanne") / "data" / "state"
     shutil.copytree(ZUSTAND, zustand)
     wurzel = lese_wurzel()
     geraete = geraete_view.aufbereiten(
@@ -59,16 +65,14 @@ def test_spanne_nimmt_nur_karten_die_zaehlen(modelle):
                 f"(günstigster Tarif {modell['antwort']['tarif_gesamt']})"
             )
     assert not falsch, (
-        f"Spanne: erwartet ohne Schätzung, {len(falsch)} Modelle reichen über "
+        f"Spanne: erwartet ohne gesperrte Karte, {len(falsch)} Modelle reichen über "
         f"Karten, die nicht zählen (z. B. {falsch[:3]})"
     )
 
 
-def test_schaetzungen_bleiben_zeilen_ausserhalb_der_spanne(modelle):
+def test_gesperrte_bleiben_zeilen_ausserhalb_der_spanne(modelle):
     """Gegenprobe: die Notbremse greift am Bestand, und sie leert die Spanne
-    nicht - die Schätzung bleibt Zeile, sie zählt nur nicht mit. Beim iPhone 17
-    Pro liegt sie seit 10.10.2026 innerhalb: 1&1 steht mit 24 Monaten plus
-    Ablöse in der Spanne und weitet sie."""
+    nicht - die gesperrte Karte bleibt Zeile, sie zählt nur nicht mit."""
     mit_spanne = [m for m in modelle if m["spanne"]]
     ausserhalb = [
         m["id"]
@@ -81,5 +85,5 @@ def test_schaetzungen_bleiben_zeilen_ausserhalb_der_spanne(modelle):
         )
     ]
     assert len(mit_spanne) >= 70, f"nur {len(mit_spanne)} Modelle mit Spanne"
-    assert ausserhalb, "keine Schätzung außerhalb einer Spanne - Fall fehlt"
+    assert ausserhalb, "keine gesperrte Karte außerhalb einer Spanne - Fall fehlt"
     assert "samsung-galaxy-s25-fe-128" in ausserhalb, ausserhalb

@@ -396,20 +396,43 @@ def _seite(tmp_path_factory, chromium):
     # drei ersten Katalogmodelle, mit drei verschiedenen Summen; die
     # Bausteine gehen auf (Gerät einmalig + Tarif x 24 + Anschluss +
     # Versand = Summe, Versand 0,00 Euro = Telekom-Festwert).
-    tabelle = root / "outputs" / "poc-daten"
-    tabelle.mkdir(parents=True)
-    (tabelle / "tabelle-alle.csv").write_text(
-        "zahlweise,geraet,speicher_gb,farbe,tarif_name,geraet_zuzahlung,"
-        "tarif_monatlich,anschlusspreis,gesamtkosten_eur,zeitraum_monate,"
-        "anbieter,quelle_url,abgerufen_am\n"
-        "Einmalzahlung mit Tarif,iPhone 119,256,,MagentaMobil M,1.00,54.95,"
-        "0.00,1319.80,24,Telekom,https://example.de/einmal/iphone-119,2026-09-04\n"
-        "Einmalzahlung mit Tarif,Galaxy S218,256,,MagentaMobil M,1.00,44.95,"
-        "0.00,1079.80,24,Telekom,https://example.de/einmal/galaxy-s218,2026-09-04\n"
-        "Einmalzahlung mit Tarif,iPhone 117,256,,MagentaMobil M,1.00,34.95,"
-        "0.00,839.80,24,Telekom,https://example.de/einmal/iphone-117,2026-09-04\n",
-        encoding="utf-8",
-    )
+    # Seit 12.12.2026 liest auch die Hauptansicht die Tabelle: die
+    # Raten-Bündel stehen in derselben CSV wie die Einmalzahlungen,
+    # sonst ist die Hauptansicht leer und kein Fragment da (404).
+    from tabelle_testbestand import SPALTEN, schreibe_tabelle
+
+    namen = {
+        "vf-1": ("Apple iPhone 11", 256, ""),
+        "o2-1": ("Apple iPhone 11", 256, ""),
+        "vf-3": ("Apple iPhone 13", 256, ""),
+        "o2-3": ("Apple iPhone 13", 256, ""),
+    }
+    pfad = schreibe_tabelle(root, _TCO_BUENDEL, namen, mit_leiter(_TARIFE))
+    import csv as _csv
+
+    with pfad.open("a", encoding="utf-8", newline="") as f:
+        schreiber = _csv.DictWriter(f, fieldnames=SPALTEN)
+        for geraet, tarif_monatlich, gesamt in (
+            ("iPhone 119", 54.95, 1319.80),
+            ("Galaxy S218", 44.95, 1079.80),
+            ("iPhone 117", 34.95, 839.80),
+        ):
+            zeile = {spalte: "" for spalte in SPALTEN}
+            zeile.update(
+                zahlweise="Einmalzahlung mit Tarif",
+                geraet=geraet,
+                speicher_gb=256,
+                tarif_name="MagentaMobil M",
+                geraet_zuzahlung="1.00",
+                tarif_monatlich=f"{tarif_monatlich:.2f}",
+                anschlusspreis="0.00",
+                gesamtkosten_eur=f"{gesamt:.2f}",
+                zeitraum_monate=24,
+                anbieter="Telekom",
+                quelle_url=f"https://example.de/einmal/{geraet.lower().replace(' ', '-')}",
+                abgerufen_am="2026-09-04",
+            )
+            schreiber.writerow(zeile)
     reports = root / "data" / "reports"
     reports.mkdir(parents=True)
     site = root / "site"

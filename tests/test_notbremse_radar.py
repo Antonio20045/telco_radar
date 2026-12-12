@@ -1,12 +1,17 @@
 """Notbremse im Wettbewerbsradar: Kernzahl und Wettbewerberzeilen nur aus Karten,
 die zählen.
 
-Eine Karte mit ``zaehlt`` False (Schätzung: 1&1 aus dem Tarifraster, o2 aus
-Tarifsumme minus Geräterate; oder eine abgelaufene Aktion im Preis) stellt im Radar
-weder die Kernzahl noch eine Abweichung noch einen Betrag einer Wettbewerberzeile.
-Trägt ein Wettbewerber nur solche Karten, steht er als benannte Lücke da. Gemessen
-am Bestand vom 2026-10-03: die Seite über ``render_site``, die Daten über die
-öffentlichen Eingänge ``geraete_view.aufbereiten`` und ``geraete_radar.radar``.
+Eine Karte mit ``zaehlt`` False (o2 „Plus“ mit Zweitprodukt-Rabatt oder eine
+abgelaufene Aktion im Preis) stellt im Radar weder die Kernzahl noch eine
+Abweichung noch einen Betrag einer Wettbewerberzeile. Trägt ein Wettbewerber
+nur solche Karten, steht er als benannte Lücke da. Gemessen am Bestand vom
+2026-10-03: die Seite über ``render_site``, die Daten über die öffentlichen
+Eingänge ``geraete_view.aufbereiten`` und ``geraete_radar.radar``.
+
+Seit 12.12.2026 liest die Hauptansicht die Preis-Tabelle; die Schätzung
+(``herleitung``) der toten Klick-Methode steht darin nicht mehr. Die Fixture
+legt den Bestand als ``data/state`` unter eine Wurzel, damit die
+Tabellen-Brücke ihn übersetzen kann.
 """
 
 from __future__ import annotations
@@ -25,7 +30,7 @@ from telco_radar.report.html import render_site
 
 HEUTE = "2026-10-02"
 """Bezugstag der Seite: ``render_site`` nimmt das Datum des jüngsten Berichts."""
-MELDUNG = "Kernzahl: erwartet ohne Schätzung"
+MELDUNG = "Kernzahl: erwartet ohne gesperrte Karte"
 LEITZAHL = re.compile(
     r'<div class="gr-leit gr-leit--radar"><b class="gr-leit-zahl">(?P<zahl>[^<]*)'
     r'</b><span class="gr-leit-label">(?P<label>[^<]*)</span>'
@@ -34,7 +39,7 @@ LEITZAHL = re.compile(
 
 @pytest.fixture(scope="module")
 def bestand(tmp_path_factory):
-    zustand = tmp_path_factory.mktemp("notbremse-radar") / "state"
+    zustand = tmp_path_factory.mktemp("notbremse-radar") / "data" / "state"
     shutil.copytree(ZUSTAND, zustand)
     wurzel = lese_wurzel()
     geraete = geraete_view.aufbereiten(
@@ -80,7 +85,7 @@ def _herkunft_falsch(karten: list, zeile: dict) -> bool:
     return vf is not None and _aus_nicht_zaehlender(karten, "Vodafone", vf)
 
 
-def test_kernzahl_der_seite_ohne_schaetzung(bestand, seite):
+def test_kernzahl_der_seite_ohne_gesperrte(bestand, seite):
     sicht, karten = bestand
     spitze = sicht["modelliste"]["spitze"]
     assert spitze is not None, "Kernzahl: der Radar hat keine Spitze"
@@ -107,7 +112,7 @@ def test_wettbewerberzeilen_nur_aus_zaehlenden_karten(bestand):
         if _herkunft_falsch(karten[g["id"]], z)
     ]
     assert not falsch, (
-        f"Wettbewerberzeile: erwartet ohne Schätzung – {len(falsch)} Zeilen aus "
+        f"Wettbewerberzeile: ohne gesperrte Karte – {len(falsch)} Zeilen aus "
         f"Karten, die nicht zählen (z. B. {falsch[:3]})"
     )
 
@@ -133,8 +138,9 @@ def test_wettbewerber_ohne_zaehlende_karte_ist_benannte_luecke(bestand):
     """Trägt ein Wettbewerber nur Karten, die nicht zählen, nennt seine Zeile den
     Zustand der Notbremse und keinen Betrag (keine 0, kein „nicht erhoben“)."""
     sicht, karten = bestand
+    # Ohne SATZ_SCHAETZUNG: die Schätzung der toten Klick-Methode steht
+    # nicht in der Preis-Tabelle (12.12.2026).
     saetze = {
-        geraete_notbremse.SATZ_SCHAETZUNG,
         geraete_notbremse.SATZ_AKTION_ABGELAUFEN,
         geraete_notbremse.SATZ_BEDINGT,
     }

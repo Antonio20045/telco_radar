@@ -294,25 +294,27 @@ def test_ein_buendelmonatspreis_ueber_36_monate_zaehlt_alle_36_betraege():
     assert vf["label"] == "Kosten über 24 Monate"
 
 
-def test_eine_listung_ohne_laufzeit_bekommt_keine_geratene_24():
-    """`buendel_aus_listungen` las `int(... or 24)`.
+def test_ein_buendel_ohne_laufzeit_bekommt_keine_geratene_24():
+    """Ein Bündel ohne gemessene Laufzeit rechnet nicht mit geratenen 24.
 
-    Gegen den alten Stand rot: dort trug das Buendel 24 Monate, rechnete
-    24 × 44,99 EUR und stand mit einer belastbaren Zahl da, die niemand
-    gemessen hat.
+    Früher las `buendel_aus_listungen` (1&1-Listungen, alte Klick-Methode,
+    12.12.2026 entfernt) `int(... or 24)`; die Regel gilt weiter für
+    jedes Bündel ohne Dauer in der Quelle.
     """
-    listung = dict(
-        _listung("1&1", None),
-        preis_mit_vertrag_ab=44.99,
-        tarif_referenz="All-Net-Flat S",
+    b = Buendel(
+        sku_id=SKU,
+        anbieter="1&1",
+        tarif_name="All-Net-Flat S",
+        buendel_monatlich=44.99,
+        laufzeit_monate=None,
+        zustand="neu",
+        quelle_url="https://example.de/p/1und1",
+        abgerufen_am=HEUTE,
     )
-    listung.pop("laufzeit_monate", None)
-    b = karten.buendel_aus_listungen([listung])
-    assert len(b) == 1
-    assert b[0].laufzeit_monate is None, "keine Dauer in der Quelle"
+    assert b.laufzeit_monate is None, "keine Dauer in der Quelle"
 
     karte = karten._karte(
-        b[0],
+        b,
         None,
         None,
         lade_katalog(lese_wurzel()),
@@ -332,7 +334,16 @@ def test_eine_listung_ohne_laufzeit_bekommt_keine_geratene_24():
     ), karte["leer_grund"]
     assert karte["leer_grund"] in text, "der Grund steht auf der Zeile"
 
-    mit = karten.buendel_aus_listungen([dict(listung, laufzeit_monate=24)])[0]
+    mit = Buendel(
+        sku_id=SKU,
+        anbieter="1&1",
+        tarif_name="All-Net-Flat S",
+        buendel_monatlich=44.99,
+        laufzeit_monate=24,
+        zustand="neu",
+        quelle_url="https://example.de/p/1und1",
+        abgerufen_am=HEUTE,
+    )
     assert mit.laufzeit_monate == 24
     karte_mit = karten._karte(
         mit,
