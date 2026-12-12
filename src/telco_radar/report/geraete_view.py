@@ -45,6 +45,7 @@ from ..geraete_model import (
     STATUS_AKTIV,
     STATUS_AUSGELISTET,
     STATUS_VERMUTLICH,
+    Katalog,
     ratenhinweis_aus_eintrag,
     serie_aus_modell,
 )
@@ -56,6 +57,7 @@ from . import (
     geraete_luecken_beleg,
     geraete_portfolio,
     geraete_pruefung,
+    geraete_tabelle,
     geraete_tco_karten,
     geraete_tco_view,
     geraete_vergleich,
@@ -70,12 +72,10 @@ from .geraete_laufzeit import LAUFZEIT_STANDARD, ansicht, schnitt_anzeige, schni
 from .geraete_tco_band import band_label
 from .geraete_tco_grafik import euro
 from ..analyze import geraete_lifecycle, klick_erfassung as erfassung
-from ..analyze.geraete_schwankung import lage_mit_schwankung
-from ..analyze.tco_store import TcoDB
 from ..analyze.klick_lesestand import mit_klick
 from ..tco_model import TCO_HORIZONT, zeitraum_vergleichbar
 from ..tarif_bezug import Tarifbestand
-from ..tarifwelt_bestand import mit_tarifwelt, typen_der_anbieter
+from ..tarifwelt_bestand import typen_der_anbieter
 from .ausfall import Ausfall
 from ..analyze.geraete_store import (
     GELESEN,
@@ -1466,6 +1466,7 @@ def leer(fehler: str = "") -> dict:
     return {
         "hat_daten": False,
         "stand": "",
+        "tabelle_fehler": fehler,
         **geraete_messdatum.felder([], {}, "", "", ""),
         "fenster_tage": FENSTER_TAGE,
         "db_lesbar": not fehler,
@@ -1624,13 +1625,33 @@ def bestand_und_belastbar(sichtbar: list, katalog) -> tuple[dict, list, list]:
 
 
 def aufbereiten(state_dir: Path, quellen, katalog, heute: str = "") -> dict:
-    """Alles fuer /geraete.html und /geraete-quellen.html."""
+    """Alles fuer /geraete.html und /geraete-quellen.html.
+
+    Die Bündel der Hauptansicht kommen seit 12.12.2026 aus der
+    Preis-Tabelle des Tageslaufs (`geraete_tabelle`), nicht mehr aus
+    dem alten Bestand `geraete_tco.json` der Klick-Methode: der wird
+    nicht mehr geschrieben, und die Seite zeigte seinen alten
+    Messstand, während der Tageslauf grün neue Preise ablegte.
+    """
     state_dir = Path(state_dir)
     db = GeraeteDB(state_dir / "geraete_db.json")
     historie = Preishistorie(state_dir / "geraete_preise.jsonl")
-    tco_db = TcoDB(state_dir / "geraete_tco.json")
     tarifbestand = Tarifbestand.aus_datei(state_dir / "tarife.jsonl")
-    tarife_je_id = mit_tarifwelt(tarifbestand.je_id_aktuell, tco_db.haendler_tarife)
+    # Der Tarif-Stamm reichert nur bei exakter Tarif-ID an (Phasen,
+    # Bindung, Band). Die Tabellen-IDs sind die der Shops und treffen
+    # den alten Stamm nicht (gemessen 12.12.2026: 0 von 3.174), also
+    # berührt keine alte Phase eine gemessene Zeile und die Bänder
+    # bleiben benannte Lücke, bis der Tageslauf Volumina mitliefert.
+    # Die Zeitreihe bekommt den Stamm nicht: ihre Punkte wären die
+    # alte Klick-Serie, die Serie startet mit der neuen Tabelle.
+    tarife_je_id = tarifbestand.je_id_aktuell
+    stand = geraete_tabelle.lies(state_dir.parent.parent, katalog)
+    if stand.katalog_zusaetze:
+        # Tabellen-Modelle ohne Katalog-Eintrag stehen unter ihrem
+        # echten Namen; der Katalog des Aufrufers bleibt unverändert.
+        katalog = Katalog(geraete=list(katalog.geraete))
+        for geraet in stand.katalog_zusaetze:
+            katalog.ergaenze(geraet)
     alle = db.eintraege()
     sichtbar = [e for e in alle if e.get("status") in _SICHTBAR]
     pruefung, bestand, belastbar = bestand_und_belastbar(sichtbar, katalog)
@@ -1740,7 +1761,7 @@ def aufbereiten(state_dir: Path, quellen, katalog, heute: str = "") -> dict:
 
     laeden_mit_daten = _laeden(bestand)
     hersteller_mit_daten = _hersteller(bestand)
-    tco_heute = _spaeterer_tag(heute, tco_db.updated) if heute else ""
+    tco_heute = _spaeterer_tag(heute, stand.updated) if heute else ""
     bestand_heute = _spaeterer_tag(heute, db.updated) if heute else ""
 
     vergleich = geraete_verlauf.vergleich_frisch(
@@ -1750,27 +1771,43 @@ def aufbereiten(state_dir: Path, quellen, katalog, heute: str = "") -> dict:
         vergleich["ohne_vertrag"], pruefung.get("auffaellig")
     )
     belegte_luecken = geraete_sortiment.belege_aus(state_dir)
+    # Zwei Mengen, wie vor dem Adapter, nur mit den Tabellen-Modellen
+    # dazu: TCO-Karten bekommen Tabellen-SKUs plus belastbare
+    # Listungen (ihre Barpreise; Doppelpreis-Zeilen bleiben draußen),
+    # Katalog/Export/Abrufdatum Tabellen-Modelle plus den BESTAND
+    # (Doppelpreis- und zustandsveraltete Zeilen stehen im Katalog
+    # und in der CSV, sie fallen nur aus dem Vergleich). Die Bündel
+    # selbst bleiben Tabellen-allein.
+    tabellen_eintraege = {(e["anbieter"], e["sku_id"]): e for e in stand.eintraege}
+    tco_eintraege = dict(tabellen_eintraege)
+    for e in belastbar:
+        tco_eintraege[(e.get("anbieter"), e.get("sku_id"))] = e
+    katalog_bestand = dict(tabellen_eintraege)
+    for e in bestand:
+        katalog_bestand[(e.get("anbieter"), e.get("sku_id"))] = e
+    # Keine SIM-only-Referenzen und keine Klick-Erfassung aus der
+    # Tabelle - beides bleibt benannte Lücke statt alter Werte.
     tco = geraete_tco_view.aufbereiten(
-        (sichtbar := geraete_sortiment.lies(tco_db.buendel(), state_dir, tco_heute)),
-        tco_db.referenzen(),
-        belastbar,
+        (sichtbar := geraete_sortiment.lies(stand.buendel, state_dir, tco_heute)),
+        [],
+        list(tco_eintraege.values()),
         katalog,
-        lesbar=tco_db.lesbar,
+        lesbar=stand.lesbar,
         tarife=tarife_je_id,
-        anbieter_typen=typen_der_anbieter(quellen.anbieter, tco_db.haendler_tarife),
-        tco_historie=lage_mit_schwankung(tco_db),
+        anbieter_typen=typen_der_anbieter(quellen.anbieter, {}),
+        tco_historie=None,
         heute=tco_heute,
         anbieter_anzeige=anzeige,
     )
     for modell in tco["modelle"]:
-        modell["erfassung"] = erfassung.fuer_modell(tco_db.erfassung, modell)
+        modell["erfassung"] = erfassung.fuer_modell({}, modell)
         modell["belegte_luecken"] = geraete_luecken_beleg.fuer_modell(
             belegte_luecken, modell, tco_heute
         )
     ausfaelle: list[Ausfall] = []
     try:
         zeitreihe = geraete_zeitreihe.aufbereiten(
-            state_dir, tco, tarife=tarife_je_id, heute=tco_heute
+            state_dir, tco, tarife={}, heute=tco_heute
         )
     except Exception as exc:  # noqa: BLE001
         log.error(
@@ -1779,7 +1816,7 @@ def aufbereiten(state_dir: Path, quellen, katalog, heute: str = "") -> dict:
         zeitreihe = geraete_zeitreihe.leer()
         ausfaelle.append(Ausfall.aus_ausnahme(ZEITREIHE_TEIL, exc))
     hm = geraete_portfolio.hersteller(
-        state_dir, tco, katalog, tarifbestand, tco_heute, tco_db.erfassung
+        state_dir, tco, katalog, tarifbestand, tco_heute, {}
     )
     zr_daten = zeitreihe.get("daten") or {}
     zr_erlaubt = {k: b for k, b in (zr_daten.get("erlaubt") or {}).items() if b}
@@ -1787,13 +1824,17 @@ def aufbereiten(state_dir: Path, quellen, katalog, heute: str = "") -> dict:
     einmal_gruppen, einmal_fehler = geraete_einmal.lies_einmalzahlung(
         Path(state_dir).parent.parent
     )
+    # Katalog: katalog_bestand von oben (Tabellen-Modelle plus
+    # Listungen des alten Bestands mit Barpreis und Abrufdatum,
+    # „Stand vom“-Chip). Ein Modell ohne Tabellen-Bündel steht im
+    # Katalog ohne TCO-Zahl, benannt.
     katalog_modelle = katalog_modellzeilen(
-        bestand,
+        list(katalog_bestand.values()),
         katalog,
         (tco or {}).get("modelle"),
-        sichtbar if tco_db.lesbar else _buendel_aus_listungen(bestand),
+        sichtbar if stand.lesbar else [],
         zr_erlaubt=zr_erlaubt,
-        heute=bestand_heute,
+        heute=tco_heute,
         einmal=einmal_gruppen,
     )
     katalog_ab_preis = katalog_leitzahl(katalog_modelle)
@@ -1828,9 +1869,12 @@ def aufbereiten(state_dir: Path, quellen, katalog, heute: str = "") -> dict:
         "nachfolger_sichtbar": NACHFOLGER_SICHTBAR,
         "pruefung": pruefung["zahlen"],
         "pruefbefunde": pruefung["befunde"],
-        "hat_daten": bool(bestand),
+        "hat_daten": bool(bestand) or bool(stand.buendel),
         "stand": heute,
-        **geraete_messdatum.felder(bestand, tco, heute, tco_db.updated, bestand_heute),
+        "tabelle_fehler": stand.fehler,
+        **geraete_messdatum.felder(
+            list(katalog_bestand.values()), tco, heute, stand.updated, tco_heute
+        ),
         "fenster_tage": FENSTER_TAGE,
         "db_lesbar": db.lesbar,
         "bilanz": {
