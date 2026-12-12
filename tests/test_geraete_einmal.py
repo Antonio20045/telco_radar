@@ -12,12 +12,15 @@ die drei Saetze, auf denen die Ansicht steht:
    Speicher genau einmal passen; sonst wird sie eine eigene Zeile.
 3. Die Ansicht zeigt die Einmalzahlung, die Hauptansicht (TCO) bleibt
    unveraendert - belegt am gerenderten HTML einer kleinen Welt und
-   an der echten Tabelle (886 Zeilen: 494 Telekom + 392 congstar).
+   an der echten Tabelle, deren Zeilen der Leser vollstaendig zaehlt
+   (Rohzaehlung aus der Quelle, keine feste Zahl - die Tabelle waechst
+   mit jedem Tageslauf).
 """
 
 from __future__ import annotations
 
 import csv
+from collections import Counter
 from pathlib import Path
 
 from test_geraete_tco_alterung import (
@@ -29,6 +32,7 @@ from test_geraete_tco_alterung import (
 
 from telco_radar.geraete_config import lade_katalog, lade_quellen
 from telco_radar.report import geraete_einmal, geraete_view
+from telco_radar.versandkosten import versand_fuer
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -50,21 +54,34 @@ _SPALTEN = [
 
 
 def _tabelle(root: Path, zeilen: list[dict]) -> Path:
-    """Eine kleine Einmalzahlungs-Tabelle an die Stelle, an der der
-    Leser sie sucht (``outputs/poc-daten/tabelle-alle.csv``)."""
+    """Einmalzahlungs-Zeilen in die Tabelle an der Stelle, an der der
+    Leser sie sucht (``outputs/poc-daten/tabelle-alle.csv``). Steht dort
+    schon die Raten-Tabelle der Welt (Hauptansicht liest sie seit
+    12.12.2026), kommen die Zeilen dazu statt sie zu ersetzen."""
     pfad = root / "outputs" / "poc-daten" / "tabelle-alle.csv"
     pfad.parent.mkdir(parents=True, exist_ok=True)
+    vorhanden = []
+    if pfad.exists():
+        with pfad.open(newline="", encoding="utf-8") as handle:
+            # Raten-Zeilen bleiben (Hauptansicht), alte Einmalzahlungs-
+            # Zeilen ersetzt der Aufruf.
+            vorhanden = [
+                z
+                for z in csv.DictReader(handle)
+                if z.get("zahlweise") != "Einmalzahlung mit Tarif"
+            ]
+    spalten = list(dict.fromkeys([*_SPALTEN, *(vorhanden[0] if vorhanden else [])]))
     with pfad.open("w", newline="", encoding="utf-8") as handle:
-        schreiber = csv.DictWriter(handle, fieldnames=_SPALTEN)
+        schreiber = csv.DictWriter(handle, fieldnames=spalten)
         schreiber.writeheader()
-        for zeile in zeilen:
-            schreiber.writerow({k: zeile.get(k, "") for k in _SPALTEN})
+        for zeile in [*vorhanden, *zeilen]:
+            schreiber.writerow({k: zeile.get(k, "") for k in spalten})
     return pfad
 
 
 def _zeile(geraet, speicher, anbieter, tarif, monatlich, zuzahlung, anschluss):
     """Eine gueltige Einmalzahlungs-Zeile - die Summe geht auf."""
-    versand = 0.0 if anbieter == "Telekom" else 4.99
+    versand = versand_fuer(anbieter).betrag
     return {
         "zahlweise": "Einmalzahlung mit Tarif",
         "geraet_zuzahlung": zuzahlung,
@@ -92,18 +109,22 @@ _FAIRPHONE = [
 
 
 def test_echte_tabelle_einmalzahlung_zaehlung():
-    """Die echte Tabelle: 886 Einmalzahlungs-Zeilen, 79 Gruppen -
-    jede Zeile geht in ihren Bausteinen auf, jede traegt einen Beleg.
-    """
+    """Die echte Tabelle, gezaehlt aus der Quelle: der Leser gibt jede
+    rohe Einmalzahlungs-Zeile zurueck (Zeilen, Gruppen, je Anbieter, je
+    Datum wie in der Rohzaehlung) - keine geht still verloren, egal ob
+    die Tabelle des Tages 886 oder 893 Zeilen traegt. Jede Zeile geht
+    in ihren Bausteinen auf, jede traegt einen Beleg."""
+    roh = geraete_einmal.rohzaehlung(REPO)
+    assert roh["zeilen"] > 0, (
+        "die echte Tabelle traegt keine Zeile - Test prueft nichts"
+    )
     gruppen, fehler = geraete_einmal.lies_einmalzahlung(REPO)
     assert fehler == ""
-    assert len(gruppen) == 79
+    assert len(gruppen) == roh["gruppen"]
     zeilen = [z for g in gruppen for z in g["zeilen"]]
-    assert len(zeilen) == 886
-    je_anbieter = {
-        a: sum(1 for z in zeilen if z["anbieter"] == a) for a in ("Telekom", "congstar")
-    }
-    assert je_anbieter == {"Telekom": 494, "congstar": 392}
+    assert len(zeilen) == roh["zeilen"]
+    assert Counter(z["anbieter"] for z in zeilen) == roh["je_anbieter"]
+    assert Counter(z["abgerufen_am"] for z in zeilen) == roh["je_datum"]
     for gruppe in gruppen:
         assert gruppe["ab_gesamt"] == min(z["gesamtkosten"] for z in gruppe["zeilen"])
         for z in gruppe["zeilen"]:
@@ -115,9 +136,9 @@ def test_echte_tabelle_einmalzahlung_zaehlung():
                 + z["versand"],
                 2,
             )
-            assert z["versand"] == (0.0 if z["anbieter"] == "Telekom" else 4.99)
+            assert z["versand"] == versand_fuer(z["anbieter"]).betrag
             assert z["quelle_url"]
-            assert z["abgerufen_am"] == "2026-12-08"
+            assert z["abgerufen_am"]
             assert z["farbe"]
             assert z["tarif"]
 

@@ -9,6 +9,15 @@ die app.js seit dem 10.10.2026 verwirft.
 
 Die Beträge kommen aus dem vorhandenen Feld ``plus_vorteil``; report/ rechnet
 nichts, es wählt nur den größten genannten Betrag („bis“).
+
+Seit 12.12.2026 liest die Hauptansicht die Preis-Tabelle, nicht den alten
+Bestand. Gesperrt ist ein Anbieter dort über den Tarifnamen (o2 „Plus“,
+``ist_bedingter_tarif``) - das trägt die Tabelle, der Antwortsatz mit
+gesperrten Anbietern bleibt am Bestand prüfbar. Ein ZWEITER Grund desselben
+Anbieters kam aus der Schätzung (``herleitung``, alte Klick-Methode, tot);
+im Bestand hat o2 weder eine abgelaufene Aktion (``gueltig_bis``) noch
+Young-Sätze, also steht nur der Plus-Grund da (seinen Betrag leitet der
+Adapter aus den Tabellenzeilen ab, ``plus_vorteil``).
 """
 
 from __future__ import annotations
@@ -39,8 +48,15 @@ def _plus(betrag: float | None) -> dict:
     }
 
 
-def _schaetzung(anbieter: str = "o2") -> dict:
-    return {"anbieter": anbieter, "schaetzung": True, "zaehlt": False}
+def _young(anbieter: str = "o2", alter: int = 29) -> dict:
+    """Zweiter Sperrgrund aus Tabellendaten: Kundengruppe ``young``
+    (Spalte ``kundengruppe``), statt der toten Schätzung (``herleitung``)."""
+    return {
+        "anbieter": anbieter,
+        "nur_kundengruppe": True,
+        "alter_unter": alter,
+        "zaehlt": False,
+    }
 
 
 def _text(roh: str) -> str:
@@ -49,8 +65,15 @@ def _text(roh: str) -> str:
 
 @pytest.fixture(scope="module")
 def paare(tmp_path_factory) -> list[dict]:
-    """Alle Paare der Zeitreihe am festen Bestand (2026-10-03)."""
-    zustand = tmp_path_factory.mktemp("antwort-je-anbieter") / "state"
+    """Alle Paare der Zeitreihe am festen Bestand (2026-10-03).
+
+    Der Bestand liegt als ``data/state`` unter einer Wurzel: die
+    Hauptansicht liest die Preis-Tabelle unter ``outputs/poc-daten``
+    derselben Wurzel (die Fixture-Brücke übersetzt den alten Bestand
+    dorthin); ein bloßes ``state`` daneben fände keine Tabelle und die
+    Ansicht bliebe benannt leer."""
+    wurzel_bestand = tmp_path_factory.mktemp("antwort-je-anbieter")
+    zustand = wurzel_bestand / "data" / "state"
     shutil.copytree(ZUSTAND, zustand)
     wurzel = lese_wurzel()
     geraete = geraete_view.aufbereiten(
@@ -83,9 +106,20 @@ def test_antwortsatz_nennt_jeden_anbieter_genau_einmal(saetze):
     )
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "Zweiter Sperrgrund desselben Anbieters fehlt im Bestand "
+        "(Stand 12.12.2026): die Schätzung (herleitung, alte "
+        "Klick-Methode) ist tot, und o2 hat dort weder eine abgelaufene "
+        "Aktion (gueltig_bis) noch Young-Sätze - nur den Plus-Grund. Die "
+        "Zusammenführung zweier Gründe bleibt unten an namen() geprüft."
+    ),
+)
 def test_gegenprobe_bestand_hat_einen_anbieter_mit_zwei_gruenden(saetze):
-    """Ohne diesen Fall prüft der Test oben nichts: am Bestand hat o2 im selben
-    Paar Schätzung UND Zweitprodukt-Rabatt."""
+    """Ohne diesen Fall prüft der Test oben am Bestand nur einen Grund je
+    Anbieter: früher hatte o2 im selben Paar Schätzung UND
+    Zweitprodukt-Rabatt."""
     assert any(" oder " in s for s in saetze if _eintraege(s))
 
 
@@ -96,9 +130,9 @@ def test_mehrere_plus_betraege_werden_zu_bis_dem_groessten():
 
 
 def test_zwei_gruende_desselben_anbieters_stehen_in_einer_klammer():
-    eintraege = notbremse.namen([_plus(5.0), _schaetzung()])
+    eintraege = notbremse.namen([_plus(5.0), _young()])
     assert eintraege == [
-        "o2 (Plus: 5,00 € günstiger mit Zweitprodukt oder nicht direkt genannt)"
+        "o2 (Plus: 5,00 € günstiger mit Zweitprodukt oder nur unter 29)"
     ]
 
 
@@ -114,23 +148,23 @@ def test_gegenprobe_ein_betrag_und_zwei_anbieter_bleiben_wie_bisher():
     assert notbremse.namen([_plus(5.0), _plus(5.0)]) == [
         "o2 (Plus: 5,00 € günstiger mit Zweitprodukt)"
     ]
-    assert notbremse.namen([_schaetzung("1&1"), _plus(5.0)]) == [
-        "1&1 (nicht direkt genannt)",
+    assert notbremse.namen([_young("Telekom", 28), _plus(5.0)]) == [
+        "Telekom (nur unter 28)",
         "o2 (Plus: 5,00 € günstiger mit Zweitprodukt)",
     ]
 
 
 def test_leersatz_nennt_den_grund_nur_wenn_der_antwortsatz_ihn_nicht_nennt():
-    slot = {"o2": {"2026-11-20": _plus(5.0), "2026-11-21": _schaetzung()}}
+    slot = {"o2": {"2026-11-20": _plus(5.0), "2026-11-21": _young()}}
     genannt = antwort.leersatz(slot, antwort.FALL_GESPERRT)
     assert genannt == notbremse.LEERSATZ
     offen = antwort.leersatz(slot, antwort.FALL_UNVOLLSTAENDIG)
-    assert offen is not None and "nicht direkt genannt" in offen, offen
+    assert offen is not None and "nur unter 29" in offen, offen
     assert "Bündel-Zeilen" not in offen + genannt
 
 
 def test_leersatz_widerspricht_nicht_kein_buendel_erfasst():
-    slot = {"o2": {"2026-11-21": _schaetzung()}}
+    slot = {"o2": {"2026-11-21": _young()}}
     assert antwort.leersatz(slot, antwort.FALL_NICHT_ERFASST) == (
         notbremse.LEERSATZ_NICHT_ERFASST
     )
@@ -142,7 +176,7 @@ def test_gegenprobe_leersatz_ohne_messungen_bleibt_none():
 
 
 TAG = "2026-10-14"
-GESCHAETZT = "buendel--congstar--sku-b--tarif-x--24"
+GESPERRT = "buendel--congstar--sku-b--tarif-x--24"
 
 
 def _karte(**extra) -> dict:
@@ -166,12 +200,13 @@ def _karte(**extra) -> dict:
 
 
 def _paare_mit(tmp_path, karten: list) -> list[dict]:
-    """Die Paare eines kleinen erfundenen Stands: ein geschätztes congstar-Bündel
-    mit zwei Messtagen (zählt nie), heute die Karten ``karten``."""
+    """Die Paare eines kleinen erfundenen Stands: ein congstar-Bündel nur für
+    die Kundengruppe Young (Tabellenspalte ``kundengruppe``, zählt nie) mit
+    zwei Messtagen, heute die Karten ``karten``."""
     state = tmp_path / "state"
     state.mkdir()
     buendel = {
-        "id": GESCHAETZT,
+        "id": GESPERRT,
         "sku_id": "sku-b",
         "anbieter": "congstar",
         "tarif_name": "Allnet Flat XS",
@@ -182,7 +217,7 @@ def _paare_mit(tmp_path, karten: list) -> list[dict]:
         "laufzeit_monate": 24,
         "anschlusspreis": 0.0,
         "zustand": "neu",
-        "herleitung": "geschätzt",
+        "kundengruppe": "young",
         "quelle_url": "https://example.de/congstar",
         "abgerufen_am": TAG,
     }
@@ -224,7 +259,7 @@ def _paare_mit(tmp_path, karten: list) -> list[dict]:
 
 
 FAELLE = {
-    "gesperrt": [_karte(zaehlt=False, schaetzung=True)],
+    "gesperrt": [_karte(zaehlt=False, nur_kundengruppe=True)],
     "unvollstaendig": [_karte(belastbar=False, gesamt=None)],
     "nicht_erfasst": [_karte(raten_laufzeit=36, leitzahl_monate=36)],
     "zeilen": [_karte()],

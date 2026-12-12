@@ -27,6 +27,10 @@ VERBOTSMARKER = (
     "Die Grenze:",
     "Monatspreis „ab“",
     "Referenzrechnung, kein Angebot",
+    # Lebender Marker (12.12.2026): steht genau einmal im „So
+    # gerechnet“-Details und 0-mal ausserhalb - die toten Marker oben
+    # bleiben in der Verbotsliste, belegen den Waechter aber nicht mehr.
+    "Alles über 24 Monate",
 )
 
 HAENDLER = ("Amazon", "Expert", "Saturn")
@@ -70,11 +74,18 @@ def test_der_waechter_prueft_wirklich_etwas(tmp_path):
 
     Seit 10.10.2026 steht die Bündelliste nicht mehr auf der Seite; geprüft
     wird das Fragment.
+
+    12.12.2026: „Referenzrechnung, kein Angebot“ (die SIM-only-Näherung)
+    und „Monatspreis „ab““ (1&1) sind tot - die Preis-Tabelle der
+    Hauptansicht führt weder SIM-only-Referenzen noch 1&1. Sie bleiben
+    in der Verbotsliste (sie dürfen nicht zurückkommen), der Beleg für
+    diesen Waechter ist jetzt „Alles über 24 Monate“ aus dem „So
+    gerechnet“-Details.
     """
     s = _baue(tmp_path)
     ganze_seite = str(s) + str(_fragment(tmp_path))
     gefunden = {m: ganze_seite.count(m) for m in VERBOTSMARKER}
-    assert gefunden["Referenzrechnung, kein Angebot"] >= 1, gefunden
+    assert gefunden["Alles über 24 Monate"] >= 1, gefunden
 
 
 def test_wie_gerechnet_ist_weg_so_gerechnet_steht_genau_einmal(tmp_path):

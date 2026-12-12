@@ -3,27 +3,33 @@ Ratenlaufzeit.
 
 Ein Bestand für das iPhone 17 Pro 256 GB im Band XS mit allen drei
 Ansichten (12, 24 und 36 Raten): Vodafone und congstar je 12/24/36, o2 nur 24,
-Telekom nur 36, 1&1 ein Vertrag „24 Monate Fix“. Die Erwartungen stehen als
-Rechnung aus den Rohwerten im Test, nicht aus dem Produktcode:
+Telekom nur 36. Die Erwartungen stehen als Rechnung aus den Rohwerten im
+Test, nicht aus dem Produktcode:
 
   12 Raten (H 24): congstar 1 + 24 × 15 + 12 × 70 = 1.201,00
                    Vodafone 1 + 24 × 29,95 + 12 × 80 = 1.679,80
   24 Raten (H 24): congstar 1 + 24 × 15 + 24 × 38,25 = 1.279,00
                    o2       1 + 24 × 25 + 24 × 40 = 1.561,00
                    Vodafone 1 + 24 × 29,95 + 24 × 45 = 1.799,80
-                   1&1      24 × 42,99 + 340 einmalig + 39,90 = 1.411,66
   36 Raten (H 36): congstar 1 + 36 × 15 + 36 × 26 = 1 + 540 + 936 = 1.477,00
                    Telekom  1 + 36 × 20 + 36 × 31 = 1 + 720 + 1.116 = 1.837,00
                    Vodafone 1 + 36 × 29,95 + 36 × 31 = 1 + 1.078,20 + 1.116 = 2.195,20
 
 Der Tarif zählt in jedem der H Monate (Antonio, 22.11.2026): bei 36 Raten 36 Monate,
 den Preis ab Monat 25 nennt hier das Tarifblatt (Phase „ab Monat 25“, gleicher
-Preis). 1&1 (Tarif und Gerät in einem Betrag) zählt alle Beträge seiner Laufzeit
-(seit 20.11.2026 „24/36 Monate Fix“, die frühere Ablöse „24 + 12“ ist entfallen).
+Preis).
 
-Vor Teil B stellte die 12er-Karte von congstar den Sieger der 24-Monats-Tafel,
-Δ rechnete gegen die günstigste Vodafone-Karte über alle Laufzeiten, und 1&1
-trug „andere Laufzeit“. Jeder Test hier ist gegen diesen Stand rot.
+Vor Teil B stellte die 12er-Karte von congstar den Sieger der 24-Monats-Tafel
+und Δ rechnete gegen die günstigste Vodafone-Karte über alle Laufzeiten.
+Jeder Test hier ist gegen diesen Stand rot.
+
+Seit 12.12.2026 liest die Hauptansicht die Preis-Tabelle; 1&1 ist nicht
+unter den sechs Anbietern der neuen Lösung und steht nicht in der Tabelle
+(keine Spalte für `buendel_monatlich`). Der Bestand führt darum kein
+1&1-Bündel mehr und `SOLL` keine 1&1-Zahl; gelöscht ist der Test
+„Radar vergleicht 1&1 24 Fix mit der gerechneten Zahl“, die 1&1-Teile der
+Delta- und Radar-Tests sind raus. Auf der Seite steht 1&1 weiter benannt
+als „Noch nicht erfasst“ - das halten die Fehlzeilen-Tests fest.
 """
 
 from __future__ import annotations
@@ -59,7 +65,6 @@ TARIFE = (
     ("congstar", "cs:s", "Allnet Flat S", 10, 15.0),
     ("o2", "o2:s", "O2 Mobile S", 10, 25.0),
     ("Telekom", "tk:s", "MagentaMobil S", 10, 20.0),
-    ("1&1", "11:s", "All-Net-Flat S", 10, 14.99),
 )
 
 GETRENNT = (
@@ -75,7 +80,7 @@ GETRENNT = (
 
 SOLL = {
     12: {"congstar": 1201.0, "Vodafone": 1679.8},
-    24: {"congstar": 1279.0, "o2": 1561.0, "Vodafone": 1799.8, "1&1": 1411.66},
+    24: {"congstar": 1279.0, "o2": 1561.0, "Vodafone": 1799.8},
     36: {"congstar": 1477.0, "Telekom": 1837.0, "Vodafone": 2195.2},
 }
 
@@ -129,31 +134,10 @@ def _getrennt(anbieter, tid, laufzeit, rate, **kw):
     return satz
 
 
-def _vertrag():
-    return {
-        "id": buendel_id(SKU, "1&1", "All-Net-Flat S", 24),
-        "sku_id": SKU,
-        "anbieter": "1&1",
-        "tarif_name": "All-Net-Flat S",
-        "tarif_id": "11:s",
-        "tarif_id_guete": "hoch",
-        "buendel_monatlich": 42.99,
-        "geraet_zuzahlung": 340.0,
-        "laufzeit_monate": 24,
-        "anschlusspreis": 39.9,
-        "zustand": "neu",
-        "rabatte": [],
-        "quelle_url": "https://example.de/1und1/24",
-        "abgerufen_am": HEUTE,
-        "first_seen": GESTERN,
-        "last_verified": HEUTE,
-    }
-
-
 def bestand(ohne=(), aendern=None) -> list[dict]:
     """Die Bündel des Bestands; `ohne` nimmt (Anbieter, Laufzeit) heraus,
     `aendern` ersetzt Felder einer (Anbieter, Laufzeit)."""
-    saetze = [_getrennt(*z) for z in GETRENNT] + [_vertrag()]
+    saetze = [_getrennt(*z) for z in GETRENNT]
     saetze = [s for s in saetze if (s["anbieter"], s["laufzeit_monate"]) not in ohne]
     for (anbieter, laufzeit), felder in (aendern or {}).items():
         for s in saetze:
@@ -363,18 +347,14 @@ def test_ein_36_raten_buendel_steht_nicht_in_der_24er_ansicht(g):
     assert _rund(1837.0) in sechsunddreissig["svg_breit"]
 
 
-def test_1und1_wird_ueber_24_monate_gegen_vodafone_24_verglichen():
+def test_delta_rechnet_nur_innerhalb_der_ratenlaufzeit():
     """?laufzeit=36: Telekom trägt Δ gegen die Vodafone-Karte mit 36 Raten im selben
-    Band (1.837,00 − 2.195,20 = −358,20). 1&1 wird nur über 24 Monate verglichen:
-    Δ gegen Vodafone mit 24 Raten (1.411,66 − 1.799,80 = −388,14)."""
+    Band (1.837,00 − 2.195,20 = −358,20); congstar mit 12 Raten gegen Vodafone
+    mit 12 Raten (1.201,00 − 1.679,80 = −478,80), nie gegen die 24er-Karte."""
     k = _karte_aus(bestand(), "Telekom", 36)
     assert k["delta"] is not None, k["delta_zustand"]
     assert k["delta"]["betrag"] == -358.2
     assert k["delta_zustand"] is None
-    eins = _karte_aus(bestand(), "1&1", 24)
-    assert eins["delta_zustand"] is None, eins["delta_zustand"]
-    assert eins["delta"]["betrag"] == round(1411.66 - 1799.8, 2)
-    assert eins["leitzahl_monate"] == 24
     cs12 = _karte_aus(bestand(), "congstar", 12)
     assert cs12["delta"]["betrag"] == round(1201.0 - 1679.8, 2)
 
@@ -474,21 +454,24 @@ def test_antwortsatz_und_grafikachse_nennen_die_laufzeit(g, laufzeit):
 def test_telekom_ist_in_der_24er_ansicht_nicht_erfasst(g):
     """Telekom führt nur 36 Raten: in der 24er-Ansicht steht sie benannt als
     „nicht erfasst“ - nicht als „andere Laufzeit“ und nicht stumm. 1&1 steht
-    unter 24 mit Zahl und unter 36 mit seinem Grund."""
+    in keiner Ansicht mit Zahl (nicht in der Preis-Tabelle, 12.12.2026),
+    sondern benannt als „Noch nicht erfasst“."""
 
     def zustand(laufzeit: int) -> dict:
         return {f["anbieter"]: f["kurz"] for f in _paar(g, laufzeit)["fehlen"]}
 
     vier = zustand(24)
     assert vier["Telekom"].startswith("Mit 24 Raten nicht erfasst"), vier
-    assert "1&1" not in vier, vier
+    assert vier["1&1"] == "Noch nicht erfasst", vier
     assert not any("andere Laufzeit" in k for k in vier.values()), vier
     zwoelf = zustand(12)
     assert zwoelf["o2"] == "Mit 12 Raten nicht im Angebot", zwoelf
     assert zwoelf["Telekom"].startswith("Mit 12 Raten nicht erfasst"), zwoelf
+    assert zwoelf["1&1"] == "Noch nicht erfasst", zwoelf
     sechsunddreissig = zustand(36)
     assert "Telekom" not in sechsunddreissig, sechsunddreissig
-    assert sechsunddreissig["1&1"].startswith("Mit 36 Raten nicht erfasst")
+    assert sechsunddreissig["o2"].startswith("Mit 36 Raten nicht erfasst")
+    assert sechsunddreissig["1&1"] == "Noch nicht erfasst", sechsunddreissig
 
 
 def test_spanne_je_laufzeit(g):
@@ -543,8 +526,7 @@ def test_der_wettbewerbsradar_vergleicht_je_laufzeit(g):
     telekom = paare[("Telekom", 36)]
     assert telekom["vf_gesamt"] == 2195.2
     assert telekom["prozent"] == round((1837.0 - 2195.2) / 2195.2 * 100, 1) == -16.3
-    assert ("1&1", 36) not in paare
-    assert paare[("1&1", 24)]["vf_gesamt"] == 1799.8
+    assert not any(anbieter == "1&1" for anbieter, _lz in paare), paare
     assert paares_vf(paare, 24) == {1799.8}
     assert paares_vf(paare, 12) == {1679.8}
 
@@ -613,31 +595,9 @@ def test_ohne_24er_nennt_der_katalog_die_raten_des_gezeigten_buendels(tmp_path):
     ) == ("o2", 75.0, 12)
 
 
-def test_der_radar_vergleicht_1und1_24_fix_mit_der_gerechneten_zahl(g):
-    """1&1 „24 Monate Fix“: Radarzeile und Bündel-Export tragen dieselbe Zahl
-    (24 × 42,99 + 340 einmalig + 39,90 = 1.411,66), ohne Lücke."""
-    gruppen = geraete_radar.netzbetreiber_gruppen(
-        g["tco"]["modelle"], g["tco"]["band_je_tarif"]
-    )
-    gruppe = next(x for x in gruppen if x["id"] == MODELL)
-    eins = [z for z in gruppe["zeilen"] if z["anbieter"] == "1&1"]
-    assert [z["laufzeit"] for z in eins] == [24]
-    assert eins[0]["status"] == geraete_radar.STATUS_VERGLEICHBAR
-    assert eins[0]["vf_gesamt"] == SOLL[24]["Vodafone"]
-    text, _n = geraete_export.tco_csv(g["tco"]["export"])
-    zeilen = [
-        z
-        for z in csv.DictReader(io.StringIO(text.lstrip("﻿")), delimiter=";")
-        if z.get("Anbieter") == "1&1"
-    ]
-    assert [geraete_export.leitzahl_aus_zeile(z) for z in zeilen] == [
-        f"{SOLL[24]['1&1']:.2f}".replace(".", ",")
-    ]
-    assert not any(z["Lücke"] for z in zeilen), zeilen
-
-
 def test_gegenprobe_ein_anbieter_ohne_karte_behaelt_seinen_grund(g):
-    """Ohne 1&1-Karte nennt die Zeile „kein Bündel erhoben“."""
+    """Ohne 1&1-Karte (1&1 steht nicht in der Preis-Tabelle) nennt die
+    Radarzeile „kein Bündel erhoben“ statt stumm zu fehlen."""
     modell = next(m for m in g["tco"]["modelle"] if m["id"] == MODELL)
     ohne = {**modell, "karten": [k for k in modell["karten"] if k["anbieter"] != "1&1"]}
     gruppen = geraete_radar.netzbetreiber_gruppen([ohne], g["tco"]["band_je_tarif"])

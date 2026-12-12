@@ -22,6 +22,7 @@ from __future__ import annotations
 import csv
 import logging
 import re
+from collections import Counter
 from pathlib import Path
 
 from ..versandkosten import versand_fuer
@@ -93,6 +94,48 @@ def _zahl(wert) -> float | None:
         return None
 
 
+def _speicher(zeile: dict) -> int | None:
+    """Die Speicherstufe einer Tabellen-Zeile.
+
+    Steht sie nicht in der Spalte, steht sie manchmal nur im
+    Geraetenamen („Galaxy S26 FE 128 GB Enterprise Edition") - belegt,
+    nicht geraten. EINE Stelle fuer Leser und Rohzaehlung, damit beide
+    dieselbe Gruppenbildung zaehlen."""
+    speicher = _zahl(zeile.get("speicher_gb"))
+    if speicher is not None:
+        return int(speicher)
+    treffer = re.search(r"(\d+)\s*gb", (zeile.get("geraet") or "").lower())
+    return int(treffer.group(1)) if treffer else None
+
+
+def rohzaehlung(repo_wurzel) -> dict:
+    """Die rohen Einmalzahlungs-Zeilen der Tabelle, unabhaengig vom Leser.
+
+    Zaehlt jede Zeile mit ``zahlweise`` „Einmalzahlung mit Tarif“ -
+    Zeilen, Gruppen (Geraet, Speicher mit demselben Namens-Fallback wie
+    der Leser), je Anbieter und je Abrufdatum. Gegen diese Zaehlung
+    haelt der Test den Leser: keine Zeile darf still verloren gehen,
+    egal wie gross die Tabelle des Tages ist."""
+    zeilen = 0
+    gruppen: set[tuple] = set()
+    je_anbieter: Counter = Counter()
+    je_datum: Counter = Counter()
+    with tabelle_pfad(repo_wurzel).open(newline="", encoding="utf-8") as handle:
+        for zeile in csv.DictReader(handle):
+            if (zeile.get("zahlweise") or "").strip() != ZAHLWEISE_EINMAL:
+                continue
+            zeilen += 1
+            gruppen.add(((zeile.get("geraet") or "").strip(), _speicher(zeile)))
+            je_anbieter[(zeile.get("anbieter") or "").strip()] += 1
+            je_datum[(zeile.get("abgerufen_am") or "").strip()] += 1
+    return {
+        "zeilen": zeilen,
+        "gruppen": len(gruppen),
+        "je_anbieter": je_anbieter,
+        "je_datum": je_datum,
+    }
+
+
 def _titel(geraet: str, speicher) -> str:
     """„Geraet Speicher GB" - ohne die Stufe zu verdoppeln."""
     name = (geraet or "").strip()
@@ -131,13 +174,7 @@ def lies_einmalzahlung(repo_wurzel) -> tuple[list[dict], str]:
             tarif = _zahl(zeile.get("tarif_monatlich"))
             anschluss = _zahl(zeile.get("anschlusspreis"))
             gesamt = _zahl(zeile.get("gesamtkosten_eur"))
-            speicher = _zahl(zeile.get("speicher_gb"))
-            if speicher is None:
-                # Der Speicher steht manchmal nur im Geraetenamen
-                # („Galaxy S26 FE 128 GB Enterprise Edition") - belegt,
-                # nicht geraten.
-                treffer = re.search(r"(\d+)\s*gb", (zeile.get("geraet") or "").lower())
-                speicher = float(treffer.group(1)) if treffer else None
+            speicher = _speicher(zeile)
             if None in (zuzahlung, tarif, anschluss, gesamt, speicher):
                 ungueltig += 1
                 continue

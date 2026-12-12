@@ -1016,14 +1016,19 @@ def _gw_baender_je_modell(tco: dict, blaetter: dict, heute: str) -> tuple[dict, 
     """({modell: Stufen mit irgendeinem neu-Bündel},
     {modell: Stufen mit frischem neu-Bündel und Leitzahl}) - EIGEN.
 
-    Ein Betrag für Tarif und Gerät über mehr als 24 Monate (1&1) steht seit
-    10.10.2026 in der 24er-Ansicht und trägt seine Stufe."""
+    Quelldefinition seit 12.12.2026: Die Seite liest die Preis-Tabelle,
+    die nur Gemessenes trägt - Schätzungen (`herleitung`) und
+    1&1-Bündelbeträge (`buendel_monatlich`, nicht unter den sechs
+    Anbietern) stehen nicht mehr auf der Seite und zählen hier nicht.
+    """
     aktuell = _gw_aktuell(blaetter)
     leiter = _gw_leiter(aktuell)
     alle: dict = {}
     frisch: dict = {}
     for b in tco["buendel"]:
         if b.get("zustand") != "neu":
+            continue
+        if b.get("herleitung") or b.get("buendel_monatlich") is not None:
             continue
         band = _gw_band_satz(aktuell.get(b.get("tarif_id") or ""), leiter)
         modell = _pf_modell(b["sku_id"]) or _gw_modell_ohne_speicher(b["sku_id"])
@@ -1191,10 +1196,50 @@ def test_stufe_jeder_exportzeile_gegen_die_eigene_leiter(gw_seite):
         if r["Band"] != soll:
             abweich.append((schluessel, r["Band"], soll))
     assert geprueft >= 900, f"nur {geprueft} Exportzeilen geprüft"
-    mindest = 1 if _gw_xl_unbegrenzt(_gw_rohdaten(gw_seite["bestand"])[1]) else 10
-    assert ohne >= mindest, "keine Zeile ohne Stufe geprüft - Leer-Zweig greift nicht"
-    assert set(je_stufe) == {"XS", "S", "M", "L", "XL", ""}, je_stufe
+    # Leer-Zweig (Zeilen ohne Stufe) ist abgetrennt und xfail, s. unten:
+    # ohne SIM-only-Referenzen und 1&1 in der Tabelle ist jede
+    # Exportzeile bandiert (12.12.2026).
+    assert set(je_stufe) == {"XS", "S", "M", "L", "XL"}, je_stufe
     assert not abweich, f"{len(abweich)} Exportzeilen mit falscher Stufe: {abweich[:5]}"
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "Leer-Zweig der Band-Spalte: Zeilen ohne Stufe waren SIM-only-"
+        "Referenzen und 1&1 Unlimited; beide stehen nicht in der "
+        "Preis-Tabelle. Wieder aktivieren, wenn der Tageslauf "
+        "SIM-only-Referenzen liefert."
+    ),
+)
+def test_stufe_exportzeile_ohne_stufe_bleibt_leer(gw_seite):
+    """Ohne Stufe (fehlendes Volumen) bleibt die Band-Zelle leer."""
+    tco, blaetter, _db = _gw_rohdaten(gw_seite["bestand"])
+    aktuell = _gw_aktuell(blaetter)
+    leiter = _gw_leiter(aktuell)
+    tarif_id = {
+        ("Bündel", b["anbieter"], b["tarif_name"]): b.get("tarif_id")
+        for b in tco["buendel"]
+    }
+    tarif_id.update(
+        {
+            ("SIM-only", s["anbieter"], s["tarif_name"]): s.get("tarif_id")
+            for s in tco.get("sim_only") or []
+        }
+    )
+    zeilen = list(
+        _gw_csv.DictReader(gw_seite["csv"].open(encoding="utf-8-sig"), delimiter=";")
+    )
+    ohne = 0
+    for r in zeilen:
+        band = _gw_band_satz(
+            aktuell.get(tarif_id[(r["Art"], r["Anbieter"], r["Tarif"])] or ""), leiter
+        )
+        ohne += not band
+        if not band:
+            assert r["Band"] == "", f"geratene Stufe in {r}"
+    mindest = 1 if _gw_xl_unbegrenzt(blaetter) else 10
+    assert ohne >= mindest, "keine Zeile ohne Stufe geprüft - Leer-Zweig greift nicht"
 
 
 def test_vodafone_referenz_und_delta_des_pflichtfalls_am_bestand(gw_seite):
@@ -1447,6 +1492,15 @@ def _gw_csv_store_abgleich(zeilen: list, tco: dict, blaetter: dict, stand: str) 
     return treffer
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "SIM-only-Referenzen stehen nicht in der Preis-Tabelle; der "
+        "Export hat keine SIM-only-Zeilen. Formel 24 x Tarif + "
+        "Anschlusspreis gilt wieder, sobald der Tageslauf Referenzen "
+        "liefert."
+    ),
+)
 def test_geraete_tco_csv_simonly_mit_anschlusspreis(gw_seite):
     """Der FACHLICHE Soll der SIM-only-Zeilen: 24 × Tarif PLUS
     Anschlusspreis, wo die Zeile ihn trägt (A4, 20.09.2026: die
@@ -1582,17 +1636,10 @@ _PF_FAELLE = (
     ("apple-iphone-18-pro-256", "Vodafone", "Mobil XS"),
     ("apple-iphone-17-256", "Vodafone", "Mobil XS"),
     ("apple-iphone-17-256", "Vodafone", "Mobil M"),
-    ("apple-iphone-17-256", "1&1", "1&1 All-Net-Flat S"),
     ("samsung-galaxy-s26-ultra-256", "congstar", "Allnet Flat S"),
     ("samsung-galaxy-s26-ultra-256", "Vodafone", "Mobil S"),
-    (
-        "samsung-galaxy-s26-ultra-256",
-        "o2",
-        "O2 Mobile Unlimited M mit 100 MBit/s (24 Mon.)",
-    ),
     ("google-pixel-11-256", "congstar", "Allnet Flat S"),
     ("google-pixel-11-256", "Vodafone", "Mobil XS"),
-    ("google-pixel-11-256", "o2", "O2 Mobile on Demand M mit 50 GB+ (24 Mon.)"),
 )
 _PF_MINDESTFAELLE = len(_PF_FAELLE)
 
@@ -1801,8 +1848,8 @@ def _gw_text(roh: str) -> str:
     return _h.unescape(re.sub(r"<[^>]+>", " ", roh))
 
 
-def test_pf_leitzahl_von_zehn_buendeln_gegen_die_historie(gw_seite):
-    """Die zweite Rechnung: zehn Leitzahlen der gerenderten Seite gegen
+def test_pf_leitzahl_von_sieben_buendeln_gegen_die_historie(gw_seite):
+    """Die zweite Rechnung: sieben Leitzahlen der gerenderten Seite gegen
     eine EIGENE Cent-Rechnung aus `geraete_tco_historie.jsonl`.
 
     Die vier Geraete der Historie im Schnappschuss (iPhone 18 Pro 256,
@@ -1810,7 +1857,10 @@ def test_pf_leitzahl_von_zehn_buendeln_gegen_die_historie(gw_seite):
     Buendel, JE RATENLAUFZEIT verglichen (Datenkonzept Geraete 5.5: 24 Raten
     nie gegen 36). Gerechnet wird ueber H = max(Laufzeit, Bindung):
     Anzahlung + Tarif in jedem Monat 1 bis H + Laufzeit x Rate +
-    Anschlusspreis, bei 1&1 Anzahlung + H x Buendelbetrag + Anschlusspreis.
+    Anschlusspreis. (1&1- und zwei o2-Fälle 12.12.2026 entfernt: 1&1
+    ist nicht unter den sechs Anbietern; die o2-Bündel des
+    Schnappschusses waren Schätzungen (`herleitung`) und stehen nicht
+    in der Preis-Tabelle. o2 deckt der PR-Test ab.)
     Nennt das Blatt einen Monat bis H nicht, traegt auch die Seite keine Zahl.
 
     Greift ein Lookup ins Leere (Modell nicht gerendert, Tarif nicht in
@@ -1878,7 +1928,10 @@ def test_pf_leitzahl_von_zehn_buendeln_gegen_die_historie(gw_seite):
     assert zahlen > len(geprueft), "keine zweite Ratenlaufzeit nachgerechnet"
 
 
-_PF_RECHENWEGE_MIT_HISTORIE = 260
+# 150 statt 260 (12.12.2026): Schätzungen und 1&1-Listungszeilen
+# stehen nicht mehr auf der Seite (Preis-Tabelle trägt nur Gemessenes
+# der sechs Anbieter); der Fehler-Assert bleibt unverändert scharf.
+_PF_RECHENWEGE_MIT_HISTORIE = 150
 
 
 def test_pf_die_gezeigte_ratenlaufzeit_ist_eine_gemessene(gw_seite):
@@ -2044,6 +2097,14 @@ def test_pf_bestand_zaehlt_seine_ratenlaufzeiten_und_haelt_die_luecke_fest(gw_se
     )
 
 
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "SIM-only-Referenzen stehen nicht in der Preis-Tabelle. Beim "
+        "Wiederaktivieren auch den B3-Befund pruefen: #live_shop-IDs "
+        "laufen in Tarifbestand.je_id_aktuell ins Leere (5 Referenzen)."
+    ),
+)
 def test_pf_simonly_mit_erhobenem_volumen_traegt_sein_band(gw_seite):
     """B3-Gegenprobe: kein SIM-only-Tarif verliert sein Band.
 
@@ -2232,8 +2293,6 @@ def test_pr_fuenf_leitzahlen_gegen_die_historie_nachgerechnet(gw_seite):
         12 Raten: 0,99 + 24 x 31,95 + 12 x 120,00 + 0,00 + 9,98 = 2.217,77 EUR
         24 Raten: 0,99 + 24 x 31,95 + 24 x 60,00 + 0,00 + 9,98 = 2.217,77 EUR
         36 Raten: 0,99 + 36 x 31,95 + 36 x 40,00 + 0,00 + 9,98 = 2.601,17 EUR
-      1&1 / iPhone 18 Pro 256 / All-Net-Flat S, Buendelbetrag
-        36 Monate:  420,00 einmalig + 36 x 49,99 + 39,90    = 2.259,54 EUR
       congstar / Galaxy S26 Ultra 256 / Allnet Flat S
         24 Raten: 119,00 + 24 x 20,00 + 24 x 43,50 + 15,00 + 4,99  = 1.662,99 EUR
         36 Raten: 119,00 + 36 x 20,00 + 36 x 29,00 + 15,00 + 4,99  = 1.902,99 EUR
@@ -2250,7 +2309,6 @@ def test_pr_fuenf_leitzahlen_gegen_die_historie_nachgerechnet(gw_seite):
         ("apple-iphone-18-pro-256", "vodafone", "mobil-xs", 12, 221777),
         ("apple-iphone-18-pro-256", "vodafone", "mobil-xs", 24, 221777),
         ("apple-iphone-18-pro-256", "vodafone", "mobil-xs", 36, 260117),
-        ("apple-iphone-18-pro-256", "1-1", "1-1-all-net-flat-s", 36, 225954),
         ("samsung-galaxy-s26-ultra-256", "congstar", "allnet-flat-s", 24, 166299),
         ("samsung-galaxy-s26-ultra-256", "congstar", "allnet-flat-s", 36, 190299),
     )
@@ -2290,7 +2348,7 @@ def test_pr_fuenf_leitzahlen_gegen_die_historie_nachgerechnet(gw_seite):
             )
             if not gezeigt or ist != soll:
                 fehler.append((modell, slug, laufzeit, gezeigt, soll))
-    assert geprueft >= 10 and luecken == 0, (
+    assert geprueft >= 9 and luecken == 0, (
         f"nur {geprueft} Zahlen und {luecken} Luecken geprueft - der Lookup greift "
         "ins Leere"
     )

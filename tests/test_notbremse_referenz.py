@@ -1,16 +1,25 @@
 """Notbremse in der Δ-Zelle der eigenen Zeile: „Referenz“ nur, wenn die Karte zählt.
 
-Eine Vodafone-Zeile, deren Preis eine Schätzung ist oder eine abgelaufene Aktion
-enthält, stellt keine Referenz (``geraete_tco_karten``: die Referenz nimmt nur
-Karten, die zählen). Ihre Δ-Zelle nennt dann den Zustand der Notbremse, nicht
-„Referenz“.
+Eine Vodafone-Zeile, die nicht zählt (nur für eine Kundengruppe oder mit
+abgelaufener Aktion), stellt keine Referenz (``geraete_laufzeit``: die
+Referenz nimmt nur eigene Karten, die zählen). Ihre Δ-Zelle nennt dann den
+Zustand der Notbremse, nicht „Referenz“. „Referenz“ an einer zählenden
+eigenen Zeile ist ehrlich richtig und braucht keine SIM-only-Rechnung: die
+Referenz ist das günstigste eigene Bündel selbst (``_referenz_aus_buendel``);
+die SIM-only-Näherung ergänzt nur Modelle ganz ohne eigenes Bündel.
 
-Gerendert aus dem Bestand vom 2026-10-03; darin werden die Vodafone-Bündel zweier
-Modelle zur Schätzung bzw. zum Satz mit abgelaufener Aktion. Orakel ist diese
-Änderung selbst, die übrigen Vodafone-Zeilen bleiben „Referenz“ (Gegenprobe).
-Gelesen werden die Zeilen MIT Zahl. Zeilen ohne Zahl sind im Bestand die mit
-veraltetem Preis („Preis veraltet“), eine benannte Lücke. Seit 08.12.2026
-(Antonio: flacher Preis zählt bis zur letzten Rate) gibt es die 36er-Lücke
+Gerendert aus dem Bestand vom 2026-10-03; darin werden die Vodafone-Bündel
+zweier Modelle zu Young-Sätzen (``kundengruppe`` - eine Spalte der
+Preis-Tabelle, die die Hauptansicht seit 12.12.2026 liest) bzw. zum Satz
+mit abgelaufener Aktion (``gueltig_bis`` in der Aktions-Spalte der
+Tabelle, „gültig bis: …“; die echte Tabelle des Tageslaufs nennt das
+Datum bisher nicht, die Fixture trägt es ein). Die frühere
+Schätzungs-Variante (``herleitung``) ist mit der alten Klick-Methode tot
+und durch den Young-Fall ersetzt. Orakel ist diese Änderung selbst, die
+übrigen Vodafone-Zeilen bleiben „Referenz“ (Gegenprobe). Gelesen werden
+die Zeilen MIT Zahl. Zeilen ohne Zahl sind im Bestand die mit veraltetem
+Preis („Preis veraltet“), eine benannte Lücke. Seit 08.12.2026 (Antonio:
+flacher Preis zählt bis zur letzten Rate) gibt es die 36er-Lücke
 („Tarifpreis nach Monat 24 nicht belegt“) nicht mehr - die 36-Raten-Zeilen
 haben jetzt eine Zahl und stehen in den gelesenen Zeilen.
 """
@@ -31,17 +40,20 @@ ABGELAUFEN = {
     "bedingung": "Online-Aktion",
     "quelle_url": "https://example.de/vodafone/aktion",
     "eingerechnet": True,
+    "betrag": 39.99,
     "gueltig_bis": "2026-09-01",
 }
 LUECKE_NACH_24 = "Tarifpreis nach Monat 24 nicht belegt"
 GESPERRT = {
-    "apple-iphone-16-128": (
-        "nicht direkt genannt",
-        {"herleitung": "tarifsumme_minus_rate"},
-    ),
+    "apple-iphone-16-128": ("nur unter 28", {"kundengruppe": "young"}),
     "apple-iphone-17-256": ("Aktion abgelaufen", {"aktionen": [ABGELAUFEN]}),
 }
-"""Modell → (erwartete Δ-Zelle, Felder an seinen Vodafone-Bündeln)."""
+"""Modell → (erwartete Δ-Zelle, Felder an seinen Vodafone-Bündeln).
+
+Beide Felder überleben die Übersetzung in die Preis-Tabelle
+(``kundengruppe`` als eigene Spalte, ``gueltig_bis`` in der
+Aktions-Spalte - eine Aktion ohne ``betrag`` kann deren Form nicht
+tragen und fiele weg)."""
 
 
 @pytest.fixture(scope="module")

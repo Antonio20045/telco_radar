@@ -44,6 +44,17 @@ FOLGE = [
 ]
 PNG = pos.PNG
 
+BELEG_XFAIL = pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "Belegbilder: Die Preis-Tabelle trägt keine beleg_id und der "
+        "Tageslauf erzeugt keine Screenshots; der Zeilenbeleg-Index "
+        "hängt noch am alten geraete_tco.json der Klick-Methode, "
+        "Adapter-Karten haben beleg_id=None. Wieder aktivieren, wenn "
+        "die Tabelle beleg_id und Bilder liefert."
+    ),
+)
+
 
 def _datei(schritt: str) -> str:
     """Der Name eines Bilds der Position ``pos.ID_O2`` (Schritt mit Kennung)."""
@@ -95,6 +106,7 @@ def _o2(seite: BeautifulSoup):
     )
 
 
+@BELEG_XFAIL
 def test_bildfolge_mit_drei_eintraegen_steht_in_reihenfolge(seite):
     """Drei Bilder, Reihenfolge und Schrittbeschriftung wie im Datensatz."""
     zeile = _o2(seite).select_one(".gr-beleg-zeile")
@@ -209,6 +221,7 @@ def _offene_bilder(s) -> int:
 
 
 @pytest.mark.browser
+@BELEG_XFAIL
 def test_der_beleg_wechselt_mit_der_laufzeit_und_zeigt_nie_ein_fremdes_bild(
     site, chromium
 ):

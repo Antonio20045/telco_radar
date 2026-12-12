@@ -51,6 +51,10 @@ def vorbereiten(
         )
     tco = geraete.get("tco") or {}
     if not tco.get("modelle"):
+        # Fail-closed: ein altes Fragment darf nicht als heutiger Stand
+        # stehen bleiben, wenn keine Modelle da sind (12.12.2026).
+        (daten / "geraete-buendel.html").unlink(missing_ok=True)
+        _neu(daten / BND_ORDNER)
         return dateien
     zr = geraete.get("zeitreihe") or {}
     vorgabe = (zr.get("start") or {}).get("modell") or tco["modell_vorgabe"]

@@ -217,7 +217,12 @@ def test_buendel_ohne_listung_mit_einem_mestag_steht_im_katalog(tmp_path):
     Listung steht IM KATALOG - mit der Bündel-Angabe in der Preiszelle
     statt eines Barpreises (die P3-Regel „keine Modellzeile sagt ohne
     Preis" gilt seit P5 auch für den Bündel-weg) und OHNE toten
-    Graph-Sprung: es ist nicht waehlbar, die Luecke heisst beim Namen."""
+    Graph-Sprung: es ist nicht waehlbar, die Luecke heisst beim Namen.
+
+    Seit 12.12.2026 legt der Tabellen-Adapter je (Anbieter, SKU) einen
+    Katalog-Detail-Eintrag an - auch für Bündel-Modelle ohne Listung:
+    `listungen`/`zeilen` tragen genau diesen einen o2-Eintrag, ohne
+    Barpreis (`preis` None), mit der Bündel-Angabe 45,00 €/Monat."""
     root, state = _baue_buendel_modell(tmp_path, ["2026-09-15"])
     g = geraete_view.aufbereiten(
         state, lade_quellen(root), lade_katalog(root), heute=HEUTE
@@ -232,18 +237,23 @@ def test_buendel_ohne_listung_mit_einem_mestag_steht_im_katalog(tmp_path):
     assert zeile["buendel_anbieter"] == "o2"
     assert zeile["hat_buendel"] is True
     assert zeile["zr"] is False, "ein Messtag ist keine waehlbare Reihe"
-    assert zeile["listungen"] == 0 and zeile["zeilen"] == []
+    assert zeile["listungen"] == 1 and len(zeile["zeilen"]) == 1
+    detail = zeile["zeilen"][0]
+    assert detail["anbieter"] == "o2"
+    assert detail["buendel_monat"] == 45.0
+    assert detail["preis"] is None, "der Adapter-Eintrag erfindet keinen Barpreis"
     assert zeile["anbieter"] == ["o2"]
     assert zeile["anbieterzahl"] == 1
 
 
-def test_buendel_ohne_listung_gerendert_ohne_link_und_ohne_notiz(tmp_path):
+def test_buendel_ohne_listung_gerendert_mit_detail_ohne_link_und_notiz(tmp_path):
     """Dieselbe Lage nach regelkonformem RENDERN: die Katalog-Zeile steht
     ohne Link und ohne Notiz - seit 09.12.2026 nennt sie die Lücke nicht
     mehr (Antonios Auftrag: keine Lücken-Notizen auf der Seite). Kein toter
-    Deep-Link: sie hat KEINE Detailzeile, es gibt keine Listungs-Details,
-    die Bündel-Angebote stehen im Vergleichs-Reiter und im Radar (keine
-    Doppel-Darstellung)."""
+    Deep-Link. Seit 12.12.2026 trägt sie die Detailzeile des Tabellen-
+    Adapters (ein Eintrag je Anbieter/SKU, hier o2 mit der Bündel-
+    Angabe) statt „ohne Details“ - die Bündel-Angebote selbst stehen
+    weiter im Vergleichs-Reiter und im Radar (keine Doppel-Darstellung)."""
     root, _ = _baue_buendel_modell(tmp_path, ["2026-09-15"])
     suppe, daten = _rendern(root)
 
@@ -255,8 +265,9 @@ def test_buendel_ohne_listung_gerendert_ohne_link_und_ohne_notiz(tmp_path):
         "toter Graph-Sprung auf ein nicht waehlbares Modell"
     )
     assert "noch keine Zeitreihe" not in text
-    assert suppe.select_one(f"#{zeile.get('data-auf')}") is None
-    assert "gr-k--ohne-details" in (zeile.get("class") or [])
+    detail = suppe.select_one(f"#{zeile.get('data-auf')}")
+    assert detail is not None, "die Adapter-Detailzeile fehlt im HTML"
+    assert "gr-k--ohne-details" not in (zeile.get("class") or [])
     erlaubt = {k for k, v in daten["erlaubt"].items() if v}
     assert _MID not in erlaubt
     assert _MID not in {m["id"] for m in daten["suchindex"]}

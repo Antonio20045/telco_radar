@@ -47,6 +47,7 @@ from __future__ import annotations
 import re
 
 from bestand_pfad import lese_wurzel
+from tabelle_testbestand import schreibe_tabelle
 
 from telco_radar.geraete_config import lade_katalog
 from telco_radar.report import (
@@ -631,6 +632,8 @@ def _buendel_welt(tmp_path):
         json.dumps({"updated": BUENDEL_STAND, "buendel": buendel, "sim_only": []}),
         encoding="utf-8",
     )
+    # Die Hauptansicht liest die Preis-Tabelle (seit 12.12.2026).
+    schreibe_tabelle(root, buendel, {_SKU: ("Apple X", 256, "schwarz")})
     (state / "geraete_tco_historie.jsonl").write_text("", encoding="utf-8")
     (state / "tarife.jsonl").write_text(
         "\n".join(
@@ -752,6 +755,7 @@ def test_gleiche_uhren_altern_nicht_ueber_die_grenze(tmp_path):
     roh = json.loads(pfad.read_text(encoding="utf-8"))
     roh["buendel"][0]["abgerufen_am"] = "2026-09-17"
     pfad.write_text(json.dumps(roh), encoding="utf-8")
+    schreibe_tabelle(root, roh["buendel"], {_SKU: ("Apple X", 256, "schwarz")})
     reports = root / "data" / "reports"
     for alt in reports.iterdir():
         alt.unlink()

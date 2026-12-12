@@ -373,6 +373,18 @@ def _plus_kurz(betraege: list) -> str:
     return DELTA_PLUS_BIS.format(betrag=_betrag(max(betraege)))
 
 
+def plus_kurz(karten: list) -> str | None:
+    """Der Plus-Zustand der Karten als Kurzform, ``None`` ohne Plus-Karte.
+
+    Für die Modellzeile, deren Δ ein zählendes Angebot trägt: die
+    Plus-Karte zählt nicht und fiele sonst aus der Zeile, obwohl ihr
+    Zustand („Plus: x € günstiger mit Zweitprodukt“) dorthin gehört
+    (Prüfung PR 207; mit Gegenstück in der Tabelle trug die Δ-Zelle
+    nur noch dessen Abstand)."""
+    betraege = [k.get("plus_vorteil") for k in karten if _ist_plus(k)]
+    return _plus_kurz(betraege) if betraege else None
+
+
 def gruende(karten: list) -> str:
     """„Schätzung“, „Aktion abgelaufen“, „Quarantäne“ …, je Grund einmal."""
     kurz = (z["kurz"] for k in karten if (z := zustand(k)) is not None)

@@ -343,6 +343,107 @@ def _hermetisch_geblieben():
         pytest.fail("\n".join(neu), pytrace=False)
 
 
+def _tabellen_namen(root: Path, buendel: list) -> dict:
+    """Gerätename/Speicher/Farbe je SKU aus den Listungen der Fixture,
+    sonst aus der SKU selbst - nur für die Tabellen-Brücke unten."""
+    namen = {}
+    db_pfad = root / "data" / "state" / "geraete_db.json"
+    if db_pfad.exists():
+        try:
+            listungen = json.loads(db_pfad.read_text(encoding="utf-8")).get(
+                "listungen"
+            ) or []
+        except (OSError, ValueError):
+            listungen = []
+        for e in listungen:
+            if e.get("sku_id") and e.get("device_id"):
+                namen[e["sku_id"]] = (
+                    e["device_id"].replace("-", " "),
+                    e.get("speicher_gb"),
+                    e.get("farbe_normalisiert") or e.get("farbe_roh") or "",
+                )
+    for b in buendel:
+        sku = b.get("sku_id") or ""
+        if sku in namen:
+            continue
+        teile = sku.split("-")
+        speicher = None
+        name_teile = []
+        farbe = ""
+        for i, teil in enumerate(teile):
+            if teil.endswith("gb") and teil[:-2].isdigit():
+                speicher = int(teil[:-2])
+                farbe = "-".join(teile[i + 1 :])
+                break
+            name_teile.append(teil)
+        namen[sku] = (" ".join(name_teile) or sku, speicher, farbe)
+    return namen
+
+
+@pytest.fixture(autouse=True, scope="session")
+def _tabelle_aus_alter_fixture():
+    """Fixture-Brücke auf die neue Quelle (12.12.2026).
+
+    Die Hauptansicht liest die Preis-Tabelle des Tageslaufs, nicht mehr
+    `geraete_tco.json`. Hunderte Fixtures stellen ihre Bündel noch als
+    alten Bestand in einen tmp-Baum; diese Brücke übersetzt sie beim
+    Lesen in die Tabellenform (`tabelle_testbestand`), damit die Tests
+    weiter das Seitenverhalten prüfen und nicht die Fixture-Form.
+    Produktion hat KEINEN solchen Rückfall: ohne Tabelle ist die
+    Hauptansicht benannt leer (`geraete_tabelle`, fail-closed), und
+    Fixtures, die eine Tabelle schreiben, gehen unverändert durch.
+    Session-Scope, damit auch Sitzungs-Fixtures, die einmal rendern
+    (Orakel ``gw_seite``), die Brücke sehen - modul-skopiert lief der
+    Render vor ihr und die Hauptansicht blieb leer.
+    """
+    if importlib.util.find_spec("telco_radar") is None:
+        yield
+        return
+    from telco_radar.report import geraete_tabelle
+
+    original = geraete_tabelle.lies
+
+    def lies(repo_wurzel, katalog):
+        root = Path(repo_wurzel)
+        tabelle = root / "outputs" / "poc-daten" / "tabelle-alle.csv"
+        alt = root / "data" / "state" / "geraete_tco.json"
+        if not tabelle.exists() and alt.exists():
+            try:
+                buendel = json.loads(alt.read_text(encoding="utf-8")).get(
+                    "buendel"
+                ) or []
+            except (OSError, ValueError):
+                buendel = []
+            # Ohne Aufteilung (`buendel_monatlich`, 1&1) kann die
+            # Tabelle eine Zeile nicht tragen - sie fehlt benannt.
+            # Dasselbe gilt fuer Schaetzungen (`herleitung`): die neue
+            # Quelle enthaelt nur Gemessenes, und die Bruecke darf eine
+            # Schaetzung nicht zur Messung waschen (12.12.2026).
+            buendel = [
+                b
+                for b in buendel
+                if b.get("buendel_monatlich") is None and not b.get("herleitung")
+            ]
+            tarife = []
+            tarif_pfad = root / "data" / "state" / "tarife.jsonl"
+            if tarif_pfad.exists():
+                for zeile in tarif_pfad.read_text(encoding="utf-8").splitlines():
+                    if zeile.strip():
+                        try:
+                            tarife.append(json.loads(zeile))
+                        except ValueError:
+                            pass
+            sys.path.insert(0, str(WURZEL / "tests"))
+            from tabelle_testbestand import schreibe_tabelle
+
+            schreibe_tabelle(root, buendel, _tabellen_namen(root, buendel), tarife)
+        return original(repo_wurzel, katalog)
+
+    geraete_tabelle.lies = lies
+    yield
+    geraete_tabelle.lies = original
+
+
 @pytest.fixture(scope="session")
 def herkunft() -> dict:
     """Die ``_herkunft.json`` des Schnappschusses, aus dem die Tests lesen."""

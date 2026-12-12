@@ -15,7 +15,7 @@ WURZEL = Path(__file__).resolve().parents[2]
 
 
 @pytest.fixture(scope="session")
-def gw_seite(bestand: Path, tmp_path_factory: pytest.TempPathFactory) -> dict:
+def gw_seite(bestand: Path, tmp_path_factory: pytest.TempPathFactory, _tabelle_aus_alter_fixture) -> dict:
     """Geräteseite, Fragmente und Export aus dem Schnappschuss, dazu sein Ordner.
 
     Die Bündelliste je Modell liegt im Nachladefragment, nicht in ``geraete.html``;

@@ -26,6 +26,7 @@ from pathlib import Path
 
 import pytest
 from bestand_pfad import ZUSTAND, abbild, lese_wurzel
+from tabelle_testbestand import schreibe_tabelle
 from vodafone_ohne_sperren import ohne_sperren
 
 from telco_radar.analyze import tco_buendel
@@ -312,6 +313,40 @@ def zeilen_der_seite(o2_bilanz, tmp_path_factory) -> list[tuple[str, str, str]]:
     tco = TcoDB(site.parent / "data" / "state" / "geraete_tco.json")
     tco.upsert_buendel(o2_bilanz.buendel, _HEUTE)
     tco.save(_HEUTE)
+    # Die o2-Saetze der alten Erfassung tragen herleitung
+    # (tarifsumme_minus_geraeterate); die Tabellen-Bruecke verwirft sie
+    # als Schaetzung, die Zeilen fehlten ganz. In Tabellenform stehen
+    # sie hier als die gemessenen Zeilen, wie sie der Tageslauf liefert
+    # (Tarifpreis an der Zeile) - geprueft wird das fehlende Tarifblatt,
+    # nicht die Herleitung. Nur diese Zeilen: der Schnappschuss daneben
+    # aendert an den geprueften Saetzen nichts.
+    state = site.parent / "data" / "state"
+    ids = {b.id for b in o2_bilanz.buendel}
+    buendel = [
+        b
+        for b in json.loads((state / "geraete_tco.json").read_text(encoding="utf-8"))[
+            "buendel"
+        ]
+        if b["id"] in ids
+    ]
+    assert len(buendel) == len(ids), "alle o2-Zeilen in der Tabelle"
+    tarife = [
+        json.loads(z)
+        for z in (state / "tarife.jsonl").read_text(encoding="utf-8").splitlines()
+        if z.strip()
+    ]
+    schreibe_tabelle(
+        site.parent,
+        buendel,
+        {
+            sku: ("Apple iPhone 17 Pro", gb, "silber")
+            for sku, gb in (
+                ("apple-iphone-17-pro-256gb-silber", 256),
+                ("apple-iphone-17-pro-512gb-silber", 512),
+            )
+        },
+        tarife,
+    )
     render_site(site, berichte)
     seite = (site / "data" / "geraete-buendel.html").read_text(encoding="utf-8")
     zeilen = []
@@ -326,22 +361,22 @@ def zeilen_der_seite(o2_bilanz, tmp_path_factory) -> list[tuple[str, str, str]]:
 
 def test_ab_monat_25_ohne_tarifblatt_nennt_keine_tarifquelle(zeilen_der_seite):
     """Prüferbefund zu fb832ba4: die Lücke behauptete eine Tarifquelle, weil die
-    Vorlage den Grund an der Tarif-ID festmachte. Gegenprobe: Unlimited L hat ein
-    Tarifblatt und behält den Quellengrund. Plus-Zeilen (Zweitprodukt) zeigen
-    seit PR #38 M1 keinen Preis und damit keine Zeile "ab Monat 25". Seit 08.12.2026
-    tragen die 36-Raten-Zeilen von Special ihre Zahl (flacher Preis bis zur
-    letzten Rate, Antonio): sie zeigen statt der Lücke die Zeile „ab Monat 25:
-    nicht belegt – der Tarif steht nicht im Tarifbestand“, ebenfalls ohne
-    Tarifquelle."""
+    Vorlage den Grund an der Tarif-ID festmachte. Plus-Zeilen (Zweitprodukt)
+    zeigen seit PR #38 M1 keinen Preis und damit keine Zeile "ab Monat 25".
+    Seit 08.12.2026 gilt der flache gemessene Preis bis zur letzten Rate
+    (Antonio), auch ohne Tarifblatt: Special zeigt ab Monat 25 seinen
+    Zeilenpreis 14,99 € - keine erfundene Lücke und keine behauptete
+    Tarifquelle. Unlimited L (mit Tarifblatt, ohne Preisphasen darin)
+    zeigt denselben Satz mit seinem Preis 39,99 €."""
     ab_monat = [(t, n) for t, n, _ in zeilen_der_seite if n]
     ohne = [z for tarif, z in ab_monat if tarif == _SPECIAL]
     mit = [z for tarif, z in ab_monat if tarif == _L]
     assert not [z for tarif, z in ab_monat if tarif == _L_PLUS]
-    assert len(ohne) == 4 and mit
+    assert ohne == ["ab Monat 25: 14,99 € Tarifgrundpreis"] * 4
+    assert mit == ["ab Monat 25: 39,99 € Tarifgrundpreis"] * 4
     assert not [z for z in ohne + mit if "ab Monat 37" in z]
-    for zeile in ohne:
-        assert "Tarifquelle" not in zeile and "nicht im Tarifbestand" in zeile, zeile
-    assert not [z for z in mit if "nicht im Tarifbestand" in z]
+    assert not [z for z in ohne + mit if "Tarifquelle" in z]
+    assert not [z for z in ohne + mit if "nicht im Tarifbestand" in z]
 
     luecken = [z for tarif, _, z in zeilen_der_seite if tarif == _SPECIAL and z]
     assert len(luecken) == 0

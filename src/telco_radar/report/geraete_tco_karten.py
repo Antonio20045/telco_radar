@@ -470,44 +470,6 @@ def _haendler_geraetepreise(listungen: list) -> dict:
     return out
 
 
-def buendel_aus_listungen(listungen: list) -> list[Buendel]:
-    """Die Buendel, die als LISTUNG im Geraetebestand stehen - heute 1&1.
-
-    1&1 verkauft Geraete ausschliesslich im Tarifbund; sein ld+json nennt
-    EINEN Monatsbetrag fuer Tarif und Geraet (`preis_mit_vertrag_ab`) und
-    die Laufzeit dazu. Genau so wird er gefuehrt: als
-    `Buendel.buendel_monatlich`, ungeteilt.
-
-    DIESE BRUECKE WEICHT VOR GEMESSENEN BUENDELN (S2-C, 09.09.2026):
-    seit der Bündellesart (B4) liefert 1&1 dasselbe Angebot auch als
-    Bündelsatz mit tarif_id, Einmalzahlung und Bereitstellungsgebühr - die
-    Angebots-Dedupe in `modelle()` zieht die gemessene Karte vor
-    (`_angebot_rang`). Eine Listung ohne Bündel-Adapter bleibt dagegen
-    vollgueltig stehen; diese Funktion ist ihre einzige Karte.
-    """
-    fertig = []
-    for e in listungen:
-        betrag = e.get("preis_mit_vertrag_ab")
-        if betrag is None or not (e.get("tarif_referenz") or "").strip():
-            continue
-        try:
-            fertig.append(
-                Buendel(
-                    sku_id=e.get("sku_id", ""),
-                    anbieter=e.get("anbieter", ""),
-                    tarif_name=e["tarif_referenz"],
-                    buendel_monatlich=float(betrag),
-                    laufzeit_monate=e.get("laufzeit_monate"),
-                    zustand=e.get("zustand") or "",
-                    quelle_url=e.get("quelle_url", ""),
-                    abgerufen_am=e.get("abgerufen_am", ""),
-                )
-            )
-        except (TypeError, ValueError) as exc:
-            log.warning("Buendel aus Listung %s uebergangen: %s", e.get("id", "?"), exc)
-    return fertig
-
-
 def _bestandteile_mit_kategorie(posten_je_name: dict) -> list:
     """Die Posten von `kosten_ueber` mit Kostenart - Formatierung, keine Rechnung."""
     posten = []
@@ -1198,7 +1160,6 @@ def _angebot_rang(karte: dict) -> tuple:
     return (
         not karte.get("frisch", True),
         not notbremse.zaehlt(karte),
-        1 if karte.get("aus_listung") else 0,
         -_neuigkeit(karte),
         karte["schnitt_monat"] if karte["schnitt_monat"] is not None else 9e9,
     )
@@ -1272,8 +1233,10 @@ def modelle(
         mid_e = modell_schluessel(e.get("device_id"), e.get("speicher_gb"))
         listungen_je_modell.setdefault(mid_e, []).append(e)
 
-    alle = list(buendel) + buendel_aus_listungen(listungen)
-    listung_ids = {id(b) for b in alle[len(buendel) :]}
+    # Nur Buendel der Preis-Tabelle: Listungs-Buendel (`preis_mit_vertrag_ab`,
+    # 1&1) sind alte Klick-Methode und stehen nicht mehr als Karten da
+    # (12.12.2026); 1&1 bleibt benannte Fehlzeile.
+    alle = list(buendel)
     gruppen: dict = {}
     for b in alle:
         if not isinstance(b, Buendel) or b.ohne_geraet:
@@ -1294,8 +1257,6 @@ def modelle(
             zustand=zustand_des_buendels(b, zustaende),
             heute=heute,
         )
-        if id(b) in listung_ids:
-            karte["aus_listung"] = True
         gruppen.setdefault(
             mid,
             {

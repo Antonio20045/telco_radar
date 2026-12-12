@@ -277,6 +277,29 @@ def test_referenzrechnung_ergibt_ihre_tarifsumme(phasen, tarif_summe):
 def bestand(tmp_path_factory):
     wurzel = tmp_path_factory.mktemp("rechnung-zeile")
     berichte = abbild(wurzel)
+    # Die Preis-Tabelle kann Lückenzeilen tragen (z. B. leerer
+    # Anschlusspreis); der Schnappschuss hat keine mehr, seit 1&1 ohne
+    # Aufteilung nicht in der Tabelle steht. Eine synthetische Zeile in
+    # die Kopie legen: congstar-Klon mit 24 Raten, Anschlusspreis offen.
+    tco_pfad = wurzel / "data" / "state" / "geraete_tco.json"
+    bestand_daten = json.loads(tco_pfad.read_text(encoding="utf-8"))
+    vorlage = next(
+        b
+        for b in bestand_daten["buendel"]
+        if b["anbieter"] == "congstar"
+        and b.get("laufzeit_monate") == 24
+        and b.get("anschlusspreis") is not None
+        and b.get("buendel_monatlich") is None
+    )
+    bestand_daten["buendel"].append(
+        {
+            **vorlage,
+            "id": vorlage["id"] + "-anschluss-offen",
+            "tarif_name": vorlage["tarif_name"] + " (Anschluss offen)",
+            "anschlusspreis": None,
+        }
+    )
+    tco_pfad.write_text(json.dumps(bestand_daten), encoding="utf-8")
     site = wurzel / "site"
     render_site(site, berichte, load_config(wurzel))
     juengste = sorted(berichte.glob("*.json"))[-1]
@@ -329,6 +352,7 @@ def test_o2_zeile_rechnet_wie_die_karte(bestand):
         for k in karten
         if k["anbieter"] == "o2"
         and k["belastbar"]
+        and not k.get("bedingter_tarif")
         and k["rate"] is not None
         and k["raten_laufzeit"] == 24
     ]
@@ -354,9 +378,10 @@ def test_o2_zeile_rechnet_wie_die_karte(bestand):
 
 def test_zeile_ohne_kernzahl_nennt_was_fehlt(bestand):
     """Eine Zeile ohne belastbare Zahl zeigt die gemessenen Posten und benennt
-    den fehlenden, ohne Summe: „Anzahlung nicht genannt“ (1&1). Die 36-Raten-Zeilen
-    von Telekom, Vodafone, o2 und congstar tragen seit 08.12.2026 ihre Zahl: der
-    flache Preis gilt bis zur letzten Rate (Antonio, 08.12.2026)."""
+    den fehlenden, ohne Summe - die Lückenzeile der Fixture (Anschlusspreis
+    offen, s. `bestand`). Die 36-Raten-Zeilen von Telekom, Vodafone, o2 und
+    congstar tragen seit 08.12.2026 ihre Zahl: der flache Preis gilt bis zur
+    letzten Rate (Antonio, 08.12.2026)."""
     _, karten, soup = bestand
     offen = [
         k
@@ -364,9 +389,16 @@ def test_zeile_ohne_kernzahl_nennt_was_fehlt(bestand):
         if not k["belastbar"] and k.get("sku_id") and k.get("rechnung")
     ]
     assert offen, "Bestand ohne Zeile mit Lücke – der Test prüft nichts"
+    erwartet = [
+        luecke
+        for k in offen
+        for luecke in k.get("rechnung_luecken") or []
+        if luecke in ("Anschluss nicht genannt", "Anzahlung nicht genannt")
+    ]
+    assert erwartet, "keine Karte nennt Anschluss/Anzahlung als Lücke"
     texte = [_text(r) for r in soup.select(".gr-bnd-rechnung") if "=" not in _text(r)]
     assert texte and all("nicht genannt" in t for t in texte), texte[:3]
-    assert any("Anzahlung nicht genannt" in t for t in texte), texte[:3]
+    assert any(luecke in t for luecke in erwartet for t in texte), texte[:3]
     assert not any("Monat 25–36" in t for t in texte), texte[:3]
     folge = [
         k
@@ -390,25 +422,17 @@ def test_zeile_ohne_kernzahl_nennt_was_fehlt(bestand):
 
 
 def test_kein_wort_schaetzung_auf_der_geraeteseite(bestand):
-    site, karten, soup = bestand
-    assert any(k.get("schaetzung") for k in karten), "Bestand ohne berechnete Preise"
+    # Die Preis-Tabelle trägt keine Herleitung, die Zahl berechneter Preise
+    # darf also 0 sein - das Wortverbot gilt unabhängig davon.
+    site, _, soup = bestand
     assert "Schätzung" not in soup.get_text()
     assert "Schätzung" not in (site / "geraete.html").read_text(encoding="utf-8")
 
 
-def test_berechneter_preis_sagt_wie(bestand):
-    _, karten, soup = bestand
-    saetze = [_text(s) for s in soup.select("summary .gr-bnd-herleitung")]
-    o2 = [s for s in saetze if s.startswith("o2 nennt den Tarifpreis")]
-    assert o2, f"kein Herleitungssatz für o2: {saetze[:3]}"
-    berechnet = sum(1 for k in karten if k.get("schaetzung"))
-    assert len(saetze) == berechnet
-    gemessen = [
-        z
-        for z in soup.select("details.gr-bnd > summary")
-        if z.select_one(".gr-bnd-herleitung") is None
-    ]
-    assert gemessen, "Gegenprobe: gemessene Zeilen tragen keinen Herleitungssatz"
+# Gestrichen (12.12.2026): Berechnete statt gemessene Tarifpreise
+# (herleitung tarifsumme_minus_geraeterate) sind ein Artefakt der alten
+# Klick-Methode; die Preis-Tabelle misst den Tarifpreis direkt und trägt
+# keine Herleitung.
 
 
 @pytest.mark.parametrize("breite,hoehe", [(1440, 900), (390, 844)])

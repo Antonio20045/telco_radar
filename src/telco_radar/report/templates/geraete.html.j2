@@ -938,7 +938,8 @@
           class="gr-a-prozent wr-prozent{{ ' wr-prozent--negativ' if m.tco_delta is not none and m.tco_delta < 0 else ' wr-prozent--positiv' }}"{%
           if m.tco_delta_anbieter %} title="Vodafone ist am günstigsten – Δ ist der Abstand des günstigsten Wettbewerber-Angebots ({{ haendlername(m.tco_delta_anbieter) }}) zur Vodafone-Referenz"{% endif %}>{{
           m.tco_delta_wort }}</span>{% elif m.tco_delta_leer %}<span
-            class="gr-a-klein" title="{{ m.tco_delta_leer_grund }}">{{ m.tco_delta_leer }}</span>{% else %}–{% endif %}</td>
+            class="gr-a-klein" title="{{ m.tco_delta_leer_grund }}">{{ m.tco_delta_leer }}</span>{% else %}–{% endif %}{%
+          if m.tco_plus_kurz %} <span class="gr-a-klein">{{ m.tco_plus_kurz }}</span>{% endif %}</td>
         <td class="gr-sp--tco" data-k="{{ spalten.band }}"><span class="gr-k-band">{{
           m.tco_band_label or '–' }}</span></td>
       </tr>

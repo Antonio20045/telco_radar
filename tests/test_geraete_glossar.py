@@ -33,10 +33,9 @@ sind die der neuen Struktur:
 
 Alle Tests dieser Datei sind NEU - rot-vor gilt nicht, der alte Stand
 kannte keines der Merkmale. Dieselbe Fixture wie `test_geraete_rahmen`
-(o2 neu und erneuert, Vodafone als Referenzrechnung, optional 1&1 ohne
-Geraetepreis): Sie traegt beide Zeilenarten MIT zwei Preisen (Barpreis-
-und Finanzierungszweig) plus eine Zeile ohne Geraetepreis als
-Gegenprobe.
+(o2 neu und erneuert): Sie traegt die Zeilen MIT zwei Preisen (Barpreis-
+und Finanzierungszweig). Referenzrechnung und 1&1-Zeile sind mit der
+Preis-Tabelle gefallen (12.12.2026, siehe Kommentar im Paradox-Test).
 """
 
 from __future__ import annotations
@@ -113,9 +112,7 @@ def baue_mit_referenzen(tmp_path, weitere: int):
 
 def _zeilen_mit_zwei_preisen(soup):
     """Belastbare Zeilen, die einen GERAETEPREIS tragen (Barpreis oder
-    Finanzierungssumme) - nur sie zeigen das Paradox zweier Zahlen. Die
-    1&1-Zeile der Fixture (ein Monatspreis fuer Tarif und Geraet
-    zusammen, kein Geraetepreis) bleibt bewusst aussen vor.
+    Finanzierungssumme) - nur sie zeigen das Paradox zweier Zahlen.
 
     Seit 10.10.2026 steht die Bündelliste nicht mehr auf der Seite; der
     Aufrufer reicht die Zeilen des Fragments (`lager`)."""
@@ -139,7 +136,7 @@ def test_jede_zeile_mit_zwei_preisen_traegt_die_paradox_zeile(tmp_path):
 
     Seit 10.10.2026 steht die Bündelliste nicht mehr auf der Seite; geprüft
     wird das Fragment."""
-    seite = _baue(tmp_path, eins_und_eins=True)
+    seite = _baue(tmp_path)
     assert not seite.select("#tafel-tco .gr-bnd"), "Bündelzeilen stehen auf der Seite"
     s = lager(tmp_path)
     zeilen = _zeilen_mit_zwei_preisen(s)
@@ -165,12 +162,11 @@ def test_jede_zeile_mit_zwei_preisen_traegt_die_paradox_zeile(tmp_path):
                 assert "gr-bnd" in (ahne.get("class") or []), (
                     "die Paradox-Zeile steckt in einer weiteren Aufklappung"
                 )
-    eins_und_eins = [z for z in s.select(".gr-bnd") if z.get("data-anbieter") == "1&1"]
-    assert eins_und_eins, "die Fixture traegt keine 1&1-Zeile"
-    for zeile in eins_und_eins:
-        assert zeile.select_one(".gr-kk-paradox") is None, (
-            "1&1-Zeile ohne Geraetepreis traegt eine Paradox-Zeile"
-        )
+    # Gelöscht am 12.12.2026: die 1&1-Gegenprobe (Zeile ohne Gerätepreis
+    # trägt keine Paradox-Zeile). „1&1 mit ungeteiltem Monatsbetrag für
+    # Tarif und Gerät gehört nicht zu den sechs Anbietern der
+    # Preis-Tabelle; die Tabelle führt Tarif und Geräterate getrennt,
+    # eine solche Zeile entsteht nicht mehr."
 
 
 def test_die_paradox_zeile_nennt_den_zeitraum_ihrer_raten(tmp_path):

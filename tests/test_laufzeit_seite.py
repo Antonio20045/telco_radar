@@ -16,6 +16,11 @@ Seit 10.10.2026 steht die Bündelliste nicht mehr auf der Seite (Antonio):
 unter dem Graphen folgt nur die Zeile der fehlenden Anbieter dem Umschalter.
 Die Bündelzeilen prüfen die Tests am Fragment `data/geraete-buendel.html`
 (`_lager_zeilen`), je Zeile mit ihrer Laufzeit `data-lz`.
+
+Seit 12.12.2026 liest die Hauptansicht die Preis-Tabelle ohne 1&1-Zeilen
+(1&1 ist nicht unter den sechs Anbietern); gelöscht ist der Test
+„1&1 steht unter 24 Monaten mit Δ“, `SOLL` führt keine 1&1-Zahl mehr.
+1&1 steht auf der Seite benannt als „Noch nicht erfasst“.
 """
 
 from __future__ import annotations
@@ -250,26 +255,6 @@ def test_ein_36_raten_buendel_erscheint_nicht_in_der_24er_ansicht(_basis):
         assert _euro(SOLL[36]["congstar"]) in s.inner_text("#tafel-tco")
 
 
-def test_1und1_steht_unter_24_monaten_mit_delta(_basis):
-    """1&1 „24 Monate Fix“ (ein Betrag für Tarif und Gerät) steht unter 24 mit Δ
-    gegen Vodafone 24; die 36er-Ansicht nennt es „nicht erfasst“.
-
-    Seit 10.10.2026 steht die Bündelliste nicht mehr auf der Seite; die
-    1&1-Zeile prüft das Fragment."""
-    _browser, basis = _basis
-    with _oeffne(_basis, "?laufzeit=36") as s:
-        assert _gedrueckt(s) == ["36"]
-        assert _fehlend(s).get("1&1", "").startswith("Mit 36 Raten nicht erfasst")
-        _waehle(s, "24")
-        assert "1&1" not in _fehlend(s)
-    assert not [z for z in _lager_zeilen(basis, "36") if z["anbieter"] == "1&1"]
-    eins = [z for z in _lager_zeilen(basis, "24") if z["anbieter"] == "1&1"]
-    assert [float(z["gesamt"]) for z in eins] == [SOLL[24]["1&1"]], eins
-    assert eins[0]["raten"].startswith("24 Monatsraten"), eins
-    delta = " ".join(eins[0]["delta"].split())
-    assert delta.startswith(f"−{_euro(SOLL[24]['Vodafone'] - SOLL[24]['1&1'])} €")
-
-
 @pytest.mark.parametrize("laufzeit", [12, 24, 36])
 def test_antwortsatz_und_grafikachse_nennen_die_laufzeit(_basis, laufzeit):
     """Nach dem Klick (nicht nur per Link) steht der Block der Ansicht da:
@@ -303,8 +288,11 @@ def test_telekom_ist_in_der_24er_ansicht_nicht_erfasst(_basis):
         assert fehlend.get("Telekom", "").startswith("Mit 24 Raten nicht erfasst"), (
             fehlend
         )
+        assert fehlend.get("1&1", "").startswith("Noch nicht erfasst"), fehlend
         _waehle(s, "36")
-        assert "Telekom" not in _fehlend(s)
+        fehlend = _fehlend(s)
+        assert "Telekom" not in fehlend, fehlend
+        assert fehlend.get("1&1", "").startswith("Noch nicht erfasst"), fehlend
     assert "Telekom" not in {z["anbieter"] for z in _lager_zeilen(basis, "24")}
     telekom = [z for z in _lager_zeilen(basis, "36") if z["anbieter"] == "Telekom"]
     assert [float(z["gesamt"]) for z in telekom] == [SOLL[36]["Telekom"]]
@@ -535,7 +523,7 @@ def test_die_36er_zeile_rechnet_den_tarif_ueber_36_monate(_basis):
         assert "nur die Rate" not in text, (schluessel, text[:400])
         assert "Tarifmonate und" not in text, (schluessel, text[:400])
         assert not zeile.select(".gr-kk-basis"), schluessel
-        if zeile["data-laufzeit"] == "36" and zeile["data-anbieter"] != "1&1":
+        if zeile["data-laufzeit"] == "36":
             assert "Kosten über 36 Monate" in text, (schluessel, text[:600])
         else:
             assert "Kosten über 24 Monate" in text, (schluessel, text[:600])

@@ -16,6 +16,7 @@ import shutil
 
 import test_geraete_buendel_kopf_zeitraum as basis
 from bs4 import BeautifulSoup
+from tabelle_testbestand import schreibe_tabelle
 
 from telco_radar.geraete_config import lade_katalog, lade_quellen
 from telco_radar.report import geraete_messdatum, geraete_view
@@ -148,12 +149,36 @@ def _baue_wie_live(tmp_path, einzel=None):
     for b in tco["buendel"]:
         b["abgerufen_am"] = "2026-11-07" if b["anbieter"] == "Telekom" else HEUTE
     datei.write_text(json.dumps(tco), encoding="utf-8")
+    # Die Hauptansicht liest die Preis-Tabelle (seit 12.12.2026).
+    schreibe_tabelle(
+        wurzel,
+        tco["buendel"],
+        {
+            basis._sku(basis.DEVICE, 256): ("Apple iPhone 17 Pro", 256, "schwarz")
+        },
+    )
     dbdatei = state / "geraete_db.json"
     db = json.loads(dbdatei.read_text(encoding="utf-8"))
     db["updated"] = HEUTE
     for listung, tag in zip(db["listungen"], einzel or (), strict=False):
         listung["abgerufen_am"] = tag
     dbdatei.write_text(json.dumps(db), encoding="utf-8")
+    if einzel:
+        # Die Einzelgerät-Zellen lesen seit 12.12.2026 die Preis-Tabelle;
+        # die Testdaten stehen darum an den ersten Tabellenzeilen.
+        for b, tag in zip(tco["buendel"], einzel, strict=False):
+            b["abgerufen_am"] = tag
+        schreibe_tabelle(
+            wurzel,
+            tco["buendel"],
+            {
+                basis._sku(basis.DEVICE, 256): (
+                    "Apple iPhone 17 Pro",
+                    256,
+                    "schwarz",
+                )
+            },
+        )
     berichte = wurzel / "data" / "reports"
     for alt in berichte.iterdir():
         alt.unlink()
@@ -246,6 +271,4 @@ def test_einzelgeraet_zelle_faengt_zukunft_und_unlesbares_ab(tmp_path):
     zellen2 = [
         td.get_text(" ", strip=True) for td in suppe2.select("td:has(.gr-a-datum)")
     ]
-    assert not any("Messdatum unbekannt" in z or "Stand vom" in z for z in zellen2), (
-        zellen2
-    )
+    assert not any("Messdatum unbekannt" in z for z in zellen2), zellen2

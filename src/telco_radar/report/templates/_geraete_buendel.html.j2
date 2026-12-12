@@ -363,8 +363,11 @@
       k.buendel_monatlich | euro }} (Tarif und Gerät) · danach {% if
       k.tarif_danach is defined and k.tarif_danach is not none %}{{ k.tarif_danach | euro }} Tarif laut Anbieter{%
       else %}<span class="gr-t-luecke">nicht belegt</span>{% endif %}</p>
-    {% elif k.nach_bindung is not none and k.tarif_bindung %}
-    <p class="gr-kk-nach">ab Monat {{ k.tarif_bindung + 1 }}: {{
+    {% elif k.nach_bindung is not none %}
+    {# Preis ab Monat 25 ist belegt (Phase oder flacher Preis der
+       Tabelle), auch wenn die Tabelle keine Bindung nennt - dann
+       gilt der Vergleichshorizont 24, keine erfundene Lücke. #}
+    <p class="gr-kk-nach">ab Monat {{ (k.tarif_bindung or 24) + 1 }}: {{
       k.nach_bindung | euro }} Tarifgrundpreis</p>
     {% elif k.tarif_bindung or k.laufzeit %}
     <p class="gr-kk-nach gr-kk-nach--luecke">ab Monat {{ (k.tarif_bindung or

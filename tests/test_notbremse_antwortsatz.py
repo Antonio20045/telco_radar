@@ -1,13 +1,15 @@
 """Notbremse im Antwortsatz: „führt nur Vodafone“ nur ohne Wettbewerber im Band.
 
-Zählt im Band nur Vodafone, stehen dort aber Wettbewerber mit Schätzung oder
-abgelaufener Aktion, nimmt die Notbremse deren Zahl aus dem Vergleich, nicht ihr
-Angebot vom Markt. Der Satz sagt dann „steht nur Vodafone im Vergleich“ und nennt
-die übrigen benannt („Nicht im Vergleich: o2 (nicht direkt genannt)“), statt
-Exklusivität vorzutäuschen (harte Regel 6). Fund des Prüfers am Bestand vom
-2026-10-03: 53 Paare.
+Zählt im Band nur Vodafone, stehen dort aber gesperrte Wettbewerber (o2
+„Plus“ mit Zweitprodukt-Rabatt oder abgelaufene Aktion), nimmt die Notbremse
+deren Zahl aus dem Vergleich, nicht ihr Angebot vom Markt. Der Satz sagt dann
+„steht nur Vodafone im Vergleich“ und nennt die übrigen benannt („Nicht im
+Vergleich: o2 (Plus: …)“), statt Exklusivität vorzutäuschen (harte Regel 6).
 
-Eigenes Orakel aus den Rohsätzen (``herleitung``, eingerechnete Aktion mit
+Seit 12.12.2026 liest die Hauptansicht die Preis-Tabelle, nicht den alten
+Bestand; die Schätzung (``herleitung``) der toten Klick-Methode steht darin
+nicht mehr, gesperrt ist o2 über den Tarifnamen („Plus“). Eigenes Orakel aus
+den Rohsätzen (``ist_bedingter_tarif``, eingerechnete Aktion mit
 ``gueltig_bis`` vor dem Bezugstag); fester Bezugstag, nie das heutige Datum.
 """
 
@@ -21,6 +23,7 @@ import shutil
 import pytest
 from bestand_pfad import ZUSTAND, lese_wurzel
 
+from telco_radar.analyze.geraete_pruefstatus import ist_bedingter_tarif
 from telco_radar.geraete_config import lade_katalog, lade_quellen
 from telco_radar.report import geraete_view
 
@@ -30,7 +33,11 @@ NUR_VODAFONE = "führt nur Vodafone"
 
 @pytest.fixture(scope="module")
 def bestand(tmp_path_factory):
-    zustand = tmp_path_factory.mktemp("notbremse-antwort") / "state"
+    # Als data/state unter einer Wurzel: die Hauptansicht liest die
+    # Preis-Tabelle unter outputs/poc-daten derselben Wurzel (die
+    # Fixture-Brücke übersetzt den alten Bestand dorthin); ein bloßes
+    # state daneben fände keine Tabelle und bliebe benannt leer.
+    zustand = tmp_path_factory.mktemp("notbremse-antwort") / "data" / "state"
     shutil.copytree(ZUSTAND, zustand)
     wurzel = lese_wurzel()
     geraete = geraete_view.aufbereiten(
@@ -41,15 +48,40 @@ def bestand(tmp_path_factory):
 
 
 def _zaehlt_nicht(roh: dict) -> str:
-    """„Schätzung“, „Aktion abgelaufen“ oder leer (zählt)."""
-    if str(roh.get("herleitung") or "").strip():
-        return "nicht direkt genannt"
+    """„Plus“, „Aktion abgelaufen“ oder leer (zählt).
+
+    Sätze mit ``herleitung`` (Schätzung der toten Klick-Methode) oder
+    ``buendel_monatlich`` (1&1 ohne Aufteilung) stehen nicht in der
+    Preis-Tabelle und damit auf keiner Karte - sie sperren hier nichts.
+    """
+    if roh.get("herleitung") or roh.get("buendel_monatlich") is not None:
+        return ""
+    if ist_bedingter_tarif(roh["anbieter"], roh["tarif_name"]):
+        return "Plus"
     if any(
         a.get("eingerechnet") and a.get("gueltig_bis") and a["gueltig_bis"] < HEUTE
         for a in roh.get("aktionen") or []
     ):
         return "Aktion abgelaufen"
     return ""
+
+
+def _grund_genannt(grund: str, genannt: list[str]) -> bool:
+    """Steht der Orakel-Grund in der Klammer? Plus nennt der Satz mit
+    Betrag („Plus: x € günstiger mit Zweitprodukt“, Betrag aus den
+    Tabellenzeilen abgeleitet) oder ohne Betrag als „Rabatt nur mit
+    Zweitprodukt“ - beides ist dieselbe Marke."""
+    return any(
+        eintrag == grund
+        or (
+            grund == "Plus"
+            and (
+                eintrag.startswith("Plus:")
+                or eintrag == "Rabatt nur mit Zweitprodukt"
+            )
+        )
+        for eintrag in genannt
+    )
 
 
 def _andere_gesperrt(
@@ -141,11 +173,14 @@ def test_satz_nennt_die_gesperrten_wettbewerber_mit_grund(bestand):
             f"{a} ({g})"
             for a, gruende in andere.items()
             for g in gruende
-            if g not in _gruende_von(teil, a)
+            if not _grund_genannt(g, _gruende_von(teil, a))
         ]
         if "steht nur Vodafone im Vergleich" not in satz or fehlt:
             ohne_namen.append(f"{p['modell']}/{p['band']}: „{satz}“ – fehlt {fehlt}")
-    assert faelle, "Fall fehlt: kein Band, in dem neben Vodafone nur Schätzungen stehen"
+    assert faelle, (
+        "Fall fehlt: kein Band, in dem neben Vodafone nur gesperrte "
+        "Wettbewerber stehen"
+    )
     assert not ohne_namen, (
         f"{len(ohne_namen)} von {faelle} Sätzen nennen die gesperrten Wettbewerber "
         f"nicht, z. B. {ohne_namen[:2]}"

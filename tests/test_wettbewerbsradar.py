@@ -36,7 +36,7 @@ import pathlib
 
 import pytest
 import yaml
-from bestand_pfad import ZUSTAND, lese_wurzel
+from bestand_pfad import abbild, lese_wurzel
 from bs4 import BeautifulSoup
 
 from telco_radar.geraete_config import lade_katalog, lade_quellen
@@ -979,12 +979,23 @@ def test_die_geraeteseite_traegt_den_fusslink(tmp_path):
 
 
 @pytest.fixture(scope="module")
-def echt():
+def echt(tmp_path_factory):
     """Dieselben drei Eingaben, die `render_site` an `radar()` reicht -
     nicht weniger (CLAUDE.md §6: render_site ohne cfg rendert halbe
-    Seiten; hier steht der ganze Stack wie in der Pipeline)."""
+    Seiten; hier steht der ganze Stack wie in der Pipeline).
+
+    Der Schnappschuss liegt als Abbild (`data/state` unter einer Wurzel),
+    nicht als nacktes `state/`: Die Hauptansicht liest die Preis-Tabelle
+    unter der Wurzel, und die Test-Bruecke uebersetzt den alten Bestand
+    nur in dieser Lage in Tabellenform - nackt war sie leer (congstar in
+    0 Gruppen, kein Band-Paar)."""
+    wurzel = tmp_path_factory.mktemp("radar_echt")
+    abbild(wurzel)
     view = geraete_view.aufbereiten(
-        ZUSTAND, lade_quellen(WURZEL), lade_katalog(lese_wurzel()), heute=HEUTE
+        wurzel / "data" / "state",
+        lade_quellen(WURZEL),
+        lade_katalog(lese_wurzel()),
+        heute=HEUTE,
     )
     radar = wr.radar(
         view["tco"], view["vergleich"]["ohne_vertrag"], view["quellenlage"]

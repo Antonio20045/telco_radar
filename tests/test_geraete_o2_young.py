@@ -360,6 +360,10 @@ def _baue_seite(tmp_path, saetze, billig: bool | None):
         SEITEN_HEUTE,
     )
     db.save(SEITEN_HEUTE)
+    # Die Hauptansicht liest die Preis-Tabelle; die erste Fixture-Runde hat
+    # sie schon ohne Young geschrieben. Löschen, damit die Brücke sie aus
+    # dem ergänzten Bestand (inkl. kundengruppe Young) neu baut.
+    (wurzel / "outputs" / "poc-daten" / "tabelle-alle.csv").unlink(missing_ok=True)
     shutil.rmtree(site)
     render_site(site, wurzel / "data" / "reports")
     return site

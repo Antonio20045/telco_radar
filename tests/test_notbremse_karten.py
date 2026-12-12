@@ -1,10 +1,15 @@
-"""Notbremse der Geräteseite: eine Schätzung geht nie in Sieger oder Δ ein.
+"""Notbremse der Geräteseite: eine gesperrte Karte geht nie in Sieger oder Δ ein.
 
-Ein Bündel mit ``herleitung`` (1&1 aus dem Tarifraster, o2 aus Tarifsumme
-minus Geräterate) stand so nie auf der Anbieterseite. Es bleibt als Zeile
-sichtbar, aber keine Karte daraus trägt ein Δ zu Vodafone, und kein Modell
-nennt es als günstigsten Tarif. Gemessen am Bestand vom 2026-10-03 über den
-öffentlichen Eingang ``geraete_view.aufbereiten``.
+Ein gesperrtes Bündel (o2 „Plus“ mit Zweitprodukt-Rabatt oder abgelaufene
+Aktion im Preis) bleibt als Zeile sichtbar, aber keine Karte daraus trägt
+ein Δ zu Vodafone, und kein Modell nennt es als günstigsten Tarif. Gemessen
+am Bestand vom 2026-10-03 über den öffentlichen Eingang
+``geraete_view.aufbereiten``.
+
+Seit 12.12.2026 liest die Hauptansicht die Preis-Tabelle; die Schätzung
+(``herleitung``) der toten Klick-Methode steht darin nicht mehr, gesperrt
+ist o2 über den Tarifnamen („Plus“). Das Orakel kennt dieselben zwei Gründe
+aus den Rohsätzen.
 """
 
 from __future__ import annotations
@@ -15,11 +20,12 @@ import shutil
 import pytest
 from bestand_pfad import ZUSTAND, lese_wurzel
 
+from telco_radar.analyze.geraete_pruefstatus import ist_bedingter_tarif
 from telco_radar.geraete_config import lade_katalog, lade_quellen
 from telco_radar.report import geraete_view
 
 HEUTE = "2026-10-03"
-MELDUNG = "Schätzung: erwartet kein Δ und kein Sieger"
+MELDUNG = "Gesperrte Karte: erwartet kein Δ und kein Sieger"
 
 
 def _schluessel(sku, anbieter, tarif, laufzeit) -> tuple:
@@ -27,50 +33,70 @@ def _schluessel(sku, anbieter, tarif, laufzeit) -> tuple:
     return (*texte, laufzeit)
 
 
+def _gesperrt(satz: dict) -> bool:
+    """Sperrt die Notbremse den Rohsatz - o2 „Plus“ oder abgelaufene Aktion?
+
+    Sätze mit ``herleitung`` (Schätzung der toten Klick-Methode) oder
+    ``buendel_monatlich`` (1&1 ohne Aufteilung) stehen nicht in der
+    Preis-Tabelle und damit auf keiner Karte."""
+    if satz.get("herleitung") or satz.get("buendel_monatlich") is not None:
+        return False
+    if ist_bedingter_tarif(satz["anbieter"], satz["tarif_name"]):
+        return True
+    return any(
+        a.get("eingerechnet") and a.get("gueltig_bis") and a["gueltig_bis"] < HEUTE
+        for a in satz.get("aktionen") or []
+    )
+
+
 @pytest.fixture(scope="module")
 def bestand(tmp_path_factory):
-    zustand = tmp_path_factory.mktemp("notbremse") / "state"
+    # Als data/state unter einer Wurzel: die Hauptansicht liest die
+    # Preis-Tabelle unter outputs/poc-daten derselben Wurzel (die
+    # Fixture-Brücke übersetzt den alten Bestand dorthin); ein bloßes
+    # state daneben fände keine Tabelle und bliebe benannt leer.
+    zustand = tmp_path_factory.mktemp("notbremse") / "data" / "state"
     shutil.copytree(ZUSTAND, zustand)
     saetze = json.loads((ZUSTAND / "geraete_tco.json").read_text(encoding="utf-8"))
-    geschaetzt = {
+    gesperrt = {
         _schluessel(s["sku_id"], s["anbieter"], s["tarif_name"], s["laufzeit_monate"])
         for s in saetze["buendel"]
-        if (s.get("herleitung") or "").strip()
+        if _gesperrt(s)
     }
     wurzel = lese_wurzel()
     geraete = geraete_view.aufbereiten(
         zustand, lade_quellen(wurzel), lade_katalog(wurzel), heute=HEUTE
     )
-    return geraete["tco"]["modelle"], geschaetzt
+    return geraete["tco"]["modelle"], gesperrt
 
 
-def _ist_schaetzung(karte: dict, geschaetzt: set) -> bool:
+def _ist_gesperrt(karte: dict, gesperrt: set) -> bool:
     if karte.get("aus_listung") or not karte.get("sku_id"):
         return False
     sku, anbieter, tarif = karte["sku_id"], karte["anbieter"], karte["tarif"]
-    return _schluessel(sku, anbieter, tarif, karte["raten_laufzeit"]) in geschaetzt
+    return _schluessel(sku, anbieter, tarif, karte["raten_laufzeit"]) in gesperrt
 
 
-def test_bestand_traegt_schaetzungen_auf_der_seite(bestand):
-    modelle, geschaetzt = bestand
-    assert len(geschaetzt) > 100, "Bestand ohne abgeleitete Bündel"
+def test_bestand_traegt_gesperrte_karten_auf_der_seite(bestand):
+    modelle, gesperrt = bestand
+    assert len(gesperrt) > 100, "Bestand ohne gesperrte Bündel"
     alle = [k for m in modelle for k in m["karten"]]
-    zeilen = [k for k in alle if _ist_schaetzung(k, geschaetzt)]
-    assert {k["anbieter"] for k in zeilen} >= {"1&1", "o2"}, (
-        "Schätzungen sollen als Zeile sichtbar bleiben, nicht verschwinden"
+    zeilen = [k for k in alle if _ist_gesperrt(k, gesperrt)]
+    assert {k["anbieter"] for k in zeilen} >= {"o2", "congstar"}, (
+        "Gesperrte Karten sollen als Zeile sichtbar bleiben, nicht verschwinden"
     )
 
 
-def test_schaetzung_ohne_delta_und_nie_sieger(bestand):
-    modelle, geschaetzt = bestand
+def test_gesperrte_ohne_delta_und_nie_sieger(bestand):
+    modelle, gesperrt = bestand
     mit_delta = []
     sieger = []
     for modell in modelle:
-        schaetzungen = [k for k in modell["karten"] if _ist_schaetzung(k, geschaetzt)]
+        gesperrte = [k for k in modell["karten"] if _ist_gesperrt(k, gesperrt)]
         mit_delta += [
             f"{modell['id']} {k['anbieter']} {k['tarif']} {k['raten_laufzeit']}: "
             f"Δ {k['delta']['betrag']}"
-            for k in schaetzungen
+            for k in gesperrte
             if k.get("delta") is not None
         ]
         antwort = modell["antwort"]
@@ -82,22 +108,22 @@ def test_schaetzung_ohne_delta_und_nie_sieger(bestand):
             if k["anbieter"] == antwort["tarif_anbieter"]
             and k["gesamt"] == antwort["tarif_gesamt"]
         ]
-        if traeger and all(_ist_schaetzung(k, geschaetzt) for k in traeger):
+        if traeger and all(_ist_gesperrt(k, gesperrt) for k in traeger):
             wer, wieviel = antwort["tarif_anbieter"], antwort["tarif_gesamt"]
             sieger.append(f"{modell['id']}: {wer} {wieviel}")
     assert not mit_delta and not sieger, (
         f"{MELDUNG} – {len(mit_delta)} Karten mit Δ (z. B. {mit_delta[:3]}), "
-        f"{len(sieger)} Modelle mit Schätzung als Sieger (z. B. {sieger[:3]})"
+        f"{len(sieger)} Modelle mit gesperrter Karte als Sieger (z. B. {sieger[:3]})"
     )
 
 
 def test_gemessene_karten_behalten_delta_und_sieger(bestand):
-    modelle, geschaetzt = bestand
+    modelle, gesperrt = bestand
     gemessen_mit_delta = [
         k
         for m in modelle
         for k in m["karten"]
-        if k.get("delta") is not None and not _ist_schaetzung(k, geschaetzt)
+        if k.get("delta") is not None and not _ist_gesperrt(k, gesperrt)
     ]
     mit_sieger = [m for m in modelle if m["antwort"]["tarif_gesamt"] is not None]
     assert gemessen_mit_delta, "gemessene Karten verlieren ihr Δ"

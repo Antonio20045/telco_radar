@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - 'src/telco_radar/report/**'
+      # Die Preis-Tabelle des Tageslaufs: ohne diesen Pfad löste der
+      # Daten-Commit keine Veröffentlichung aus (12.12.2026).
+      - 'outputs/poc-daten/**'
       - 'tests/test_geraete_zeitfenster.py'
       - '.github/workflows/publish-site.yml'
   workflow_dispatch:
