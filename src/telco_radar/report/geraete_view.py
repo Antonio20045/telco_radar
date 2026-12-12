@@ -1795,7 +1795,12 @@ def aufbereiten(state_dir: Path, quellen, katalog, heute: str = "") -> dict:
         lesbar=stand.lesbar,
         tarife=tarife_je_id,
         anbieter_typen=typen_der_anbieter(quellen.anbieter, {}),
-        tco_historie=None,
+        # Neue Serie aus der Tabelle: keine springenden Werte bekannt,
+        # die Sprungpruefung macht das Tor des Tageslaufs. `None`
+        # hiesse "Historie nicht gelesen" und naehme jeder Zeile eines
+        # unbegrenzten Tarifs ihr Band (XL), obwohl die Zeile gemessen
+        # ist (12.12.2026).
+        tco_historie={"schwankend": []},
         heute=tco_heute,
         anbieter_anzeige=anzeige,
     )

@@ -35,6 +35,13 @@ Was die Tabelle nicht hergibt, wird nicht erfunden: keine
 SIM-only-Referenzen, keine Klick-Erfassung, kein Tarif-Stamm (also
 keine Tarifbänder), keine Historie. Die Seite nennt diese Lücken
 über ihre bestehenden Leerzustände.
+
+Zwei Angaben stehen in der Tabelle, ohne als eigenes Feld dazustehen,
+und werden hier an der Grenze abgeleitet, nicht erfunden: der
+o2-Plus-Abstand (`plus_vorteil`, Regel wie `tco_plus.vermerke` -
+Plus- und Nicht-Plus-Zeile stehen nebeneinander in der Tabelle) und
+mehrere Aktionen je Zeile (eine je Zeile der Aktions-Spalte, siehe
+`_aktionen`).
 """
 
 from __future__ import annotations
@@ -46,7 +53,14 @@ from collections import defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from ..geraete_model import Geraet, device_id as _device_id, zustand_aus_titel
+from ..analyze.geraete_pruefstatus import ist_bedingter_tarif
+from ..geraete_model import (
+    Geraet,
+    device_id as _device_id,
+    normalisiere,
+    zustand_aus_titel,
+)
+from ..tco_plus import ohne_merkmal
 from ..tco_schluessel import buendel_id
 from .geraete_einmal import ZAHLWEISE_EINMAL, tabelle_pfad
 
@@ -77,7 +91,17 @@ _HERSTELLER = {
 
 _PHASEN_RE = re.compile(r"Monat (\d+)-(\d+|offen):\s*([\d.]+)")
 _AKTION_RE = re.compile(
-    r"^(\w+) \(([\d.]+) EUR, eingerechnet: (ja|nein)\): (.*)$", re.S
+    r"^(\w+) \(([\d.]+) EUR, eingerechnet: (ja|nein)"
+    r"(?:, gültig bis: (\d{4}-\d{2}-\d{2}))?\): (.*)$",
+    re.S,
+)
+# Trenner mehrerer Aktionen in einer Zelle: der Zeilenumbruch vor dem
+# nächsten Aktions-Kopf. Ein Umbruch IN einer Bedingung trennt nicht,
+# und die echte Tabelle (eine Aktion je Zeile, Bedingung kann „; "
+# enthalten) bleibt unverändert lesbar.
+_AKTION_TRENNER_RE = re.compile(
+    r"\n(?=\w+ \([\d.]+ EUR, eingerechnet: (?:ja|nein)"
+    r"(?:, gültig bis: \d{4}-\d{2}-\d{2})?\): )"
 )
 _SPEICHER_RE = re.compile(r"(\d+)\s*gb")
 
@@ -219,28 +243,92 @@ def _phasen(text: str, quelle_url: str, abgerufen_am: str) -> list[dict]:
 def _aktionen(text: str, quelle_url: str) -> list[dict]:
     """Die Aktions-Spalte der Tabelle als Aktions-Sätze.
 
-    Form: „wechselbonus (50.00 EUR, eingerechnet: nein): <Bedingung>“.
-    Was nicht in dieser Form steht, fällt mit Protokoll weg - eine
-    unlesbare Aktion darf keinen gemessenen Preis kosten, und erfunden
-    wird keine. Quelle ist die Beleg-Adresse der Zeile.
+    Form je Aktion: „wechselbonus (50.00 EUR, eingerechnet: nein):
+    <Bedingung>“, optional „, gültig bis: JJJJ-MM-TT“ vor der
+    schließenden Klammer (die echte Tabelle nennt das Datum bisher
+    nicht - ohne es bleibt `gueltig_bis` leer, nicht geraten).
+    Mehrere Aktionen einer Zeile stehen je auf einer eigenen Zeile
+    der Zelle (Zeilenumbruch als Trenner, `_AKTION_TRENNER_RE`); die
+    echte Tabelle trägt eine Aktion je Zeile und bleibt unverändert
+    lesbar, auch wenn ihre Bedingung „; “ enthält. Was nicht in
+    dieser Form steht, fällt mit Protokoll weg - eine unlesbare
+    Aktion darf keinen gemessenen Preis kosten, und erfunden wird
+    keine. Quelle ist die Beleg-Adresse der Zeile.
     """
     text = (text or "").strip()
     if not text:
         return []
-    treffer = _AKTION_RE.match(text)
-    if treffer is None:
-        log.warning("Tabellen-Aktion unlesbar, uebergangen: %r", text[:80])
-        return []
-    art, betrag, eingerechnet, bedingung = treffer.groups()
-    return [
-        {
-            "art": art,
-            "betrag": float(betrag),
-            "eingerechnet": eingerechnet == "ja",
-            "bedingung": bedingung.strip(),
-            "quelle_url": quelle_url,
-        }
-    ]
+    aktionen = []
+    for teil in _AKTION_TRENNER_RE.split(text):
+        treffer = _AKTION_RE.match(teil.strip())
+        if treffer is None:
+            log.warning(
+                "Tabellen-Aktion unlesbar, uebergangen: %r", teil.strip()[:80]
+            )
+            continue
+        art, betrag, eingerechnet, gueltig_bis, bedingung = treffer.groups()
+        aktionen.append(
+            {
+                "art": art,
+                "betrag": float(betrag),
+                "eingerechnet": eingerechnet == "ja",
+                "bedingung": bedingung.strip(),
+                "quelle_url": quelle_url,
+                "gueltig_bis": gueltig_bis or "",
+            }
+        )
+    return aktionen
+
+
+def _plus_vorteile(buendel: list[dict]) -> None:
+    """`plus_vorteil` an den Plus-Sätzen, aus den Tabellenzeilen selbst.
+
+    Dieselbe Regel wie `tco_plus.vermerke` (dort setzte der alte
+    Gerätelauf das Feld): Gegenstück ist die Zeile desselben
+    Anbieters, derselben SKU, Ratenlaufzeit, desselben Zustands und
+    Messtags, deren Tarifname der Plus-Name ohne das Merkmalwort ist
+    (`ohne_merkmal`). Der Abstand ist Monatsbetrag (Tarif plus
+    Geräterate) des Gegenstücks minus den der Plus-Zeile. Fehlt das
+    Gegenstück, ist es mehrdeutig, fehlt ein Monatsbetrag oder ist
+    der Abstand nicht positiv, bleibt das Feld `None` - die Seite
+    sagt dann „Rabatt nur mit Zweitprodukt“ ohne Betrag.
+    """
+
+    def schluessel(satz: dict, name: str) -> tuple:
+        return (
+            normalisiere(satz["anbieter"]),
+            satz["sku_id"],
+            satz["laufzeit_monate"],
+            satz["zustand"],
+            satz["abgerufen_am"],
+            " ".join(name.split()),
+        )
+
+    def monat(satz: dict) -> float | None:
+        if satz["tarif_monatlich"] is None or satz["geraet_monatsrate"] is None:
+            return None
+        return float(satz["tarif_monatlich"]) + float(satz["geraet_monatsrate"])
+
+    gegenstuecke: dict[tuple, list[dict]] = defaultdict(list)
+    for satz in buendel:
+        if not ist_bedingter_tarif(satz["anbieter"], satz["tarif_name"]):
+            gegenstuecke[schluessel(satz, satz["tarif_name"])].append(satz)
+    for satz in buendel:
+        satz["plus_vorteil"] = None
+        if not ist_bedingter_tarif(satz["anbieter"], satz["tarif_name"]):
+            continue
+        ziel = schluessel(
+            satz, ohne_merkmal(satz["anbieter"], satz["tarif_name"])
+        )
+        kandidaten = gegenstuecke.get(ziel, [])
+        if len(kandidaten) != 1:
+            continue
+        eigen, gegen = monat(satz), monat(kandidaten[0])
+        if eigen is None or gegen is None:
+            continue
+        betrag = round(gegen - eigen, 2)
+        if betrag > 0:
+            satz["plus_vorteil"] = betrag
 
 
 def _kundengruppe(wert: str) -> str | None:
@@ -259,20 +347,19 @@ def lies(repo_wurzel, katalog) -> Tabellenstand:
     """
     pfad = tabelle_pfad(repo_wurzel)
     try:
-        handle = pfad.open(newline="", encoding="utf-8")
-    except OSError as exc:
+        with pfad.open(newline="", encoding="utf-8") as handle:
+            zeilen = [
+                z
+                for z in csv.DictReader(handle)
+                if (z.get("zahlweise") or "").strip() != ZAHLWEISE_EINMAL
+            ]
+    except (OSError, UnicodeDecodeError, csv.Error) as exc:
         return Tabellenstand(
             fehler=(
                 "Die Preis-Tabelle konnte nicht gelesen werden "
-                f"({pfad}: {exc.strerror or exc})."
+                f"({pfad}: {getattr(exc, 'strerror', None) or exc})."
             )
         )
-    with handle:
-        zeilen = [
-            z
-            for z in csv.DictReader(handle)
-            if (z.get("zahlweise") or "").strip() != ZAHLWEISE_EINMAL
-        ]
     if not zeilen:
         return Tabellenstand(
             fehler="Die Preis-Tabelle enthaelt keine Raten-Zeile."
@@ -386,6 +473,21 @@ def lies(repo_wurzel, katalog) -> Tabellenstand:
             "Preis-Tabelle: %d Raten-Zeilen ohne Anbieter/Tarif/Geraet verworfen",
             verworfen,
         )
+    if not buendel:
+        # Zeilen da, aber keine lesbare Raten-Zeile (falsche Kopfzeile,
+        # abgebrochener Schreibvorgang): benannt unlesbar statt
+        # lesbar-leer - sonst sähe eine kaputte Datei aus wie eine
+        # leere Datenlage (Fehlerklasse B6).
+        return Tabellenstand(
+            fehler=(
+                "Die Preis-Tabelle enthaelt keine lesbare Raten-Zeile "
+                f"({verworfen} von {len(zeilen)} Zeilen ohne "
+                "Anbieter/Tarif/Geraet)."
+            ),
+            zeilen=len(zeilen),
+            verworfen=verworfen,
+        )
+    _plus_vorteile(buendel)
     # Nur lesbare ISO-Tage zählen als Messstand - ein unlesbares Datum
     # darf den Stichtag nicht nach oben ziehen (fail-closed).
     tage = [
