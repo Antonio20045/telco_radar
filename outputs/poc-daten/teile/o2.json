@@ -2,10 +2,12 @@
   "anbieter": "o2",
   "modelle_soll": 71,
   "modelle_gelesen": 71,
-  "zaehlbasis": "71 von 71 aus dem Katalog, Stand 2026-12-08",
+  "zaehlbasis": "71 von 71 aus dem Katalog, Stand 2026-12-12",
   "zeilen": 1733,
-  "zeilen_mit_gesamtkosten": 1733,
-  "luecken": {},
+  "zeilen_mit_gesamtkosten": 1693,
+  "luecken": {
+    "Anschlusspreis": 40
+  },
   "fehler": [],
   "modelle_ohne_zeile": [],
   "young": {
@@ -16,15 +18,14 @@
     "referenz_tarife": 6,
     "angeboten": 60,
     "gemessen": 10,
+    "anschluss_offen": 50,
     "abgeleitet": 50,
-    "anschluss_offen": 0,
     "nicht_erfasst": 0,
     "zeilen": 60,
-    "frist": 0,
-    "hinweis": "Stand Lauf: 10 Young-S-Zeilen ohne Anschluss. Nachmessung 08.12.2026 hat alle 10 geschlossen (Young S: 39,99 Euro, gemessen; die 50 anderen Young-Zeilen hatten ihren Anschluss 0,00 Euro schon aus den Tarif-Fussnoten). Stand jetzt: 0 offen."
+    "frist": 0
   },
   "pruefungen": {
-    "gemessen_am": "2026-12-08",
+    "gemessen_am": "2026-12-12",
     "sitemap": {
       "status": "gelesen",
       "url": "https://www.o2online.de/e-shop/sitemap.xml",
@@ -50,11 +51,7 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-ipad-pro-13-m5-wifi",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-ipad-11gen-a16-wifi",
+          "slug": "apple-macbook-neo",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -62,35 +59,15 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
+          "slug": "apple-ipad-air-11-m4-wifi",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
           "slug": "samsung-galaxy-tab-s10-lite-5g",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-ipad-air-13-m4-wifi",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-macbook-air-15-m5",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-ipad-air-13-m4-5g",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-ipad-pro-11-m5-wifi",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "samsung-galaxy-tab-s12-ultra-5g",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-macbook-air-13-m5",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-ipad-air-11-m4-wifi",
+          "slug": "apple-ipad-11gen-a16-wifi",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -98,15 +75,7 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-ipad-pro-11-m5-5g",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-ipad-pro-13-m5-5g",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-macbook-neo",
+          "slug": "apple-macbook-air-13-m5",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -114,7 +83,79 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
+          "slug": "apple-ipad-pro-13-m5-5g",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-ipad-pro-11-m5-5g",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-ipad-air-13-m4-5g",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-macbook-air-15-m5",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
           "slug": "samsung-galaxy-tab-s11-5g",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-ipad-pro-11-m5-wifi",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-ipad-pro-13-m5-wifi",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-tab-s12-ultra-5g",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-ipad-air-13-m4-wifi",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-watch9-lte-40",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-watch-ultra-64gb",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-s12-5g-42-alu",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "xplora-x6-play-kidswatch-2025",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-s12-gps-46-alu",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-ultra-3-schwarz",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-watch-ultra2",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-watch9-lte-44mm",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-ultra-4-5g-natur",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-s12-5g-46-alu",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -126,23 +167,7 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "samsung-galaxy-watch-ultra2",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "samsung-galaxy-watch-ultra-64gb",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-watch-ultra-4-5g-schwarz",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-watch-s12-gps-42-alu",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "samsung-galaxy-buds4-pro",
+          "slug": "apple-watch-se-3-lte-40-alu-2026",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -150,39 +175,11 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "samsung-galaxy-watch9-lte-40",
+          "slug": "samsung-galaxy-buds4-pro",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-watch-se-3-lte-40-alu-2026",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-watch-s12-gps-46-alu",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "xplora-x6-play-kidswatch-2025",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "samsung-galaxy-watch9-lte-44mm",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "meta-quest-3s",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-watch-s12-5g-46-alu",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-watch-ultra-3-schwarz",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-watch-ultra-4-5g-natur",
+          "slug": "apple-watch-s12-gps-42-alu",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -190,7 +187,11 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-watch-s12-5g-42-alu",
+          "slug": "apple-watch-ultra-4-5g-schwarz",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "meta-quest-3s",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         }
       ],
@@ -199,8 +200,7 @@
         "samsung galaxy s23",
         "samsung galaxy xcover 7 ee",
         "samsung galaxy xcover7 pro ee"
-      ],
-      "hinweis": "Neu gerechnet mit korrigiertem Normalisierer (Klammern wie (4a) bleiben, 5G und + werden angeglichen, Galaxy-Tab als kein Handy) - der Lauf hatte fuenf Sitemap-Modelle faelschlich als fehlend gemeldet. 4 Katalog-Modelle stehen nicht in der Sitemap (Pixel 11 Pro Fold, S23, Xcover 7 EE, XCover7 Pro EE): die Sitemap ist keine vollstaendige Liste, der Katalog versteckt kein Modell."
+      ]
     },
     "json_ld_listen": [
       {
@@ -326,14 +326,13 @@
     ]
   },
   "nachmessung": {
-    "gemessen_am": "2026-12-08",
-    "adressen_gemessen": 10,
+    "gemessen_am": "2026-12-12",
+    "adressen_gemessen": 68,
     "zaehler": {
-      "gemessen": 10,
+      "gemessen": 68,
       "widerspricht": 0,
       "nicht_gelesen": 0,
       "fehler": 0
-    },
-    "reparatur": "08.12.2026: Die dritte Nachmessung uebernahm den gemessenen Young-S-Anschluss (39,99 Euro) wegen der geteilten Beleg-Adresse auf alle 60 Young-Zeilen. 50 Zeilen (Young M/L/Unlimited) frisch aus den Tarif-Fussnoten neu belegt („Einmaliger Anschlusspreis 0 Euro“, Fussnoten tragen, je Geraet neu gelesen), Young S behaelt die gemessenen 39,99 Euro (Fussnote 39,99 Euro bestaetigt). Die Uebernahme ist jetzt auf den gemessenen Tarif begrenzt (tarif_slug)."
+    }
   }
 }

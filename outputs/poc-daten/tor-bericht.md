@@ -1,92 +1,406 @@
 # Vollständigkeits-Tor - Bericht
 
-Stand: 2026-12-09
-Urteil: **ROT**
+Stand: 2026-12-12
+Urteil: **GRÜN**
 
-Tabelle: 9174 Zeilen, 9174 mit Gesamtkosten.
+Tabelle: 8455 Zeilen, 8415 mit Gesamtkosten.
 
 ## Zählbasis je Anbieter
 
-- Vodafone: 48 von 48 aus der Geräteliste (api.vodafone.de), Stand 2026-12-09.
-- o2: 71 von 71 aus dem Katalog, Stand 2026-12-09.
-- Telekom: 55 von 55 aus der Shop-Liste, Stand 2026-12-09.
-- congstar: 32 von 33 aus der Sitemap (devices.xml), Stand 2026-12-09.
-- Tarifwelt: 35 von 42 aus der handgepflegten Modellliste (42 Slugs), Stand 2026-12-09 - die Liste selbst ist ungeprüft (Regel 2).
+- Vodafone: 46 von 46 aus der Geräteliste (api.vodafone.de), Stand 2026-12-12.
+- o2: 71 von 71 aus dem Katalog, Stand 2026-12-12.
+- Telekom: 55 von 55 aus der Shop-Liste, Stand 2026-12-12.
+- congstar: 33 von 33 aus der Sitemap (devices.xml), Stand 2026-12-12.
+- Tarifwelt: 34 von 42 aus der handgepflegten Modellliste, Stand 2026-12-12 - die Liste selbst ist ungeprüft (Regel 2).
 
 ## Benannte Lücken (Shop-belegter Grund)
 
-- [congstar, Regel 1] Fehlt in den Zeilen, benannt: https://www.congstar.de/geraete/samsung/samsung-galaxy-xcover-7-ee/ (https://www.congstar.de/geraete/samsung/samsung-galaxy-xcover-7-ee/: HTTP 307)
 - [Tarifwelt, Regel 1] Ohne Zeilen, benannt: apple-iphone-17 (Apple iPhone 17 - nicht lieferbar)
 - [Tarifwelt, Regel 1] Ohne Zeilen, benannt: apple-iphone-17e (Apple iPhone 17e - nicht lieferbar)
+- [Tarifwelt, Regel 1] Ohne Zeilen, benannt: apple-iphone-duo (Apple iPhone Duo - Uebersicht nicht lesbar)
 - [Tarifwelt, Regel 1] Ohne Zeilen, benannt: google-pixel-10a (Google Pixel 10a - nicht lieferbar)
 - [Tarifwelt, Regel 1] Ohne Zeilen, benannt: honor-600 (600 - nicht lieferbar)
 - [Tarifwelt, Regel 1] Ohne Zeilen, benannt: motorola-edge-70 (Edge 70 - nicht lieferbar)
 - [Tarifwelt, Regel 1] Ohne Zeilen, benannt: samsung-galaxy-s26-plus (Galaxy S26 Plus - nicht lieferbar)
 - [Tarifwelt, Regel 1] Ohne Zeilen, benannt: xiaomi-redmi-17 (Redmi 17 - nicht lieferbar)
-- [alle, Regel 7] 36 Zeilen verschwunden, Variante vom Shop als nicht vorrätig benannt (OUT_OF_STOCK, Lückenliste): ['Telekom Apple iPhone 17 Pro 256 GB tiefblau / MagentaMobil S Young', 'Telekom Apple iPhone 17 Pro 256 GB tiefblau / MagentaMobil S Young', 'Telekom Apple iPhone 17 Pro 256 GB tiefblau / MagentaMobil S Young']
+- [Tarifwelt, Regel 2] Saturn-Sitemap nicht lesbar (GeraeteAbrufFehler) - gezählt wird die MediaMarkt-Sitemap; Saturn teilt dieselbe Tarifwelt-Quelle.
+- [Tarifwelt, Regel 2] 8 Sitemap-Modelle ohne Listeneintrag, lieferbar, bewusst noch nicht aufgenommen (Entscheidung 11.12.2026) - ihre Preise fehlen benannt: ['Samsung Galaxy A18 (samsung/galaxy-a18)', 'Xiaomi 18 Pro (xiaomi/18-pro)', 'Xiaomi 18 Pro Max (xiaomi/18-pro-max)', 'Xiaomi Redmi 17 5G (xiaomi/redmi-17-5g)', 'Xiaomi Redmi Note 14 Pro (xiaomi/redmi-note-14-pro-4g)', 'Xiaomi Redmi Note 14 Pro 5G (xiaomi/redmi-note-14-pro-5g)', 'Xiaomi Redmi Note 14 Pro Plus (xiaomi/redmi-note-14-pro-plus-5g)', 'Xiaomi Redmi Note 17 5G (xiaomi/redmi-note-17-5g)'].
+- [Tarifwelt, Regel 2] 14 Sitemap-Modelle ohne Listeneintrag, frisch belegt nicht lieferbar (jede Speicherstufe available:false): ['google/pixel-10-pro', 'honor/600-pro', 'honor/magic-8-pro', 'honor/magic-v6', 'nubia/flip-5g', 'samsung/flip-7', 'samsung/flip-7-fe', 'samsung/galaxy-a17', 'samsung/galaxy-a26', 'xiaomi/redmi-note-14-5g', 'xiaomi/redmi-note-15', 'xiaomi/redmi-note-15-5g', 'xiaomi/redmi-note-15-pro', 'xiaomi/redmi-note-15-pro-5g'].
+- [Tarifwelt, Regel 2] Listenmodell apple/iphone-duo steht nicht in der Sitemap und hat keine Zeilen (benannt: Uebersicht nicht lesbar).
+- [alle, Regel 7] 181 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['o2 Samsung Galaxy S25 (gebraucht)  GB  / O2 Mobile Unlimited L Plus mit 300 MBit/s (24 Mon.)', 'o2 Samsung Galaxy S25 (gebraucht)  GB  / O2 Mobile Unlimited L mit 300 MBit/s (24 Mon.)', 'o2 Samsung Galaxy S25 (gebraucht)  GB  / O2 Mobile Unlimited M mit 100 MBit/s (24 Mon.)']
+- [alle, Regel 7] 23 Zeilen verschwunden, dieselbe Kombination steht in anderer Farbe neu da (Farbwechsel der Shop-Vorgabe, 1:1 gepaart): ['o2 Apple iPhone 16 schwarz / O2 Mobile Unlimited M Plus mit 100 MBit/s (24 Mon.)', 'o2 Apple iPhone 16 schwarz / O2 Mobile L Plus mit 150 GB+ (24 Mon.)', 'o2 Apple iPhone 16 schwarz / O2 Mobile S mit 15 GB+ (24 Mon.)']
+- [alle, Regel 7] 8 Zeilen verschwunden, dieselbe Kombination steht heute mit Speicher und Farbe da, gleiche Preise (Varianten-Identität korrigiert, 1:1 gepaart): ['o2 Samsung Galaxy S25 (gebraucht) / O2 Mobile on Demand M Plus mit 50 GB+ (24 Mon.) (36 Mon.) heute 128 GB grau-erneuert', 'o2 Samsung Galaxy S25 (gebraucht) / O2 Mobile Unlimited M Plus mit 100 MBit/s (24 Mon.) (36 Mon.) heute 128 GB grau-erneuert', 'o2 Samsung Galaxy S25 (gebraucht) / O2 Mobile L Plus mit 150 GB+ (24 Mon.) (36 Mon.) heute 128 GB grau-erneuert']
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Google Pixel 11 Pro / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Google Pixel 11 Pro / Allnet Flat 50GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Google Pixel 11 Pro / Magenta Mobil L 5G (0e7228) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Google Pixel 11 Pro / Magenta Mobil L 5G (56fd45) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Google Pixel 11 Pro / Magenta Mobil M 5G (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Google Pixel 11 Pro / Magenta Mobil XL 5G (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Google Pixel 11 Pro / Magenta Mobil XL Young 5G (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Google Pixel 11 Pro / Allnet Flat 200GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Google Pixel 11 Pro / Mobil L (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Google Pixel 11 Pro / Mobil M (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Google Pixel 11 Pro / Mobil S (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Google Pixel 11 Pro / Mobil XL (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Google Pixel 11 Pro / VF Allnet Unlimited Advanced 100 (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy S26 / Allnet Flat 100GB (0e722a) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Apple iPhone 18 Pro / Mobile Unlimited L Promo (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Apple iPhone Duo / Mobile Unlimited L Promo (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Google Pixel 11 Pro XL / Mobile Unlimited L Promo (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17 Pro Max / MagentaMobil L Young (Telekom Apple iPhone 17 Pro Max: 256 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, Regel 7] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17 Pro Max / MagentaMobil M Young (Telekom Apple iPhone 17 Pro Max: 256 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, Regel 7] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17 Pro Max / MagentaMobil S Young (Telekom Apple iPhone 17 Pro Max: 256 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, Regel 7] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17 Pro Max / MagentaMobil XL Young (Telekom Apple iPhone 17 Pro Max: 256 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, Regel 7] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17e / MagentaMobil L (Telekom Apple iPhone 17e: 512 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, Regel 7] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17e / MagentaMobil L Young (Telekom Apple iPhone 17e: 512 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, Regel 7] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17e / MagentaMobil M (Telekom Apple iPhone 17e: 512 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, Regel 7] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17e / MagentaMobil M Young (Telekom Apple iPhone 17e: 512 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, Regel 7] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17e / MagentaMobil S (Telekom Apple iPhone 17e: 512 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, Regel 7] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17e / MagentaMobil S Young (Telekom Apple iPhone 17e: 512 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, Regel 7] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17e / MagentaMobil XL (Telekom Apple iPhone 17e: 512 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, Regel 7] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17e / MagentaMobil XL Young (Telekom Apple iPhone 17e: 512 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, Regel 7] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17e / MagentaMobil XS (Telekom Apple iPhone 17e: 512 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, Regel 7] 3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy A56 EE / MagentaMobil L (Telekom Samsung Galaxy A56 EE XL: Ratenstufe 36 fehlt).
+- [alle, Regel 7] 3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy A56 EE / MagentaMobil L Young (Telekom Samsung Galaxy A56 EE XL: Ratenstufe 36 fehlt).
+- [alle, Regel 7] 1 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy A56 EE / MagentaMobil M (Telekom Samsung Galaxy A56 EE XL: Ratenstufe 36 fehlt).
+- [alle, Regel 7] 1 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy A56 EE / MagentaMobil M Young (Telekom Samsung Galaxy A56 EE XL: Ratenstufe 36 fehlt).
+- [alle, Regel 7] 2 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy A56 EE / MagentaMobil XL (Telekom Samsung Galaxy A56 EE XL: Ratenstufe 36 fehlt).
+- [alle, Regel 7] 2 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy A56 EE / MagentaMobil XL Young (Telekom Samsung Galaxy A56 EE XL: Ratenstufe 36 fehlt).
+- [alle, Regel 7] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy Z Flip8 / MagentaMobil XS (Telekom Samsung Galaxy Z Flip8 XS: Telekom Samsung Galaxy Z Flip8 XS: Seite nennt Tarif '' statt MF_17779).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Fairphone 6 / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Fairphone 6 / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Fairphone 6 / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Fairphone 6 / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 4 Zeilen verschwunden: Vodafone Google Pixel 10a / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 4 Zeilen verschwunden: Vodafone Google Pixel 10a / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 4 Zeilen verschwunden: Vodafone Google Pixel 10a / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 4 Zeilen verschwunden: Vodafone Google Pixel 10a / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 5 Zeilen verschwunden: Vodafone Google Pixel 11 / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 5 Zeilen verschwunden: Vodafone Google Pixel 11 / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 5 Zeilen verschwunden: Vodafone Google Pixel 11 / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 5 Zeilen verschwunden: Vodafone Google Pixel 11 / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 5 Zeilen verschwunden: Vodafone Google Pixel 11 Pro / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 5 Zeilen verschwunden: Vodafone Google Pixel 11 Pro / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 5 Zeilen verschwunden: Vodafone Google Pixel 11 Pro / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 5 Zeilen verschwunden: Vodafone Google Pixel 11 Pro / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Google Pixel 11 Pro Fold / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Google Pixel 11 Pro Fold / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Google Pixel 11 Pro Fold / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Google Pixel 11 Pro Fold / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 8 Zeilen verschwunden: Vodafone Google Pixel 11 Pro XL / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 8 Zeilen verschwunden: Vodafone Google Pixel 11 Pro XL / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 8 Zeilen verschwunden: Vodafone Google Pixel 11 Pro XL / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 8 Zeilen verschwunden: Vodafone Google Pixel 11 Pro XL / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Google Pixel 11 Pro XL / GigaMobil Young M - die Variante (512 GB, fog) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Google Pixel 11 Pro XL / GigaMobil Young XL - die Variante (512 GB, fog) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Google Pixel 11 Pro XL / GigaMobil Young XS - die Variante (512 GB, fog) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Google Pixel 11 Pro XL / Mobil L - die Variante (512 GB, fog) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Google Pixel 11 Pro XL / Mobil M - die Variante (512 GB, fog) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Google Pixel 11 Pro XL / Mobil S - die Variante (512 GB, fog) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Google Pixel 11 Pro XL / Mobil XL - die Variante (512 GB, fog) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Google Pixel 11 Pro XL / Mobil XS - die Variante (512 GB, fog) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone HMD Fusion X1 / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone HMD Fusion X1 / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone HMD Fusion X1 / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone HMD Fusion X1 / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy A17 5G / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy A17 5G / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy A17 5G / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy A17 5G / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy A37 5G / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy A37 5G / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy A37 5G / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy A37 5G / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Samsung Galaxy A57 5G / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Samsung Galaxy A57 5G / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Samsung Galaxy A57 5G / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Samsung Galaxy A57 5G / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy S25 / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy S25 / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy S25 / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy S25 / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy S25 FE / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy S25 FE / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy S25 FE / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy S25 FE / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 7 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 7 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 7 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 7 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / GigaMobil Young M - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / GigaMobil Young XL - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / GigaMobil Young XS - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / Mobil L - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / Mobil M - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / Mobil S - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / Mobil XL - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / Mobil XS - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 4 Zeilen verschwunden: Vodafone Samsung Galaxy S26 FE / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 4 Zeilen verschwunden: Vodafone Samsung Galaxy S26 FE / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 4 Zeilen verschwunden: Vodafone Samsung Galaxy S26 FE / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 4 Zeilen verschwunden: Vodafone Samsung Galaxy S26 FE / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 9 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 9 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 9 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 9 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / GigaMobil Young M - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / GigaMobil Young XL - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / GigaMobil Young XS - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / Mobil L - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / Mobil M - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / Mobil S - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / Mobil XL - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / Mobil XS - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Samsung Galaxy S26+ / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Samsung Galaxy S26+ / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Samsung Galaxy S26+ / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Samsung Galaxy S26+ / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy Tab A11+ / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy Tab A11+ / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy Tab A11+ / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy Tab A11+ / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy Tab S10 FE 5G / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy Tab S10 FE 5G / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy Tab S10 FE 5G / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy Tab S10 FE 5G / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 6 Zeilen verschwunden: Vodafone Samsung Galaxy Z Flip8 / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 6 Zeilen verschwunden: Vodafone Samsung Galaxy Z Flip8 / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 6 Zeilen verschwunden: Vodafone Samsung Galaxy Z Flip8 / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 6 Zeilen verschwunden: Vodafone Samsung Galaxy Z Flip8 / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy Z Fold7 / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy Z Fold7 / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy Z Fold7 / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Samsung Galaxy Z Fold7 / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 6 Zeilen verschwunden: Vodafone Samsung Galaxy Z Fold8 / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 6 Zeilen verschwunden: Vodafone Samsung Galaxy Z Fold8 / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 6 Zeilen verschwunden: Vodafone Samsung Galaxy Z Fold8 / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 6 Zeilen verschwunden: Vodafone Samsung Galaxy Z Fold8 / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 6 Zeilen verschwunden: Vodafone Samsung Galaxy Z Fold8 Ultra / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 6 Zeilen verschwunden: Vodafone Samsung Galaxy Z Fold8 Ultra / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 6 Zeilen verschwunden: Vodafone Samsung Galaxy Z Fold8 Ultra / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 6 Zeilen verschwunden: Vodafone Samsung Galaxy Z Fold8 Ultra / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone Vodafone GigaCube 5G / GigaCube Zuhause 100 (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone Vodafone GigaCube 5G / GigaCube Zuhause 200 (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone Vodafone GigaCube 5G / GigaCube Zuhause Flex (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone Vodafone GigaCube 5G / GigaCube Zuhause Unlimited (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Xiaomi 17 / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Xiaomi 17 / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Xiaomi 17 / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Xiaomi 17 / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Xiaomi 17 Ultra / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Xiaomi 17 Ultra / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Xiaomi 17 Ultra / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Xiaomi 17 Ultra / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Xiaomi 17T / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Xiaomi 17T / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Xiaomi 17T / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Xiaomi 17T / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Xiaomi 17T Pro / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Xiaomi 17T Pro / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Xiaomi 17T Pro / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Xiaomi 17T Pro / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Xiaomi 18 Pro / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Xiaomi 18 Pro / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Xiaomi 18 Pro / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Xiaomi 18 Pro / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Xiaomi 18 Pro Max / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Xiaomi 18 Pro Max / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Xiaomi 18 Pro Max / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Xiaomi 18 Pro Max / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Xiaomi REDMI 17 5G / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Xiaomi REDMI 17 5G / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Xiaomi REDMI 17 5G / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Xiaomi REDMI 17 5G / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Xiaomi REDMI Note 17 5G / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Xiaomi REDMI Note 17 5G / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Xiaomi REDMI Note 17 5G / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone Xiaomi REDMI Note 17 5G / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Xiaomi REDMI Note 17 Pro 5G / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Xiaomi REDMI Note 17 Pro 5G / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Xiaomi REDMI Note 17 Pro 5G / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Xiaomi REDMI Note 17 Pro 5G / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPad (2025) / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPad (2025) / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPad (2025) / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPad (2025) / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPad Pro 11 (2025) / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPad Pro 11 (2025) / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPad Pro 11 (2025) / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPad Pro 11 (2025) / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone iPad Pro 11 2024 / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone iPad Pro 11 2024 / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone iPad Pro 11 2024 / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone iPad Pro 11 2024 / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPad Pro 13 (2025) / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPad Pro 13 (2025) / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPad Pro 13 (2025) / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPad Pro 13 (2025) / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 5 Zeilen verschwunden: Vodafone iPhone 16 / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 5 Zeilen verschwunden: Vodafone iPhone 16 / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 5 Zeilen verschwunden: Vodafone iPhone 16 / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 5 Zeilen verschwunden: Vodafone iPhone 16 / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPhone 16e / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPhone 16e / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPhone 16e / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPhone 16e / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 6 Zeilen verschwunden: Vodafone iPhone 17 / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 6 Zeilen verschwunden: Vodafone iPhone 17 / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 6 Zeilen verschwunden: Vodafone iPhone 17 / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 6 Zeilen verschwunden: Vodafone iPhone 17 / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro / FamilyCard L (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro / FamilyCard M (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro / FamilyCard S (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro / FamilyCard XL (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 3 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro / GigaMobil Young M (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 3 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro / GigaMobil Young XL (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 2 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro / GigaMobil Young XS (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 3 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro / Mobil L (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 3 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro / Mobil M (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 2 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro / Mobil S (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 3 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro / Mobil XL (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 2 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro / Mobil XS (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone iPhone 17 Pro Max / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone iPhone 17 Pro Max / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone iPhone 17 Pro Max / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 1 Zeilen verschwunden: Vodafone iPhone 17 Pro Max / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 6 Zeilen verschwunden: Vodafone iPhone 17e / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 6 Zeilen verschwunden: Vodafone iPhone 17e / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 6 Zeilen verschwunden: Vodafone iPhone 17e / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 6 Zeilen verschwunden: Vodafone iPhone 17e / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 16 Zeilen verschwunden: Vodafone iPhone 18 Pro / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 16 Zeilen verschwunden: Vodafone iPhone 18 Pro / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 16 Zeilen verschwunden: Vodafone iPhone 18 Pro / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 16 Zeilen verschwunden: Vodafone iPhone 18 Pro / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 16 Zeilen verschwunden: Vodafone iPhone 18 Pro Max / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 16 Zeilen verschwunden: Vodafone iPhone 18 Pro Max / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 16 Zeilen verschwunden: Vodafone iPhone 18 Pro Max / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 16 Zeilen verschwunden: Vodafone iPhone 18 Pro Max / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 4 Zeilen verschwunden: Vodafone iPhone Air / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 4 Zeilen verschwunden: Vodafone iPhone Air / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 4 Zeilen verschwunden: Vodafone iPhone Air / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 4 Zeilen verschwunden: Vodafone iPhone Air / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 8 Zeilen verschwunden: Vodafone iPhone Duo / FamilyCard L - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 8 Zeilen verschwunden: Vodafone iPhone Duo / FamilyCard M - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 8 Zeilen verschwunden: Vodafone iPhone Duo / FamilyCard S - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 8 Zeilen verschwunden: Vodafone iPhone Duo / FamilyCard XL - Tarif mit Gerät wird nicht mehr angeboten, im Neuabruf bestätigt (Tarifantwort nennt den Tarif nicht mehr, 2026-12-12).
+- [alle, Regel 7] 2 Zeilen verschwunden, Modell aus dem Sortiment: o2 Apple iPhone 16 (gebraucht) (B) / O2 Mobile on Demand M Plus mit 50 GB+ (24 Mon.) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: o2 Apple iPhone 16 Pro (gebraucht)(B) / O2 Mobile on Demand M Plus mit 50 GB+ (24 Mon.) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Saturn/MediaMarkt · Vodafone-Netz Google Pixel 11 Pro XL geraet_zuzahlung 199.0 -> 99.0 (1 Zeilen; Tarifwelt-Detail nennt heute 99 € (https://tarife-api2.mediamarkt.de/v1/productdetail/pixel-11-pro-xl?storage=256&ogi=6a79dcd58dde4c30de07b351&ofi=6aa7a9663bdbe2cfd099fd5d&tfi=6b0eddeb27db083c5f8383c9&hwi=6a58d5374bd2123049571a23_HW111086-1, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom Fairphone (Gen. 6+) geraet_monatsrate 9.6 -> 12.4 (2 Zeilen; Produktseite nennt heute 12.4 € (https://www.telekom.de/shop/geraet/fairphone/fairphone-gen-6plus/?tariffId=MF_17803, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom Fairphone (Gen. 6+) geraet_monatsrate 14.5 -> 18.6 (2 Zeilen; Produktseite nennt heute 18.6 € (https://www.telekom.de/shop/geraet/fairphone/fairphone-gen-6plus/?tariffId=MF_17803, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom Fairphone (Gen. 6+) geraet_monatsrate 29.0 -> 37.3 (2 Zeilen; Produktseite nennt heute 37.3 € (https://www.telekom.de/shop/geraet/fairphone/fairphone-gen-6plus/?tariffId=MF_17803, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom Fairphone 6 geraet_monatsrate 8.0 -> 10.7 (2 Zeilen; Produktseite nennt heute 10.7 € (https://www.telekom.de/shop/geraet/fairphone/fairphone-6/?tariffId=MF_17803, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom Fairphone 6 geraet_monatsrate 10.7 -> 13.5 (2 Zeilen; Produktseite nennt heute 13.5 € (https://www.telekom.de/shop/geraet/fairphone/fairphone-6/?tariffId=MF_17797, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom Fairphone 6 geraet_monatsrate 12.0 -> 16.1 (2 Zeilen; Produktseite nennt heute 16.1 € (https://www.telekom.de/shop/geraet/fairphone/fairphone-6/?tariffId=MF_17803, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom Fairphone 6 geraet_monatsrate 16.1 -> 20.3 (2 Zeilen; Produktseite nennt heute 20.3 € (https://www.telekom.de/shop/geraet/fairphone/fairphone-6/?tariffId=MF_17797, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom Fairphone 6 geraet_monatsrate 24.0 -> 32.3 (2 Zeilen; Produktseite nennt heute 32.3 € (https://www.telekom.de/shop/geraet/fairphone/fairphone-6/?tariffId=MF_17803, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom Fairphone 6 geraet_monatsrate 32.3 -> 40.6 (2 Zeilen; Produktseite nennt heute 40.6 € (https://www.telekom.de/shop/geraet/fairphone/fairphone-6/?tariffId=MF_17797, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom Samsung Galaxy A56 EE geraet_monatsrate 12.4 -> 6.8 (3 Zeilen; Produktseite nennt heute 6.8 € (https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a56-5g/?tariffId=MF_17779, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom Samsung Galaxy A56 EE geraet_monatsrate 14.5 -> 6.1 (2 Zeilen; Produktseite nennt heute 6.1 € (https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a56-5g/?tariffId=MF_17791, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom Samsung Galaxy A56 EE geraet_monatsrate 18.6 -> 10.3 (3 Zeilen; Produktseite nennt heute 10.3 € (https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a56-5g/?tariffId=MF_17779, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom Samsung Galaxy A56 EE geraet_monatsrate 29.0 -> 12.3 (2 Zeilen; Produktseite nennt heute 12.3 € (https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a56-5g/?tariffId=MF_17791, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom Samsung Galaxy A56 EE geraet_monatsrate 37.3 -> 20.6 (3 Zeilen; Produktseite nennt heute 20.6 € (https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a56-5g/?tariffId=MF_17779, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom Samsung Galaxy A56 EE geraet_zuzahlung 449.0 -> 249.0 (9 Zeilen; Produktseite nennt heute 249.0 € (https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a56-5g/?tariffId=MF_17779, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom Samsung Galaxy S26 Ultra geraet_zuzahlung 99.0 -> 199.0 (6 Zeilen; Produktseite nennt heute 199.0 € (https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s26-ultra/?tariffId=MF_17797, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom Samsung Galaxy S26 Ultra geraet_zuzahlung 199.0 -> 299.0 (9 Zeilen; Produktseite nennt heute 299.0 € (https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s26-ultra/?tariffId=MF_17779, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom Samsung Galaxy Z Flip8 geraet_zuzahlung 99.0 -> 199.0 (6 Zeilen; Produktseite nennt heute 199.0 € (https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-flip8/?tariffId=MF_17785, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom Samsung Galaxy Z Fold8 Ultra geraet_zuzahlung 299.0 -> 399.0 (6 Zeilen; Produktseite nennt heute 399.0 € (https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-fold8-ultra/?tariffId=MF_17791, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom motorola signature 27 geraet_zuzahlung 199.0 -> 99.0 (6 Zeilen; Produktseite nennt heute 99.0 € (https://www.telekom.de/shop/geraet/motorola/motorola-signature-27/?tariffId=MF_17803, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom motorola signature 27 geraet_zuzahlung 299.0 -> 99.0 (6 Zeilen; Produktseite nennt heute 99.0 € (https://www.telekom.de/shop/geraet/motorola/motorola-signature-27/?tariffId=MF_17797, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Telekom motorola signature 27 geraet_zuzahlung 299.0 -> 199.0 (15 Zeilen; Summen-Probe des Leser-Laufs gegen die Shop-Summen (totalPrices) für alle 1343 Raten-Zeilen bestanden; Rohabruf antwortet mit Prüfseite).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: o2 Google Pixel 11 Pro XL anschlusspreis 0.0 -> 39.99 (1 Zeilen; Geräteseite berechnet heute 39.99 € (https://www.o2online.de/e-shop/google/google-pixel-11-pro-xl-256gb-canyon-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=24&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m, 2026-12-12)).
+- [alle, Regel 7] Shop-Preisänderung über 25 %, im Neuabruf bestätigt: o2 Xiaomi 17T Pro anschlusspreis 0.0 -> 39.99 (1 Zeilen; Geräteseite berechnet heute 39.99 € (https://www.o2online.de/e-shop/xiaomi/xiaomi-17t-pro-512gb-violett-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=24&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m, 2026-12-12)).
 
 ## ROT - Lauf scheitert, keine Tabelle freigegeben
 
-- [o2, Regel 1] Fehlen in den Zeilen: ['apple iphone 16 (gebraucht)', 'apple iphone 16 pro (gebraucht)'] (2 von 71 Katalog-Geräten).
-- [o2, Regel 1] Zeilen ohne Katalogeintrag: ['apple iphone 16 (gebraucht) (b)', 'apple iphone 16 pro (gebraucht)(b)']
-- [congstar, Regel 2] Übersicht nennt keine Geräte-Adressen (Seite lädt per JavaScript) - zweite Liste nicht prüfbar.
-- [Tarifwelt, Regel 2] Keine zweite Liste: die Modellliste ist handgepflegt (42 Slugs) und gegen nichts geprüft. Die Zahl '87 Sitemap-Seiten' steht in keiner Datei - sie ist kein Beleg. Eine Sitemap-Prüfung der Modellliste muss erst gebaut werden.
-- [alle, Regel 6] Gegenprüfung ist nicht von heute - veraltet.
-- [o2, Regel 6] o2 Samsung Galaxy A17 5G / O2 Mobile L mit 300 GB+ (24 Mon.): Seite nennt ein anderes Angebot als die Tabelle (gemessen: {'angebot': 'privatkunden-samsung-galaxy-a17-128gb-5g-schwarz-24xhigh', 'laufzeit': 24, 'rate': 11.0, 'tarif_rate': 20.99, 'anzahlung': 7.0, 'anschluss': 39.99, 'summe': 31.99, 'slug': 'o2-mobile-on-demand-m', 'name': 'O2 Mobile on Demand M mit 50 GB+ (24 Mon.)', 'anzeige': 'O2 Mobile on Demand M mit 50 GB+'}).
-- [congstar, Regel 6] congstar Apple iPhone 16 / Allnet Flat L: Apple iPhone 16 / Allnet Flat L - geraet_zuzahlung in der Tabelle 649.0, im Neuabruf 1.0.
-- [congstar, Regel 6] congstar Apple iPhone 16 / Allnet Flat L: Apple iPhone 16 / Allnet Flat L - geraet_monatsrate in der Tabelle None, im Neuabruf 27.0.
-- [congstar, Regel 3] Stichprobe gescheitert (TypeError: unsupported format string passed to NoneType.__format__).
-- [alle, Regel 7] 21 Preisänderungen über 25 % - im Neuabruf bestätigen: ['Telekom Samsung Galaxy S26 / MagentaMobil XS: geraet_zuzahlung 199.0 -> 99.0', 'Telekom Samsung Galaxy S26 / MagentaMobil XS: geraet_zuzahlung 199.0 -> 99.0', 'Telekom Samsung Galaxy S26 / MagentaMobil XS: geraet_zuzahlung 199.0 -> 99.0', 'Telekom Samsung Galaxy S26 / MagentaMobil S: geraet_zuzahlung 199.0 -> 99.0', 'Telekom Samsung Galaxy S26 / MagentaMobil S: geraet_zuzahlung 199.0 -> 99.0']
+- keine
 
 ## Young-Testfall
 
-- [Vodafone, OK] Young-Zeilen: 1200
+- [Vodafone, OK] Young-Zeilen: 1168
 - [o2, OK] Young-Zeilen: 60
-- [Telekom, OK] Young-Zeilen: 812
+- [Telekom, OK] Young-Zeilen: 811
 - [congstar, OK] Young-Zeilen: 0 (Shop bietet kein Young mit Gerät an)
-- [Tarifwelt, OK] Young-Zeilen: 44
+- [Tarifwelt, OK] Young-Zeilen: 43
 - [Telekom, OK] Young: 55 Modelle mit Young-Zeilen - kein Modell geht still vorbei.
 - [Vodafone, OK] Vodafone Fairphone 6 / GigaMobil Young M: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen).
 - [Vodafone, OK] Vodafone Fairphone 6 / GigaMobil Young M: Geräte-Gesamtbetrag des Shops 541.0 € stimmt mit der Tabelle überein.
 - [Tarifwelt, OK] Tarifwelt Apple iPhone 17 Pro / Magenta Mobil XL Young 5G: Shop-Summe 85.93 € + 24 x 84.95 € = 2124.73 € stimmt mit der Tabelle überein.
-- [alle, LUECKE] 36 Zeilen verschwunden, Variante vom Shop als nicht vorrätig benannt (OUT_OF_STOCK, Lückenliste): ['Telekom Apple iPhone 17 Pro 256 GB tiefblau / MagentaMobil S Young', 'Telekom Apple iPhone 17 Pro 256 GB tiefblau / MagentaMobil S Young', 'Telekom Apple iPhone 17 Pro 256 GB tiefblau / MagentaMobil S Young']
+- [alle, LUECKE] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Google Pixel 11 Pro / Magenta Mobil XL Young 5G (steht nicht mehr in der Shop-Liste).
+- [alle, LUECKE] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17 Pro Max / MagentaMobil L Young (Telekom Apple iPhone 17 Pro Max: 256 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, LUECKE] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17 Pro Max / MagentaMobil M Young (Telekom Apple iPhone 17 Pro Max: 256 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, LUECKE] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17 Pro Max / MagentaMobil S Young (Telekom Apple iPhone 17 Pro Max: 256 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, LUECKE] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17 Pro Max / MagentaMobil XL Young (Telekom Apple iPhone 17 Pro Max: 256 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, LUECKE] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17e / MagentaMobil L Young (Telekom Apple iPhone 17e: 512 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, LUECKE] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17e / MagentaMobil M Young (Telekom Apple iPhone 17e: 512 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, LUECKE] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17e / MagentaMobil S Young (Telekom Apple iPhone 17e: 512 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, LUECKE] 4 Zeilen verschwunden, in der Lückenliste benannt: Telekom Apple iPhone 17e / MagentaMobil XL Young (Telekom Apple iPhone 17e: 512 GB (OUT_OF_STOCK) nicht vorrätig).
+- [alle, LUECKE] 3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy A56 EE / MagentaMobil L Young (Telekom Samsung Galaxy A56 EE XL: Ratenstufe 36 fehlt).
+- [alle, LUECKE] 1 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy A56 EE / MagentaMobil M Young (Telekom Samsung Galaxy A56 EE XL: Ratenstufe 36 fehlt).
+- [alle, LUECKE] 2 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy A56 EE / MagentaMobil XL Young (Telekom Samsung Galaxy A56 EE XL: Ratenstufe 36 fehlt).
+- [alle, LUECKE] 3 Zeilen verschwunden: Vodafone Google Pixel 11 Pro XL / GigaMobil Young M - die Variante (512 GB, fog) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, LUECKE] 3 Zeilen verschwunden: Vodafone Google Pixel 11 Pro XL / GigaMobil Young XL - die Variante (512 GB, fog) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, LUECKE] 2 Zeilen verschwunden: Vodafone Google Pixel 11 Pro XL / GigaMobil Young XS - die Variante (512 GB, fog) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, LUECKE] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / GigaMobil Young M - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, LUECKE] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / GigaMobil Young XL - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, LUECKE] 2 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / GigaMobil Young XS - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, LUECKE] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / GigaMobil Young M - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, LUECKE] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / GigaMobil Young XL - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, LUECKE] 2 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / GigaMobil Young XS - die Variante (512 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-12).
+- [alle, LUECKE] 3 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro / GigaMobil Young M (steht nicht mehr in der Shop-Liste).
+- [alle, LUECKE] 3 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro / GigaMobil Young XL (steht nicht mehr in der Shop-Liste).
+- [alle, LUECKE] 2 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro / GigaMobil Young XS (steht nicht mehr in der Shop-Liste).
 
 ## Geprüft und in Ordnung
 
 - [alle, Regel 4] Jede Zeile ohne Summe hat eine benannte Lücke.
 - [alle, Regel 4] Keine doppelte Zeile.
-- [Vodafone, Regel 4] Young-Zeilen: 1200
+- [Vodafone, Regel 4] Young-Zeilen: 1168
 - [o2, Regel 4] Young-Zeilen: 60
-- [Telekom, Regel 4] Young-Zeilen: 812
+- [Telekom, Regel 4] Young-Zeilen: 811
 - [congstar, Regel 4] Young-Zeilen: 0 (Shop bietet kein Young mit Gerät an)
-- [Tarifwelt, Regel 4] Young-Zeilen: 44
+- [Tarifwelt, Regel 4] Young-Zeilen: 43
 - [Telekom, Regel 4] Young: 55 Modelle mit Young-Zeilen - kein Modell geht still vorbei.
 - [alle, Regel 5] Jede Zeile hat Quelle (Shop-Adresse) und Abrufdatum (nicht älter als 7 Tage, nicht in der Zukunft).
-- [alle, Regel 8] Alle Zahlen neu gezählt: 9174 Zeilen, 9174 mit Summe - stimmen mit Zusammenfassung und Teil-Dateien überein.
+- [alle, Regel 8] Alle Zahlen neu gezählt: 8455 Zeilen, 8415 mit Summe - stimmen mit Zusammenfassung und Teil-Dateien überein.
 - [alle, Regel 8] Jede Zeilensumme rechnet mit der einen Regel aus ihren eigenen Bausteinen gleich nach.
 - [alle, Regel 8] Versand je Anbieter in config/versandkosten.yaml mit Betrag, Quelle und Datum belegt (steht in keiner Shop-Summe, deshalb Festwert).
-- [Vodafone, Regel 1] Soll = Ist: 48 Modelle aus der Geräteliste, alle mit Zeilen.
+- [Vodafone, Regel 1] Soll = Ist: 46 Modelle aus der Geräteliste, alle mit Zeilen.
+- [o2, Regel 1] Soll = Ist: 71 Geräte aus dem Katalog, alle mit Zeilen.
 - [Telekom, Regel 1] Soll = Ist: 55 Modelle, alle mit Zeilen.
-- [congstar, Regel 1] 25 Sitemap-Adressen aussortiert (Uhren, AirPods, iPads, Tablets, Buds, Anio, Xplora), alle mit Grund in congstar.json benannt.
-- [Vodafone, Regel 2] Zweite Liste stützt das Soll: Sitemap nennt 40 Handys-Seiten, Geräteliste 48 Geräte (Sitemap ist keine 1:1-Liste, nur Landing-Seiten).
+- [congstar, Regel 1] Soll = Ist: 33 Modelle aus der Sitemap, alle mit Zeilen.
+- [congstar, Regel 1] 26 Sitemap-Adressen aussortiert (Uhren, AirPods, iPads, Tablets, Buds, Anio, Xplora), alle mit Grund in congstar.json benannt.
+- [Vodafone, Regel 2] Zweite Liste stützt das Soll: Sitemap nennt 39 Handys-Seiten, Geräteliste 46 Geräte (Sitemap ist keine 1:1-Liste, nur Landing-Seiten).
 - [o2, Regel 2] Zweite Liste stützt das Soll: Sitemap nennt 59 Handy-Modelle, Katalog 63 - 4 Katalog-Modelle stehen nicht in der Sitemap (die Sitemap ist keine vollständige Liste).
-- [alle, Regel 6] Gegenprüfung liegt vor, ist von heute und deckt alle Anbieter ab.
+- [congstar, Regel 2] Zweite Liste stimmt: Übersicht und Sitemap nennen je 33 Geräte.
+- [Tarifwelt, Regel 2] Zweite Liste stimmt: Sitemap nennt 63 Smartphone-Modelle, 41 in der Modellliste (42 Einträge), 8 ausgeschlossen und 14 belegt nicht lieferbar (je benannte Lücke); 82 Sitemap-Seiten, davon 11 Aktionen und 8 Uhren benannt aussortiert.
 - [Vodafone, Regel 3] Vodafone Apple Watch SE 3 / Smart Tech M: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen).
 - [Vodafone, Regel 3] Vodafone Apple Watch SE 3 / Smart Tech M: Geräte-Gesamtbetrag in dieser Antwort nicht genannt - nur die Monats-Probe prüfbar.
-- [Vodafone, Regel 3] Vodafone Xiaomi 17T Pro / FamilyCard XL: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen).
-- [Vodafone, Regel 3] Vodafone Xiaomi 17T Pro / FamilyCard XL: Geräte-Gesamtbetrag in dieser Antwort nicht genannt - nur die Monats-Probe prüfbar.
+- [Vodafone, Regel 3] Vodafone Xiaomi 17T Pro / Mobil L: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen).
+- [Vodafone, Regel 3] Vodafone Xiaomi 17T Pro / Mobil L: Geräte-Gesamtbetrag des Shops 793.0 € stimmt mit der Tabelle überein.
 - [Vodafone, Regel 3] Vodafone Fairphone 6 / GigaMobil Young M: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen).
 - [Vodafone, Regel 3] Vodafone Fairphone 6 / GigaMobil Young M: Geräte-Gesamtbetrag des Shops 541.0 € stimmt mit der Tabelle überein.
 - [o2, Regel 6] o2 Apple iPhone 14 / O2 Mobile L Plus mit 150 GB+ (24 Mon.): Seite bestätigt die Zeile (Tarif, Laufzeit, Rate, Anzahlung).
 - [o2, Regel 3] o2 Apple iPhone 14 / O2 Mobile L Plus mit 150 GB+ (24 Mon.): Monats-Probe monthlyCharges 49.99 € stimmt.
-- [o2, Regel 3] o2 Apple iPhone 14 / O2 Mobile L Plus mit 150 GB+ (24 Mon.): Geräte-totalPrice-Probe aufgegangen (1 + 36 x 34.99 = 1260.64 €).
+- [o2, Regel 3] o2 Apple iPhone 14 / O2 Mobile L Plus mit 150 GB+ (24 Mon.): Katalogeintrag nennt ein anderes Angebot (Monatspreis/Laufzeit weichen von der Zeile ab) - totalPrice hier nicht vergleichbar (die Geräteseite hat die Zeile bestätigt).
 - [o2, Regel 6] o2 Nothing Phone (3) / O2 Mobile L Plus mit 150 GB+ (24 Mon.): Seite bestätigt die Zeile (Tarif, Laufzeit, Rate, Anzahlung).
-- [o2, Regel 3] o2 Nothing Phone (3) / O2 Mobile L Plus mit 150 GB+ (24 Mon.): Monats-Probe monthlyCharges 36.49 € stimmt.
-- [o2, Regel 3] o2 Nothing Phone (3) / O2 Mobile L Plus mit 150 GB+ (24 Mon.): Geräte-totalPrice-Probe aufgegangen (1 + 36 x 31.49 = 1134.64 €).
+- [o2, Regel 3] o2 Nothing Phone (3) / O2 Mobile L Plus mit 150 GB+ (24 Mon.): Monats-Probe monthlyCharges 44.49 € stimmt.
+- [o2, Regel 3] o2 Nothing Phone (3) / O2 Mobile L Plus mit 150 GB+ (24 Mon.): Katalogeintrag nennt ein anderes Angebot (Monatspreis/Laufzeit weichen von der Zeile ab) - totalPrice hier nicht vergleichbar (die Geräteseite hat die Zeile bestätigt).
+- [o2, Regel 6] o2 Samsung Galaxy A17 5G / O2 Mobile L mit 300 GB+ (24 Mon.): Seite bestätigt die Zeile (Tarif, Laufzeit, Rate, Anzahlung).
+- [o2, Regel 3] o2 Samsung Galaxy A17 5G / O2 Mobile L mit 300 GB+ (24 Mon.): Monats-Probe monthlyCharges 35.99 € stimmt.
+- [o2, Regel 3] o2 Samsung Galaxy A17 5G / O2 Mobile L mit 300 GB+ (24 Mon.): Katalogeintrag nennt ein anderes Angebot (Monatspreis/Laufzeit weichen von der Zeile ab) - totalPrice hier nicht vergleichbar (die Geräteseite hat die Zeile bestätigt).
+- [congstar, Regel 3] congstar Apple iPhone 16 / Allnet Flat L: Preise stimmen mit dem Neuabruf überein.
+- [congstar, Regel 3] congstar Apple iPhone 16 / Allnet Flat L: Geräte-Gesamtbetrag des Shops 649 € stimmt mit der Tabelle überein (Einmalzahlung).
+- [congstar, Regel 3] congstar Samsung Galaxy A57 / Allnet Flat S: Preise stimmen mit dem Neuabruf überein.
+- [congstar, Regel 3] congstar Samsung Galaxy A57 / Allnet Flat S: Geräte-Gesamtbetrag des Shops 181 € stimmt mit der Tabelle überein (Einmalzahlung).
+- [congstar, Regel 3] congstar Xiaomi Redmi Note 17 Pro Max 5G / Allnet Flat XS Flex: Preise stimmen mit dem Neuabruf überein.
+- [congstar, Regel 3] congstar Xiaomi Redmi Note 17 Pro Max 5G / Allnet Flat XS Flex: Geräte-Gesamtbetrag des Shops 487 € stimmt mit der Tabelle überein.
+- [congstar, Regel 3] Shop-Summe paymentVariants[].total steht als Feld (geraet_gesamtbetrag) in der Tabelle und passt zu Anzahlung + N x Rate.
 - [Tarifwelt, Regel 3] Tarifwelt Apple iPhone 17 Pro / Allnet Flat 200GB: Shop-Summe 545.93 € + 24 x 54.99 € = 1865.69 € stimmt mit der Tabelle überein.
-- [Tarifwelt, Regel 3] Tarifwelt Samsung Galaxy S26 / Magenta Mobil L 5G (56fd45): Shop-Summe 46.94 € + 24 x 69.95 € = 1725.74 € stimmt mit der Tabelle überein.
+- [Tarifwelt, Regel 3] Tarifwelt Samsung Galaxy S26 / Mobil M: Shop-Summe 46.94 € + 24 x 59.99 € = 1486.70 € stimmt mit der Tabelle überein.
 - [Tarifwelt, Regel 3] Tarifwelt Apple iPhone 17 Pro / Magenta Mobil XL Young 5G: Shop-Summe 85.93 € + 24 x 84.95 € = 2124.73 € stimmt mit der Tabelle überein.
 - [Tarifwelt, Regel 3] Shop-Summen oneTimeCosts/monthlyCosts.totalAmount stehen als Felder in der Tabelle und ergeben die Gesamtkosten.
-- [Telekom, Regel 3] Summen-Probe: 1353 von 1353 Raten-Zeilen mit Summe gegen die Shop-Summen (totalPrices) geprüft - alle bestanden.
-- [alle, Regel 7] 485 Zeilen haben eine Summe bekommen (Regeländerung flacher Tarifpreis, 08.12.2026) - keine Preisänderung, nur die Rechnung.
-- [alle, Regel 7] 428 neue Zeilen gegenüber gestern (neue Modelle oder neu gelesene Kombinationen).
+- [Telekom, Regel 3] Summen-Probe: 1343 von 1343 Raten-Zeilen mit Summe gegen die Shop-Summen (totalPrices) geprüft - alle bestanden.
+- [Telekom, Regel 3] Summen-Probe Einmalzahlung: 494 von 494 Zeilen mit Summe gegen die einmalige Shop-Summe (totalPrices) geprüft - alle bestanden.
+- [alle, Regel 6] Gegenprüfung aus den Stichproben dieses Laufs geschrieben (gegenpruefung.md, von heute, alle Anbieter abgedeckt; MediaMarkt/Saturn teilen die Tarifwelt-Quelle).
+- [alle, Regel 7] 116 neue Zeilen gegenüber gestern (neue Modelle oder neu gelesene Kombinationen, Umbenennungen nicht mitgezählt).

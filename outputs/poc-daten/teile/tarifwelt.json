@@ -2,12 +2,13 @@
   "anbieter": "MediaMarkt/Saturn Tarifwelt",
   "modelle_soll": 42,
   "modelle_gelesen": 42,
-  "zaehlbasis": "35 von 42 aus der handgepflegten Modellliste (42 Slugs), Stand 2026-12-08 - die Liste selbst ist ungeprueft (keine zweite Liste)",
-  "modelle_mit_zeilen": 35,
-  "zeilen": 613,
-  "zeilen_mit_gesamtkosten": 613,
+  "modelle_mit_zeilen": 34,
+  "zeilen": 604,
+  "zeilen_mit_gesamtkosten": 604,
   "luecken": {
-    "nicht lieferbar": 14
+    "nicht lieferbar": 15,
+    "aussortiert: Tarifname mit doppelkarte": 2,
+    "Uebersicht nicht lesbar": 1
   },
   "fehler": [],
   "je_modell": {
@@ -70,9 +71,11 @@
     },
     "apple-iphone-duo": {
       "name": "Apple iPhone Duo",
-      "zeilen": 1,
-      "zeilen_mit_gesamtkosten": 1,
-      "luecken_gruende": [],
+      "zeilen": 0,
+      "zeilen_mit_gesamtkosten": 0,
+      "luecken_gruende": [
+        "Uebersicht nicht lesbar"
+      ],
       "fehler": []
     },
     "google-pixel-10": {
@@ -107,15 +110,17 @@
     },
     "google-pixel-11-pro": {
       "name": "Google Pixel 11 Pro",
-      "zeilen": 24,
-      "zeilen_mit_gesamtkosten": 24,
-      "luecken_gruende": [],
+      "zeilen": 11,
+      "zeilen_mit_gesamtkosten": 11,
+      "luecken_gruende": [
+        "nicht lieferbar"
+      ],
       "fehler": []
     },
     "google-pixel-11-pro-xl": {
       "name": "Google Pixel 11 Pro XL",
-      "zeilen": 15,
-      "zeilen_mit_gesamtkosten": 15,
+      "zeilen": 14,
+      "zeilen_mit_gesamtkosten": 14,
       "luecken_gruende": [],
       "fehler": []
     },
@@ -199,8 +204,8 @@
     },
     "samsung-galaxy-s26": {
       "name": "Samsung Galaxy S26",
-      "zeilen": 37,
-      "zeilen_mit_gesamtkosten": 37,
+      "zeilen": 38,
+      "zeilen_mit_gesamtkosten": 38,
       "luecken_gruende": [],
       "fehler": []
     },
@@ -250,8 +255,8 @@
     },
     "xiaomi-15": {
       "name": "Xiaomi 15",
-      "zeilen": 14,
-      "zeilen_mit_gesamtkosten": 14,
+      "zeilen": 15,
+      "zeilen_mit_gesamtkosten": 15,
       "luecken_gruende": [],
       "fehler": []
     },
@@ -264,15 +269,15 @@
     },
     "xiaomi-17-ultra": {
       "name": "Xiaomi 17 Ultra",
-      "zeilen": 5,
-      "zeilen_mit_gesamtkosten": 5,
+      "zeilen": 7,
+      "zeilen_mit_gesamtkosten": 7,
       "luecken_gruende": [],
       "fehler": []
     },
     "xiaomi-17t": {
       "name": "Xiaomi 17T",
-      "zeilen": 19,
-      "zeilen_mit_gesamtkosten": 19,
+      "zeilen": 21,
+      "zeilen_mit_gesamtkosten": 21,
       "luecken_gruende": [],
       "fehler": []
     },
@@ -544,8 +549,13 @@
       ]
     ],
     "media_markt": {
-      "sitemap_seiten": 83,
-      "in_liste_nicht_in_sitemap": [],
+      "sitemap_seiten": 82,
+      "in_liste_nicht_in_sitemap": [
+        [
+          "apple",
+          "iphone-duo"
+        ]
+      ],
       "in_sitemap_nicht_in_liste": [
         [
           "apple",
@@ -589,11 +599,11 @@
         ],
         [
           "imoo",
-          "imoo-watch-phone-z7"
+          "watch-phone-x10"
         ],
         [
           "imoo",
-          "watch-phone-x10"
+          "watch-phone-x10-minions"
         ],
         [
           "imoo",
@@ -605,7 +615,7 @@
         ],
         [
           "imoo",
-          "watchphone-x10-minions"
+          "watch-phone-z7"
         ],
         [
           "nubia",
@@ -714,7 +724,7 @@
       ]
     },
     "saturn": {
-      "fehler": "nicht zu öffnen: GeraeteAbrufFehler: RemoteProtocolError: Server disconnected without sending a response."
+      "fehler": "nicht zu öffnen: GeraeteAbrufFehler: ConnectError: [Errno -2] Name or service not known"
     }
   }
 }
