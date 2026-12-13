@@ -62,14 +62,8 @@ jobs:
 
       # Läuft nur, wenn preise_holen.py erfolgreich war (Tor GRÜN).
       # Bei ROT bricht der Lauf vorher ab und legt nichts ab.
+      # Das Skript rebased den Daten-Commit auf den aktuellen main,
+      # falls der sich während des Laufs bewegt hat (13.12.2026:
+      # sonst scheitert der Push und die Tagesdaten sind verloren).
       - name: Neue Daten ablegen
-        run: |
-          git config user.name "telco-radar-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add outputs/poc-daten/
-          if git diff --cached --quiet; then
-            echo "Keine neuen Daten - nichts abzulegen."
-          else
-            git commit -m "preise: Stand $(date -u +%Y-%m-%d)"
-            git push
-          fi
+        run: bash scripts/daten_ablegen.sh
