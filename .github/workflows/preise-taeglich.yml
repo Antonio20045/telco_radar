@@ -3,8 +3,11 @@ name: Preise täglich (neue Lösung)
 # Täglicher Gerätepreis-Lauf über die eine Datei `preise_holen.py`:
 # Preise holen -> Tabelle bauen -> Tor prüfen -> Seite bauen.
 #
-# Start: täglich 01:00 UTC (02:00 Uhr bei uns), fertig deutlich vor
-# 07:00 Uhr bei uns. Zusätzlich von Hand auslösbar.
+# Start: täglich 01:17 UTC (02:17 Uhr bei uns), fertig deutlich vor
+# 07:00 Uhr bei uns. Bewusst keine volle Stunde: GitHub lässt
+# Zeitpläne zur vollen Stunde fallen oder verzögert sie stark
+# (12.12.2026: Start erst 15:14 UTC statt 01:00 UTC; 13.12.2026:
+# gar kein Start). Zusätzlich von Hand auslösbar.
 #
 # Die neuen Daten landen nur, wenn das Tor GRÜN ist. Bei ROT bricht
 # der Lauf laut ab und legt nichts ab - die alten Preise bleiben
@@ -19,7 +22,7 @@ name: Preise täglich (neue Lösung)
 
 on:
   schedule:
-    - cron: "0 1 * * *"
+    - cron: "17 1 * * *"
   workflow_dispatch:
 
 permissions:
