@@ -78,7 +78,12 @@ from ...geraete_model import probe_geht_auf
 log = logging.getLogger(__name__)
 
 _OFFER_RE = re.compile(
-    r"^[a-z]+-(?P<slug>.+?)-(?P<zahl>\d+)(?P<einheit>gb|tb)-(?P<farbe>.+?)"
+    # Speicher steht als "128gb" oder - seit 14.12.2026 beim Galaxy
+    # S25 (gebraucht) gemessen - als "128-gb" im Angebotsnamen
+    # ("...-s25-128-gb-icyblue-erneuert-36xhigh"). Ohne den optionalen
+    # Bindestrich las der Leser Speicher/Farbe gar nicht und schrieb
+    # die Zeilen ohne Variante in die Tabelle.
+    r"^[a-z]+-(?P<slug>.+?)-(?P<zahl>\d+)-?(?P<einheit>gb|tb)-(?P<farbe>.+?)"
     r"-\d+x\w+$"
 )
 
