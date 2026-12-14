@@ -11,6 +11,14 @@ lieferbares Sitemap-Modell, das weder in der Liste noch auf der
 Ausschlussliste steht, bleibt ROT - keine stille Luecke. Kein Netz:
 die Einordnung ist eine reine Funktion, die Uebersichten sind Fixtures
 in der Form von tarifwelt_uebersicht.lies_uebersicht.
+
+Nachmessung 14.12.2026: Redmi Note 14 Pro Plus ist belegt nicht mehr
+lieferbar (256 GB, alle drei Farben available:false, Hand-Lauf #6
+meldete die Ausschlussliste zu Recht als veraltet). Es steht nicht
+mehr auf der Ausschlussliste, sondern bei den belegt nicht
+lieferbaren Sitemap-Modellen: benannte Luecke, taeglich frisch
+geprueft, ROT sobald es wieder lieferbar wird. Die uebrigen 7 waren
+am 14.12.2026 alle weiter lieferbar und bleiben ausgeschlossen.
 """
 
 from __future__ import annotations
@@ -39,8 +47,10 @@ def _lade_tor():
 tor = _lade_tor()
 einordnen = tor._tarifwelt_fehlende_einordnen
 
-# Die 8 Modelle der Entscheidung 11.12.2026 (Schluessel wie in
-# MODELL_SLUGS: device_id aus Hersteller und Katalogname).
+# Die 7 Modelle der Entscheidung 11.12.2026, die am 14.12.2026 noch
+# lieferbar waren (Schluessel wie in MODELL_SLUGS: device_id aus
+# Hersteller und Katalogname). Redmi Note 14 Pro Plus ist seit
+# 14.12.2026 belegt nicht lieferbar und steht nicht mehr hier.
 ERWARTET = {
     "samsung-galaxy-a18",
     "xiaomi-18-pro",
@@ -48,7 +58,6 @@ ERWARTET = {
     "xiaomi-redmi-17-5g",
     "xiaomi-redmi-note-14-pro",
     "xiaomi-redmi-note-14-pro-5g",
-    "xiaomi-redmi-note-14-pro-plus",
     "xiaomi-redmi-note-17-5g",
 }
 
@@ -70,9 +79,37 @@ UNKLAR = (200, {
 NICHT_LESBAR = (500, None)
 
 
-def test_die_acht_modelle_der_entscheidung_sind_ausgeschlossen():
+def test_die_sieben_lieferbaren_modelle_sind_ausgeschlossen():
     assert set(AUSGESCHLOSSEN) == ERWARTET
     assert "11.12.2026" in AUSSCHLUSS_GRUND
+
+
+def test_redmi_note_14_pro_plus_ist_nicht_mehr_ausgeschlossen():
+    # Belegt nicht lieferbar seit 14.12.2026: weder Ausschlussliste
+    # noch Modellliste - das Tor fuehrt es als belegt nicht
+    # lieferbares Sitemap-Modell (benannte Luecke, taeglich geprueft).
+    assert "xiaomi-redmi-note-14-pro-plus" not in AUSGESCHLOSSEN
+    assert "xiaomi-redmi-note-14-pro-plus" not in MODELL_SLUGS
+    modell = ("xiaomi", "redmi-note-14-pro-plus-5g")
+    ausgeschlossen = {(e[2], e[3]) for e in AUSGESCHLOSSEN.values()}
+    ergebnis = einordnen([modell], ausgeschlossen,
+                         ausgeschlossen | {modell},
+                         {modell: BELEGT_NICHT})
+    assert ergebnis["nicht_lieferbar"] == [(*modell, "")]
+    assert ergebnis["ausgeschlossen_veraendert"] == []
+    assert ergebnis["lieferbar_fehlt"] == []
+
+
+def test_redmi_note_14_pro_plus_wieder_lieferbar_wird_rot():
+    # Negativfall: Wird es wieder lieferbar, darf es nicht still
+    # fehlen - ohne Listeneintrag und ohne Ausschluss heisst es ROT.
+    modell = ("xiaomi", "redmi-note-14-pro-plus-5g")
+    ausgeschlossen = {(e[2], e[3]) for e in AUSGESCHLOSSEN.values()}
+    ergebnis = einordnen([modell], ausgeschlossen,
+                         ausgeschlossen | {modell},
+                         {modell: LIEFERBAR})
+    assert ergebnis["lieferbar_fehlt"] == [(*modell, "")]
+    assert ergebnis["nicht_lieferbar"] == []
 
 
 def test_ausgeschlossene_stehen_nicht_in_der_modellliste():
