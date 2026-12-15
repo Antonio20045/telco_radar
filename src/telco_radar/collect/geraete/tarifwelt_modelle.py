@@ -47,15 +47,17 @@ Pixel 10 Pro, Redmi Note 15, Redmi Note 15 Pro.
 Nachmessung 11.12.2026 (Sitemap gegen diese Liste, ein GET je Slug): 22
 Sitemap-Modelle standen nicht hier, 8 davon lieferbar (Galaxy A18, Xiaomi 18
 Pro/Max, Redmi 17 5G, Redmi Note 14 Pro/Pro 5G/Pro Plus, Redmi Note 17 5G).
-Sie standen bewusst noch nicht hier, sondern auf der Ausschlussliste
+Sie stehen bewusst noch nicht hier, sondern auf der Ausschlussliste
 AUSGESCHLOSSEN am Dateiende (Entscheidung 11.12.2026); das Tor meldet sie
 taeglich als benannte Luecke statt ROT. Die uebrigen 14 sind belegt nicht
-lieferbar und bleiben draussen. Nachmessung 14.12.2026: Redmi Note 14 Pro
-Plus ist belegt nicht mehr lieferbar (256 GB, alle drei Farben
-available:false) und steht darum nicht mehr auf der Ausschlussliste,
-sondern bei den belegt nicht lieferbaren Modellen, die das Tor taeglich
-prueft (ROT, sobald es wieder lieferbar wird). Die uebrigen 7 bleiben
-ausgeschlossen und waren am 14.12.2026 alle weiter lieferbar.
+lieferbar und bleiben draussen. Die Lieferbarkeit ist Bestand und wechselt
+taeglich (Redmi Note 14 Pro Plus: 14.12.2026 alle drei Farben
+available:false, 15.12.2026 Frost Blue wieder available:true) - die
+Ausschluss-Entscheidung gilt fuer das Modell, nicht nur fuer den
+Bestand eines Tages. Das Tor fuehrt ausgeschlossene Modelle darum in
+beiden Zustaenden als benannte Luecke (lieferbar wie belegt nicht
+lieferbar) und meldet ROT nur, wenn die Uebersicht nicht lesbar ist oder
+das Modell aus der Sitemap verschwindet.
 """
 
 from __future__ import annotations
@@ -231,17 +233,17 @@ MODELL_SLUGS: dict[str, ModellEintrag] = {
 # ohne Listeneintrag; 14 davon sind belegt nicht lieferbar (jede Stufe
 # available:false) und stehen nirgends - das Tor (Regel 2) prueft sie
 # taeglich frisch und schlaegt ROT an, sobald eines lieferbar wird.
-# Von den 8 damals lieferbaren ist Redmi Note 14 Pro Plus seit der
-# Nachmessung 14.12.2026 belegt nicht mehr lieferbar (256 GB, alle
-# drei Farben available:false); es steht darum nicht mehr hier,
-# sondern bei den belegt nicht lieferbaren Modellen oben. Die
-# folgenden 7 sind lieferbar (14.12.2026 frisch geprueft), werden aber
+# Diese 8 sind lieferbar (11.12.2026 frisch geprueft), werden aber
 # bewusst noch NICHT aufgenommen:
 # keine Zeilen, keine Katalog-Handeintraege. Das Tor meldet sie
 # taeglich als benannte Luecke (Anzahl, Namen, Grund) statt ROT und
-# prueft sie frisch: Wird eines nicht mehr lieferbar, ist seine
-# Uebersicht nicht lesbar oder verschwindet es aus der Sitemap, meldet
-# das Tor ROT, damit die Entscheidung geprueft wird. Ein neues
+# prueft sie frisch. Die Lieferbarkeit ist Bestand und wechselt
+# taeglich (Redmi Note 14 Pro Plus: 14.12.2026 alle drei Farben
+# available:false, 15.12.2026 Frost Blue wieder available:true) -
+# die Entscheidung gilt fuer das Modell, darum traegt die
+# Einordnung beide Zustaende als benannte Luecke. ROT meldet das
+# Tor nur, wenn die Uebersicht nicht lesbar ist oder das Modell aus
+# der Sitemap verschwindet. Ein neues
 # lieferbares Sitemap-Modell, das weder in MODELL_SLUGS noch hier
 # steht, bleibt ROT. Die 5G-Seiten sind eigene Geraete (anderer Name,
 # andere hardware.id, anderer Speicher als die Seite ohne Zusatz),
@@ -281,6 +283,13 @@ AUSGESCHLOSSEN: dict[str, ModellEintrag] = {
         "Redmi Note 14 Pro 5G",
         "xiaomi",
         "redmi-note-14-pro-5g",
+    ),
+    "xiaomi-redmi-note-14-pro-plus": (
+        "Xiaomi",
+        "Redmi Note 14 Pro Plus",
+        "xiaomi",
+        "redmi-note-14-pro-plus-5g",
+        "Redmi Note 14 Pro+ 5G",
     ),
     "xiaomi-redmi-note-17-5g": (
         "Xiaomi",
