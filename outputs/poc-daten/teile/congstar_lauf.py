@@ -511,21 +511,44 @@ def main() -> int:
     alle_zeilen: list[dict] = []
     gelesen: set[str] = set()
     json_ld: dict | None = None
+    # Ausgang je Modell ohne Zeilen, strukturiert statt nur als
+    # Fehlertext: Das Tor unterscheidet damit „Seite ohne Angebot"
+    # (kein_angebot: HTTP 404 oder echte congstar-Seite ohne
+    # Buendelantwort) von „Abruf blockiert" (blockiert: Schutzantwort
+    # 403/406/429/503 - belegt nichts), sonstigem Fehler (fehler:
+    # z. B. Seite ohne Nutzlast) und Plaenen ohne Zeilen
+    # (keine_zeilen: Angebot nicht widerlegt).
+    ausgang_je_url: dict[str, str] = {}
     for url in adressen:
         try:
-            status, text = hole(url)
+            antwort = hole(url)
+            status, text = antwort
             if not 200 <= status < 300:
                 lauf.fehler.append(f"{url}: HTTP {status}")
+                if status == 404:
+                    ausgang_je_url[url] = "kein_angebot"
+                elif getattr(antwort, "schutz", False) or status in (
+                        403, 406, 429, 503):
+                    ausgang_je_url[url] = "blockiert"
+                else:
+                    ausgang_je_url[url] = "fehler"
                 continue
             roh = congstar.lies_buendel(text, url)
+        except congstar.KeineBuendelantwort as exc:
+            lauf.fehler.append(f"{url}: {exc}")
+            ausgang_je_url[url] = "kein_angebot"
+            continue
         except GeraeteAbrufFehler as exc:
             lauf.fehler.append(f"{url}: {exc}")
+            ausgang_je_url[url] = "blockiert" if exc.schutz else "fehler"
             continue
         except Exception as exc:  # noqa: BLE001 - Grund nennen, weiter
             lauf.fehler.append(f"{url}: {type(exc).__name__}: {exc}")
+            ausgang_je_url[url] = "fehler"
             continue
         if not roh:
             lauf.fehler.append(f"{url}: keine Buendel gelesen")
+            ausgang_je_url[url] = "keine_zeilen"
             continue
         gelesen.add(url)
         if json_ld is None:
@@ -577,7 +600,11 @@ def main() -> int:
             (f for f in lauf.fehler if f.startswith(url)),
             "keine Zeilen, kein Fehler verzeichnet",
         )
-        modelle_ohne_zeilen.append({"url": url, "grund": grund})
+        modelle_ohne_zeilen.append({
+            "url": url,
+            "grund": grund,
+            "ausgang": ausgang_je_url.get(url, "fehler"),
+        })
 
     with open(AUSGABE / "congstar.csv", "w", newline="", encoding="utf-8") as f:
         schreiber = csv.DictWriter(f, fieldnames=SPALTEN)

@@ -268,10 +268,12 @@ def _congstar_angebot(url: str, hole) -> bool | None:
     """Liefert die Produktseite noch ein Angebot? Geprüft mit
     demselben Leser wie der Lauf (congstar.lies_buendel).
 
-    True: Bündel gelesen. False: kein Angebot (HTTP 404 oder Seite
-    ohne Bündelantwort, z. B. congstars „Error 404"-Seite mit
-    HTTP 200 für aus dem Verkauf genommene Geräte). None: nicht
-    prüfbar (Blockade/Abruffehler) - dann ist nichts belegt."""
+    True: Bündel gelesen. False: kein Angebot (HTTP 404 oder echte
+    congstar-Seite ohne Bündelantwort, z. B. congstars „Error
+    404"-Seite mit HTTP 200 für aus dem Verkauf genommene Geräte -
+    der Leser wirft dafür KeineBuendelantwort). None: nicht prüfbar
+    (Blockade/Abruffehler/Seite ohne Nutzlast) - dann ist nichts
+    belegt."""
     try:
         status, text = hole(url)
     except Exception:  # noqa: BLE001 - Blockade ist kein Beleg
@@ -282,24 +284,70 @@ def _congstar_angebot(url: str, hole) -> bool | None:
         return None
     try:
         saetze = congstar.lies_buendel(text or "", url)
-    except GeraeteAbrufFehler:
+    except congstar.KeineBuendelantwort:
         return False
     except Exception:  # noqa: BLE001 - unlesbar ist kein Beleg
         return None
     return bool(saetze)
 
 
+def _congstar_leser_ausgang(url: str, daten: dict | None) -> str | None:
+    """Was der Leser dieses Laufs fuer ein Modell ohne Zeilen frisch
+    gemessen hat (congstar.json, modelle_ohne_zeilen.ausgang):
+    „kein_angebot" (HTTP 404 / Seite ohne Buendelantwort),
+    „blockiert" (Schutzantwort), „keine_zeilen" (Plaene da, keine
+    Zeilen) oder „fehler". None: der Leser hat das Modell nicht als
+    ohne Zeilen gefuehrt (Zeilen da oder gar nicht versucht).
+
+    Aeltere congstar.json ohne ausgang-Feld (Lauf #10, 15.12.2026)
+    wird streng am Grund eingeordnet - nur die eindeutigen Enden
+    zaehlen, alles andere ist „fehler" und belegt nichts."""
+    cg_json = ((daten or {}).get("teile_json") or {}).get("congstar") or {}
+    for eintrag in cg_json.get("modelle_ohne_zeilen") or []:
+        if str(eintrag.get("url") or "") != url:
+            continue
+        ausgang = str(eintrag.get("ausgang") or "")
+        if ausgang in ("kein_angebot", "blockiert", "keine_zeilen",
+                       "fehler"):
+            return ausgang
+        grund = str(eintrag.get("grund") or "")
+        if grund.endswith("keine Buendelantwort") or \
+                grund.endswith(": HTTP 404"):
+            return "kein_angebot"
+        if re.search(r": HTTP (403|406|429|503)$", grund) or \
+                "SchutzAntwort" in grund:
+            return "blockiert"
+        if grund.endswith(": keine Buendel gelesen"):
+            return "keine_zeilen"
+        return "fehler"
+    return None
+
+
 def _congstar_verkaufswegfall(url: str, http_cfg: dict, quellen: dict,
-                              live: dict) -> str | None:
+                              live: dict,
+                              daten: dict | None = None) -> str | None:
     """Belegtext, wenn ein Sitemap-Gerät belegt aus dem Verkauf ist:
     es steht nicht mehr in der Übersicht UND seine Produktseite
-    liefert kein Angebot mehr - beides im Neuabruf dieses Laufs
-    geprüft (congstar lässt weggefallene Geräte in der Sitemap
-    stehen, iPhone 17e am 14.12.2026: Übersicht 32, Sitemap 33,
-    Produktseite „Error 404" ohne Bündel). Sonst None: steht das
-    Gerät wieder in der Übersicht oder liefert die Seite Preise,
-    ist das Fehlen in der Tabelle ein Fehler (ROT), keine Lücke.
-    Übersicht und Prüfung werden je Lauf zwischengespeichert."""
+    liefert kein Angebot mehr (congstar lässt weggefallene Geräte
+    in der Sitemap stehen, iPhone 17e am 14.12.2026: Übersicht 32,
+    Sitemap 33, Produktseite „Error 404" ohne Bündel).
+
+    Der Angebots-Beleg ist zuerst das, was der Leser dieses Laufs
+    selbst frisch gemessen hat (congstar.json, Ausgang
+    „kein_angebot"): In Lauf #10 (15.12.2026) hatte der Leser das
+    genau so belegt, aber der zweite Abruf des Tors lieferte keinen
+    Beleg mehr (Blockade in der Lauf-Umgebung) und vetoete den
+    vorhandenen Beleg - 9 ROT fuer ein belegtes Wegfallen. Der
+    Neuabruf bleibt zusaetzliche Bestaetigung: Zeigt er Preise, ist
+    das ein Widerspruch und es bleibt ROT; wird er blockiert,
+    vetoet er den Lauf-Beleg nicht. War der Leser selbst blockiert
+    oder fehlerhaft, bleibt es ROT - Blockade belegt nichts, auch
+    nicht per Neuabruf. Nur wenn der Leser das Modell gar nicht als
+    ohne Zeilen gefuehrt hat, entscheidet der Neuabruf allein.
+    Sonst None: steht das Gerät wieder in der Übersicht oder
+    liefert die Seite Preise, ist das Fehlen in der Tabelle ein
+    Fehler (ROT), keine Lücke. Übersicht und Prüfung werden je
+    Lauf zwischengespeichert."""
     cg = live.setdefault("congstar", {})
     cache = cg.setdefault("wegfall_geprueft", {})
     if url in cache:
@@ -316,10 +364,27 @@ def _congstar_verkaufswegfall(url: str, http_cfg: dict, quellen: dict,
         except Exception:  # noqa: BLE001 - ohne Übersicht kein Beleg
             uebersicht = None
     if uebersicht and url not in uebersicht:
-        hole = loch(http_cfg, quellen, "congstar")
-        if _congstar_angebot(url, hole) is False:
-            beleg = (f"nicht in der Übersicht, Produktseite ohne "
-                     f"Angebot (Neuabruf {HEUTE})")
+        ausgang = _congstar_leser_ausgang(url, daten)
+        if ausgang == "kein_angebot":
+            hole = loch(http_cfg, quellen, "congstar")
+            neuabruf = _congstar_angebot(url, hole)
+            if neuabruf is False:
+                beleg = (f"nicht in der Übersicht, Produktseite ohne "
+                         f"Angebot (Leser des Laufs und Neuabruf "
+                         f"{HEUTE})")
+            elif neuabruf is None:
+                beleg = (f"nicht in der Übersicht, Produktseite ohne "
+                         f"Angebot (Leser des Laufs {HEUTE}, Neuabruf "
+                         f"nicht prüfbar)")
+            # neuabruf True: Seite liefert wieder Preise - Widerspruch,
+            # kein Beleg, bleibt ROT.
+        elif ausgang is None:
+            hole = loch(http_cfg, quellen, "congstar")
+            if _congstar_angebot(url, hole) is False:
+                beleg = (f"nicht in der Übersicht, Produktseite ohne "
+                         f"Angebot (Neuabruf {HEUTE})")
+        # ausgang blockiert/fehler/keine_zeilen: der Leser hat kein
+        # „kein Angebot" gemessen - kein Beleg, bleibt ROT.
     cache[url] = beleg
     return beleg
 
@@ -1265,7 +1330,7 @@ def regel2_zweite_liste(daten: dict, http_cfg: dict, quellen: dict,
                 nur_sitemap = sorted(soll - uebersicht)
                 weggefallen = {
                     u: _congstar_verkaufswegfall(
-                        u, http_cfg, quellen, live)
+                        u, http_cfg, quellen, live, daten)
                     for u in nur_sitemap}
                 unerklaert = [u for u in nur_sitemap
                              if not weggefallen[u]]
@@ -2784,12 +2849,13 @@ def regel7_gestern(daten: dict, live: dict, http_cfg: dict,
         #     aber belegt aus dem Verkauf (nicht in der Übersicht,
         #     Produktseite ohne Angebot - congstar lässt weggefallene
         #     Geräte in der Sitemap stehen, iPhone 17e 14.12.2026).
-        #     Der Beleg kommt aus dem Neuabruf dieses Laufs, nie aus
-        #     der Lückenliste des Lesers.
+        #     Beleg ist der frisch gemessene Leser-Ausgang dieses
+        #     Laufs („kein_angebot"), der Neuabruf bestaetigt nur -
+        #     ein blockierter Neuabruf vetoet ihn nicht (Lauf #10).
         if schluessel == "congstar" and not ohne_abruf:
             wegfall = _congstar_verkaufswegfall(
                 zeilen[0].get("quelle_url") or "",
-                http_cfg, quellen, live)
+                http_cfg, quellen, live, daten)
             if wegfall:
                 luecke(7, "alle", f"{anzahl} Zeilen verschwunden: "
                        f"{anbieter} {geraet} / {tarif} - Gerät aus "
