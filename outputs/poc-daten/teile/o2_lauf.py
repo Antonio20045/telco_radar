@@ -649,7 +649,8 @@ def main() -> int:
         )
     print(
         f"o2: Vertiefung fertig, {lauf.abrufe} Abrufe, "
-        f"Zaehler: {zaehler}",
+        f"Zaehler: {{k: v for k, v in zaehler.items() "
+        f"if not k.endswith('ausgaenge')}}",
         flush=True,
     )
     alle = o2.fuehre_zusammen(basis, tief)
@@ -664,6 +665,21 @@ def main() -> int:
         modelle_mit_basis.add(geraet)
         buendel = buendel_aus_zeile(zeile, geraet)
         if buendel is None:
+            # Kein stilles Verwerfen: Die Kombination steht als
+            # Ausgang im Bericht (keine_zeilen = Leserlücke).
+            zaehler.setdefault("ausgaenge", []).append({
+                "geraet": geraet,
+                "tarif_name": str(zeile.get("tarif_name") or ""),
+                "kundengruppe": zeile.get("kundengruppe") or "Standard",
+                "speicher_gb": zeile.get("speicher_gb"),
+                "farbe": str(zeile.get("farbe") or ""),
+                "zahlweise": f"Raten {zeile.get('laufzeit_monate')} "
+                             "Monate",
+                "laufzeit_monate": zeile.get("laufzeit_monate"),
+                "ausgang": "keine_zeilen",
+                "grund": "Bündelsatz verworfen (Bündel ungültig)",
+                "url": str(zeile.get("url") or ""),
+            })
             continue
         modelle_gelesen.add(geraet)
         alle_zeilen.append(zeile_fuer_tabelle(buendel, geraet, lauf))
@@ -682,9 +698,21 @@ def main() -> int:
         {
             "modell": modell,
             "preissprung_ab_monat_25": modell in preissprung,
+            # Im Katalog geführt, aber kein lesbares Bündel: Das
+            # belegt keinen Wegfall, also keine_zeilen, nicht
+            # kein_angebot.
+            "ausgang": "keine_zeilen",
+            "grund": "im Katalog geführt, aber kein bestellbares "
+                     "Bündel lesbar",
         }
         for modell in ohne_zeile
     ]
+    for info in ohne_zeile_info:
+        zaehler.setdefault("ausgaenge", []).append({
+            "geraet": info["modell"],
+            "ausgang": info["ausgang"],
+            "grund": info["grund"],
+        })
     for modell in ohne_zeile:
         lauf.luecke("nicht lieferbar")
     if ohne_zeile:
@@ -711,6 +739,7 @@ def main() -> int:
         alle_zeilen, lauf, len(modelle_gelesen), mit_summe,
         soll=soll, zaehler=zaehler, ohne_zeile=ohne_zeile_info,
         pruefungen=pruefungen,
+        modelle_liste=sorted(modelle_im_katalog),
     )
     print(
         f"o2: {len(modelle_gelesen)} von {soll} Modellen gelesen, "
@@ -730,6 +759,7 @@ def _schreibe(
     zaehler: dict | None = None,
     ohne_zeile: list | None = None,
     pruefungen: dict | None = None,
+    modelle_liste: list | None = None,
 ) -> None:
     with open(AUSGABE / "o2.csv", "w", newline="", encoding="utf-8") as f:
         schreiber = csv.DictWriter(f, fieldnames=SPALTEN)
@@ -742,7 +772,16 @@ def _schreibe(
     young = {
         k[len("young_"):]: v
         for k, v in (zaehler or {}).items()
-        if k.startswith("young_")
+        if k.startswith("young_") and k != "young_ausgaenge"
+    }
+    # Strukturierte Ausgänge je Kombination (Standard + Young) und
+    # die Vertiefungszähler: Bis Lauf #12 standen die Zähler nur auf
+    # stdout und eine verworfene Einzelzeile war nicht zuzuordnen.
+    ausgaenge = list((zaehler or {}).get("ausgaenge") or []) + list(
+        (zaehler or {}).get("young_ausgaenge") or [])
+    vertiefung = {
+        k: v for k, v in (zaehler or {}).items()
+        if not k.startswith("young_") and k != "ausgaenge"
     }
     bericht = {
         "anbieter": "o2",
@@ -757,6 +796,9 @@ def _schreibe(
         "luecken": dict(lauf.luecken),
         "fehler": list(lauf.fehler),
         "modelle_ohne_zeile": ohne_zeile or [],
+        "modelle_liste": modelle_liste or [],
+        "ausgaenge": ausgaenge,
+        "vertiefung": vertiefung,
         "young": young,
     }
     if pruefungen is not None:

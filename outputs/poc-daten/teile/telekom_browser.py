@@ -97,6 +97,7 @@ from telekom_lauf import (  # noqa: E402
     TELEKOM_TARIFKATEGORIE_YOUNG,
     Lauf,
     _basis_url,
+    ausgang_fuer_tarif,
     _telekom_seite,
     _varianten_luecken,
     zeile_fuer_tabelle,
@@ -214,21 +215,33 @@ def lade_alte_zeilen() -> list[dict]:
         return list(csv.DictReader(f))
 
 
-def lade_alte_luecken() -> dict:
-    """Lücken der bisherigen telekom.json (Modell-Lücken je Modell,
-    Zeilen-Lücken je Zeile). Ein Teillauf darf sie nicht verlieren:
-    er ersetzt nur die Lücken der Modelle, die er neu liest."""
+def lade_alten_bericht() -> dict:
     pfad = AUSGABE / "telekom.json"
     if not pfad.exists():
         return {}
     try:
-        return json.loads(pfad.read_text(encoding="utf-8")).get("luecken") or {}
+        return json.loads(pfad.read_text(encoding="utf-8")) or {}
     except (json.JSONDecodeError, OSError):
         return {}
 
 
+def lade_alte_luecken() -> dict:
+    """Lücken der bisherigen telekom.json (Modell-Lücken je Modell,
+    Zeilen-Lücken je Zeile). Ein Teillauf darf sie nicht verlieren:
+    er ersetzt nur die Lücken der Modelle, die er neu liest."""
+    return lade_alten_bericht().get("luecken") or {}
+
+
 def _ist_modell_luecke(schluessel: str, modell: str) -> bool:
-    return schluessel.startswith(f"Telekom {modell}:")
+    # Modell-Lücken ("Telekom X: ...") und Tarif-Lücken
+    # ("Telekom X S Young: ...") gehören zum Modell. Die Grenze
+    # hinter dem Namen ist nötig, weil "motorola signature" ein
+    # Präfix von "motorola signature 27" ist.
+    import re
+
+    return bool(re.match(
+        rf"Telekom {re.escape(modell)}"
+        r"(?::| (?:XS|S|M|L|XL)(?: Young)?:)", schluessel))
 
 
 def _ist_young_luecke(schluessel: str, modell: str) -> bool:
@@ -280,11 +293,38 @@ def luecken_zusammenfuehren(
     return final
 
 
+def eintraege_zusammenfuehren(
+    alte: list, frische: list, verarbeitete: set, young_modus: bool,
+) -> list[dict]:
+    """Ausgänge/Varianten-Inventar aus Standard- und Young-Lauf
+    zusammenführen: Ein Lauf ersetzt nur die Einträge der Modelle,
+    die er neu gelesen hat, und nur seine Kundengruppe - der
+    Young-Lauf darf die Standard-Ausgänge nicht löschen und
+    umgekehrt. Einträge ohne Kundengruppe (Modell ohne Adresse)
+    ersetzt jeder Lauf für sein Modell."""
+    gruppe = "young" if young_modus else "Standard"
+    final = []
+    for eintrag in alte or []:
+        if not isinstance(eintrag, dict):
+            continue
+        if eintrag.get("geraet") in verarbeitete and (
+                not eintrag.get("kundengruppe")
+                or eintrag.get("kundengruppe") == gruppe):
+            continue
+        final.append(eintrag)
+    for eintrag in frische or []:
+        if isinstance(eintrag, dict) and eintrag not in final:
+            final.append(eintrag)
+    return final
+
+
 def schreibe(
     zeilen: list[dict], lauf: Lauf, modelle_gelesen: int,
     alte_luecken: dict | None = None, frische_luecken: dict | None = None,
     verarbeitete: set | None = None, young_modus: bool = False,
     summen_probe_zeilen: int = 0, summen_probe_einmal_zeilen: int = 0,
+    alter_bericht: dict | None = None,
+    modelle_liste: list | None = None,
 ) -> None:
     """telekom.csv und telekom.json neu schreiben. Alle Zahlen werden aus
     der Tabelle selbst neu gezählt; das Soll kommt aus dem Listen-Abruf
@@ -316,6 +356,18 @@ def schreibe(
             verarbeitete or set(), young_modus, zeilen,
         ),
         "fehler": list(lauf.fehler),
+        # Die Geräteliste, die der Leser dieses Laufs gesehen hat
+        # (wie Vodafone): Regel 7 trennt damit „nicht mehr in der
+        # Liste" von „in der Liste, aber ohne Angebot".
+        "modelle_liste": (
+            modelle_liste if modelle_liste is not None
+            else (alter_bericht or {}).get("modelle_liste") or []),
+        "ausgaenge": eintraege_zusammenfuehren(
+            (alter_bericht or {}).get("ausgaenge") or [],
+            lauf.ausgaenge, verarbeitete or set(), young_modus),
+        "varianten_je_modell": eintraege_zusammenfuehren(
+            (alter_bericht or {}).get("varianten_je_modell") or [],
+            lauf.varianten, verarbeitete or set(), young_modus),
     }
     with open(AUSGABE / "telekom.json", "w", encoding="utf-8") as f:
         json.dump(bericht, f, ensure_ascii=False, indent=2)
@@ -563,9 +615,12 @@ def main() -> int:
     fortschritt_young = lade_fortschritt(FORTSCHRITT_YOUNG)
     fortschritt_aktiv = fortschritt_young if args.young else fortschritt
     alte_zeilen = lade_alte_zeilen()
-    alte_luecken = lade_alte_luecken()
+    alter_bericht = lade_alten_bericht()
+    alte_luecken = alter_bericht.get("luecken") or {}
     verarbeitete: set = set()
     frische_modell_luecken: dict = {}
+    modelle_liste = None
+    zeilen_pro_modell: dict[str, list[dict]] = {}
 
     print(
         f"Telekom-Browser{' Young' if args.young else ''}: "
@@ -649,6 +704,11 @@ def main() -> int:
                 f"(Seite meldet {gesamt})",
                 flush=True,
             )
+            # Frische Geräteliste des Laufs; ein Teillauf
+            # (--nur-modelle) ersetzt sie nicht.
+            modelle_liste = None if nur else [
+                {"name": name, "url": eintrag.get("url") or ""}
+                for name, eintrag in sorted(modelle.items())]
             if isinstance(gesamt, int) and gesamt > len(modelle):
                 lauf.luecken[
                     "Kategorieseite liefert im Browser nur "
@@ -684,6 +744,10 @@ def main() -> int:
                     basis = _basis_url(str(eintrag.get("url") or ""))
                     if not basis.startswith("https://www.telekom.de/shop/geraet/"):
                         lauf.luecke(f"Telekom {name}: keine Produktadresse auf der Kategorieseite")
+                        lauf.ausgang({
+                            "geraet": name, "ausgang": "fehler",
+                            "grund": "keine Produktadresse auf der "
+                                     "Kategorieseite", "url": basis})
                         protokoll.write(json.dumps({"modell": name, "status": "keine_adresse"}, ensure_ascii=False) + "\n")
                         protokoll.flush()
                         verarbeitete.add(name)
@@ -708,9 +772,28 @@ def main() -> int:
                             seite.wait_for_timeout(SEITEN_WARTEZEIT_MS)
                         except Exception as exc:  # noqa: BLE001 - Grund nennen, weiter
                             lauf.luecke(f"Telekom {name} {kurz}: {type(exc).__name__}: {exc}")
+                            ausgang_fuer_tarif(
+                                lauf, name, kurz, "fehler",
+                                f"{type(exc).__name__}: {exc}", url)
                             continue
                         finally:
                             time.sleep(ABSTAND_SEKUNDEN)
+                        status = antwort.status if antwort is not None else None
+                        if status in (202, 403, 406, 429, 503):
+                            lauf.luecke(
+                                f"Telekom {name} {kurz}: HTTP {status} "
+                                "(Prüf-/Schutzseite, kein Umgehen)")
+                            ausgang_fuer_tarif(
+                                lauf, name, kurz, "blockiert",
+                                f"HTTP {status}", url)
+                            continue
+                        if status is not None and not 200 <= status < 300:
+                            lauf.luecke(
+                                f"Telekom {name} {kurz}: HTTP {status}")
+                            ausgang_fuer_tarif(
+                                lauf, name, kurz, "fehler",
+                                f"HTTP {status}", url)
+                            continue
                         # Die rohe Antwort lesen, NICHT seite.content(): Chrome
                         # schreibt beim Serialisieren des DOM das
                         # eingebettete Datenobjekt (window.__INITIAL_STATE__)
@@ -731,9 +814,15 @@ def main() -> int:
                             buendel = _telekom_seite(text, url, tarif_id, kurz, lauf, name, geraet_id)
                         except GeraeteAbrufFehler as exc:
                             lauf.luecke(f"Telekom {name} {kurz}: {exc}")
+                            ausgang_fuer_tarif(
+                                lauf, name, kurz, "keine_zeilen",
+                                str(exc), url)
                             continue
                         except Exception as exc:  # noqa: BLE001 - Grund nennen, weiter
                             lauf.luecke(f"Telekom {name} {kurz}: {type(exc).__name__}: {exc}")
+                            ausgang_fuer_tarif(
+                                lauf, name, kurz, "fehler",
+                                f"{type(exc).__name__}: {exc}", url)
                             continue
                         paare.extend((b, name) for b in buendel)
                     if erste_seite is not None and not args.young:
@@ -765,6 +854,11 @@ def main() -> int:
                                 f"Telekom {name}: Young-Tarif nicht belegt "
                                 "(Shop nennt keinen Young-Tarif mit Gerät)"
                             )
+                            for kurz in tarife:
+                                ausgang_fuer_tarif(
+                                    lauf, name, kurz, "kein_angebot",
+                                    "Shop nennt keinen Young-Tarif "
+                                    "mit Gerät", basis)
                         behalten = [
                             z for z in zeilen_pro_modell.get(name) or []
                             if (z.get("kundengruppe") or "") != "young"
@@ -804,6 +898,8 @@ def main() -> int:
                         summen_probe_einmal_zeilen=summen_probe_alle(
                             (fortschritt, fortschritt_young),
                             "summen_probe_einmal"),
+                        alter_bericht=alter_bericht,
+                        modelle_liste=modelle_liste,
                     )
                     print(
                         f"Telekom-Browser{' Young' if args.young else ''}: "
@@ -823,6 +919,8 @@ def main() -> int:
             (fortschritt, fortschritt_young)),
         summen_probe_einmal_zeilen=summen_probe_alle(
             (fortschritt, fortschritt_young), "summen_probe_einmal"),
+        alter_bericht=alter_bericht,
+        modelle_liste=modelle_liste,
     )
     mit_summe = sum(1 for z in alle if str(z.get("gesamtkosten_eur") or "").strip())
     soll = lauf.soll if isinstance(lauf.soll, int) else MODELLE_SOLL

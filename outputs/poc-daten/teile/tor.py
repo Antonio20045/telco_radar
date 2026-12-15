@@ -2890,6 +2890,287 @@ def _sprung_bestaetigt(zeile: dict, feld: str, daten: dict,
         return False, f"Neuabruf gescheitert ({type(exc).__name__}: {exc})"
 
 
+# --- Leser-Ausgänge je Kombination (Lauf #12, 15.12.2026) ---
+#
+# Drei Befunde, eine Ursache: Der Wegfall sass unterhalb der
+# Modellebene (Variante, Tarifoption, Zahlweise), der Leser führte
+# aber nur Modell-Ausgänge oder Freitext. Telekom: Shop-Vorgabe
+# 512 -> 256 GB, kein Inventar. congstar: 512-GB-Variante weg,
+# Modell bleibt - die Modell-Wegfall-Regel griff nicht. o2: eine
+# angebotene Kombination still verworfen, kein Ausgang.
+#
+# Darum führen die Leser jetzt strukturierte Ausgänge je
+# Kombination (`ausgaenge` in der Teile-JSON, Schema wie congstars
+# `modelle_ohne_zeilen.ausgang`, nur feiner) plus ein
+# Varianten-Inventar (`varianten_je_modell`) und ihre Geräteliste
+# (`modelle_liste`). Regel 7 wertet das allgemein aus:
+# `kein_angebot`/`nicht_in_liste` = belegter Wegfall, benannte
+# Lücke. `blockiert`/`keine_zeilen`/`fehler` = kein Wegfall
+# belegt, ROT mit genauem Grund. Ein Neuabruf, der die
+# Kombination wieder mit Preisen zeigt, widerspricht und bleibt
+# ROT; ein blockierter Neuabruf vetoet den Lauf-Beleg nicht
+# (wie beim congstar-Verkaufswegfall, Lauf #10).
+
+_AUSGANG_WEGFALL = ("kein_angebot", "nicht_in_liste")
+_AUSGANG_ROT = ("blockiert", "keine_zeilen", "fehler")
+
+
+def _norm_vergleich(wert) -> str:
+    return normalisiere(str(wert or "").replace("₂", "2"))
+
+
+def _ausgang_passt(eintrag: dict, zeile: dict) -> int | None:
+    """Spezifität, wenn der Ausgangseintrag zur Zeile gehört:
+    Jedes geführte Feld muss stimmen, geführte Felder zählen.
+    None, wenn er nicht gehört."""
+    spezifitaet = 0
+    if eintrag.get("geraet"):
+        if _norm_vergleich(eintrag["geraet"]) != \
+                _norm_vergleich(zeile.get("geraet")):
+            return None
+        spezifitaet += 1
+    elif eintrag.get("url"):
+        if str(eintrag["url"]) != str(zeile.get("quelle_url") or ""):
+            return None
+        spezifitaet += 1
+    else:
+        return None
+    if eintrag.get("tarif_name"):
+        if _norm_vergleich(eintrag["tarif_name"]) != \
+                _norm_vergleich(zeile.get("tarif_name")):
+            return None
+        spezifitaet += 1
+    if eintrag.get("kundengruppe"):
+        gruppe = str(eintrag["kundengruppe"]).strip().lower()
+        zeilen_gruppe = str(
+            zeile.get("kundengruppe") or "Standard").strip().lower()
+        if gruppe != zeilen_gruppe:
+            return None
+        spezifitaet += 1
+    if eintrag.get("speicher_gb") not in (None, ""):
+        try:
+            if int(eintrag["speicher_gb"]) != int(
+                    float(zeile.get("speicher_gb") or 0)):
+                return None
+        except (TypeError, ValueError):
+            return None
+        spezifitaet += 1
+    if eintrag.get("farbe"):
+        if _norm_vergleich(eintrag["farbe"]) != \
+                _norm_vergleich(zeile.get("farbe")):
+            return None
+        spezifitaet += 1
+    if eintrag.get("zahlweise"):
+        if _norm_vergleich(eintrag["zahlweise"]) != \
+                _norm_vergleich(zeile.get("zahlweise")):
+            return None
+        spezifitaet += 1
+    if eintrag.get("laufzeit_monate") not in (None, ""):
+        if str(eintrag["laufzeit_monate"]) != str(
+                zeile.get("laufzeit_monate") or ""):
+            return None
+        spezifitaet += 1
+    return spezifitaet
+
+
+def _inventar_ausgang(zeile: dict, bericht: dict) -> dict | None:
+    """Wegfall aus dem Varianten-Inventar des Lesers: Die alte
+    Speicherstufe steht in der frisch gelesenen Produktantwort
+    gar nicht mehr oder nur deaktiviert -> `kein_angebot`.
+    Steht sie noch angeboten da, ist aber nicht die Shop-Vorgabe
+    und hat keine eigene Adresse, ist das eine benannte
+    Leser-Lücke (`nicht_gelesen`), kein Wegfall. Steht sie als
+    Vorgabe da und die Zeile fehlt trotzdem, gibt es keinen
+    Ausgang - das bleibt ROT."""
+    try:
+        alt_speicher = int(float(zeile.get("speicher_gb") or 0))
+    except (TypeError, ValueError):
+        return None
+    if not alt_speicher:
+        return None
+    for eintrag in bericht.get("varianten_je_modell") or []:
+        if not isinstance(eintrag, dict):
+            continue
+        if eintrag.get("geraet") and _norm_vergleich(
+                eintrag["geraet"]) != _norm_vergleich(zeile.get("geraet")):
+            continue
+        if eintrag.get("url") and not eintrag.get("geraet") and \
+                str(eintrag["url"]) != str(zeile.get("quelle_url") or ""):
+            continue
+        if eintrag.get("tarif_name") and _norm_vergleich(
+                eintrag["tarif_name"]) != _norm_vergleich(
+                zeile.get("tarif_name")):
+            continue
+        if eintrag.get("kundengruppe") and str(
+                eintrag["kundengruppe"]).strip().lower() != str(
+                zeile.get("kundengruppe") or "Standard").strip().lower():
+            continue
+        angeboten = [int(s) for s in eintrag.get("speicher_angeboten")
+                     or [] if str(s).strip().isdigit()]
+        nicht_vorraetig = [
+            int(s) for s in eintrag.get("speicher_nicht_vorraetig")
+            or [] if str(s).strip().isdigit()]
+        if not angeboten and not nicht_vorraetig:
+            continue
+        if alt_speicher in nicht_vorraetig:
+            return {"ausgang": "kein_angebot",
+                    "grund": f"Variante {alt_speicher} GB in der "
+                             f"Produktantwort nicht vorrätig "
+                             f"(angeboten: {angeboten} GB)"}
+        if alt_speicher not in angeboten:
+            return {"ausgang": "kein_angebot",
+                    "grund": f"Variante {alt_speicher} GB steht "
+                             f"nicht mehr in der Produktantwort "
+                             f"(angeboten: {angeboten} GB)"}
+        ausgewaehlt = eintrag.get("speicher_ausgewaehlt")
+        if ausgewaehlt not in (None, "") and \
+                int(ausgewaehlt) != alt_speicher:
+            return {"ausgang": "nicht_gelesen",
+                    "grund": f"Variante {alt_speicher} GB angeboten, "
+                             f"aber Shop-Vorgabe ist "
+                             f"{ausgewaehlt} GB und die Variante hat "
+                             f"keine eigene Seitenadresse"}
+        return None
+    return None
+
+
+def _listen_ausgang(zeile: dict, bericht: dict) -> dict | None:
+    """Gerät nicht in der Geräteliste, die der Leser dieses Laufs
+    selbst gesehen hat. Nur bei vollständiger Liste (Länge =
+    Soll des Laufs): Eine Teilliste belegt keinen Wegfall."""
+    liste = bericht.get("modelle_liste") or []
+    soll = bericht.get("modelle_soll")
+    if not liste or not isinstance(soll, int) or len(liste) != soll:
+        return None
+    namen = set()
+    for eintrag in liste:
+        if isinstance(eintrag, dict):
+            namen.add(_norm_vergleich(
+                eintrag.get("name") or eintrag.get("modell") or ""))
+        else:
+            namen.add(_norm_vergleich(eintrag))
+    if _norm_vergleich(zeile.get("geraet")) in namen:
+        return None
+    return {"ausgang": "nicht_in_liste",
+            "grund": f"Gerät steht nicht in der Geräteliste des "
+                     f"Laufs ({len(liste)} von {soll} Modellen)"}
+
+
+def _leser_ausgang_fuer_zeile(zeile: dict, daten: dict) -> dict | None:
+    """Der strukturierte Ausgang des Laufs zu einer verschwundenen
+    Zeile, allgemein für jeden Anbieter: explizite `ausgaenge`,
+    congstars `modelle_ohne_zeilen`, Varianten-Inventar und
+    Geräteliste. Der spezifischste Eintrag gewinnt; widersprechen
+    sich gleich spezifische Einträge, ist das ein Fehler (ROT),
+    keine Lücke."""
+    schluessel = anbieter_schluessel(zeile.get("anbieter") or "")
+    bericht = ((daten or {}).get("teile_json") or {}).get(
+        schluessel) or {}
+    kandidaten: list[tuple[int, dict]] = []
+    for eintrag in bericht.get("ausgaenge") or []:
+        if not isinstance(eintrag, dict) or not eintrag.get("ausgang"):
+            continue
+        spezifitaet = _ausgang_passt(eintrag, zeile)
+        if spezifitaet is not None:
+            kandidaten.append((spezifitaet, eintrag))
+    if schluessel == "congstar":
+        ausgang = _congstar_leser_ausgang(
+            zeile.get("quelle_url") or "", daten)
+        if ausgang:
+            kandidaten.append((1, {"ausgang": ausgang,
+                                   "grund": "Modell ohne Zeilen"}))
+    inventar = _inventar_ausgang(zeile, bericht)
+    if inventar:
+        kandidaten.append((3, inventar))
+    liste = _listen_ausgang(zeile, bericht)
+    if liste:
+        kandidaten.append((1, liste))
+    if not kandidaten:
+        return None
+    hoechste = max(s for s, _ in kandidaten)
+    beste = [e for s, e in kandidaten if s == hoechste]
+    ausgaenge = {str(e.get("ausgang")) for e in beste}
+    if len(ausgaenge) > 1:
+        return {"ausgang": "fehler",
+                "grund": "widersprüchliche Leser-Ausgänge: "
+                         + ", ".join(sorted(ausgaenge))}
+    return beste[0]
+
+
+def _congstar_variante_noch_da(zeile: dict, http_cfg: dict,
+                               quellen: dict, live: dict) -> bool | None:
+    """Neuabruf-Gegenprobe zum Variantenwegfall: True, wenn die
+    Produktseite die Speicherstufe noch mit Bündeln liefert;
+    False, wenn sie Bündel liefert, aber diese Stufe nicht mehr
+    (oder gar kein Angebot); None, wenn nicht prüfbar
+    (Blockade/unlesbar) - dann vetoet der Neuabruf den
+    Lauf-Beleg nicht."""
+    url = zeile.get("quelle_url") or ""
+    cache = live.setdefault("congstar", {}).setdefault(
+        "varianten_geprueft", {})
+    if url in cache:
+        return cache[url]
+    ergebnis = None
+    try:
+        status, text = loch(http_cfg, quellen, "congstar")(url)
+        if status == 404:
+            ergebnis = False
+        elif 200 <= status < 300:
+            try:
+                saetze = congstar.lies_buendel(text or "", url)
+            except congstar.KeineBuendelantwort:
+                ergebnis = False
+            else:
+                if saetze:
+                    try:
+                        alt = int(float(zeile.get("speicher_gb") or 0))
+                    except (TypeError, ValueError):
+                        alt = 0
+                    ergebnis = any(
+                        int(s.get("speicher_gb") or 0) == alt
+                        for s in saetze)
+    except Exception:  # noqa: BLE001 - Blockade ist kein Beleg
+        ergebnis = None
+    cache[url] = ergebnis
+    return ergebnis
+
+
+def _o2_tarif_noch_da(zeile: dict, http_cfg: dict, quellen: dict,
+                      live: dict) -> bool | None:
+    """Neuabruf-Gegenprobe zur Tarifoption: True, wenn die
+    Produktseite den Tarif noch aktiviert anbietet; False, wenn
+    die Option deaktiviert ist oder in der Optionsliste fehlt;
+    None, wenn nicht prüfbar."""
+    url = zeile.get("quelle_url") or ""
+    cache = live.setdefault("o2", {}).setdefault(
+        "tarif_geprueft", {})
+    schluessel = (url, zeile.get("tarif_name") or "")
+    if schluessel in cache:
+        return cache[schluessel]
+    ergebnis = None
+    try:
+        status, text = loch(http_cfg, quellen, "o2")(url)
+        if 200 <= status < 300:
+            pv = o2.lies_konfiguration(text or "")
+            optionen = [o for o in (pv.get("tariff") or {}).get(
+                "tariffOptions") or [] if isinstance(o, dict)]
+            if optionen:
+                ziel = _norm_vergleich(re.sub(
+                    r"\(\d+\s*Mon\.\)\s*$", "",
+                    zeile.get("tarif_name") or ""))
+                ergebnis = False
+                for option in optionen:
+                    name = _norm_vergleich(
+                        o2._ohne_markup(option.get("displayValue") or ""))
+                    if name == ziel:
+                        ergebnis = option.get("disabled") is not True
+                        break
+    except Exception:  # noqa: BLE001 - Blockade ist kein Beleg
+        ergebnis = None
+    cache[schluessel] = ergebnis
+    return ergebnis
+
+
 def regel7_gestern(daten: dict, live: dict, http_cfg: dict,
                    quellen: dict, ohne_abruf: bool) -> None:
     """Vergleich mit der letzten veröffentlichten Tabelle.
@@ -3099,6 +3380,57 @@ def regel7_gestern(daten: dict, live: dict, http_cfg: dict,
                        f"{anbieter} {geraet} / {tarif} - Gerät aus "
                        f"dem Verkauf genommen, belegt ({wegfall}); "
                        "die Sitemap nennt es noch.")
+                continue
+        # a3) Strukturierter Leser-Ausgang je Kombination,
+        #     allgemein für jeden Anbieter (Lauf #12): Hat der
+        #     Lauf selbst frisch gemessen, dass diese Kombination
+        #     nicht mehr angeboten wird (kein_angebot /
+        #     nicht_in_liste, auch aus Varianten-Inventar und
+        #     Geräteliste), ist das eine benannte Lücke - außer
+        #     der Neuabruf zeigt die Kombination wieder mit
+        #     Preisen (Widerspruch, ROT). War der Abruf blockiert
+        #     oder die angebotene Kombination wurde verworfen
+        #     (blockiert/keine_zeilen/fehler), belegt das keinen
+        #     Wegfall: ROT mit genauem Grund statt „ohne Grund".
+        ausgaenge = [_leser_ausgang_fuer_zeile(z, daten)
+                     for z in zeilen]
+        if ausgaenge and all(ausgaenge):
+            werte = [str(a.get("ausgang")) for a in ausgaenge]
+            gruende = sorted({str(a.get("grund") or "")
+                              for a in ausgaenge if a.get("grund")})
+            if all(w in _AUSGANG_WEGFALL for w in werte):
+                widerspruch = False
+                if not ohne_abruf and schluessel == "congstar":
+                    widerspruch = _congstar_variante_noch_da(
+                        zeilen[0], http_cfg, quellen, live) is True
+                elif not ohne_abruf and schluessel == "o2":
+                    widerspruch = _o2_tarif_noch_da(
+                        zeilen[0], http_cfg, quellen, live) is True
+                if widerspruch:
+                    rot(7, "alle", f"{anzahl} Zeilen verschwunden, "
+                        f"aber der Neuabruf zeigt die Kombination "
+                        f"noch mit Preisen: {anbieter} {geraet} / "
+                        f"{tarif} - Leser-Ausgang widerspricht dem "
+                        f"Shop ({gruende[0] if gruende else ''}).")
+                else:
+                    luecke(7, "alle", f"{anzahl} Zeilen verschwunden, "
+                           f"belegter Wegfall: {anbieter} {geraet} "
+                           f"/ {tarif} - Leser des Laufs hat frisch "
+                           f"gemessen: "
+                           f"{gruende[0] if gruende else werte[0]}.")
+                continue
+            if all(w == "nicht_gelesen" for w in werte):
+                luecke(7, "alle", f"{anzahl} Zeilen verschwunden, "
+                       f"benannte Leser-Lücke: {anbieter} {geraet} "
+                       f"/ {tarif} - "
+                       f"{gruende[0] if gruende else ''}.")
+                continue
+            if any(w in _AUSGANG_ROT for w in werte):
+                rot(7, "alle", f"{anzahl} Zeilen verschwunden, "
+                    f"kein Wegfall belegt: {anbieter} {geraet} / "
+                    f"{tarif} - Leser-Ausgang "
+                    f"{', '.join(sorted(set(werte)))}"
+                    f" ({gruende[0] if gruende else ''}).")
                 continue
         # b) Tarif komplett weg (0 Zeilen heute): Live-Beleg nötig.
         if heute_tarife.get((schluessel, tarif), 0) == 0:

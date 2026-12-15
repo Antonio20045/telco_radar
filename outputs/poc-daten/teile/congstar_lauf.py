@@ -486,6 +486,36 @@ def _zweite_liste_befund(hole) -> dict:
     }
 
 
+def varianten_inventar(roh: list[dict], url: str) -> dict:
+    """Welche Varianten die Produktantwort dieses Laufs nennt:
+    Speicher und Farbe je Bündel, plus die Kombinationen aus
+    Tarif und Ratenlaufzeit. Damit ist ein Variantenwegfall
+    (Lauf #12: Pixel 11 Pro XL 512 GB obsidian weg, 256 GB fog
+    bleibt) ein Beleg des Laufs selbst, keine Tor-Vermutung."""
+    varianten = sorted(
+        {(z.get("speicher_gb"), str(z.get("farbe") or ""))
+         for z in roh if z.get("speicher_gb") is not None},
+        key=lambda v: (v[0], v[1]))
+    kombinationen = sorted(
+        {(z.get("speicher_gb"), str(z.get("farbe") or ""),
+          str(z.get("tarif_name") or ""), z.get("laufzeit_monate"))
+         for z in roh},
+        key=lambda v: (str(v[0]), v[1], v[2], str(v[3])))
+    return {
+        "geraet": modellname_aus_titel(
+            str(roh[0].get("titel") or ""), url) if roh else "",
+        "url": url,
+        "varianten": [
+            {"speicher_gb": speicher, "farbe": farbe}
+            for speicher, farbe in varianten],
+        "speicher_angeboten": sorted({v[0] for v in varianten}),
+        "kombinationen": [
+            {"speicher_gb": speicher, "farbe": farbe,
+             "tarif_name": tarif, "laufzeit_monate": laufzeit}
+            for speicher, farbe, tarif, laufzeit in kombinationen],
+    }
+
+
 def main() -> int:
     http_cfg = lade_http_cfg()
     quellen = lade_quellen()
@@ -519,6 +549,8 @@ def main() -> int:
     # z. B. Seite ohne Nutzlast) und Plaenen ohne Zeilen
     # (keine_zeilen: Angebot nicht widerlegt).
     ausgang_je_url: dict[str, str] = {}
+    varianten_je_modell: list[dict] = []
+    ausgaenge: list[dict] = []
     for url in adressen:
         try:
             antwort = hole(url)
@@ -551,6 +583,7 @@ def main() -> int:
             ausgang_je_url[url] = "keine_zeilen"
             continue
         gelesen.add(url)
+        varianten_je_modell.append(varianten_inventar(roh, url))
         if json_ld is None:
             json_ld = _json_ld_befund(text, url, roh)
         for zeile in roh:
@@ -558,6 +591,21 @@ def main() -> int:
             buendel = buendel_aus_zeile(zeile, geraet)
             if buendel is not None:
                 alle_zeilen.append(zeile_fuer_tabelle(buendel, geraet, lauf))
+            else:
+                ausgaenge.append({
+                    "geraet": geraet,
+                    "tarif_name": str(zeile.get("tarif_name") or ""),
+                    "kundengruppe": "Standard",
+                    "speicher_gb": zeile.get("speicher_gb"),
+                    "farbe": str(zeile.get("farbe") or ""),
+                    "zahlweise": f"Raten {zeile.get('laufzeit_monate')} "
+                                 "Monate",
+                    "laufzeit_monate": zeile.get("laufzeit_monate"),
+                    "ausgang": "keine_zeilen",
+                    "grund": "Bündelsatz der Produktantwort wurde "
+                             "verworfen",
+                    "url": url,
+                })
 
     # Die drei Tor-Zeilen aus der frisch gebauten Tabelle neu pruefen.
     tor_zeilen = []
@@ -605,6 +653,11 @@ def main() -> int:
             "grund": grund,
             "ausgang": ausgang_je_url.get(url, "fehler"),
         })
+        ausgaenge.append({
+            "url": url,
+            "ausgang": ausgang_je_url.get(url, "fehler"),
+            "grund": grund,
+        })
 
     with open(AUSGABE / "congstar.csv", "w", newline="", encoding="utf-8") as f:
         schreiber = csv.DictWriter(f, fieldnames=SPALTEN)
@@ -620,6 +673,8 @@ def main() -> int:
         "luecken": luecken,
         "fehler": lauf.fehler,
         "modelle_ohne_zeilen": modelle_ohne_zeilen,
+        "ausgaenge": ausgaenge,
+        "varianten_je_modell": varianten_je_modell,
         "sitemap_aussortiert": aussortiert,
         "zweite_liste": zweite_liste,
         "json_ld": json_ld,

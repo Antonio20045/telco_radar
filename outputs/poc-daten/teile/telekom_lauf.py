@@ -142,9 +142,37 @@ class Lauf:
         """Einmalzahlungs-Zeilen, deren Preis gegen die einmalige
         Shop-Summe (totalPrices, upfrontPrice-Eintrag) aufgegangen
         ist: Basispreis + Anschlusspreis."""
+        self.ausgaenge: list[dict] = []
+        """Strukturierte Ausgänge je Kombination ohne Zeile, wie bei
+        congstar (`modelle_ohne_zeilen.ausgang`), nur feiner:
+        Modell, Tarif, Kundengruppe, Variante und Zahlweise stehen
+        am Eintrag. `kein_angebot` heisst: Die Shop-Antwort selbst
+        nennt diese Kombination nicht (z. B. Ratenstufe fehlt).
+        `blockiert`/`keine_zeilen`/`fehler` belegen keinen Wegfall."""
+        self.varianten: list[dict] = []
+        """Frisch gelesenes Varianten-Inventar je Modell und Tarif:
+        ausgewählte Variante plus angebotene/nicht vorrätige
+        Speicher und Farben aus den Gruppen der Produktseite.
+        Damit kann das Tor einen Variantenwechsel (Shop-Vorgabe
+        512 -> 256 GB, Lauf #12) von einer Leserlücke trennen."""
 
     def luecke(self, grund: str) -> None:
         self.luecken[grund] = self.luecken.get(grund, 0) + 1
+
+    def ausgang(self, eintrag: dict) -> None:
+        if eintrag not in self.ausgaenge:
+            self.ausgaenge.append(eintrag)
+
+    def variante(self, eintrag: dict) -> None:
+        # Je Modell/Tarif/Kundengruppe nur der frischeste Eintrag.
+        schluessel = (eintrag.get("geraet"), eintrag.get("tarif_name"),
+                      eintrag.get("kundengruppe"))
+        self.varianten = [
+            e for e in self.varianten
+            if (e.get("geraet"), e.get("tarif_name"),
+                e.get("kundengruppe")) != schluessel
+        ]
+        self.varianten.append(eintrag)
 
 
 def gebremstes_loch(http_cfg: dict, quelle: dict, lauf: Lauf):
@@ -417,6 +445,75 @@ def _summen_probe(
     return True
 
 
+def ausgang_fuer_tarif(
+    lauf: Lauf, geraet: str, kurz: str, ausgang: str, grund: str,
+    url: str = "",
+) -> None:
+    """Ausgang für eine ganze Tarifseite ohne Zeilen (Abruf
+    blockiert, Seite nennt anderen Tarif, keine Adresse). Der
+    Tarifname folgt dem Muster der Tabelle („MagentaMobil S
+    Young"); ohne Zeilen gibt es keinen gemessenen Namen."""
+    lauf.ausgang({
+        "geraet": geraet,
+        "tarif_name": f"MagentaMobil {kurz}",
+        "kundengruppe": "young" if "Young" in kurz else "Standard",
+        "ausgang": ausgang,
+        "grund": grund,
+        "url": url,
+    })
+
+
+def _speicher_gb(text: str) -> int | None:
+    if not re.search(r"\d", text or ""):
+        return None
+    wert = int(re.sub(r"\D", "", text))
+    return wert * 1024 if "TB" in (text or "").upper() else wert
+
+
+def _varianten_inventar(
+    staat: dict, geraet: str, tarif_name: str, ist_young: bool,
+    speicher: int | None, farbe: str, url: str,
+) -> dict:
+    """Was die Produktseite an Varianten nennt: ausgewählt,
+    angeboten (enabled) und nicht vorrätig (enabled=false), je
+    Speicher und Farbe. Eine Speicherstufe, die in keiner der
+    beiden Listen steht, nennt der Shop gar nicht mehr - das ist
+    der Beleg für einen Variantenwegfall (Lauf #12: 512 GB stand
+    nicht einmal mehr deaktiviert in der Gruppe)."""
+    pdd = (staat.get("productDetailed") or {}).get(
+        "productDetailsData") or {}
+    gruppen = pdd.get("groups") or {}
+
+    def _optionen(schluessel: str, speicher_form: bool):
+        angeboten, nicht_vorraetig = [], []
+        for option in gruppen.get(schluessel) or []:
+            if not isinstance(option, dict):
+                continue
+            label = str(option.get("label") or "").strip()
+            wert = _speicher_gb(label) if speicher_form else label
+            if wert in (None, ""):
+                continue
+            ziel = angeboten if option.get("enabled") else nicht_vorraetig
+            if wert not in ziel:
+                ziel.append(wert)
+        return angeboten, nicht_vorraetig
+
+    speicher_an, speicher_aus = _optionen("storage", True)
+    farben_an, farben_aus = _optionen("colour", False)
+    return {
+        "geraet": geraet,
+        "tarif_name": tarif_name,
+        "kundengruppe": "young" if ist_young else "Standard",
+        "speicher_ausgewaehlt": speicher,
+        "farbe_ausgewaehlt": farbe,
+        "speicher_angeboten": speicher_an,
+        "speicher_nicht_vorraetig": speicher_aus,
+        "farben_angeboten": farben_an,
+        "farben_nicht_vorraetig": farben_aus,
+        "url": url,
+    }
+
+
 def _telekom_seite(
     html: str, url: str, tarif_id: str, kurz: str, lauf: Lauf,
     geraet: str, geraet_id: str,
@@ -453,12 +550,25 @@ def _telekom_seite(
     # „1 TB" sind 1024 GB, nicht 1 GB (wie `_variante` im
     # Telekom-Adapter: ein Terabyte wird nicht als Gigabyte gelesen).
     # Belegt 08.12.2026: iPhone 17 Pro 1 TB stand als „1" in der Tabelle.
-    speicher = None
-    if re.search(r"\d", speicher_text):
-        speicher = int(re.sub(r"\D", "", speicher_text))
-        if "TB" in speicher_text.upper():
-            speicher *= 1024
+    speicher = _speicher_gb(speicher_text)
     farbe = merkmale.get("colour") or ""
+    lauf.variante(_varianten_inventar(
+        staat, geraet, tarif_name, ist_young, speicher, farbe, url))
+
+    def _ausgang(schluessel: str, ausgang: str, grund: str) -> None:
+        lauf.ausgang({
+            "geraet": geraet,
+            "tarif_name": tarif_name,
+            "kundengruppe": "young" if ist_young else "Standard",
+            "speicher_gb": speicher,
+            "farbe": farbe,
+            "zahlweise": ("Einmalzahlung mit Tarif" if schluessel == "0"
+                          else f"Raten {schluessel} Monate"),
+            "laufzeit_monate": "" if schluessel == "0" else schluessel,
+            "ausgang": ausgang,
+            "grund": grund,
+            "url": url,
+        })
     aktionen: list[Aktion] = []
     gespart = (staat.get("productDetailed") or {}).get("totalSavings") or {}
     for eintrag in gespart.get("discounts") or []:
@@ -494,6 +604,9 @@ def _telekom_seite(
         eintraege = konfig.get(schluessel) or []
         if not eintraege:
             lauf.luecke(f"Telekom {geraet} {kurz}: Ratenstufe {schluessel} fehlt")
+            _ausgang(schluessel, "kein_angebot",
+                     f"Ratenstufe {schluessel} fehlt in der "
+                     "Produktantwort")
             continue
         eintrag = eintraege[0]
         anzahlung = eintrag.get("upfrontPrice")
@@ -526,6 +639,8 @@ def _telekom_seite(
                     f"Telekom {geraet} {kurz}: Summen-Probe "
                     "Einmalzahlung geht nicht auf"
                 )
+                _ausgang(schluessel, "keine_zeilen",
+                         "Summen-Probe Einmalzahlung geht nicht auf")
                 continue
             lauf.summen_probe_einmal_ok += 1
         else:
@@ -540,6 +655,8 @@ def _telekom_seite(
                     f"Telekom {geraet} {kurz}: Ratenprobe {schluessel} Monate "
                     "geht nicht auf"
                 )
+                _ausgang(schluessel, "keine_zeilen",
+                         f"Ratenprobe {schluessel} Monate geht nicht auf")
                 continue
             # Summen-Probe gegen die Shop-Summen (totalPrices): Zeilen,
             # bei denen sie nicht aufgeht, werden nicht als fertig
@@ -549,6 +666,9 @@ def _telekom_seite(
                 float(anschluss) if anschluss is not None else None,
                 phasen, float(monatlich), geraet, kurz, lauf,
             ):
+                _ausgang(schluessel, "keine_zeilen",
+                         f"Summen-Probe {schluessel} Monate geht "
+                         "nicht auf")
                 continue
         try:
             out.append(
@@ -575,6 +695,8 @@ def _telekom_seite(
             )
         except (ValueError, TypeError) as exc:
             lauf.luecke(f"Telekom {geraet} {kurz}: Zeile verworfen ({exc})")
+            _ausgang(schluessel, "keine_zeilen",
+                     f"Zeile verworfen ({exc})")
     return out
 
 
@@ -711,6 +833,9 @@ def telekom_lauf(
         basis = _basis_url(str(eintrag.get("url") or ""))
         if not basis.startswith("https://www.telekom.de/shop/geraet/"):
             lauf.luecke(f"Telekom {name}: keine Produktadresse auf der Kategorieseite")
+            lauf.ausgang({"geraet": name, "ausgang": "fehler",
+                          "grund": "keine Produktadresse auf der "
+                                   "Kategorieseite", "url": basis})
             continue
         erste_seite: str | None = None
         for kurz, tarif_id in TELEKOM_TARIFE.items():
@@ -719,15 +844,26 @@ def telekom_lauf(
                 status, text = hole(url)
             except Exception as exc:  # noqa: BLE001 - Grund nennen, weiter
                 lauf.luecke(f"Telekom {name} {kurz}: {type(exc).__name__}: {exc}")
+                ausgang_fuer_tarif(
+                    lauf, name, kurz, "fehler",
+                    f"{type(exc).__name__}: {exc}", url)
                 continue
             if status in (202, 403):
                 lauf.luecke(
                     f"Telekom {name} {kurz}: "
                     f"{'Prüfseite, braucht Browser' if status == 202 else 'HTTP 403'}"
                 )
+                ausgang_fuer_tarif(
+                    lauf, name, kurz, "blockiert",
+                    "Prüfseite, braucht Browser" if status == 202
+                    else "HTTP 403", url)
                 break
             if not 200 <= status < 300:
                 lauf.luecke(f"Telekom {name} {kurz}: HTTP {status}")
+                ausgang_fuer_tarif(
+                    lauf, name, kurz,
+                    "blockiert" if status in (406, 429, 503) else "fehler",
+                    f"HTTP {status}", url)
                 continue
             if erste_seite is None:
                 erste_seite = text
@@ -735,9 +871,14 @@ def telekom_lauf(
                 buendel = _telekom_seite(text, url, tarif_id, kurz, lauf, name, geraet_id)
             except GeraeteAbrufFehler as exc:
                 lauf.luecke(f"Telekom {name} {kurz}: {exc}")
+                ausgang_fuer_tarif(lauf, name, kurz, "keine_zeilen",
+                                   str(exc), url)
                 continue
             except Exception as exc:  # noqa: BLE001 - Grund nennen, weiter
                 lauf.luecke(f"Telekom {name} {kurz}: {type(exc).__name__}: {exc}")
+                ausgang_fuer_tarif(
+                    lauf, name, kurz, "fehler",
+                    f"{type(exc).__name__}: {exc}", url)
                 continue
             paare.extend((b, name) for b in buendel)
         if erste_seite is not None:
@@ -786,6 +927,8 @@ def main() -> int:
         "summen_probe_einmal_zeilen": lauf.summen_probe_einmal_ok,
         "luecken": lauf.luecken,
         "fehler": lauf.fehler,
+        "ausgaenge": lauf.ausgaenge,
+        "varianten_je_modell": lauf.varianten,
     }
     with open(AUSGABE / "telekom.json", "w", encoding="utf-8") as f:
         json.dump(zusammenfassung, f, ensure_ascii=False, indent=2)
