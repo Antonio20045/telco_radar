@@ -74,7 +74,7 @@ def _attrappe(monkeypatch, uebersicht_urls: list[str],
     def lies_buendel(text, url=""):
         if "ANGEBOT" in (text or ""):
             return [{"tarif_name": "Allnet Flat XS"}]
-        raise tor.GeraeteAbrufFehler(
+        raise tor.congstar.KeineBuendelantwort(
             "congstar-Seite ohne Buendelantwort")
 
     monkeypatch.setattr(tor.congstar, "lies_buendel", lies_buendel)
@@ -141,7 +141,15 @@ def _zeile(geraet: str, tarif: str, laufzeit: str, url: str) -> dict:
     }
 
 
-def _regel7(monkeypatch, uebersicht_urls, seiten):
+def _cg_json(ausgang=None, grund=None):
+    """congstar.json, wie der Leser des Laufs sie schreibt."""
+    eintrag = {"url": URL_17E, "grund": grund or f"{URL_17E}: x"}
+    if ausgang is not None:
+        eintrag["ausgang"] = ausgang
+    return {"congstar": {"modelle_ohne_zeilen": [eintrag]}}
+
+
+def _regel7(monkeypatch, uebersicht_urls, seiten, teile_json=None):
     _attrappe(monkeypatch, uebersicht_urls, seiten)
     tor.BEFUNDE.clear()
     gestern = [_zeile("Apple iPhone 17e", tarif, lz, URL_17E)
@@ -152,7 +160,8 @@ def _regel7(monkeypatch, uebersicht_urls, seiten):
              for lz in ("24", "36")]
     monkeypatch.setattr(tor, "_tabelle_gestern", lambda: gestern)
     live = {"congstar": {"soll_urls": {URL_17, URL_17E}}}
-    tor.regel7_gestern({"tabelle": heute, "teile_json": {},
+    tor.regel7_gestern({"tabelle": heute,
+                        "teile_json": teile_json or {},
                         "teile_csv": {}}, live, {}, {},
                        ohne_abruf=False)
     return list(tor.BEFUNDE)
@@ -182,14 +191,16 @@ def test_regel7_seite_liefert_preise_bleibt_rot(monkeypatch):
 # Regel 2: Übersicht gegen Sitemap
 # ----------------------------------------------------------------------
 
-def _regel2_congstar(monkeypatch, uebersicht_urls, seiten):
+def _regel2_congstar(monkeypatch, uebersicht_urls, seiten,
+                     teile_json=None):
     # Die übrigen Anbieter laufen gegen die Attrappe ins Leere
     # (KeyError -> ROT bei ihnen); gezählt werden nur congstar-
     # Befunde der Regel 2.
     _attrappe(monkeypatch, uebersicht_urls, seiten)
     tor.BEFUNDE.clear()
     live = {"congstar": {"soll_urls": {URL_17, URL_17E}}}
-    tor.regel2_zweite_liste({"teile_json": {}, "teile_csv": {}},
+    tor.regel2_zweite_liste({"teile_json": teile_json or {},
+                             "teile_csv": {}},
                             {}, {}, live, ohne_abruf=False)
     return [b for b in tor.BEFUNDE
             if b["regel"] == 2 and b["anbieter"] == "congstar"]
@@ -219,3 +230,141 @@ def test_regel2_nur_uebersicht_bleibt_rot(monkeypatch):
     befunde = _regel2_congstar(monkeypatch, [URL_17, url_neu],
                                {URL_17E: (200, "Error 404")})
     assert [b for b in befunde if b["art"] == "ROT"], befunde
+
+
+# ----------------------------------------------------------------------
+# Lauf #10 (15.12.2026): Leser belegt, Neuabruf blockiert
+# ----------------------------------------------------------------------
+# Der Leser des Laufs hatte das 17e frisch als „keine
+# Buendelantwort" gefuehrt (Regel 1: benannte Luecke), aber der
+# Neuabruf des Tors lieferte keinen Beleg mehr - Regel 2 meldete
+# „nur Sitemap ohne Verkaufswegfall-Beleg", 9 ROT. Jetzt ist der
+# Leser-Ausgang des Laufs der Beleg; der Neuabruf bestaetigt nur
+# und vetoet bei eigener Blockade nicht.
+
+def test_lauf_beleg_traegt_bei_blockiertem_neuabruf(monkeypatch):
+    # Positivfall wie Lauf #10: Übersicht 32 (hier: nur iPhone 17),
+    # Sitemap mit 17e, Leser „kein_angebot", Neuabruf 403.
+    _attrappe(monkeypatch, [URL_17], {URL_17E: (403, "blocked")})
+    daten = {"teile_json": _cg_json(ausgang="kein_angebot")}
+    beleg = tor._congstar_verkaufswegfall(URL_17E, {}, {}, {}, daten)
+    assert beleg is not None
+    assert "Leser des Laufs" in beleg
+    assert "Neuabruf nicht prüfbar" in beleg
+
+
+def test_lauf_beleg_aus_altem_grund_ohne_ausgang_feld(monkeypatch):
+    # congstar.json aus Lauf #10 kennt kein ausgang-Feld; der Grund
+    # endet eindeutig auf „keine Buendelantwort".
+    _attrappe(monkeypatch, [URL_17], {URL_17E: (403, "blocked")})
+    grund = (f"{URL_17E}: congstar-Seite weder mit "
+             "prefetchedPlansWithDevicesPrices (Produktseite) noch "
+             "mit prefetchedPlan.variants (Tarifseite) - "
+             "keine Buendelantwort")
+    daten = {"teile_json": _cg_json(grund=grund)}
+    assert tor._congstar_verkaufswegfall(
+        URL_17E, {}, {}, {}, daten) is not None
+
+
+def test_lauf_beleg_und_neuabruf_bestaetigt(monkeypatch):
+    _attrappe(monkeypatch, [URL_17], {URL_17E: (200, "Error 404")})
+    daten = {"teile_json": _cg_json(ausgang="kein_angebot")}
+    beleg = tor._congstar_verkaufswegfall(URL_17E, {}, {}, {}, daten)
+    assert beleg is not None
+    assert "Leser des Laufs und Neuabruf" in beleg
+
+
+def test_neuabruf_mit_preisen_widerspricht_lauf_beleg(monkeypatch):
+    # Negativfall: Seite liefert im Neuabruf wieder Preise - das
+    # Fehlen in der Tabelle ist ein Fehler, keine Lücke.
+    _attrappe(monkeypatch, [URL_17], {URL_17E: (200, "ANGEBOT")})
+    daten = {"teile_json": _cg_json(ausgang="kein_angebot")}
+    assert tor._congstar_verkaufswegfall(
+        URL_17E, {}, {}, {}, daten) is None
+
+
+def test_leser_blockiert_bleibt_rot_trotz_neuabruf(monkeypatch):
+    # Negativfall: Leser blockiert - Blockade belegt nichts, auch
+    # wenn der Neuabruf „kein Angebot" zeigt.
+    _attrappe(monkeypatch, [URL_17], {URL_17E: (200, "Error 404")})
+    daten = {"teile_json": _cg_json(ausgang="blockiert")}
+    assert tor._congstar_verkaufswegfall(
+        URL_17E, {}, {}, {}, daten) is None
+
+
+def test_leser_keine_zeilen_bleibt_rot(monkeypatch):
+    # Negativfall: Pläne da, aber keine Zeilen gelesen - Angebot
+    # nicht widerlegt.
+    _attrappe(monkeypatch, [URL_17], {URL_17E: (200, "Error 404")})
+    daten = {"teile_json": _cg_json(ausgang="keine_zeilen")}
+    assert tor._congstar_verkaufswegfall(
+        URL_17E, {}, {}, {}, daten) is None
+
+
+def test_leser_fehler_bleibt_rot(monkeypatch):
+    _attrappe(monkeypatch, [URL_17], {URL_17E: (200, "Error 404")})
+    daten = {"teile_json": _cg_json(ausgang="fehler")}
+    assert tor._congstar_verkaufswegfall(
+        URL_17E, {}, {}, {}, daten) is None
+
+
+def test_lauf_beleg_aber_geraet_wieder_in_uebersicht(monkeypatch):
+    # Negativfall: wieder in der Übersicht ohne Zeilen bleibt ROT,
+    # auch mit altem Leser-Ausgang.
+    _attrappe(monkeypatch, [URL_17, URL_17E],
+              {URL_17E: (403, "blocked")})
+    daten = {"teile_json": _cg_json(ausgang="kein_angebot")}
+    assert tor._congstar_verkaufswegfall(
+        URL_17E, {}, {}, {}, daten) is None
+
+
+def test_regel2_lauf10_ist_benannte_luecke(monkeypatch):
+    befunde = _regel2_congstar(
+        monkeypatch, [URL_17], {URL_17E: (403, "blocked")},
+        teile_json=_cg_json(ausgang="kein_angebot"))
+    assert not [b for b in befunde if b["art"] == "ROT"], befunde
+    luecken = [b for b in befunde if b["art"] == "LUECKE"]
+    assert len(luecken) == 1
+    assert "aus dem Verkauf genommen, belegt" in luecken[0]["text"]
+
+
+def test_regel2_leser_blockiert_bleibt_rot(monkeypatch):
+    befunde = _regel2_congstar(
+        monkeypatch, [URL_17], {URL_17E: (403, "blocked")},
+        teile_json=_cg_json(ausgang="blockiert"))
+    assert [b for b in befunde if b["art"] == "ROT"], befunde
+
+
+def test_regel7_lauf10_ist_benannte_luecke(monkeypatch):
+    befunde = _regel7(
+        monkeypatch, [URL_17], {URL_17E: (403, "blocked")},
+        teile_json=_cg_json(ausgang="kein_angebot"))
+    assert not [b for b in befunde if b["art"] == "ROT"], befunde
+    luecken = [b for b in befunde if b["art"] == "LUECKE"
+               and "aus dem Verkauf genommen" in b["text"]]
+    assert len(luecken) == 2
+
+
+def test_regel7_leser_blockiert_bleibt_rot(monkeypatch):
+    befunde = _regel7(
+        monkeypatch, [URL_17], {URL_17E: (403, "blocked")},
+        teile_json=_cg_json(ausgang="blockiert"))
+    assert [b for b in befunde if b["art"] == "ROT"], befunde
+
+
+def test_leser_ausgang_alte_gruende_streng():
+    # Ohne ausgang-Feld zaehlen nur eindeutige Grund-Enden.
+    faelle = {
+        f"{URL_17E}: HTTP 404": "kein_angebot",
+        f"{URL_17E}: HTTP 403": "blockiert",
+        f"{URL_17E}: HTTP 429": "blockiert",
+        f"{URL_17E}: keine Buendel gelesen": "keine_zeilen",
+        f"{URL_17E}: congstar-Seite ohne Next.js-Flight-Nutzlast "
+        "(self.__next_f)": "fehler",
+        f"{URL_17E}: HTTP 500": "fehler",
+    }
+    for grund, erwartet in faelle.items():
+        daten = {"teile_json": _cg_json(grund=grund)}
+        assert tor._congstar_leser_ausgang(URL_17E, daten) == erwartet, grund
+    assert tor._congstar_leser_ausgang(URL_17E, {"teile_json": {}}) is None
+    assert tor._congstar_leser_ausgang(URL_17E, None) is None
