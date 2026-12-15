@@ -71,8 +71,8 @@ def mit_katalogstufen(
 ) -> list[dict]:
     """Jedem Satz die Speicherstufen seines Katalogeintrags mitgeben
     (`katalog_speicher`, leer ohne Eintrag), ohne die belegten Lücken des Anbieters
-    (`belegte_luecken`). Die Vertiefung liest damit nur dort weitere Seiten, wo eine
-    Stufe der Startseite fehlt, die der Anbieter führen könnte (`o2_folgeseiten`)."""
+    (`belegte_luecken`). Die Vertiefung liest alle angebotenen Farben; die
+    Katalogstufen bleiben die Erwartung des Wächters."""
     luecken = belegte_luecken(anbieter, heute)
     out = []
     for satz in gemappt:
@@ -90,8 +90,4 @@ def zeitvermerke(zaehler: dict, url: str) -> list[str]:
     out = []
     if n := zaehler.get("young_frist"):
         out.append(f"{url}: Young: {n} Geraete (Frist)")
-    if n := int(zaehler.get("farbseiten_gedeckelt", 0)) + int(
-        zaehler.get("young_farbseiten_gedeckelt", 0)
-    ):
-        out.append(f"{url}: Farbseiten: Deckel erreicht, {n} Geraete ohne Farbpruefung")
     return out
