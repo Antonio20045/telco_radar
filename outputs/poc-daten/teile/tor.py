@@ -237,6 +237,93 @@ def loch(http_cfg: dict, quellen: dict, name: str, timeout: int | None = None):
     return hole_fuer_anbieter(roh, anbieter, uhr)
 
 
+def _congstar_uebersicht_urls(text: str) -> set[str]:
+    """Geräte-Adressen aus der congstar-Übersicht /geraete/.
+
+    Die Übersicht nennt die Geräte als relative Links
+    (href="/geraete/<marke>/<slug>/?deviceVariantId=..."),
+    serverseitig gerendert - absolute Adressen sucht man dort
+    vergeblich (das war der alte ROT-Befund). Nur echte
+    Geräte-Adressen (Buchstaben/Ziffern/Bindestrich): die Seite
+    enthält auch Markdown-Reste wie ".../geraete/tablet/)**/" -
+    die sind keine Adressen. Zubehör-Filter wie im Leser."""
+    gefunden = set(re.findall(
+        r"https://www\.congstar\.de/geraete/[^\"' ]+/?", text or ""))
+    gefunden |= {
+        "https://www.congstar.de" + pfad
+        for pfad in re.findall(
+            r'href="(/geraete/[a-z0-9\-]+/[a-z0-9\-]+/)', text or "")
+    }
+    gueltig = re.compile(
+        r"^https://www\.congstar\.de/geraete/[a-z0-9\-]+/[a-z0-9\-]+/$")
+    uebersicht = set()
+    for u in gefunden:
+        u = u if u.endswith("/") else u + "/"
+        if gueltig.match(u) and not any(a in u for a in AUSSCHLUSS):
+            uebersicht.add(u)
+    return uebersicht
+
+
+def _congstar_angebot(url: str, hole) -> bool | None:
+    """Liefert die Produktseite noch ein Angebot? Geprüft mit
+    demselben Leser wie der Lauf (congstar.lies_buendel).
+
+    True: Bündel gelesen. False: kein Angebot (HTTP 404 oder Seite
+    ohne Bündelantwort, z. B. congstars „Error 404"-Seite mit
+    HTTP 200 für aus dem Verkauf genommene Geräte). None: nicht
+    prüfbar (Blockade/Abruffehler) - dann ist nichts belegt."""
+    try:
+        status, text = hole(url)
+    except Exception:  # noqa: BLE001 - Blockade ist kein Beleg
+        return None
+    if status == 404:
+        return False
+    if not 200 <= status < 300:
+        return None
+    try:
+        saetze = congstar.lies_buendel(text or "", url)
+    except GeraeteAbrufFehler:
+        return False
+    except Exception:  # noqa: BLE001 - unlesbar ist kein Beleg
+        return None
+    return bool(saetze)
+
+
+def _congstar_verkaufswegfall(url: str, http_cfg: dict, quellen: dict,
+                              live: dict) -> str | None:
+    """Belegtext, wenn ein Sitemap-Gerät belegt aus dem Verkauf ist:
+    es steht nicht mehr in der Übersicht UND seine Produktseite
+    liefert kein Angebot mehr - beides im Neuabruf dieses Laufs
+    geprüft (congstar lässt weggefallene Geräte in der Sitemap
+    stehen, iPhone 17e am 14.12.2026: Übersicht 32, Sitemap 33,
+    Produktseite „Error 404" ohne Bündel). Sonst None: steht das
+    Gerät wieder in der Übersicht oder liefert die Seite Preise,
+    ist das Fehlen in der Tabelle ein Fehler (ROT), keine Lücke.
+    Übersicht und Prüfung werden je Lauf zwischengespeichert."""
+    cg = live.setdefault("congstar", {})
+    cache = cg.setdefault("wegfall_geprueft", {})
+    if url in cache:
+        return cache[url]
+    beleg = None
+    uebersicht = cg.get("uebersicht_urls")
+    if uebersicht is None:
+        try:
+            status, text = loch(http_cfg, quellen, "congstar")(
+                UEBERSICHT_CONGSTAR)
+            if 200 <= status < 300:
+                uebersicht = _congstar_uebersicht_urls(text)
+                cg["uebersicht_urls"] = uebersicht
+        except Exception:  # noqa: BLE001 - ohne Übersicht kein Beleg
+            uebersicht = None
+    if uebersicht and url not in uebersicht:
+        hole = loch(http_cfg, quellen, "congstar")
+        if _congstar_angebot(url, hole) is False:
+            beleg = (f"nicht in der Übersicht, Produktseite ohne "
+                     f"Angebot (Neuabruf {HEUTE})")
+    cache[url] = beleg
+    return beleg
+
+
 def _tarifwelt_detail_url(zeile: dict) -> str:
     """Detail-Adresse der Tarifwelt-Schnittstelle zu einer Tabellen-
     Zeile: Modell-Slug aus der Beleg-Adresse, Speicher und die IDs
@@ -1150,48 +1237,54 @@ def regel2_zweite_liste(daten: dict, http_cfg: dict, quellen: dict,
     except Exception as exc:  # noqa: BLE001 - Abruffehler ist ein Befund
         rot(2, "o2", f"Zweite Liste nicht lesbar ({type(exc).__name__}: {exc}).")
     # --- congstar: Übersicht /geraete/ gegen die Sitemap ---
+    # Ein Gerät nur in der Sitemap ist kein Widerspruch, wenn es
+    # belegt aus dem Verkauf ist (nicht in der Übersicht und
+    # Produktseite ohne Angebot, _congstar_verkaufswegfall) -
+    # congstar lässt solche Geräte in der Sitemap stehen. Alles
+    # andere bleibt ROT: nur Übersicht (Leser liest die Sitemap,
+    # das Modell fehlte still) oder Sitemap-Gerät mit Angebot,
+    # das der Leser hätte lesen müssen.
     try:
         hole_cg = loch(http_cfg, quellen, "congstar")
         status, text = hole_cg(UEBERSICHT_CONGSTAR)
         if not 200 <= status < 300:
             rot(2, "congstar", f"Übersicht nicht lesbar (HTTP {status}).")
         else:
-            # Die Übersicht nennt die Geräte als relative Links
-            # (href="/geraete/<marke>/<slug>/?deviceVariantId=..."),
-            # serverseitig gerendert - absolute Adressen sucht man
-            # dort vergeblich (das war der alte ROT-Befund).
-            gefunden = set(re.findall(
-                r"https://www\.congstar\.de/geraete/[^\"' ]+/?", text or ""))
-            gefunden |= {
-                "https://www.congstar.de" + pfad
-                for pfad in re.findall(
-                    r'href="(/geraete/[a-z0-9\-]+/[a-z0-9\-]+/)', text or "")
-            }
-            # Nur echte Geräte-Adressen (Buchstaben/Ziffern/Bindestrich):
-            # die Seite enthält auch Markdown-Reste wie
-            # ".../geraete/tablet/)**/" - die sind keine Adressen.
-            gueltig = re.compile(
-                r"^https://www\.congstar\.de/geraete/[a-z0-9\-]+/[a-z0-9\-]+/$")
-            uebersicht = set()
-            for u in gefunden:
-                u = u if u.endswith("/") else u + "/"
-                if gueltig.match(u) and not any(a in u for a in AUSSCHLUSS):
-                    uebersicht.add(u)
-            cg = live.get("congstar") or {}
+            uebersicht = _congstar_uebersicht_urls(text)
+            cg = live.setdefault("congstar", {})
+            cg["uebersicht_urls"] = uebersicht
             soll = cg.get("soll_urls") or set()
             if not uebersicht:
                 rot(2, "congstar", "Übersicht nennt keine Geräte-Adressen "
                     "- zweite Liste nicht prüfbar.")
-            elif uebersicht != soll:
-                nur_uebersicht = sorted(uebersicht - soll)[:5]
-                nur_sitemap = sorted(soll - uebersicht)[:5]
-                rot(2, "congstar", f"Widerspruch: Übersicht nennt "
-                    f"{len(uebersicht)} Geräte, Sitemap {len(soll)}. "
-                    f"Nur Übersicht: {nur_uebersicht}; nur Sitemap: "
-                    f"{nur_sitemap}.")
-            else:
+            elif uebersicht == soll:
                 ok(2, "congstar", f"Zweite Liste stimmt: Übersicht und "
                    f"Sitemap nennen je {len(soll)} Geräte.")
+            else:
+                nur_uebersicht = sorted(uebersicht - soll)
+                nur_sitemap = sorted(soll - uebersicht)
+                weggefallen = {
+                    u: _congstar_verkaufswegfall(
+                        u, http_cfg, quellen, live)
+                    for u in nur_sitemap}
+                unerklaert = [u for u in nur_sitemap
+                             if not weggefallen[u]]
+                if not nur_uebersicht and not unerklaert:
+                    for u in nur_sitemap:
+                        luecke(2, "congstar",
+                               f"Sitemap nennt {u}, Übersicht nicht: "
+                               f"aus dem Verkauf genommen, belegt "
+                               f"({weggefallen[u]}).")
+                    ok(2, "congstar", f"Zweite Liste stimmt bis auf "
+                       f"{len(nur_sitemap)} belegt weggefallene "
+                       f"Geräte: Übersicht {len(uebersicht)}, "
+                       f"Sitemap {len(soll)}.")
+                else:
+                    rot(2, "congstar", f"Widerspruch: Übersicht nennt "
+                        f"{len(uebersicht)} Geräte, Sitemap {len(soll)}. "
+                        f"Nur Übersicht: {nur_uebersicht[:5]}; "
+                        f"nur Sitemap ohne Verkaufswegfall-Beleg: "
+                        f"{unerklaert[:5]}.")
     except SchutzAntwort as exc:
         rot(2, "congstar", f"Abruf blockiert (Bot-Schutz): {exc}.")
     except Exception as exc:  # noqa: BLE001 - Abruffehler ist ein Befund
@@ -2687,6 +2780,22 @@ def regel7_gestern(daten: dict, live: dict, http_cfg: dict,
                    f"aus dem Sortiment: {anbieter} {geraet} / {tarif} "
                    "(steht nicht mehr in der Shop-Liste).")
             continue
+        # a2) congstar: Modell steht noch in der Sitemap (Soll), ist
+        #     aber belegt aus dem Verkauf (nicht in der Übersicht,
+        #     Produktseite ohne Angebot - congstar lässt weggefallene
+        #     Geräte in der Sitemap stehen, iPhone 17e 14.12.2026).
+        #     Der Beleg kommt aus dem Neuabruf dieses Laufs, nie aus
+        #     der Lückenliste des Lesers.
+        if schluessel == "congstar" and not ohne_abruf:
+            wegfall = _congstar_verkaufswegfall(
+                zeilen[0].get("quelle_url") or "",
+                http_cfg, quellen, live)
+            if wegfall:
+                luecke(7, "alle", f"{anzahl} Zeilen verschwunden: "
+                       f"{anbieter} {geraet} / {tarif} - Gerät aus "
+                       f"dem Verkauf genommen, belegt ({wegfall}); "
+                       "die Sitemap nennt es noch.")
+                continue
         # b) Tarif komplett weg (0 Zeilen heute): Live-Beleg nötig.
         if heute_tarife.get((schluessel, tarif), 0) == 0:
             paar = (schluessel, tarif)
