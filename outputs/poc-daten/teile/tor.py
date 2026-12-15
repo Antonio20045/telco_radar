@@ -783,6 +783,145 @@ def _sitemap_urls(text: str) -> list[str]:
             if u.strip()]
 
 
+
+def _vodafone_liste_eintraege(text: str) -> list[dict]:
+    """Geräteliste der Schnittstelle als Einträge (Name, ID,
+    Hubpage), eine Zeile je virtualItemId - dieselbe Form wie der
+    Snapshot des Lesers (vodafone_lauf.geraeteliste_snapshot), damit
+    Leserliste und frische Liste vergleichbar sind."""
+    try:
+        daten = json.loads(text or "")
+    except ValueError:
+        return []
+    geraete = (daten.get("data") or {}).get("devices") or []
+    eintraege: list[dict] = []
+    gesehen: set[str] = set()
+    for geraet in geraete:
+        if not isinstance(geraet, dict):
+            continue
+        vid = str(geraet.get("virtualItemId") or "").strip()
+        if not vid or vid in gesehen:
+            continue
+        gesehen.add(vid)
+        hubpage = str(
+            ((geraet.get("hubpage") or {}).get("href")) or "").strip()
+        if hubpage.startswith("/"):
+            hubpage = "https://www.vodafone.de" + hubpage
+        eintraege.append({
+            "name": str(geraet.get("modelName") or "").strip(),
+            "virtualItemId": vid,
+            "hubpage": hubpage,
+        })
+    return eintraege
+
+
+def _vodafone_snapshot(teile_json: dict) -> list[dict]:
+    """Die Geräteliste, die der Leser dieses Laufs gesehen hat
+    (vodafone.json, geraeteliste.modelle). Leer bei älteren
+    Berichten ohne Snapshot - dann gibt es keinen Beleg und
+    Zeilen ohne frischen Listeneintrag bleiben ROT."""
+    vf_json = (teile_json or {}).get("vodafone") or {}
+    modelle = (vf_json.get("geraeteliste") or {}).get("modelle") or []
+    return [e for e in modelle if isinstance(e, dict)
+            and str(e.get("virtualItemId") or "").strip()
+            and str(e.get("name") or "").strip()]
+
+
+def _vodafone_angebot_beleg(eintrag: dict, hole, kopfzeilen: dict):
+    """Verkauft Vodafone ein Gerät noch, das in der frischen
+    Geräteliste fehlt? Geprüft über die ID aus der Leserliste:
+    Detailantwort (Modellname muss stimmen, Varianten da) plus
+    Tarifantwort (buchbare Tarife da), je Kanal Consumer und
+    Young, mit denselben Lesern wie der Lauf.
+
+    Rückgabe (art, belegtext):
+    - "verkauft_weiter": Detail und Tarife liefern Angebote -
+      Listen-Widerspruch des Shops, Zeilen bleiben, benannte Lücke.
+    - "kein_angebot": beide Kanäle ohne Angebot (404, keine
+      Varianten oder keine Tarife) - aus dem Verkauf genommen,
+      die Zeilen des Laufs sind veraltet, ROT.
+    - "nicht_pruefbar": Blockade/Abruffehler/falsches Modell -
+      nichts belegt, ROT."""
+    vid = str(eintrag.get("virtualItemId") or "").strip()
+    name = str(eintrag.get("name") or "").strip()
+    if not vid or not name:
+        return "nicht_pruefbar", "keine ID in der Leserliste"
+    ohne_angebot = []
+    for kanal in ("Online.Consumer", "Online.Young"):
+        try:
+            status, text = hole(
+                "https://api.vodafone.de/glados/v2/hardware/v2/"
+                f"virtualItem/{vid}?businessTransaction=newContract"
+                f"&salesChannel={kanal}",
+                kopfzeilen=kopfzeilen)
+        except Exception as exc:  # noqa: BLE001 - Blockade belegt nichts
+            return ("nicht_pruefbar",
+                    f"Detailabruf {kanal} gescheitert "
+                    f"({type(exc).__name__})")
+        if status == 404:
+            ohne_angebot.append(f"{kanal}: Detail HTTP 404")
+            continue
+        if not 200 <= status < 300:
+            return ("nicht_pruefbar",
+                    f"Detailabruf {kanal} HTTP {status}")
+        try:
+            knoten = (json.loads(text).get("data") or {})
+        except ValueError:
+            return ("nicht_pruefbar",
+                    f"Detailantwort {kanal} nicht lesbar")
+        modell = str(knoten.get("modelName") or "").strip()
+        if norm(modell) != norm(name):
+            return ("nicht_pruefbar",
+                    f"Detailantwort {kanal} nennt {modell!r} "
+                    f"statt {name!r}")
+        hw_ids = sorted({str(a.get("hardwareId") or "").strip()
+                         for a in knoten.get("atomics") or []
+                         if isinstance(a, dict)} - {""})
+        if not hw_ids:
+            ohne_angebot.append(f"{kanal}: keine Varianten")
+            continue
+        try:
+            status2, text2 = hole(
+                "https://api.vodafone.de/glados/v2/tariff/v2/hardware"
+                f"?hardwareId={','.join(hw_ids)}&"
+                "businessTransaction=newContract"
+                f"&salesChannel={kanal}",
+                kopfzeilen=kopfzeilen)
+        except Exception as exc:  # noqa: BLE001
+            return ("nicht_pruefbar",
+                    f"Tarifabruf {kanal} gescheitert "
+                    f"({type(exc).__name__})")
+        if status2 == 404:
+            ohne_angebot.append(f"{kanal}: Tarife HTTP 404")
+            continue
+        if not 200 <= status2 < 300:
+            return ("nicht_pruefbar",
+                    f"Tarifabruf {kanal} HTTP {status2}")
+        angebote = vodafone._buendel_aus_tarifantwort(text2)
+        paare = [paar for hwid in hw_ids
+                 for paar in angebote.get(hwid) or []]
+        if paare:
+            tarife = sorted({name_t for name_t, _ in paare})
+            return ("verkauft_weiter",
+                    f"Detail und Tarife liefern weiter Angebote "
+                    f"({kanal}: {len(hw_ids)} Varianten, "
+                    f"{len(paare)} Tarifangebote, Tarife "
+                    f"{', '.join(tarife[:5])}, Neuabruf {HEUTE})")
+        ohne_angebot.append(f"{kanal}: keine Tarifangebote")
+    return "kein_angebot", "; ".join(ohne_angebot)
+
+
+def _vodafone_vid(live: dict, geraet: str) -> str | None:
+    """virtualItemId eines Geräts: frische Liste, sonst Leserliste
+    (Listen-Widerspruch: Gerät fehlt frisch, wird aber weiter
+    verkauft - Stichprobe und Sprung-Bestätigung brauchen die ID
+    aus dem Snapshot, nie eine hochgezählte)."""
+    vf = live.get("vodafone") or {}
+    vid = (vf.get("soll_ids") or {}).get(norm(geraet))
+    if vid:
+        return vid
+    return (vf.get("snapshot_ids") or {}).get(norm(geraet))
+
 def regel1_soll(daten: dict, http_cfg: dict, quellen: dict,
                 ohne_abruf: bool) -> dict:
     """Live-Soll je Anbieter gegen die gebauten Zeilen. Gibt die
@@ -810,17 +949,38 @@ def regel1_soll(daten: dict, http_cfg: dict, quellen: dict,
             rot(1, "Vodafone", f"Geräteliste nicht lesbar (HTTP {status}) - "
                 "Soll nicht prüfbar.")
         else:
-            geraete = (json.loads(text).get("data") or {}).get("devices") or []
-            soll_namen = {norm(g.get("modelName")): str(g.get("modelName") or "")
-                          for g in geraete if isinstance(g, dict)}
-            soll_ids = {norm(g.get("modelName")): str(g.get("virtualItemId") or "")
-                        for g in geraete if isinstance(g, dict)}
+            # Frische Liste gegen Zeilen UND gegen die Leserliste
+            # dieses Laufs: Der Lauf dauert rund 3 Stunden, Vodafone
+            # liest zuerst, das Tor prüft zuletzt. Ändert der Shop
+            # die Liste dazwischen (Lauf #11, 15.12.2026: Leserliste
+            # 46 mit iPhone 17 Pro Max, frische Liste 45 ohne), ist
+            # das kein Leserfehler. Zeilen ohne frischen
+            # Listeneintrag zählen nur mit Beleg: Stand das Gerät in
+            # der Leserliste und liefern Detail und Tarife im
+            # Neuabruf weiter Angebote, ist es ein
+            # Listen-Widerspruch des Shops (benannte Lücke, Zeilen
+            # bleiben). Ohne Snapshot, ohne Angebot oder nicht
+            # prüfbar bleibt es ROT - veraltete Zeilen gehen nicht
+            # still raus.
+            eintraege = _vodafone_liste_eintraege(text)
+            soll_namen = {norm(e["name"]): e["name"] for e in eintraege}
+            soll_ids = {norm(e["name"]): e["virtualItemId"]
+                        for e in eintraege}
+            snapshot = _vodafone_snapshot(teile_json)
+            snapshot_namen = {norm(e["name"]): e for e in snapshot}
+            snapshot_ids = {norm(e["name"]): str(e["virtualItemId"])
+                            for e in snapshot}
             ist_namen = {norm(z.get("geraet")) for z in teile_csv["vodafone"]}
+            ist_klar = {}
+            for z in teile_csv["vodafone"]:
+                ist_klar.setdefault(norm(z.get("geraet")),
+                                    str(z.get("geraet") or ""))
             fehlt = sorted(set(soll_namen) - ist_namen)
             extra = sorted(set(ist_namen) - set(soll_namen))
             live["vodafone"] = {"soll_namen": set(soll_namen.values()),
                                 "soll_ids": soll_ids,
-                                "anzahl": len(soll_namen)}
+                                "snapshot_ids": snapshot_ids,
+                                "anzahl": len(eintraege)}
             luecken = luecken_text(teile_json, "vodafone")
             for name in fehlt:
                 klar = soll_namen[name]
@@ -830,19 +990,75 @@ def regel1_soll(daten: dict, http_cfg: dict, quellen: dict,
                     rot(1, "Vodafone", f"Fehlt in den Zeilen, in keiner "
                         f"Lückenliste benannt: {klar} (Grund nur in "
                         f"gegenpruefung.md reicht nicht).")
-            if extra:
-                rot(1, "Vodafone", f"Zeilen ohne Listeneintrag: {extra[:5]}")
+            for name in extra:
+                klar = ist_klar.get(name) or name
+                eintrag = snapshot_namen.get(name)
+                if eintrag is None:
+                    rot(1, "Vodafone", f"Zeilen ohne Listeneintrag: "
+                        f"{klar} - steht weder in der frischen "
+                        f"Geräteliste ({len(eintraege)}) noch in der "
+                        f"Leserliste dieses Laufs ({len(snapshot)}), "
+                        f"kein Beleg.")
+                    continue
+                art, beleg = _vodafone_angebot_beleg(
+                    eintrag, hole_vf, kopfzeilen)
+                if art == "verkauft_weiter":
+                    luecke(1, "Vodafone", f"Zeilen ohne frischen "
+                           f"Listeneintrag, belegt: {klar} stand in "
+                           f"der Leserliste ({len(snapshot)} Geräte), "
+                           f"fehlt in der frischen Geräteliste "
+                           f"({len(eintraege)}), {beleg} - "
+                           f"Listen-Widerspruch des Shops, Zeilen "
+                           f"bleiben.")
+                elif art == "kein_angebot":
+                    rot(1, "Vodafone", f"Zeilen ohne Listeneintrag: "
+                        f"{klar} stand in der Leserliste "
+                        f"({len(snapshot)} Geräte), fehlt in der "
+                        f"frischen Geräteliste ({len(eintraege)}) und "
+                        f"liefert kein Angebot mehr ({beleg}) - aus "
+                        f"dem Verkauf genommen, Zeilen veraltet.")
+                else:
+                    rot(1, "Vodafone", f"Zeilen ohne Listeneintrag: "
+                        f"{klar} stand in der Leserliste "
+                        f"({len(snapshot)} Geräte), fehlt in der "
+                        f"frischen Geräteliste ({len(eintraege)}), "
+                        f"Angebot nicht prüfbar ({beleg}).")
             if not fehlt and not extra:
-                ok(1, "Vodafone", f"Soll = Ist: {len(soll_namen)} Modelle "
+                ok(1, "Vodafone", f"Soll = Ist: {len(eintraege)} Modelle "
                    "aus der Geräteliste, alle mit Zeilen.")
             soll_konstante = (teile_json.get("vodafone") or {}).get("modelle_soll")
-            if soll_konstante != len(soll_namen):
+            if snapshot:
+                # Das Soll des Lesers muss zu seiner eigenen Liste
+                # stimmen; die frische Liste darf sich seitdem
+                # geändert haben - die Änderung steht oben je Gerät
+                # benannt, die Zahl allein ist kein ROT mehr.
+                if soll_konstante != len(snapshot):
+                    rot(1, "Vodafone", f"Soll-Zahl widerspricht der "
+                        f"Leserliste: vodafone.json sagt "
+                        f"{soll_konstante}, die Leserliste trägt "
+                        f"{len(snapshot)} Geräte.")
+                elif len(eintraege) != len(snapshot):
+                    verschwunden = sorted(
+                        str(e["name"]) for e in snapshot
+                        if norm(e["name"]) not in soll_namen)
+                    neu = sorted(
+                        e["name"] for e in eintraege
+                        if norm(e["name"]) not in snapshot_namen)
+                    luecke(1, "Vodafone", f"Geräteliste seit dem "
+                           f"Leser geändert: Leserliste "
+                           f"{len(snapshot)}, frische Liste "
+                           f"{len(eintraege)}; verschwunden: "
+                           f"{verschwunden or 'keine'}, neu: "
+                           f"{neu or 'keine'} (Stand {HEUTE}).")
+            elif soll_konstante != len(eintraege):
                 rot(1, "Vodafone", f"Soll-Konstante veraltet: "
                     f"vodafone.json sagt {soll_konstante}, der Shop nennt "
-                    f"{len(soll_namen)} - das Soll muss aus der Liste "
-                    f"kommen, nicht aus einer festen Zahl.")
-            ok(1, "Vodafone", f"Zählbasis: {len(soll_namen)} von "
-               f"{len(soll_namen)} aus der Geräteliste "
+                    f"{len(eintraege)} und der Bericht trägt keine "
+                    f"Leserliste als Beleg - das Soll muss aus der "
+                    f"Liste kommen, nicht aus einer festen Zahl.")
+            ok(1, "Vodafone", f"Zählbasis: {len(ist_namen)} Modelle "
+               f"mit Zeilen, frische Geräteliste {len(eintraege)}, "
+               f"Leserliste {len(snapshot) if snapshot else soll_konstante} "
                f"(api.vodafone.de), Stand {HEUTE}.")
     except SchutzAntwort as exc:
         rot(1, "Vodafone", f"Abruf blockiert (Bot-Schutz): {exc} - "
@@ -1106,22 +1322,30 @@ def _tarifwelt_fehlende_einordnen(
     uebersichten: (HTTP-Status, lies_uebersicht-Ergebnis) je fehlendem
     Modell, frisch abgerufen.
 
-    Rückgabe: vier Listen (Pfad, Slug, Hinweis):
+    Rückgabe: fünf Listen (Pfad, Slug, Hinweis):
     - lieferbar_fehlt: lieferbar (oder Übersicht nicht lesbar), weder
       Liste noch Ausschluss -> ROT, Preise würden still fehlen.
     - nicht_lieferbar: belegt nicht lieferbar (jede Speicherstufe
       available:false) -> benannte Lücke.
     - ausgeschlossen_lieferbar: ausgeschlossen und weiter lieferbar
       -> benannte Lücke mit Grund, kein ROT.
-    - ausgeschlossen_veraendert: ausgeschlossen, aber belegt nicht
-      mehr lieferbar, Übersicht nicht lesbar oder aus der Sitemap
-      verschwunden -> ROT, die Entscheidungsgrundlage hat sich
-      geändert und muss geprüft werden.
+    - ausgeschlossen_nicht_lieferbar: ausgeschlossen und belegt
+      nicht lieferbar -> benannte Lücke mit Grund und Zustand, kein
+      ROT. Die Lieferbarkeit ist Bestand und wechselt täglich
+      (Redmi Note 14 Pro Plus: 14.12.2026 alle Farben
+      available:false, 15.12.2026 Frost Blue wieder true); die
+      Ausschluss-Entscheidung gilt für das Modell, nicht nur für
+      den Bestand eines Tages - sonst meldet das Tor bei jedem
+      Wechsel ROT und die Liste kippt täglich hin und her.
+    - ausgeschlossen_veraendert: ausgeschlossen, aber Übersicht
+      nicht lesbar oder aus der Sitemap verschwunden -> ROT, die
+      Entscheidungsgrundlage ist nicht mehr prüfbar.
     """
     ergebnis: dict[str, list[tuple[str, str, str]]] = {
         "lieferbar_fehlt": [],
         "nicht_lieferbar": [],
         "ausgeschlossen_lieferbar": [],
+        "ausgeschlossen_nicht_lieferbar": [],
         "ausgeschlossen_veraendert": [],
     }
     for pfad, slug in fehlende:
@@ -1136,8 +1360,8 @@ def _tarifwelt_fehlende_einordnen(
             if lieferbar:
                 ergebnis["ausgeschlossen_lieferbar"].append((pfad, slug, ""))
             elif belegt_nicht:
-                ergebnis["ausgeschlossen_veraendert"].append(
-                    (pfad, slug, "belegt nicht mehr lieferbar"))
+                ergebnis["ausgeschlossen_nicht_lieferbar"].append(
+                    (pfad, slug, "belegt nicht lieferbar"))
             else:
                 ergebnis["ausgeschlossen_veraendert"].append(
                     (pfad, slug, f"Übersicht nicht lesbar, HTTP {status}"))
@@ -1431,8 +1655,10 @@ def regel2_zweite_liste(daten: dict, http_cfg: dict, quellen: dict,
             # ein Modell lieferbar wird, schlägt das Tor laut an.
             # Ausgeschlossene Modelle (AUSGESCHLOSSEN, Entscheidung
             # 11.12.2026) sind eine benannte Lücke mit Namen und
-            # Grund, kein ROT; ändert sich ihre Grundlage, heisst es
-            # ROT, damit die Entscheidung geprüft wird.
+            # Grund, kein ROT - lieferbar wie belegt nicht
+            # lieferbar, der Bestand wechselt täglich. ROT nur,
+            # wenn die Übersicht nicht lesbar ist oder das Modell
+            # aus der Sitemap verschwindet.
             from telco_radar.collect.geraete.tarifwelt_uebersicht import (
                 lies_uebersicht)
             ausgeschlossen = {(e[2], e[3]) for e in AUSGESCHLOSSEN.values()}
@@ -1466,6 +1692,11 @@ def regel2_zweite_liste(daten: dict, http_cfg: dict, quellen: dict,
                 f"({pfad}/{slug})"
                 for pfad, slug, _ in
                 einordnung["ausgeschlossen_lieferbar"]]
+            ausgeschlossen_nicht_lieferbar = [
+                f"{namen_ausgeschlossen.get((pfad, slug), slug)} "
+                f"({pfad}/{slug})"
+                for pfad, slug, _ in
+                einordnung["ausgeschlossen_nicht_lieferbar"]]
             ausgeschlossen_veraendert = [
                 f"{namen_ausgeschlossen.get((pfad, slug), slug)} "
                 f"({pfad}/{slug}): {hinweis}"
@@ -1490,9 +1721,11 @@ def regel2_zweite_liste(daten: dict, http_cfg: dict, quellen: dict,
             if not lieferbar_fehlt and not ausgeschlossen_veraendert:
                 ok(2, "Tarifwelt", f"Zweite Liste stimmt: Sitemap nennt "
                    f"{len(sitemap_modelle)} Smartphone-Modelle, "
-                   f"{len(sitemap_modelle) - len(nicht_lieferbar) - len(ausgeschlossen_lieferbar)} "
+                   f"{len(sitemap_modelle) - len(nicht_lieferbar) - len(ausgeschlossen_lieferbar) - len(ausgeschlossen_nicht_lieferbar)} "
                    f"in der Modellliste ({len(liste)} Einträge), "
                    f"{len(ausgeschlossen_lieferbar)} ausgeschlossen "
+                   f"lieferbar, {len(ausgeschlossen_nicht_lieferbar)} "
+                   f"ausgeschlossen belegt nicht lieferbar "
                    f"und {len(nicht_lieferbar)} belegt nicht "
                    f"lieferbar (je benannte Lücke); {seiten_gesamt} "
                    f"Sitemap-Seiten, davon {aktionen} Aktionen und "
@@ -1502,6 +1735,14 @@ def regel2_zweite_liste(daten: dict, http_cfg: dict, quellen: dict,
                        "Sitemap-Modelle ohne Listeneintrag, "
                        f"{AUSSCHLUSS_GRUND} - ihre Preise fehlen "
                        f"benannt: {ausgeschlossen_lieferbar}.")
+            if ausgeschlossen_nicht_lieferbar:
+                luecke(2, "Tarifwelt",
+                       f"{len(ausgeschlossen_nicht_lieferbar)} "
+                       "Sitemap-Modelle ohne Listeneintrag, "
+                       f"{AUSSCHLUSS_GRUND}, heute frisch belegt "
+                       "nicht lieferbar (jede Speicherstufe "
+                       "available:false) - benannte Lücke, täglich "
+                       f"geprüft: {ausgeschlossen_nicht_lieferbar}.")
             if nicht_lieferbar:
                 luecke(2, "Tarifwelt", f"{len(nicht_lieferbar)} "
                        "Sitemap-Modelle ohne Listeneintrag, frisch "
@@ -1723,12 +1964,10 @@ def regel3_stichproben(daten: dict, http_cfg: dict, quellen: dict,
     # „veraltet" und OK „ist von heute" im selben Bericht).
     # --- Vodafone: Detail + Tarif-Sammelabruf, Shop-Summen ---
     try:
-        vf = live.get("vodafone") or {}
-        soll_ids = vf.get("soll_ids") or {}
         hole_vf = loch(http_cfg, quellen, "Vodafone", timeout=90)
         kopfzeilen = dict((quellen.get("Vodafone") or {}).get("kopfzeilen") or {})
         for zeile in stichprobe(teile_csv["vodafone"]):
-            vid = soll_ids.get(norm(zeile.get("geraet")))
+            vid = _vodafone_vid(live, zeile.get("geraet") or "")
             kontext = f"Vodafone {zeile.get('geraet')} / {zeile.get('tarif_name')}"
             if not vid:
                 rot(3, "Vodafone", f"{kontext}: Gerät nicht in der "
@@ -2414,7 +2653,7 @@ def _vodafone_tarifnamen(http_cfg: dict, quellen: dict, live: dict,
     """Tarifnamen, die die Vodafone-Tarifantwort für ein Gerät heute
     nennt (None = nicht lesbar)."""
     soll_ids = (live.get("vodafone") or {}).get("soll_ids") or {}
-    vid = soll_ids.get(norm(geraet))
+    vid = _vodafone_vid(live, geraet)
     if not vid:
         # Irgendein Gerät der Liste: die Tarifliste ist geräteübergreifend.
         vid = next(iter(soll_ids.values()), None)
@@ -2452,8 +2691,7 @@ def _vodafone_varianten(http_cfg: dict, quellen: dict, live: dict,
                         geraet: str) -> set[tuple[str, str]] | None:
     """(Speicher, Farbe normalisiert) je Variante, die die
     Vodafone-Detailantwort heute nennt (None = nicht lesbar)."""
-    soll_ids = (live.get("vodafone") or {}).get("soll_ids") or {}
-    vid = soll_ids.get(norm(geraet))
+    vid = _vodafone_vid(live, geraet)
     if not vid:
         return None
     hole_vf = loch(http_cfg, quellen, "Vodafone", timeout=90)

@@ -12,13 +12,17 @@ Ausschlussliste steht, bleibt ROT - keine stille Luecke. Kein Netz:
 die Einordnung ist eine reine Funktion, die Uebersichten sind Fixtures
 in der Form von tarifwelt_uebersicht.lies_uebersicht.
 
-Nachmessung 14.12.2026: Redmi Note 14 Pro Plus ist belegt nicht mehr
-lieferbar (256 GB, alle drei Farben available:false, Hand-Lauf #6
-meldete die Ausschlussliste zu Recht als veraltet). Es steht nicht
-mehr auf der Ausschlussliste, sondern bei den belegt nicht
-lieferbaren Sitemap-Modellen: benannte Luecke, taeglich frisch
-geprueft, ROT sobald es wieder lieferbar wird. Die uebrigen 7 waren
-am 14.12.2026 alle weiter lieferbar und bleiben ausgeschlossen.
+Bestandswechsel 14./15.12.2026: Redmi Note 14 Pro Plus war am
+14.12. belegt nicht lieferbar (256 GB, alle drei Farben
+available:false) und am 15.12. wieder lieferbar (Frost Blue
+available:true, Midnight Black und Lavender Purple weiter false;
+Lauf #11 meldete es ROT, weil es am 14.12. von der Ausschlussliste
+genommen worden war). Die Lieferbarkeit ist Bestand und wechselt
+taeglich; die Ausschluss-Entscheidung gilt fuer das Modell. Die
+Einordnung traegt darum beide Zustaende als benannte Luecke -
+ausgeschlossen lieferbar wie ausgeschlossen belegt nicht
+lieferbar. ROT bleibt: Uebersicht nicht lesbar, aus der Sitemap
+verschwunden, unbekannt lieferbar.
 """
 
 from __future__ import annotations
@@ -47,10 +51,8 @@ def _lade_tor():
 tor = _lade_tor()
 einordnen = tor._tarifwelt_fehlende_einordnen
 
-# Die 7 Modelle der Entscheidung 11.12.2026, die am 14.12.2026 noch
-# lieferbar waren (Schluessel wie in MODELL_SLUGS: device_id aus
-# Hersteller und Katalogname). Redmi Note 14 Pro Plus ist seit
-# 14.12.2026 belegt nicht lieferbar und steht nicht mehr hier.
+# Die 8 Modelle der Entscheidung 11.12.2026 (Schluessel wie in
+# MODELL_SLUGS: device_id aus Hersteller und Katalogname).
 ERWARTET = {
     "samsung-galaxy-a18",
     "xiaomi-18-pro",
@@ -58,6 +60,7 @@ ERWARTET = {
     "xiaomi-redmi-17-5g",
     "xiaomi-redmi-note-14-pro",
     "xiaomi-redmi-note-14-pro-5g",
+    "xiaomi-redmi-note-14-pro-plus",
     "xiaomi-redmi-note-17-5g",
 }
 
@@ -79,37 +82,33 @@ UNKLAR = (200, {
 NICHT_LESBAR = (500, None)
 
 
-def test_die_sieben_lieferbaren_modelle_sind_ausgeschlossen():
+def test_die_acht_modelle_der_entscheidung_sind_ausgeschlossen():
     assert set(AUSGESCHLOSSEN) == ERWARTET
     assert "11.12.2026" in AUSSCHLUSS_GRUND
 
 
-def test_redmi_note_14_pro_plus_ist_nicht_mehr_ausgeschlossen():
-    # Belegt nicht lieferbar seit 14.12.2026: weder Ausschlussliste
-    # noch Modellliste - das Tor fuehrt es als belegt nicht
-    # lieferbares Sitemap-Modell (benannte Luecke, taeglich geprueft).
-    assert "xiaomi-redmi-note-14-pro-plus" not in AUSGESCHLOSSEN
+def test_redmi_note_14_pro_plus_traegt_beide_bestaende():
+    # 14.12.2026 alle Farben available:false, 15.12.2026 Frost Blue
+    # wieder true: beide Zustaende sind benannte Luecke, kein ROT,
+    # und das Modell bleibt auf der Ausschlussliste der
+    # Entscheidung 11.12.2026 statt taeglich zu kippen.
+    assert "xiaomi-redmi-note-14-pro-plus" in AUSGESCHLOSSEN
     assert "xiaomi-redmi-note-14-pro-plus" not in MODELL_SLUGS
     modell = ("xiaomi", "redmi-note-14-pro-plus-5g")
     ausgeschlossen = {(e[2], e[3]) for e in AUSGESCHLOSSEN.values()}
-    ergebnis = einordnen([modell], ausgeschlossen,
-                         ausgeschlossen | {modell},
-                         {modell: BELEGT_NICHT})
-    assert ergebnis["nicht_lieferbar"] == [(*modell, "")]
-    assert ergebnis["ausgeschlossen_veraendert"] == []
-    assert ergebnis["lieferbar_fehlt"] == []
-
-
-def test_redmi_note_14_pro_plus_wieder_lieferbar_wird_rot():
-    # Negativfall: Wird es wieder lieferbar, darf es nicht still
-    # fehlen - ohne Listeneintrag und ohne Ausschluss heisst es ROT.
-    modell = ("xiaomi", "redmi-note-14-pro-plus-5g")
-    ausgeschlossen = {(e[2], e[3]) for e in AUSGESCHLOSSEN.values()}
-    ergebnis = einordnen([modell], ausgeschlossen,
-                         ausgeschlossen | {modell},
-                         {modell: LIEFERBAR})
-    assert ergebnis["lieferbar_fehlt"] == [(*modell, "")]
-    assert ergebnis["nicht_lieferbar"] == []
+    nicht = einordnen([modell], ausgeschlossen,
+                      ausgeschlossen | {modell},
+                      {modell: BELEGT_NICHT})
+    assert nicht["ausgeschlossen_nicht_lieferbar"] == [
+        (*modell, "belegt nicht lieferbar")]
+    assert nicht["ausgeschlossen_veraendert"] == []
+    assert nicht["lieferbar_fehlt"] == []
+    lieferbar = einordnen([modell], ausgeschlossen,
+                          ausgeschlossen | {modell},
+                          {modell: LIEFERBAR})
+    assert lieferbar["ausgeschlossen_lieferbar"] == [(*modell, "")]
+    assert lieferbar["ausgeschlossen_veraendert"] == []
+    assert lieferbar["lieferbar_fehlt"] == []
 
 
 def test_ausgeschlossene_stehen_nicht_in_der_modellliste():
@@ -177,14 +176,27 @@ def test_unbekannt_unklar_bleibt_rot():
     assert ergebnis["nicht_lieferbar"] == []
 
 
-def test_ausgeschlossen_nicht_mehr_lieferbar_wird_rot():
+def test_ausgeschlossen_nicht_lieferbar_ist_benannte_luecke():
+    # Bestandswechsel ist keine Entscheidungsaenderung: benannte
+    # Luecke mit Zustand statt ROT (sonst kippt die Liste taeglich).
     modell = ("samsung", "galaxy-a18")
     ergebnis = einordnen([modell], {modell}, {modell},
                          {modell: BELEGT_NICHT})
-    assert ergebnis["ausgeschlossen_veraendert"] == [
-        (*modell, "belegt nicht mehr lieferbar")]
+    assert ergebnis["ausgeschlossen_nicht_lieferbar"] == [
+        (*modell, "belegt nicht lieferbar")]
+    assert ergebnis["ausgeschlossen_veraendert"] == []
     assert ergebnis["ausgeschlossen_lieferbar"] == []
     assert ergebnis["nicht_lieferbar"] == []
+
+
+def test_ausgeschlossen_unklar_bleibt_rot():
+    # Negativfall: Stufe ohne ausdruecklich available:false belegt
+    # ist nicht "belegt nicht lieferbar" - ROT statt Luecke.
+    modell = ("samsung", "galaxy-a18")
+    ergebnis = einordnen([modell], {modell}, {modell},
+                         {modell: UNKLAR})
+    assert len(ergebnis["ausgeschlossen_veraendert"]) == 1
+    assert ergebnis["ausgeschlossen_nicht_lieferbar"] == []
 
 
 def test_ausgeschlossen_uebersicht_nicht_lesbar_wird_rot():
@@ -220,7 +232,9 @@ def test_gemischte_einordnung_zaehlt_alle():
     assert [x[:2] for x in ergebnis["ausgeschlossen_lieferbar"]] == [a]
     assert [x[:2] for x in ergebnis["lieferbar_fehlt"]] == [b]
     assert [x[:2] for x in ergebnis["nicht_lieferbar"]] == [c]
-    assert sorted(x[:2] for x in
-                  ergebnis["ausgeschlossen_veraendert"]) == [d, e]
+    assert [x[:2] for x in
+            ergebnis["ausgeschlossen_nicht_lieferbar"]] == [d]
+    assert [x[:2] for x in
+            ergebnis["ausgeschlossen_veraendert"]] == [e]
     gesamt = sum(len(v) for v in ergebnis.values())
     assert gesamt == len(fehlende) + 1  # +1 veralteter Ausschluss

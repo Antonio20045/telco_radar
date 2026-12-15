@@ -258,6 +258,44 @@ def _farbe_aus_sku(sku: str) -> str:
     return ""
 
 
+def geraeteliste_snapshot(text: str) -> list[dict]:
+    """Die Geräteliste dieses Laufs als Beleg für das Tor: Name,
+    virtualItemId und Hubpage je Gerät, in Listenreihenfolge, eine
+    Zeile je ID (wie vodafone.ernte die Detailadressen bildet).
+
+    Der Lauf dauert rund 3 Stunden, Vodafone liest als erster
+    Anbieter, das Tor prüft am Ende gegen eine frische Liste.
+    Ändert der Shop die Liste dazwischen (Lauf #11, 15.12.2026:
+    Leserliste 46 mit iPhone 17 Pro Max, frische Liste 45 ohne),
+    braucht das Tor die Liste des Lesers samt ID, um Detail und
+    Tarife des Geräts erneut zu prüfen - ohne ID wäre der Beleg
+    nur über hochgezählte IDs zu holen, und das ist verboten."""
+    try:
+        daten = json.loads(text or "")
+    except ValueError:
+        return []
+    geraete = (daten.get("data") or {}).get("devices") or []
+    snapshot: list[dict] = []
+    gesehen: set[str] = set()
+    for geraet in geraete:
+        if not isinstance(geraet, dict):
+            continue
+        vid = str(geraet.get("virtualItemId") or "").strip()
+        if not vid or vid in gesehen:
+            continue
+        gesehen.add(vid)
+        hubpage = str(
+            ((geraet.get("hubpage") or {}).get("href")) or "").strip()
+        if hubpage.startswith("/"):
+            hubpage = "https://www.vodafone.de" + hubpage
+        snapshot.append({
+            "name": str(geraet.get("modelName") or "").strip(),
+            "virtualItemId": vid,
+            "hubpage": hubpage,
+        })
+    return snapshot
+
+
 def vodafone_lauf(
     http_cfg: dict, quellen: dict, lauf: Lauf, stand: dict
 ) -> list[tuple[Buendel, str]]:
@@ -287,12 +325,8 @@ def vodafone_lauf(
         raise GeraeteAbrufFehler(f"Vodafone-Liste: HTTP {status}", status=status)
     adressen = vodafone.ernte(text, LISTE_URL)
     daten = json.loads(text)
-    geraete = (daten.get("data") or {}).get("devices") or []
-    namen = {
-        str(g.get("virtualItemId") or ""): str(g.get("modelName") or "")
-        for g in geraete
-        if isinstance(g, dict)
-    }
+    stand["geraeteliste"] = geraeteliste_snapshot(text)
+    namen = {e["virtualItemId"]: e["name"] for e in stand["geraeteliste"]}
     stand["modelle_in_liste"] = len(adressen)
     # Die Anzahl, die der Shop selbst nennt - muss mit der Liste übereinstimmen.
     stand["anzahl_laut_shop"] = (daten.get("data") or {}).get("numberOfDevices")
@@ -461,6 +495,7 @@ def main() -> int:
         "modelle_gelesen": 0,
         "anzahl_laut_shop": None,
         "hubpages": {},
+        "geraeteliste": [],
         "proben": {"verworfen": [], "total_ok": 0, "total_fehlt": 0},
     }
     try:
@@ -502,6 +537,11 @@ def main() -> int:
         "anbieter": "Vodafone",
         "modelle_soll": soll,
         "anzahl_laut_shop": stand.get("anzahl_laut_shop"),
+        "geraeteliste": {
+            "stand": HEUTE,
+            "anzahl_laut_shop": stand.get("anzahl_laut_shop"),
+            "modelle": stand.get("geraeteliste") or [],
+        },
         "zaehlbasis": (
             f"{stand['modelle_gelesen']} von {soll} aus der Geräteliste "
             f"(api.vodafone.de), Stand {HEUTE}"
