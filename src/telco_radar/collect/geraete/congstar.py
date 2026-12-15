@@ -791,6 +791,19 @@ def _produktseiten_plaene(nutzlast: str) -> Optional[list[dict]]:
     return out
 
 
+class KeineBuendelantwort(GeraeteAbrufFehler):
+    """Die Seite ist eine echte congstar-Seite (Flight-Nutzlast da),
+    traegt aber weder Produktmatrix noch Tarifseite - sie bietet
+    nichts an (z. B. die „Error 404"-Seite fuer ein aus dem Verkauf
+    genommenes Geraet, iPhone 17e am 14.12.2026).
+
+    Eigene Klasse, weil das eine Auskunft ist („kein Angebot") und
+    kein Abruffehler: Eine Seite ganz ohne Nutzlast (Blockade- oder
+    Wartungsseite mit HTTP 200, geaendertes Format) wirft weiter den
+    allgemeinen GeraeteAbrufFehler und belegt nichts. Der Aufrufer
+    fragt die Klasse ab, nicht den Meldungstext."""
+
+
 def lies_buendel(text: str, url: str = "", proben: Optional[dict] = None) -> list[dict]:
     """Je (PlanVariant x Geraet x Speicher x Laufzeit) einen
     Buendel-Rohsatz - aus einer PRODUKTseite (die ganze Tarifmatrix eines
@@ -815,7 +828,7 @@ def lies_buendel(text: str, url: str = "", proben: Optional[dict] = None) -> lis
         plaene = _planvarianten(nutzlast)
         quelle = "congstar_tarifseite"
     if not plaene:
-        raise GeraeteAbrufFehler(
+        raise KeineBuendelantwort(
             "congstar-Seite weder mit prefetchedPlansWithDevicesPrices "
             "(Produktseite) noch mit prefetchedPlan.variants (Tarifseite) - "
             "keine Buendelantwort"
