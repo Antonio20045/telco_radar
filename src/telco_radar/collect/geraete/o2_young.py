@@ -49,6 +49,7 @@ from collections.abc import Callable
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from ...kundengruppe import KUNDENGRUPPE_YOUNG
+from .o2_folgeseiten import varianten_antworten
 from .o2_referenz import belegadresse
 from .ratenlaufzeit import phasen_aus_preiszeilen
 
@@ -177,13 +178,15 @@ def vertiefe_young(
             zy["andere_gruppe"] = int(zy.get("andere_gruppe", 0)) + 1
             continue
         zy["geraete"] = int(zy.get("geraete", 0)) + 1
-        speicher = [(start, link), *folgen(start, "storageOptions", basis)]
-        raten = [folgen(seite, "paymentOptions") for seite, _ in speicher]
+        ausgaenge_vor = len(zy.get("ausgaenge") or [])
+        antworten = varianten_antworten(
+            start, link, lambda seite, art: folgen(seite, art, basis), zy)
+        for ausgang in (zy.get("ausgaenge") or [])[ausgaenge_vor:]:
+            ausgang.setdefault(
+                "geraet", basis.get("strukturierter_name") or "")
         stand.erster_durchlauf(start)
         modell = _modell(start)
-        for pv, pv_url in [
-            p for s, r in zip(speicher, raten, strict=True) for p in (s, *r)
-        ]:
+        for pv, pv_url in antworten:
             angebot = str((pv.get("hardware") or {}).get("offerName") or "")
             if not ist_young(pv) or angebot in gesehen or _modell(pv) != modell:
                 continue
@@ -197,5 +200,12 @@ def vertiefe_young(
     zy["zeilen"] = len(out)
     # 0 heißt: die Zeitreserve reichte, kein Gerät fiel der Frist zum Opfer.
     zy.setdefault("frist", 0)
+    # Die Ausgänge verworfener Young-Kombinationen gehören in dieselbe
+    # Liste wie die des Standards (Tor Regel 7 liest `ausgaenge`), mit
+    # ihrer Kundengruppe - sonst verschwindet eine Young-Zeile ohne
+    # Grund, obwohl der Leser den Grund kannte.
+    for ausgang in zy.pop("ausgaenge", []):
+        z.setdefault("ausgaenge", []).append(
+            {**ausgang, "kundengruppe": "young"})
     z.update({f"young_{k}": v for k, v in zy.items()})
     return out

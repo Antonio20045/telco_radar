@@ -74,6 +74,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -235,6 +236,28 @@ def loch(http_cfg: dict, quellen: dict, name: str, timeout: int | None = None):
         rate_limit_sekunden=float(eintrag.get("rate_limit_sekunden") or 0.0),
     )
     return hole_fuer_anbieter(roh, anbieter, uhr)
+
+
+def hole_mit_wiederholung(hole, url: str, warte=time.sleep, **kwargs):
+    """Ein Tor-Neuabruf; reinen Serverfehler begrenzt wiederholen.
+
+    Die Tarifwelt-Neuabrufe des Tors laufen `einmalig=True` (eine
+    Anfrage, ehrliche Kennung, kein Wechsel). Ein vorübergehender
+    HTTP 500/502/503 ohne Challenge darf darum nicht den Tageslauf
+    kippen: höchstens 3 Versuche mit Pause, gleiche Kennung. Eine
+    Schutzantwort (`schutz`-Merkmal, 403/406/429) wird nie wiederholt
+    und bleibt, was sie ist: Blockade, kein Wegfall-Beleg. Bleibt es
+    beim Serverfehler, steht die letzte Antwort da und das Tor urteilt
+    ROT mit Grund."""
+    antwort = None
+    for versuch in range(1, 4):
+        antwort = hole(url, **kwargs)
+        status = antwort[0] if antwort else None
+        if status not in (500, 502, 503) or getattr(antwort, "schutz", False):
+            return antwort
+        if versuch < 3:
+            warte((4.0, 9.0)[versuch - 1])
+    return antwort
 
 
 def _congstar_uebersicht_urls(text: str) -> set[str]:
@@ -1604,7 +1627,7 @@ def regel2_zweite_liste(daten: dict, http_cfg: dict, quellen: dict,
                 ("MediaMarkt", "https://tarife.mediamarkt.de/sitemap.xml"),
                 ("Saturn", "https://tarife.saturn.de/sitemap.xml")):
             try:
-                status, text = hole_tw(adresse,
+                status, text = hole_mit_wiederholung(hole_tw, adresse,
                                        user_agent=KENNUNG_TARIFWELT,
                                        einmalig=True)
             except Exception as exc:  # noqa: BLE001 - Abruffehler ist ein Befund
@@ -1672,8 +1695,8 @@ def regel2_zweite_liste(daten: dict, http_cfg: dict, quellen: dict,
                     else f"{hersteller} {katalog}".strip())
             uebersichten = {}
             for pfad, slug in fehlt:
-                status, text = hole_tw(
-                    "https://tarife-api2.mediamarkt.de/v1/"
+                status, text = hole_mit_wiederholung(
+                    hole_tw, "https://tarife-api2.mediamarkt.de/v1/"
                     f"productdetail/{slug}",
                     user_agent=KENNUNG_TARIFWELT, einmalig=True)
                 uebersichten[(pfad, slug)] = (
@@ -2406,7 +2429,7 @@ def regel3_stichproben(daten: dict, http_cfg: dict, quellen: dict,
                        f"{zeile.get('tarif_name')}")
             api_url = _tarifwelt_detail_url(zeile)
             try:
-                status, text = hole_mm(api_url, user_agent=KENNUNG_TARIFWELT,
+                status, text = hole_mit_wiederholung(hole_mm, api_url, user_agent=KENNUNG_TARIFWELT,
                                        einmalig=True)
             except Exception as exc:  # noqa: BLE001 - Abruffehler ist ein Befund
                 rot(3, "Tarifwelt", f"{kontext}: Detailabruf gescheitert "
@@ -2834,8 +2857,8 @@ def _sprung_bestaetigt(zeile: dict, feld: str, daten: dict,
             api_url = _tarifwelt_detail_url(zeile)
             if api_url not in cache:
                 hole_mm = loch(http_cfg, quellen, "MediaMarkt")
-                cache[api_url] = hole_mm(
-                    api_url, user_agent=KENNUNG_TARIFWELT, einmalig=True)
+                cache[api_url] = hole_mit_wiederholung(
+                    hole_mm, api_url, user_agent=KENNUNG_TARIFWELT, einmalig=True)
             status, text = cache[api_url]
             if status in (403, 406, 429):
                 return False, (f"Detailabruf blockiert (HTTP {status}) - "

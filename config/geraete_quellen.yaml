@@ -815,14 +815,13 @@ anbieter:
     # (03:10:33–03:23:54, 3,9 s je Abruf). Die Nachmessung offener
     # Anschlusspreise läuft nicht hier, sondern nach der Tarifwelt-Stufe in
     # der Restzeit des Jobs (`geraete_o2_anschluss`).
-    # Seit 24.11.2026 930 statt 820: ein Standardlauf liest bis zu 12 Farbseiten
-    # (`o2_folgeseiten.FARBSEITEN_HOECHSTENS`, nur wenn der Katalog eine Speicherstufe
-    # nennt, die die Startseite nicht hat und keine belegte Lücke ist; das S26 Ultra
-    # führt 1 TB nur in Black), Young höchstens ebenso viele (nur Farben mit Treffer).
-    # 209 Abrufe gemessen (Lauf 45265635140) + 2 x 12 = 233 Abrufe a 3,9 s = 909 s,
-    # mit den Folgeseiten gefundener Stufen (Ratenseiten) rund 928 s; passt in die
-    # Restzeit (Prüfer: 4104 von 4200 s). tests/test_o2_farbseiten_budget.py.
-    sammelbedarf_sekunden: 930
+    # Seit 15.12.2026 1700 statt 930: die Vertiefung liest ALLE angebotenen
+    # Farben (Lauf #13: nur die gewählte Farbe zu lesen liess die übrigen
+    # ohne Ausgang verschwinden). Live gemessen 15.12.2026: 71 Modelle,
+    # 137 Farbvarianten an der Start-Speicherstufe, rund 410 Abrufe je
+    # Standardlauf a 3,9 s = rund 1600 s, plus Referenz/Young.
+    # tests/test_o2_farbseiten_budget.py.
+    sammelbedarf_sekunden: 1700
     kopfzeilen:
       # Der Endpunkt weist diesen Medientyp in der Nutzlast von /e-shop/
       # selbst aus. Mit `Accept: application/json` antwortet er mit einer

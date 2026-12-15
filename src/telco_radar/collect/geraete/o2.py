@@ -68,7 +68,7 @@ from typing import Optional
 
 from .basis import GeraeteAbrufFehler, _gleich, _preis
 from .o2_anschluss import abgeleiteter_anschluss, fussnoten_tragen
-from .o2_folgeseiten import folgeseiten
+from .o2_folgeseiten import folgeseiten, varianten_antworten
 from .o2_referenz import Referenzstand, belegadresse, modellname, tarife_aus
 from .o2_referenz import angebotene, erfasst, gleicher_slug
 from .o2_young import vertiefe_young, young_link
@@ -806,9 +806,20 @@ def vertiefe_buendel(
         _zaehle(z, "geraete")
         if young_link(start):
             jung.append((basis, url, young_link(start)))
-        speicher = [(start, url), *folge(start, "storageOptions", basis)]
-        raten = [folge(seite, "paymentOptions") for seite, _ in speicher]
-        antworten = [p for s, r in zip(speicher, raten, strict=True) for p in (s, *r)]
+        # Alle angebotenen Farben x Speicher x Ratenzahlen: Der Katalog
+        # führt nur eine Farbe, die Produktseite bietet alle an. Nur die
+        # gewählte Farbe zu lesen liess die übrigen ohne Ausgang
+        # verschwinden, sobald der Shop die Vorgabe-Farbe wechselte
+        # (Lauf #13, iPhone 16 Pro gebraucht).
+        ausgaenge_vor = len(z.get("ausgaenge") or [])
+        antworten = varianten_antworten(
+            start, url, lambda seite, art: folge(seite, art, basis), z)
+        # Eine nicht lesbare Farb-/Speicher-/Ratenseite ist ein Ausgang
+        # dieses Geräts (Tor Regel 7), nicht nur eine Adresse.
+        for ausgang in (z.get("ausgaenge") or [])[ausgaenge_vor:]:
+            ausgang.setdefault(
+                "geraet", basis.get("strukturierter_name") or "")
+            ausgang.setdefault("kundengruppe", "Standard")
         stand.erster_durchlauf(start)
         modell = _OFFER_RE.match(str(start["hardware"].get("offerName") or ""))
         for pv, pv_url in antworten:

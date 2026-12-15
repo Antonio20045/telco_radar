@@ -135,25 +135,48 @@ class Lauf:
     letzter_start: float = 0.0
 
 
+SERVERFEHLER_STATUS = (500, 502, 503)
+"""Reine Serverfehler ohne Challenge: vorübergehend, begrenzte
+Wiederholung mit Pause und derselben ehrlichen Kennung (wie im
+zentralen Abrufweg). Schutzantworten werden nie wiederholt."""
+ABRUF_VERSUCHE = 3
+WIEDERHOL_PAUSEN = (4.0, 9.0)
+
+
 def _abruf(hole: Callable, url: str, lauf: Lauf, warte: Callable[[float], None]) -> str:
-    """EIN Abruf, ohne Wiederholung, `PAUSE_SEKUNDEN` nach dem Start des letzten.
-    Schutzantwort: Ausnahme mit `schutz`."""
-    if lauf.abrufe:
-        warte(max(0.0, PAUSE_SEKUNDEN - (time.monotonic() - lauf.letzter_start)))
-    lauf.abrufe += 1
-    lauf.letzter_start = time.monotonic()
-    antwort = hole(url, user_agent=KENNUNG, einmalig=True)
-    try:
-        return antwort_text(antwort)
-    except GeraeteAbrufFehler as fehler:
-        if fehler.schutz or fehler.status in (403, 406, 429):
-            raise GeraeteAbrufFehler(
-                f"Tarifwelt: Schutzantwort (HTTP {fehler.status}) bei {url} - "
-                "Lauf abgebrochen, kein Wiederholen",
-                status=fehler.status,
-                schutz=True,
-            ) from fehler
-        raise
+    """Ein Abruf, `PAUSE_SEKUNDEN` nach dem Start des letzten.
+
+    Je Versuch `einmalig=True` (eine Anfrage, ehrliche Kennung, kein
+    Wechsel, Weiterleitung nur durch die Wache). Ein reiner
+    Serverfehler (500/502/503 ohne Challenge) wird begrenzt mit Pause
+    wiederholt, damit ein vorübergehender 503 nicht den Tageslauf
+    kippt; bleibt er, steht er als Fehler mit Versuchszahl da, nie als
+    Wegfall. Schutzantwort: Ausnahme mit `schutz`, kein Wiederholen."""
+    for versuch in range(1, ABRUF_VERSUCHE + 1):
+        if lauf.abrufe:
+            warte(max(0.0, PAUSE_SEKUNDEN
+                      - (time.monotonic() - lauf.letzter_start)))
+        lauf.abrufe += 1
+        lauf.letzter_start = time.monotonic()
+        antwort = hole(url, user_agent=KENNUNG, einmalig=True)
+        try:
+            return antwort_text(antwort)
+        except GeraeteAbrufFehler as fehler:
+            if fehler.schutz or fehler.status in (403, 406, 429):
+                raise GeraeteAbrufFehler(
+                    f"Tarifwelt: Schutzantwort (HTTP {fehler.status}) bei {url} - "
+                    "Lauf abgebrochen, kein Wiederholen",
+                    status=fehler.status,
+                    schutz=True,
+                ) from fehler
+            if fehler.status not in SERVERFEHLER_STATUS:
+                raise
+            if versuch >= ABRUF_VERSUCHE:
+                raise GeraeteAbrufFehler(
+                    f"HTTP {fehler.status} nach {versuch} Versuch(en)",
+                    status=fehler.status,
+                ) from fehler
+            warte(WIEDERHOL_PAUSEN[versuch - 1])
 
 
 def vergleichbare_tarife(liste: list[dict], leiter_gb) -> list[dict]:
