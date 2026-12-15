@@ -86,6 +86,7 @@ import yaml  # noqa: E402
 from telco_radar.collect.geraete.basis import GeraeteAbrufFehler  # noqa: E402
 from telco_radar.collect.geraete import telekom  # noqa: E402
 from telco_radar.collect.http import BROWSER_UA  # noqa: E402
+from telco_radar.collect.schutz import CHALLENGE_MARKEN, ist_challenge  # noqa: E402
 from telco_radar.geraete_model import device_id  # noqa: E402
 from telekom_lauf import (  # noqa: E402
     AUSGABE,
@@ -117,6 +118,17 @@ ABSTAND_SEKUNDEN = 10.0
 SEITEN_WARTEZEIT_MS = 5000
 """Nachladezeit je Seite. `window.__INITIAL_STATE__` steht im
 Server-HTML, darum reichen 5 s statt der 9 s aus `newsroom_js`."""
+SERVERFEHLER_STATUS = (500, 502, 503)
+"""Reine Serverfehler ohne Challenge: vorübergehend, Wiederholung mit
+Pause und derselben ehrlichen Kennung ist erlaubt (wie im zentralen
+Abrufweg `collect.http`). Schutzantworten (202/403/406/429 und 503 mit
+Challenge) werden nie wiederholt und nie umgangen."""
+ABRUF_VERSUCHE = 3
+"""Versuche je Seite bei reinem Serverfehler, danach bleibt es ROT
+mit Grund - ein 503 ist kein Wegfall-Beleg (Lauf #13)."""
+WIEDERHOL_PAUSEN = (10.0, 20.0)
+"""Pausen vor dem zweiten und dritten Versuch (mindestens der
+Abstand je Abruf); ein längeres `Retry-After` bis 60 s gilt."""
 
 SANDBOX_CHROMIUM = "/opt/hatch/bin/hatch-chromium-sandbox"
 """Sandbox-Chromium der Laufzeit (nur in dieser VM vorhanden)."""
@@ -435,6 +447,69 @@ sich. Keine Kennungen, keine IDs zum Hochzaehlen: die Seitenzahl
 ist der Blaetter-Stand der Liste, wie ihn auch die Seite nutzt."""
 
 
+def _antwort_schutz(antwort) -> bool:
+    """Trägt die Browser-Antwort die Merkmale einer Challenge-Seite?
+
+    Dieselbe Prüfung wie im zentralen Abrufweg (`schutz.ist_challenge`):
+    `cf-mitigated`-Kopf oder Challenge-Marken im Text einer
+    5xx-Antwort. Ein reiner 503 ohne diese Marken ist ein
+    vorübergehender Serverfehler, keine Blockade."""
+    if antwort is None:
+        return False
+    kopf = {str(k).lower(): v
+            for k, v in (getattr(antwort, "headers", None) or {}).items()}
+    text = ""
+    if int(getattr(antwort, "status", 0) or 0) >= 500:
+        try:
+            text = antwort.body().decode("utf-8", errors="replace")
+        except Exception:  # noqa: BLE001 - ohne Text nur der Kopf zählt
+            text = ""
+    pruef = type("Antwort", (), {
+        "headers": kopf,
+        "status_code": int(getattr(antwort, "status", 0) or 0),
+        "text": text,
+    })()
+    return ist_challenge(pruef)
+
+
+def _retry_after_sekunden(antwort) -> float | None:
+    kopf = {str(k).lower(): v
+            for k, v in (getattr(antwort, "headers", None) or {}).items()}
+    wert = str(kopf.get("retry-after") or "").strip()
+    return float(wert) if wert.isdigit() else None
+
+
+def seite_laden(seite, url: str, warte=time.sleep):
+    """Eine Seite laden; reinen Serverfehler begrenzt wiederholen.
+
+    Liefert (Antwort, Versuche, Schutz). Wiederholt wird nur HTTP
+    500/502/503 ohne Challenge, mit Pause, derselben Seite und
+    derselben ehrlichen Kennung - keine Tarnung, kein Kennungswechsel.
+    Schutzantworten (202/403/406/429, 503 mit Challenge) kommen sofort
+    zurück und bleiben Blockade, kein Wegfall-Beleg. Bleibt es beim
+    Serverfehler, steht die letzte Antwort mit der Versuchszahl da;
+    der Aufrufer führt sie als ROT mit Grund."""
+    antwort = None
+    for versuch in range(1, ABRUF_VERSUCHE + 1):
+        antwort = seite.goto(url, wait_until="domcontentloaded",
+                             timeout=60000)
+        seite.wait_for_timeout(SEITEN_WARTEZEIT_MS)
+        status = antwort.status if antwort is not None else None
+        schutz = _antwort_schutz(antwort)
+        if status not in SERVERFEHLER_STATUS or schutz:
+            return antwort, versuch, schutz
+        if versuch >= ABRUF_VERSUCHE:
+            return antwort, versuch, schutz
+        pause = WIEDERHOL_PAUSEN[versuch - 1]
+        retry_after = _retry_after_sekunden(antwort)
+        if retry_after is not None:
+            if retry_after > 60.0:
+                return antwort, versuch, schutz
+            pause = max(pause, retry_after)
+        warte(pause)
+    return antwort, ABRUF_VERSUCHE, _antwort_schutz(antwort)
+
+
 def _listing_seite(seite, nr: int, kopfzeilen: dict | None = None):
     """Eine Listenseite ueber den Listen-Abruf der Kategorieseite
     selbst (gleiche Sitzung, gleiche Cookies, im Browser).
@@ -466,11 +541,42 @@ def _listing_seite(seite, nr: int, kopfzeilen: dict | None = None):
           const ant = await fetch(args.url, {method: 'POST',
             headers: args.headers,
             body: JSON.stringify(args.body), credentials: 'include'});
-          if (!ant.ok) return {fehler: ant.status};
+          if (!ant.ok) return {fehler: ant.status,
+            retryAfter: ant.headers.get('retry-after'),
+            text: (await ant.text()).slice(0, 20000)};
           return await ant.json();
         }""",
         {"url": _LISTING_URL, "body": body, "headers": header},
     )
+
+
+def _listing_mit_wiederholung(seite, nr: int, kopfzeilen=None,
+                              warte=time.sleep):
+    """Eine Listenseite; reinen Serverfehler begrenzt wiederholen.
+
+    Dieselbe Regel wie `seite_laden`: nur HTTP 500/502/503 ohne
+    Challenge-Marken im Antworttext, mit Pause, gleiche Sitzung und
+    Kennung. Liefert (Antwort, Versuche)."""
+    antwort = None
+    for versuch in range(1, ABRUF_VERSUCHE + 1):
+        antwort = _listing_seite(seite, nr, kopfzeilen)
+        if not isinstance(antwort, dict) or not antwort.get("fehler"):
+            return antwort, versuch
+        status = antwort.get("fehler")
+        text = str(antwort.get("text") or "").lower()
+        if status not in SERVERFEHLER_STATUS or any(
+                marke in text for marke in CHALLENGE_MARKEN):
+            return antwort, versuch
+        if versuch >= ABRUF_VERSUCHE:
+            return antwort, versuch
+        pause = WIEDERHOL_PAUSEN[versuch - 1]
+        retry_after = str(antwort.get("retryAfter") or "").strip()
+        if retry_after.isdigit():
+            if float(retry_after) > 60.0:
+                return antwort, versuch
+            pause = max(pause, float(retry_after))
+        warte(pause)
+    return antwort, ABRUF_VERSUCHE
 
 
 def kategorieliste_lesen(seite, lauf, kopfzeilen: dict | None = None) -> dict:
@@ -485,7 +591,13 @@ def kategorieliste_lesen(seite, lauf, kopfzeilen: dict | None = None) -> dict:
     sammelt so alle Modelle. Faellt der Abruf aus, bleibt die alte
     Blaetter-Methode als Rueckfall (dann nur die 10 Modelle vom
     Server, als benannte Luecke)."""
-    seite.goto(KATEGORIE_URL, wait_until="domcontentloaded", timeout=60000)
+    antwort, versuche, schutz = seite_laden(seite, KATEGORIE_URL)
+    status = antwort.status if antwort is not None else None
+    if status is not None and not 200 <= status < 300:
+        raise GeraeteAbrufFehler(
+            f"Telekom Kategorieseite: HTTP {status} nach {versuche} "
+            f"Versuch(en)" + (" (Schutzantwort)" if schutz else ""),
+            status=int(status), schutz=schutz)
     seite.wait_for_function(
         "() => window.__INITIAL_STATE__ && window.__INITIAL_STATE__.productList",
         timeout=60000,
@@ -503,12 +615,13 @@ def kategorieliste_lesen(seite, lauf, kopfzeilen: dict | None = None) -> dict:
     gesamt = None
     for nr in range(5):
         try:
-            antwort = _listing_seite(seite, nr, kopfzeilen)
+            antwort, versuche = _listing_mit_wiederholung(
+                seite, nr, kopfzeilen)
         except Exception as exc:  # noqa: BLE001 - Grund nennen, Rueckfall
             lauf.luecke(f"Telekom Listen-Abruf Seite {nr}: {type(exc).__name__}: {exc}")
             break
         if not isinstance(antwort, dict) or antwort.get("fehler"):
-            lauf.luecke(f"Telekom Listen-Abruf Seite {nr}: Status {antwort.get('fehler') if isinstance(antwort, dict) else 'keine Antwort'}")
+            lauf.luecke(f"Telekom Listen-Abruf Seite {nr}: Status {antwort.get('fehler') if isinstance(antwort, dict) else 'keine Antwort'} nach {versuche} Versuch(en)")
             break
         if gesamt is None:
             gesamt = antwort.get("resultCount")
@@ -767,9 +880,14 @@ def main() -> int:
                         else:
                             url = f"{basis}?tariffId={tarif_id}"
                         antwort = None
+                        versuche = 1
+                        schutz = False
                         try:
-                            antwort = seite.goto(url, wait_until="domcontentloaded", timeout=60000)
-                            seite.wait_for_timeout(SEITEN_WARTEZEIT_MS)
+                            # Reiner Serverfehler (500/502/503 ohne
+                            # Challenge) wird begrenzt wiederholt;
+                            # Schutzantwort nie (seite_laden).
+                            antwort, versuche, schutz = seite_laden(
+                                seite, url)
                         except Exception as exc:  # noqa: BLE001 - Grund nennen, weiter
                             lauf.luecke(f"Telekom {name} {kurz}: {type(exc).__name__}: {exc}")
                             ausgang_fuer_tarif(
@@ -779,7 +897,7 @@ def main() -> int:
                         finally:
                             time.sleep(ABSTAND_SEKUNDEN)
                         status = antwort.status if antwort is not None else None
-                        if status in (202, 403, 406, 429, 503):
+                        if status in (202, 403, 406, 429) or schutz:
                             lauf.luecke(
                                 f"Telekom {name} {kurz}: HTTP {status} "
                                 "(Prüf-/Schutzseite, kein Umgehen)")
@@ -788,11 +906,15 @@ def main() -> int:
                                 f"HTTP {status}", url)
                             continue
                         if status is not None and not 200 <= status < 300:
+                            # Bleibt es beim Serverfehler, bleibt es
+                            # ROT mit Grund - kein Wegfall-Beleg.
                             lauf.luecke(
-                                f"Telekom {name} {kurz}: HTTP {status}")
+                                f"Telekom {name} {kurz}: HTTP {status} "
+                                f"nach {versuche} Versuch(en)")
                             ausgang_fuer_tarif(
                                 lauf, name, kurz, "fehler",
-                                f"HTTP {status}", url)
+                                f"HTTP {status} nach {versuche} "
+                                "Versuch(en)", url)
                             continue
                         # Die rohe Antwort lesen, NICHT seite.content(): Chrome
                         # schreibt beim Serialisieren des DOM das
