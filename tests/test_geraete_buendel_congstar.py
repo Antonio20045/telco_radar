@@ -50,6 +50,7 @@ from telco_radar.collect.geraete import (
     sammle_anbieter,
 )
 from telco_radar.collect.geraete.congstar import (
+    KeineBuendelantwort,
     ergaenze_pib_slug,
     lies_buendel,
 )
@@ -244,8 +245,12 @@ def test_der_zustand_reist_als_condition_feld_mit():
 
 
 def test_kaputte_nutzlast_wirft():
-    with pytest.raises(GeraeteAbrufFehler):
+    # Ohne Nutzlast ist die Seite nicht als congstar-Seite belegt
+    # (Blockade/Wartung/Formatwechsel) - allgemeiner Fehler, KEINE
+    # „kein Angebot"-Auskunft.
+    with pytest.raises(GeraeteAbrufFehler) as exc:
         lies_buendel("gar kein html")
+    assert not isinstance(exc.value, KeineBuendelantwort)
 
 
 def test_eine_seite_ohne_matrix_und_ohne_plan_wirft():
@@ -258,7 +263,11 @@ def test_eine_seite_ohne_matrix_und_ohne_plan_wirft():
         'prefetchedPlans\\"', 'entferntB\\"'
     )
     assert "prefetchedPlansWithDevicesPrices" not in kaputt
-    with pytest.raises(GeraeteAbrufFehler, match="keine Buendelantwort"):
+    # Echte congstar-Seite ohne Angebot (wie die „Error 404"-Seite
+    # eines weggefallenen Geraets): eigene Klasse, damit Leser und
+    # Tor „kein Angebot" von Blockade unterscheiden, ohne den
+    # Meldungstext zu lesen.
+    with pytest.raises(KeineBuendelantwort, match="keine Buendelantwort"):
         lies_buendel(kaputt, url=_IPHONE17_URL)
 
 
