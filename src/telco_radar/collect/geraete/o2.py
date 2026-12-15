@@ -603,6 +603,43 @@ def _zaehle(z: dict, name: str, n: int = 1) -> None:
     z[name] = int(z.get(name, 0)) + n
 
 
+def _ausgang(
+    z: dict, basis: dict, pv: dict, tarif_name: str, ausgang: str,
+    grund: str, url: str,
+) -> None:
+    """Strukturierter Ausgang einer Kombination ohne Satz, wie bei
+    congstar/Telekom: Modell, Tarif, Kundengruppe, Variante und
+    Ratenlaufzeit stehen am Eintrag. `kein_angebot` heisst: Die
+    Shop-Antwort selbst bietet diese Kombination nicht an
+    (Tarifoption `disabled`). Angebotene Optionen, die an Probe,
+    Referenz oder Plausibilität scheitern, sind `keine_zeilen` -
+    eine Leserlücke, kein Wegfall (Lauf #12: eine einzelne
+    verworfene Zeile war nachträglich nicht mehr zuzuordnen)."""
+    angebot = str((pv.get("hardware") or {}).get("offerName") or "")
+    m = _OFFER_RE.match(angebot)
+    laufzeit = None
+    treffer = re.search(r"-(\d+)x", angebot)
+    if treffer:
+        laufzeit = int(treffer.group(1))
+    eintrag = {
+        "geraet": basis.get("strukturierter_name") or "",
+        "tarif_name": tarif_name,
+        "kundengruppe": (
+            "young" if pv.get("targetGroup") == "STUDENTEN"
+            or angebot.startswith("studenten-") else "Standard"),
+        "speicher_gb": _speicher(m) if m else None,
+        "farbe": m.group("farbe").replace("-", " ").strip() if m else "",
+        "zahlweise": f"Raten {laufzeit} Monate" if laufzeit else "",
+        "laufzeit_monate": laufzeit,
+        "ausgang": ausgang,
+        "grund": grund,
+        "url": url,
+    }
+    liste = z.setdefault("ausgaenge", [])
+    if eintrag not in liste:
+        liste.append(eintrag)
+
+
 def saetze_aus_konfiguration(
     pv: dict,
     basis: dict,
@@ -618,10 +655,21 @@ def saetze_aus_konfiguration(
     Warum abgeleitet statt gemessen: docs/geraete/ist-zustand-preise.md (21.11.2026)
     """
     z = zaehler if zaehler is not None else {}
+    for option in (pv.get("tariff") or {}).get("tariffOptions") or []:
+        if isinstance(option, dict) and option.get("disabled") is True:
+            _ausgang(z, basis, pv, _tarifname(option, pv),
+                     "kein_angebot",
+                     "Tarifoption in der Produktantwort deaktiviert "
+                     "(disabled)", url)
     optionen = angebotene(pv, z)
     g = _gemessen(pv)
     if g is None:
         _zaehle(z, "ohne_probe")
+        for option in optionen:
+            _ausgang(z, basis, pv, _tarifname(option, pv),
+                     "keine_zeilen",
+                     "angebotene Tarifoption ohne bestandene Probe "
+                     "der Produktantwort", url)
         return erfasst(z, optionen, [])
     out = [
         _rohsatz(basis, g, g["name"], g["slug"], g["tarif_rate"], g["anschluss"], url)
@@ -630,9 +678,21 @@ def saetze_aus_konfiguration(
     out[0]["tarif_phasen"] = o2_phasen(pv, uri, g, g["tarif_rate"], z, gemessen=True)
     _zaehle(z, "gemessen")
     if referenz is None:
+        for option in optionen:
+            if not option.get("selected"):
+                _ausgang(z, basis, pv, _tarifname(option, pv),
+                         "keine_zeilen",
+                         "angebotene Tarifoption ohne Referenz",
+                         url)
         return erfasst(z, optionen, out)
     if not gleicher_slug(referenz, g):
         _zaehle(z, "referenz_widerspricht")
+        for option in optionen:
+            if not option.get("selected"):
+                _ausgang(z, basis, pv, _tarifname(option, pv),
+                         "keine_zeilen",
+                         "angebotene Tarifoption, Referenz "
+                         "widerspricht dem eigenen Tarif", url)
         return erfasst(z, optionen, out)
     fussnoten = fussnoten_tragen(_ausgewaehlt(optionen) or {}, g["anschluss"])
     for option in optionen:
@@ -642,10 +702,18 @@ def saetze_aus_konfiguration(
         summe = _preis(option.get("monthlyCharges"))
         if ref is None or summe is None:
             _zaehle(z, "ohne_referenz")
+            _ausgang(z, basis, pv, _tarifname(option, pv),
+                     "keine_zeilen",
+                     "angebotene Tarifoption ohne Referenz oder "
+                     "ohne Monatssumme", url)
             continue
         tarif_rate = round(summe - g["rate"], 2)
         if tarif_rate <= 0:
             _zaehle(z, "unplausibel")
+            _ausgang(z, basis, pv, _tarifname(option, pv),
+                     "keine_zeilen",
+                     "abgeleiteter Tarifpreis unplausibel "
+                     f"({tarif_rate:.2f} EUR)", url)
             continue
         anschluss = abgeleiteter_anschluss(option, z, fussnoten)
         name = _tarifname(option, pv)
@@ -663,9 +731,20 @@ def _hole_seite(hole, url: str, z: dict) -> Optional[dict]:
         return lies_konfiguration(hole(url))
     except GeraeteAbrufFehler as exc:
         _zaehle(z, "unlesbar")
+        z.setdefault("ausgaenge", []).append({
+            "url": url,
+            "ausgang": "blockiert" if getattr(exc, "schutz", False)
+                       else "fehler",
+            "grund": f"Seite nicht lesbar ({exc})",
+        })
         log.info("o2-Vertiefung: %s nicht lesbar (%s)", url, exc)
     except Exception as exc:  # noqa: BLE001
         _zaehle(z, "unlesbar")
+        z.setdefault("ausgaenge", []).append({
+            "url": url, "ausgang": "fehler",
+            "grund": f"Seite nicht abrufbar "
+                     f"({type(exc).__name__}: {exc})",
+        })
         log.warning(
             "o2-Vertiefung: %s nicht abrufbar (%s: %s)",
             url,
@@ -708,9 +787,21 @@ def vertiefe_buendel(
             continue
         if not weiter():
             _zaehle(z, "frist")
+            z.setdefault("ausgaenge", []).append({
+                "geraet": basis.get("strukturierter_name") or "",
+                "ausgang": "fehler",
+                "grund": "Vertiefung wegen Frist nicht gelesen",
+                "url": url,
+            })
             break
         start = _hole_seite(hole, url, z)
         if start is None:
+            z.setdefault("ausgaenge", []).append({
+                "geraet": basis.get("strukturierter_name") or "",
+                "ausgang": "fehler",
+                "grund": "Startseite der Vertiefung nicht lesbar",
+                "url": url,
+            })
             continue
         _zaehle(z, "geraete")
         if young_link(start):
