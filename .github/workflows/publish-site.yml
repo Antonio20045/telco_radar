@@ -5,8 +5,10 @@ on:
     branches: [main]
     paths:
       - 'src/telco_radar/report/**'
-      # Die Preis-Tabelle des Tageslaufs: ohne diesen Pfad löste der
-      # Daten-Commit keine Veröffentlichung aus (12.12.2026).
+      # Die Preis-Tabelle des Tageslaufs. Hand-Commits lösen hierüber
+      # aus; der Daten-Commit des Tages-Jobs wird mit GITHUB_TOKEN
+      # gepusht und löst nichts aus (16.12.2026) - der Tages-Job
+      # startet diesen Workflow deshalb per workflow_dispatch.
       - 'outputs/poc-daten/**'
       - 'tests/test_geraete_zeitfenster.py'
       - '.github/workflows/publish-site.yml'
