@@ -16,11 +16,21 @@ set -u
 
 zweig="${GITHUB_REF_NAME:-main}"
 
+# Dem Workflow melden, ob wirklich neue Daten abgelegt wurden: Nur
+# dann löst der Tages-Job die Veröffentlichung aus (der Push mit
+# GITHUB_TOKEN löst selbst keine Workflows aus, 16.12.2026).
+ausgabe() {
+  if [ -n "${GITHUB_OUTPUT:-}" ]; then
+    echo "abgelegt=$1" >> "$GITHUB_OUTPUT"
+  fi
+}
+
 git config user.name "telco-radar-bot"
 git config user.email "actions@users.noreply.github.com"
 git add outputs/poc-daten/
 if git diff --cached --quiet; then
   echo "Keine neuen Daten - nichts abzulegen."
+  ausgabe false
   exit 0
 fi
 git commit -m "preise: Stand $(date -u +%Y-%m-%d)" || exit 1
@@ -38,6 +48,7 @@ while [ "$versuch" -le 2 ]; do
   fi
   if git push origin "HEAD:$zweig"; then
     echo "Neue Daten auf $zweig abgelegt (Versuch $versuch)."
+    ausgabe true
     exit 0
   fi
   echo "$zweig hat sich während des Ablegens bewegt - Versuch $versuch von 2 gescheitert."
