@@ -1,16 +1,311 @@
 {
   "anbieter": "Vodafone",
-  "modelle_soll": 46,
-  "anzahl_laut_shop": 46,
-  "zaehlbasis": "46 von 46 aus der Geräteliste (api.vodafone.de), Stand 2026-12-12",
-  "modelle_gelesen": 46,
-  "zeilen": 3081,
-  "zeilen_mit_gesamtkosten": 3081,
-  "young_zeilen": 1168,
+  "modelle_soll": 45,
+  "anzahl_laut_shop": 45,
+  "geraeteliste": {
+    "stand": "2026-12-16",
+    "anzahl_laut_shop": 45,
+    "modelle": [
+      {
+        "name": "Google Pixel 11 Pro",
+        "virtualItemId": "288",
+        "hubpage": "https://www.vodafone.de/privat/handys/google-pixel-11-pro.html"
+      },
+      {
+        "name": "Google Pixel 11",
+        "virtualItemId": "287",
+        "hubpage": "https://www.vodafone.de/privat/handys/google-pixel-11.html"
+      },
+      {
+        "name": "Google Pixel 10a",
+        "virtualItemId": "252",
+        "hubpage": "https://www.vodafone.de/privat/handys/google-pixel-10a.html"
+      },
+      {
+        "name": "iPhone 18 Pro",
+        "virtualItemId": "296",
+        "hubpage": "https://www.vodafone.de/privat/handys/iphone-18-pro.html"
+      },
+      {
+        "name": "iPhone 18 Pro Max",
+        "virtualItemId": "297",
+        "hubpage": "https://www.vodafone.de/privat/handys/iphone-18-pro-max.html"
+      },
+      {
+        "name": "iPhone Duo",
+        "virtualItemId": "298",
+        "hubpage": "https://www.vodafone.de/privat/handys/iphone-duo.html"
+      },
+      {
+        "name": "Samsung Galaxy S26",
+        "virtualItemId": "253",
+        "hubpage": "https://www.vodafone.de/privat/handys/samsung-galaxy-s26.html"
+      },
+      {
+        "name": "Samsung Galaxy S26 Ultra",
+        "virtualItemId": "255",
+        "hubpage": "https://www.vodafone.de/privat/handys/samsung-galaxy-s26-ultra.html"
+      },
+      {
+        "name": "iPhone 17",
+        "virtualItemId": "224",
+        "hubpage": "https://www.vodafone.de/privat/handys/iphone-17.html"
+      },
+      {
+        "name": "Samsung Galaxy Z Flip8",
+        "virtualItemId": "279",
+        "hubpage": "https://www.vodafone.de/privat/handys/samsung-galaxy-z-flip8.html"
+      },
+      {
+        "name": "Samsung Galaxy Z Fold8",
+        "virtualItemId": "280",
+        "hubpage": "https://www.vodafone.de/privat/handys/samsung-galaxy-z-fold8.html"
+      },
+      {
+        "name": "Samsung Galaxy Z Fold8 Ultra",
+        "virtualItemId": "281",
+        "hubpage": "https://www.vodafone.de/privat/handys/samsung-galaxy-z-fold8-ultra.html"
+      },
+      {
+        "name": "iPhone Air",
+        "virtualItemId": "225",
+        "hubpage": "https://www.vodafone.de/privat/handys/iphone-air.html"
+      },
+      {
+        "name": "iPhone 17e",
+        "virtualItemId": "260",
+        "hubpage": "https://www.vodafone.de/privat/handys/iphone-17e.html"
+      },
+      {
+        "name": "iPhone 16",
+        "virtualItemId": "148",
+        "hubpage": "https://www.vodafone.de/privat/handys/iphone-16.html"
+      },
+      {
+        "name": "Google Pixel 11 Pro XL",
+        "virtualItemId": "289",
+        "hubpage": "https://www.vodafone.de/privat/handys/google-pixel-11-pro-xl.html"
+      },
+      {
+        "name": "Samsung Galaxy A57 5G",
+        "virtualItemId": "265",
+        "hubpage": "https://www.vodafone.de/privat/handys/samsung-galaxy-a57-5g.html"
+      },
+      {
+        "name": "Samsung Galaxy S26+",
+        "virtualItemId": "254",
+        "hubpage": "https://www.vodafone.de/privat/handys/samsung-galaxy-s26-plus.html"
+      },
+      {
+        "name": "Samsung Galaxy S26 FE",
+        "virtualItemId": "295",
+        "hubpage": "https://www.vodafone.de/privat/handys/samsung-galaxy-s26-fe.html"
+      },
+      {
+        "name": "Xiaomi 18 Pro",
+        "virtualItemId": "347",
+        "hubpage": "https://www.vodafone.de/privat/handys/xiaomi-18-pro.html"
+      },
+      {
+        "name": "Xiaomi 18 Pro Max",
+        "virtualItemId": "348",
+        "hubpage": "https://www.vodafone.de/privat/handys/xiaomi-18-pro-max.html"
+      },
+      {
+        "name": "Xiaomi REDMI 17 5G",
+        "virtualItemId": "292",
+        "hubpage": "https://www.vodafone.de/privat/handys/xiaomi-redmi-17-5g.html"
+      },
+      {
+        "name": "Xiaomi REDMI Note 17 5G",
+        "virtualItemId": "293",
+        "hubpage": "https://www.vodafone.de/privat/handys/xiaomi-redmi-note-17-5g.html"
+      },
+      {
+        "name": "Xiaomi REDMI Note 17 Pro 5G",
+        "virtualItemId": "294",
+        "hubpage": "https://www.vodafone.de/privat/handys/xiaomi-redmi-note-17-pro-5g.html"
+      },
+      {
+        "name": "Google Pixel 11 Pro Fold",
+        "virtualItemId": "290",
+        "hubpage": "https://www.vodafone.de/privat/handys/google-pixel-11-pro-fold.html"
+      },
+      {
+        "name": "Xiaomi 17 Ultra",
+        "virtualItemId": "259",
+        "hubpage": "https://www.vodafone.de/privat/handys/xiaomi-17-ultra.html"
+      },
+      {
+        "name": "Xiaomi 17",
+        "virtualItemId": "258",
+        "hubpage": "https://www.vodafone.de/privat/handys/xiaomi-17.html"
+      },
+      {
+        "name": "Xiaomi 17T Pro",
+        "virtualItemId": "273",
+        "hubpage": "https://www.vodafone.de/privat/handys/xiaomi-17t-pro.html"
+      },
+      {
+        "name": "Xiaomi 17T",
+        "virtualItemId": "272",
+        "hubpage": "https://www.vodafone.de/privat/handys/xiaomi-17t.html"
+      },
+      {
+        "name": "Samsung Galaxy A37 5G",
+        "virtualItemId": "263",
+        "hubpage": "https://www.vodafone.de/privat/handys/samsung-galaxy-a37-5g.html"
+      },
+      {
+        "name": "Samsung Galaxy S25 FE",
+        "virtualItemId": "223",
+        "hubpage": "https://www.vodafone.de/privat/handys/samsung-galaxy-s25-fe.html"
+      },
+      {
+        "name": "Samsung Galaxy S25",
+        "virtualItemId": "165",
+        "hubpage": "https://www.vodafone.de/privat/handys/samsung-galaxy-s25.html"
+      },
+      {
+        "name": "Samsung Galaxy Z Fold7",
+        "virtualItemId": "207",
+        "hubpage": "https://www.vodafone.de/privat/handys/samsung-galaxy-z-fold7.html"
+      },
+      {
+        "name": "iPhone 16e",
+        "virtualItemId": "175",
+        "hubpage": "https://www.vodafone.de/privat/handys/iphone-16e.html"
+      },
+      {
+        "name": "Samsung Galaxy A17 5G",
+        "virtualItemId": "216",
+        "hubpage": "https://www.vodafone.de/privat/handys/samsung-galaxy-a17-5g.html"
+      },
+      {
+        "name": "Fairphone 6",
+        "virtualItemId": "245",
+        "hubpage": "https://www.vodafone.de/privat/handys/fairphone-6.html"
+      },
+      {
+        "name": "HMD Fusion X1",
+        "virtualItemId": "217",
+        "hubpage": "https://www.vodafone.de/privat/handys/hmd-fusion-x1.html"
+      },
+      {
+        "name": "iPad Pro 11 (2025)",
+        "virtualItemId": "242",
+        "hubpage": "https://www.vodafone.de/privat/handys-tablets-tarife/tablets.html"
+      },
+      {
+        "name": "iPad Pro 13 (2025)",
+        "virtualItemId": "243",
+        "hubpage": "https://www.vodafone.de/privat/handys-tablets-tarife/tablets.html"
+      },
+      {
+        "name": "iPad Pro 11 2024",
+        "virtualItemId": "113",
+        "hubpage": "https://www.vodafone.de/privat/handys-tablets-tarife/tablets.html"
+      },
+      {
+        "name": "iPad (2025)",
+        "virtualItemId": "177",
+        "hubpage": "https://www.vodafone.de/privat/handys-tablets-tarife/tablets.html"
+      },
+      {
+        "name": "Samsung Galaxy Tab S10 FE 5G",
+        "virtualItemId": "188",
+        "hubpage": "https://www.vodafone.de/privat/handys-tablets-tarife/tablets.html"
+      },
+      {
+        "name": "Samsung Galaxy Tab A11+",
+        "virtualItemId": "244",
+        "hubpage": "https://www.vodafone.de/privat/handys-tablets-tarife/tablets.html"
+      },
+      {
+        "name": "Apple Watch SE 3",
+        "virtualItemId": "232",
+        "hubpage": "https://www.vodafone.de/privat/smartwatches/apple-watch-se-3.html"
+      },
+      {
+        "name": "GigaCube 4G",
+        "virtualItemId": "101",
+        "hubpage": "https://www.vodafone.de/privat/internet/gigacube.html"
+      }
+    ]
+  },
+  "zaehlbasis": "45 von 45 aus der Geräteliste (api.vodafone.de), Stand 2026-12-16",
+  "modelle_gelesen": 45,
+  "zeilen": 3018,
+  "zeilen_mit_gesamtkosten": 3018,
+  "young_zeilen": 1144,
   "veraenderungen_gegen_vortag": {
     "status": "verglichen",
     "zeilen_gestern": 3081,
-    "verschwunden": [],
+    "verschwunden": [
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / GigaMobil Young M / young / Raten 12 Monate / 12",
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / GigaMobil Young M / young / Raten 24 Monate / 24",
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / GigaMobil Young M / young / Raten 36 Monate / 36",
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / GigaMobil Young XL / young / Raten 12 Monate / 12",
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / GigaMobil Young XL / young / Raten 24 Monate / 24",
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / GigaMobil Young XL / young / Raten 36 Monate / 36",
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / GigaMobil Young XS / young / Raten 12 Monate / 12",
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / GigaMobil Young XS / young / Raten 24 Monate / 24",
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / Mobil L / Standard / Raten 12 Monate / 12",
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / Mobil L / Standard / Raten 24 Monate / 24",
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / Mobil L / Standard / Raten 36 Monate / 36",
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / Mobil M / Standard / Raten 12 Monate / 12",
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / Mobil M / Standard / Raten 24 Monate / 24",
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / Mobil M / Standard / Raten 36 Monate / 36",
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / Mobil S / Standard / Raten 12 Monate / 12",
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / Mobil S / Standard / Raten 24 Monate / 24",
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / Mobil XL / Standard / Raten 12 Monate / 12",
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / Mobil XL / Standard / Raten 24 Monate / 24",
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / Mobil XL / Standard / Raten 36 Monate / 36",
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / Mobil XS / Standard / Raten 12 Monate / 12",
+      "Samsung Galaxy S26 Ultra / 512 / sky-blue / Mobil XS / Standard / Raten 24 Monate / 24",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / GigaMobil Young M / young / Raten 12 Monate / 12",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / GigaMobil Young M / young / Raten 24 Monate / 24",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / GigaMobil Young M / young / Raten 36 Monate / 36",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / GigaMobil Young XL / young / Raten 12 Monate / 12",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / GigaMobil Young XL / young / Raten 24 Monate / 24",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / GigaMobil Young XL / young / Raten 36 Monate / 36",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / GigaMobil Young XS / young / Raten 12 Monate / 12",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / GigaMobil Young XS / young / Raten 24 Monate / 24",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / Mobil L / Standard / Raten 12 Monate / 12",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / Mobil L / Standard / Raten 24 Monate / 24",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / Mobil L / Standard / Raten 36 Monate / 36",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / Mobil M / Standard / Raten 12 Monate / 12",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / Mobil M / Standard / Raten 24 Monate / 24",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / Mobil M / Standard / Raten 36 Monate / 36",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / Mobil S / Standard / Raten 12 Monate / 12",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / Mobil S / Standard / Raten 24 Monate / 24",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / Mobil XL / Standard / Raten 12 Monate / 12",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / Mobil XL / Standard / Raten 24 Monate / 24",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / Mobil XL / Standard / Raten 36 Monate / 36",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / Mobil XS / Standard / Raten 12 Monate / 12",
+      "iPhone 17 Pro Max / 512 / cosmic-orange / Mobil XS / Standard / Raten 24 Monate / 24",
+      "iPhone Air / 1024 / lichtgold / GigaMobil Young M / young / Raten 12 Monate / 12",
+      "iPhone Air / 1024 / lichtgold / GigaMobil Young M / young / Raten 24 Monate / 24",
+      "iPhone Air / 1024 / lichtgold / GigaMobil Young M / young / Raten 36 Monate / 36",
+      "iPhone Air / 1024 / lichtgold / GigaMobil Young XL / young / Raten 12 Monate / 12",
+      "iPhone Air / 1024 / lichtgold / GigaMobil Young XL / young / Raten 24 Monate / 24",
+      "iPhone Air / 1024 / lichtgold / GigaMobil Young XL / young / Raten 36 Monate / 36",
+      "iPhone Air / 1024 / lichtgold / GigaMobil Young XS / young / Raten 12 Monate / 12",
+      "iPhone Air / 1024 / lichtgold / GigaMobil Young XS / young / Raten 24 Monate / 24",
+      "iPhone Air / 1024 / lichtgold / Mobil L / Standard / Raten 12 Monate / 12",
+      "iPhone Air / 1024 / lichtgold / Mobil L / Standard / Raten 24 Monate / 24",
+      "iPhone Air / 1024 / lichtgold / Mobil L / Standard / Raten 36 Monate / 36",
+      "iPhone Air / 1024 / lichtgold / Mobil M / Standard / Raten 12 Monate / 12",
+      "iPhone Air / 1024 / lichtgold / Mobil M / Standard / Raten 24 Monate / 24",
+      "iPhone Air / 1024 / lichtgold / Mobil M / Standard / Raten 36 Monate / 36",
+      "iPhone Air / 1024 / lichtgold / Mobil S / Standard / Raten 12 Monate / 12",
+      "iPhone Air / 1024 / lichtgold / Mobil S / Standard / Raten 24 Monate / 24",
+      "iPhone Air / 1024 / lichtgold / Mobil XL / Standard / Raten 12 Monate / 12",
+      "iPhone Air / 1024 / lichtgold / Mobil XL / Standard / Raten 24 Monate / 24",
+      "iPhone Air / 1024 / lichtgold / Mobil XL / Standard / Raten 36 Monate / 36",
+      "iPhone Air / 1024 / lichtgold / Mobil XS / Standard / Raten 12 Monate / 12",
+      "iPhone Air / 1024 / lichtgold / Mobil XS / Standard / Raten 24 Monate / 24"
+    ],
     "neu": [],
     "gleiche_zeile_andere_summe": []
   },
@@ -18,19 +313,21 @@
   "verworfen": {},
   "shop_summen_proben": {
     "monatssumme_totalMonthlyRatePrice": "Je Satz geprüft (Tarif + Geräterate == totalMonthlyRatePrice, in _buendelsatz_aus_komposition); geht sie nicht auf, gibt es keinen Satz.",
-    "geraete_gesamtbetrag_total_geprueft": 3066,
+    "geraete_gesamtbetrag_total_geprueft": 3003,
     "geraete_gesamtbetrag_total_nicht_genannt": 15,
     "geraete_gesamtbetrag_total_fehlgeschlagen": 0
   },
   "zweite_liste": {
     "quelle": "https://www.vodafone.de/feed/google_sitemap.xml",
-    "stand": "2026-12-12",
+    "stand": "2026-12-16",
     "status": "gelesen",
     "handys_seiten": 39,
-    "modelle_mit_handys_seite": 38,
+    "modelle_mit_handys_seite": 37,
     "modelle_fehlen_in_sitemap": [],
-    "sitemap_seiten_ohne_listeneintrag": [],
-    "stuetzung": "Die Sitemap stützt das Soll: jede Handys-Seite der Liste steht in der Sitemap, keine Handys-Seite fehlt."
+    "sitemap_seiten_ohne_listeneintrag": [
+      "https://www.vodafone.de/privat/handys/iphone-17-pro-max.html"
+    ],
+    "stuetzung": "Abweichung - siehe modelle_fehlen_in_sitemap und sitemap_seiten_ohne_listeneintrag."
   },
   "watch_se_3": {
     "status": "behoben",

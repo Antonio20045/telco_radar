@@ -2,30 +2,119 @@
   "anbieter": "o2",
   "modelle_soll": 71,
   "modelle_gelesen": 71,
-  "zaehlbasis": "71 von 71 aus dem Katalog, Stand 2026-12-12",
-  "zeilen": 1733,
-  "zeilen_mit_gesamtkosten": 1693,
+  "zaehlbasis": "71 von 71 aus dem Katalog, Stand 2026-12-16",
+  "zeilen": 3528,
+  "zeilen_mit_gesamtkosten": 3456,
   "luecken": {
-    "Anschlusspreis": 40
+    "Anschlusspreis": 72
   },
   "fehler": [],
   "modelle_ohne_zeile": [],
+  "modelle_liste": [
+    "Apple iPhone 14",
+    "Apple iPhone 14 (gebraucht)",
+    "Apple iPhone 14 Pro",
+    "Apple iPhone 14 Pro Max",
+    "Apple iPhone 15",
+    "Apple iPhone 15 (gebraucht)",
+    "Apple iPhone 15 Plus",
+    "Apple iPhone 15 Pro",
+    "Apple iPhone 15 Pro (gebraucht)",
+    "Apple iPhone 15 Pro Max",
+    "Apple iPhone 16",
+    "Apple iPhone 16 (gebraucht)",
+    "Apple iPhone 16 Plus",
+    "Apple iPhone 16 Pro",
+    "Apple iPhone 16 Pro (gebraucht)",
+    "Apple iPhone 16 Pro Max",
+    "Apple iPhone 16e",
+    "Apple iPhone 17",
+    "Apple iPhone 17 Pro",
+    "Apple iPhone 17 Pro Max",
+    "Apple iPhone 17e",
+    "Apple iPhone 18 Pro",
+    "Apple iPhone 18 Pro Max",
+    "Apple iPhone Air",
+    "Apple iPhone Duo",
+    "Fairphone (Gen.6)",
+    "Google Pixel 10",
+    "Google Pixel 10 Pro",
+    "Google Pixel 10a",
+    "Google Pixel 11",
+    "Google Pixel 11 Pro",
+    "Google Pixel 11 Pro Fold",
+    "Google Pixel 11 Pro XL",
+    "Nothing Phone (3)",
+    "Nothing Phone (4a)",
+    "Nothing Phone (4a) Pro",
+    "Samsung Galaxy A17 5G",
+    "Samsung Galaxy A27 5G",
+    "Samsung Galaxy A37",
+    "Samsung Galaxy A56 5G",
+    "Samsung Galaxy A57",
+    "Samsung Galaxy S23",
+    "Samsung Galaxy S24",
+    "Samsung Galaxy S24 Ultra",
+    "Samsung Galaxy S25",
+    "Samsung Galaxy S25 (gebraucht)",
+    "Samsung Galaxy S25 256GB",
+    "Samsung Galaxy S25 FE 5G",
+    "Samsung Galaxy S25 Ultra",
+    "Samsung Galaxy S25 Ultra (gebraucht)",
+    "Samsung Galaxy S26",
+    "Samsung Galaxy S26 Enterprise Edition",
+    "Samsung Galaxy S26 FE",
+    "Samsung Galaxy S26 Ultra",
+    "Samsung Galaxy S26+",
+    "Samsung Galaxy XCover7 Pro EE",
+    "Samsung Galaxy Xcover 7 EE",
+    "Samsung Galaxy Z Flip8",
+    "Samsung Galaxy Z Fold8",
+    "Samsung Galaxy Z Fold8 Ultra",
+    "Xiaomi 17",
+    "Xiaomi 17 Ultra",
+    "Xiaomi 17T",
+    "Xiaomi 17T Pro",
+    "Xiaomi 18 Pro",
+    "Xiaomi 18 Pro Max",
+    "Xiaomi Redmi 17 5G",
+    "Xiaomi Redmi Note 15 Pro 5G",
+    "Xiaomi Redmi Note 17 5G",
+    "Xiaomi Redmi Note 17 Pro 5G",
+    "Xiaomi Redmi Note 17 Pro Max 5G"
+  ],
+  "ausgaenge": [],
+  "vertiefung": {
+    "abrufe": 404,
+    "geraete": 71,
+    "referenz_tarife": 9,
+    "angeboten": 3420,
+    "gemessen": 388,
+    "anschluss_offen": 3032,
+    "ratenplan_belegt": 1154,
+    "abgeleitet": 3032,
+    "nicht_erfasst": 0,
+    "farbseiten": 66,
+    "referenz_durchlauf": 1,
+    "referenz_durchlauf_verworfen": 1
+  },
   "young": {
     "geraete_mit_link": 5,
     "geraete_ohne_link": 66,
-    "abrufe": 15,
+    "abrufe": 23,
     "geraete": 5,
+    "farbseiten": 4,
     "referenz_tarife": 6,
-    "angeboten": 60,
-    "gemessen": 10,
-    "anschluss_offen": 50,
-    "abgeleitet": 50,
+    "angeboten": 108,
+    "gemessen": 18,
+    "anschluss_offen": 90,
+    "abgeleitet": 90,
     "nicht_erfasst": 0,
-    "zeilen": 60,
+    "zeilen": 108,
     "frist": 0
   },
   "pruefungen": {
-    "gemessen_am": "2026-12-12",
+    "gemessen_am": "2026-12-16",
     "sitemap": {
       "status": "gelesen",
       "url": "https://www.o2online.de/e-shop/sitemap.xml",
@@ -35,14 +124,6 @@
       "katalog_modelle": 63,
       "nur_sitemap": [
         {
-          "slug": "samsung-galaxy-s26-ultra-mit-buds4",
-          "grund": "Handy mit Zubehoer-Bundle"
-        },
-        {
-          "slug": "apple-airpods-max-2",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
           "slug": "apple-iphone-18-pro-mit-airpods-pro-3",
           "grund": "Handy mit Zubehoer-Bundle"
         },
@@ -51,19 +132,35 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "samsung-galaxy-tab-s12-ultra-5g",
+          "slug": "samsung-galaxy-s26-ultra-mit-buds4",
+          "grund": "Handy mit Zubehoer-Bundle"
+        },
+        {
+          "slug": "apple-airpods-max-2",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-ipad-pro-13-m5-wifi",
+          "slug": "apple-macbook-air-13-m5",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-ipad-air-11-m4-wifi",
+          "slug": "apple-macbook-air-15-m5",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-ipad-air-13-m4-wifi",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-ipad-11gen-a16-5g",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
           "slug": "samsung-galaxy-tab-s11-5g",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-macbook-neo",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -75,23 +172,7 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-ipad-11gen-a16-5g",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-macbook-air-15-m5",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-ipad-pro-11-m5-wifi",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
           "slug": "apple-ipad-pro-11-m5-5g",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-ipad-air-13-m4-5g",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -99,19 +180,19 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-macbook-air-13-m5",
+          "slug": "apple-ipad-air-13-m4-5g",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-macbook-neo",
+          "slug": "apple-ipad-pro-13-m5-wifi",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "samsung-galaxy-tab-s10-lite-5g",
+          "slug": "apple-ipad-air-11-m4-wifi",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-ipad-air-13-m4-wifi",
+          "slug": "apple-ipad-pro-11-m5-wifi",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -119,23 +200,15 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "samsung-galaxy-buds4",
+          "slug": "samsung-galaxy-tab-s10-lite-5g",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-watch-ultra-4-5g-natur",
+          "slug": "samsung-galaxy-tab-s12-ultra-5g",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
           "slug": "xplora-x6-play-kidswatch-2025",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "meta-quest-3",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-watch-s12-5g-42-alu",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -147,23 +220,23 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-watch-s12-gps-42-alu",
+          "slug": "samsung-galaxy-watch8-classic-46-lte",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-watch-s12-5g-46-alu",
+          "slug": "samsung-galaxy-buds4",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "samsung-galaxy-watch9-lte-40",
+          "slug": "meta-rayban-gen2-wayfarer-ts-gen2",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "samsung-galaxy-watch-ultra2",
+          "slug": "apple-watch-ultra-4-5g-natur",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "meta-quest-3s",
+          "slug": "samsung-galaxy-watch-ultra-64gb",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -175,11 +248,15 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "samsung-galaxy-watch8-classic-46-lte",
+          "slug": "samsung-galaxy-watch-ultra2",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "meta-rayban-gen2-wayfarer-ts-gen2",
+          "slug": "meta-quest-3",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-s12-gps-42-alu",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -191,7 +268,19 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "samsung-galaxy-watch-ultra-64gb",
+          "slug": "samsung-galaxy-watch9-lte-40",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "meta-quest-3s",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-s12-5g-42-alu",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-s12-5g-46-alu",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         }
       ],
@@ -248,12 +337,12 @@
           "geht_auf": true
         },
         "geraete_total": {
-          "shop_hwonly_totalPrice": 721.0,
+          "shop_hwonly_totalPrice": 445.0,
           "shop_probe_einmalig_plus_n_x_rate": true,
           "tabelle_anzahlung_plus_36_x_rate": 721.0,
-          "stimmt": true
+          "stimmt": false
         },
-        "status": "bestaetigt"
+        "status": "widerspruch"
       },
       {
         "geraet": "Google Pixel 11 Pro",
@@ -326,10 +415,10 @@
     ]
   },
   "nachmessung": {
-    "gemessen_am": "2026-12-12",
-    "adressen_gemessen": 0,
+    "gemessen_am": "2026-12-16",
+    "adressen_gemessen": 1496,
     "zaehler": {
-      "gemessen": 0,
+      "gemessen": 1496,
       "widerspricht": 0,
       "nicht_gelesen": 0,
       "fehler": 0

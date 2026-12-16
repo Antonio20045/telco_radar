@@ -1,4 +1,4 @@
-# Gegenprüfung: Stichproben im Neuabruf (12.12.2026)
+# Gegenprüfung: Stichproben im Neuabruf (16.12.2026)
 
 Verfahren: Das Tor hat je Anbieter 3 Zeilen der Tabelle frisch beim Shop neu abgerufen (dieselben Daten, die die Seite an den Browser schickt und die auch die Leser lesen) und jeden Baustein plus die Shop-Summe verglichen. „Bestätigt" heißt: Die Zahl steht so in den Shop-Daten. Eine Abweichung ist ein ROT-Befund und stoppt den Lauf.
 
@@ -8,10 +8,10 @@ Ehrliche Grenzen: Der Vodafone-Tarifschritt und die Tarifwelt-Preise sind auf de
 
 - [OK] Vodafone Apple Watch SE 3 / Smart Tech M: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen).
 - [OK] Vodafone Apple Watch SE 3 / Smart Tech M: Geräte-Gesamtbetrag in dieser Antwort nicht genannt - nur die Monats-Probe prüfbar.
-- [OK] Vodafone Xiaomi 17T Pro / Mobil L: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen).
-- [OK] Vodafone Xiaomi 17T Pro / Mobil L: Geräte-Gesamtbetrag des Shops 793.0 € stimmt mit der Tabelle überein.
-- [OK] Vodafone Fairphone 6 / GigaMobil Young M: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen).
-- [OK] Vodafone Fairphone 6 / GigaMobil Young M: Geräte-Gesamtbetrag des Shops 541.0 € stimmt mit der Tabelle überein.
+- [OK] Vodafone Xiaomi 17T Pro / GigaMobil Young XL: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen).
+- [OK] Vodafone Xiaomi 17T Pro / GigaMobil Young XL: Geräte-Gesamtbetrag des Shops 793.0 € stimmt mit der Tabelle überein.
+- [OK] Vodafone iPhone Duo / Mobil XS: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen).
+- [OK] Vodafone iPhone Duo / Mobil XS: Geräte-Gesamtbetrag des Shops 3025.0 € stimmt mit der Tabelle überein.
 
 ## o2
 
@@ -34,8 +34,8 @@ Ehrliche Grenzen: Der Vodafone-Tarifschritt und die Tarifwelt-Preise sind auf de
 
 - [OK] congstar Apple iPhone 16 / Allnet Flat L: Preise stimmen mit dem Neuabruf überein.
 - [OK] congstar Apple iPhone 16 / Allnet Flat L: Geräte-Gesamtbetrag des Shops 649 € stimmt mit der Tabelle überein (Einmalzahlung).
-- [OK] congstar Samsung Galaxy A57 / Allnet Flat S: Preise stimmen mit dem Neuabruf überein.
-- [OK] congstar Samsung Galaxy A57 / Allnet Flat S: Geräte-Gesamtbetrag des Shops 181 € stimmt mit der Tabelle überein (Einmalzahlung).
+- [OK] congstar Samsung Galaxy S25 / Allnet Flat L: Preise stimmen mit dem Neuabruf überein.
+- [OK] congstar Samsung Galaxy S25 / Allnet Flat L: Geräte-Gesamtbetrag des Shops 483 € stimmt mit der Tabelle überein (Einmalzahlung).
 - [OK] congstar Xiaomi Redmi Note 17 Pro Max 5G / Allnet Flat XS Flex: Preise stimmen mit dem Neuabruf überein.
 - [OK] congstar Xiaomi Redmi Note 17 Pro Max 5G / Allnet Flat XS Flex: Geräte-Gesamtbetrag des Shops 487 € stimmt mit der Tabelle überein.
 - [OK] Shop-Summe paymentVariants[].total steht als Feld (geraet_gesamtbetrag) in der Tabelle und passt zu Anzahlung + N x Rate.
@@ -43,6 +43,6 @@ Ehrliche Grenzen: Der Vodafone-Tarifschritt und die Tarifwelt-Preise sind auf de
 ## MediaMarkt / Saturn (Tarifwelt)
 
 - [OK] Tarifwelt Apple iPhone 17 Pro / Allnet Flat 200GB: Shop-Summe 545.93 € + 24 x 54.99 € = 1865.69 € stimmt mit der Tabelle überein.
-- [OK] Tarifwelt Samsung Galaxy S26 / Mobil M: Shop-Summe 46.94 € + 24 x 59.99 € = 1486.70 € stimmt mit der Tabelle überein.
-- [OK] Tarifwelt Apple iPhone 17 Pro / Magenta Mobil XL Young 5G: Shop-Summe 85.93 € + 24 x 84.95 € = 2124.73 € stimmt mit der Tabelle überein.
+- [OK] Tarifwelt Samsung Galaxy S26 / Magenta Mobil XL Young 5G: Shop-Summe 46.94 € + 24 x 84.95 € = 2085.74 € stimmt mit der Tabelle überein.
+- [OK] Tarifwelt Xiaomi Redmi Note 17 Pro Max / VF Allnet Unlimited Advanced 100: Shop-Summe 46.94 € + 24 x 59.99 € = 1486.70 € stimmt mit der Tabelle überein.
 - [OK] Shop-Summen oneTimeCosts/monthlyCosts.totalAmount stehen als Felder in der Tabelle und ergeben die Gesamtkosten.

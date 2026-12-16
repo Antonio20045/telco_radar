@@ -1,13 +1,5186 @@
 {
   "anbieter": "congstar",
-  "modelle_soll": 33,
-  "modelle_gefunden": 33,
-  "modelle_gelesen": 33,
-  "zeilen": 1200,
-  "zeilen_mit_gesamtkosten": 1200,
+  "modelle_soll": 32,
+  "modelle_gefunden": 32,
+  "modelle_gelesen": 32,
+  "zeilen": 1152,
+  "zeilen_mit_gesamtkosten": 1152,
   "luecken": {},
-  "fehler": [],
+  "fehler": [
+    "Sitemap nennt 32 Modelle, erwartet 33"
+  ],
   "modelle_ohne_zeilen": [],
+  "ausgaenge": [],
+  "varianten_je_modell": [
+    {
+      "geraet": "Apple iPhone 16",
+      "url": "https://www.congstar.de/geraete/apple/apple-iphone-16/",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "weiß"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 128,
+          "farbe": "weiß",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "weiß",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "weiß",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "weiß",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "weiß",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "weiß",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "weiß",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "weiß",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "weiß",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "weiß",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "weiß",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "weiß",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "weiß",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "weiß",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "weiß",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "weiß",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Apple iPhone 17",
+      "url": "https://www.congstar.de/geraete/apple/apple-iphone-17/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "White"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 256,
+          "farbe": "White",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "White",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "White",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "White",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "White",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "White",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "White",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "White",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "White",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "White",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "White",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "White",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "White",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "White",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "White",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "White",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Apple iPhone 18 Pro Max",
+      "url": "https://www.congstar.de/geraete/apple/apple-iphone-18-pro-max/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Polar"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder"
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder"
+        }
+      ],
+      "speicher_angeboten": [
+        256,
+        512,
+        1024
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Polar",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Polar",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Polar",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Polar",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Polar",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Polar",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Polar",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Polar",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Polar",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Polar",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Polar",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Polar",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Polar",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Polar",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Polar",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Polar",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Apple iPhone 18 Pro",
+      "url": "https://www.congstar.de/geraete/apple/apple-iphone-18-pro/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Burgunder"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder"
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder"
+        }
+      ],
+      "speicher_angeboten": [
+        256,
+        512,
+        1024
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Burgunder",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Fairphone 6",
+      "url": "https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Fairphone 6+",
+      "url": "https://www.congstar.de/geraete/fairphone/fairphone-gen-6/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Forest Green"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Forest Green",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Forest Green",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Forest Green",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Forest Green",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Forest Green",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Forest Green",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Forest Green",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Forest Green",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Forest Green",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Forest Green",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Forest Green",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Forest Green",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Forest Green",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Forest Green",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Forest Green",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Forest Green",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Google Pixel 11 Pro Fold",
+      "url": "https://www.congstar.de/geraete/google/google-pixel-11-pro-fold/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Google Pixel 11 Pro XL",
+      "url": "https://www.congstar.de/geraete/google/google-pixel-11-pro-xl/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Fog"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Google Pixel 11 Pro",
+      "url": "https://www.congstar.de/geraete/google/google-pixel-11-pro/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "canyon"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Fog"
+        }
+      ],
+      "speicher_angeboten": [
+        256,
+        512
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 256,
+          "farbe": "canyon",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "canyon",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "canyon",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "canyon",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "canyon",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "canyon",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "canyon",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "canyon",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "canyon",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "canyon",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "canyon",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "canyon",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "canyon",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "canyon",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "canyon",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "canyon",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Fog",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Google Pixel 11",
+      "url": "https://www.congstar.de/geraete/google/google-pixel-11/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Obsidian"
+        }
+      ],
+      "speicher_angeboten": [
+        256,
+        512
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Obsidian",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Motorola g37",
+      "url": "https://www.congstar.de/geraete/motorola/motorola-moto-g37/",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "impenetrable"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 128,
+          "farbe": "impenetrable",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "impenetrable",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "impenetrable",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "impenetrable",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "impenetrable",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "impenetrable",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "impenetrable",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "impenetrable",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "impenetrable",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "impenetrable",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "impenetrable",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "impenetrable",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "impenetrable",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "impenetrable",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "impenetrable",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "impenetrable",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Motorola signature 27",
+      "url": "https://www.congstar.de/geraete/motorola/motorola-signature-27/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Capulet Olive"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Capulet Olive",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Capulet Olive",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Capulet Olive",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Capulet Olive",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Capulet Olive",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Capulet Olive",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Capulet Olive",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Capulet Olive",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Capulet Olive",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Capulet Olive",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Capulet Olive",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Capulet Olive",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Capulet Olive",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Capulet Olive",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Capulet Olive",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Capulet Olive",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Nothing Phone (4a) Pro",
+      "url": "https://www.congstar.de/geraete/nothing/nothing-phone-4a-pro/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Silber"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Silber",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Silber",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Silber",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Silber",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Silber",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Silber",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Silber",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Silber",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Silber",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Silber",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Silber",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Silber",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Silber",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Silber",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Silber",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Silber",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Samsung Galaxy A37",
+      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-a37/",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome white"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome white"
+        }
+      ],
+      "speicher_angeboten": [
+        128,
+        256
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome white",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Samsung Galaxy A57",
+      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-a57/",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome lilac"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome gray"
+        }
+      ],
+      "speicher_angeboten": [
+        128,
+        256
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome lilac",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome lilac",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome lilac",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome lilac",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome lilac",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome lilac",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome lilac",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome lilac",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome lilac",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome lilac",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome lilac",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome lilac",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome lilac",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome lilac",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome lilac",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "awesome lilac",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome gray",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome gray",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome gray",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome gray",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome gray",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome gray",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome gray",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome gray",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome gray",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome gray",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome gray",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome gray",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome gray",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome gray",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome gray",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "awesome gray",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Samsung Galaxy S25",
+      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "silver shadow"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 128,
+          "farbe": "silver shadow",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "silver shadow",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "silver shadow",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "silver shadow",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "silver shadow",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "silver shadow",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "silver shadow",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "silver shadow",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "silver shadow",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "silver shadow",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "silver shadow",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "silver shadow",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "silver shadow",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "silver shadow",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "silver shadow",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "silver shadow",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Samsung Galaxy S26+",
+      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-s26-1/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "black"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet"
+        }
+      ],
+      "speicher_angeboten": [
+        256,
+        512
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Samsung Galaxy S26 Ultra",
+      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-s26-ultra/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "black"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "white"
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "cobalt violet"
+        }
+      ],
+      "speicher_angeboten": [
+        256,
+        512,
+        1024
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 1024,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Samsung Galaxy S26",
+      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-s26/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "white"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet"
+        }
+      ],
+      "speicher_angeboten": [
+        256,
+        512
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 256,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "white",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cobalt violet",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Samsung Galaxy Z Flip8",
+      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-z-flip8/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Samsung Galaxy Z Fold8 Ultra",
+      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-z-fold8-ultra/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "violet shadow"
+        }
+      ],
+      "speicher_angeboten": [
+        256,
+        512
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "graphite",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "violet shadow",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "violet shadow",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "violet shadow",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "violet shadow",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "violet shadow",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "violet shadow",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "violet shadow",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "violet shadow",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "violet shadow",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "violet shadow",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "violet shadow",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "violet shadow",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "violet shadow",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "violet shadow",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "violet shadow",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "violet shadow",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Samsung Galaxy Z Fold8",
+      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-z-fold8/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "lavender"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cream"
+        }
+      ],
+      "speicher_angeboten": [
+        256,
+        512
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 256,
+          "farbe": "lavender",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "lavender",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "lavender",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "lavender",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "lavender",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "lavender",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "lavender",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "lavender",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "lavender",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "lavender",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "lavender",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "lavender",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "lavender",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "lavender",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "lavender",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "lavender",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cream",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cream",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cream",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cream",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cream",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cream",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cream",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cream",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cream",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cream",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cream",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cream",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cream",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cream",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cream",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "cream",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Leica P1S",
+      "url": "https://www.congstar.de/geraete/xiaomi/leica-leitzphone-powered-by-xiaomi/",
+      "varianten": [
+        {
+          "speicher_gb": 1024,
+          "farbe": "black"
+        }
+      ],
+      "speicher_angeboten": [
+        1024
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 1024,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 1024,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Xiaomi 17 Ultra",
+      "url": "https://www.congstar.de/geraete/xiaomi/xiaomi-17-ultra/",
+      "varianten": [
+        {
+          "speicher_gb": 512,
+          "farbe": "starlit green"
+        }
+      ],
+      "speicher_angeboten": [
+        512
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 512,
+          "farbe": "starlit green",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "starlit green",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "starlit green",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "starlit green",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "starlit green",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "starlit green",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "starlit green",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "starlit green",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "starlit green",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "starlit green",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "starlit green",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "starlit green",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "starlit green",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "starlit green",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "starlit green",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "starlit green",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Xiaomi 17T Pro",
+      "url": "https://www.congstar.de/geraete/xiaomi/xiaomi-17t-pro/",
+      "varianten": [
+        {
+          "speicher_gb": 512,
+          "farbe": "deep blue"
+        }
+      ],
+      "speicher_angeboten": [
+        512
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 512,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Xiaomi 17T",
+      "url": "https://www.congstar.de/geraete/xiaomi/xiaomi-17t/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "violet"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 256,
+          "farbe": "violet",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "violet",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "violet",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "violet",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "violet",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "violet",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "violet",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "violet",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "violet",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "violet",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "violet",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "violet",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "violet",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "violet",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "violet",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "violet",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Xiaomi 18 Pro Max",
+      "url": "https://www.congstar.de/geraete/xiaomi/xiaomi-18-pro-max/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz"
+        }
+      ],
+      "speicher_angeboten": [
+        256,
+        512
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Xiaomi 18 Pro",
+      "url": "https://www.congstar.de/geraete/xiaomi/xiaomi-18-pro/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Velvet Red"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz"
+        }
+      ],
+      "speicher_angeboten": [
+        256,
+        512
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Velvet Red",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Velvet Red",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Velvet Red",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Velvet Red",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Velvet Red",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Velvet Red",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Velvet Red",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Velvet Red",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Velvet Red",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Velvet Red",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Velvet Red",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Velvet Red",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Velvet Red",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Velvet Red",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Velvet Red",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Velvet Red",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Schwarz",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Xiaomi Redmi 17 5G",
+      "url": "https://www.congstar.de/geraete/xiaomi/xiaomi-redmi-17-5g/",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "deep blue"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 128,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "deep blue",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Xiaomi Redmi Note 17 5G",
+      "url": "https://www.congstar.de/geraete/xiaomi/xiaomi-redmi-note-17-5g/",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "black"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 128,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Xiaomi Redmi Note 17 Pro 5G",
+      "url": "https://www.congstar.de/geraete/xiaomi/xiaomi-redmi-note-17-pro-5g/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "sky blue"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 256,
+          "farbe": "sky blue",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "sky blue",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "sky blue",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "sky blue",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "sky blue",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "sky blue",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "sky blue",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "sky blue",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "sky blue",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "sky blue",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "sky blue",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "sky blue",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "sky blue",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "sky blue",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "sky blue",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "sky blue",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
+      "geraet": "Xiaomi Redmi Note 17 Pro Max 5G",
+      "url": "https://www.congstar.de/geraete/xiaomi/xiaomi-redmi-note-17-pro-max-5g/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "black"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "black",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    }
+  ],
   "sitemap_aussortiert": [
     {
       "url": "https://www.congstar.de/geraete/anio/anio-6/",
@@ -78,10 +5251,6 @@
       "grund": "Smartwatch, kein Smartphone"
     },
     {
-      "url": "https://www.congstar.de/geraete/apple/apple-watch-12-gps-42mm-aluminium-sm/",
-      "grund": "Smartwatch, kein Smartphone"
-    },
-    {
       "url": "https://www.congstar.de/geraete/apple/apple-watch-12-gps-46mm-aluminium-ml/",
       "grund": "Smartwatch, kein Smartphone"
     },
@@ -103,10 +5272,6 @@
     },
     {
       "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-buds4-pro/",
-      "grund": "Kopfhörer, kein Smartphone"
-    },
-    {
-      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-buds4/",
       "grund": "Kopfhörer, kein Smartphone"
     },
     {
