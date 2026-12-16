@@ -14,7 +14,8 @@ name: Preise täglich (neue Lösung)
 # dann stehen.
 #
 # Der Lauf braucht keine Secrets (keine LLM-Schlüssel mehr) - nur
-# die Schreibrechte, um die neuen Daten abzulegen.
+# die Schreibrechte, um die neuen Daten abzulegen und danach die
+# Veröffentlichung auszulösen.
 #
 # WICHTIG: Geplante Läufe starten nur vom Hauptzweig (main). Solange
 # diese Datei nur auf probe/daten-poc liegt, läuft der Plan NICHT
@@ -27,6 +28,8 @@ on:
 
 permissions:
   contents: write
+  # Für den workflow_dispatch der Veröffentlichung unten.
+  actions: write
 
 # Nie einen Datenlauf abbrechen: ein Messtag ist nicht nachholbar.
 concurrency:
@@ -66,4 +69,18 @@ jobs:
       # falls der sich während des Laufs bewegt hat (13.12.2026:
       # sonst scheitert der Push und die Tagesdaten sind verloren).
       - name: Neue Daten ablegen
+        id: daten
         run: bash scripts/daten_ablegen.sh
+
+      # Der Daten-Commit wird mit GITHUB_TOKEN gepusht; solche Pushes
+      # lösen keine anderen Workflows aus (GitHub-Regel gegen
+      # Rekursion). Lauf #16 am 16.12.2026 war tor-grün und legte
+      # Daten ab, aber kein Publish-Lauf folgte - die Seite blieb alt.
+      # workflow_dispatch ist die Ausnahme und löst aus. Nur bei
+      # wirklich neuen Daten; bei Tor-ROT endet der Job vorher rot.
+      # Scheitert der Dispatch, scheitert der Schritt laut.
+      - name: Veröffentlichung auslösen
+        if: steps.daten.outputs.abgelegt == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run publish-site.yml --ref "${{ github.ref_name }}"

@@ -54,8 +54,10 @@ def _welt(tmp_path: Path) -> tuple[Path, Path, Path]:
     return remote, lauf, fremd
 
 
-def _ablegen(lauf: Path) -> subprocess.CompletedProcess:
+def _ablegen(lauf: Path, ausgabe: Path | None = None) -> subprocess.CompletedProcess:
     umgebung = dict(os.environ, GITHUB_REF_NAME="main")
+    if ausgabe is not None:
+        umgebung["GITHUB_OUTPUT"] = str(ausgabe)
     return subprocess.run(
         ["bash", str(SKRIPT)], cwd=lauf, env=umgebung,
         capture_output=True, text=True,
@@ -74,10 +76,13 @@ def test_main_bewegt_sich_waehrend_des_laufs_daten_landen_trotzdem(tmp_path):
     _git(fremd, "push", "origin", "main")
     # Der Lauf hat neue Daten.
     _schreibe(lauf / "outputs/poc-daten/tabelle-alle.csv", "stand heute\n")
+    ausgabe = tmp_path / "github_output"
 
-    ergebnis = _ablegen(lauf)
+    ergebnis = _ablegen(lauf, ausgabe)
 
     assert ergebnis.returncode == 0, ergebnis.stderr
+    # Nur bei abgelegten Daten löst der Tages-Job die Veröffentlichung aus.
+    assert ausgabe.read_text(encoding="utf-8") == "abgelegt=true\n"
     assert _remote_datei(remote, "outputs/poc-daten/tabelle-alle.csv") == "stand heute"
     assert _remote_datei(remote, "code.py") == "neu"
     betreff = _git(remote, "log", "-1", "--format=%s", "main")
@@ -102,9 +107,12 @@ def test_konflikt_scheitert_laut_und_ueberschreibt_nichts(tmp_path):
 def test_keine_neuen_daten_kein_commit(tmp_path):
     remote, lauf, _fremd = _welt(tmp_path)
     vorher = _git(remote, "rev-parse", "main")
+    ausgabe = tmp_path / "github_output"
 
-    ergebnis = _ablegen(lauf)
+    ergebnis = _ablegen(lauf, ausgabe)
 
     assert ergebnis.returncode == 0, ergebnis.stderr
     assert "nichts abzulegen" in ergebnis.stdout
     assert _git(remote, "rev-parse", "main") == vorher
+    # Ohne neue Daten keine Veröffentlichung auslösen.
+    assert ausgabe.read_text(encoding="utf-8") == "abgelegt=false\n"
