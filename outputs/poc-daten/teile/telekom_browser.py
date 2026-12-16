@@ -97,8 +97,11 @@ from telekom_lauf import (  # noqa: E402
     TELEKOM_TARIFE_YOUNG,
     TELEKOM_TARIFKATEGORIE_YOUNG,
     Lauf,
+    SeiteOhneTarif,
+    TarifseitenFehler,
     _basis_url,
     ausgang_fuer_tarif,
+    mit_wiederholung,
     _telekom_seite,
     _varianten_luecken,
     zeile_fuer_tabelle,
@@ -510,6 +513,82 @@ def seite_laden(seite, url: str, warte=time.sleep):
     return antwort, ABRUF_VERSUCHE, _antwort_schutz(antwort)
 
 
+def tarifseite_lesen(seite, url: str, tarif_id: str, kurz: str,
+                     lauf: Lauf, name: str, geraet_id: str,
+                     warte=time.sleep):
+    """Eine Tarifseite laden und lesen; unvollständige Antwort
+    begrenzt wiederholen.
+
+    Liefert (Bündel, Seitentext). Antwortet die Seite mit HTTP 200,
+    nennt ihr Zustand aber gar keinen Tarif (`SeiteOhneTarif`,
+    Lauf #15: Galaxy A37 5G / MagentaMobil M Young), ist das eine
+    unvollständige Antwort wie ein reiner Serverfehler: begrenzt
+    mit Pause wiederholen, gleiche Adresse und Kennung. Bleibt es
+    dabei, kommt `SeiteOhneTarif` zurück und der Aufrufer führt
+    `keine_zeilen` (ROT, kein Wegfall-Beleg). Blockade
+    (202/403/406/429/Schutz), Serverfehler nach Wiederholung und
+    eine Seite, die einen anderen Tarif nennt, werden nie
+    wiederholt und kommen als `TarifseitenFehler` zurück."""
+    def _einmal():
+        try:
+            antwort, versuche, schutz = seite_laden(
+                seite, url, warte=warte)
+        except Exception as exc:  # noqa: BLE001 - Grund nennen
+            raise TarifseitenFehler(
+                "fehler", f"{type(exc).__name__}: {exc}",
+                f"Telekom {name} {kurz}: "
+                f"{type(exc).__name__}: {exc}") from exc
+        finally:
+            warte(ABSTAND_SEKUNDEN)
+        status = antwort.status if antwort is not None else None
+        if status in (202, 403, 406, 429) or schutz:
+            raise TarifseitenFehler(
+                "blockiert", f"HTTP {status}",
+                f"Telekom {name} {kurz}: HTTP {status} "
+                "(Prüf-/Schutzseite, kein Umgehen)")
+        if status is not None and not 200 <= status < 300:
+            # Bleibt es beim Serverfehler, bleibt es ROT mit Grund -
+            # kein Wegfall-Beleg.
+            raise TarifseitenFehler(
+                "fehler", f"HTTP {status} nach {versuche} Versuch(en)",
+                f"Telekom {name} {kurz}: HTTP {status} "
+                f"nach {versuche} Versuch(en)")
+        # Die rohe Antwort lesen, NICHT seite.content(): Chrome
+        # schreibt beim Serialisieren des DOM das eingebettete
+        # Datenobjekt (window.__INITIAL_STATE__) leicht veraendert
+        # zurueck, dadurch wird das JSON an einer Stelle ungueltig
+        # (iPhone 18 Pro, alle 5 Tarife). Die rohe Antwort ist
+        # fehlerfrei.
+        text = None
+        if antwort is not None:
+            try:
+                text = antwort.body().decode(
+                    "utf-8", errors="replace")
+            except Exception:  # noqa: BLE001 - Fallback unten
+                text = None
+        if not text:
+            text = seite.content()
+        try:
+            buendel = _telekom_seite(
+                text, url, tarif_id, kurz, lauf, name, geraet_id)
+        except SeiteOhneTarif:
+            raise
+        except GeraeteAbrufFehler as exc:
+            raise TarifseitenFehler(
+                "keine_zeilen", str(exc),
+                f"Telekom {name} {kurz}: {exc}") from exc
+        except Exception as exc:  # noqa: BLE001 - Grund nennen
+            raise TarifseitenFehler(
+                "fehler", f"{type(exc).__name__}: {exc}",
+                f"Telekom {name} {kurz}: "
+                f"{type(exc).__name__}: {exc}") from exc
+        return buendel, text
+
+    return mit_wiederholung(
+        _einmal, versuche=ABRUF_VERSUCHE,
+        pausen=WIEDERHOL_PAUSEN, warte=warte)
+
+
 def _listing_seite(seite, nr: int, kopfzeilen: dict | None = None):
     """Eine Listenseite ueber den Listen-Abruf der Kategorieseite
     selbst (gleiche Sitzung, gleiche Cookies, im Browser).
@@ -879,73 +958,28 @@ def main() -> int:
                             )
                         else:
                             url = f"{basis}?tariffId={tarif_id}"
-                        antwort = None
-                        versuche = 1
-                        schutz = False
                         try:
-                            # Reiner Serverfehler (500/502/503 ohne
-                            # Challenge) wird begrenzt wiederholt;
-                            # Schutzantwort nie (seite_laden).
-                            antwort, versuche, schutz = seite_laden(
-                                seite, url)
-                        except Exception as exc:  # noqa: BLE001 - Grund nennen, weiter
-                            lauf.luecke(f"Telekom {name} {kurz}: {type(exc).__name__}: {exc}")
-                            ausgang_fuer_tarif(
-                                lauf, name, kurz, "fehler",
-                                f"{type(exc).__name__}: {exc}", url)
-                            continue
-                        finally:
-                            time.sleep(ABSTAND_SEKUNDEN)
-                        status = antwort.status if antwort is not None else None
-                        if status in (202, 403, 406, 429) or schutz:
-                            lauf.luecke(
-                                f"Telekom {name} {kurz}: HTTP {status} "
-                                "(Prüf-/Schutzseite, kein Umgehen)")
-                            ausgang_fuer_tarif(
-                                lauf, name, kurz, "blockiert",
-                                f"HTTP {status}", url)
-                            continue
-                        if status is not None and not 200 <= status < 300:
-                            # Bleibt es beim Serverfehler, bleibt es
-                            # ROT mit Grund - kein Wegfall-Beleg.
-                            lauf.luecke(
-                                f"Telekom {name} {kurz}: HTTP {status} "
-                                f"nach {versuche} Versuch(en)")
-                            ausgang_fuer_tarif(
-                                lauf, name, kurz, "fehler",
-                                f"HTTP {status} nach {versuche} "
-                                "Versuch(en)", url)
-                            continue
-                        # Die rohe Antwort lesen, NICHT seite.content(): Chrome
-                        # schreibt beim Serialisieren des DOM das
-                        # eingebettete Datenobjekt (window.__INITIAL_STATE__)
-                        # leicht veraendert zurueck, dadurch wird das JSON
-                        # an einer Stelle ungueltig (iPhone 18 Pro, alle 5
-                        # Tarife). Die rohe Antwort ist fehlerfrei.
-                        text = None
-                        if antwort is not None:
-                            try:
-                                text = antwort.body().decode("utf-8", errors="replace")
-                            except Exception:  # noqa: BLE001 - Fallback unten
-                                text = None
-                        if not text:
-                            text = seite.content()
-                        if erste_seite is None:
-                            erste_seite = text
-                        try:
-                            buendel = _telekom_seite(text, url, tarif_id, kurz, lauf, name, geraet_id)
-                        except GeraeteAbrufFehler as exc:
+                            # Reiner Serverfehler und unvollständige
+                            # Antwort (Seite nennt keinen Tarif)
+                            # werden begrenzt wiederholt;
+                            # Schutzantwort nie (tarifseite_lesen).
+                            buendel, text = tarifseite_lesen(
+                                seite, url, tarif_id, kurz, lauf,
+                                name, geraet_id)
+                        except SeiteOhneTarif as exc:
                             lauf.luecke(f"Telekom {name} {kurz}: {exc}")
                             ausgang_fuer_tarif(
                                 lauf, name, kurz, "keine_zeilen",
                                 str(exc), url)
                             continue
-                        except Exception as exc:  # noqa: BLE001 - Grund nennen, weiter
-                            lauf.luecke(f"Telekom {name} {kurz}: {type(exc).__name__}: {exc}")
+                        except TarifseitenFehler as exc:
+                            lauf.luecke(exc.luecke)
                             ausgang_fuer_tarif(
-                                lauf, name, kurz, "fehler",
-                                f"{type(exc).__name__}: {exc}", url)
+                                lauf, name, kurz, exc.ausgang,
+                                exc.grund, url)
                             continue
+                        if erste_seite is None:
+                            erste_seite = text
                         paare.extend((b, name) for b in buendel)
                     if erste_seite is not None and not args.young:
                         # Die pauschale Young-Lücke steht nur, solange das

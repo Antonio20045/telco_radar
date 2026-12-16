@@ -30,6 +30,7 @@ import logging
 import os
 import re
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -445,6 +446,50 @@ def _summen_probe(
     return True
 
 
+class SeiteOhneTarif(GeraeteAbrufFehler):
+    """Die Produktseite antwortet mit HTTP 200, ihr Zustand nennt
+    aber gar keinen Tarif (`selectedTariff.id` leer) oder keinen
+    Tarifnamen: eine unvollständige Antwort, kein Angebot und
+    kein Wegfall. Belegt Lauf #15 (16.12.2026): Galaxy A37 5G /
+    MagentaMobil M Young fiel so aus der Tabelle, obwohl dieselbe
+    Adresse wenige Stunden später den Tarif mit allen vier
+    Zahlweisen lieferte; dieselbe Signatur stand schon am
+    12.12. bei zwei anderen Kombinationen in den Lücken. Wie ein
+    reiner Serverfehler (Lauf #13) wird sie begrenzt wiederholt;
+    bleibt sie, bleibt es ROT (`keine_zeilen`), nie ein
+    Wegfall-Beleg. Nennt die Seite einen ANDEREN Tarif, ist das
+    keine unvollständige Antwort und wird nicht wiederholt."""
+
+
+class TarifseitenFehler(Exception):
+    """Eine Tarifseite ohne Zeilen, mit dem Ausgang, den der Leser
+    dafür führt (`blockiert`/`fehler`/`keine_zeilen`), dem Grund
+    und dem Lückentext. Der Aufrufer trägt beides ein."""
+
+    def __init__(self, ausgang: str, grund: str, luecke: str,
+                 abbrechen: bool = False):
+        super().__init__(grund)
+        self.ausgang = ausgang
+        self.grund = grund
+        self.luecke = luecke
+        self.abbrechen = abbrechen
+
+
+def mit_wiederholung(versuch_fn, versuche: int = 3,
+                     pausen=(10.0, 20.0), warte=time.sleep):
+    """Einen Tarifseiten-Abruf begrenzt wiederholen, aber nur bei
+    unvollständiger Antwort (`SeiteOhneTarif`): gleiche Adresse,
+    gleiche ehrliche Kennung, Pause dazwischen. Blockade, fremder
+    Tarif und jeder andere Fehler kommen sofort zurück."""
+    for versuch in range(1, versuche + 1):
+        try:
+            return versuch_fn()
+        except SeiteOhneTarif:
+            if versuch >= versuche:
+                raise
+            warte(pausen[versuch - 1])
+
+
 def ausgang_fuer_tarif(
     lauf: Lauf, geraet: str, kurz: str, ausgang: str, grund: str,
     url: str = "",
@@ -522,14 +567,16 @@ def _telekom_seite(
     staat = telekom.zustand(html)
     pdd = (staat.get("productDetailed") or {}).get("productDetailsData") or {}
     gewaehlt = ((pdd.get("contextBar") or {}).get("selectedTariff") or {})
-    if str(gewaehlt.get("id") or "") != tarif_id:
-        raise GeraeteAbrufFehler(
+    genannte_id = str(gewaehlt.get("id") or "")
+    if genannte_id != tarif_id:
+        fehler = SeiteOhneTarif if not genannte_id else GeraeteAbrufFehler
+        raise fehler(
             f"Telekom {geraet} {kurz}: Seite nennt Tarif {gewaehlt.get('id')!r} "
             f"statt {tarif_id}"
         )
     tarif_name = str(gewaehlt.get("name") or "").strip()
     if not tarif_name:
-        raise GeraeteAbrufFehler(f"Telekom {geraet} {kurz}: Seite nennt keinen Tarifnamen")
+        raise SeiteOhneTarif(f"Telekom {geraet} {kurz}: Seite nennt keinen Tarifnamen")
     phasen, listenpreis, monatlich = _tarif_phasen(pdd, tarif_id, geraet, kurz)
     anschluss = None
     for preis in pdd.get("totalPrices") or []:
@@ -840,45 +887,59 @@ def telekom_lauf(
         erste_seite: str | None = None
         for kurz, tarif_id in TELEKOM_TARIFE.items():
             url = f"{basis}?tariffId={tarif_id}"
+
+            def _einmal(url=url, tarif_id=tarif_id, kurz=kurz):
+                nonlocal erste_seite
+                try:
+                    status, text = hole(url)
+                except Exception as exc:  # noqa: BLE001 - Grund nennen
+                    raise TarifseitenFehler(
+                        "fehler", f"{type(exc).__name__}: {exc}",
+                        f"Telekom {name} {kurz}: "
+                        f"{type(exc).__name__}: {exc}") from exc
+                if status in (202, 403):
+                    grund = ("Prüfseite, braucht Browser"
+                             if status == 202 else "HTTP 403")
+                    raise TarifseitenFehler(
+                        "blockiert", grund,
+                        f"Telekom {name} {kurz}: {grund}",
+                        abbrechen=True)
+                if not 200 <= status < 300:
+                    raise TarifseitenFehler(
+                        "blockiert" if status in (406, 429, 503)
+                        else "fehler",
+                        f"HTTP {status}",
+                        f"Telekom {name} {kurz}: HTTP {status}")
+                if erste_seite is None:
+                    erste_seite = text
+                try:
+                    return _telekom_seite(
+                        text, url, tarif_id, kurz, lauf, name, geraet_id)
+                except SeiteOhneTarif:
+                    raise
+                except GeraeteAbrufFehler as exc:
+                    raise TarifseitenFehler(
+                        "keine_zeilen", str(exc),
+                        f"Telekom {name} {kurz}: {exc}") from exc
+                except Exception as exc:  # noqa: BLE001 - Grund nennen
+                    raise TarifseitenFehler(
+                        "fehler", f"{type(exc).__name__}: {exc}",
+                        f"Telekom {name} {kurz}: "
+                        f"{type(exc).__name__}: {exc}") from exc
+
             try:
-                status, text = hole(url)
-            except Exception as exc:  # noqa: BLE001 - Grund nennen, weiter
-                lauf.luecke(f"Telekom {name} {kurz}: {type(exc).__name__}: {exc}")
-                ausgang_fuer_tarif(
-                    lauf, name, kurz, "fehler",
-                    f"{type(exc).__name__}: {exc}", url)
-                continue
-            if status in (202, 403):
-                lauf.luecke(
-                    f"Telekom {name} {kurz}: "
-                    f"{'Prüfseite, braucht Browser' if status == 202 else 'HTTP 403'}"
-                )
-                ausgang_fuer_tarif(
-                    lauf, name, kurz, "blockiert",
-                    "Prüfseite, braucht Browser" if status == 202
-                    else "HTTP 403", url)
-                break
-            if not 200 <= status < 300:
-                lauf.luecke(f"Telekom {name} {kurz}: HTTP {status}")
-                ausgang_fuer_tarif(
-                    lauf, name, kurz,
-                    "blockiert" if status in (406, 429, 503) else "fehler",
-                    f"HTTP {status}", url)
-                continue
-            if erste_seite is None:
-                erste_seite = text
-            try:
-                buendel = _telekom_seite(text, url, tarif_id, kurz, lauf, name, geraet_id)
-            except GeraeteAbrufFehler as exc:
+                buendel = mit_wiederholung(_einmal)
+            except SeiteOhneTarif as exc:
                 lauf.luecke(f"Telekom {name} {kurz}: {exc}")
                 ausgang_fuer_tarif(lauf, name, kurz, "keine_zeilen",
                                    str(exc), url)
                 continue
-            except Exception as exc:  # noqa: BLE001 - Grund nennen, weiter
-                lauf.luecke(f"Telekom {name} {kurz}: {type(exc).__name__}: {exc}")
-                ausgang_fuer_tarif(
-                    lauf, name, kurz, "fehler",
-                    f"{type(exc).__name__}: {exc}", url)
+            except TarifseitenFehler as exc:
+                lauf.luecke(exc.luecke)
+                ausgang_fuer_tarif(lauf, name, kurz, exc.ausgang,
+                                   exc.grund, url)
+                if exc.abbrechen:
+                    break
                 continue
             paare.extend((b, name) for b in buendel)
         if erste_seite is not None:
