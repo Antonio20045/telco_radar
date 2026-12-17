@@ -1,16 +1,16 @@
 {
- "datum": "2026-12-16",
+ "datum": "2026-12-17",
  "urteil": "GRÜN",
  "tabelle": {
-  "zeilen_gesamt": 10211,
-  "zeilen_mit_gesamtkosten": 10139
+  "zeilen_gesamt": 10061,
+  "zeilen_mit_gesamtkosten": 9989
  },
  "zaehlbasis": {
-  "Vodafone": "45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-16.",
-  "o2": "71 von 71 aus dem Katalog, Stand 2026-12-16.",
-  "Telekom": "55 von 55 aus der Shop-Liste, Stand 2026-12-16.",
-  "congstar": "32 von 32 aus der Sitemap (devices.xml), Stand 2026-12-16.",
-  "Tarifwelt": "36 von 42 aus der handgepflegten Modellliste, Stand 2026-12-16 - die Liste selbst ist ungeprüft (Regel 2)."
+  "Vodafone": "45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-17.",
+  "o2": "71 von 71 aus dem Katalog, Stand 2026-12-17.",
+  "Telekom": "55 von 55 aus der Shop-Liste, Stand 2026-12-17.",
+  "congstar": "32 von 32 aus der Sitemap (devices.xml), Stand 2026-12-17.",
+  "Tarifwelt": "35 von 42 aus der handgepflegten Modellliste, Stand 2026-12-17 - die Liste selbst ist ungeprüft (Regel 2)."
  },
  "befunde": [
   {
@@ -29,7 +29,7 @@
    "regel": 4,
    "anbieter": "Vodafone",
    "art": "OK",
-   "text": "Young-Zeilen: 1144"
+   "text": "Young-Zeilen: 1104"
   },
   {
    "regel": 4,
@@ -53,7 +53,7 @@
    "regel": 4,
    "anbieter": "Tarifwelt",
    "art": "OK",
-   "text": "Young-Zeilen: 46"
+   "text": "Young-Zeilen: 44"
   },
   {
    "regel": 4,
@@ -71,7 +71,7 @@
    "regel": 8,
    "anbieter": "alle",
    "art": "OK",
-   "text": "Alle Zahlen neu gezählt: 10211 Zeilen, 10139 mit Summe - stimmen mit Zusammenfassung und Teil-Dateien überein."
+   "text": "Alle Zahlen neu gezählt: 10061 Zeilen, 9989 mit Summe - stimmen mit Zusammenfassung und Teil-Dateien überein."
   },
   {
    "regel": 8,
@@ -95,7 +95,7 @@
    "regel": 1,
    "anbieter": "Vodafone",
    "art": "OK",
-   "text": "Zählbasis: 45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-16."
+   "text": "Zählbasis: 45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-17."
   },
   {
    "regel": 1,
@@ -107,7 +107,7 @@
    "regel": 1,
    "anbieter": "o2",
    "art": "OK",
-   "text": "Zählbasis: 71 von 71 aus dem Katalog, Stand 2026-12-16."
+   "text": "Zählbasis: 71 von 71 aus dem Katalog, Stand 2026-12-17."
   },
   {
    "regel": 1,
@@ -119,7 +119,7 @@
    "regel": 1,
    "anbieter": "Telekom",
    "art": "OK",
-   "text": "Zählbasis: 55 von 55 aus der Shop-Liste, Stand 2026-12-16."
+   "text": "Zählbasis: 55 von 55 aus der Shop-Liste, Stand 2026-12-17."
   },
   {
    "regel": 1,
@@ -137,7 +137,7 @@
    "regel": 1,
    "anbieter": "congstar",
    "art": "OK",
-   "text": "Zählbasis: 32 von 32 aus der Sitemap (devices.xml), Stand 2026-12-16."
+   "text": "Zählbasis: 32 von 32 aus der Sitemap (devices.xml), Stand 2026-12-17."
   },
   {
    "regel": 1,
@@ -178,14 +178,20 @@
   {
    "regel": 1,
    "anbieter": "Tarifwelt",
+   "art": "LUECKE",
+   "text": "Ohne Zeilen, benannt: xiaomi-redmi-17 (Redmi 17 - nicht lieferbar)"
+  },
+  {
+   "regel": 1,
+   "anbieter": "Tarifwelt",
    "art": "OK",
-   "text": "Zählbasis: 36 von 42 aus der handgepflegten Modellliste, Stand 2026-12-16 - die Liste selbst ist ungeprüft (Regel 2)."
+   "text": "Zählbasis: 35 von 42 aus der handgepflegten Modellliste, Stand 2026-12-17 - die Liste selbst ist ungeprüft (Regel 2)."
   },
   {
    "regel": 2,
    "anbieter": "Vodafone",
    "art": "OK",
-   "text": "Zweite Liste stützt das Soll: Sitemap nennt 39 Handys-Seiten, Geräteliste 45 Geräte (Sitemap ist keine 1:1-Liste, nur Landing-Seiten)."
+   "text": "Zweite Liste stützt das Soll: Sitemap nennt 38 Handys-Seiten, Geräteliste 45 Geräte (Sitemap ist keine 1:1-Liste, nur Landing-Seiten)."
   },
   {
    "regel": 2,
@@ -209,13 +215,19 @@
    "regel": 2,
    "anbieter": "Tarifwelt",
    "art": "OK",
-   "text": "Zweite Liste stimmt: Sitemap nennt 63 Smartphone-Modelle, 41 in der Modellliste (42 Einträge), 8 ausgeschlossen lieferbar, 0 ausgeschlossen belegt nicht lieferbar und 14 belegt nicht lieferbar (je benannte Lücke); 82 Sitemap-Seiten, davon 11 Aktionen und 8 Uhren benannt aussortiert."
+   "text": "Zweite Liste stimmt: Sitemap nennt 63 Smartphone-Modelle, 41 in der Modellliste (42 Einträge), 7 ausgeschlossen lieferbar, 1 ausgeschlossen belegt nicht lieferbar und 14 belegt nicht lieferbar (je benannte Lücke); 82 Sitemap-Seiten, davon 11 Aktionen und 8 Uhren benannt aussortiert."
   },
   {
    "regel": 2,
    "anbieter": "Tarifwelt",
    "art": "LUECKE",
-   "text": "8 Sitemap-Modelle ohne Listeneintrag, lieferbar, bewusst noch nicht aufgenommen (Entscheidung 11.12.2026) - ihre Preise fehlen benannt: ['Samsung Galaxy A18 (samsung/galaxy-a18)', 'Xiaomi 18 Pro (xiaomi/18-pro)', 'Xiaomi 18 Pro Max (xiaomi/18-pro-max)', 'Xiaomi Redmi 17 5G (xiaomi/redmi-17-5g)', 'Xiaomi Redmi Note 14 Pro (xiaomi/redmi-note-14-pro-4g)', 'Xiaomi Redmi Note 14 Pro 5G (xiaomi/redmi-note-14-pro-5g)', 'Xiaomi Redmi Note 14 Pro Plus (xiaomi/redmi-note-14-pro-plus-5g)', 'Xiaomi Redmi Note 17 5G (xiaomi/redmi-note-17-5g)']."
+   "text": "7 Sitemap-Modelle ohne Listeneintrag, lieferbar, bewusst noch nicht aufgenommen (Entscheidung 11.12.2026) - ihre Preise fehlen benannt: ['Samsung Galaxy A18 (samsung/galaxy-a18)', 'Xiaomi 18 Pro (xiaomi/18-pro)', 'Xiaomi 18 Pro Max (xiaomi/18-pro-max)', 'Xiaomi Redmi 17 5G (xiaomi/redmi-17-5g)', 'Xiaomi Redmi Note 14 Pro (xiaomi/redmi-note-14-pro-4g)', 'Xiaomi Redmi Note 14 Pro 5G (xiaomi/redmi-note-14-pro-5g)', 'Xiaomi Redmi Note 17 5G (xiaomi/redmi-note-17-5g)']."
+  },
+  {
+   "regel": 2,
+   "anbieter": "Tarifwelt",
+   "art": "LUECKE",
+   "text": "1 Sitemap-Modelle ohne Listeneintrag, lieferbar, bewusst noch nicht aufgenommen (Entscheidung 11.12.2026), heute frisch belegt nicht lieferbar (jede Speicherstufe available:false) - benannte Lücke, täglich geprüft: ['Xiaomi Redmi Note 14 Pro Plus (xiaomi/redmi-note-14-pro-plus-5g)']."
   },
   {
    "regel": 2,
@@ -245,25 +257,25 @@
    "regel": 3,
    "anbieter": "Vodafone",
    "art": "OK",
-   "text": "Vodafone Xiaomi 17T Pro / GigaMobil Young XL: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen)."
+   "text": "Vodafone Xiaomi 17 / Mobil XS: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen)."
   },
   {
    "regel": 3,
    "anbieter": "Vodafone",
    "art": "OK",
-   "text": "Vodafone Xiaomi 17T Pro / GigaMobil Young XL: Geräte-Gesamtbetrag des Shops 793.0 € stimmt mit der Tabelle überein."
+   "text": "Vodafone Xiaomi 17 / Mobil XS: Geräte-Gesamtbetrag des Shops 973.0 € stimmt mit der Tabelle überein."
   },
   {
    "regel": 3,
    "anbieter": "Vodafone",
    "art": "OK",
-   "text": "Vodafone iPhone Duo / Mobil XS: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen)."
+   "text": "Vodafone Fairphone 6 / GigaMobil Young M: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen)."
   },
   {
    "regel": 3,
    "anbieter": "Vodafone",
    "art": "OK",
-   "text": "Vodafone iPhone Duo / Mobil XS: Geräte-Gesamtbetrag des Shops 3025.0 € stimmt mit der Tabelle überein."
+   "text": "Vodafone Fairphone 6 / GigaMobil Young M: Geräte-Gesamtbetrag des Shops 541.0 € stimmt mit der Tabelle überein."
   },
   {
    "regel": 6,
@@ -371,13 +383,13 @@
    "regel": 3,
    "anbieter": "Tarifwelt",
    "art": "OK",
-   "text": "Tarifwelt Samsung Galaxy S26 / Magenta Mobil XL Young 5G: Shop-Summe 46.94 € + 24 x 84.95 € = 2085.74 € stimmt mit der Tabelle überein."
+   "text": "Tarifwelt Samsung Galaxy S26 / Allnet Flat 20GB: Shop-Summe 375.93 € + 24 x 19.99 € = 855.69 € stimmt mit der Tabelle überein."
   },
   {
    "regel": 3,
    "anbieter": "Tarifwelt",
    "art": "OK",
-   "text": "Tarifwelt Xiaomi Redmi Note 17 Pro Max / VF Allnet Unlimited Advanced 100: Shop-Summe 46.94 € + 24 x 59.99 € = 1486.70 € stimmt mit der Tabelle überein."
+   "text": "Tarifwelt Apple iPhone 17 Pro / Magenta Mobil XL Young 5G: Shop-Summe 85.93 € + 24 x 84.95 € = 2124.73 € stimmt mit der Tabelle überein."
   },
   {
    "regel": 3,
@@ -407,367 +419,505 @@
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "176 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Google Pixel 10a 256 GB obsidian / MagentaMobil XS', 'Telekom Google Pixel 10a 256 GB obsidian / MagentaMobil XS', 'Telekom Google Pixel 10a 256 GB obsidian / MagentaMobil XS']"
+   "text": "92 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Google Pixel 10a 256 GB berry / MagentaMobil XS', 'Telekom Google Pixel 10a 256 GB berry / MagentaMobil XS', 'Telekom Google Pixel 10a 256 GB berry / MagentaMobil XS']"
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "16 Zeilen verschwunden, dieselbe Kombination steht in anderer Farbe neu da (Farbwechsel der Shop-Vorgabe, 1:1 gepaart): ['Telekom Samsung Galaxy S26 white / MagentaMobil S Young', 'Telekom Samsung Galaxy S26 white / MagentaMobil S Young', 'Telekom Samsung Galaxy S26 white / MagentaMobil S Young']"
+   "text": "16 Zeilen verschwunden, dieselbe Kombination steht in anderer Farbe neu da (Farbwechsel der Shop-Vorgabe, 1:1 gepaart): ['Telekom Samsung Galaxy S26 cobalt-violet / MagentaMobil S Young', 'Telekom Samsung Galaxy S26 cobalt-violet / MagentaMobil S Young', 'Telekom Samsung Galaxy S26 cobalt-violet / MagentaMobil S Young']"
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Apple iPhone Air / Allnet Flat 25GB (steht nicht mehr in der Shop-Liste)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy S26 / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil L - Leser des Laufs hat frisch gemessen: Variante 512 GB in der Produktantwort nicht vorrätig (angeboten: [] GB)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy S26 / Allnet Flat 50GB (440c61) (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Variante 512 GB in der Produktantwort nicht vorrätig (angeboten: [] GB)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy S26 / Allnet Flat 50GB (722b21) (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil M - Leser des Laufs hat frisch gemessen: Variante 512 GB in der Produktantwort nicht vorrätig (angeboten: [] GB)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy S26 / Magenta Mobil L 5G (0e7228) (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Variante 512 GB in der Produktantwort nicht vorrätig (angeboten: [] GB)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy S26 / Magenta Mobil L 5G (56fd45) (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil S - Leser des Laufs hat frisch gemessen: Variante 512 GB in der Produktantwort nicht vorrätig (angeboten: [] GB)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy S26 / Magenta Mobil M 5G (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Variante 512 GB in der Produktantwort nicht vorrätig (angeboten: [] GB)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy S26 / Magenta Mobil XL 5G (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Variante 512 GB in der Produktantwort nicht vorrätig (angeboten: [] GB)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy S26 / Magenta Mobil XL Young 5G (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Variante 512 GB in der Produktantwort nicht vorrätig (angeboten: [] GB)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Variante 512 GB in der Produktantwort nicht vorrätig (angeboten: [] GB)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 15GB (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / GigaMobil Young M - die Variante (512 GB, sky-blue) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-16)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 25GB (02033e) (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / GigaMobil Young XL - die Variante (512 GB, sky-blue) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-16)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 25GB (12c3e6) (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "2 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / GigaMobil Young XS - die Variante (512 GB, sky-blue) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-16)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 50GB (440c61) (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / Mobil L - die Variante (512 GB, sky-blue) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-16)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 50GB (722b21) (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / Mobil M - die Variante (512 GB, sky-blue) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-16)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil L 5G (0e7228) (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "2 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / Mobil S - die Variante (512 GB, sky-blue) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-16)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil L 5G (56fd45) (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / Mobil XL - die Variante (512 GB, sky-blue) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-16)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil M 5G (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "2 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / Mobil XS - die Variante (512 GB, sky-blue) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-16)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil XL 5G (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro Max / GigaMobil Young M (steht nicht mehr in der Shop-Liste)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil XL Young 5G (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro Max / GigaMobil Young XL (steht nicht mehr in der Shop-Liste)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy S26 / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "2 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro Max / GigaMobil Young XS (steht nicht mehr in der Shop-Liste)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy S26 / Allnet Flat 200GB (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro Max / Mobil L (steht nicht mehr in der Shop-Liste)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy S26 / Allnet Flat 75GB (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro Max / Mobil M (steht nicht mehr in der Shop-Liste)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy S26 / Mobil L (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "2 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro Max / Mobil S (steht nicht mehr in der Shop-Liste)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy S26 / Mobil M (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro Max / Mobil XL (steht nicht mehr in der Shop-Liste)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy S26 / Mobil S (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "2 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone iPhone 17 Pro Max / Mobil XS (steht nicht mehr in der Shop-Liste)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy S26 / Mobil XL (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden: Vodafone iPhone Air / GigaMobil Young M - die Variante (1024 GB, lichtgold) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-16)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy S26 / VF Allnet Unlimited Advanced 100 (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden: Vodafone iPhone Air / GigaMobil Young XL - die Variante (1024 GB, lichtgold) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-16)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "2 Zeilen verschwunden: Vodafone iPhone Air / GigaMobil Young XS - die Variante (1024 GB, lichtgold) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-16)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Allnet Flat 200GB (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden: Vodafone iPhone Air / Mobil L - die Variante (1024 GB, lichtgold) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-16)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Allnet Flat 20GB (19ff68) (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden: Vodafone iPhone Air / Mobil M - die Variante (1024 GB, lichtgold) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-16)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Allnet Flat 20GB (5e9a72) (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "2 Zeilen verschwunden: Vodafone iPhone Air / Mobil S - die Variante (1024 GB, lichtgold) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-16)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Allnet Flat 75GB (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden: Vodafone iPhone Air / Mobil XL - die Variante (1024 GB, lichtgold) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-16)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Mobil L (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "2 Zeilen verschwunden: Vodafone iPhone Air / Mobil XS - die Variante (1024 GB, lichtgold) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-16)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Mobil M (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, Modell aus dem Sortiment: congstar Apple iPhone 17e / Allnet Flat L (steht nicht mehr in der Shop-Liste)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Mobil S (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, Modell aus dem Sortiment: congstar Apple iPhone 17e / Allnet Flat L Flex (steht nicht mehr in der Shop-Liste)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Mobil XL (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, Modell aus dem Sortiment: congstar Apple iPhone 17e / Allnet Flat M (steht nicht mehr in der Shop-Liste)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / VF Allnet Unlimited Advanced 100 (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, Modell aus dem Sortiment: congstar Apple iPhone 17e / Allnet Flat M Flex (steht nicht mehr in der Shop-Liste)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Allnet Flat 35 GB (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, Modell aus dem Sortiment: congstar Apple iPhone 17e / Allnet Flat S (steht nicht mehr in der Shop-Liste)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select M (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, Modell aus dem Sortiment: congstar Apple iPhone 17e / Allnet Flat S Flex (steht nicht mehr in der Shop-Liste)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select M mit Smartphone 10 (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, Modell aus dem Sortiment: congstar Apple iPhone 17e / Allnet Flat XS (steht nicht mehr in der Shop-Liste)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select M mit Smartphone 5 (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, Modell aus dem Sortiment: congstar Apple iPhone 17e / Allnet Flat XS Flex (steht nicht mehr in der Shop-Liste)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select S (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Google Pixel 11 Pro XL / Allnet Flat L - Leser des Laufs hat frisch gemessen: Variante 512 GB steht nicht mehr in der Produktantwort (angeboten: [256] GB)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select S mit Smartphone 10 (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Google Pixel 11 Pro XL / Allnet Flat L Flex - Leser des Laufs hat frisch gemessen: Variante 512 GB steht nicht mehr in der Produktantwort (angeboten: [256] GB)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select S mit Smartphone 5 (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Google Pixel 11 Pro XL / Allnet Flat M - Leser des Laufs hat frisch gemessen: Variante 512 GB steht nicht mehr in der Produktantwort (angeboten: [256] GB)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select XS (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Google Pixel 11 Pro XL / Allnet Flat M Flex - Leser des Laufs hat frisch gemessen: Variante 512 GB steht nicht mehr in der Produktantwort (angeboten: [256] GB)."
+   "text": "4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil L - Leser des Laufs hat frisch gemessen: Variante 256 GB in der Produktantwort nicht vorrätig (angeboten: [512] GB)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Google Pixel 11 Pro XL / Allnet Flat S - Leser des Laufs hat frisch gemessen: Variante 512 GB steht nicht mehr in der Produktantwort (angeboten: [256] GB)."
+   "text": "4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Variante 256 GB in der Produktantwort nicht vorrätig (angeboten: [512] GB)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Google Pixel 11 Pro XL / Allnet Flat S Flex - Leser des Laufs hat frisch gemessen: Variante 512 GB steht nicht mehr in der Produktantwort (angeboten: [256] GB)."
+   "text": "4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil M - Leser des Laufs hat frisch gemessen: Variante 256 GB in der Produktantwort nicht vorrätig (angeboten: [512] GB)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Google Pixel 11 Pro XL / Allnet Flat XS - Leser des Laufs hat frisch gemessen: Variante 512 GB steht nicht mehr in der Produktantwort (angeboten: [256] GB)."
+   "text": "4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Variante 256 GB in der Produktantwort nicht vorrätig (angeboten: [512] GB)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Google Pixel 11 Pro XL / Allnet Flat XS Flex - Leser des Laufs hat frisch gemessen: Variante 512 GB steht nicht mehr in der Produktantwort (angeboten: [256] GB)."
+   "text": "4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil S - Leser des Laufs hat frisch gemessen: Variante 256 GB in der Produktantwort nicht vorrätig (angeboten: [512] GB)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Saturn/MediaMarkt · Telekom-Netz HONOR Magic8 Lite geraet_zuzahlung 1.0 -> 49.99 (1 Zeilen; Tarifwelt-Detail nennt heute 49.99 € (https://tarife-api2.mediamarkt.de/v1/productdetail/magic-8-lite?storage=256&ogi=696a23f85921046f717fa351&ofi=6a4e1bcd23a2483330f37d67&tfi=6a4e4127052ad20f3212c3e6&hwi=694507ed96863c330c426357_HW110620-1, 2026-12-16))."
+   "text": "4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Variante 256 GB in der Produktantwort nicht vorrätig (angeboten: [512] GB)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy A37 geraet_zuzahlung 1.0 -> 29.99 (1 Zeilen; Tarifwelt-Detail nennt heute 29.99 € (https://tarife-api2.mediamarkt.de/v1/productdetail/galaxy-a37?storage=256&ogi=6a4ce5de6ae16ab57e53d6a9&ofi=6a4ce60923a2483330f37bbd&tfi=6a4e4127052ad20f3212c3e6&hwi=69c545400eaa5e89ff6469c3_HW110827-8, 2026-12-16))."
+   "text": "4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Variante 256 GB in der Produktantwort nicht vorrätig (angeboten: [512] GB)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy A57 geraet_zuzahlung 1.0 -> 49.99 (1 Zeilen; Tarifwelt-Detail nennt heute 49.99 € (https://tarife-api2.mediamarkt.de/v1/productdetail/galaxy-a57?storage=128&ogi=69e1fbec6291c3b705d99825&ofi=6a4ce47623a2483330f37bb5&tfi=6a4e4127052ad20f3212c3e6&hwi=69c549400eaa5e89ff6469c8_HW110828-1, 2026-12-16))."
+   "text": "4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Variante 256 GB in der Produktantwort nicht vorrätig (angeboten: [512] GB)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy S26 FE geraet_zuzahlung 199.99 -> 249.99 (1 Zeilen; Tarifwelt-Detail nennt heute 249.99 € (https://tarife-api2.mediamarkt.de/v1/productdetail/galaxy-s26-fe?storage=128&ogi=6a8c15fcc771b6e9a5031e5e&ofi=6b113ab5aa3c7a8c71a83388&tfi=6a4e4127052ad20f3212c3e6&hwi=6a8c0b94731b5570146297a3_HW111165-6, 2026-12-16))."
+   "text": "4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Variante 256 GB in der Produktantwort nicht vorrätig (angeboten: [512] GB)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Saturn/MediaMarkt · Telekom-Netz Xiaomi 17T geraet_zuzahlung 119.99 -> 179.99 (1 Zeilen; Tarifwelt-Detail nennt heute 179.99 € (https://tarife-api2.mediamarkt.de/v1/productdetail/17t?storage=256&ogi=69f0c673ce72c949bc15d37f&ofi=6b193035469157ba72dbee47&tfi=6a4e4127052ad20f3212c3e6&hwi=69f0be126da30a553c37b9b3_HW110894-3, 2026-12-16))."
+   "text": "3 Zeilen verschwunden: Vodafone iPhone 16e / GigaMobil Young M - die Variante (128 GB, weiss) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi Note 15 Pro Plus geraet_zuzahlung 79.99 -> 129.99 (1 Zeilen; Tarifwelt-Detail nennt heute 129.99 € (https://tarife-api2.mediamarkt.de/v1/productdetail/redmi-note-15-pro-plus-5g?storage=256&ogi=696792d7da4de1fab4873057&ofi=6a58aa5076b6bad263518e1e&tfi=6a4e4127052ad20f3212c3e6&hwi=694425db96863c330c42634d_HW110613-2, 2026-12-16))."
+   "text": "3 Zeilen verschwunden: Vodafone iPhone 16e / GigaMobil Young XL - die Variante (128 GB, weiss) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi Note 17 Pro geraet_zuzahlung 59.99 -> 119.99 (1 Zeilen; Tarifwelt-Detail nennt heute 119.99 € (https://tarife-api2.mediamarkt.de/v1/productdetail/redmi-note-17-pro-5g?storage=256&ogi=6a870d35c771b6e9a5031e26&ofi=6a870f25875da425eac570b4&tfi=6a4e4127052ad20f3212c3e6&hwi=6a84482424106f2af527fe74_HW111153-1, 2026-12-16))."
+   "text": "2 Zeilen verschwunden: Vodafone iPhone 16e / GigaMobil Young XS - die Variante (128 GB, weiss) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi Note 17 Pro Max geraet_zuzahlung 39.99 -> 99.99 (1 Zeilen; Tarifwelt-Detail nennt heute 99.99 € (https://tarife-api2.mediamarkt.de/v1/productdetail/redmi-note-17-pro-max-5g?storage=256&ogi=6a870d63c771b6e9a5031e29&ofi=6a870f24875da425eac570b2&tfi=6a4e4127052ad20f3212c3e6&hwi=6a844884a607f5a4ff2d0386_HW111154-1, 2026-12-16))."
+   "text": "3 Zeilen verschwunden: Vodafone iPhone 16e / Mobil L - die Variante (128 GB, weiss) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden: Vodafone iPhone 16e / Mobil M - die Variante (128 GB, weiss) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden: Vodafone iPhone 16e / Mobil S - die Variante (128 GB, weiss) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden: Vodafone iPhone 16e / Mobil XL - die Variante (128 GB, weiss) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden: Vodafone iPhone 16e / Mobil XS - die Variante (128 GB, weiss) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "9 Zeilen verschwunden: Vodafone iPhone 17e / GigaMobil Young M - die Variante (512 GB, hellrosa) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "9 Zeilen verschwunden: Vodafone iPhone 17e / GigaMobil Young XL - die Variante (512 GB, hellrosa) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "6 Zeilen verschwunden: Vodafone iPhone 17e / GigaMobil Young XS - die Variante (512 GB, hellrosa) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "9 Zeilen verschwunden: Vodafone iPhone 17e / Mobil L - die Variante (512 GB, hellrosa) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "9 Zeilen verschwunden: Vodafone iPhone 17e / Mobil M - die Variante (512 GB, hellrosa) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "6 Zeilen verschwunden: Vodafone iPhone 17e / Mobil S - die Variante (512 GB, hellrosa) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "9 Zeilen verschwunden: Vodafone iPhone 17e / Mobil XL - die Variante (512 GB, hellrosa) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "6 Zeilen verschwunden: Vodafone iPhone 17e / Mobil XS - die Variante (512 GB, hellrosa) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden: Vodafone iPhone Air / GigaMobil Young M - die Variante (256 GB, space-schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden: Vodafone iPhone Air / GigaMobil Young XL - die Variante (256 GB, space-schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden: Vodafone iPhone Air / GigaMobil Young XS - die Variante (256 GB, space-schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden: Vodafone iPhone Air / Mobil L - die Variante (256 GB, space-schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden: Vodafone iPhone Air / Mobil M - die Variante (256 GB, space-schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden: Vodafone iPhone Air / Mobil S - die Variante (256 GB, space-schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden: Vodafone iPhone Air / Mobil XL - die Variante (256 GB, space-schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden: Vodafone iPhone Air / Mobil XS - die Variante (256 GB, space-schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-17)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Vodafone Google Pixel 11 geraet_monatsrate 18.5 -> 23.5 (20 Zeilen; Tarifantwort nennt heute 23.5 € (Google Pixel 11 / Mobil M, Neuabruf 2026-12-17))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Vodafone Google Pixel 11 geraet_monatsrate 27.75 -> 35.25 (32 Zeilen; Tarifantwort nennt heute 35.25 € (Google Pixel 11 / Mobil XS, Neuabruf 2026-12-17))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: Vodafone Google Pixel 11 geraet_monatsrate 55.5 -> 70.5 (32 Zeilen; Tarifantwort nennt heute 70.5 € (Google Pixel 11 / Mobil XS, Neuabruf 2026-12-17))."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "OK",
-   "text": "1916 neue Zeilen gegenüber gestern (neue Modelle oder neu gelesene Kombinationen, Umbenennungen nicht mitgezählt)."
+   "text": "52 neue Zeilen gegenüber gestern (neue Modelle oder neu gelesene Kombinationen, Umbenennungen nicht mitgezählt)."
   }
  ]
 }
