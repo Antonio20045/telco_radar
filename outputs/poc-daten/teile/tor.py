@@ -945,6 +945,109 @@ def _vodafone_vid(live: dict, geraet: str) -> str | None:
         return vid
     return (vf.get("snapshot_ids") or {}).get(norm(geraet))
 
+
+def _vodafone_saetze_neuabruf(http_cfg: dict, quellen: dict, live: dict,
+                              zeile: dict, cache: dict | None = None):
+    """Alle Bündelsätze eines Vodafone-Geräts im Neuabruf, mit
+    denselben Lesern wie der Lauf: Detailantwort (Modellname muss
+    zur Zeile passen, Varianten mit Speicher/Farbe) plus
+    Tarifantwort im Kanal der Kundengruppe (Standard/Young),
+    ausgewertet über `_buendel_aus_tarifantwort` und
+    `_buendelsatz_aus_komposition` (Monats- und Gesamtbetrags-Probe
+    des Shops inklusive). Geräte-ID aus frischer Liste oder
+    Leserliste (`_vodafone_vid`), nie hochgezählt.
+
+    Rückgabe (saetze, None) oder (None, Grund). Ein Grund heißt:
+    nichts bestätigt - Blockade, falsches Modell oder Abruffehler
+    belegen keinen Preis. Ergebnis je Gerät und Kanal im Cache,
+    damit Sprung-Gruppen nicht je Zeile neu abrufen."""
+    geraet = zeile.get("geraet") or ""
+    vid = _vodafone_vid(live, geraet)
+    if not vid:
+        return None, (f"{geraet} nicht in der Geräteliste - "
+                      "kein Neuabruf möglich")
+    kanal = ("Online.Young"
+             if (zeile.get("kundengruppe") or "").strip().lower() == "young"
+             else "Online.Consumer")
+    schluessel = ("vodafone-saetze", vid, kanal)
+    if cache is not None and schluessel in cache:
+        return cache[schluessel]
+    ergebnis = _vodafone_saetze_holen(http_cfg, quellen, zeile, vid, kanal)
+    if cache is not None:
+        cache[schluessel] = ergebnis
+    return ergebnis
+
+
+def _vodafone_saetze_holen(http_cfg: dict, quellen: dict, zeile: dict,
+                           vid: str, kanal: str):
+    geraet = zeile.get("geraet") or ""
+    hole_vf = loch(http_cfg, quellen, "Vodafone", timeout=90)
+    kopfzeilen = dict((quellen.get("Vodafone") or {}).get("kopfzeilen") or {})
+    try:
+        status, text = hole_vf(
+            "https://api.vodafone.de/glados/v2/hardware/v2/virtualItem/"
+            f"{vid}?businessTransaction=newContract"
+            f"&salesChannel={kanal}",
+            kopfzeilen=kopfzeilen)
+    except Exception as exc:  # noqa: BLE001 - Abruffehler ist ein Befund
+        return None, f"Detailabruf gescheitert ({type(exc).__name__})"
+    if status in (403, 406, 429):
+        return None, (f"Detailabruf blockiert (HTTP {status}) - "
+                      "harter Abbruch, kein Umgehen")
+    if not 200 <= status < 300:
+        return None, f"Detailabruf HTTP {status}"
+    try:
+        knoten = (json.loads(text).get("data") or {})
+    except ValueError:
+        return None, "Detailantwort nicht lesbar"
+    modell = str(knoten.get("modelName") or "").strip()
+    if norm(modell) != norm(geraet):
+        return None, (f"Detailantwort nennt {modell!r} "
+                      f"statt {geraet!r}")
+    hubpage = str(vodafone._pfad(knoten, "hubpage", "href") or "").strip()
+    if hubpage.startswith("/"):
+        hubpage = "https://www.vodafone.de" + hubpage
+    hw_map = {}
+    for atom in knoten.get("atomics") or []:
+        if not isinstance(atom, dict):
+            continue
+        hwid = str(atom.get("hardwareId") or "").strip()
+        if not hwid:
+            continue
+        speicher = vodafone._speicher_gb(str(
+            vodafone._pfad(atom, "capacity", "displayLabel") or ""))
+        farbe = str(vodafone._pfad(atom, "color", "displayLabel") or "").strip()
+        hw_map[hwid] = (farbe, speicher)
+    if not hw_map:
+        return None, "Detailantwort nennt keine Varianten"
+    try:
+        status2, text2 = hole_vf(
+            "https://api.vodafone.de/glados/v2/tariff/v2/hardware"
+            f"?hardwareId={','.join(sorted(hw_map))}&"
+            f"businessTransaction=newContract&salesChannel={kanal}",
+            kopfzeilen=kopfzeilen)
+    except Exception as exc:  # noqa: BLE001 - Abruffehler ist ein Befund
+        return None, f"Tarifabruf gescheitert ({type(exc).__name__})"
+    if status2 in (403, 406, 429):
+        return None, (f"Tarifabruf blockiert (HTTP {status2}) - "
+                      "harter Abbruch, kein Umgehen")
+    if not 200 <= status2 < 300:
+        return None, f"Tarifabruf HTTP {status2}"
+    angebote = vodafone._buendel_aus_tarifantwort(text2)
+    saetze = []
+    for hwid, paare in angebote.items():
+        farbe, speicher = hw_map.get(hwid, ("", None))
+        for name, komposition in paare:
+            satz = vodafone._buendelsatz_aus_komposition(
+                geraet, hubpage or zeile.get("quelle_url") or "",
+                hwid, farbe, speicher, komposition)
+            if satz is None:
+                continue
+            satz["tarif_name"] = name
+            satz["_komposition"] = komposition
+            saetze.append(satz)
+    return saetze, None
+
 def regel1_soll(daten: dict, http_cfg: dict, quellen: dict,
                 ohne_abruf: bool) -> dict:
     """Live-Soll je Anbieter gegen die gebauten Zeilen. Gibt die
@@ -1987,72 +2090,13 @@ def regel3_stichproben(daten: dict, http_cfg: dict, quellen: dict,
     # „veraltet" und OK „ist von heute" im selben Bericht).
     # --- Vodafone: Detail + Tarif-Sammelabruf, Shop-Summen ---
     try:
-        hole_vf = loch(http_cfg, quellen, "Vodafone", timeout=90)
-        kopfzeilen = dict((quellen.get("Vodafone") or {}).get("kopfzeilen") or {})
         for zeile in stichprobe(teile_csv["vodafone"]):
-            vid = _vodafone_vid(live, zeile.get("geraet") or "")
             kontext = f"Vodafone {zeile.get('geraet')} / {zeile.get('tarif_name')}"
-            if not vid:
-                rot(3, "Vodafone", f"{kontext}: Gerät nicht in der "
-                    "Geräteliste - kein Neuabruf möglich.")
+            saetze, grund = _vodafone_saetze_neuabruf(
+                http_cfg, quellen, live, zeile)
+            if saetze is None:
+                rot(3, "Vodafone", f"{kontext}: {grund}.")
                 continue
-            kanal_detail = ("Online.Young"
-                            if (zeile.get("kundengruppe") or "").strip().lower() == "young"
-                            else "Online.Consumer")
-            try:
-                status, text = hole_vf(
-                    "https://api.vodafone.de/glados/v2/hardware/v2/virtualItem/"
-                    f"{vid}?businessTransaction=newContract"
-                    f"&salesChannel={kanal_detail}",
-                    kopfzeilen=kopfzeilen)
-            except Exception as exc:  # noqa: BLE001 - Abruffehler ist ein Befund
-                rot(3, "Vodafone", f"{kontext}: Detailabruf gescheitert "
-                    f"({type(exc).__name__}).")
-                continue
-            if not 200 <= status < 300:
-                rot(3, "Vodafone", f"{kontext}: Detailabruf HTTP {status}.")
-                continue
-            knoten = (json.loads(text).get("data") or {})
-            hubpage = str(vodafone._pfad(knoten, "hubpage", "href") or "").strip()
-            if hubpage.startswith("/"):
-                hubpage = "https://www.vodafone.de" + hubpage
-            hw_map = {}
-            for atom in knoten.get("atomics") or []:
-                hwid = str(atom.get("hardwareId") or "").strip()
-                if not hwid:
-                    continue
-                speicher = vodafone._speicher_gb(str(
-                    vodafone._pfad(atom, "capacity", "displayLabel") or ""))
-                farbe = str(vodafone._pfad(atom, "color", "displayLabel") or "").strip()
-                hw_map[hwid] = (farbe, speicher)
-            kanal = ("Online.Young" if (zeile.get("kundengruppe") or "").strip().lower() == "young"
-                     else "Online.Consumer")
-            try:
-                status2, text2 = hole_vf(
-                    "https://api.vodafone.de/glados/v2/tariff/v2/hardware"
-                    f"?hardwareId={','.join(sorted(hw_map))}&"
-                    f"businessTransaction=newContract&salesChannel={kanal}",
-                    kopfzeilen=kopfzeilen)
-            except Exception as exc:  # noqa: BLE001 - Abruffehler ist ein Befund
-                rot(3, "Vodafone", f"{kontext}: Tarifabruf gescheitert "
-                    f"({type(exc).__name__}).")
-                continue
-            if not 200 <= status2 < 300:
-                rot(3, "Vodafone", f"{kontext}: Tarifabruf HTTP {status2}.")
-                continue
-            angebote = vodafone._buendel_aus_tarifantwort(text2)
-            saetze = []
-            for hwid, paare in angebote.items():
-                farbe, speicher = hw_map.get(hwid, ("", None))
-                for name, komposition in paare:
-                    satz = vodafone._buendelsatz_aus_komposition(
-                        zeile.get("geraet") or "", hubpage or zeile.get("quelle_url") or "",
-                        hwid, farbe, speicher, komposition)
-                    if satz is None:
-                        continue
-                    satz["tarif_name"] = name
-                    satz["_komposition"] = komposition
-                    saetze.append(satz)
             treffer = [s for s in saetze if _satz_passt(zeile, s)]
             if not treffer:
                 rot(3, "Vodafone", f"{kontext}: Zeile im Neuabruf nicht "
@@ -2894,18 +2938,35 @@ def _sprung_bestaetigt(zeile: dict, feld: str, daten: dict,
             return False, (f"Tarifwelt-Detail nennt {wert} € statt "
                            f"{neu} € ({api_url})")
         if schluessel == "vodafone":
-            namen = _vodafone_tarifnamen(http_cfg, quellen, live,
-                                         zeile.get("geraet") or "")
-            if namen is None:
-                return False, "Tarifantwort nicht lesbar"
-            # Der Tarif steht noch im Shop; der Preis selbst steht in
-            # der heutigen Tabelle aus demselben Sammelabruf, dessen
-            # Monats-Probe Regel 3 an Stichproben prüft. Für den
-            # Sprung reicht das nicht als Einzelbeleg - ehrlich ROT,
-            # bis ein Satz-Vergleich wie in Regel 3 hier läuft.
-            return False, ("Vodafone-Sprung ohne Satz-Einzelbeleg im "
-                           "Tor (Tarifantwort lesbar, Preisvergleich "
-                           "fehlt)")
+            # Satz-Einzelbeleg wie in Regel 3: dieselbe Konfiguration
+            # (Gerät, Speicher/Farbe, Tarif, Kundengruppe, Ratenzahl)
+            # über Detail- und Tarifantwort frisch abrufen und den
+            # neuen Wert gegen den Satz prüfen. Bis Lauf #18
+            # (17.12.2026) fehlte dieser Zweig - ein echter Sprung
+            # (Pixel 11, Geräterate 18,50 -> 23,50 € u. a.) blieb
+            # darum ROT, obwohl der Shop den neuen Wert nennt.
+            saetze, grund = _vodafone_saetze_neuabruf(
+                http_cfg, quellen, live, zeile, cache)
+            if saetze is None:
+                return False, grund
+            treffer = [s for s in saetze if _satz_passt(zeile, s)]
+            if not treffer:
+                return False, ("Neuabruf nennt diese Konfiguration "
+                               f"nicht ({zeile.get('geraet')} / "
+                               f"{zeile.get('tarif_name')}, "
+                               f"{zeile.get('speicher_gb')} GB, "
+                               f"{zeile.get('farbe')}, "
+                               f"{zeile.get('laufzeit_monate')} Raten)")
+            for satz in treffer:
+                wert = satz.get(feld)
+                if wert is not None and nah(float(wert), neu):
+                    return True, (f"Tarifantwort nennt heute {wert} € "
+                                  f"({zeile.get('geraet')} / "
+                                  f"{zeile.get('tarif_name')}, "
+                                  f"Neuabruf {HEUTE})")
+            werte = sorted({str(s.get(feld)) for s in treffer})
+            return False, (f"Tarifantwort nennt {', '.join(werte)} € "
+                           f"statt {neu} €")
         return False, f"Keine Sprung-Bestätigung für {schluessel} im Tor"
     except SchutzAntwort as exc:
         return False, f"Abruf blockiert (Bot-Schutz): {exc}"
