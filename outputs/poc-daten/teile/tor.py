@@ -3061,11 +3061,17 @@ def _inventar_ausgang(zeile: dict, bericht: dict) -> dict | None:
     """Wegfall aus dem Varianten-Inventar des Lesers: Die alte
     Speicherstufe steht in der frisch gelesenen Produktantwort
     gar nicht mehr oder nur deaktiviert -> `kein_angebot`.
-    Steht sie noch angeboten da, ist aber nicht die Shop-Vorgabe
-    und hat keine eigene Adresse, ist das eine benannte
-    Leser-Lücke (`nicht_gelesen`), kein Wegfall. Steht sie als
-    Vorgabe da und die Zeile fehlt trotzdem, gibt es keinen
-    Ausgang - das bleibt ROT."""
+    Dasselbe für die Farbe und für das Paar (Speicher, Farbe):
+    Eine Farbe kann an einer Speicherstufe wegfallen, während sie
+    an einer anderen bleibt (Lauf #21: o2 iPhone 17 Pro Max
+    Tiefblau nur noch bei 512 GB, congstar Galaxy S26 256 GB white
+    ganz weg) - nur die Speicherstufe zu prüfen, liesse das ohne
+    Ausgang. Steht die Stufe noch angeboten da, ist aber nicht die
+    Shop-Vorgabe und hat keine eigene Adresse, ist das eine
+    benannte Leser-Lücke (`nicht_gelesen`), kein Wegfall. Steht
+    sie als Vorgabe da und die Zeile fehlt trotzdem, gibt es
+    keinen Ausgang - das bleibt ROT. Ein unvollständiges Inventar
+    (Folgeseite nicht lesbar) belegt nichts."""
     try:
         alt_speicher = int(float(zeile.get("speicher_gb") or 0))
     except (TypeError, ValueError):
@@ -3089,6 +3095,39 @@ def _inventar_ausgang(zeile: dict, bericht: dict) -> dict | None:
                 eintrag["kundengruppe"]).strip().lower() != str(
                 zeile.get("kundengruppe") or "Standard").strip().lower():
             continue
+        if eintrag.get("unvollstaendig"):
+            continue
+        alt_farbe = _norm_vergleich(zeile.get("farbe"))
+        paare = {
+            (int(v["speicher_gb"]), _norm_vergleich(v.get("farbe")))
+            for v in eintrag.get("varianten") or []
+            if isinstance(v, dict)
+            and str(v.get("speicher_gb") or "").strip().isdigit()
+            and _norm_vergleich(v.get("farbe"))}
+        if paare and alt_farbe:
+            if (alt_speicher, alt_farbe) not in paare:
+                angeboten_text = ", ".join(
+                    f"{s} GB {f}" for s, f in sorted(paare))
+                return {"ausgang": "kein_angebot",
+                        "grund": f"Variante {alt_speicher} GB "
+                                 f"{zeile.get('farbe')} steht nicht "
+                                 f"mehr in der Produktantwort "
+                                 f"(angeboten: {angeboten_text})"}
+            return None
+        farben_an = {_norm_vergleich(f) for f in
+                     eintrag.get("farben_angeboten") or []}
+        farben_aus = {_norm_vergleich(f) for f in
+                      eintrag.get("farben_nicht_vorraetig") or []}
+        if alt_farbe and alt_farbe in farben_aus:
+            return {"ausgang": "kein_angebot",
+                    "grund": f"Farbe {zeile.get('farbe')} in der "
+                             f"Produktantwort nicht vorrätig "
+                             f"(angeboten: {sorted(farben_an)})"}
+        if alt_farbe and farben_an and alt_farbe not in farben_an:
+            return {"ausgang": "kein_angebot",
+                    "grund": f"Farbe {zeile.get('farbe')} steht "
+                             f"nicht mehr in der Produktantwort "
+                             f"(angeboten: {sorted(farben_an)})"}
         angeboten = [int(s) for s in eintrag.get("speicher_angeboten")
                      or [] if str(s).strip().isdigit()]
         nicht_vorraetig = [
@@ -3184,16 +3223,18 @@ def _leser_ausgang_fuer_zeile(zeile: dict, daten: dict) -> dict | None:
 def _congstar_variante_noch_da(zeile: dict, http_cfg: dict,
                                quellen: dict, live: dict) -> bool | None:
     """Neuabruf-Gegenprobe zum Variantenwegfall: True, wenn die
-    Produktseite die Speicherstufe noch mit Bündeln liefert;
-    False, wenn sie Bündel liefert, aber diese Stufe nicht mehr
-    (oder gar kein Angebot); None, wenn nicht prüfbar
-    (Blockade/unlesbar) - dann vetoet der Neuabruf den
+    Produktseite die Variante (Speicher und Farbe) noch mit
+    Bündeln liefert; False, wenn sie Bündel liefert, aber diese
+    Variante nicht mehr (oder gar kein Angebot); None, wenn nicht
+    prüfbar (Blockade/unlesbar) - dann vetoet der Neuabruf den
     Lauf-Beleg nicht."""
     url = zeile.get("quelle_url") or ""
     cache = live.setdefault("congstar", {}).setdefault(
         "varianten_geprueft", {})
-    if url in cache:
-        return cache[url]
+    schluessel = (url, zeile.get("speicher_gb") or "",
+                  _norm_vergleich(zeile.get("farbe")))
+    if schluessel in cache:
+        return cache[schluessel]
     ergebnis = None
     try:
         status, text = loch(http_cfg, quellen, "congstar")(url)
@@ -3210,31 +3251,43 @@ def _congstar_variante_noch_da(zeile: dict, http_cfg: dict,
                         alt = int(float(zeile.get("speicher_gb") or 0))
                     except (TypeError, ValueError):
                         alt = 0
+                    alt_farbe = _norm_vergleich(zeile.get("farbe"))
                     ergebnis = any(
                         int(s.get("speicher_gb") or 0) == alt
+                        and (not alt_farbe
+                             or not _norm_vergleich(s.get("farbe"))
+                             or _norm_vergleich(s.get("farbe"))
+                             == alt_farbe)
                         for s in saetze)
     except Exception:  # noqa: BLE001 - Blockade ist kein Beleg
         ergebnis = None
-    cache[url] = ergebnis
+    cache[schluessel] = ergebnis
     return ergebnis
 
 
 def _o2_tarif_noch_da(zeile: dict, http_cfg: dict, quellen: dict,
                       live: dict) -> bool | None:
-    """Neuabruf-Gegenprobe zur Tarifoption: True, wenn die
-    Produktseite den Tarif noch aktiviert anbietet; False, wenn
-    die Option deaktiviert ist oder in der Optionsliste fehlt;
+    """Neuabruf-Gegenprobe zu Tarif und Variante: True, wenn die
+    Produktseite den Tarif noch aktiviert anbietet und die
+    Variante (Speicher, Farbe) in ihren Optionslisten steht;
+    False, wenn die Tarifoption deaktiviert ist, in der
+    Optionsliste fehlt oder die Variante dort nicht mehr steht
+    (Farbe nur noch an einer anderen Speicherstufe, Lauf #21);
     None, wenn nicht prüfbar."""
     url = zeile.get("quelle_url") or ""
     cache = live.setdefault("o2", {}).setdefault(
         "tarif_geprueft", {})
-    schluessel = (url, zeile.get("tarif_name") or "")
+    schluessel = (url, zeile.get("tarif_name") or "",
+                  zeile.get("speicher_gb") or "",
+                  _norm_vergleich(zeile.get("farbe")))
     if schluessel in cache:
         return cache[schluessel]
     ergebnis = None
     try:
         status, text = loch(http_cfg, quellen, "o2")(url)
-        if 200 <= status < 300:
+        if status == 404:
+            ergebnis = False
+        elif 200 <= status < 300:
             pv = o2.lies_konfiguration(text or "")
             optionen = [o for o in (pv.get("tariff") or {}).get(
                 "tariffOptions") or [] if isinstance(o, dict)]
@@ -3249,6 +3302,33 @@ def _o2_tarif_noch_da(zeile: dict, http_cfg: dict, quellen: dict,
                     if name == ziel:
                         ergebnis = option.get("disabled") is not True
                         break
+                if ergebnis:
+                    hw = pv.get("hardware") or {}
+                    farben = {_norm_vergleich(o.get("displayValue"))
+                              for o in hw.get("colorOptions") or []
+                              if isinstance(o, dict)
+                              and o.get("disabled") is not True}
+                    stufen = set()
+                    for o in hw.get("storageOptions") or []:
+                        if not isinstance(o, dict) \
+                                or o.get("disabled") is True:
+                            continue
+                        treffer = re.search(
+                            r"(\d+)\s*GB",
+                            str(o.get("displayValue") or ""))
+                        if treffer:
+                            stufen.add(int(treffer.group(1)))
+                    alt_farbe = _norm_vergleich(zeile.get("farbe"))
+                    try:
+                        alt_speicher = int(float(
+                            zeile.get("speicher_gb") or 0))
+                    except (TypeError, ValueError):
+                        alt_speicher = 0
+                    if farben and alt_farbe and alt_farbe not in farben:
+                        ergebnis = False
+                    elif stufen and alt_speicher \
+                            and alt_speicher not in stufen:
+                        ergebnis = False
     except Exception:  # noqa: BLE001 - Blockade ist kein Beleg
         ergebnis = None
     cache[schluessel] = ergebnis
