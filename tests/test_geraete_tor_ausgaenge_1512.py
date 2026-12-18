@@ -212,7 +212,7 @@ def _congstar_fall(monkeypatch, neuabruf_speicher, status=200):
 def test_congstar_variantenwegfall_ist_benannte_luecke(monkeypatch):
     befunde = _congstar_fall(monkeypatch, [256])
     assert not _rot(befunde), befunde
-    assert _luecken(befunde, "512 GB steht nicht mehr")
+    assert _luecken(befunde, "512 GB obsidian steht nicht mehr")
 
 
 def test_congstar_variante_im_neuabruf_widerspricht_rot(monkeypatch):
