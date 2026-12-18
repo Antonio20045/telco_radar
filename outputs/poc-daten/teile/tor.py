@@ -3057,6 +3057,60 @@ def _ausgang_passt(eintrag: dict, zeile: dict) -> int | None:
     return spezifitaet
 
 
+def _kombination_ausgang(zeile: dict, eintrag: dict,
+                         alt_speicher: int,
+                         alt_farbe: str) -> dict | None:
+    """Wegfall auf Kombinationsebene (Variante x Tarif x
+    Ratenlaufzeit) aus dem Inventar: Die Variante bleibt, aber
+    diese Laufzeit nennt die Produktantwort nicht mehr (Lauf
+    #23: congstar iPhone 15 refurbished nur 24 statt 24/36
+    Monate) -> `kein_angebot`. Nennt das Inventar die
+    Kombination noch, gibt es keinen Ausgang - das bleibt ROT.
+    Ohne Kombinationsliste belegt das Inventar hier nichts."""
+    kombinationen = [k for k in eintrag.get("kombinationen") or []
+                     if isinstance(k, dict)]
+    if not kombinationen:
+        return None
+
+    def passt(k: dict) -> bool:
+        try:
+            speicher = int(float(k.get("speicher_gb") or 0))
+        except (TypeError, ValueError):
+            return False
+        farbe = _norm_vergleich(k.get("farbe"))
+        return (speicher == alt_speicher
+                and (not alt_farbe or not farbe or farbe == alt_farbe)
+                and _norm_vergleich(k.get("tarif_name"))
+                == _norm_vergleich(zeile.get("tarif_name")))
+
+    passende = [k for k in kombinationen if passt(k)]
+    laufzeit = str(zeile.get("laufzeit_monate") or "").strip()
+    if not laufzeit:
+        # Einmalzahlung: Sie hängt an Variante x Tarif, nicht an
+        # einer Ratenlaufzeit. Steht die Kombination noch im
+        # Inventar, belegt es ihren Wegfall nicht.
+        if passende:
+            return None
+        return {"ausgang": "kein_angebot",
+                "grund": f"Kombination {alt_speicher} GB "
+                         f"{zeile.get('farbe')} / "
+                         f"{zeile.get('tarif_name')} steht nicht "
+                         f"mehr in der Produktantwort"}
+    if any(str(k.get("laufzeit_monate") or "") == laufzeit
+           for k in passende):
+        return None
+    angeboten = sorted({str(k.get("laufzeit_monate"))
+                        for k in passende
+                        if k.get("laufzeit_monate") not in (None, "")})
+    return {"ausgang": "kein_angebot",
+            "grund": f"Kombination {alt_speicher} GB "
+                     f"{zeile.get('farbe')} / "
+                     f"{zeile.get('tarif_name')} mit {laufzeit} "
+                     f"Monaten steht nicht mehr in der "
+                     f"Produktantwort (angeboten: "
+                     f"{', '.join(angeboten) or 'keine'} Monate)"}
+
+
 def _inventar_ausgang(zeile: dict, bericht: dict) -> dict | None:
     """Wegfall aus dem Varianten-Inventar des Lesers: Die alte
     Speicherstufe steht in der frisch gelesenen Produktantwort
@@ -3066,7 +3120,9 @@ def _inventar_ausgang(zeile: dict, bericht: dict) -> dict | None:
     an einer anderen bleibt (Lauf #21: o2 iPhone 17 Pro Max
     Tiefblau nur noch bei 512 GB, congstar Galaxy S26 256 GB white
     ganz weg) - nur die Speicherstufe zu prüfen, liesse das ohne
-    Ausgang. Steht die Stufe noch angeboten da, ist aber nicht die
+    Ausgang. Bleibt die Variante, fällt aber eine Ratenlaufzeit
+    weg (Lauf #23: congstar iPhone 15 nur 24 statt 24/36 Monate),
+    belegt die Kombinationsliste des Inventars den Wegfall. Steht die Stufe noch angeboten da, ist aber nicht die
     Shop-Vorgabe und hat keine eigene Adresse, ist das eine
     benannte Leser-Lücke (`nicht_gelesen`), kein Wegfall. Steht
     sie als Vorgabe da und die Zeile fehlt trotzdem, gibt es
@@ -3113,7 +3169,8 @@ def _inventar_ausgang(zeile: dict, bericht: dict) -> dict | None:
                                  f"{zeile.get('farbe')} steht nicht "
                                  f"mehr in der Produktantwort "
                                  f"(angeboten: {angeboten_text})"}
-            return None
+            return _kombination_ausgang(
+                zeile, eintrag, alt_speicher, alt_farbe)
         farben_an = {_norm_vergleich(f) for f in
                      eintrag.get("farben_angeboten") or []}
         farben_aus = {_norm_vergleich(f) for f in
@@ -3153,7 +3210,8 @@ def _inventar_ausgang(zeile: dict, bericht: dict) -> dict | None:
                              f"aber Shop-Vorgabe ist "
                              f"{ausgewaehlt} GB und die Variante hat "
                              f"keine eigene Seitenadresse"}
-        return None
+        return _kombination_ausgang(
+            zeile, eintrag, alt_speicher, alt_farbe)
     return None
 
 
@@ -3222,17 +3280,24 @@ def _leser_ausgang_fuer_zeile(zeile: dict, daten: dict) -> dict | None:
 
 def _congstar_variante_noch_da(zeile: dict, http_cfg: dict,
                                quellen: dict, live: dict) -> bool | None:
-    """Neuabruf-Gegenprobe zum Variantenwegfall: True, wenn die
-    Produktseite die Variante (Speicher und Farbe) noch mit
-    Bündeln liefert; False, wenn sie Bündel liefert, aber diese
-    Variante nicht mehr (oder gar kein Angebot); None, wenn nicht
-    prüfbar (Blockade/unlesbar) - dann vetoet der Neuabruf den
-    Lauf-Beleg nicht."""
+    """Neuabruf-Gegenprobe zum Wegfall: True, wenn die
+    Produktseite die Kombination (Variante, Tarif und
+    Ratenlaufzeit; bei Einmalzahlung die belegte Einmalzahlung
+    zu Variante und Tarif) noch mit Bündeln liefert; False,
+    wenn sie Bündel liefert, aber diese Kombination nicht mehr
+    (oder gar kein Angebot); None, wenn nicht prüfbar
+    (Blockade/unlesbar) - dann vetoet der Neuabruf den
+    Lauf-Beleg nicht. Nur die Variante zu prüfen, würde einen
+    Laufzeit-Wegfall (Lauf #23: nur noch 24 statt 24/36 Monate)
+    fälschlich als Widerspruch melden."""
     url = zeile.get("quelle_url") or ""
     cache = live.setdefault("congstar", {}).setdefault(
         "varianten_geprueft", {})
     schluessel = (url, zeile.get("speicher_gb") or "",
-                  _norm_vergleich(zeile.get("farbe")))
+                  _norm_vergleich(zeile.get("farbe")),
+                  _norm_vergleich(zeile.get("tarif_name")),
+                  str(zeile.get("laufzeit_monate") or ""),
+                  _norm_vergleich(zeile.get("zahlweise")))
     if schluessel in cache:
         return cache[schluessel]
     ergebnis = None
@@ -3252,13 +3317,25 @@ def _congstar_variante_noch_da(zeile: dict, http_cfg: dict,
                     except (TypeError, ValueError):
                         alt = 0
                     alt_farbe = _norm_vergleich(zeile.get("farbe"))
-                    ergebnis = any(
-                        int(s.get("speicher_gb") or 0) == alt
-                        and (not alt_farbe
-                             or not _norm_vergleich(s.get("farbe"))
-                             or _norm_vergleich(s.get("farbe"))
-                             == alt_farbe)
-                        for s in saetze)
+                    laufzeit = str(
+                        zeile.get("laufzeit_monate") or "").strip()
+
+                    def kombination_da(s: dict) -> bool:
+                        if int(s.get("speicher_gb") or 0) != alt:
+                            return False
+                        if alt_farbe and _norm_vergleich(
+                                s.get("farbe")) not in ("", alt_farbe):
+                            return False
+                        if _norm_vergleich(s.get("tarif_name")) != \
+                                _norm_vergleich(zeile.get("tarif_name")):
+                            return False
+                        if laufzeit:
+                            return str(s.get("laufzeit_monate")
+                                       or "") == laufzeit
+                        return s.get(
+                            "einmalzahlung_mit_tarif") is not None
+
+                    ergebnis = any(kombination_da(s) for s in saetze)
     except Exception:  # noqa: BLE001 - Blockade ist kein Beleg
         ergebnis = None
     cache[schluessel] = ergebnis
