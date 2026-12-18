@@ -650,7 +650,8 @@ def main() -> int:
     print(
         f"o2: Vertiefung fertig, {lauf.abrufe} Abrufe, "
         f"Zaehler: {{k: v for k, v in zaehler.items() "
-        f"if not k.endswith('ausgaenge')}}",
+        f"if not k.endswith('ausgaenge') "
+        f"and k != 'varianten_je_modell'}}",
         flush=True,
     )
     alle = o2.fuehre_zusammen(basis, tief)
@@ -781,7 +782,8 @@ def _schreibe(
         (zaehler or {}).get("young_ausgaenge") or [])
     vertiefung = {
         k: v for k, v in (zaehler or {}).items()
-        if not k.startswith("young_") and k != "ausgaenge"
+        if not k.startswith("young_")
+        and k not in ("ausgaenge", "varianten_je_modell")
     }
     bericht = {
         "anbieter": "o2",
@@ -798,6 +800,8 @@ def _schreibe(
         "modelle_ohne_zeile": ohne_zeile or [],
         "modelle_liste": modelle_liste or [],
         "ausgaenge": ausgaenge,
+        "varianten_je_modell": list(
+            (zaehler or {}).get("varianten_je_modell") or []),
         "vertiefung": vertiefung,
         "young": young,
     }

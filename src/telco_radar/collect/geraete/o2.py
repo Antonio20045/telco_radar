@@ -760,6 +760,60 @@ def _folgeseiten(hole, weiter, z: dict, seite: dict, art: str, *rest, **kw) -> l
     return folgeseiten(abruf, _link, weiter, z, seite, art, *rest, **kw)
 
 
+def _varianten_inventar(antworten: list, basis: dict, url: str,
+                        unvollstaendig: bool) -> dict | None:
+    """Die Varianten-Matrix, die der Shop selbst nennt: je gelesener
+    Seite ihre Farb-Optionen an der gewählten Speicherstufe und ihre
+    Speicher-Optionen an der gewählten Farbe. Eine Kombination, die
+    in keiner Optionsliste steht, bietet der Shop nicht an - das ist
+    der Beleg für einen Variantenwegfall (Lauf #21: iPhone 17 Pro
+    Max Tiefblau steht nur bei 512 GB in den Farb-Optionen, bei
+    256 GB nennt die Seite nur Cosmic Orange). War eine Folgeseite
+    nicht lesbar, ist die Matrix unvollständig und belegt nichts."""
+    paare: set[tuple[int, str]] = set()
+    for pv, _pv_url in antworten:
+        hw = (pv or {}).get("hardware") or {}
+        farben = [str(o.get("displayValue") or "").strip()
+                  for o in hw.get("colorOptions") or []
+                  if isinstance(o, dict)
+                  and str(o.get("displayValue") or "").strip()
+                  and o.get("disabled") is not True]
+        stufen = []
+        for o in hw.get("storageOptions") or []:
+            if not isinstance(o, dict) or o.get("disabled") is True:
+                continue
+            treffer = re.search(r"(\d+)\s*GB",
+                                str(o.get("displayValue") or ""))
+            if treffer:
+                stufen.append(int(treffer.group(1)))
+        gewaehlte_farbe = next(
+            (str(o.get("displayValue") or "").strip()
+             for o in hw.get("colorOptions") or []
+             if isinstance(o, dict) and o.get("selected")), "")
+        gewaehlte_stufe = next(
+            (int(re.search(r"(\d+)\s*GB",
+                           str(o.get("displayValue") or "")).group(1))
+             for o in hw.get("storageOptions") or []
+             if isinstance(o, dict) and o.get("selected")
+             and re.search(r"(\d+)\s*GB",
+                           str(o.get("displayValue") or ""))), None)
+        if gewaehlte_stufe is not None:
+            paare.update((gewaehlte_stufe, farbe) for farbe in farben)
+        if gewaehlte_farbe:
+            paare.update((stufe, gewaehlte_farbe) for stufe in stufen)
+    if not paare:
+        return None
+    return {
+        "geraet": basis.get("strukturierter_name") or "",
+        "url": url,
+        "varianten": [
+            {"speicher_gb": speicher, "farbe": farbe}
+            for speicher, farbe in sorted(paare)],
+        "speicher_angeboten": sorted({s for s, _f in paare}),
+        "unvollstaendig": unvollstaendig,
+    }
+
+
 def vertiefe_buendel(
     hole, rohsaetze: list, weiter=None, zaehler: Optional[dict] = None, zusatz=None
 ) -> list[dict]:
@@ -820,6 +874,17 @@ def vertiefe_buendel(
             ausgang.setdefault(
                 "geraet", basis.get("strukturierter_name") or "")
             ausgang.setdefault("kundengruppe", "Standard")
+        # Varianten-Inventar aus den Optionslisten des Shops: belegt
+        # einen Variantenwegfall (Farbe nur noch an einer anderen
+        # Speicherstufe), statt dass Zeilen ohne Ausgang verschwinden
+        # (Lauf #21). Nicht lesbare Folgeseiten machen es unvollständig.
+        unvollstaendig = any(
+            a.get("ausgang") in ("fehler", "blockiert")
+            for a in (z.get("ausgaenge") or [])[ausgaenge_vor:])
+        inventar = _varianten_inventar(
+            antworten, basis, url, unvollstaendig)
+        if inventar:
+            z.setdefault("varianten_je_modell", []).append(inventar)
         stand.erster_durchlauf(start)
         modell = _OFFER_RE.match(str(start["hardware"].get("offerName") or ""))
         for pv, pv_url in antworten:

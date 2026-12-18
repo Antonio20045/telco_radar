@@ -592,20 +592,27 @@ def main() -> int:
             if buendel is not None:
                 alle_zeilen.append(zeile_fuer_tabelle(buendel, geraet, lauf))
             else:
-                ausgaenge.append({
-                    "geraet": geraet,
-                    "tarif_name": str(zeile.get("tarif_name") or ""),
-                    "kundengruppe": "Standard",
-                    "speicher_gb": zeile.get("speicher_gb"),
-                    "farbe": str(zeile.get("farbe") or ""),
-                    "zahlweise": f"Raten {zeile.get('laufzeit_monate')} "
-                                 "Monate",
-                    "laufzeit_monate": zeile.get("laufzeit_monate"),
-                    "ausgang": "keine_zeilen",
-                    "grund": "Bündelsatz der Produktantwort wurde "
-                             "verworfen",
-                    "url": url,
-                })
+                # Auch die Einmalzahlung-Zeile derselben Kombination
+                # entsteht aus diesem Satz; ohne eigenen Ausgang
+                # stünde sie im Tor „ohne Grund" da, obwohl der
+                # Grund (Verwerfen) gemessen ist (Lauf #21).
+                for zahlweise, laufzeit in (
+                        (f"Raten {zeile.get('laufzeit_monate')} "
+                         "Monate", zeile.get("laufzeit_monate")),
+                        ("Einmalzahlung mit Tarif", "")):
+                    ausgaenge.append({
+                        "geraet": geraet,
+                        "tarif_name": str(zeile.get("tarif_name") or ""),
+                        "kundengruppe": "Standard",
+                        "speicher_gb": zeile.get("speicher_gb"),
+                        "farbe": str(zeile.get("farbe") or ""),
+                        "zahlweise": zahlweise,
+                        "laufzeit_monate": laufzeit,
+                        "ausgang": "keine_zeilen",
+                        "grund": "Bündelsatz der Produktantwort wurde "
+                                 "verworfen",
+                        "url": url,
+                    })
 
     # Die drei Tor-Zeilen aus der frisch gebauten Tabelle neu pruefen.
     tor_zeilen = []

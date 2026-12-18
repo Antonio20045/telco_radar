@@ -18,6 +18,19 @@ einzelne Katalogzeile der anderen). Dasselbe gilt für Speicherstufen,
 die nur in einzelnen Farben stehen (Galaxy S26 Ultra: 1 TB nur in
 Black, 23.11.2026). Darum liest die Vertiefung jede angebotene Farbe,
 je Farbe ihre Speicherstufen und je Stufe ihre Ratenzahlen.
+
+FARBE KANN AN DER SPEICHERSTUFE HÄNGEN (18.12.2026)
+Die Farb-Optionen einer Seite gelten für ihre Speicherstufe: Lauf #21
+(o2 iPhone 17 Pro Max) - die Startseite 256 GB Cosmic Orange nennt in
+`colorOptions` nur Cosmic Orange, Tiefblau steht erst auf der
+512-GB-Seite in den Farb-Optionen (die 256-GB-Tiefblau-Seite ist
+HTTP 404). Wer Farben nur von der Startseite folgt, liest Tiefblau
+gar nicht mehr, obwohl der Shop sie bei 512 GB anbietet; 36 Zeilen
+verschwanden ohne Ausgang. Darum wird der Schalter-Graph erkundet:
+Von jeder erreichten Seite folgen Speicher- und Farb-Schalter, bis
+keine neue Seite mehr auftaucht. Ein Schalter wird nur gefolgt, wenn
+seine Optionsmenge auf dieser Seite neu ist - sonst würde jede Seite
+dieselben Farbseiten erneut abrufen.
 """
 
 from __future__ import annotations
@@ -27,24 +40,75 @@ from collections.abc import Callable
 from .ratenlaufzeit import ratenzahl_im_knopf
 
 
+def _optionsmenge(seite, art: str) -> frozenset | None:
+    """Die Optionsnamen eines Schalters auf dieser Seite, oder None,
+    wenn die Seite keine lesbaren Optionen trägt (dann immer folgen)."""
+    if not isinstance(seite, dict):
+        return None
+    optionen = (seite.get("hardware") or {}).get(art) or []
+    namen = frozenset(
+        str(o.get("displayValue") or "").strip().lower()
+        for o in optionen if isinstance(o, dict)
+        and str(o.get("displayValue") or "").strip())
+    return namen or None
+
+
 def varianten_antworten(seite: dict, url: str, folge: Callable,
                         z: dict | None = None) -> list:
     """Alle Antworten je Farbe x Speicher x Ratenzahl eines Geräts.
 
     `folge(seite, art)` liefert die Folgeseiten eines Schalters
     (`colorOptions`/`storageOptions`/`paymentOptions`) als
-    (Antwort, Adresse)-Paare. Gezählt: `farbseiten` (gelesene
-    Farbseiten ausser der gewählten)."""
-    farben = [(seite, url), *folge(seite, "colorOptions")]
-    if z is not None and len(farben) > 1:
-        z["farbseiten"] = int(z.get("farbseiten", 0)) + len(farben) - 1
+    (Antwort, Adresse)-Paare. Erkundet wird der ganze Schalter-Graph
+    (Farbe kann an der Speicherstufe hängen und umgekehrt), jede
+    Adresse einmal. Gezählt: `farbseiten` (gelesene Farbseiten
+    ausser der gewählten)."""
+    varianten: list = []
+    gesehen: set = set()
+    gefolgte_farbsaetze: set = set()
+    farbseiten = 0
+    # Farbseiten-Warteschlange: Startfarbe, dann jede Farbe, die auf
+    # einer Speicherseite neu in den Farb-Optionen auftaucht. Die
+    # Farben der Startseite kommen zuerst (Zeitbudget: eine
+    # Farbseite wiegt schwerer als eine weitere Speicherstufe).
+    farb_warteschlange = [(seite, url)]
+    menge = _optionsmenge(seite, "colorOptions")
+    if menge is not None:
+        gefolgte_farbsaetze.add(menge)
+    for neue_farbe, neue_url in folge(seite, "colorOptions"):
+        if neue_url != url and all(
+                neue_url != u for _s, u in farb_warteschlange):
+            farbseiten += 1
+            farb_warteschlange.append((neue_farbe, neue_url))
+    while farb_warteschlange:
+        farbseite, farburl = farb_warteschlange.pop(0)
+        if farburl in gesehen:
+            continue
+        speicherseiten = [(farbseite, farburl),
+                          *folge(farbseite, "storageOptions")]
+        for stufe_seite, stufe_url in speicherseiten:
+            if stufe_url in gesehen:
+                continue
+            gesehen.add(stufe_url)
+            varianten.append((stufe_seite, stufe_url))
+            menge = _optionsmenge(stufe_seite, "colorOptions")
+            if menge is not None:
+                if menge in gefolgte_farbsaetze:
+                    continue
+                gefolgte_farbsaetze.add(menge)
+            for neue_farbe, neue_url in folge(
+                    stufe_seite, "colorOptions"):
+                if neue_url in gesehen or any(
+                        neue_url == u for _s, u in farb_warteschlange):
+                    continue
+                farbseiten += 1
+                farb_warteschlange.append((neue_farbe, neue_url))
+    if z is not None and farbseiten:
+        z["farbseiten"] = int(z.get("farbseiten", 0)) + farbseiten
     out: list = []
-    for farbseite, farburl in farben:
-        speicher = [(farbseite, farburl),
-                    *folge(farbseite, "storageOptions")]
-        for stufe_seite, stufe_url in speicher:
-            out.append((stufe_seite, stufe_url))
-            out.extend(folge(stufe_seite, "paymentOptions"))
+    for stufe_seite, stufe_url in varianten:
+        out.append((stufe_seite, stufe_url))
+        out.extend(folge(stufe_seite, "paymentOptions"))
     return out
 
 
