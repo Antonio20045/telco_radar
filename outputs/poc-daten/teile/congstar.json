@@ -1,17 +1,78 @@
 {
   "anbieter": "congstar",
-  "modelle_soll": 32,
-  "modelle_gefunden": 32,
-  "modelle_gelesen": 32,
-  "zeilen": 1152,
-  "zeilen_mit_gesamtkosten": 1152,
+  "modelle_soll": 33,
+  "modelle_gefunden": 33,
+  "modelle_gelesen": 33,
+  "zeilen": 1144,
+  "zeilen_mit_gesamtkosten": 1144,
   "luecken": {},
-  "fehler": [
-    "Sitemap nennt 32 Modelle, erwartet 33"
-  ],
+  "fehler": [],
   "modelle_ohne_zeilen": [],
   "ausgaenge": [],
   "varianten_je_modell": [
+    {
+      "geraet": "Apple iPhone 15",
+      "url": "https://www.congstar.de/geraete/apple/apple-iphone-15-refurbished-premium/",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "schwarz"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 128,
+          "farbe": "schwarz",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "schwarz",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "schwarz",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "schwarz",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "schwarz",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "schwarz",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "schwarz",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "schwarz",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        }
+      ]
+    },
     {
       "geraet": "Apple iPhone 16",
       "url": "https://www.congstar.de/geraete/apple/apple-iphone-16/",
@@ -3126,115 +3187,14 @@
       "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-s26/",
       "varianten": [
         {
-          "speicher_gb": 256,
-          "farbe": "white"
-        },
-        {
           "speicher_gb": 512,
           "farbe": "cobalt violet"
         }
       ],
       "speicher_angeboten": [
-        256,
         512
       ],
       "kombinationen": [
-        {
-          "speicher_gb": 256,
-          "farbe": "white",
-          "tarif_name": "Allnet Flat L",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "white",
-          "tarif_name": "Allnet Flat L",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "white",
-          "tarif_name": "Allnet Flat L Flex",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "white",
-          "tarif_name": "Allnet Flat L Flex",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "white",
-          "tarif_name": "Allnet Flat M",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "white",
-          "tarif_name": "Allnet Flat M",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "white",
-          "tarif_name": "Allnet Flat M Flex",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "white",
-          "tarif_name": "Allnet Flat M Flex",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "white",
-          "tarif_name": "Allnet Flat S",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "white",
-          "tarif_name": "Allnet Flat S",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "white",
-          "tarif_name": "Allnet Flat S Flex",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "white",
-          "tarif_name": "Allnet Flat S Flex",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "white",
-          "tarif_name": "Allnet Flat XS",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "white",
-          "tarif_name": "Allnet Flat XS",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "white",
-          "tarif_name": "Allnet Flat XS Flex",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "white",
-          "tarif_name": "Allnet Flat XS Flex",
-          "laufzeit_monate": 36
-        },
         {
           "speicher_gb": 512,
           "farbe": "cobalt violet",
@@ -5259,10 +5219,6 @@
       "grund": "Smartwatch, kein Smartphone"
     },
     {
-      "url": "https://www.congstar.de/geraete/apple/apple-watch-ultra-4-5g-49mm-ml/",
-      "grund": "Smartwatch, kein Smartphone"
-    },
-    {
       "url": "https://www.congstar.de/geraete/apple/apple-watch-ultra-4-5g-49mm/",
       "grund": "Smartwatch, kein Smartphone"
     },
@@ -5285,7 +5241,7 @@
     "befund": "Roh-HTML nennt keine Geräte-Adressen (Seite lädt clientseitig) - die Sitemap ist die maßgebliche Liste"
   },
   "json_ld": {
-    "seite": "https://www.congstar.de/geraete/apple/apple-iphone-16/",
+    "seite": "https://www.congstar.de/geraete/apple/apple-iphone-15-refurbished-premium/",
     "product_preise": [],
     "befund": "Kein Product-Block im Roh-HTML (Lauf-Kennung TelcoRadar/1.0) - JSON-LD ist keine zweite Quelle"
   },
