@@ -6,13 +6,24 @@ Jede Modell-x-Tarif-Kombination bekommt eine Zeile
 Zeitraum 24 Monate (Flex-Tarife haben keine Bindung - dann gelten
 die 24 Vergleichsmonate, docs/geraete/gesamtkosten.md).
 
-Die Vorlage ist die 24-Monate-Schwesterzeile derselben Kombination
-(Anschluss, Tarifpreis und Tarifphasen sind dort dieselben wie bei
-36 Monaten - nur die Phasen-Endmonate unterscheiden sich, und die
-24-Monate-Phasen beschreiben genau den Zeitraum dieser Zeile).
+Die Vorlage ist die 24-Monate-Schwesterzeile derselben Kombination,
+falls der Shop sie nennt, sonst die kürzeste genannte Ratenlaufzeit
+(Anschluss, Tarifpreis und Tarifphasen sind dort dieselben; die
+Phasen beschreiben den Zeitraum dieser Zeile mit). Der Shop muss
+nicht jede Laufzeit nennen: Lauf #23 (18.12.2026) brach hier ab,
+weil congstar das iPhone 15 refurbished nur mit 24 statt 24/36
+Monaten führt - eine fehlende Laufzeit ist ein Sortimentsbefund
+fürs Tor (Inventar in congstar.json), kein Programmabbruch.
 `aktionen` bleibt leer: Der Eintausch-Bonus der Raten-Zeilen hängt
 von der Ratenlaufzeit ab und ist für die Einmalzahlung nicht belegt
 (er geht in keine Summe ein, „eingerechnet: nein").
+
+Ist eine Kombination nicht eindeutig (doppelte Laufzeit,
+widersprüchliche Schwesterzeilen, Einmalzahlung nicht belegt),
+entsteht keine Zeile, sondern ein strukturierter Ausgang
+`keine_zeilen` mit Grund in congstar.json - das Tor entscheidet
+dann (ROT mit Grund, wenn die Zeile gestern stand), statt dass
+der Lauf vor dem Tor abbricht.
 
 Summen rechnet dieses Skript NICHT - das macht
 `neu_berechnen.py` mit der einen Rechnung (`kosten_ueber`,
@@ -32,7 +43,6 @@ from __future__ import annotations
 
 import csv
 import json
-import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -43,8 +53,8 @@ SCHLUESSEL = (
     "geraet", "speicher_gb", "farbe", "tarif_name", "tarif_id",
     "netz", "kundengruppe",
 )
-# Felder, in denen die 24- und die 36-Monate-Schwesterzeile
-# übereinstimmen müssen - sonst ist die Kombination nicht eindeutig.
+# Felder, in denen alle Schwesterzeilen übereinstimmen müssen -
+# sonst ist die Kombination nicht eindeutig.
 GLEICH = (
     "einmalzahlung_mit_tarif", "geraet_gesamtbetrag", "anschlusspreis",
     "tarif_monatlich", "tarif_bindung_monate", "tarif_listenpreis",
@@ -52,42 +62,62 @@ GLEICH = (
 )
 
 
-def main() -> int:
-    pfad = TEILE / "congstar.csv"
-    with open(pfad, newline="", encoding="utf-8") as f:
-        leser = csv.DictReader(f)
-        spalten = list(leser.fieldnames or [])
-        zeilen = list(leser)
-    if any((z.get("zahlweise") or "") == "Einmalzahlung mit Tarif"
-           for z in zeilen):
-        print("ABBRUCH - congstar.csv hat schon Einmalzahlungs-Zeilen.")
-        return 1
+def _ausgang(schluessel: tuple, vorlage: dict, grund: str) -> dict:
+    return {
+        "geraet": schluessel[0],
+        "tarif_name": schluessel[3],
+        "kundengruppe": schluessel[6] or "Standard",
+        "speicher_gb": schluessel[1],
+        "farbe": schluessel[2],
+        "zahlweise": "Einmalzahlung mit Tarif",
+        "laufzeit_monate": "",
+        "ausgang": "keine_zeilen",
+        "grund": grund,
+        "url": vorlage.get("quelle_url") or "",
+    }
+
+
+def einmalzeilen(zeilen: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Einmalzahlungs-Zeilen plus Ausgänge für Kombinationen ohne
+    eindeutige Vorlage. Eine fehlende Ratenlaufzeit (nur 24 oder
+    nur 36 Monate genannt) ist kein Fehler."""
     gruppen: dict[tuple, list[dict]] = defaultdict(list)
     for zeile in zeilen:
         gruppen[tuple(zeile.get(k) or "" for k in SCHLUESSEL)].append(zeile)
     neu: list[dict] = []
+    ausgaenge: list[dict] = []
     for schluessel, geschwister in sorted(gruppen.items()):
-        laufzeiten = sorted(z.get("laufzeit_monate") or ""
-                            for z in geschwister)
-        if laufzeiten != ["24", "36"]:
-            print(f"ABBRUCH - {schluessel}: Laufzeiten {laufzeiten} "
-                  "statt ['24', '36'].")
-            return 1
-        vorlage = next(z for z in geschwister
-                       if z.get("laufzeit_monate") == "24")
-        andere = next(z for z in geschwister
-                      if z.get("laufzeit_monate") == "36")
-        for feld in GLEICH:
-            if (vorlage.get(feld) or "") != (andere.get(feld) or ""):
-                print(f"ABBRUCH - {schluessel}: {feld} weicht ab "
-                      f"({vorlage.get(feld)!r} vs {andere.get(feld)!r}).")
-                return 1
+        laufzeiten = [z.get("laufzeit_monate") or "" for z in geschwister]
+        vorlage = min(
+            geschwister,
+            key=lambda z: (z.get("laufzeit_monate") != "24",
+                           int(z["laufzeit_monate"])
+                           if (z.get("laufzeit_monate") or "").isdigit()
+                           else 999))
+        if len(set(laufzeiten)) != len(laufzeiten) or "" in laufzeiten:
+            ausgaenge.append(_ausgang(
+                schluessel, vorlage,
+                "Einmalzahlung nicht eindeutig: Laufzeiten "
+                f"{sorted(laufzeiten)}"))
+            continue
+        abweichung = next(
+            (feld for feld in GLEICH for z in geschwister
+             if (z.get(feld) or "") != (vorlage.get(feld) or "")),
+            None)
+        if abweichung:
+            ausgaenge.append(_ausgang(
+                schluessel, vorlage,
+                f"Einmalzahlung nicht eindeutig: {abweichung} "
+                "weicht zwischen den Schwesterzeilen ab"))
+            continue
         einmal = (vorlage.get("einmalzahlung_mit_tarif") or "").strip()
         gesamtbetrag = (vorlage.get("geraet_gesamtbetrag") or "").strip()
         if not einmal or einmal != gesamtbetrag:
-            print(f"ABBRUCH - {schluessel}: Einmalzahlung {einmal!r} "
-                  f"gegen Gesamtbetrag {gesamtbetrag!r}.")
-            return 1
+            ausgaenge.append(_ausgang(
+                schluessel, vorlage,
+                f"Einmalzahlung {einmal!r} gegen Gesamtbetrag "
+                f"{gesamtbetrag!r} nicht belegt"))
+            continue
         zeile = dict(vorlage)
         zeile["zahlweise"] = "Einmalzahlung mit Tarif"
         zeile["laufzeit_monate"] = ""
@@ -101,6 +131,20 @@ def main() -> int:
         zeile["luecke"] = ""
         zeile["aktionen"] = ""
         neu.append(zeile)
+    return neu, ausgaenge
+
+
+def main() -> int:
+    pfad = TEILE / "congstar.csv"
+    with open(pfad, newline="", encoding="utf-8") as f:
+        leser = csv.DictReader(f)
+        spalten = list(leser.fieldnames or [])
+        zeilen = list(leser)
+    if any((z.get("zahlweise") or "") == "Einmalzahlung mit Tarif"
+           for z in zeilen):
+        print("ABBRUCH - congstar.csv hat schon Einmalzahlungs-Zeilen.")
+        return 1
+    neu, ausgaenge = einmalzeilen(zeilen)
     zeilen.extend(neu)
     with open(pfad, "w", newline="", encoding="utf-8") as f:
         schreiber = csv.DictWriter(f, fieldnames=spalten)
@@ -114,11 +158,16 @@ def main() -> int:
         k: v for k, v in (bericht.get("luecken") or {}).items()
         if k != "Einmalzahlung mit Tarif nicht belegt"
     }
+    for ausgang in ausgaenge:
+        grund = ausgang["grund"]
+        bericht["luecken"][grund] = bericht["luecken"].get(grund, 0) + 1
+    bericht["ausgaenge"] = list(bericht.get("ausgaenge") or []) + ausgaenge
     with open(bericht_pfad, "w", encoding="utf-8") as f:
         json.dump(bericht, f, ensure_ascii=False, indent=2)
-    print(f"congstar: {len(neu)} Einmalzahlungs-Zeilen dazu "
-          f"({len(zeilen)} Zeilen insgesamt, Summen rechnet "
-          "neu_berechnen.py).")
+    print(f"congstar: {len(neu)} Einmalzahlungs-Zeilen dazu, "
+          f"{len(ausgaenge)} Kombinationen ohne eindeutige Vorlage "
+          f"als Ausgang benannt ({len(zeilen)} Zeilen insgesamt, "
+          "Summen rechnet neu_berechnen.py).")
     return 0
 
 

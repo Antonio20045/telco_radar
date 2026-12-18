@@ -198,7 +198,13 @@ def _congstar_fall(monkeypatch, neuabruf_speicher, status=200):
         "varianten": [{"speicher_gb": 256, "farbe": "fog"}]}]}}
 
     def lies_buendel(text, url=""):
-        return [{"speicher_gb": s} for s in neuabruf_speicher]
+        # Satzform wie der echte Leser: Variante, Tarif, Laufzeit.
+        return [{"speicher_gb": s,
+                 "farbe": "fog" if s == 256 else "obsidian",
+                 "tarif_name": "Allnet Flat M",
+                 "laufzeit_monate": 24,
+                 "einmalzahlung_mit_tarif": 999.0}
+                for s in neuabruf_speicher]
 
     monkeypatch.setattr(tor.congstar, "lies_buendel", lies_buendel)
     # Übersicht führt das Modell weiter: kein Modellwegfall.
