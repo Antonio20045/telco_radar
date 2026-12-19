@@ -27,36 +27,7 @@ Tabelle: 10029 Zeilen, 9957 mit Gesamtkosten.
 - [Tarifwelt, Regel 2] 1 Sitemap-Modelle ohne Listeneintrag, lieferbar, bewusst noch nicht aufgenommen (Entscheidung 11.12.2026), heute frisch belegt nicht lieferbar (jede Speicherstufe available:false) - benannte Lücke, täglich geprüft: ['Xiaomi Redmi Note 14 Pro Plus (xiaomi/redmi-note-14-pro-plus-5g)'].
 - [Tarifwelt, Regel 2] 5 Sitemap-Modelle ohne Listeneintrag, frisch belegt nicht lieferbar (jede Speicherstufe available:false): ['google/pixel-10-pro', 'samsung/galaxy-a17', 'samsung/galaxy-a26', 'xiaomi/redmi-note-14-5g', 'xiaomi/redmi-note-15-5g'].
 - [Tarifwelt, Regel 2] Listenmodell apple/iphone-duo steht nicht in der Sitemap und hat keine Zeilen (benannt: Uebersicht nicht lesbar).
-- [alle, Regel 7] 28 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil M', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil M', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil M']
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 15GB (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 25GB (02033e) (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 25GB (12c3e6) (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 50GB (440c61) (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 50GB (722b21) (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil L 5G (0e7228) (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil L 5G (56fd45) (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil M 5G (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil XL 5G (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil XL Young 5G (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Allnet Flat 200GB (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Allnet Flat 20GB (19ff68) (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Allnet Flat 20GB (5e9a72) (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Allnet Flat 75GB (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Mobil L (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Mobil M (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Mobil S (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Mobil XL (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / VF Allnet Unlimited Advanced 100 (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Allnet Flat 35 GB (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select M (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select M mit Smartphone 10 (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select M mit Smartphone 5 (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select S (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select S mit Smartphone 10 (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select S mit Smartphone 5 (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select XS (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 32 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Xiaomi 17 Ultra 512 GB starlit-green / MagentaMobil XS', 'Telekom Xiaomi 17 Ultra 512 GB starlit-green / MagentaMobil XS', 'Telekom Xiaomi 17 Ultra 512 GB starlit-green / MagentaMobil XS']
 
 ## ROT - Lauf scheitert, keine Tabelle freigegeben
 
@@ -73,7 +44,6 @@ Tabelle: 10029 Zeilen, 9957 mit Gesamtkosten.
 - [Vodafone, OK] Vodafone Fairphone 6 / GigaMobil Young M: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen).
 - [Vodafone, OK] Vodafone Fairphone 6 / GigaMobil Young M: Geräte-Gesamtbetrag des Shops 541.0 € stimmt mit der Tabelle überein.
 - [Tarifwelt, OK] Tarifwelt Apple iPhone 17 Pro / Magenta Mobil XL Young 5G: Shop-Summe 85.93 € + 24 x 84.95 € = 2124.73 € stimmt mit der Tabelle überein.
-- [alle, LUECKE] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil XL Young 5G (steht nicht mehr in der Shop-Liste).
 
 ## Geprüft und in Ordnung
 
