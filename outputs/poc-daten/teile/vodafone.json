@@ -3,7 +3,7 @@
   "modelle_soll": 45,
   "anzahl_laut_shop": 45,
   "geraeteliste": {
-    "stand": "2026-12-18",
+    "stand": "2026-12-19",
     "anzahl_laut_shop": 45,
     "modelle": [
       {
@@ -233,37 +233,15 @@
       }
     ]
   },
-  "zaehlbasis": "45 von 45 aus der Geräteliste (api.vodafone.de), Stand 2026-12-18",
+  "zaehlbasis": "45 von 45 aus der Geräteliste (api.vodafone.de), Stand 2026-12-19",
   "modelle_gelesen": 45,
   "zeilen": 2892,
   "zeilen_mit_gesamtkosten": 2892,
   "young_zeilen": 1096,
   "veraenderungen_gegen_vortag": {
     "status": "verglichen",
-    "zeilen_gestern": 2913,
-    "verschwunden": [
-      "Samsung Galaxy S26+ / 256 / white / GigaMobil Young M / young / Raten 12 Monate / 12",
-      "Samsung Galaxy S26+ / 256 / white / GigaMobil Young M / young / Raten 24 Monate / 24",
-      "Samsung Galaxy S26+ / 256 / white / GigaMobil Young M / young / Raten 36 Monate / 36",
-      "Samsung Galaxy S26+ / 256 / white / GigaMobil Young XL / young / Raten 12 Monate / 12",
-      "Samsung Galaxy S26+ / 256 / white / GigaMobil Young XL / young / Raten 24 Monate / 24",
-      "Samsung Galaxy S26+ / 256 / white / GigaMobil Young XL / young / Raten 36 Monate / 36",
-      "Samsung Galaxy S26+ / 256 / white / GigaMobil Young XS / young / Raten 12 Monate / 12",
-      "Samsung Galaxy S26+ / 256 / white / GigaMobil Young XS / young / Raten 24 Monate / 24",
-      "Samsung Galaxy S26+ / 256 / white / Mobil L / Standard / Raten 12 Monate / 12",
-      "Samsung Galaxy S26+ / 256 / white / Mobil L / Standard / Raten 24 Monate / 24",
-      "Samsung Galaxy S26+ / 256 / white / Mobil L / Standard / Raten 36 Monate / 36",
-      "Samsung Galaxy S26+ / 256 / white / Mobil M / Standard / Raten 12 Monate / 12",
-      "Samsung Galaxy S26+ / 256 / white / Mobil M / Standard / Raten 24 Monate / 24",
-      "Samsung Galaxy S26+ / 256 / white / Mobil M / Standard / Raten 36 Monate / 36",
-      "Samsung Galaxy S26+ / 256 / white / Mobil S / Standard / Raten 12 Monate / 12",
-      "Samsung Galaxy S26+ / 256 / white / Mobil S / Standard / Raten 24 Monate / 24",
-      "Samsung Galaxy S26+ / 256 / white / Mobil XL / Standard / Raten 12 Monate / 12",
-      "Samsung Galaxy S26+ / 256 / white / Mobil XL / Standard / Raten 24 Monate / 24",
-      "Samsung Galaxy S26+ / 256 / white / Mobil XL / Standard / Raten 36 Monate / 36",
-      "Samsung Galaxy S26+ / 256 / white / Mobil XS / Standard / Raten 12 Monate / 12",
-      "Samsung Galaxy S26+ / 256 / white / Mobil XS / Standard / Raten 24 Monate / 24"
-    ],
+    "zeilen_gestern": 2892,
+    "verschwunden": [],
     "neu": [],
     "gleiche_zeile_andere_summe": []
   },
@@ -277,7 +255,7 @@
   },
   "zweite_liste": {
     "quelle": "https://www.vodafone.de/feed/google_sitemap.xml",
-    "stand": "2026-12-18",
+    "stand": "2026-12-19",
     "status": "gelesen",
     "handys_seiten": 38,
     "modelle_mit_handys_seite": 37,

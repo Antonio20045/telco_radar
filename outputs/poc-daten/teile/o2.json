@@ -2,7 +2,7 @@
   "anbieter": "o2",
   "modelle_soll": 71,
   "modelle_gelesen": 71,
-  "zaehlbasis": "71 von 71 aus dem Katalog, Stand 2026-12-18",
+  "zaehlbasis": "71 von 71 aus dem Katalog, Stand 2026-12-19",
   "zeilen": 3528,
   "zeilen_mit_gesamtkosten": 3456,
   "luecken": {
@@ -1566,7 +1566,7 @@
     "frist": 0
   },
   "pruefungen": {
-    "gemessen_am": "2026-12-18",
+    "gemessen_am": "2026-12-19",
     "sitemap": {
       "status": "gelesen",
       "url": "https://www.o2online.de/e-shop/sitemap.xml",
@@ -1576,6 +1576,10 @@
       "katalog_modelle": 63,
       "nur_sitemap": [
         {
+          "slug": "samsung-galaxy-s26-ultra-mit-buds4",
+          "grund": "Handy mit Zubehoer-Bundle"
+        },
+        {
           "slug": "apple-iphone-18-pro-mit-airpods-pro-3",
           "grund": "Handy mit Zubehoer-Bundle"
         },
@@ -1584,15 +1588,7 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "samsung-galaxy-s26-ultra-mit-buds4",
-          "grund": "Handy mit Zubehoer-Bundle"
-        },
-        {
           "slug": "apple-airpods-max-2",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-ipad-11gen-a16-5g",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -1604,15 +1600,7 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-ipad-11gen-a16-wifi",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-ipad-air-13-m4-wifi",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-ipad-air-11-m4-5g",
+          "slug": "apple-macbook-air-15-m5",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -1620,11 +1608,11 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "samsung-galaxy-tab-s11-5g",
+          "slug": "apple-ipad-air-13-m4-wifi",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-ipad-pro-13-m5-wifi",
+          "slug": "apple-ipad-11gen-a16-wifi",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -1632,7 +1620,11 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-ipad-air-11-m4-wifi",
+          "slug": "apple-ipad-air-11-m4-5g",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-ipad-11gen-a16-5g",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -1644,11 +1636,7 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "samsung-galaxy-tab-s12-ultra-5g",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-macbook-air-15-m5",
+          "slug": "samsung-galaxy-tab-s11-5g",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -1656,7 +1644,19 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
+          "slug": "apple-ipad-pro-13-m5-wifi",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-tab-s12-ultra-5g",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
           "slug": "apple-ipad-pro-11-m5-wifi",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-ipad-air-11-m4-wifi",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -1664,51 +1664,11 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "meta-quest-3s",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "samsung-galaxy-watch8-classic-46-lte",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-watch-ultra-4-5g-schwarz",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "meta-rayban-gen2-wayfarer-ts-gen2",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "meta-quest-3",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "samsung-galaxy-watch-ultra2",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-watch-ultra-3-schwarz",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "samsung-galaxy-watch9-lte-44mm",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "samsung-galaxy-buds4",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-watch-s12-5g-42-alu",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
           "slug": "apple-watch-s12-gps-42-alu",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-watch-ultra-4-5g-natur",
+          "slug": "samsung-galaxy-watch9-lte-44mm",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -1720,7 +1680,15 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "xplora-x6-play-kidswatch-2025",
+          "slug": "apple-watch-ultra-4-5g-schwarz",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "meta-quest-3",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-s12-5g-42-alu",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -1728,11 +1696,43 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "samsung-galaxy-buds4-pro",
+          "slug": "samsung-galaxy-watch-ultra2",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-watch8-classic-46-lte",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "xplora-x6-play-kidswatch-2025",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "meta-quest-3s",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
           "slug": "apple-watch-s12-5g-46-alu",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-ultra-3-schwarz",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-buds4",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "meta-rayban-gen2-wayfarer-ts-gen2",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-ultra-4-5g-natur",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-buds4-pro",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         }
       ],
@@ -1867,10 +1867,10 @@
     ]
   },
   "nachmessung": {
-    "gemessen_am": "2026-12-18",
-    "adressen_gemessen": 16,
+    "gemessen_am": "2026-12-19",
+    "adressen_gemessen": 0,
     "zaehler": {
-      "gemessen": 16,
+      "gemessen": 0,
       "widerspricht": 0,
       "nicht_gelesen": 0,
       "fehler": 0
