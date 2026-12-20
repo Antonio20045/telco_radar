@@ -9,6 +9,8 @@
   "summen_probe_zeilen": 1346,
   "summen_probe_einmal_zeilen": 495,
   "luecken": {
+    "Telekom Apple iPhone 17: nur 256 GB gelesen, 512 GB ohne eigene Seitenadresse": 1,
+    "Telekom Apple iPhone 17: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
     "Telekom Apple iPhone 18 Pro: nur 256 GB gelesen, 512 GB, 1 TB, 2 TB ohne eigene Seitenadresse": 1,
     "Telekom Apple iPhone 18 Pro: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
     "Telekom Google Pixel 11 Pro: 512 GB (NOT_AVAILABLE) nicht vorrätig": 1,
@@ -76,26 +78,26 @@
     "Telekom Telekom T Phone 3 XL: Ratenstufe 24 fehlt": 1,
     "Telekom Telekom T Phone 3 XL: Ratenstufe 36 fehlt": 1,
     "Telekom Telekom T Phone 3: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
+    "Telekom Google Pixel 11 Pro Fold: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
     "Telekom Apple iPhone Air: 256 GB (OUT_OF_STOCK), 512 GB (OUT_OF_STOCK), 1 TB (OUT_OF_STOCK) nicht vorrätig": 1,
     "Telekom Apple iPhone Air: Farben Space Schwarz (OUT_OF_STOCK), Himmelblau (OUT_OF_STOCK), Lichtgold (OUT_OF_STOCK), Wolkenweiß (OUT_OF_STOCK) nicht vorrätig": 1,
     "Telekom Apple iPhone Air: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
-    "Telekom Fairphone (Gen. 6+): keine Vertragslaufzeit (agreement00) nicht belegt": 1,
-    "Telekom Google Pixel 11 Pro Fold: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
     "Telekom Samsung Galaxy Z Fold8: nur 256 GB gelesen, 512 GB ohne eigene Seitenadresse": 1,
     "Telekom Samsung Galaxy Z Fold8: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
     "Telekom Xiaomi Redmi Note 17 Pro 5G XL: Ratenstufe 24 fehlt": 1,
     "Telekom Xiaomi Redmi Note 17 Pro 5G XL: Ratenstufe 36 fehlt": 1,
     "Telekom Xiaomi Redmi Note 17 Pro 5G: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
+    "Telekom Fairphone (Gen. 6+): keine Vertragslaufzeit (agreement00) nicht belegt": 1,
     "Telekom Samsung Galaxy A27 L: Ratenstufe 36 fehlt": 1,
     "Telekom Samsung Galaxy A27 XL: Ratenstufe 12 fehlt": 1,
     "Telekom Samsung Galaxy A27 XL: Ratenstufe 24 fehlt": 1,
     "Telekom Samsung Galaxy A27 XL: Ratenstufe 36 fehlt": 1,
     "Telekom Samsung Galaxy A27: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
-    "Telekom Samsung Galaxy S25 FE: 256 GB (OUT_OF_STOCK) nicht vorrätig": 1,
-    "Telekom Samsung Galaxy S25 FE: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
     "Telekom Google Pixel 10a: 128 GB (OUT_OF_STOCK) nicht vorrätig": 1,
     "Telekom Google Pixel 10a: Farben Lavender (OUT_OF_STOCK), Fog (OUT_OF_STOCK) nicht vorrätig": 1,
     "Telekom Google Pixel 10a: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
+    "Telekom Samsung Galaxy S25 FE: 256 GB (OUT_OF_STOCK) nicht vorrätig": 1,
+    "Telekom Samsung Galaxy S25 FE: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
     "Telekom Apple iPhone 15 Erneuert: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
     "Telekom Google Pixel 11 Pro XL: nur 256 GB gelesen, 512 GB ohne eigene Seitenadresse": 1,
     "Telekom Google Pixel 11 Pro XL: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
@@ -130,14 +132,12 @@
     "Telekom Samsung Galaxy S25: Farben Mint (OUT_OF_STOCK) nicht vorrätig": 1,
     "Telekom Samsung Galaxy S25: nur 128 GB gelesen, 256 GB ohne eigene Seitenadresse": 1,
     "Telekom Samsung Galaxy S25: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
-    "Telekom Samsung Galaxy A57 5G: nur 128 GB gelesen, 256 GB ohne eigene Seitenadresse": 1,
-    "Telekom Samsung Galaxy A57 5G: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
     "Telekom Samsung Galaxy S26: Farben Sky Blue (OUT_OF_STOCK), Cobalt Violet (OUT_OF_STOCK) nicht vorrätig": 1,
     "Telekom Samsung Galaxy S26: nur 256 GB gelesen, 512 GB ohne eigene Seitenadresse": 1,
     "Telekom Samsung Galaxy S26: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
     "Telekom Samsung Galaxy XCover7 Pro Enterprise Edition: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
-    "Telekom Apple iPhone 17: nur 256 GB gelesen, 512 GB ohne eigene Seitenadresse": 1,
-    "Telekom Apple iPhone 17: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
+    "Telekom Samsung Galaxy A57 5G: nur 128 GB gelesen, 256 GB ohne eigene Seitenadresse": 1,
+    "Telekom Samsung Galaxy A57 5G: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
     "Telekom Samsung Galaxy Z Flip8: nur 256 GB gelesen, 512 GB ohne eigene Seitenadresse": 1,
     "Telekom Samsung Galaxy Z Flip8: keine Vertragslaufzeit (agreement00) nicht belegt": 1,
     "Telekom Apple iPhone 17 Pro: 256 GB (OUT_OF_STOCK), 512 GB (OUT_OF_STOCK) nicht vorrätig": 1,
@@ -275,6 +275,10 @@
       "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-16-plus/"
     },
     {
+      "name": "Apple iPhone 17",
+      "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-17/"
+    },
+    {
       "name": "Apple iPhone 17 Pro",
       "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-17-pro/"
     },
@@ -393,10 +397,6 @@
     {
       "name": "Samsung Galaxy XCover7 Pro Enterprise Edition",
       "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-xcover7-pro-enterprise-edition/"
-    },
-    {
-      "name": "Samsung Galaxy Z Flip8",
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-flip8/"
     },
     {
       "name": "Samsung Galaxy Z Fold7",
@@ -2144,87 +2144,184 @@
   "varianten_je_modell": [
     {
       "geraet": "Apple iPhone 17",
+      "tarif_name": "MagentaMobil XS",
+      "kundengruppe": "Standard",
+      "speicher_ausgewaehlt": 256,
+      "farbe_ausgewaehlt": "Lavendel",
+      "speicher_angeboten": [
+        256,
+        512
+      ],
+      "speicher_nicht_vorraetig": [],
+      "farben_angeboten": [
+        "Schwarz",
+        "Nebelblau",
+        "Salbei",
+        "Lavendel",
+        "Weiß"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-17/?tariffId=MF_17779"
+    },
+    {
+      "geraet": "Apple iPhone 17",
+      "tarif_name": "MagentaMobil S",
+      "kundengruppe": "Standard",
+      "speicher_ausgewaehlt": 256,
+      "farbe_ausgewaehlt": "Lavendel",
+      "speicher_angeboten": [
+        256,
+        512
+      ],
+      "speicher_nicht_vorraetig": [],
+      "farben_angeboten": [
+        "Schwarz",
+        "Nebelblau",
+        "Salbei",
+        "Lavendel",
+        "Weiß"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-17/?tariffId=MF_17785"
+    },
+    {
+      "geraet": "Apple iPhone 17",
+      "tarif_name": "MagentaMobil M",
+      "kundengruppe": "Standard",
+      "speicher_ausgewaehlt": 256,
+      "farbe_ausgewaehlt": "Lavendel",
+      "speicher_angeboten": [
+        256,
+        512
+      ],
+      "speicher_nicht_vorraetig": [],
+      "farben_angeboten": [
+        "Schwarz",
+        "Nebelblau",
+        "Salbei",
+        "Lavendel",
+        "Weiß"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-17/?tariffId=MF_17791"
+    },
+    {
+      "geraet": "Apple iPhone 17",
+      "tarif_name": "MagentaMobil L",
+      "kundengruppe": "Standard",
+      "speicher_ausgewaehlt": 256,
+      "farbe_ausgewaehlt": "Lavendel",
+      "speicher_angeboten": [
+        256,
+        512
+      ],
+      "speicher_nicht_vorraetig": [],
+      "farben_angeboten": [
+        "Schwarz",
+        "Nebelblau",
+        "Salbei",
+        "Lavendel",
+        "Weiß"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-17/?tariffId=MF_17797"
+    },
+    {
+      "geraet": "Apple iPhone 17",
+      "tarif_name": "MagentaMobil XL",
+      "kundengruppe": "Standard",
+      "speicher_ausgewaehlt": 256,
+      "farbe_ausgewaehlt": "Lavendel",
+      "speicher_angeboten": [
+        256,
+        512
+      ],
+      "speicher_nicht_vorraetig": [],
+      "farben_angeboten": [
+        "Schwarz",
+        "Nebelblau",
+        "Salbei",
+        "Lavendel",
+        "Weiß"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-17/?tariffId=MF_17803"
+    },
+    {
+      "geraet": "Samsung Galaxy Z Flip8",
       "tarif_name": "MagentaMobil S Young",
       "kundengruppe": "young",
       "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Lavendel",
+      "farbe_ausgewaehlt": "Pink",
       "speicher_angeboten": [
         256,
         512
       ],
       "speicher_nicht_vorraetig": [],
       "farben_angeboten": [
-        "Schwarz",
-        "Nebelblau",
-        "Salbei",
-        "Lavendel",
-        "Weiß"
+        "Graphite",
+        "Pink",
+        "Cream"
       ],
       "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-17/?tariffId=MF_17731&tariffCategoryId=page-1679"
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-flip8/?tariffId=MF_17731&tariffCategoryId=page-1679"
     },
     {
-      "geraet": "Apple iPhone 17",
+      "geraet": "Samsung Galaxy Z Flip8",
       "tarif_name": "MagentaMobil M Young",
       "kundengruppe": "young",
       "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Lavendel",
+      "farbe_ausgewaehlt": "Pink",
       "speicher_angeboten": [
         256,
         512
       ],
       "speicher_nicht_vorraetig": [],
       "farben_angeboten": [
-        "Schwarz",
-        "Nebelblau",
-        "Salbei",
-        "Lavendel",
-        "Weiß"
+        "Graphite",
+        "Pink",
+        "Cream"
       ],
       "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-17/?tariffId=MF_17737&tariffCategoryId=page-1679"
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-flip8/?tariffId=MF_17737&tariffCategoryId=page-1679"
     },
     {
-      "geraet": "Apple iPhone 17",
+      "geraet": "Samsung Galaxy Z Flip8",
       "tarif_name": "MagentaMobil L Young",
       "kundengruppe": "young",
       "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Lavendel",
+      "farbe_ausgewaehlt": "Pink",
       "speicher_angeboten": [
         256,
         512
       ],
       "speicher_nicht_vorraetig": [],
       "farben_angeboten": [
-        "Schwarz",
-        "Nebelblau",
-        "Salbei",
-        "Lavendel",
-        "Weiß"
+        "Graphite",
+        "Pink",
+        "Cream"
       ],
       "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-17/?tariffId=MF_17743&tariffCategoryId=page-1679"
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-flip8/?tariffId=MF_17743&tariffCategoryId=page-1679"
     },
     {
-      "geraet": "Apple iPhone 17",
+      "geraet": "Samsung Galaxy Z Flip8",
       "tarif_name": "MagentaMobil XL Young",
       "kundengruppe": "young",
       "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Lavendel",
+      "farbe_ausgewaehlt": "Pink",
       "speicher_angeboten": [
         256,
         512
       ],
       "speicher_nicht_vorraetig": [],
       "farben_angeboten": [
-        "Schwarz",
-        "Nebelblau",
-        "Salbei",
-        "Lavendel",
-        "Weiß"
+        "Graphite",
+        "Pink",
+        "Cream"
       ],
       "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-17/?tariffId=MF_17749&tariffCategoryId=page-1679"
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-flip8/?tariffId=MF_17749&tariffCategoryId=page-1679"
     },
     {
       "geraet": "Apple iPhone 18 Pro",
@@ -4498,7 +4595,7 @@
       "tarif_name": "MagentaMobil S",
       "kundengruppe": "Standard",
       "speicher_ausgewaehlt": 512,
-      "farbe_ausgewaehlt": "Black",
+      "farbe_ausgewaehlt": "Starlit Green",
       "speicher_angeboten": [
         512
       ],
@@ -4549,7 +4646,7 @@
       "tarif_name": "MagentaMobil XL",
       "kundengruppe": "Standard",
       "speicher_ausgewaehlt": 512,
-      "farbe_ausgewaehlt": "Starlit Green",
+      "farbe_ausgewaehlt": "Black",
       "speicher_angeboten": [
         512
       ],
@@ -4640,6 +4737,86 @@
       ],
       "farben_nicht_vorraetig": [],
       "url": "https://www.telekom.de/shop/geraet/telekom/telekom-t-phone-3/?tariffId=MF_17803"
+    },
+    {
+      "geraet": "Google Pixel 11 Pro Fold",
+      "tarif_name": "MagentaMobil XS",
+      "kundengruppe": "Standard",
+      "speicher_ausgewaehlt": 256,
+      "farbe_ausgewaehlt": "Obsidian",
+      "speicher_angeboten": [
+        256
+      ],
+      "speicher_nicht_vorraetig": [],
+      "farben_angeboten": [
+        "Obsidian"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/google/google-pixel-11-pro-fold/?tariffId=MF_17779"
+    },
+    {
+      "geraet": "Google Pixel 11 Pro Fold",
+      "tarif_name": "MagentaMobil S",
+      "kundengruppe": "Standard",
+      "speicher_ausgewaehlt": 256,
+      "farbe_ausgewaehlt": "Obsidian",
+      "speicher_angeboten": [
+        256
+      ],
+      "speicher_nicht_vorraetig": [],
+      "farben_angeboten": [
+        "Obsidian"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/google/google-pixel-11-pro-fold/?tariffId=MF_17785"
+    },
+    {
+      "geraet": "Google Pixel 11 Pro Fold",
+      "tarif_name": "MagentaMobil M",
+      "kundengruppe": "Standard",
+      "speicher_ausgewaehlt": 256,
+      "farbe_ausgewaehlt": "Obsidian",
+      "speicher_angeboten": [
+        256
+      ],
+      "speicher_nicht_vorraetig": [],
+      "farben_angeboten": [
+        "Obsidian"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/google/google-pixel-11-pro-fold/?tariffId=MF_17791"
+    },
+    {
+      "geraet": "Google Pixel 11 Pro Fold",
+      "tarif_name": "MagentaMobil L",
+      "kundengruppe": "Standard",
+      "speicher_ausgewaehlt": 256,
+      "farbe_ausgewaehlt": "Obsidian",
+      "speicher_angeboten": [
+        256
+      ],
+      "speicher_nicht_vorraetig": [],
+      "farben_angeboten": [
+        "Obsidian"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/google/google-pixel-11-pro-fold/?tariffId=MF_17797"
+    },
+    {
+      "geraet": "Google Pixel 11 Pro Fold",
+      "tarif_name": "MagentaMobil XL",
+      "kundengruppe": "Standard",
+      "speicher_ausgewaehlt": 256,
+      "farbe_ausgewaehlt": "Obsidian",
+      "speicher_angeboten": [
+        256
+      ],
+      "speicher_nicht_vorraetig": [],
+      "farben_angeboten": [
+        "Obsidian"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/google/google-pixel-11-pro-fold/?tariffId=MF_17803"
     },
     {
       "geraet": "Apple iPhone Air",
@@ -4745,166 +4922,6 @@
         "Wolkenweiß"
       ],
       "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-air/?tariffId=MF_17803"
-    },
-    {
-      "geraet": "Fairphone (Gen. 6+)",
-      "tarif_name": "MagentaMobil XS",
-      "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Forest Grün",
-      "speicher_angeboten": [
-        256
-      ],
-      "speicher_nicht_vorraetig": [],
-      "farben_angeboten": [
-        "Forest Grün"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/fairphone/fairphone-gen-6plus/?tariffId=MF_17779"
-    },
-    {
-      "geraet": "Fairphone (Gen. 6+)",
-      "tarif_name": "MagentaMobil S",
-      "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Forest Grün",
-      "speicher_angeboten": [
-        256
-      ],
-      "speicher_nicht_vorraetig": [],
-      "farben_angeboten": [
-        "Forest Grün"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/fairphone/fairphone-gen-6plus/?tariffId=MF_17785"
-    },
-    {
-      "geraet": "Fairphone (Gen. 6+)",
-      "tarif_name": "MagentaMobil M",
-      "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Forest Grün",
-      "speicher_angeboten": [
-        256
-      ],
-      "speicher_nicht_vorraetig": [],
-      "farben_angeboten": [
-        "Forest Grün"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/fairphone/fairphone-gen-6plus/?tariffId=MF_17791"
-    },
-    {
-      "geraet": "Fairphone (Gen. 6+)",
-      "tarif_name": "MagentaMobil L",
-      "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Forest Grün",
-      "speicher_angeboten": [
-        256
-      ],
-      "speicher_nicht_vorraetig": [],
-      "farben_angeboten": [
-        "Forest Grün"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/fairphone/fairphone-gen-6plus/?tariffId=MF_17797"
-    },
-    {
-      "geraet": "Fairphone (Gen. 6+)",
-      "tarif_name": "MagentaMobil XL",
-      "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Forest Grün",
-      "speicher_angeboten": [
-        256
-      ],
-      "speicher_nicht_vorraetig": [],
-      "farben_angeboten": [
-        "Forest Grün"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/fairphone/fairphone-gen-6plus/?tariffId=MF_17803"
-    },
-    {
-      "geraet": "Google Pixel 11 Pro Fold",
-      "tarif_name": "MagentaMobil XS",
-      "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Obsidian",
-      "speicher_angeboten": [
-        256
-      ],
-      "speicher_nicht_vorraetig": [],
-      "farben_angeboten": [
-        "Obsidian"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/google/google-pixel-11-pro-fold/?tariffId=MF_17779"
-    },
-    {
-      "geraet": "Google Pixel 11 Pro Fold",
-      "tarif_name": "MagentaMobil S",
-      "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Obsidian",
-      "speicher_angeboten": [
-        256
-      ],
-      "speicher_nicht_vorraetig": [],
-      "farben_angeboten": [
-        "Obsidian"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/google/google-pixel-11-pro-fold/?tariffId=MF_17785"
-    },
-    {
-      "geraet": "Google Pixel 11 Pro Fold",
-      "tarif_name": "MagentaMobil M",
-      "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Obsidian",
-      "speicher_angeboten": [
-        256
-      ],
-      "speicher_nicht_vorraetig": [],
-      "farben_angeboten": [
-        "Obsidian"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/google/google-pixel-11-pro-fold/?tariffId=MF_17791"
-    },
-    {
-      "geraet": "Google Pixel 11 Pro Fold",
-      "tarif_name": "MagentaMobil L",
-      "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Obsidian",
-      "speicher_angeboten": [
-        256
-      ],
-      "speicher_nicht_vorraetig": [],
-      "farben_angeboten": [
-        "Obsidian"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/google/google-pixel-11-pro-fold/?tariffId=MF_17797"
-    },
-    {
-      "geraet": "Google Pixel 11 Pro Fold",
-      "tarif_name": "MagentaMobil XL",
-      "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Obsidian",
-      "speicher_angeboten": [
-        256
-      ],
-      "speicher_nicht_vorraetig": [],
-      "farben_angeboten": [
-        "Obsidian"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/google/google-pixel-11-pro-fold/?tariffId=MF_17803"
     },
     {
       "geraet": "Samsung Galaxy Z Fold8",
@@ -5087,6 +5104,86 @@
       "url": "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-pro-5g/?tariffId=MF_17803"
     },
     {
+      "geraet": "Fairphone (Gen. 6+)",
+      "tarif_name": "MagentaMobil XS",
+      "kundengruppe": "Standard",
+      "speicher_ausgewaehlt": 256,
+      "farbe_ausgewaehlt": "Forest Grün",
+      "speicher_angeboten": [
+        256
+      ],
+      "speicher_nicht_vorraetig": [],
+      "farben_angeboten": [
+        "Forest Grün"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/fairphone/fairphone-gen-6plus/?tariffId=MF_17779"
+    },
+    {
+      "geraet": "Fairphone (Gen. 6+)",
+      "tarif_name": "MagentaMobil S",
+      "kundengruppe": "Standard",
+      "speicher_ausgewaehlt": 256,
+      "farbe_ausgewaehlt": "Forest Grün",
+      "speicher_angeboten": [
+        256
+      ],
+      "speicher_nicht_vorraetig": [],
+      "farben_angeboten": [
+        "Forest Grün"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/fairphone/fairphone-gen-6plus/?tariffId=MF_17785"
+    },
+    {
+      "geraet": "Fairphone (Gen. 6+)",
+      "tarif_name": "MagentaMobil M",
+      "kundengruppe": "Standard",
+      "speicher_ausgewaehlt": 256,
+      "farbe_ausgewaehlt": "Forest Grün",
+      "speicher_angeboten": [
+        256
+      ],
+      "speicher_nicht_vorraetig": [],
+      "farben_angeboten": [
+        "Forest Grün"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/fairphone/fairphone-gen-6plus/?tariffId=MF_17791"
+    },
+    {
+      "geraet": "Fairphone (Gen. 6+)",
+      "tarif_name": "MagentaMobil L",
+      "kundengruppe": "Standard",
+      "speicher_ausgewaehlt": 256,
+      "farbe_ausgewaehlt": "Forest Grün",
+      "speicher_angeboten": [
+        256
+      ],
+      "speicher_nicht_vorraetig": [],
+      "farben_angeboten": [
+        "Forest Grün"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/fairphone/fairphone-gen-6plus/?tariffId=MF_17797"
+    },
+    {
+      "geraet": "Fairphone (Gen. 6+)",
+      "tarif_name": "MagentaMobil XL",
+      "kundengruppe": "Standard",
+      "speicher_ausgewaehlt": 256,
+      "farbe_ausgewaehlt": "Forest Grün",
+      "speicher_angeboten": [
+        256
+      ],
+      "speicher_nicht_vorraetig": [],
+      "farben_angeboten": [
+        "Forest Grün"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/fairphone/fairphone-gen-6plus/?tariffId=MF_17803"
+    },
+    {
       "geraet": "Samsung Galaxy A27",
       "tarif_name": "MagentaMobil XS",
       "kundengruppe": "Standard",
@@ -5165,96 +5262,6 @@
       ],
       "farben_nicht_vorraetig": [],
       "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a27-5g/?tariffId=MF_17803"
-    },
-    {
-      "geraet": "Samsung Galaxy S25 FE",
-      "tarif_name": "MagentaMobil XS",
-      "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 128,
-      "farbe_ausgewaehlt": "Jetblack",
-      "speicher_angeboten": [
-        128
-      ],
-      "speicher_nicht_vorraetig": [
-        256
-      ],
-      "farben_angeboten": [
-        "Jetblack"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/?tariffId=MF_17779"
-    },
-    {
-      "geraet": "Samsung Galaxy S25 FE",
-      "tarif_name": "MagentaMobil S",
-      "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 128,
-      "farbe_ausgewaehlt": "Jetblack",
-      "speicher_angeboten": [
-        128
-      ],
-      "speicher_nicht_vorraetig": [
-        256
-      ],
-      "farben_angeboten": [
-        "Jetblack"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/?tariffId=MF_17785"
-    },
-    {
-      "geraet": "Samsung Galaxy S25 FE",
-      "tarif_name": "MagentaMobil M",
-      "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 128,
-      "farbe_ausgewaehlt": "Jetblack",
-      "speicher_angeboten": [
-        128
-      ],
-      "speicher_nicht_vorraetig": [
-        256
-      ],
-      "farben_angeboten": [
-        "Jetblack"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/?tariffId=MF_17791"
-    },
-    {
-      "geraet": "Samsung Galaxy S25 FE",
-      "tarif_name": "MagentaMobil L",
-      "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 128,
-      "farbe_ausgewaehlt": "Jetblack",
-      "speicher_angeboten": [
-        128
-      ],
-      "speicher_nicht_vorraetig": [
-        256
-      ],
-      "farben_angeboten": [
-        "Jetblack"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/?tariffId=MF_17797"
-    },
-    {
-      "geraet": "Samsung Galaxy S25 FE",
-      "tarif_name": "MagentaMobil XL",
-      "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 128,
-      "farbe_ausgewaehlt": "Jetblack",
-      "speicher_angeboten": [
-        128
-      ],
-      "speicher_nicht_vorraetig": [
-        256
-      ],
-      "farben_angeboten": [
-        "Jetblack"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/?tariffId=MF_17803"
     },
     {
       "geraet": "Google Pixel 10a",
@@ -5360,6 +5367,96 @@
         "Fog"
       ],
       "url": "https://www.telekom.de/shop/geraet/google/google-pixel-10a/?tariffId=MF_17803"
+    },
+    {
+      "geraet": "Samsung Galaxy S25 FE",
+      "tarif_name": "MagentaMobil XS",
+      "kundengruppe": "Standard",
+      "speicher_ausgewaehlt": 128,
+      "farbe_ausgewaehlt": "Jetblack",
+      "speicher_angeboten": [
+        128
+      ],
+      "speicher_nicht_vorraetig": [
+        256
+      ],
+      "farben_angeboten": [
+        "Jetblack"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/?tariffId=MF_17779"
+    },
+    {
+      "geraet": "Samsung Galaxy S25 FE",
+      "tarif_name": "MagentaMobil S",
+      "kundengruppe": "Standard",
+      "speicher_ausgewaehlt": 128,
+      "farbe_ausgewaehlt": "Jetblack",
+      "speicher_angeboten": [
+        128
+      ],
+      "speicher_nicht_vorraetig": [
+        256
+      ],
+      "farben_angeboten": [
+        "Jetblack"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/?tariffId=MF_17785"
+    },
+    {
+      "geraet": "Samsung Galaxy S25 FE",
+      "tarif_name": "MagentaMobil M",
+      "kundengruppe": "Standard",
+      "speicher_ausgewaehlt": 128,
+      "farbe_ausgewaehlt": "Jetblack",
+      "speicher_angeboten": [
+        128
+      ],
+      "speicher_nicht_vorraetig": [
+        256
+      ],
+      "farben_angeboten": [
+        "Jetblack"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/?tariffId=MF_17791"
+    },
+    {
+      "geraet": "Samsung Galaxy S25 FE",
+      "tarif_name": "MagentaMobil L",
+      "kundengruppe": "Standard",
+      "speicher_ausgewaehlt": 128,
+      "farbe_ausgewaehlt": "Jetblack",
+      "speicher_angeboten": [
+        128
+      ],
+      "speicher_nicht_vorraetig": [
+        256
+      ],
+      "farben_angeboten": [
+        "Jetblack"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/?tariffId=MF_17797"
+    },
+    {
+      "geraet": "Samsung Galaxy S25 FE",
+      "tarif_name": "MagentaMobil XL",
+      "kundengruppe": "Standard",
+      "speicher_ausgewaehlt": 128,
+      "farbe_ausgewaehlt": "Jetblack",
+      "speicher_angeboten": [
+        128
+      ],
+      "speicher_nicht_vorraetig": [
+        256
+      ],
+      "farben_angeboten": [
+        "Jetblack"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/?tariffId=MF_17803"
     },
     {
       "geraet": "Apple iPhone 15 Erneuert",
@@ -6257,106 +6354,6 @@
       "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25/?tariffId=MF_17803"
     },
     {
-      "geraet": "Samsung Galaxy A57 5G",
-      "tarif_name": "MagentaMobil XS",
-      "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 128,
-      "farbe_ausgewaehlt": "Awesome Navy",
-      "speicher_angeboten": [
-        128,
-        256
-      ],
-      "speicher_nicht_vorraetig": [],
-      "farben_angeboten": [
-        "Awesome Navy",
-        "Awesome Gray",
-        "Awesome Icyblue",
-        "Awesome Lilac"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a57-5g/?tariffId=MF_17779"
-    },
-    {
-      "geraet": "Samsung Galaxy A57 5G",
-      "tarif_name": "MagentaMobil S",
-      "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 128,
-      "farbe_ausgewaehlt": "Awesome Gray",
-      "speicher_angeboten": [
-        128,
-        256
-      ],
-      "speicher_nicht_vorraetig": [],
-      "farben_angeboten": [
-        "Awesome Navy",
-        "Awesome Gray",
-        "Awesome Icyblue",
-        "Awesome Lilac"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a57-5g/?tariffId=MF_17785"
-    },
-    {
-      "geraet": "Samsung Galaxy A57 5G",
-      "tarif_name": "MagentaMobil M",
-      "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 128,
-      "farbe_ausgewaehlt": "Awesome Navy",
-      "speicher_angeboten": [
-        128,
-        256
-      ],
-      "speicher_nicht_vorraetig": [],
-      "farben_angeboten": [
-        "Awesome Navy",
-        "Awesome Gray",
-        "Awesome Icyblue",
-        "Awesome Lilac"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a57-5g/?tariffId=MF_17791"
-    },
-    {
-      "geraet": "Samsung Galaxy A57 5G",
-      "tarif_name": "MagentaMobil L",
-      "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 128,
-      "farbe_ausgewaehlt": "Awesome Gray",
-      "speicher_angeboten": [
-        128,
-        256
-      ],
-      "speicher_nicht_vorraetig": [],
-      "farben_angeboten": [
-        "Awesome Navy",
-        "Awesome Gray",
-        "Awesome Icyblue",
-        "Awesome Lilac"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a57-5g/?tariffId=MF_17797"
-    },
-    {
-      "geraet": "Samsung Galaxy A57 5G",
-      "tarif_name": "MagentaMobil XL",
-      "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 128,
-      "farbe_ausgewaehlt": "Awesome Navy",
-      "speicher_angeboten": [
-        128,
-        256
-      ],
-      "speicher_nicht_vorraetig": [],
-      "farben_angeboten": [
-        "Awesome Navy",
-        "Awesome Gray",
-        "Awesome Icyblue",
-        "Awesome Lilac"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a57-5g/?tariffId=MF_17803"
-    },
-    {
       "geraet": "Samsung Galaxy S26",
       "tarif_name": "MagentaMobil XS",
       "kundengruppe": "Standard",
@@ -6542,109 +6539,104 @@
       "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-xcover7-pro-enterprise-edition/?tariffId=MF_17803"
     },
     {
-      "geraet": "Apple iPhone 17",
+      "geraet": "Samsung Galaxy A57 5G",
       "tarif_name": "MagentaMobil XS",
       "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Lavendel",
+      "speicher_ausgewaehlt": 128,
+      "farbe_ausgewaehlt": "Awesome Navy",
       "speicher_angeboten": [
-        256,
-        512
+        128,
+        256
       ],
       "speicher_nicht_vorraetig": [],
       "farben_angeboten": [
-        "Schwarz",
-        "Nebelblau",
-        "Salbei",
-        "Lavendel",
-        "Weiß"
+        "Awesome Navy",
+        "Awesome Gray",
+        "Awesome Icyblue",
+        "Awesome Lilac"
       ],
       "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-17/?tariffId=MF_17779"
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a57-5g/?tariffId=MF_17779"
     },
     {
-      "geraet": "Apple iPhone 17",
+      "geraet": "Samsung Galaxy A57 5G",
       "tarif_name": "MagentaMobil S",
       "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Lavendel",
+      "speicher_ausgewaehlt": 128,
+      "farbe_ausgewaehlt": "Awesome Navy",
       "speicher_angeboten": [
-        256,
-        512
+        128,
+        256
       ],
       "speicher_nicht_vorraetig": [],
       "farben_angeboten": [
-        "Schwarz",
-        "Nebelblau",
-        "Salbei",
-        "Lavendel",
-        "Weiß"
+        "Awesome Navy",
+        "Awesome Gray",
+        "Awesome Icyblue",
+        "Awesome Lilac"
       ],
       "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-17/?tariffId=MF_17785"
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a57-5g/?tariffId=MF_17785"
     },
     {
-      "geraet": "Apple iPhone 17",
+      "geraet": "Samsung Galaxy A57 5G",
       "tarif_name": "MagentaMobil M",
       "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Lavendel",
+      "speicher_ausgewaehlt": 128,
+      "farbe_ausgewaehlt": "Awesome Navy",
       "speicher_angeboten": [
-        256,
-        512
+        128,
+        256
       ],
       "speicher_nicht_vorraetig": [],
       "farben_angeboten": [
-        "Schwarz",
-        "Nebelblau",
-        "Salbei",
-        "Lavendel",
-        "Weiß"
+        "Awesome Navy",
+        "Awesome Gray",
+        "Awesome Icyblue",
+        "Awesome Lilac"
       ],
       "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-17/?tariffId=MF_17791"
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a57-5g/?tariffId=MF_17791"
     },
     {
-      "geraet": "Apple iPhone 17",
+      "geraet": "Samsung Galaxy A57 5G",
       "tarif_name": "MagentaMobil L",
       "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Lavendel",
+      "speicher_ausgewaehlt": 128,
+      "farbe_ausgewaehlt": "Awesome Navy",
       "speicher_angeboten": [
-        256,
-        512
+        128,
+        256
       ],
       "speicher_nicht_vorraetig": [],
       "farben_angeboten": [
-        "Schwarz",
-        "Nebelblau",
-        "Salbei",
-        "Lavendel",
-        "Weiß"
+        "Awesome Navy",
+        "Awesome Gray",
+        "Awesome Icyblue",
+        "Awesome Lilac"
       ],
       "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-17/?tariffId=MF_17797"
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a57-5g/?tariffId=MF_17797"
     },
     {
-      "geraet": "Apple iPhone 17",
+      "geraet": "Samsung Galaxy A57 5G",
       "tarif_name": "MagentaMobil XL",
       "kundengruppe": "Standard",
-      "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Lavendel",
+      "speicher_ausgewaehlt": 128,
+      "farbe_ausgewaehlt": "Awesome Navy",
       "speicher_angeboten": [
-        256,
-        512
+        128,
+        256
       ],
       "speicher_nicht_vorraetig": [],
       "farben_angeboten": [
-        "Schwarz",
-        "Nebelblau",
-        "Salbei",
-        "Lavendel",
-        "Weiß"
+        "Awesome Navy",
+        "Awesome Gray",
+        "Awesome Icyblue",
+        "Awesome Lilac"
       ],
       "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-17/?tariffId=MF_17803"
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a57-5g/?tariffId=MF_17803"
     },
     {
       "geraet": "Samsung Galaxy Z Flip8",
@@ -9071,7 +9063,7 @@
       "tarif_name": "MagentaMobil S Young",
       "kundengruppe": "young",
       "speicher_ausgewaehlt": 512,
-      "farbe_ausgewaehlt": "Starlit Green",
+      "farbe_ausgewaehlt": "Black",
       "speicher_angeboten": [
         512
       ],
@@ -9088,7 +9080,7 @@
       "tarif_name": "MagentaMobil M Young",
       "kundengruppe": "young",
       "speicher_ausgewaehlt": 512,
-      "farbe_ausgewaehlt": "Starlit Green",
+      "farbe_ausgewaehlt": "Black",
       "speicher_angeboten": [
         512
       ],
@@ -9105,7 +9097,7 @@
       "tarif_name": "MagentaMobil L Young",
       "kundengruppe": "young",
       "speicher_ausgewaehlt": 512,
-      "farbe_ausgewaehlt": "Starlit Green",
+      "farbe_ausgewaehlt": "Black",
       "speicher_angeboten": [
         512
       ],
@@ -9619,6 +9611,78 @@
       "url": "https://www.telekom.de/shop/geraet/xiaomi/xiaomi-redmi-note-17-pro-5g/?tariffId=MF_17749&tariffCategoryId=page-1679"
     },
     {
+      "geraet": "Samsung Galaxy S25 FE",
+      "tarif_name": "MagentaMobil S Young",
+      "kundengruppe": "young",
+      "speicher_ausgewaehlt": 128,
+      "farbe_ausgewaehlt": "Jetblack",
+      "speicher_angeboten": [
+        128
+      ],
+      "speicher_nicht_vorraetig": [
+        256
+      ],
+      "farben_angeboten": [
+        "Jetblack"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/?tariffId=MF_17731&tariffCategoryId=page-1679"
+    },
+    {
+      "geraet": "Samsung Galaxy S25 FE",
+      "tarif_name": "MagentaMobil M Young",
+      "kundengruppe": "young",
+      "speicher_ausgewaehlt": 128,
+      "farbe_ausgewaehlt": "Jetblack",
+      "speicher_angeboten": [
+        128
+      ],
+      "speicher_nicht_vorraetig": [
+        256
+      ],
+      "farben_angeboten": [
+        "Jetblack"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/?tariffId=MF_17737&tariffCategoryId=page-1679"
+    },
+    {
+      "geraet": "Samsung Galaxy S25 FE",
+      "tarif_name": "MagentaMobil L Young",
+      "kundengruppe": "young",
+      "speicher_ausgewaehlt": 128,
+      "farbe_ausgewaehlt": "Jetblack",
+      "speicher_angeboten": [
+        128
+      ],
+      "speicher_nicht_vorraetig": [
+        256
+      ],
+      "farben_angeboten": [
+        "Jetblack"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/?tariffId=MF_17743&tariffCategoryId=page-1679"
+    },
+    {
+      "geraet": "Samsung Galaxy S25 FE",
+      "tarif_name": "MagentaMobil XL Young",
+      "kundengruppe": "young",
+      "speicher_ausgewaehlt": 128,
+      "farbe_ausgewaehlt": "Jetblack",
+      "speicher_angeboten": [
+        128
+      ],
+      "speicher_nicht_vorraetig": [
+        256
+      ],
+      "farben_angeboten": [
+        "Jetblack"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/?tariffId=MF_17749&tariffCategoryId=page-1679"
+    },
+    {
       "geraet": "Google Pixel 10a",
       "tarif_name": "MagentaMobil S Young",
       "kundengruppe": "young",
@@ -9701,78 +9765,6 @@
         "Fog"
       ],
       "url": "https://www.telekom.de/shop/geraet/google/google-pixel-10a/?tariffId=MF_17749&tariffCategoryId=page-1679"
-    },
-    {
-      "geraet": "Samsung Galaxy S25 FE",
-      "tarif_name": "MagentaMobil S Young",
-      "kundengruppe": "young",
-      "speicher_ausgewaehlt": 128,
-      "farbe_ausgewaehlt": "Jetblack",
-      "speicher_angeboten": [
-        128
-      ],
-      "speicher_nicht_vorraetig": [
-        256
-      ],
-      "farben_angeboten": [
-        "Jetblack"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/?tariffId=MF_17731&tariffCategoryId=page-1679"
-    },
-    {
-      "geraet": "Samsung Galaxy S25 FE",
-      "tarif_name": "MagentaMobil M Young",
-      "kundengruppe": "young",
-      "speicher_ausgewaehlt": 128,
-      "farbe_ausgewaehlt": "Jetblack",
-      "speicher_angeboten": [
-        128
-      ],
-      "speicher_nicht_vorraetig": [
-        256
-      ],
-      "farben_angeboten": [
-        "Jetblack"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/?tariffId=MF_17737&tariffCategoryId=page-1679"
-    },
-    {
-      "geraet": "Samsung Galaxy S25 FE",
-      "tarif_name": "MagentaMobil L Young",
-      "kundengruppe": "young",
-      "speicher_ausgewaehlt": 128,
-      "farbe_ausgewaehlt": "Jetblack",
-      "speicher_angeboten": [
-        128
-      ],
-      "speicher_nicht_vorraetig": [
-        256
-      ],
-      "farben_angeboten": [
-        "Jetblack"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/?tariffId=MF_17743&tariffCategoryId=page-1679"
-    },
-    {
-      "geraet": "Samsung Galaxy S25 FE",
-      "tarif_name": "MagentaMobil XL Young",
-      "kundengruppe": "young",
-      "speicher_ausgewaehlt": 128,
-      "farbe_ausgewaehlt": "Jetblack",
-      "speicher_angeboten": [
-        128
-      ],
-      "speicher_nicht_vorraetig": [
-        256
-      ],
-      "farben_angeboten": [
-        "Jetblack"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25-fe/?tariffId=MF_17749&tariffCategoryId=page-1679"
     },
     {
       "geraet": "Apple iPhone 15 Erneuert",
@@ -10491,6 +10483,86 @@
       "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-s25/?tariffId=MF_17749&tariffCategoryId=page-1679"
     },
     {
+      "geraet": "Samsung Galaxy A57 5G",
+      "tarif_name": "MagentaMobil S Young",
+      "kundengruppe": "young",
+      "speicher_ausgewaehlt": 128,
+      "farbe_ausgewaehlt": "Awesome Navy",
+      "speicher_angeboten": [
+        128,
+        256
+      ],
+      "speicher_nicht_vorraetig": [],
+      "farben_angeboten": [
+        "Awesome Navy",
+        "Awesome Gray",
+        "Awesome Icyblue",
+        "Awesome Lilac"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a57-5g/?tariffId=MF_17731&tariffCategoryId=page-1679"
+    },
+    {
+      "geraet": "Samsung Galaxy A57 5G",
+      "tarif_name": "MagentaMobil M Young",
+      "kundengruppe": "young",
+      "speicher_ausgewaehlt": 128,
+      "farbe_ausgewaehlt": "Awesome Navy",
+      "speicher_angeboten": [
+        128,
+        256
+      ],
+      "speicher_nicht_vorraetig": [],
+      "farben_angeboten": [
+        "Awesome Navy",
+        "Awesome Gray",
+        "Awesome Icyblue",
+        "Awesome Lilac"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a57-5g/?tariffId=MF_17737&tariffCategoryId=page-1679"
+    },
+    {
+      "geraet": "Samsung Galaxy A57 5G",
+      "tarif_name": "MagentaMobil L Young",
+      "kundengruppe": "young",
+      "speicher_ausgewaehlt": 128,
+      "farbe_ausgewaehlt": "Awesome Navy",
+      "speicher_angeboten": [
+        128,
+        256
+      ],
+      "speicher_nicht_vorraetig": [],
+      "farben_angeboten": [
+        "Awesome Navy",
+        "Awesome Gray",
+        "Awesome Icyblue",
+        "Awesome Lilac"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a57-5g/?tariffId=MF_17743&tariffCategoryId=page-1679"
+    },
+    {
+      "geraet": "Samsung Galaxy A57 5G",
+      "tarif_name": "MagentaMobil XL Young",
+      "kundengruppe": "young",
+      "speicher_ausgewaehlt": 128,
+      "farbe_ausgewaehlt": "Awesome Navy",
+      "speicher_angeboten": [
+        128,
+        256
+      ],
+      "speicher_nicht_vorraetig": [],
+      "farben_angeboten": [
+        "Awesome Navy",
+        "Awesome Gray",
+        "Awesome Icyblue",
+        "Awesome Lilac"
+      ],
+      "farben_nicht_vorraetig": [],
+      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a57-5g/?tariffId=MF_17749&tariffCategoryId=page-1679"
+    },
+    {
       "geraet": "Samsung Galaxy S26",
       "tarif_name": "MagentaMobil S Young",
       "kundengruppe": "young",
@@ -10639,160 +10711,88 @@
       "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-xcover7-pro-enterprise-edition/?tariffId=MF_17749&tariffCategoryId=page-1679"
     },
     {
-      "geraet": "Samsung Galaxy A57 5G",
-      "tarif_name": "MagentaMobil S Young",
-      "kundengruppe": "young",
-      "speicher_ausgewaehlt": 128,
-      "farbe_ausgewaehlt": "Awesome Navy",
-      "speicher_angeboten": [
-        128,
-        256
-      ],
-      "speicher_nicht_vorraetig": [],
-      "farben_angeboten": [
-        "Awesome Navy",
-        "Awesome Gray",
-        "Awesome Icyblue",
-        "Awesome Lilac"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a57-5g/?tariffId=MF_17731&tariffCategoryId=page-1679"
-    },
-    {
-      "geraet": "Samsung Galaxy A57 5G",
-      "tarif_name": "MagentaMobil M Young",
-      "kundengruppe": "young",
-      "speicher_ausgewaehlt": 128,
-      "farbe_ausgewaehlt": "Awesome Gray",
-      "speicher_angeboten": [
-        128,
-        256
-      ],
-      "speicher_nicht_vorraetig": [],
-      "farben_angeboten": [
-        "Awesome Navy",
-        "Awesome Gray",
-        "Awesome Icyblue",
-        "Awesome Lilac"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a57-5g/?tariffId=MF_17737&tariffCategoryId=page-1679"
-    },
-    {
-      "geraet": "Samsung Galaxy A57 5G",
-      "tarif_name": "MagentaMobil L Young",
-      "kundengruppe": "young",
-      "speicher_ausgewaehlt": 128,
-      "farbe_ausgewaehlt": "Awesome Gray",
-      "speicher_angeboten": [
-        128,
-        256
-      ],
-      "speicher_nicht_vorraetig": [],
-      "farben_angeboten": [
-        "Awesome Navy",
-        "Awesome Gray",
-        "Awesome Icyblue",
-        "Awesome Lilac"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a57-5g/?tariffId=MF_17743&tariffCategoryId=page-1679"
-    },
-    {
-      "geraet": "Samsung Galaxy A57 5G",
-      "tarif_name": "MagentaMobil XL Young",
-      "kundengruppe": "young",
-      "speicher_ausgewaehlt": 128,
-      "farbe_ausgewaehlt": "Awesome Gray",
-      "speicher_angeboten": [
-        128,
-        256
-      ],
-      "speicher_nicht_vorraetig": [],
-      "farben_angeboten": [
-        "Awesome Navy",
-        "Awesome Gray",
-        "Awesome Icyblue",
-        "Awesome Lilac"
-      ],
-      "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-a57-5g/?tariffId=MF_17749&tariffCategoryId=page-1679"
-    },
-    {
-      "geraet": "Samsung Galaxy Z Flip8",
+      "geraet": "Apple iPhone 17",
       "tarif_name": "MagentaMobil S Young",
       "kundengruppe": "young",
       "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Pink",
+      "farbe_ausgewaehlt": "Lavendel",
       "speicher_angeboten": [
         256,
         512
       ],
       "speicher_nicht_vorraetig": [],
       "farben_angeboten": [
-        "Graphite",
-        "Pink",
-        "Cream"
+        "Schwarz",
+        "Nebelblau",
+        "Salbei",
+        "Lavendel",
+        "Weiß"
       ],
       "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-flip8/?tariffId=MF_17731&tariffCategoryId=page-1679"
+      "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-17/?tariffId=MF_17731&tariffCategoryId=page-1679"
     },
     {
-      "geraet": "Samsung Galaxy Z Flip8",
+      "geraet": "Apple iPhone 17",
       "tarif_name": "MagentaMobil M Young",
       "kundengruppe": "young",
       "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Pink",
+      "farbe_ausgewaehlt": "Lavendel",
       "speicher_angeboten": [
         256,
         512
       ],
       "speicher_nicht_vorraetig": [],
       "farben_angeboten": [
-        "Graphite",
-        "Pink",
-        "Cream"
+        "Schwarz",
+        "Nebelblau",
+        "Salbei",
+        "Lavendel",
+        "Weiß"
       ],
       "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-flip8/?tariffId=MF_17737&tariffCategoryId=page-1679"
+      "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-17/?tariffId=MF_17737&tariffCategoryId=page-1679"
     },
     {
-      "geraet": "Samsung Galaxy Z Flip8",
+      "geraet": "Apple iPhone 17",
       "tarif_name": "MagentaMobil L Young",
       "kundengruppe": "young",
       "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Pink",
+      "farbe_ausgewaehlt": "Lavendel",
       "speicher_angeboten": [
         256,
         512
       ],
       "speicher_nicht_vorraetig": [],
       "farben_angeboten": [
-        "Graphite",
-        "Pink",
-        "Cream"
+        "Schwarz",
+        "Nebelblau",
+        "Salbei",
+        "Lavendel",
+        "Weiß"
       ],
       "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-flip8/?tariffId=MF_17743&tariffCategoryId=page-1679"
+      "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-17/?tariffId=MF_17743&tariffCategoryId=page-1679"
     },
     {
-      "geraet": "Samsung Galaxy Z Flip8",
+      "geraet": "Apple iPhone 17",
       "tarif_name": "MagentaMobil XL Young",
       "kundengruppe": "young",
       "speicher_ausgewaehlt": 256,
-      "farbe_ausgewaehlt": "Pink",
+      "farbe_ausgewaehlt": "Lavendel",
       "speicher_angeboten": [
         256,
         512
       ],
       "speicher_nicht_vorraetig": [],
       "farben_angeboten": [
-        "Graphite",
-        "Pink",
-        "Cream"
+        "Schwarz",
+        "Nebelblau",
+        "Salbei",
+        "Lavendel",
+        "Weiß"
       ],
       "farben_nicht_vorraetig": [],
-      "url": "https://www.telekom.de/shop/geraet/samsung/samsung-galaxy-z-flip8/?tariffId=MF_17749&tariffCategoryId=page-1679"
+      "url": "https://www.telekom.de/shop/geraet/apple/apple-iphone-17/?tariffId=MF_17749&tariffCategoryId=page-1679"
     },
     {
       "geraet": "Apple iPhone 17 Pro",
