@@ -1,17 +1,17 @@
 # Vollständigkeits-Tor - Bericht
 
-Stand: 2026-12-19
+Stand: 2026-12-20
 Urteil: **GRÜN**
 
 Tabelle: 10029 Zeilen, 9957 mit Gesamtkosten.
 
 ## Zählbasis je Anbieter
 
-- Vodafone: 45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-19.
-- o2: 71 von 71 aus dem Katalog, Stand 2026-12-19.
-- Telekom: 55 von 55 aus der Shop-Liste, Stand 2026-12-19.
-- congstar: 33 von 33 aus der Sitemap (devices.xml), Stand 2026-12-19.
-- Tarifwelt: 35 von 42 aus der handgepflegten Modellliste, Stand 2026-12-19 - die Liste selbst ist ungeprüft (Regel 2).
+- Vodafone: 45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-20.
+- o2: 71 von 71 aus dem Katalog, Stand 2026-12-20.
+- Telekom: 55 von 55 aus der Shop-Liste, Stand 2026-12-20.
+- congstar: 33 von 33 aus der Sitemap (devices.xml), Stand 2026-12-20.
+- Tarifwelt: 35 von 42 aus der handgepflegten Modellliste, Stand 2026-12-20 - die Liste selbst ist ungeprüft (Regel 2).
 
 ## Benannte Lücken (Shop-belegter Grund)
 
@@ -27,7 +27,7 @@ Tabelle: 10029 Zeilen, 9957 mit Gesamtkosten.
 - [Tarifwelt, Regel 2] 1 Sitemap-Modelle ohne Listeneintrag, lieferbar, bewusst noch nicht aufgenommen (Entscheidung 11.12.2026), heute frisch belegt nicht lieferbar (jede Speicherstufe available:false) - benannte Lücke, täglich geprüft: ['Xiaomi Redmi Note 14 Pro Plus (xiaomi/redmi-note-14-pro-plus-5g)'].
 - [Tarifwelt, Regel 2] 5 Sitemap-Modelle ohne Listeneintrag, frisch belegt nicht lieferbar (jede Speicherstufe available:false): ['google/pixel-10-pro', 'samsung/galaxy-a17', 'samsung/galaxy-a26', 'xiaomi/redmi-note-14-5g', 'xiaomi/redmi-note-15-5g'].
 - [Tarifwelt, Regel 2] Listenmodell apple/iphone-duo steht nicht in der Sitemap und hat keine Zeilen (benannt: Uebersicht nicht lesbar).
-- [alle, Regel 7] 32 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Xiaomi 17 Ultra 512 GB starlit-green / MagentaMobil XS', 'Telekom Xiaomi 17 Ultra 512 GB starlit-green / MagentaMobil XS', 'Telekom Xiaomi 17 Ultra 512 GB starlit-green / MagentaMobil XS']
+- [alle, Regel 7] 64 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Apple iPhone 17 Pro Max 512 GB silber / MagentaMobil XS', 'Telekom Apple iPhone 17 Pro Max 512 GB silber / MagentaMobil XS', 'Telekom Apple iPhone 17 Pro Max 512 GB silber / MagentaMobil XS']
 
 ## ROT - Lauf scheitert, keine Tabelle freigegeben
 

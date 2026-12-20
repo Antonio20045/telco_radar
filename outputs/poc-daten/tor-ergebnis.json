@@ -1,16 +1,16 @@
 {
- "datum": "2026-12-19",
+ "datum": "2026-12-20",
  "urteil": "GRÜN",
  "tabelle": {
   "zeilen_gesamt": 10029,
   "zeilen_mit_gesamtkosten": 9957
  },
  "zaehlbasis": {
-  "Vodafone": "45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-19.",
-  "o2": "71 von 71 aus dem Katalog, Stand 2026-12-19.",
-  "Telekom": "55 von 55 aus der Shop-Liste, Stand 2026-12-19.",
-  "congstar": "33 von 33 aus der Sitemap (devices.xml), Stand 2026-12-19.",
-  "Tarifwelt": "35 von 42 aus der handgepflegten Modellliste, Stand 2026-12-19 - die Liste selbst ist ungeprüft (Regel 2)."
+  "Vodafone": "45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-20.",
+  "o2": "71 von 71 aus dem Katalog, Stand 2026-12-20.",
+  "Telekom": "55 von 55 aus der Shop-Liste, Stand 2026-12-20.",
+  "congstar": "33 von 33 aus der Sitemap (devices.xml), Stand 2026-12-20.",
+  "Tarifwelt": "35 von 42 aus der handgepflegten Modellliste, Stand 2026-12-20 - die Liste selbst ist ungeprüft (Regel 2)."
  },
  "befunde": [
   {
@@ -95,7 +95,7 @@
    "regel": 1,
    "anbieter": "Vodafone",
    "art": "OK",
-   "text": "Zählbasis: 45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-19."
+   "text": "Zählbasis: 45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-20."
   },
   {
    "regel": 1,
@@ -107,7 +107,7 @@
    "regel": 1,
    "anbieter": "o2",
    "art": "OK",
-   "text": "Zählbasis: 71 von 71 aus dem Katalog, Stand 2026-12-19."
+   "text": "Zählbasis: 71 von 71 aus dem Katalog, Stand 2026-12-20."
   },
   {
    "regel": 1,
@@ -119,7 +119,7 @@
    "regel": 1,
    "anbieter": "Telekom",
    "art": "OK",
-   "text": "Zählbasis: 55 von 55 aus der Shop-Liste, Stand 2026-12-19."
+   "text": "Zählbasis: 55 von 55 aus der Shop-Liste, Stand 2026-12-20."
   },
   {
    "regel": 1,
@@ -137,7 +137,7 @@
    "regel": 1,
    "anbieter": "congstar",
    "art": "OK",
-   "text": "Zählbasis: 33 von 33 aus der Sitemap (devices.xml), Stand 2026-12-19."
+   "text": "Zählbasis: 33 von 33 aus der Sitemap (devices.xml), Stand 2026-12-20."
   },
   {
    "regel": 1,
@@ -185,7 +185,7 @@
    "regel": 1,
    "anbieter": "Tarifwelt",
    "art": "OK",
-   "text": "Zählbasis: 35 von 42 aus der handgepflegten Modellliste, Stand 2026-12-19 - die Liste selbst ist ungeprüft (Regel 2)."
+   "text": "Zählbasis: 35 von 42 aus der handgepflegten Modellliste, Stand 2026-12-20 - die Liste selbst ist ungeprüft (Regel 2)."
   },
   {
    "regel": 2,
@@ -419,7 +419,7 @@
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "32 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Xiaomi 17 Ultra 512 GB starlit-green / MagentaMobil XS', 'Telekom Xiaomi 17 Ultra 512 GB starlit-green / MagentaMobil XS', 'Telekom Xiaomi 17 Ultra 512 GB starlit-green / MagentaMobil XS']"
+   "text": "64 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Apple iPhone 17 Pro Max 512 GB silber / MagentaMobil XS', 'Telekom Apple iPhone 17 Pro Max 512 GB silber / MagentaMobil XS', 'Telekom Apple iPhone 17 Pro Max 512 GB silber / MagentaMobil XS']"
   },
   {
    "regel": 7,

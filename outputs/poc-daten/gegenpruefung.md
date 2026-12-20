@@ -1,4 +1,4 @@
-# Gegenprüfung: Stichproben im Neuabruf (19.12.2026)
+# Gegenprüfung: Stichproben im Neuabruf (20.12.2026)
 
 Verfahren: Das Tor hat je Anbieter 3 Zeilen der Tabelle frisch beim Shop neu abgerufen (dieselben Daten, die die Seite an den Browser schickt und die auch die Leser lesen) und jeden Baustein plus die Shop-Summe verglichen. „Bestätigt" heißt: Die Zahl steht so in den Shop-Daten. Eine Abweichung ist ein ROT-Befund und stoppt den Lauf.
 
