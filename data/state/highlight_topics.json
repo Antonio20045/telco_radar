@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "topics": [
   {
    "slug": "apples-iphone-event-am-9-september",
@@ -1105,8 +1105,8 @@
    ],
    "first_seen": "2026-11-02",
    "last_active": "2026-12-19",
-   "status": "aktiv",
-   "runs_ohne_zuwachs": 0,
+   "status": "beendet",
+   "runs_ohne_zuwachs": 1,
    "items": [
     {
      "url": "https://www.mobiletime.com.br/noticias/04/12/2026/whatsapp-mensagem-mkt/",
@@ -1754,7 +1754,8 @@
      "week": "2026-11-02",
      "relevance": 3
     }
-   ]
+   ],
+   "ended": "2026-12-20"
   },
   {
    "slug": "neue-apple-produkte",
@@ -1774,10 +1775,46 @@
     "ios 28"
    ],
    "first_seen": "2026-12-08",
-   "last_active": "2026-12-19",
+   "last_active": "2026-12-20",
    "status": "aktiv",
    "runs_ohne_zuwachs": 0,
    "items": [
+    {
+     "url": "https://www.golem.de/news/siri-apple-sucht-forscher-fuer-ki-agenten-auf-dem-iphone-2612-216584.html",
+     "title": "Siri: Apple sucht Forscher für KI-Agenten auf dem iPhone",
+     "headline": "Apple entwickelt fortschrittliche KI-Agenten für das iPhone",
+     "summary": "Apple arbeitet an der Entwicklung von künstlicher Intelligenz basierten Agenten, die eigenständig Aufgaben direkt auf dem Smartphone ausführen können.",
+     "operator": "Golem KI",
+     "source": "Golem KI",
+     "date": "2026-12-20",
+     "week": "2026-12-20",
+     "relevance": 4
+    },
+    {
+     "url": "https://telecomtalk.info/apple-iphone18e-could-fix-limitations-of-iphone17e/1015317/",
+     "title": "Apple iPhone 18e Could Fix the Major Limitations of iPhone 17e",
+     "headline": "Lecks enthüllen Details zum kommenden Apple iPhone 18e",
+     "summary": "Apple plant für März 2027 die Einführung des iPhone 18e mit einem größeren 6,3-Zoll-Display, A20-Chip und dem neuen C2-Modem.",
+     "operator": "Apple",
+     "source": "TelecomTalk",
+     "date": "2026-12-20",
+     "week": "2026-12-20",
+     "relevance": 3,
+     "image": "bb07980d6c1e6e21-1280.jpg",
+     "image_w": 1200,
+     "image_h": 800
+    },
+    {
+     "url": "https://www.golem.de/news/ios-27-4-siri-ai-koennte-auf-den-homepod-kommen-2612-216574.html",
+     "title": "iOS 27.4: Siri AI könnte auf den HomePod kommen",
+     "headline": "iOS-Beta deutet auf Siri AI für HomePod hin",
+     "summary": "Der Code der ersten Beta von iOS 27.4 enthält Hinweise auf die Integration von Siri AI in den HomePod sowie die Einführung von acht neuen Sprachen für Apple Intelligence.",
+     "operator": "Golem KI",
+     "source": "Golem KI",
+     "date": "2026-12-19",
+     "week": "2026-12-20",
+     "relevance": 3
+    },
     {
      "url": "https://www.teltarif.de/nr0/iphone-20-pro-esim-nano-sim-kartenschacht-apple/news/108668.html",
      "title": "iPhone 20 Pro nur mit eSIM: Hat Nano-SIM ausgedient?",
@@ -1895,7 +1932,7 @@
    ],
    "first_seen": "2026-12-08",
    "last_active": "2026-12-08",
-   "runs_ohne_zuwachs": 8,
+   "runs_ohne_zuwachs": 9,
    "status": "aktiv",
    "items": [
     {
@@ -2017,7 +2054,7 @@
    ],
    "first_seen": "2026-12-17",
    "last_active": "2026-12-17",
-   "runs_ohne_zuwachs": 2,
+   "runs_ohne_zuwachs": 3,
    "status": "aktiv",
    "items": [
     {
@@ -2107,7 +2144,7 @@
     "galaxy tab"
    ],
    "first_seen": "2026-12-08",
-   "last_active": "2026-12-19",
+   "last_active": "2026-12-20",
    "status": "aktiv",
    "runs_ohne_zuwachs": 0,
    "items": [
