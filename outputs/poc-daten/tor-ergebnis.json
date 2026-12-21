@@ -1,16 +1,16 @@
 {
- "datum": "2026-12-20",
+ "datum": "2026-12-21",
  "urteil": "GRÜN",
  "tabelle": {
-  "zeilen_gesamt": 10029,
-  "zeilen_mit_gesamtkosten": 9957
+  "zeilen_gesamt": 10004,
+  "zeilen_mit_gesamtkosten": 9932
  },
  "zaehlbasis": {
-  "Vodafone": "45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-20.",
-  "o2": "71 von 71 aus dem Katalog, Stand 2026-12-20.",
-  "Telekom": "55 von 55 aus der Shop-Liste, Stand 2026-12-20.",
-  "congstar": "33 von 33 aus der Sitemap (devices.xml), Stand 2026-12-20.",
-  "Tarifwelt": "35 von 42 aus der handgepflegten Modellliste, Stand 2026-12-20 - die Liste selbst ist ungeprüft (Regel 2)."
+  "Vodafone": "45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-21.",
+  "o2": "71 von 71 aus dem Katalog, Stand 2026-12-21.",
+  "Telekom": "55 von 55 aus der Shop-Liste, Stand 2026-12-21.",
+  "congstar": "33 von 33 aus der Sitemap (devices.xml), Stand 2026-12-21.",
+  "Tarifwelt": "34 von 42 aus der handgepflegten Modellliste, Stand 2026-12-21 - die Liste selbst ist ungeprüft (Regel 2)."
  },
  "befunde": [
   {
@@ -53,7 +53,7 @@
    "regel": 4,
    "anbieter": "Tarifwelt",
    "art": "OK",
-   "text": "Young-Zeilen: 44"
+   "text": "Young-Zeilen: 43"
   },
   {
    "regel": 4,
@@ -71,7 +71,7 @@
    "regel": 8,
    "anbieter": "alle",
    "art": "OK",
-   "text": "Alle Zahlen neu gezählt: 10029 Zeilen, 9957 mit Summe - stimmen mit Zusammenfassung und Teil-Dateien überein."
+   "text": "Alle Zahlen neu gezählt: 10004 Zeilen, 9932 mit Summe - stimmen mit Zusammenfassung und Teil-Dateien überein."
   },
   {
    "regel": 8,
@@ -95,7 +95,7 @@
    "regel": 1,
    "anbieter": "Vodafone",
    "art": "OK",
-   "text": "Zählbasis: 45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-20."
+   "text": "Zählbasis: 45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-21."
   },
   {
    "regel": 1,
@@ -107,7 +107,7 @@
    "regel": 1,
    "anbieter": "o2",
    "art": "OK",
-   "text": "Zählbasis: 71 von 71 aus dem Katalog, Stand 2026-12-20."
+   "text": "Zählbasis: 71 von 71 aus dem Katalog, Stand 2026-12-21."
   },
   {
    "regel": 1,
@@ -119,7 +119,7 @@
    "regel": 1,
    "anbieter": "Telekom",
    "art": "OK",
-   "text": "Zählbasis: 55 von 55 aus der Shop-Liste, Stand 2026-12-20."
+   "text": "Zählbasis: 55 von 55 aus der Shop-Liste, Stand 2026-12-21."
   },
   {
    "regel": 1,
@@ -137,7 +137,7 @@
    "regel": 1,
    "anbieter": "congstar",
    "art": "OK",
-   "text": "Zählbasis: 33 von 33 aus der Sitemap (devices.xml), Stand 2026-12-20."
+   "text": "Zählbasis: 33 von 33 aus der Sitemap (devices.xml), Stand 2026-12-21."
   },
   {
    "regel": 1,
@@ -167,6 +167,12 @@
    "regel": 1,
    "anbieter": "Tarifwelt",
    "art": "LUECKE",
+   "text": "Ohne Zeilen, benannt: honor-600 (600 - nicht lieferbar)"
+  },
+  {
+   "regel": 1,
+   "anbieter": "Tarifwelt",
+   "art": "LUECKE",
    "text": "Ohne Zeilen, benannt: motorola-edge-70 (Edge 70 - nicht lieferbar)"
   },
   {
@@ -185,7 +191,7 @@
    "regel": 1,
    "anbieter": "Tarifwelt",
    "art": "OK",
-   "text": "Zählbasis: 35 von 42 aus der handgepflegten Modellliste, Stand 2026-12-20 - die Liste selbst ist ungeprüft (Regel 2)."
+   "text": "Zählbasis: 34 von 42 aus der handgepflegten Modellliste, Stand 2026-12-21 - die Liste selbst ist ungeprüft (Regel 2)."
   },
   {
    "regel": 2,
@@ -383,7 +389,7 @@
    "regel": 3,
    "anbieter": "Tarifwelt",
    "art": "OK",
-   "text": "Tarifwelt Samsung Galaxy S26 / Allnet Flat 50GB: Shop-Summe 264.94 € + 24 x 24.99 € = 864.70 € stimmt mit der Tabelle überein."
+   "text": "Tarifwelt Samsung Galaxy S26 / VF Allnet Unlimited Advanced 100: Shop-Summe 46.94 € + 24 x 59.99 € = 1486.70 € stimmt mit der Tabelle überein."
   },
   {
    "regel": 3,
@@ -419,13 +425,181 @@
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "40 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil S', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil S', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil S']"
+   "text": "44 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil XS', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil XS', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil XS']"
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Allnet Flat 15GB (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Allnet Flat 25GB (02033e) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Allnet Flat 25GB (12c3e6) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Allnet Flat 50GB (440c61) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Allnet Flat 50GB (722b21) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Magenta Mobil L 5G (0e7228) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Magenta Mobil L 5G (56fd45) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Magenta Mobil M 5G (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Magenta Mobil XL 5G (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Magenta Mobil XL Young 5G (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz HONOR 600 / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz HONOR 600 / Allnet Flat 200GB (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz HONOR 600 / Allnet Flat 20GB (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz HONOR 600 / Allnet Flat 75GB (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz HONOR 600 / Mobil L (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz HONOR 600 / Mobil M (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz HONOR 600 / Mobil S (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz HONOR 600 / Mobil XL (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz HONOR 600 / VF Allnet Unlimited Advanced 100 (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz HONOR 600 / Allnet Flat 35 GB (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz HONOR 600 / Super Select M (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz HONOR 600 / Super Select M mit Smartphone 10 (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz HONOR 600 / Super Select M mit Smartphone 5 (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz HONOR 600 / Super Select S (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz HONOR 600 / Super Select S mit Smartphone 10 (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz HONOR 600 / Super Select S mit Smartphone 5 (steht nicht mehr in der Shop-Liste)."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "OK",
    "text": "Keine Preisänderung über 25 % bei gleichen Zeilen."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "OK",
+   "text": "2 neue Zeilen gegenüber gestern (neue Modelle oder neu gelesene Kombinationen, Umbenennungen nicht mitgezählt)."
   }
  ]
 }

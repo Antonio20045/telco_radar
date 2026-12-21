@@ -1,17 +1,17 @@
 # Vollständigkeits-Tor - Bericht
 
-Stand: 2026-12-20
+Stand: 2026-12-21
 Urteil: **GRÜN**
 
-Tabelle: 10029 Zeilen, 9957 mit Gesamtkosten.
+Tabelle: 10004 Zeilen, 9932 mit Gesamtkosten.
 
 ## Zählbasis je Anbieter
 
-- Vodafone: 45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-20.
-- o2: 71 von 71 aus dem Katalog, Stand 2026-12-20.
-- Telekom: 55 von 55 aus der Shop-Liste, Stand 2026-12-20.
-- congstar: 33 von 33 aus der Sitemap (devices.xml), Stand 2026-12-20.
-- Tarifwelt: 35 von 42 aus der handgepflegten Modellliste, Stand 2026-12-20 - die Liste selbst ist ungeprüft (Regel 2).
+- Vodafone: 45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-21.
+- o2: 71 von 71 aus dem Katalog, Stand 2026-12-21.
+- Telekom: 55 von 55 aus der Shop-Liste, Stand 2026-12-21.
+- congstar: 33 von 33 aus der Sitemap (devices.xml), Stand 2026-12-21.
+- Tarifwelt: 34 von 42 aus der handgepflegten Modellliste, Stand 2026-12-21 - die Liste selbst ist ungeprüft (Regel 2).
 
 ## Benannte Lücken (Shop-belegter Grund)
 
@@ -19,6 +19,7 @@ Tabelle: 10029 Zeilen, 9957 mit Gesamtkosten.
 - [Tarifwelt, Regel 1] Ohne Zeilen, benannt: apple-iphone-17e (Apple iPhone 17e - nicht lieferbar)
 - [Tarifwelt, Regel 1] Ohne Zeilen, benannt: apple-iphone-duo (Apple iPhone Duo - Uebersicht nicht lesbar)
 - [Tarifwelt, Regel 1] Ohne Zeilen, benannt: google-pixel-10a (Google Pixel 10a - nicht lieferbar)
+- [Tarifwelt, Regel 1] Ohne Zeilen, benannt: honor-600 (600 - nicht lieferbar)
 - [Tarifwelt, Regel 1] Ohne Zeilen, benannt: motorola-edge-70 (Edge 70 - nicht lieferbar)
 - [Tarifwelt, Regel 1] Ohne Zeilen, benannt: samsung-galaxy-s26-plus (Galaxy S26 Plus - nicht lieferbar)
 - [Tarifwelt, Regel 1] Ohne Zeilen, benannt: xiaomi-redmi-17 (Redmi 17 - nicht lieferbar)
@@ -27,7 +28,34 @@ Tabelle: 10029 Zeilen, 9957 mit Gesamtkosten.
 - [Tarifwelt, Regel 2] 1 Sitemap-Modelle ohne Listeneintrag, lieferbar, bewusst noch nicht aufgenommen (Entscheidung 11.12.2026), heute frisch belegt nicht lieferbar (jede Speicherstufe available:false) - benannte Lücke, täglich geprüft: ['Xiaomi Redmi Note 14 Pro Plus (xiaomi/redmi-note-14-pro-plus-5g)'].
 - [Tarifwelt, Regel 2] 5 Sitemap-Modelle ohne Listeneintrag, frisch belegt nicht lieferbar (jede Speicherstufe available:false): ['google/pixel-10-pro', 'samsung/galaxy-a17', 'samsung/galaxy-a26', 'xiaomi/redmi-note-14-5g', 'xiaomi/redmi-note-15-5g'].
 - [Tarifwelt, Regel 2] Listenmodell apple/iphone-duo steht nicht in der Sitemap und hat keine Zeilen (benannt: Uebersicht nicht lesbar).
-- [alle, Regel 7] 40 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil S', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil S', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil S']
+- [alle, Regel 7] 44 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil XS', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil XS', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil XS']
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Allnet Flat 15GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Allnet Flat 25GB (02033e) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Allnet Flat 25GB (12c3e6) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Allnet Flat 50GB (440c61) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Allnet Flat 50GB (722b21) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Magenta Mobil L 5G (0e7228) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Magenta Mobil L 5G (56fd45) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Magenta Mobil M 5G (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Magenta Mobil XL 5G (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Magenta Mobil XL Young 5G (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz HONOR 600 / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz HONOR 600 / Allnet Flat 200GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz HONOR 600 / Allnet Flat 20GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz HONOR 600 / Allnet Flat 75GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz HONOR 600 / Mobil L (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz HONOR 600 / Mobil M (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz HONOR 600 / Mobil S (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz HONOR 600 / Mobil XL (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz HONOR 600 / VF Allnet Unlimited Advanced 100 (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz HONOR 600 / Allnet Flat 35 GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz HONOR 600 / Super Select M (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz HONOR 600 / Super Select M mit Smartphone 10 (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz HONOR 600 / Super Select M mit Smartphone 5 (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz HONOR 600 / Super Select S (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz HONOR 600 / Super Select S mit Smartphone 10 (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz HONOR 600 / Super Select S mit Smartphone 5 (steht nicht mehr in der Shop-Liste).
 
 ## ROT - Lauf scheitert, keine Tabelle freigegeben
 
@@ -39,11 +67,12 @@ Tabelle: 10029 Zeilen, 9957 mit Gesamtkosten.
 - [o2, OK] Young-Zeilen: 108
 - [Telekom, OK] Young-Zeilen: 811
 - [congstar, OK] Young-Zeilen: 0 (Shop bietet kein Young mit Gerät an)
-- [Tarifwelt, OK] Young-Zeilen: 44
+- [Tarifwelt, OK] Young-Zeilen: 43
 - [Telekom, OK] Young: 55 Modelle mit Young-Zeilen - kein Modell geht still vorbei.
 - [Vodafone, OK] Vodafone Fairphone 6 / GigaMobil Young M: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen).
 - [Vodafone, OK] Vodafone Fairphone 6 / GigaMobil Young M: Geräte-Gesamtbetrag des Shops 541.0 € stimmt mit der Tabelle überein.
 - [Tarifwelt, OK] Tarifwelt Apple iPhone 17 Pro / Magenta Mobil XL Young 5G: Shop-Summe 85.93 € + 24 x 84.95 € = 2124.73 € stimmt mit der Tabelle überein.
+- [alle, LUECKE] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz HONOR 600 / Magenta Mobil XL Young 5G (steht nicht mehr in der Shop-Liste).
 
 ## Geprüft und in Ordnung
 
@@ -53,10 +82,10 @@ Tabelle: 10029 Zeilen, 9957 mit Gesamtkosten.
 - [o2, Regel 4] Young-Zeilen: 108
 - [Telekom, Regel 4] Young-Zeilen: 811
 - [congstar, Regel 4] Young-Zeilen: 0 (Shop bietet kein Young mit Gerät an)
-- [Tarifwelt, Regel 4] Young-Zeilen: 44
+- [Tarifwelt, Regel 4] Young-Zeilen: 43
 - [Telekom, Regel 4] Young: 55 Modelle mit Young-Zeilen - kein Modell geht still vorbei.
 - [alle, Regel 5] Jede Zeile hat Quelle (Shop-Adresse) und Abrufdatum (nicht älter als 7 Tage, nicht in der Zukunft).
-- [alle, Regel 8] Alle Zahlen neu gezählt: 10029 Zeilen, 9957 mit Summe - stimmen mit Zusammenfassung und Teil-Dateien überein.
+- [alle, Regel 8] Alle Zahlen neu gezählt: 10004 Zeilen, 9932 mit Summe - stimmen mit Zusammenfassung und Teil-Dateien überein.
 - [alle, Regel 8] Jede Zeilensumme rechnet mit der einen Regel aus ihren eigenen Bausteinen gleich nach.
 - [alle, Regel 8] Versand je Anbieter in config/versandkosten.yaml mit Betrag, Quelle und Datum belegt (steht in keiner Shop-Summe, deshalb Festwert).
 - [Vodafone, Regel 1] Soll = Ist: 45 Modelle aus der Geräteliste, alle mit Zeilen.
@@ -91,10 +120,11 @@ Tabelle: 10029 Zeilen, 9957 mit Gesamtkosten.
 - [congstar, Regel 3] congstar Xiaomi Redmi Note 17 Pro Max 5G / Allnet Flat XS Flex: Geräte-Gesamtbetrag des Shops 487 € stimmt mit der Tabelle überein.
 - [congstar, Regel 3] Shop-Summe paymentVariants[].total steht als Feld (geraet_gesamtbetrag) in der Tabelle und passt zu Anzahlung + N x Rate.
 - [Tarifwelt, Regel 3] Tarifwelt Apple iPhone 17 Pro / Allnet Flat 200GB: Shop-Summe 545.93 € + 24 x 54.99 € = 1865.69 € stimmt mit der Tabelle überein.
-- [Tarifwelt, Regel 3] Tarifwelt Samsung Galaxy S26 / Allnet Flat 50GB: Shop-Summe 264.94 € + 24 x 24.99 € = 864.70 € stimmt mit der Tabelle überein.
+- [Tarifwelt, Regel 3] Tarifwelt Samsung Galaxy S26 / VF Allnet Unlimited Advanced 100: Shop-Summe 46.94 € + 24 x 59.99 € = 1486.70 € stimmt mit der Tabelle überein.
 - [Tarifwelt, Regel 3] Tarifwelt Apple iPhone 17 Pro / Magenta Mobil XL Young 5G: Shop-Summe 85.93 € + 24 x 84.95 € = 2124.73 € stimmt mit der Tabelle überein.
 - [Tarifwelt, Regel 3] Shop-Summen oneTimeCosts/monthlyCosts.totalAmount stehen als Felder in der Tabelle und ergeben die Gesamtkosten.
 - [Telekom, Regel 3] Summen-Probe: 1346 von 1346 Raten-Zeilen mit Summe gegen die Shop-Summen (totalPrices) geprüft - alle bestanden.
 - [Telekom, Regel 3] Summen-Probe Einmalzahlung: 495 von 495 Zeilen mit Summe gegen die einmalige Shop-Summe (totalPrices) geprüft - alle bestanden.
 - [alle, Regel 6] Gegenprüfung aus den Stichproben dieses Laufs geschrieben (gegenpruefung.md, von heute, alle Anbieter abgedeckt; MediaMarkt/Saturn teilen die Tarifwelt-Quelle).
 - [alle, Regel 7] Keine Preisänderung über 25 % bei gleichen Zeilen.
+- [alle, Regel 7] 2 neue Zeilen gegenüber gestern (neue Modelle oder neu gelesene Kombinationen, Umbenennungen nicht mitgezählt).

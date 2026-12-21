@@ -2,11 +2,11 @@
   "anbieter": "MediaMarkt/Saturn Tarifwelt",
   "modelle_soll": 42,
   "modelle_gelesen": 42,
-  "modelle_mit_zeilen": 35,
-  "zeilen": 624,
-  "zeilen_mit_gesamtkosten": 624,
+  "modelle_mit_zeilen": 34,
+  "zeilen": 599,
+  "zeilen_mit_gesamtkosten": 599,
   "luecken": {
-    "nicht lieferbar": 14,
+    "nicht lieferbar": 15,
     "aussortiert: Tarifname mit doppelkarte": 2,
     "aussortiert: Tarifname mit aktion": 1,
     "Uebersicht nicht lesbar": 1
@@ -134,9 +134,11 @@
     },
     "honor-600": {
       "name": "HONOR 600",
-      "zeilen": 27,
-      "zeilen_mit_gesamtkosten": 27,
-      "luecken_gruende": [],
+      "zeilen": 0,
+      "zeilen_mit_gesamtkosten": 0,
+      "luecken_gruende": [
+        "nicht lieferbar"
+      ],
       "fehler": []
     },
     "honor-magic7-pro": {
@@ -282,8 +284,8 @@
     },
     "xiaomi-17t-pro": {
       "name": "Xiaomi 17T Pro",
-      "zeilen": 16,
-      "zeilen_mit_gesamtkosten": 16,
+      "zeilen": 18,
+      "zeilen_mit_gesamtkosten": 18,
       "luecken_gruende": [],
       "fehler": []
     },
