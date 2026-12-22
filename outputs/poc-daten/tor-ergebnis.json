@@ -1,16 +1,16 @@
 {
- "datum": "2026-12-21",
+ "datum": "2026-12-22",
  "urteil": "GRÜN",
  "tabelle": {
-  "zeilen_gesamt": 10033,
-  "zeilen_mit_gesamtkosten": 9961
+  "zeilen_gesamt": 9966,
+  "zeilen_mit_gesamtkosten": 9894
  },
  "zaehlbasis": {
-  "Vodafone": "45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-21.",
-  "o2": "71 von 71 aus dem Katalog, Stand 2026-12-21.",
-  "Telekom": "55 von 55 aus der Shop-Liste, Stand 2026-12-21.",
-  "congstar": "33 von 33 aus der Sitemap (devices.xml), Stand 2026-12-21.",
-  "Tarifwelt": "35 von 42 aus der handgepflegten Modellliste, Stand 2026-12-21 - die Liste selbst ist ungeprüft (Regel 2)."
+  "Vodafone": "45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-22.",
+  "o2": "70 von 70 aus dem Katalog, Stand 2026-12-22.",
+  "Telekom": "55 von 55 aus der Shop-Liste, Stand 2026-12-22.",
+  "congstar": "33 von 34 aus der Sitemap (devices.xml), Stand 2026-12-22.",
+  "Tarifwelt": "34 von 42 aus der handgepflegten Modellliste, Stand 2026-12-22 - die Liste selbst ist ungeprüft (Regel 2)."
  },
  "befunde": [
   {
@@ -53,7 +53,7 @@
    "regel": 4,
    "anbieter": "Tarifwelt",
    "art": "OK",
-   "text": "Young-Zeilen: 44"
+   "text": "Young-Zeilen: 43"
   },
   {
    "regel": 4,
@@ -71,7 +71,7 @@
    "regel": 8,
    "anbieter": "alle",
    "art": "OK",
-   "text": "Alle Zahlen neu gezählt: 10033 Zeilen, 9961 mit Summe - stimmen mit Zusammenfassung und Teil-Dateien überein."
+   "text": "Alle Zahlen neu gezählt: 9966 Zeilen, 9894 mit Summe - stimmen mit Zusammenfassung und Teil-Dateien überein."
   },
   {
    "regel": 8,
@@ -95,19 +95,19 @@
    "regel": 1,
    "anbieter": "Vodafone",
    "art": "OK",
-   "text": "Zählbasis: 45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-21."
+   "text": "Zählbasis: 45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-22."
   },
   {
    "regel": 1,
    "anbieter": "o2",
    "art": "OK",
-   "text": "Soll = Ist: 71 Geräte aus dem Katalog, alle mit Zeilen."
+   "text": "Soll = Ist: 70 Geräte aus dem Katalog, alle mit Zeilen."
   },
   {
    "regel": 1,
    "anbieter": "o2",
    "art": "OK",
-   "text": "Zählbasis: 71 von 71 aus dem Katalog, Stand 2026-12-21."
+   "text": "Zählbasis: 70 von 70 aus dem Katalog, Stand 2026-12-22."
   },
   {
    "regel": 1,
@@ -119,13 +119,13 @@
    "regel": 1,
    "anbieter": "Telekom",
    "art": "OK",
-   "text": "Zählbasis: 55 von 55 aus der Shop-Liste, Stand 2026-12-21."
+   "text": "Zählbasis: 55 von 55 aus der Shop-Liste, Stand 2026-12-22."
   },
   {
    "regel": 1,
    "anbieter": "congstar",
-   "art": "OK",
-   "text": "Soll = Ist: 33 Modelle aus der Sitemap, alle mit Zeilen."
+   "art": "LUECKE",
+   "text": "Fehlt in den Zeilen, benannt: https://www.congstar.de/geraete/samsung/samsung-galaxy-z-flip8/ (https://www.congstar.de/geraete/samsung/samsung-galaxy-z-flip8/: congstar-Seite weder mit prefetchedPlansWithDevicesPrices (Produktseite) noch mit prefetchedPlan.variants (Tarifseite) - keine Buendelantwort)"
   },
   {
    "regel": 1,
@@ -137,7 +137,7 @@
    "regel": 1,
    "anbieter": "congstar",
    "art": "OK",
-   "text": "Zählbasis: 33 von 33 aus der Sitemap (devices.xml), Stand 2026-12-21."
+   "text": "Zählbasis: 33 von 34 aus der Sitemap (devices.xml), Stand 2026-12-22."
   },
   {
    "regel": 1,
@@ -184,8 +184,14 @@
   {
    "regel": 1,
    "anbieter": "Tarifwelt",
+   "art": "LUECKE",
+   "text": "Ohne Zeilen, benannt: xiaomi-redmi-17 (Redmi 17 - nicht lieferbar)"
+  },
+  {
+   "regel": 1,
+   "anbieter": "Tarifwelt",
    "art": "OK",
-   "text": "Zählbasis: 35 von 42 aus der handgepflegten Modellliste, Stand 2026-12-21 - die Liste selbst ist ungeprüft (Regel 2)."
+   "text": "Zählbasis: 34 von 42 aus der handgepflegten Modellliste, Stand 2026-12-22 - die Liste selbst ist ungeprüft (Regel 2)."
   },
   {
    "regel": 2,
@@ -197,13 +203,19 @@
    "regel": 2,
    "anbieter": "o2",
    "art": "OK",
-   "text": "Zweite Liste stützt das Soll: Sitemap nennt 59 Handy-Modelle, Katalog 63 - 4 Katalog-Modelle stehen nicht in der Sitemap (die Sitemap ist keine vollständige Liste)."
+   "text": "Zweite Liste stützt das Soll: Sitemap nennt 58 Handy-Modelle, Katalog 63 - 5 Katalog-Modelle stehen nicht in der Sitemap (die Sitemap ist keine vollständige Liste)."
+  },
+  {
+   "regel": 2,
+   "anbieter": "congstar",
+   "art": "LUECKE",
+   "text": "Sitemap nennt https://www.congstar.de/geraete/samsung/samsung-galaxy-z-flip8/, Übersicht nicht: aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-22))."
   },
   {
    "regel": 2,
    "anbieter": "congstar",
    "art": "OK",
-   "text": "Zweite Liste stimmt: Übersicht und Sitemap nennen je 33 Geräte."
+   "text": "Zweite Liste stimmt bis auf 1 belegt weggefallene Geräte: Übersicht 33, Sitemap 34."
   },
   {
    "regel": 2,
@@ -299,19 +311,19 @@
    "regel": 6,
    "anbieter": "o2",
    "art": "OK",
-   "text": "o2 Nothing Phone (3) / O2 Mobile L Plus mit 150 GB+ (24 Mon.): Seite bestätigt die Zeile (Tarif, Laufzeit, Rate, Anzahlung)."
+   "text": "o2 Google Pixel 11 Pro XL / O2 Mobile on Demand M mit 50 GB+ (24 Mon.): Seite bestätigt die Zeile (Tarif, Laufzeit, Rate, Anzahlung)."
   },
   {
    "regel": 3,
    "anbieter": "o2",
    "art": "OK",
-   "text": "o2 Nothing Phone (3) / O2 Mobile L Plus mit 150 GB+ (24 Mon.): Monats-Probe monthlyCharges 44.49 € stimmt."
+   "text": "o2 Google Pixel 11 Pro XL / O2 Mobile on Demand M mit 50 GB+ (24 Mon.): Monats-Probe monthlyCharges 79.49 € stimmt."
   },
   {
    "regel": 3,
    "anbieter": "o2",
    "art": "OK",
-   "text": "o2 Nothing Phone (3) / O2 Mobile L Plus mit 150 GB+ (24 Mon.): Katalogeintrag nennt ein anderes Angebot (Monatspreis/Laufzeit weichen von der Zeile ab) - totalPrice hier nicht vergleichbar (die Geräteseite hat die Zeile bestätigt)."
+   "text": "o2 Google Pixel 11 Pro XL / O2 Mobile on Demand M mit 50 GB+ (24 Mon.): Katalogeintrag für die Variante nicht gefunden - totalPrice hier nicht prüfbar (die Geräteseite hat die Zeile bestätigt)."
   },
   {
    "regel": 6,
@@ -335,25 +347,25 @@
    "regel": 3,
    "anbieter": "congstar",
    "art": "OK",
-   "text": "congstar Apple iPhone 15 / Allnet Flat L: Preise stimmen mit dem Neuabruf überein."
+   "text": "congstar Apple iPhone 14 / Allnet Flat L: Preise stimmen mit dem Neuabruf überein."
   },
   {
    "regel": 3,
    "anbieter": "congstar",
    "art": "OK",
-   "text": "congstar Apple iPhone 15 / Allnet Flat L: Geräte-Gesamtbetrag des Shops 445 € stimmt mit der Tabelle überein (Einmalzahlung)."
+   "text": "congstar Apple iPhone 14 / Allnet Flat L: Geräte-Gesamtbetrag des Shops 355 € stimmt mit der Tabelle überein (Einmalzahlung)."
   },
   {
    "regel": 3,
    "anbieter": "congstar",
    "art": "OK",
-   "text": "congstar Samsung Galaxy A57 / Allnet Flat S: Preise stimmen mit dem Neuabruf überein."
+   "text": "congstar Samsung Galaxy A37 / Allnet Flat XS: Preise stimmen mit dem Neuabruf überein."
   },
   {
    "regel": 3,
    "anbieter": "congstar",
    "art": "OK",
-   "text": "congstar Samsung Galaxy A57 / Allnet Flat S: Geräte-Gesamtbetrag des Shops 279 € stimmt mit der Tabelle überein."
+   "text": "congstar Samsung Galaxy A37 / Allnet Flat XS: Geräte-Gesamtbetrag des Shops 373 € stimmt mit der Tabelle überein."
   },
   {
    "regel": 3,
@@ -383,7 +395,7 @@
    "regel": 3,
    "anbieter": "Tarifwelt",
    "art": "OK",
-   "text": "Tarifwelt Samsung Galaxy S26 FE / Allnet Flat 35 GB: Shop-Summe 405.93 € + 24 x 19.99 € = 885.69 € stimmt mit der Tabelle überein."
+   "text": "Tarifwelt Samsung Galaxy S26 FE / Allnet Flat 100GB: Shop-Summe 46.94 € + 24 x 44.99 € = 1126.70 € stimmt mit der Tabelle überein."
   },
   {
    "regel": 3,
@@ -419,19 +431,769 @@
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "48 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Xiaomi 17 Ultra 512 GB starlit-green / MagentaMobil XS', 'Telekom Xiaomi 17 Ultra 512 GB starlit-green / MagentaMobil XS', 'Telekom Xiaomi 17 Ultra 512 GB starlit-green / MagentaMobil XS']"
+   "text": "41 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil XS', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil XS', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil XS']"
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 15GB (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 25GB (02033e) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 25GB (12c3e6) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 50GB (440c61) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 50GB (722b21) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil L 5G (0e7228) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil L 5G (56fd45) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil M 5G (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil XL 5G (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil XL Young 5G (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Allnet Flat 200GB (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Allnet Flat 20GB (19ff68) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Allnet Flat 20GB (5e9a72) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Allnet Flat 75GB (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Mobil L (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Mobil M (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Mobil S (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Mobil XL (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / VF Allnet Unlimited Advanced 100 (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Allnet Flat 35 GB (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select M (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select M mit Smartphone 10 (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select M mit Smartphone 5 (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select S (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select S mit Smartphone 10 (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select S mit Smartphone 5 (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select XS (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Samsung Galaxy A57 / Allnet Flat L - Leser des Laufs hat frisch gemessen: Variante 256 GB awesome-gray steht nicht mehr in der Produktantwort (angeboten: 128 GB awesome-lilac, 256 GB awesome-navy)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Samsung Galaxy A57 / Allnet Flat L Flex - Leser des Laufs hat frisch gemessen: Variante 256 GB awesome-gray steht nicht mehr in der Produktantwort (angeboten: 128 GB awesome-lilac, 256 GB awesome-navy)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Samsung Galaxy A57 / Allnet Flat M - Leser des Laufs hat frisch gemessen: Variante 256 GB awesome-gray steht nicht mehr in der Produktantwort (angeboten: 128 GB awesome-lilac, 256 GB awesome-navy)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Samsung Galaxy A57 / Allnet Flat M Flex - Leser des Laufs hat frisch gemessen: Variante 256 GB awesome-gray steht nicht mehr in der Produktantwort (angeboten: 128 GB awesome-lilac, 256 GB awesome-navy)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Samsung Galaxy A57 / Allnet Flat S - Leser des Laufs hat frisch gemessen: Variante 256 GB awesome-gray steht nicht mehr in der Produktantwort (angeboten: 128 GB awesome-lilac, 256 GB awesome-navy)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Samsung Galaxy A57 / Allnet Flat S Flex - Leser des Laufs hat frisch gemessen: Variante 256 GB awesome-gray steht nicht mehr in der Produktantwort (angeboten: 128 GB awesome-lilac, 256 GB awesome-navy)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Samsung Galaxy A57 / Allnet Flat XS - Leser des Laufs hat frisch gemessen: Variante 256 GB awesome-gray steht nicht mehr in der Produktantwort (angeboten: 128 GB awesome-lilac, 256 GB awesome-navy)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Samsung Galaxy A57 / Allnet Flat XS Flex - Leser des Laufs hat frisch gemessen: Variante 256 GB awesome-gray steht nicht mehr in der Produktantwort (angeboten: 128 GB awesome-lilac, 256 GB awesome-navy)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden: congstar Samsung Galaxy Z Flip8 / Allnet Flat L - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-22)); die Sitemap nennt es noch."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden: congstar Samsung Galaxy Z Flip8 / Allnet Flat L Flex - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-22)); die Sitemap nennt es noch."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden: congstar Samsung Galaxy Z Flip8 / Allnet Flat M - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-22)); die Sitemap nennt es noch."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden: congstar Samsung Galaxy Z Flip8 / Allnet Flat M Flex - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-22)); die Sitemap nennt es noch."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden: congstar Samsung Galaxy Z Flip8 / Allnet Flat S - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-22)); die Sitemap nennt es noch."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden: congstar Samsung Galaxy Z Flip8 / Allnet Flat S Flex - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-22)); die Sitemap nennt es noch."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden: congstar Samsung Galaxy Z Flip8 / Allnet Flat XS - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-22)); die Sitemap nennt es noch."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden: congstar Samsung Galaxy Z Flip8 / Allnet Flat XS Flex - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-22)); die Sitemap nennt es noch."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Xiaomi 18 Pro Max / Allnet Flat L - Leser des Laufs hat frisch gemessen: Variante 512 GB schwarz steht nicht mehr in der Produktantwort (angeboten: 256 GB schwarz)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Xiaomi 18 Pro Max / Allnet Flat L Flex - Leser des Laufs hat frisch gemessen: Variante 512 GB schwarz steht nicht mehr in der Produktantwort (angeboten: 256 GB schwarz)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Xiaomi 18 Pro Max / Allnet Flat M - Leser des Laufs hat frisch gemessen: Variante 512 GB schwarz steht nicht mehr in der Produktantwort (angeboten: 256 GB schwarz)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Xiaomi 18 Pro Max / Allnet Flat M Flex - Leser des Laufs hat frisch gemessen: Variante 512 GB schwarz steht nicht mehr in der Produktantwort (angeboten: 256 GB schwarz)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Xiaomi 18 Pro Max / Allnet Flat S - Leser des Laufs hat frisch gemessen: Variante 512 GB schwarz steht nicht mehr in der Produktantwort (angeboten: 256 GB schwarz)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Xiaomi 18 Pro Max / Allnet Flat S Flex - Leser des Laufs hat frisch gemessen: Variante 512 GB schwarz steht nicht mehr in der Produktantwort (angeboten: 256 GB schwarz)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Xiaomi 18 Pro Max / Allnet Flat XS - Leser des Laufs hat frisch gemessen: Variante 512 GB schwarz steht nicht mehr in der Produktantwort (angeboten: 256 GB schwarz)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: congstar Xiaomi 18 Pro Max / Allnet Flat XS Flex - Leser des Laufs hat frisch gemessen: Variante 512 GB schwarz steht nicht mehr in der Produktantwort (angeboten: 256 GB schwarz)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, Modell aus dem Sortiment: o2 Nothing Phone (3) / O2 Mobile L Plus mit 150 GB+ (24 Mon.) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, Modell aus dem Sortiment: o2 Nothing Phone (3) / O2 Mobile L mit 150 GB+ (24 Mon.) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, Modell aus dem Sortiment: o2 Nothing Phone (3) / O2 Mobile S mit 15 GB+ (24 Mon.) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, Modell aus dem Sortiment: o2 Nothing Phone (3) / O2 Mobile Unlimited L Plus mit 300 MBit/s (24 Mon.) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, Modell aus dem Sortiment: o2 Nothing Phone (3) / O2 Mobile Unlimited L mit 300 MBit/s (24 Mon.) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, Modell aus dem Sortiment: o2 Nothing Phone (3) / O2 Mobile Unlimited M Plus mit 100 MBit/s (24 Mon.) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, Modell aus dem Sortiment: o2 Nothing Phone (3) / O2 Mobile Unlimited M mit 100 MBit/s (24 Mon.) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, Modell aus dem Sortiment: o2 Nothing Phone (3) / O2 Mobile on Demand M Plus mit 50 GB+ (24 Mon.) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, Modell aus dem Sortiment: o2 Nothing Phone (3) / O2 Mobile on Demand M mit 50 GB+ (24 Mon.) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Apple iPhone 15 anschlusspreis 15.0 -> 0.0 (8 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/apple/apple-iphone-15-refurbished-premium/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Apple iPhone 15 anschlusspreis 35.0 -> 0.0 (8 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/apple/apple-iphone-15-refurbished-premium/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Apple iPhone 16 anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/apple/apple-iphone-16/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Apple iPhone 16 anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/apple/apple-iphone-16/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Apple iPhone 17 anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/apple/apple-iphone-17/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Apple iPhone 17 anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/apple/apple-iphone-17/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Apple iPhone 18 Pro anschlusspreis 15.0 -> 0.0 (36 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/apple/apple-iphone-18-pro/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Apple iPhone 18 Pro anschlusspreis 35.0 -> 0.0 (36 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/apple/apple-iphone-18-pro/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Apple iPhone 18 Pro Max anschlusspreis 15.0 -> 0.0 (36 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/apple/apple-iphone-18-pro-max/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Apple iPhone 18 Pro Max anschlusspreis 35.0 -> 0.0 (36 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/apple/apple-iphone-18-pro-max/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Fairphone 6 anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Fairphone 6 anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Fairphone 6+ anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/fairphone/fairphone-gen-6/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Fairphone 6+ anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/fairphone/fairphone-gen-6/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Google Pixel 11 anschlusspreis 15.0 -> 0.0 (24 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/google/google-pixel-11/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Google Pixel 11 anschlusspreis 35.0 -> 0.0 (24 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/google/google-pixel-11/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Google Pixel 11 Pro anschlusspreis 15.0 -> 0.0 (24 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/google/google-pixel-11-pro/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Google Pixel 11 Pro anschlusspreis 35.0 -> 0.0 (24 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/google/google-pixel-11-pro/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Google Pixel 11 Pro Fold anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/google/google-pixel-11-pro-fold/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Google Pixel 11 Pro Fold anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/google/google-pixel-11-pro-fold/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Google Pixel 11 Pro XL anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/google/google-pixel-11-pro-xl/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Google Pixel 11 Pro XL anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/google/google-pixel-11-pro-xl/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Leica P1S anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/xiaomi/leica-leitzphone-powered-by-xiaomi/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Leica P1S anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/xiaomi/leica-leitzphone-powered-by-xiaomi/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Motorola g37 anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/motorola/motorola-moto-g37/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Motorola g37 anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/motorola/motorola-moto-g37/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Motorola signature 27 anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/motorola/motorola-signature-27/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Motorola signature 27 anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/motorola/motorola-signature-27/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Nothing Phone (4a) Pro anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/nothing/nothing-phone-4a-pro/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Nothing Phone (4a) Pro anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/nothing/nothing-phone-4a-pro/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Samsung Galaxy A37 anschlusspreis 15.0 -> 0.0 (24 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/samsung/samsung-galaxy-a37/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Samsung Galaxy A37 anschlusspreis 35.0 -> 0.0 (24 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/samsung/samsung-galaxy-a37/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Samsung Galaxy A57 anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/samsung/samsung-galaxy-a57/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Samsung Galaxy A57 anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/samsung/samsung-galaxy-a57/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Samsung Galaxy S25 anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Samsung Galaxy S25 anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Samsung Galaxy S26 anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/samsung/samsung-galaxy-s26/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Samsung Galaxy S26 anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/samsung/samsung-galaxy-s26/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Samsung Galaxy S26 Ultra anschlusspreis 15.0 -> 0.0 (36 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/samsung/samsung-galaxy-s26-ultra/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Samsung Galaxy S26 Ultra anschlusspreis 35.0 -> 0.0 (36 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/samsung/samsung-galaxy-s26-ultra/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Samsung Galaxy S26+ anschlusspreis 15.0 -> 0.0 (24 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/samsung/samsung-galaxy-s26-1/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Samsung Galaxy S26+ anschlusspreis 35.0 -> 0.0 (24 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/samsung/samsung-galaxy-s26-1/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Samsung Galaxy Z Fold8 anschlusspreis 15.0 -> 0.0 (24 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/samsung/samsung-galaxy-z-fold8/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Samsung Galaxy Z Fold8 anschlusspreis 35.0 -> 0.0 (24 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/samsung/samsung-galaxy-z-fold8/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Samsung Galaxy Z Fold8 Ultra anschlusspreis 15.0 -> 0.0 (24 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/samsung/samsung-galaxy-z-fold8-ultra/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Samsung Galaxy Z Fold8 Ultra anschlusspreis 35.0 -> 0.0 (24 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/samsung/samsung-galaxy-z-fold8-ultra/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Xiaomi 17 Ultra anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/xiaomi/xiaomi-17-ultra/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Xiaomi 17 Ultra anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/xiaomi/xiaomi-17-ultra/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Xiaomi 17T anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/xiaomi/xiaomi-17t/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Xiaomi 17T anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/xiaomi/xiaomi-17t/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Xiaomi 17T Pro anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/xiaomi/xiaomi-17t-pro/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Xiaomi 17T Pro anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/xiaomi/xiaomi-17t-pro/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Xiaomi 18 Pro anschlusspreis 15.0 -> 0.0 (24 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/xiaomi/xiaomi-18-pro/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Xiaomi 18 Pro anschlusspreis 35.0 -> 0.0 (24 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/xiaomi/xiaomi-18-pro/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Xiaomi 18 Pro Max anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/xiaomi/xiaomi-18-pro-max/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Xiaomi 18 Pro Max anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/xiaomi/xiaomi-18-pro-max/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Xiaomi Redmi 17 5G anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/xiaomi/xiaomi-redmi-17-5g/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Xiaomi Redmi 17 5G anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/xiaomi/xiaomi-redmi-17-5g/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Xiaomi Redmi Note 17 5G anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/xiaomi/xiaomi-redmi-note-17-5g/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Xiaomi Redmi Note 17 5G anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/xiaomi/xiaomi-redmi-note-17-5g/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Xiaomi Redmi Note 17 Pro 5G anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/xiaomi/xiaomi-redmi-note-17-pro-5g/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Xiaomi Redmi Note 17 Pro 5G anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/xiaomi/xiaomi-redmi-note-17-pro-5g/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Xiaomi Redmi Note 17 Pro Max 5G anschlusspreis 15.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/xiaomi/xiaomi-redmi-note-17-pro-max-5g/, 2026-12-22))."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "Shop-Preisänderung über 25 %, im Neuabruf bestätigt: congstar Xiaomi Redmi Note 17 Pro Max 5G anschlusspreis 35.0 -> 0.0 (12 Zeilen; Geräteseite nennt heute 0.0 € (https://www.congstar.de/geraete/xiaomi/xiaomi-redmi-note-17-pro-max-5g/, 2026-12-22))."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "OK",
-   "text": "Keine Preisänderung über 25 % bei gleichen Zeilen."
-  },
-  {
-   "regel": 7,
-   "anbieter": "alle",
-   "art": "OK",
-   "text": "29 neue Zeilen gegenüber gestern (neue Modelle oder neu gelesene Kombinationen, Umbenennungen nicht mitgezählt)."
+   "text": "52 neue Zeilen gegenüber gestern (neue Modelle oder neu gelesene Kombinationen, Umbenennungen nicht mitgezählt)."
   }
  ]
 }
