@@ -1,4 +1,4 @@
-# Gegenprüfung: Stichproben im Neuabruf (22.12.2026)
+# Gegenprüfung: Stichproben im Neuabruf (23.12.2026)
 
 Verfahren: Das Tor hat je Anbieter 3 Zeilen der Tabelle frisch beim Shop neu abgerufen (dieselben Daten, die die Seite an den Browser schickt und die auch die Leser lesen) und jeden Baustein plus die Shop-Summe verglichen. „Bestätigt" heißt: Die Zahl steht so in den Shop-Daten. Eine Abweichung ist ein ROT-Befund und stoppt den Lauf.
 
@@ -18,9 +18,9 @@ Ehrliche Grenzen: Der Vodafone-Tarifschritt und die Tarifwelt-Preise sind auf de
 - [OK] o2 Apple iPhone 14 / O2 Mobile L Plus mit 150 GB+ (24 Mon.): Seite bestätigt die Zeile (Tarif, Laufzeit, Rate, Anzahlung).
 - [OK] o2 Apple iPhone 14 / O2 Mobile L Plus mit 150 GB+ (24 Mon.): Monats-Probe monthlyCharges 49.99 € stimmt.
 - [OK] o2 Apple iPhone 14 / O2 Mobile L Plus mit 150 GB+ (24 Mon.): Katalogeintrag nennt ein anderes Angebot (Monatspreis/Laufzeit weichen von der Zeile ab) - totalPrice hier nicht vergleichbar (die Geräteseite hat die Zeile bestätigt).
-- [OK] o2 Google Pixel 11 Pro XL / O2 Mobile on Demand M mit 50 GB+ (24 Mon.): Seite bestätigt die Zeile (Tarif, Laufzeit, Rate, Anzahlung).
-- [OK] o2 Google Pixel 11 Pro XL / O2 Mobile on Demand M mit 50 GB+ (24 Mon.): Monats-Probe monthlyCharges 79.49 € stimmt.
-- [OK] o2 Google Pixel 11 Pro XL / O2 Mobile on Demand M mit 50 GB+ (24 Mon.): Katalogeintrag für die Variante nicht gefunden - totalPrice hier nicht prüfbar (die Geräteseite hat die Zeile bestätigt).
+- [OK] o2 Nothing Phone (4a) / O2 Mobile L Plus mit 150 GB+ (24 Mon.): Seite bestätigt die Zeile (Tarif, Laufzeit, Rate, Anzahlung).
+- [OK] o2 Nothing Phone (4a) / O2 Mobile L Plus mit 150 GB+ (24 Mon.): Monats-Probe monthlyCharges 35.49 € stimmt.
+- [OK] o2 Nothing Phone (4a) / O2 Mobile L Plus mit 150 GB+ (24 Mon.): Katalogeintrag für die Variante nicht gefunden - totalPrice hier nicht prüfbar (die Geräteseite hat die Zeile bestätigt).
 - [OK] o2 Samsung Galaxy A17 5G / O2 Mobile L mit 300 GB+ (24 Mon.): Seite bestätigt die Zeile (Tarif, Laufzeit, Rate, Anzahlung).
 - [OK] o2 Samsung Galaxy A17 5G / O2 Mobile L mit 300 GB+ (24 Mon.): Monats-Probe monthlyCharges 35.99 € stimmt.
 - [OK] o2 Samsung Galaxy A17 5G / O2 Mobile L mit 300 GB+ (24 Mon.): Katalogeintrag nennt ein anderes Angebot (Monatspreis/Laufzeit weichen von der Zeile ab) - totalPrice hier nicht vergleichbar (die Geräteseite hat die Zeile bestätigt).
@@ -43,6 +43,6 @@ Ehrliche Grenzen: Der Vodafone-Tarifschritt und die Tarifwelt-Preise sind auf de
 ## MediaMarkt / Saturn (Tarifwelt)
 
 - [OK] Tarifwelt Apple iPhone 17 Pro / Allnet Flat 200GB: Shop-Summe 545.93 € + 24 x 54.99 € = 1865.69 € stimmt mit der Tabelle überein.
-- [OK] Tarifwelt Samsung Galaxy S26 FE / Allnet Flat 20GB: Shop-Summe 325.93 € + 24 x 19.99 € = 805.69 € stimmt mit der Tabelle überein.
+- [OK] Tarifwelt Samsung Galaxy S26 FE / Allnet Flat 15GB: Shop-Summe 425.93 € + 24 x 14.99 € = 785.69 € stimmt mit der Tabelle überein.
 - [OK] Tarifwelt Apple iPhone 17 Pro / Magenta Mobil XL Young 5G: Shop-Summe 85.93 € + 24 x 84.95 € = 2124.73 € stimmt mit der Tabelle überein.
 - [OK] Shop-Summen oneTimeCosts/monthlyCosts.totalAmount stehen als Felder in der Tabelle und ergeben die Gesamtkosten.

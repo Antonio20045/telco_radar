@@ -2,9 +2,9 @@
   "anbieter": "o2",
   "modelle_soll": 70,
   "modelle_gelesen": 70,
-  "zaehlbasis": "70 von 70 aus dem Katalog, Stand 2026-12-22",
-  "zeilen": 3510,
-  "zeilen_mit_gesamtkosten": 3438,
+  "zaehlbasis": "70 von 70 aus dem Katalog, Stand 2026-12-23",
+  "zeilen": 3492,
+  "zeilen_mit_gesamtkosten": 3420,
   "luecken": {
     "Anschlusspreis": 72
   },
@@ -85,13 +85,9 @@
   "ausgaenge": [],
   "varianten_je_modell": [
     {
-      "geraet": "Apple iPhone 15 (gebraucht)",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-15-128gb-schwarz-erneuert-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "geraet": "Apple iPhone 15 Plus",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-15-plus-128gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
       "varianten": [
-        {
-          "speicher_gb": 128,
-          "farbe": "blau"
-        },
         {
           "speicher_gb": 128,
           "farbe": "schwarz"
@@ -103,12 +99,12 @@
       "unvollstaendig": false
     },
     {
-      "geraet": "Apple iPhone 14 Pro",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-14-pro-128gb-dunkellila-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "geraet": "Apple iPhone 16 Pro",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-16-pro-128gb-titan-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
       "varianten": [
         {
           "speicher_gb": 128,
-          "farbe": "Dunkellila"
+          "farbe": "Titan Schwarz"
         }
       ],
       "speicher_angeboten": [
@@ -117,20 +113,60 @@
       "unvollstaendig": false
     },
     {
-      "geraet": "Apple iPhone 17 Pro Max",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-17-pro-max-256gb-cosmic-orange-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "geraet": "Apple iPhone 15",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-15-128gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "schwarz"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Xiaomi 17",
+      "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-17-512gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 512,
+          "farbe": "blau"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "grün"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "schwarz"
+        }
+      ],
+      "speicher_angeboten": [
+        512
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Samsung Galaxy S26+",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-plus-256gb-cobalt-violet-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
       "varianten": [
         {
           "speicher_gb": 256,
-          "farbe": "Cosmic Orange"
+          "farbe": "Black"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Cobalt Violet"
         },
         {
           "speicher_gb": 512,
-          "farbe": "Cosmic Orange"
+          "farbe": "Black"
         },
         {
           "speicher_gb": 512,
-          "farbe": "Tiefblau"
+          "farbe": "Cobalt Violet"
         }
       ],
       "speicher_angeboten": [
@@ -140,20 +176,12 @@
       "unvollstaendig": false
     },
     {
-      "geraet": "Nothing Phone (4a) Pro",
-      "url": "https://www.o2online.de/e-shop/nothing/nothing-phone-4a-pro-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "geraet": "Google Pixel 11 Pro Fold",
+      "url": "https://www.o2online.de/e-shop/google/google-pixel-11-pro-fold-256gb-olive-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
       "varianten": [
         {
           "speicher_gb": 256,
-          "farbe": "pink"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "schwarz"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "silber"
+          "farbe": "Olive"
         }
       ],
       "speicher_angeboten": [
@@ -162,29 +190,36 @@
       "unvollstaendig": false
     },
     {
-      "geraet": "Samsung Galaxy S24 Ultra",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s24-ultra-256gb-titanium-black-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "geraet": "Samsung Galaxy S26 FE",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-fe-128gb-pistachio-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
       "varianten": [
         {
+          "speicher_gb": 128,
+          "farbe": "Blueberry"
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "Graphite"
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "Pistachio"
+        },
+        {
           "speicher_gb": 256,
-          "farbe": "Titanium Black"
+          "farbe": "Blueberry"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Graphite"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Pistachio"
         }
       ],
       "speicher_angeboten": [
-        256
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Xiaomi 17T",
-      "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-17t-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 256,
-          "farbe": "schwarz"
-        }
-      ],
-      "speicher_angeboten": [
+        128,
         256
       ],
       "unvollstaendig": false
@@ -217,100 +252,20 @@
       "unvollstaendig": false
     },
     {
-      "geraet": "Google Pixel 11",
-      "url": "https://www.o2online.de/e-shop/google/google-pixel-11-256gb-frost-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "geraet": "Xiaomi 18 Pro Max",
+      "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-18-pro-max-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
       "varianten": [
         {
           "speicher_gb": 256,
-          "farbe": "Frost"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Hibiscus"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Obsidian"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Pistachio"
-        }
-      ],
-      "speicher_angeboten": [
-        256
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Samsung Galaxy A27 5G",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a27-5g-128gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m",
-      "varianten": [
-        {
-          "speicher_gb": 128,
-          "farbe": "schwarz"
-        }
-      ],
-      "speicher_angeboten": [
-        128
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Apple iPhone 17 Pro",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-17-pro-256gb-cosmic-orange-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 256,
-          "farbe": "Cosmic Orange"
-        }
-      ],
-      "speicher_angeboten": [
-        256
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Apple iPhone 17",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-17-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 256,
-          "farbe": "Nebelblau"
+          "farbe": "Velvet Red"
         },
         {
           "speicher_gb": 256,
           "farbe": "schwarz"
         },
         {
-          "speicher_gb": 256,
-          "farbe": "weiss"
-        }
-      ],
-      "speicher_angeboten": [
-        256
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Samsung Galaxy S26 Ultra",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-ultra-256gb-sky-blue-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 256,
-          "farbe": "Sky Blue"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "White"
-        },
-        {
           "speicher_gb": 512,
-          "farbe": "Sky Blue"
-        },
-        {
-          "speicher_gb": 512,
-          "farbe": "White"
+          "farbe": "schwarz"
         }
       ],
       "speicher_angeboten": [
@@ -320,25 +275,16 @@
       "unvollstaendig": false
     },
     {
-      "geraet": "Apple iPhone 16 Pro Max",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-16-pro-max-256gb-titan-weiss-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "geraet": "Fairphone (Gen.6)",
+      "url": "https://www.o2online.de/e-shop/fairphone/fairphone-6-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
       "varianten": [
         {
           "speicher_gb": 256,
-          "farbe": "Titan Weiss"
-        },
-        {
-          "speicher_gb": 512,
-          "farbe": "Titan Weiss"
-        },
-        {
-          "speicher_gb": 512,
-          "farbe": "Titan Wüstensand"
+          "farbe": "schwarz"
         }
       ],
       "speicher_angeboten": [
-        256,
-        512
+        256
       ],
       "unvollstaendig": false
     },
@@ -361,44 +307,16 @@
       "unvollstaendig": false
     },
     {
-      "geraet": "Apple iPhone 15 Plus",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-15-plus-128gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "geraet": "Apple iPhone 16 (gebraucht)",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-16-128gb-schwarz-erneuert-b-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
       "varianten": [
         {
           "speicher_gb": 128,
-          "farbe": "schwarz"
-        }
-      ],
-      "speicher_angeboten": [
-        128
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Apple iPhone 15",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-15-128gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 128,
-          "farbe": "schwarz"
-        }
-      ],
-      "speicher_angeboten": [
-        128
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Apple iPhone 16 Pro (gebraucht)",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-16-pro-128gb-titan-schwarz-erneuert-b-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 128,
-          "farbe": "Titan Schwarz"
+          "farbe": "blau"
         },
         {
           "speicher_gb": 128,
-          "farbe": "Titan Wüstensand"
+          "farbe": "schwarz"
         }
       ],
       "speicher_angeboten": [
@@ -407,9 +325,13 @@
       "unvollstaendig": false
     },
     {
-      "geraet": "Apple iPhone 16e",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-16e-128gb-weiss-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "geraet": "Apple iPhone 16",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-16-128gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
       "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "pink"
+        },
         {
           "speicher_gb": 128,
           "farbe": "schwarz"
@@ -425,216 +347,46 @@
       "unvollstaendig": false
     },
     {
-      "geraet": "Samsung Galaxy Z Fold8 Ultra",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-z-fold8-ultra-256gb-violet-shadow-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 256,
-          "farbe": "Cream"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Graphite"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Violet Shadow"
-        },
-        {
-          "speicher_gb": 512,
-          "farbe": "Graphite"
-        },
-        {
-          "speicher_gb": 512,
-          "farbe": "Violet Shadow"
-        }
-      ],
-      "speicher_angeboten": [
-        256,
-        512
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Samsung Galaxy S24",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s24-128gb-onyx-black-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "geraet": "Google Pixel 10a",
+      "url": "https://www.o2online.de/e-shop/google/google-pixel-10a-128gb-obsidian-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
       "varianten": [
         {
           "speicher_gb": 128,
-          "farbe": "Onyx Black"
-        }
-      ],
-      "speicher_angeboten": [
-        128
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Samsung Galaxy S25 Ultra",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-ultra-256gb-titanium-gray-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 256,
-          "farbe": "Titanium Gray"
-        }
-      ],
-      "speicher_angeboten": [
-        256
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Apple iPhone 14 (gebraucht)",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-14-128gb-mitternacht-erneuert-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 128,
-          "farbe": "mitternacht"
-        }
-      ],
-      "speicher_angeboten": [
-        128
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Apple iPhone Air",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-air-256gb-himmelblau-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 256,
-          "farbe": "Himmelblau"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Space Schwarz"
-        }
-      ],
-      "speicher_angeboten": [
-        256
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Samsung Galaxy Z Flip8",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-z-flip8-256gb-pink-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 256,
-          "farbe": "Cream"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Graphite"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "pink"
-        },
-        {
-          "speicher_gb": 512,
-          "farbe": "Cream"
-        },
-        {
-          "speicher_gb": 512,
-          "farbe": "Graphite"
-        },
-        {
-          "speicher_gb": 512,
-          "farbe": "pink"
-        }
-      ],
-      "speicher_angeboten": [
-        256,
-        512
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Apple iPhone 15 Pro (gebraucht)",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-15-pro-128gb-titan-natur-erneuert-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 128,
-          "farbe": "Titan Natur"
+          "farbe": "Berry"
         },
         {
           "speicher_gb": 128,
-          "farbe": "Titan Schwarz"
-        }
-      ],
-      "speicher_angeboten": [
-        128
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Samsung Galaxy A56 5G",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a56-128gb-awesome-graphite-5g-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 128,
-          "farbe": "Awesome Graphite"
-        }
-      ],
-      "speicher_angeboten": [
-        128
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Samsung Galaxy S23",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s23-128gb-pink-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
+          "farbe": "Fog"
+        },
         {
           "speicher_gb": 128,
           "farbe": "Lavender"
-        }
-      ],
-      "speicher_angeboten": [
-        128
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Samsung Galaxy A57",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a57-128gb-awesome-navy-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 128,
-          "farbe": "Awesome Gray"
         },
         {
           "speicher_gb": 128,
-          "farbe": "Awesome IcyBlue"
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "Awesome Lilac"
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "Awesome Navy"
+          "farbe": "Obsidian"
         },
         {
           "speicher_gb": 256,
-          "farbe": "Awesome Gray"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Awesome IcyBlue"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Awesome Lilac"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Awesome Navy"
+          "farbe": "Obsidian"
         }
       ],
       "speicher_angeboten": [
         128,
+        256
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Samsung Galaxy S26 Enterprise Edition",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-ee-256gb-black-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Black"
+        }
+      ],
+      "speicher_angeboten": [
         256
       ],
       "unvollstaendig": false
@@ -689,28 +441,20 @@
       "unvollstaendig": false
     },
     {
-      "geraet": "Samsung Galaxy S26 FE",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-fe-128gb-pistachio-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "geraet": "Google Pixel 11",
+      "url": "https://www.o2online.de/e-shop/google/google-pixel-11-256gb-frost-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
       "varianten": [
         {
-          "speicher_gb": 128,
-          "farbe": "Blueberry"
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "Graphite"
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "Pistachio"
+          "speicher_gb": 256,
+          "farbe": "Frost"
         },
         {
           "speicher_gb": 256,
-          "farbe": "Blueberry"
+          "farbe": "Hibiscus"
         },
         {
           "speicher_gb": 256,
-          "farbe": "Graphite"
+          "farbe": "Obsidian"
         },
         {
           "speicher_gb": 256,
@@ -718,19 +462,72 @@
         }
       ],
       "speicher_angeboten": [
-        128,
         256
       ],
       "unvollstaendig": false
     },
     {
-      "geraet": "Apple iPhone 16 (gebraucht)",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-16-128gb-schwarz-erneuert-b-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "geraet": "Xiaomi 17T Pro",
+      "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-17t-pro-512gb-violett-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 512,
+          "farbe": "blau"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "schwarz"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "violett"
+        }
+      ],
+      "speicher_angeboten": [
+        512
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Apple iPhone 17",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-17-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Nebelblau"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "schwarz"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "weiss"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Apple iPhone 15 Pro",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-15-pro-128gb-titan-natur-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
       "varianten": [
         {
           "speicher_gb": 128,
-          "farbe": "blau"
-        },
+          "farbe": "Titan Natur"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Samsung Galaxy A27 5G",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a27-5g-128gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m",
+      "varianten": [
         {
           "speicher_gb": 128,
           "farbe": "schwarz"
@@ -742,33 +539,60 @@
       "unvollstaendig": false
     },
     {
-      "geraet": "Google Pixel 10a",
-      "url": "https://www.o2online.de/e-shop/google/google-pixel-10a-128gb-obsidian-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "geraet": "Samsung Galaxy Z Flip8",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-z-flip8-256gb-pink-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
       "varianten": [
         {
-          "speicher_gb": 128,
-          "farbe": "Berry"
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "Fog"
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "Lavender"
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "Obsidian"
+          "speicher_gb": 256,
+          "farbe": "Cream"
         },
         {
           "speicher_gb": 256,
-          "farbe": "Obsidian"
+          "farbe": "Graphite"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "pink"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Cream"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Graphite"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "pink"
         }
       ],
       "speicher_angeboten": [
-        128,
-        256
+        256,
+        512
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Apple iPhone 16 Pro Max",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-16-pro-max-256gb-titan-weiss-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Titan Weiss"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Titan Weiss"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Titan Wüstensand"
+        }
+      ],
+      "speicher_angeboten": [
+        256,
+        512
       ],
       "unvollstaendig": false
     },
@@ -795,12 +619,30 @@
       "unvollstaendig": false
     },
     {
-      "geraet": "Apple iPhone 15 Pro Max",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-15-pro-max-256gb-titan-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "geraet": "Samsung Galaxy A56 5G",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a56-128gb-awesome-graphite-5g-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "Awesome Graphite"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Apple iPhone Air",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-air-256gb-himmelblau-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
       "varianten": [
         {
           "speicher_gb": 256,
-          "farbe": "Titan Schwarz"
+          "farbe": "Himmelblau"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Space Schwarz"
         }
       ],
       "speicher_angeboten": [
@@ -809,12 +651,52 @@
       "unvollstaendig": false
     },
     {
-      "geraet": "Apple iPhone 15 Pro",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-15-pro-128gb-titan-natur-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "geraet": "Apple iPhone 15 Pro (gebraucht)",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-15-pro-128gb-titan-natur-erneuert-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
       "varianten": [
         {
           "speicher_gb": 128,
           "farbe": "Titan Natur"
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "Titan Schwarz"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Apple iPhone 16e",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-16e-128gb-weiss-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "schwarz"
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "weiss"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Apple iPhone 15 (gebraucht)",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-15-128gb-schwarz-erneuert-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "blau"
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "schwarz"
         }
       ],
       "speicher_angeboten": [
@@ -837,12 +719,16 @@
       "unvollstaendig": false
     },
     {
-      "geraet": "Apple iPhone 16 Plus",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-16-plus-128gb-ultramarin-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "geraet": "Apple iPhone 16 Pro (gebraucht)",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-16-pro-128gb-titan-schwarz-erneuert-b-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
       "varianten": [
         {
           "speicher_gb": 128,
-          "farbe": "Ultramarin"
+          "farbe": "Titan Schwarz"
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "Titan Wüstensand"
         }
       ],
       "speicher_angeboten": [
@@ -851,69 +737,16 @@
       "unvollstaendig": false
     },
     {
-      "geraet": "Samsung Galaxy S25 (gebraucht)",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-128gb-grau-erneuert-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 128,
-          "farbe": "Icy Blue"
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "Silver Shadow"
-        }
-      ],
-      "speicher_angeboten": [
-        128
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Samsung Galaxy Z Fold8",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-z-fold8-256gb-lavender-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "geraet": "Samsung Galaxy S25 256GB",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-256gb-blueblack-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
       "varianten": [
         {
           "speicher_gb": 256,
-          "farbe": "Cream"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Graphite"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Lavendel"
-        },
-        {
-          "speicher_gb": 512,
-          "farbe": "Cream"
-        },
-        {
-          "speicher_gb": 512,
-          "farbe": "Graphite"
-        },
-        {
-          "speicher_gb": 512,
-          "farbe": "Lavendel"
+          "farbe": "Blueblack"
         }
       ],
       "speicher_angeboten": [
-        256,
-        512
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Apple iPhone 14 Pro Max",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-14-pro-max-512gb-gold-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 512,
-          "farbe": "gold"
-        }
-      ],
-      "speicher_angeboten": [
-        512
+        256
       ],
       "unvollstaendig": false
     },
@@ -961,24 +794,583 @@
       "unvollstaendig": false
     },
     {
-      "geraet": "Xiaomi 17",
-      "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-17-512gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "geraet": "Xiaomi Redmi 17 5G",
+      "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-17-128gb-blue-5g-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m",
       "varianten": [
         {
-          "speicher_gb": 512,
+          "speicher_gb": 128,
           "farbe": "blau"
         },
         {
-          "speicher_gb": 512,
-          "farbe": "grün"
+          "speicher_gb": 128,
+          "farbe": "orange"
         },
         {
-          "speicher_gb": 512,
+          "speicher_gb": 128,
           "farbe": "schwarz"
         }
       ],
       "speicher_angeboten": [
+        128
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Apple iPhone 14 Pro Max",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-14-pro-max-512gb-gold-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 512,
+          "farbe": "gold"
+        }
+      ],
+      "speicher_angeboten": [
         512
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Samsung Galaxy Z Fold8",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-z-fold8-256gb-lavender-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Cream"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Graphite"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Lavendel"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Cream"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Graphite"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Lavendel"
+        }
+      ],
+      "speicher_angeboten": [
+        256,
+        512
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Samsung Galaxy A37",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a37-128gb-awesome-charcoal-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "Awesome Charcoal"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Xiaomi 18 Pro",
+      "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-18-pro-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Velvet Red"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "schwarz"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Velvet Red"
+        }
+      ],
+      "speicher_angeboten": [
+        256,
+        512
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Samsung Galaxy S25",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-128gb-navy-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "Navy"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Nothing Phone (4a) Pro",
+      "url": "https://www.o2online.de/e-shop/nothing/nothing-phone-4a-pro-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "pink"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "schwarz"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "silber"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Samsung Galaxy A57",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a57-128gb-awesome-navy-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "Awesome Gray"
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "Awesome IcyBlue"
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "Awesome Lilac"
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "Awesome Navy"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Awesome Gray"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Awesome IcyBlue"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Awesome Lilac"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Awesome Navy"
+        }
+      ],
+      "speicher_angeboten": [
+        128,
+        256
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Apple iPhone 14",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-14-128gb-mitternacht-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "mitternacht"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Samsung Galaxy S24 Ultra",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s24-ultra-256gb-titanium-black-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Titanium Black"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Samsung Galaxy S25 Ultra (gebraucht)",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-ultra-256gb-titanium-silverblue-erneuert-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Titanium Icyblue"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Samsung Galaxy Xcover 7 EE",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-xcover-7-ee-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "schwarz"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Xiaomi 17T",
+      "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-17t-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "schwarz"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Samsung Galaxy S26 Ultra",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-ultra-256gb-sky-blue-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Sky Blue"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "White"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Sky Blue"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "White"
+        }
+      ],
+      "speicher_angeboten": [
+        256,
+        512
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Xiaomi Redmi Note 17 Pro Max 5G",
+      "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-17-pro-max-256gb-cloud-5g-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Cloud Blush"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "grün"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "schwarz"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Apple iPhone 17 Pro",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-17-pro-256gb-cosmic-orange-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Cosmic Orange"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Samsung Galaxy S24",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s24-128gb-onyx-black-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "Onyx Black"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Samsung Galaxy Z Fold8 Ultra",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-z-fold8-ultra-256gb-violet-shadow-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Cream"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Graphite"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Violet Shadow"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Graphite"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Violet Shadow"
+        }
+      ],
+      "speicher_angeboten": [
+        256,
+        512
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Samsung Galaxy S25 Ultra",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-ultra-256gb-titanium-gray-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Titanium Gray"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Samsung Galaxy XCover7 Pro EE",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-xcover-7-pro-5g-ee-128gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "schwarz"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Apple iPhone 15 Pro Max",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-15-pro-max-256gb-titan-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Titan Schwarz"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Apple iPhone 14 (gebraucht)",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-14-128gb-mitternacht-erneuert-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "mitternacht"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Apple iPhone 14 Pro",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-14-pro-128gb-dunkellila-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "Dunkellila"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Xiaomi Redmi Note 15 Pro 5G",
+      "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-15-pro-256gb-schwarz-5g-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "schwarz"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Samsung Galaxy S25 (gebraucht)",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-128gb-grau-erneuert-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "Icy Blue"
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "Silver Shadow"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Google Pixel 10 Pro",
+      "url": "https://www.o2online.de/e-shop/google/google-pixel-10-pro-128gb-obsidian-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "Obsidian"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Obsidian"
+        }
+      ],
+      "speicher_angeboten": [
+        128,
+        256
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Apple iPhone Duo",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-duo-256gb-nachthimmel-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Nachthimmel"
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Sternenweiss"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Nachthimmel"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Sternenweiss"
+        }
+      ],
+      "speicher_angeboten": [
+        256,
+        512
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Apple iPhone 17 Pro Max",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-17-pro-max-512gb-cosmic-orange-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 512,
+          "farbe": "Cosmic Orange"
+        },
+        {
+          "speicher_gb": 512,
+          "farbe": "Tiefblau"
+        }
+      ],
+      "speicher_angeboten": [
+        512
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Xiaomi Redmi Note 17 5G",
+      "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-17-128gb-purple-5g-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "Sky Blue"
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "lila"
+        },
+        {
+          "speicher_gb": 128,
+          "farbe": "schwarz"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Samsung Galaxy S23",
+      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s23-128gb-pink-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "Lavender"
+        }
+      ],
+      "speicher_angeboten": [
+        128
+      ],
+      "unvollstaendig": false
+    },
+    {
+      "geraet": "Google Pixel 10",
+      "url": "https://www.o2online.de/e-shop/google/google-pixel-10-128gb-obsidian-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "varianten": [
+        {
+          "speicher_gb": 128,
+          "farbe": "Obsidian"
+        }
+      ],
+      "speicher_angeboten": [
+        128
       ],
       "unvollstaendig": false
     },
@@ -1014,59 +1406,12 @@
       "unvollstaendig": false
     },
     {
-      "geraet": "Samsung Galaxy S25",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-128gb-navy-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
+      "geraet": "Apple iPhone 16 Plus",
+      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-16-plus-128gb-ultramarin-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
       "varianten": [
         {
           "speicher_gb": 128,
-          "farbe": "Navy"
-        }
-      ],
-      "speicher_angeboten": [
-        128
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Samsung Galaxy S26 Enterprise Edition",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-ee-256gb-black-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 256,
-          "farbe": "Black"
-        }
-      ],
-      "speicher_angeboten": [
-        256
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Google Pixel 10 Pro",
-      "url": "https://www.o2online.de/e-shop/google/google-pixel-10-pro-128gb-obsidian-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 128,
-          "farbe": "Obsidian"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Obsidian"
-        }
-      ],
-      "speicher_angeboten": [
-        128,
-        256
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Apple iPhone 16 Pro",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-16-pro-128gb-titan-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 128,
-          "farbe": "Titan Schwarz"
+          "farbe": "Ultramarin"
         }
       ],
       "speicher_angeboten": [
@@ -1081,214 +1426,6 @@
         {
           "speicher_gb": 128,
           "farbe": "schwarz"
-        }
-      ],
-      "speicher_angeboten": [
-        128
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Apple iPhone Duo",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-duo-256gb-nachthimmel-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 256,
-          "farbe": "Nachthimmel"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Sternenweiss"
-        },
-        {
-          "speicher_gb": 512,
-          "farbe": "Nachthimmel"
-        },
-        {
-          "speicher_gb": 512,
-          "farbe": "Sternenweiss"
-        }
-      ],
-      "speicher_angeboten": [
-        256,
-        512
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Samsung Galaxy S25 256GB",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-256gb-blueblack-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 256,
-          "farbe": "Blueblack"
-        }
-      ],
-      "speicher_angeboten": [
-        256
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Xiaomi Redmi Note 17 Pro Max 5G",
-      "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-17-pro-max-256gb-cloud-5g-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 256,
-          "farbe": "Cloud Blush"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "grün"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "schwarz"
-        }
-      ],
-      "speicher_angeboten": [
-        256
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Fairphone (Gen.6)",
-      "url": "https://www.o2online.de/e-shop/fairphone/fairphone-6-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 256,
-          "farbe": "schwarz"
-        }
-      ],
-      "speicher_angeboten": [
-        256
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Apple iPhone 14",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-14-128gb-mitternacht-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 128,
-          "farbe": "mitternacht"
-        }
-      ],
-      "speicher_angeboten": [
-        128
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Google Pixel 11 Pro Fold",
-      "url": "https://www.o2online.de/e-shop/google/google-pixel-11-pro-fold-256gb-olive-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 256,
-          "farbe": "Olive"
-        }
-      ],
-      "speicher_angeboten": [
-        256
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Xiaomi 17T Pro",
-      "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-17t-pro-512gb-violett-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 512,
-          "farbe": "blau"
-        },
-        {
-          "speicher_gb": 512,
-          "farbe": "schwarz"
-        },
-        {
-          "speicher_gb": 512,
-          "farbe": "violett"
-        }
-      ],
-      "speicher_angeboten": [
-        512
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Xiaomi Redmi Note 17 5G",
-      "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-17-128gb-purple-5g-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m",
-      "varianten": [
-        {
-          "speicher_gb": 128,
-          "farbe": "Sky Blue"
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "lila"
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "schwarz"
-        }
-      ],
-      "speicher_angeboten": [
-        128
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Xiaomi 18 Pro",
-      "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-18-pro-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 256,
-          "farbe": "Velvet Red"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "schwarz"
-        },
-        {
-          "speicher_gb": 512,
-          "farbe": "Velvet Red"
-        }
-      ],
-      "speicher_angeboten": [
-        256,
-        512
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Xiaomi Redmi 17 5G",
-      "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-17-128gb-blue-5g-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m",
-      "varianten": [
-        {
-          "speicher_gb": 128,
-          "farbe": "blau"
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "orange"
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "schwarz"
-        }
-      ],
-      "speicher_angeboten": [
-        128
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Google Pixel 10",
-      "url": "https://www.o2online.de/e-shop/google/google-pixel-10-128gb-obsidian-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 128,
-          "farbe": "Obsidian"
         }
       ],
       "speicher_angeboten": [
@@ -1377,161 +1514,19 @@
         512
       ],
       "unvollstaendig": false
-    },
-    {
-      "geraet": "Xiaomi 18 Pro Max",
-      "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-18-pro-max-256gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 256,
-          "farbe": "Velvet Red"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "schwarz"
-        },
-        {
-          "speicher_gb": 512,
-          "farbe": "schwarz"
-        }
-      ],
-      "speicher_angeboten": [
-        256,
-        512
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Apple iPhone 16",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-16-128gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 128,
-          "farbe": "pink"
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "schwarz"
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "weiss"
-        }
-      ],
-      "speicher_angeboten": [
-        128
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Samsung Galaxy Xcover 7 EE",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-xcover-7-ee-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m",
-      "varianten": [
-        {
-          "speicher_gb": 128,
-          "farbe": "schwarz"
-        }
-      ],
-      "speicher_angeboten": [
-        128
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Samsung Galaxy XCover7 Pro EE",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-xcover-7-pro-5g-ee-128gb-schwarz-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 128,
-          "farbe": "schwarz"
-        }
-      ],
-      "speicher_angeboten": [
-        128
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Samsung Galaxy S26+",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s26-plus-256gb-cobalt-violet-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 256,
-          "farbe": "Black"
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Cobalt Violet"
-        },
-        {
-          "speicher_gb": 512,
-          "farbe": "Black"
-        },
-        {
-          "speicher_gb": 512,
-          "farbe": "Cobalt Violet"
-        }
-      ],
-      "speicher_angeboten": [
-        256,
-        512
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Samsung Galaxy S25 Ultra (gebraucht)",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-s25-ultra-256gb-titanium-silverblue-erneuert-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 256,
-          "farbe": "Titanium Icyblue"
-        }
-      ],
-      "speicher_angeboten": [
-        256
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Xiaomi Redmi Note 15 Pro 5G",
-      "url": "https://www.o2online.de/e-shop/xiaomi/xiaomi-redmi-note-15-pro-256gb-schwarz-5g-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 256,
-          "farbe": "schwarz"
-        }
-      ],
-      "speicher_angeboten": [
-        256
-      ],
-      "unvollstaendig": false
-    },
-    {
-      "geraet": "Samsung Galaxy A37",
-      "url": "https://www.o2online.de/e-shop/samsung/samsung-galaxy-a37-128gb-awesome-charcoal-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=36&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "varianten": [
-        {
-          "speicher_gb": 128,
-          "farbe": "Awesome Charcoal"
-        }
-      ],
-      "speicher_angeboten": [
-        128
-      ],
-      "unvollstaendig": false
     }
   ],
   "vertiefung": {
-    "abrufe": 410,
+    "abrufe": 408,
     "geraete": 70,
-    "farbseiten": 75,
     "referenz_tarife": 9,
-    "angeboten": 3402,
-    "gemessen": 386,
-    "anschluss_offen": 3016,
-    "ratenplan_belegt": 1142,
-    "abgeleitet": 3016,
+    "angeboten": 3384,
+    "gemessen": 384,
+    "anschluss_offen": 3000,
+    "abgeleitet": 3000,
     "nicht_erfasst": 0,
+    "ratenplan_belegt": 1136,
+    "farbseiten": 75,
     "referenz_durchlauf": 1,
     "referenz_durchlauf_verworfen": 1
   },
@@ -1551,7 +1546,7 @@
     "frist": 0
   },
   "pruefungen": {
-    "gemessen_am": "2026-12-22",
+    "gemessen_am": "2026-12-23",
     "sitemap": {
       "status": "gelesen",
       "url": "https://www.o2online.de/e-shop/sitemap.xml",
@@ -1561,27 +1556,19 @@
       "katalog_modelle": 62,
       "nur_sitemap": [
         {
-          "slug": "google-pixel-buds-pro-2",
+          "slug": "apple-airpods-max-2",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "samsung-galaxy-s26-ultra-mit-buds4",
-          "grund": "Handy mit Zubehoer-Bundle"
         },
         {
           "slug": "apple-iphone-18-pro-mit-airpods-pro-3",
           "grund": "Handy mit Zubehoer-Bundle"
         },
         {
-          "slug": "apple-ipad-air-11-m4-wifi",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+          "slug": "samsung-galaxy-s26-ultra-mit-buds4",
+          "grund": "Handy mit Zubehoer-Bundle"
         },
         {
-          "slug": "apple-ipad-pro-13-m5-5g",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "samsung-galaxy-tab-s11-ultra-5g",
+          "slug": "google-pixel-buds-pro-2",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -1589,23 +1576,7 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-ipad-pro-13-m5-wifi",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-macbook-neo",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-ipad-air-13-m4-wifi",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-ipad-pro-11-m5-wifi",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-macbook-air-13-m5",
+          "slug": "apple-macbook-air-15-m5",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -1613,19 +1584,27 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
+          "slug": "apple-ipad-pro-13-m5-wifi",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-tab-s11-ultra-5g",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-macbook-air-13-m5",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-macbook-neo",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
           "slug": "samsung-galaxy-tab-s10-lite-5g",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-macbook-air-15-m5",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-ipad-11gen-a16-wifi",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-ipad-pro-11-m5-5g",
+          "slug": "apple-ipad-air-13-m4-wifi",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -1637,63 +1616,27 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
+          "slug": "apple-ipad-air-11-m4-wifi",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-ipad-pro-11-m5-5g",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
           "slug": "apple-ipad-11gen-a16-5g",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "samsung-galaxy-watch9-lte-40",
+          "slug": "apple-ipad-11gen-a16-wifi",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "samsung-galaxy-watch9-lte-44mm",
+          "slug": "apple-ipad-pro-13-m5-5g",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-watch-s12-5g-46-alu",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-watch-s12-5g-42-alu",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-watch-ultra-4-5g-natur",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "meta-rayban-gen2-wayfarer-ts-gen2",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "samsung-galaxy-buds4",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "meta-quest-3s",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-watch-s12-gps-42-alu",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "samsung-galaxy-watch8-classic-46-lte",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-watch-ultra-3-schwarz",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "xplora-x6-play-kidswatch-2025",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "apple-watch-s12-gps-46-alu",
-          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
-        },
-        {
-          "slug": "samsung-galaxy-watch-ultra-64gb",
+          "slug": "apple-ipad-pro-11-m5-wifi",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -1701,11 +1644,19 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
+          "slug": "apple-watch-ultra-4-5g-schwarz",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-s12-5g-42-alu",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
           "slug": "apple-watch-se-3-lte-40-alu-2026",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-watch-ultra-4-5g-schwarz",
+          "slug": "xplora-x6-play-kidswatch-2025",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
@@ -1717,7 +1668,51 @@
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         },
         {
-          "slug": "apple-airpods-max-2",
+          "slug": "meta-quest-3s",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-buds4",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-watch9-lte-40",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-s12-gps-42-alu",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-watch-ultra-64gb",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-ultra-4-5g-natur",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "meta-rayban-gen2-wayfarer-ts-gen2",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-s12-gps-46-alu",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-watch9-lte-44mm",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "samsung-galaxy-watch8-classic-46-lte",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-ultra-3-schwarz",
+          "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
+        },
+        {
+          "slug": "apple-watch-s12-5g-46-alu",
           "grund": "kein Handy (Tablet/Uhr/Kopfhoerer/Laptop/VR/Brille/Kindersmartwatch)"
         }
       ],
@@ -1774,12 +1769,12 @@
           "geht_auf": true
         },
         "geraete_total": {
-          "shop_hwonly_totalPrice": 445.0,
+          "shop_hwonly_totalPrice": 721.0,
           "shop_probe_einmalig_plus_n_x_rate": true,
           "tabelle_anzahlung_plus_36_x_rate": 721.0,
-          "stimmt": false
+          "stimmt": true
         },
-        "status": "widerspruch"
+        "status": "bestaetigt"
       },
       {
         "geraet": "Google Pixel 11 Pro",
@@ -1852,7 +1847,7 @@
     ]
   },
   "nachmessung": {
-    "gemessen_am": "2026-12-22",
+    "gemessen_am": "2026-12-23",
     "adressen_gemessen": 0,
     "zaehler": {
       "gemessen": 0,
