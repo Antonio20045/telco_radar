@@ -1,29 +1,14 @@
 {
   "anbieter": "congstar",
-  "modelle_soll": 34,
-  "modelle_gefunden": 34,
+  "modelle_soll": 33,
+  "modelle_gefunden": 33,
   "modelle_gelesen": 33,
   "zeilen": 1120,
   "zeilen_mit_gesamtkosten": 1120,
   "luecken": {},
-  "fehler": [
-    "Sitemap nennt 34 Modelle, erwartet 33",
-    "https://www.congstar.de/geraete/samsung/samsung-galaxy-z-flip8/: congstar-Seite weder mit prefetchedPlansWithDevicesPrices (Produktseite) noch mit prefetchedPlan.variants (Tarifseite) - keine Buendelantwort"
-  ],
-  "modelle_ohne_zeilen": [
-    {
-      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-z-flip8/",
-      "grund": "https://www.congstar.de/geraete/samsung/samsung-galaxy-z-flip8/: congstar-Seite weder mit prefetchedPlansWithDevicesPrices (Produktseite) noch mit prefetchedPlan.variants (Tarifseite) - keine Buendelantwort",
-      "ausgang": "kein_angebot"
-    }
-  ],
-  "ausgaenge": [
-    {
-      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-z-flip8/",
-      "ausgang": "kein_angebot",
-      "grund": "https://www.congstar.de/geraete/samsung/samsung-galaxy-z-flip8/: congstar-Seite weder mit prefetchedPlansWithDevicesPrices (Produktseite) noch mit prefetchedPlan.variants (Tarifseite) - keine Buendelantwort"
-    }
-  ],
+  "fehler": [],
+  "modelle_ohne_zeilen": [],
+  "ausgaenge": [],
   "varianten_je_modell": [
     {
       "geraet": "Apple iPhone 14",
@@ -5081,10 +5066,6 @@
       "grund": "Kopfhörer, kein Smartphone"
     },
     {
-      "url": "https://www.congstar.de/geraete/apple/apple-85-ipad-mini-a20-pro-wifi/",
-      "grund": "Tablet, kein Smartphone"
-    },
-    {
       "url": "https://www.congstar.de/geraete/apple/apple-ipad-11-m4-wifi/",
       "grund": "Tablet, kein Smartphone"
     },
@@ -5122,6 +5103,10 @@
     },
     {
       "url": "https://www.congstar.de/geraete/apple/apple-watch-12-5g-46mm-aluminium-ml/",
+      "grund": "Smartwatch, kein Smartphone"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/apple/apple-watch-12-gps-42mm-aluminium-sm/",
       "grund": "Smartwatch, kein Smartphone"
     },
     {
