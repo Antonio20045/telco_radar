@@ -1,20 +1,22 @@
 # Vollständigkeits-Tor - Bericht
 
-Stand: 2026-12-23
+Stand: 2026-12-30
 Urteil: **GRÜN**
 
-Tabelle: 9962 Zeilen, 9890 mit Gesamtkosten.
+Tabelle: 9672 Zeilen, 9600 mit Gesamtkosten.
 
 ## Zählbasis je Anbieter
 
-- Vodafone: 45 Modelle mit Zeilen, frische Geräteliste 45, Leserliste 45 (api.vodafone.de), Stand 2026-12-23.
-- o2: 70 von 70 aus dem Katalog, Stand 2026-12-23.
-- Telekom: 55 von 55 aus der Shop-Liste, Stand 2026-12-23.
-- congstar: 33 von 33 aus der Sitemap (devices.xml), Stand 2026-12-23.
-- Tarifwelt: 33 von 42 aus der handgepflegten Modellliste, Stand 2026-12-23 - die Liste selbst ist ungeprüft (Regel 2).
+- Vodafone: 44 Modelle mit Zeilen, frische Geräteliste 44, Leserliste 44 (api.vodafone.de), Stand 2026-12-30.
+- o2: 70 von 70 aus dem Katalog, Stand 2026-12-30.
+- Telekom: 55 von 55 aus der Shop-Liste, Stand 2026-12-30.
+- congstar: 32 von 34 aus der Sitemap (devices.xml), Stand 2026-12-30.
+- Tarifwelt: 29 von 42 aus der handgepflegten Modellliste, Stand 2026-12-30 - die Liste selbst ist ungeprüft (Regel 2).
 
 ## Benannte Lücken (Shop-belegter Grund)
 
+- [congstar, Regel 1] Fehlt in den Zeilen, benannt: https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/ (https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/: congstar-Seite weder mit prefetchedPlansWithDevicesPrices (Produktseite) noch mit prefetchedPlan.variants (Tarifseite) - keine Buendelantwort)
+- [congstar, Regel 1] Fehlt in den Zeilen, benannt: https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/ (https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/: congstar-Seite weder mit prefetchedPlansWithDevicesPrices (Produktseite) noch mit prefetchedPlan.variants (Tarifseite) - keine Buendelantwort)
 - [Tarifwelt, Regel 1] Ohne Zeilen, benannt: apple-iphone-17 (Apple iPhone 17 - nicht lieferbar)
 - [Tarifwelt, Regel 1] Ohne Zeilen, benannt: apple-iphone-17e (Apple iPhone 17e - nicht lieferbar)
 - [Tarifwelt, Regel 1] Ohne Zeilen, benannt: apple-iphone-air (Apple iPhone Air - nicht lieferbar)
@@ -24,20 +26,190 @@ Tabelle: 9962 Zeilen, 9890 mit Gesamtkosten.
 - [Tarifwelt, Regel 1] Ohne Zeilen, benannt: motorola-edge-70 (Edge 70 - nicht lieferbar)
 - [Tarifwelt, Regel 1] Ohne Zeilen, benannt: samsung-galaxy-s26-plus (Galaxy S26 Plus - nicht lieferbar)
 - [Tarifwelt, Regel 1] Ohne Zeilen, benannt: samsung-galaxy-z-flip8 (Galaxy Z Flip8 - nicht lieferbar)
+- [Tarifwelt, Regel 1] Ohne Zeilen, benannt: samsung-galaxy-z-fold8 (Galaxy Z Fold8 - nicht lieferbar)
+- [Tarifwelt, Regel 1] Ohne Zeilen, benannt: samsung-galaxy-z-fold8-ultra (Galaxy Z Fold8 Ultra - nicht lieferbar)
+- [Tarifwelt, Regel 1] Ohne Zeilen, benannt: xiaomi-redmi-17 (Redmi 17 - nicht lieferbar)
+- [Tarifwelt, Regel 1] Ohne Zeilen, benannt: xiaomi-redmi-note-17 (Redmi Note 17 - nicht lieferbar)
+- [congstar, Regel 2] Sitemap nennt https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/, Übersicht nicht: aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-30)).
+- [congstar, Regel 2] Sitemap nennt https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/, Übersicht nicht: aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-30)).
 - [Tarifwelt, Regel 2] Saturn-Sitemap nicht lesbar (GeraeteAbrufFehler) - gezählt wird die MediaMarkt-Sitemap; Saturn teilt dieselbe Tarifwelt-Quelle.
-- [Tarifwelt, Regel 2] 8 Sitemap-Modelle ohne Listeneintrag, lieferbar, bewusst noch nicht aufgenommen (Entscheidung 11.12.2026) - ihre Preise fehlen benannt: ['Samsung Galaxy A18 (samsung/galaxy-a18)', 'Xiaomi 18 Pro (xiaomi/18-pro)', 'Xiaomi 18 Pro Max (xiaomi/18-pro-max)', 'Xiaomi Redmi 17 5G (xiaomi/redmi-17-5g)', 'Xiaomi Redmi Note 14 Pro (xiaomi/redmi-note-14-pro-4g)', 'Xiaomi Redmi Note 14 Pro 5G (xiaomi/redmi-note-14-pro-5g)', 'Xiaomi Redmi Note 14 Pro Plus (xiaomi/redmi-note-14-pro-plus-5g)', 'Xiaomi Redmi Note 17 5G (xiaomi/redmi-note-17-5g)'].
+- [Tarifwelt, Regel 2] 5 Sitemap-Modelle ohne Listeneintrag, lieferbar, bewusst noch nicht aufgenommen (Entscheidung 11.12.2026) - ihre Preise fehlen benannt: ['Xiaomi 18 Pro Max (xiaomi/18-pro-max)', 'Xiaomi Redmi 17 5G (xiaomi/redmi-17-5g)', 'Xiaomi Redmi Note 14 Pro (xiaomi/redmi-note-14-pro-4g)', 'Xiaomi Redmi Note 14 Pro 5G (xiaomi/redmi-note-14-pro-5g)', 'Xiaomi Redmi Note 17 5G (xiaomi/redmi-note-17-5g)'].
+- [Tarifwelt, Regel 2] 3 Sitemap-Modelle ohne Listeneintrag, lieferbar, bewusst noch nicht aufgenommen (Entscheidung 11.12.2026), heute frisch belegt nicht lieferbar (jede Speicherstufe available:false) - benannte Lücke, täglich geprüft: ['Samsung Galaxy A18 (samsung/galaxy-a18)', 'Xiaomi 18 Pro (xiaomi/18-pro)', 'Xiaomi Redmi Note 14 Pro Plus (xiaomi/redmi-note-14-pro-plus-5g)'].
 - [Tarifwelt, Regel 2] 5 Sitemap-Modelle ohne Listeneintrag, frisch belegt nicht lieferbar (jede Speicherstufe available:false): ['google/pixel-10-pro', 'samsung/galaxy-a17', 'samsung/galaxy-a26', 'xiaomi/redmi-note-14-5g', 'xiaomi/redmi-note-15-5g'].
 - [Tarifwelt, Regel 2] Listenmodell apple/iphone-duo steht nicht in der Sitemap und hat keine Zeilen (benannt: Uebersicht nicht lesbar).
-- [alle, Regel 7] 24 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil S Young', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil S Young', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil S Young']
-- [alle, Regel 7] 4 Zeilen verschwunden, benannte Leser-Lücke: Telekom Apple iPhone 17e / MagentaMobil L - Variante 512 GB angeboten, aber Shop-Vorgabe ist 256 GB und die Variante hat keine eigene Seitenadresse.
-- [alle, Regel 7] 4 Zeilen verschwunden, benannte Leser-Lücke: Telekom Apple iPhone 17e / MagentaMobil L Young - Variante 512 GB angeboten, aber Shop-Vorgabe ist 256 GB und die Variante hat keine eigene Seitenadresse.
-- [alle, Regel 7] 4 Zeilen verschwunden, benannte Leser-Lücke: Telekom Apple iPhone 17e / MagentaMobil M - Variante 512 GB angeboten, aber Shop-Vorgabe ist 256 GB und die Variante hat keine eigene Seitenadresse.
-- [alle, Regel 7] 4 Zeilen verschwunden, benannte Leser-Lücke: Telekom Apple iPhone 17e / MagentaMobil M Young - Variante 512 GB angeboten, aber Shop-Vorgabe ist 256 GB und die Variante hat keine eigene Seitenadresse.
-- [alle, Regel 7] 4 Zeilen verschwunden, benannte Leser-Lücke: Telekom Apple iPhone 17e / MagentaMobil S - Variante 512 GB angeboten, aber Shop-Vorgabe ist 256 GB und die Variante hat keine eigene Seitenadresse.
-- [alle, Regel 7] 4 Zeilen verschwunden, benannte Leser-Lücke: Telekom Apple iPhone 17e / MagentaMobil S Young - Variante 512 GB angeboten, aber Shop-Vorgabe ist 256 GB und die Variante hat keine eigene Seitenadresse.
-- [alle, Regel 7] 4 Zeilen verschwunden, benannte Leser-Lücke: Telekom Apple iPhone 17e / MagentaMobil XL - Variante 512 GB angeboten, aber Shop-Vorgabe ist 256 GB und die Variante hat keine eigene Seitenadresse.
-- [alle, Regel 7] 4 Zeilen verschwunden, benannte Leser-Lücke: Telekom Apple iPhone 17e / MagentaMobil XL Young - Variante 512 GB angeboten, aber Shop-Vorgabe ist 256 GB und die Variante hat keine eigene Seitenadresse.
-- [alle, Regel 7] 4 Zeilen verschwunden, benannte Leser-Lücke: Telekom Apple iPhone 17e / MagentaMobil XS - Variante 512 GB angeboten, aber Shop-Vorgabe ist 256 GB und die Variante hat keine eigene Seitenadresse.
+- [alle, Regel 7] 145 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom motorola signature 512 GB pantone-carbon / MagentaMobil XS', 'Telekom motorola signature 512 GB pantone-carbon / MagentaMobil XS', 'Telekom motorola signature 512 GB pantone-carbon / MagentaMobil XS']
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy S26 / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy S26 / Allnet Flat 25GB (02033e) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy S26 / Allnet Flat 25GB (12c3e6) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy S26 / Allnet Flat 50GB (440c61) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy S26 / Allnet Flat 50GB (722b21) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy S26 / Magenta Mobil L 5G (0e7228) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy S26 / Magenta Mobil L 5G (56fd45) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy S26 / Magenta Mobil M 5G (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy S26 / Magenta Mobil XL 5G (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy S26 / Magenta Mobil XL Young 5G (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy Z Fold8 / Allnet Flat 200GB mit Smartphone 5 (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy Z Fold8 / Magenta Mobil XL 5G (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy Z Fold8 / Magenta Mobil XL Young 5G (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy Z Fold8 Ultra / Magenta Mobil XL 5G (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 15GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 25GB (02033e) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 25GB (12c3e6) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 50GB (440c61) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Allnet Flat 50GB (722b21) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil L 5G (0e7228) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil L 5G (56fd45) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil M 5G (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil XL 5G (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil XL Young 5G (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi Note 17 / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi Note 17 / Allnet Flat 15GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi Note 17 / Allnet Flat 25GB (02033e) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi Note 17 / Allnet Flat 25GB (12c3e6) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi Note 17 / Allnet Flat 50GB (440c61) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi Note 17 / Allnet Flat 50GB (722b21) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi Note 17 / Magenta Mobil L 5G (0e7228) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi Note 17 / Magenta Mobil L 5G (56fd45) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi Note 17 / Magenta Mobil M 5G (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi Note 17 / Magenta Mobil XL 5G (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi Note 17 / Magenta Mobil XL Young 5G (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Apple iPhone 18 Pro / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Google Pixel 11 / Allnet Flat 20GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy S26 / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy S26 / Allnet Flat 200GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy S26 / Allnet Flat 20GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy S26 / Allnet Flat 50GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy S26 / Allnet Flat 75GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy S26 / Mobil L (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy S26 / Mobil M (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy S26 / Mobil S (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy S26 / Mobil XL (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy S26 / VF Allnet Unlimited Advanced 100 (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy Z Fold8 / Mobil XL (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy Z Fold8 Ultra / Allnet Flat Unlimited 100 (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Allnet Flat 200GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Allnet Flat 20GB (19ff68) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Allnet Flat 20GB (5e9a72) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Allnet Flat 75GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Mobil L (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Mobil M (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Mobil S (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / Mobil XL (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi 17 / VF Allnet Unlimited Advanced 100 (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi Note 17 / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi Note 17 / Allnet Flat 200GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi Note 17 / Allnet Flat 20GB (19ff68) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi Note 17 / Allnet Flat 20GB (5e9a72) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi Note 17 / Allnet Flat 75GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi Note 17 / Mobil L (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi Note 17 / Mobil M (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi Note 17 / Mobil S (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi Note 17 / Mobil XL (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi Note 17 / VF Allnet Unlimited Advanced 100 (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi Redmi Note 17 Pro Max / Allnet Flat 20GB (c61945) (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Samsung Galaxy S26 / Allnet Flat 35 GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Samsung Galaxy S26 / Blue L (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Allnet Flat 35 GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select M (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select M mit Smartphone 10 (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select M mit Smartphone 5 (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select S (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select S mit Smartphone 10 (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select S mit Smartphone 5 (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi 17 / Super Select XS (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi Note 17 / Allnet Flat 35 GB (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi Note 17 / Super Select M (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi Note 17 / Super Select M mit Smartphone 10 (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi Note 17 / Super Select M mit Smartphone 5 (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi Note 17 / Super Select S (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi Note 17 / Super Select S mit Smartphone 10 (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi Note 17 / Super Select S mit Smartphone 5 (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi Redmi Note 17 / Super Select XS (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 3 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone Samsung Galaxy S25 / GigaMobil Young M (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 3 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone Samsung Galaxy S25 / GigaMobil Young XL (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 2 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone Samsung Galaxy S25 / GigaMobil Young XS (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 3 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone Samsung Galaxy S25 / Mobil L (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 3 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone Samsung Galaxy S25 / Mobil M (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 2 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone Samsung Galaxy S25 / Mobil S (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 3 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone Samsung Galaxy S25 / Mobil XL (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 2 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone Samsung Galaxy S25 / Mobil XS (steht nicht mehr in der Shop-Liste).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / GigaMobil Young M - die Variante (256 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / GigaMobil Young XL - die Variante (256 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / GigaMobil Young XS - die Variante (256 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / Mobil L - die Variante (256 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / Mobil M - die Variante (256 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / Mobil S - die Variante (256 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / Mobil XL - die Variante (256 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / Mobil XS - die Variante (256 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / GigaMobil Young M - die Variante (512 GB, cobalt-violet) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / GigaMobil Young XL - die Variante (512 GB, cobalt-violet) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / GigaMobil Young XS - die Variante (512 GB, cobalt-violet) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / Mobil L - die Variante (512 GB, cobalt-violet) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / Mobil M - die Variante (512 GB, cobalt-violet) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / Mobil S - die Variante (512 GB, cobalt-violet) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / Mobil XL - die Variante (512 GB, cobalt-violet) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / Mobil XS - die Variante (512 GB, cobalt-violet) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone iPhone 17 / GigaMobil Young M - die Variante (512 GB, schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone iPhone 17 / GigaMobil Young XL - die Variante (512 GB, schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPhone 17 / GigaMobil Young XS - die Variante (512 GB, schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone iPhone 17 / Mobil L - die Variante (512 GB, schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone iPhone 17 / Mobil M - die Variante (512 GB, schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPhone 17 / Mobil S - die Variante (512 GB, schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone iPhone 17 / Mobil XL - die Variante (512 GB, schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPhone 17 / Mobil XS - die Variante (512 GB, schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone iPhone Air / GigaMobil Young M - die Variante (1024 GB, space-schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone iPhone Air / GigaMobil Young XL - die Variante (1024 GB, space-schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPhone Air / GigaMobil Young XS - die Variante (1024 GB, space-schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone iPhone Air / Mobil L - die Variante (1024 GB, space-schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone iPhone Air / Mobil M - die Variante (1024 GB, space-schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPhone Air / Mobil S - die Variante (1024 GB, space-schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 3 Zeilen verschwunden: Vodafone iPhone Air / Mobil XL - die Variante (1024 GB, space-schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 2 Zeilen verschwunden: Vodafone iPhone Air / Mobil XS - die Variante (1024 GB, space-schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, Regel 7] 3 Zeilen verschwunden: congstar Fairphone 6 / Allnet Flat L - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-30)); die Sitemap nennt es noch.
+- [alle, Regel 7] 3 Zeilen verschwunden: congstar Fairphone 6 / Allnet Flat L Flex - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-30)); die Sitemap nennt es noch.
+- [alle, Regel 7] 3 Zeilen verschwunden: congstar Fairphone 6 / Allnet Flat M - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-30)); die Sitemap nennt es noch.
+- [alle, Regel 7] 3 Zeilen verschwunden: congstar Fairphone 6 / Allnet Flat M Flex - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-30)); die Sitemap nennt es noch.
+- [alle, Regel 7] 3 Zeilen verschwunden: congstar Fairphone 6 / Allnet Flat S - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-30)); die Sitemap nennt es noch.
+- [alle, Regel 7] 3 Zeilen verschwunden: congstar Fairphone 6 / Allnet Flat S Flex - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-30)); die Sitemap nennt es noch.
+- [alle, Regel 7] 3 Zeilen verschwunden: congstar Fairphone 6 / Allnet Flat XS - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-30)); die Sitemap nennt es noch.
+- [alle, Regel 7] 3 Zeilen verschwunden: congstar Fairphone 6 / Allnet Flat XS Flex - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-30)); die Sitemap nennt es noch.
+- [alle, Regel 7] 3 Zeilen verschwunden: congstar Samsung Galaxy S25 / Allnet Flat L - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-30)); die Sitemap nennt es noch.
+- [alle, Regel 7] 3 Zeilen verschwunden: congstar Samsung Galaxy S25 / Allnet Flat L Flex - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-30)); die Sitemap nennt es noch.
+- [alle, Regel 7] 3 Zeilen verschwunden: congstar Samsung Galaxy S25 / Allnet Flat M - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-30)); die Sitemap nennt es noch.
+- [alle, Regel 7] 3 Zeilen verschwunden: congstar Samsung Galaxy S25 / Allnet Flat M Flex - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-30)); die Sitemap nennt es noch.
+- [alle, Regel 7] 3 Zeilen verschwunden: congstar Samsung Galaxy S25 / Allnet Flat S - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-30)); die Sitemap nennt es noch.
+- [alle, Regel 7] 3 Zeilen verschwunden: congstar Samsung Galaxy S25 / Allnet Flat S Flex - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-30)); die Sitemap nennt es noch.
+- [alle, Regel 7] 3 Zeilen verschwunden: congstar Samsung Galaxy S25 / Allnet Flat XS - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-30)); die Sitemap nennt es noch.
+- [alle, Regel 7] 3 Zeilen verschwunden: congstar Samsung Galaxy S25 / Allnet Flat XS Flex - Gerät aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-30)); die Sitemap nennt es noch.
+- [alle, Regel 7] 4 Zeilen verschwunden, belegter Wegfall: o2 Apple iPhone 18 Pro / O2 Mobile L Plus mit 150 GB+ (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 1024 GB polar steht nicht mehr in der Produktantwort (angeboten: 256 GB burgunder, 256 GB polar, 256 GB schwarz, 256 GB silber, 512 GB burgunder, 512 GB polar, 512 GB schwarz, 512 GB silber).
+- [alle, Regel 7] 4 Zeilen verschwunden, belegter Wegfall: o2 Apple iPhone 18 Pro / O2 Mobile L mit 150 GB+ (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 1024 GB polar steht nicht mehr in der Produktantwort (angeboten: 256 GB burgunder, 256 GB polar, 256 GB schwarz, 256 GB silber, 512 GB burgunder, 512 GB polar, 512 GB schwarz, 512 GB silber).
+- [alle, Regel 7] 4 Zeilen verschwunden, belegter Wegfall: o2 Apple iPhone 18 Pro / O2 Mobile S mit 15 GB+ (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 1024 GB polar steht nicht mehr in der Produktantwort (angeboten: 256 GB burgunder, 256 GB polar, 256 GB schwarz, 256 GB silber, 512 GB burgunder, 512 GB polar, 512 GB schwarz, 512 GB silber).
+- [alle, Regel 7] 4 Zeilen verschwunden, belegter Wegfall: o2 Apple iPhone 18 Pro / O2 Mobile Unlimited L Plus mit 300 MBit/s (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 1024 GB polar steht nicht mehr in der Produktantwort (angeboten: 256 GB burgunder, 256 GB polar, 256 GB schwarz, 256 GB silber, 512 GB burgunder, 512 GB polar, 512 GB schwarz, 512 GB silber).
+- [alle, Regel 7] 4 Zeilen verschwunden, belegter Wegfall: o2 Apple iPhone 18 Pro / O2 Mobile Unlimited L mit 300 MBit/s (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 1024 GB polar steht nicht mehr in der Produktantwort (angeboten: 256 GB burgunder, 256 GB polar, 256 GB schwarz, 256 GB silber, 512 GB burgunder, 512 GB polar, 512 GB schwarz, 512 GB silber).
+- [alle, Regel 7] 4 Zeilen verschwunden, belegter Wegfall: o2 Apple iPhone 18 Pro / O2 Mobile Unlimited M Plus mit 100 MBit/s (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 1024 GB polar steht nicht mehr in der Produktantwort (angeboten: 256 GB burgunder, 256 GB polar, 256 GB schwarz, 256 GB silber, 512 GB burgunder, 512 GB polar, 512 GB schwarz, 512 GB silber).
+- [alle, Regel 7] 4 Zeilen verschwunden, belegter Wegfall: o2 Apple iPhone 18 Pro / O2 Mobile Unlimited M mit 100 MBit/s (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 1024 GB polar steht nicht mehr in der Produktantwort (angeboten: 256 GB burgunder, 256 GB polar, 256 GB schwarz, 256 GB silber, 512 GB burgunder, 512 GB polar, 512 GB schwarz, 512 GB silber).
+- [alle, Regel 7] 4 Zeilen verschwunden, belegter Wegfall: o2 Apple iPhone 18 Pro / O2 Mobile on Demand M Plus mit 50 GB+ (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 1024 GB polar steht nicht mehr in der Produktantwort (angeboten: 256 GB burgunder, 256 GB polar, 256 GB schwarz, 256 GB silber, 512 GB burgunder, 512 GB polar, 512 GB schwarz, 512 GB silber).
+- [alle, Regel 7] 4 Zeilen verschwunden, belegter Wegfall: o2 Apple iPhone 18 Pro / O2 Mobile on Demand M mit 50 GB+ (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 1024 GB polar steht nicht mehr in der Produktantwort (angeboten: 256 GB burgunder, 256 GB polar, 256 GB schwarz, 256 GB silber, 512 GB burgunder, 512 GB polar, 512 GB schwarz, 512 GB silber).
+- [alle, Regel 7] 2 Zeilen verschwunden, belegter Wegfall: o2 Nothing Phone (4a) Pro / O2 Mobile L Plus mit 150 GB+ (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 256 GB pink steht nicht mehr in der Produktantwort (angeboten: 256 GB schwarz, 256 GB silber).
+- [alle, Regel 7] 2 Zeilen verschwunden, belegter Wegfall: o2 Nothing Phone (4a) Pro / O2 Mobile L mit 150 GB+ (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 256 GB pink steht nicht mehr in der Produktantwort (angeboten: 256 GB schwarz, 256 GB silber).
+- [alle, Regel 7] 2 Zeilen verschwunden, belegter Wegfall: o2 Nothing Phone (4a) Pro / O2 Mobile S mit 15 GB+ (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 256 GB pink steht nicht mehr in der Produktantwort (angeboten: 256 GB schwarz, 256 GB silber).
+- [alle, Regel 7] 2 Zeilen verschwunden, belegter Wegfall: o2 Nothing Phone (4a) Pro / O2 Mobile Unlimited L Plus mit 300 MBit/s (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 256 GB pink steht nicht mehr in der Produktantwort (angeboten: 256 GB schwarz, 256 GB silber).
+- [alle, Regel 7] 2 Zeilen verschwunden, belegter Wegfall: o2 Nothing Phone (4a) Pro / O2 Mobile Unlimited L mit 300 MBit/s (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 256 GB pink steht nicht mehr in der Produktantwort (angeboten: 256 GB schwarz, 256 GB silber).
+- [alle, Regel 7] 2 Zeilen verschwunden, belegter Wegfall: o2 Nothing Phone (4a) Pro / O2 Mobile Unlimited M Plus mit 100 MBit/s (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 256 GB pink steht nicht mehr in der Produktantwort (angeboten: 256 GB schwarz, 256 GB silber).
+- [alle, Regel 7] 2 Zeilen verschwunden, belegter Wegfall: o2 Nothing Phone (4a) Pro / O2 Mobile Unlimited M mit 100 MBit/s (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 256 GB pink steht nicht mehr in der Produktantwort (angeboten: 256 GB schwarz, 256 GB silber).
+- [alle, Regel 7] 2 Zeilen verschwunden, belegter Wegfall: o2 Nothing Phone (4a) Pro / O2 Mobile on Demand M Plus mit 50 GB+ (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 256 GB pink steht nicht mehr in der Produktantwort (angeboten: 256 GB schwarz, 256 GB silber).
+- [alle, Regel 7] 2 Zeilen verschwunden, belegter Wegfall: o2 Nothing Phone (4a) Pro / O2 Mobile on Demand M mit 50 GB+ (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 256 GB pink steht nicht mehr in der Produktantwort (angeboten: 256 GB schwarz, 256 GB silber).
+- [alle, Regel 7] 2 Zeilen verschwunden, belegter Wegfall: o2 Samsung Galaxy S26+ / O2 Mobile L Plus mit 150 GB+ (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 256 GB cobalt-violet steht nicht mehr in der Produktantwort (angeboten: 256 GB black, 512 GB black, 512 GB cobalt-violet).
+- [alle, Regel 7] 2 Zeilen verschwunden, belegter Wegfall: o2 Samsung Galaxy S26+ / O2 Mobile L mit 150 GB+ (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 256 GB cobalt-violet steht nicht mehr in der Produktantwort (angeboten: 256 GB black, 512 GB black, 512 GB cobalt-violet).
+- [alle, Regel 7] 2 Zeilen verschwunden, belegter Wegfall: o2 Samsung Galaxy S26+ / O2 Mobile S mit 15 GB+ (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 256 GB cobalt-violet steht nicht mehr in der Produktantwort (angeboten: 256 GB black, 512 GB black, 512 GB cobalt-violet).
+- [alle, Regel 7] 2 Zeilen verschwunden, belegter Wegfall: o2 Samsung Galaxy S26+ / O2 Mobile Unlimited L Plus mit 300 MBit/s (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 256 GB cobalt-violet steht nicht mehr in der Produktantwort (angeboten: 256 GB black, 512 GB black, 512 GB cobalt-violet).
+- [alle, Regel 7] 2 Zeilen verschwunden, belegter Wegfall: o2 Samsung Galaxy S26+ / O2 Mobile Unlimited L mit 300 MBit/s (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 256 GB cobalt-violet steht nicht mehr in der Produktantwort (angeboten: 256 GB black, 512 GB black, 512 GB cobalt-violet).
+- [alle, Regel 7] 2 Zeilen verschwunden, belegter Wegfall: o2 Samsung Galaxy S26+ / O2 Mobile Unlimited M Plus mit 100 MBit/s (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 256 GB cobalt-violet steht nicht mehr in der Produktantwort (angeboten: 256 GB black, 512 GB black, 512 GB cobalt-violet).
+- [alle, Regel 7] 2 Zeilen verschwunden, belegter Wegfall: o2 Samsung Galaxy S26+ / O2 Mobile Unlimited M mit 100 MBit/s (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 256 GB cobalt-violet steht nicht mehr in der Produktantwort (angeboten: 256 GB black, 512 GB black, 512 GB cobalt-violet).
+- [alle, Regel 7] 2 Zeilen verschwunden, belegter Wegfall: o2 Samsung Galaxy S26+ / O2 Mobile on Demand M Plus mit 50 GB+ (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 256 GB cobalt-violet steht nicht mehr in der Produktantwort (angeboten: 256 GB black, 512 GB black, 512 GB cobalt-violet).
+- [alle, Regel 7] 2 Zeilen verschwunden, belegter Wegfall: o2 Samsung Galaxy S26+ / O2 Mobile on Demand M mit 50 GB+ (24 Mon.) - Leser des Laufs hat frisch gemessen: Variante 256 GB cobalt-violet steht nicht mehr in der Produktantwort (angeboten: 256 GB black, 512 GB black, 512 GB cobalt-violet).
 
 ## ROT - Lauf scheitert, keine Tabelle freigegeben
 
@@ -45,48 +217,61 @@ Tabelle: 9962 Zeilen, 9890 mit Gesamtkosten.
 
 ## Young-Testfall
 
-- [Vodafone, OK] Young-Zeilen: 1096
+- [Vodafone, OK] Young-Zeilen: 1056
 - [o2, OK] Young-Zeilen: 108
 - [Telekom, OK] Young-Zeilen: 811
 - [congstar, OK] Young-Zeilen: 0 (Shop bietet kein Young mit Gerät an)
-- [Tarifwelt, OK] Young-Zeilen: 43
+- [Tarifwelt, OK] Young-Zeilen: 39
 - [Telekom, OK] Young: 55 Modelle mit Young-Zeilen - kein Modell geht still vorbei.
 - [Vodafone, OK] Vodafone Fairphone 6 / GigaMobil Young M: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen).
 - [Vodafone, OK] Vodafone Fairphone 6 / GigaMobil Young M: Geräte-Gesamtbetrag des Shops 541.0 € stimmt mit der Tabelle überein.
 - [Tarifwelt, OK] Tarifwelt Apple iPhone 17 Pro / Magenta Mobil XL Young 5G: Shop-Summe 85.93 € + 24 x 84.95 € = 2124.73 € stimmt mit der Tabelle überein.
-- [alle, LUECKE] 24 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil S Young', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil S Young', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil S Young']
-- [alle, LUECKE] 4 Zeilen verschwunden, benannte Leser-Lücke: Telekom Apple iPhone 17e / MagentaMobil L Young - Variante 512 GB angeboten, aber Shop-Vorgabe ist 256 GB und die Variante hat keine eigene Seitenadresse.
-- [alle, LUECKE] 4 Zeilen verschwunden, benannte Leser-Lücke: Telekom Apple iPhone 17e / MagentaMobil M Young - Variante 512 GB angeboten, aber Shop-Vorgabe ist 256 GB und die Variante hat keine eigene Seitenadresse.
-- [alle, LUECKE] 4 Zeilen verschwunden, benannte Leser-Lücke: Telekom Apple iPhone 17e / MagentaMobil S Young - Variante 512 GB angeboten, aber Shop-Vorgabe ist 256 GB und die Variante hat keine eigene Seitenadresse.
-- [alle, LUECKE] 4 Zeilen verschwunden, benannte Leser-Lücke: Telekom Apple iPhone 17e / MagentaMobil XL Young - Variante 512 GB angeboten, aber Shop-Vorgabe ist 256 GB und die Variante hat keine eigene Seitenadresse.
+- [alle, LUECKE] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy S26 / Magenta Mobil XL Young 5G (steht nicht mehr in der Shop-Liste).
+- [alle, LUECKE] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy Z Fold8 / Magenta Mobil XL Young 5G (steht nicht mehr in der Shop-Liste).
+- [alle, LUECKE] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi 17 / Magenta Mobil XL Young 5G (steht nicht mehr in der Shop-Liste).
+- [alle, LUECKE] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi Redmi Note 17 / Magenta Mobil XL Young 5G (steht nicht mehr in der Shop-Liste).
+- [alle, LUECKE] 3 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone Samsung Galaxy S25 / GigaMobil Young M (steht nicht mehr in der Shop-Liste).
+- [alle, LUECKE] 3 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone Samsung Galaxy S25 / GigaMobil Young XL (steht nicht mehr in der Shop-Liste).
+- [alle, LUECKE] 2 Zeilen verschwunden, Modell aus dem Sortiment: Vodafone Samsung Galaxy S25 / GigaMobil Young XS (steht nicht mehr in der Shop-Liste).
+- [alle, LUECKE] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / GigaMobil Young M - die Variante (256 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, LUECKE] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / GigaMobil Young XL - die Variante (256 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, LUECKE] 2 Zeilen verschwunden: Vodafone Samsung Galaxy S26 / GigaMobil Young XS - die Variante (256 GB, white) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, LUECKE] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / GigaMobil Young M - die Variante (512 GB, cobalt-violet) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, LUECKE] 3 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / GigaMobil Young XL - die Variante (512 GB, cobalt-violet) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, LUECKE] 2 Zeilen verschwunden: Vodafone Samsung Galaxy S26 Ultra / GigaMobil Young XS - die Variante (512 GB, cobalt-violet) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, LUECKE] 3 Zeilen verschwunden: Vodafone iPhone 17 / GigaMobil Young M - die Variante (512 GB, schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, LUECKE] 3 Zeilen verschwunden: Vodafone iPhone 17 / GigaMobil Young XL - die Variante (512 GB, schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, LUECKE] 2 Zeilen verschwunden: Vodafone iPhone 17 / GigaMobil Young XS - die Variante (512 GB, schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, LUECKE] 3 Zeilen verschwunden: Vodafone iPhone Air / GigaMobil Young M - die Variante (1024 GB, space-schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, LUECKE] 3 Zeilen verschwunden: Vodafone iPhone Air / GigaMobil Young XL - die Variante (1024 GB, space-schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
+- [alle, LUECKE] 2 Zeilen verschwunden: Vodafone iPhone Air / GigaMobil Young XS - die Variante (1024 GB, space-schwarz) steht nicht mehr in der Detailantwort, im Neuabruf bestätigt (2026-12-30).
 
 ## Geprüft und in Ordnung
 
 - [alle, Regel 4] Jede Zeile ohne Summe hat eine benannte Lücke.
 - [alle, Regel 4] Keine doppelte Zeile.
-- [Vodafone, Regel 4] Young-Zeilen: 1096
+- [Vodafone, Regel 4] Young-Zeilen: 1056
 - [o2, Regel 4] Young-Zeilen: 108
 - [Telekom, Regel 4] Young-Zeilen: 811
 - [congstar, Regel 4] Young-Zeilen: 0 (Shop bietet kein Young mit Gerät an)
-- [Tarifwelt, Regel 4] Young-Zeilen: 43
+- [Tarifwelt, Regel 4] Young-Zeilen: 39
 - [Telekom, Regel 4] Young: 55 Modelle mit Young-Zeilen - kein Modell geht still vorbei.
 - [alle, Regel 5] Jede Zeile hat Quelle (Shop-Adresse) und Abrufdatum (nicht älter als 7 Tage, nicht in der Zukunft).
-- [alle, Regel 8] Alle Zahlen neu gezählt: 9962 Zeilen, 9890 mit Summe - stimmen mit Zusammenfassung und Teil-Dateien überein.
+- [alle, Regel 8] Alle Zahlen neu gezählt: 9672 Zeilen, 9600 mit Summe - stimmen mit Zusammenfassung und Teil-Dateien überein.
 - [alle, Regel 8] Jede Zeilensumme rechnet mit der einen Regel aus ihren eigenen Bausteinen gleich nach.
 - [alle, Regel 8] Versand je Anbieter in config/versandkosten.yaml mit Betrag, Quelle und Datum belegt (steht in keiner Shop-Summe, deshalb Festwert).
-- [Vodafone, Regel 1] Soll = Ist: 45 Modelle aus der Geräteliste, alle mit Zeilen.
+- [Vodafone, Regel 1] Soll = Ist: 44 Modelle aus der Geräteliste, alle mit Zeilen.
 - [o2, Regel 1] Soll = Ist: 70 Geräte aus dem Katalog, alle mit Zeilen.
 - [Telekom, Regel 1] Soll = Ist: 55 Modelle, alle mit Zeilen.
-- [congstar, Regel 1] Soll = Ist: 33 Modelle aus der Sitemap, alle mit Zeilen.
 - [congstar, Regel 1] 23 Sitemap-Adressen aussortiert (Uhren, AirPods, iPads, Tablets, Buds, Anio, Xplora), alle mit Grund in congstar.json benannt.
-- [Vodafone, Regel 2] Zweite Liste stützt das Soll: Sitemap nennt 38 Handys-Seiten, Geräteliste 45 Geräte (Sitemap ist keine 1:1-Liste, nur Landing-Seiten).
+- [Vodafone, Regel 2] Zweite Liste stützt das Soll: Sitemap nennt 38 Handys-Seiten, Geräteliste 44 Geräte (Sitemap ist keine 1:1-Liste, nur Landing-Seiten).
 - [o2, Regel 2] Zweite Liste stützt das Soll: Sitemap nennt 58 Handy-Modelle, Katalog 63 - 5 Katalog-Modelle stehen nicht in der Sitemap (die Sitemap ist keine vollständige Liste).
-- [congstar, Regel 2] Zweite Liste stimmt: Übersicht und Sitemap nennen je 33 Geräte.
-- [Tarifwelt, Regel 2] Zweite Liste stimmt: Sitemap nennt 54 Smartphone-Modelle, 41 in der Modellliste (42 Einträge), 8 ausgeschlossen lieferbar, 0 ausgeschlossen belegt nicht lieferbar und 5 belegt nicht lieferbar (je benannte Lücke); 65 Sitemap-Seiten, davon 3 Aktionen und 8 Uhren benannt aussortiert.
+- [congstar, Regel 2] Zweite Liste stimmt bis auf 2 belegt weggefallene Geräte: Übersicht 32, Sitemap 34.
+- [Tarifwelt, Regel 2] Zweite Liste stimmt: Sitemap nennt 54 Smartphone-Modelle, 41 in der Modellliste (42 Einträge), 5 ausgeschlossen lieferbar, 3 ausgeschlossen belegt nicht lieferbar und 5 belegt nicht lieferbar (je benannte Lücke); 66 Sitemap-Seiten, davon 4 Aktionen und 8 Uhren benannt aussortiert.
 - [Vodafone, Regel 3] Vodafone Apple Watch SE 3 / Smart Tech M: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen).
 - [Vodafone, Regel 3] Vodafone Apple Watch SE 3 / Smart Tech M: Geräte-Gesamtbetrag in dieser Antwort nicht genannt - nur die Monats-Probe prüfbar.
-- [Vodafone, Regel 3] Vodafone Xiaomi 17 Ultra / Mobil L: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen).
-- [Vodafone, Regel 3] Vodafone Xiaomi 17 Ultra / Mobil L: Geräte-Gesamtbetrag des Shops 1279.0 € stimmt mit der Tabelle überein.
+- [Vodafone, Regel 3] Vodafone Xiaomi 17 Ultra / Mobil XS: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen).
+- [Vodafone, Regel 3] Vodafone Xiaomi 17 Ultra / Mobil XS: Geräte-Gesamtbetrag des Shops 1279.0 € stimmt mit der Tabelle überein.
 - [Vodafone, Regel 3] Vodafone Fairphone 6 / GigaMobil Young M: Preise stimmen mit dem Neuabruf überein (Monats-Probe totalMonthlyRatePrice aufgegangen).
 - [Vodafone, Regel 3] Vodafone Fairphone 6 / GigaMobil Young M: Geräte-Gesamtbetrag des Shops 541.0 € stimmt mit der Tabelle überein.
 - [o2, Regel 6] o2 Apple iPhone 14 / O2 Mobile L Plus mit 150 GB+ (24 Mon.): Seite bestätigt die Zeile (Tarif, Laufzeit, Rate, Anzahlung).
@@ -100,17 +285,17 @@ Tabelle: 9962 Zeilen, 9890 mit Gesamtkosten.
 - [o2, Regel 3] o2 Samsung Galaxy A17 5G / O2 Mobile L mit 300 GB+ (24 Mon.): Katalogeintrag nennt ein anderes Angebot (Monatspreis/Laufzeit weichen von der Zeile ab) - totalPrice hier nicht vergleichbar (die Geräteseite hat die Zeile bestätigt).
 - [congstar, Regel 3] congstar Apple iPhone 14 / Allnet Flat L: Preise stimmen mit dem Neuabruf überein.
 - [congstar, Regel 3] congstar Apple iPhone 14 / Allnet Flat L: Geräte-Gesamtbetrag des Shops 355 € stimmt mit der Tabelle überein (Einmalzahlung).
-- [congstar, Regel 3] congstar Samsung Galaxy A37 / Allnet Flat XS: Preise stimmen mit dem Neuabruf überein.
-- [congstar, Regel 3] congstar Samsung Galaxy A37 / Allnet Flat XS: Geräte-Gesamtbetrag des Shops 373 € stimmt mit der Tabelle überein.
+- [congstar, Regel 3] congstar Samsung Galaxy A37 / Allnet Flat S: Preise stimmen mit dem Neuabruf überein.
+- [congstar, Regel 3] congstar Samsung Galaxy A37 / Allnet Flat S: Geräte-Gesamtbetrag des Shops 301 € stimmt mit der Tabelle überein.
 - [congstar, Regel 3] congstar Xiaomi Redmi Note 17 Pro Max 5G / Allnet Flat XS Flex: Preise stimmen mit dem Neuabruf überein.
 - [congstar, Regel 3] congstar Xiaomi Redmi Note 17 Pro Max 5G / Allnet Flat XS Flex: Geräte-Gesamtbetrag des Shops 487 € stimmt mit der Tabelle überein.
 - [congstar, Regel 3] Shop-Summe paymentVariants[].total steht als Feld (geraet_gesamtbetrag) in der Tabelle und passt zu Anzahlung + N x Rate.
 - [Tarifwelt, Regel 3] Tarifwelt Apple iPhone 17 Pro / Allnet Flat 200GB: Shop-Summe 545.93 € + 24 x 54.99 € = 1865.69 € stimmt mit der Tabelle überein.
-- [Tarifwelt, Regel 3] Tarifwelt Samsung Galaxy S26 FE / Allnet Flat 25GB (02033e): Shop-Summe 445.93 € + 24 x 19.99 € = 925.69 € stimmt mit der Tabelle überein.
+- [Tarifwelt, Regel 3] Tarifwelt Samsung Galaxy S26 / Magenta Mobil L 5G (0e7228): Shop-Summe 46.94 € + 24 x 59.95 € = 1485.74 € stimmt mit der Tabelle überein.
 - [Tarifwelt, Regel 3] Tarifwelt Apple iPhone 17 Pro / Magenta Mobil XL Young 5G: Shop-Summe 85.93 € + 24 x 84.95 € = 2124.73 € stimmt mit der Tabelle überein.
 - [Tarifwelt, Regel 3] Shop-Summen oneTimeCosts/monthlyCosts.totalAmount stehen als Felder in der Tabelle und ergeben die Gesamtkosten.
 - [Telekom, Regel 3] Summen-Probe: 1346 von 1346 Raten-Zeilen mit Summe gegen die Shop-Summen (totalPrices) geprüft - alle bestanden.
 - [Telekom, Regel 3] Summen-Probe Einmalzahlung: 495 von 495 Zeilen mit Summe gegen die einmalige Shop-Summe (totalPrices) geprüft - alle bestanden.
 - [alle, Regel 6] Gegenprüfung aus den Stichproben dieses Laufs geschrieben (gegenpruefung.md, von heute, alle Anbieter abgedeckt; MediaMarkt/Saturn teilen die Tarifwelt-Quelle).
 - [alle, Regel 7] Keine Preisänderung über 25 % bei gleichen Zeilen.
-- [alle, Regel 7] 81 neue Zeilen gegenüber gestern (neue Modelle oder neu gelesene Kombinationen, Umbenennungen nicht mitgezählt).
+- [alle, Regel 7] 24 neue Zeilen gegenüber gestern (neue Modelle oder neu gelesene Kombinationen, Umbenennungen nicht mitgezählt).

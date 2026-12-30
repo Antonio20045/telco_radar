@@ -1,14 +1,40 @@
 {
   "anbieter": "congstar",
-  "modelle_soll": 33,
-  "modelle_gefunden": 33,
-  "modelle_gelesen": 33,
-  "zeilen": 1120,
-  "zeilen_mit_gesamtkosten": 1120,
+  "modelle_soll": 34,
+  "modelle_gefunden": 34,
+  "modelle_gelesen": 32,
+  "zeilen": 1096,
+  "zeilen_mit_gesamtkosten": 1096,
   "luecken": {},
-  "fehler": [],
-  "modelle_ohne_zeilen": [],
-  "ausgaenge": [],
+  "fehler": [
+    "Sitemap nennt 34 Modelle, erwartet 33",
+    "https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/: congstar-Seite weder mit prefetchedPlansWithDevicesPrices (Produktseite) noch mit prefetchedPlan.variants (Tarifseite) - keine Buendelantwort",
+    "https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/: congstar-Seite weder mit prefetchedPlansWithDevicesPrices (Produktseite) noch mit prefetchedPlan.variants (Tarifseite) - keine Buendelantwort"
+  ],
+  "modelle_ohne_zeilen": [
+    {
+      "url": "https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/",
+      "grund": "https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/: congstar-Seite weder mit prefetchedPlansWithDevicesPrices (Produktseite) noch mit prefetchedPlan.variants (Tarifseite) - keine Buendelantwort",
+      "ausgang": "kein_angebot"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/",
+      "grund": "https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/: congstar-Seite weder mit prefetchedPlansWithDevicesPrices (Produktseite) noch mit prefetchedPlan.variants (Tarifseite) - keine Buendelantwort",
+      "ausgang": "kein_angebot"
+    }
+  ],
+  "ausgaenge": [
+    {
+      "url": "https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/",
+      "ausgang": "kein_angebot",
+      "grund": "https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/: congstar-Seite weder mit prefetchedPlansWithDevicesPrices (Produktseite) noch mit prefetchedPlan.variants (Tarifseite) - keine Buendelantwort"
+    },
+    {
+      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/",
+      "ausgang": "kein_angebot",
+      "grund": "https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/: congstar-Seite weder mit prefetchedPlansWithDevicesPrices (Produktseite) noch mit prefetchedPlan.variants (Tarifseite) - keine Buendelantwort"
+    }
+  ],
   "varianten_je_modell": [
     {
       "geraet": "Apple iPhone 14",
@@ -1033,117 +1059,6 @@
       ]
     },
     {
-      "geraet": "Fairphone 6",
-      "url": "https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/",
-      "varianten": [
-        {
-          "speicher_gb": 256,
-          "farbe": "Schwarz"
-        }
-      ],
-      "speicher_angeboten": [
-        256
-      ],
-      "kombinationen": [
-        {
-          "speicher_gb": 256,
-          "farbe": "Schwarz",
-          "tarif_name": "Allnet Flat L",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Schwarz",
-          "tarif_name": "Allnet Flat L",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Schwarz",
-          "tarif_name": "Allnet Flat L Flex",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Schwarz",
-          "tarif_name": "Allnet Flat L Flex",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Schwarz",
-          "tarif_name": "Allnet Flat M",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Schwarz",
-          "tarif_name": "Allnet Flat M",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Schwarz",
-          "tarif_name": "Allnet Flat M Flex",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Schwarz",
-          "tarif_name": "Allnet Flat M Flex",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Schwarz",
-          "tarif_name": "Allnet Flat S",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Schwarz",
-          "tarif_name": "Allnet Flat S",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Schwarz",
-          "tarif_name": "Allnet Flat S Flex",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Schwarz",
-          "tarif_name": "Allnet Flat S Flex",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Schwarz",
-          "tarif_name": "Allnet Flat XS",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Schwarz",
-          "tarif_name": "Allnet Flat XS",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Schwarz",
-          "tarif_name": "Allnet Flat XS Flex",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 256,
-          "farbe": "Schwarz",
-          "tarif_name": "Allnet Flat XS Flex",
-          "laufzeit_monate": 36
-        }
-      ]
-    },
-    {
       "geraet": "Fairphone 6+",
       "url": "https://www.congstar.de/geraete/fairphone/fairphone-gen-6/",
       "varianten": [
@@ -1901,6 +1816,117 @@
       ]
     },
     {
+      "geraet": "Motorola edge 70 plus",
+      "url": "https://www.congstar.de/geraete/motorola/motorola-edge-70-plus/",
+      "varianten": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Mountain View"
+        }
+      ],
+      "speicher_angeboten": [
+        256
+      ],
+      "kombinationen": [
+        {
+          "speicher_gb": 256,
+          "farbe": "Mountain View",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Mountain View",
+          "tarif_name": "Allnet Flat L",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Mountain View",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Mountain View",
+          "tarif_name": "Allnet Flat L Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Mountain View",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Mountain View",
+          "tarif_name": "Allnet Flat M",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Mountain View",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Mountain View",
+          "tarif_name": "Allnet Flat M Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Mountain View",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Mountain View",
+          "tarif_name": "Allnet Flat S",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Mountain View",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Mountain View",
+          "tarif_name": "Allnet Flat S Flex",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Mountain View",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Mountain View",
+          "tarif_name": "Allnet Flat XS",
+          "laufzeit_monate": 36
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Mountain View",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 24
+        },
+        {
+          "speicher_gb": 256,
+          "farbe": "Mountain View",
+          "tarif_name": "Allnet Flat XS Flex",
+          "laufzeit_monate": 36
+        }
+      ]
+    },
+    {
       "geraet": "Motorola g37",
       "url": "https://www.congstar.de/geraete/motorola/motorola-moto-g37/",
       "varianten": [
@@ -2652,117 +2678,6 @@
         {
           "speicher_gb": 256,
           "farbe": "awesome navy",
-          "tarif_name": "Allnet Flat XS Flex",
-          "laufzeit_monate": 36
-        }
-      ]
-    },
-    {
-      "geraet": "Samsung Galaxy S25",
-      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/",
-      "varianten": [
-        {
-          "speicher_gb": 128,
-          "farbe": "silver shadow"
-        }
-      ],
-      "speicher_angeboten": [
-        128
-      ],
-      "kombinationen": [
-        {
-          "speicher_gb": 128,
-          "farbe": "silver shadow",
-          "tarif_name": "Allnet Flat L",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "silver shadow",
-          "tarif_name": "Allnet Flat L",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "silver shadow",
-          "tarif_name": "Allnet Flat L Flex",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "silver shadow",
-          "tarif_name": "Allnet Flat L Flex",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "silver shadow",
-          "tarif_name": "Allnet Flat M",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "silver shadow",
-          "tarif_name": "Allnet Flat M",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "silver shadow",
-          "tarif_name": "Allnet Flat M Flex",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "silver shadow",
-          "tarif_name": "Allnet Flat M Flex",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "silver shadow",
-          "tarif_name": "Allnet Flat S",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "silver shadow",
-          "tarif_name": "Allnet Flat S",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "silver shadow",
-          "tarif_name": "Allnet Flat S Flex",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "silver shadow",
-          "tarif_name": "Allnet Flat S Flex",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "silver shadow",
-          "tarif_name": "Allnet Flat XS",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "silver shadow",
-          "tarif_name": "Allnet Flat XS",
-          "laufzeit_monate": 36
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "silver shadow",
-          "tarif_name": "Allnet Flat XS Flex",
-          "laufzeit_monate": 24
-        },
-        {
-          "speicher_gb": 128,
-          "farbe": "silver shadow",
           "tarif_name": "Allnet Flat XS Flex",
           "laufzeit_monate": 36
         }
@@ -5157,11 +5072,9 @@
     {
       "geraet": "Samsung Galaxy S25",
       "tarif": "Allnet Flat L",
-      "zeilen": 2,
-      "geraet_gesamtbetrag": [
-        483.0
-      ],
-      "bestaetigt": true
+      "zeilen": 0,
+      "geraet_gesamtbetrag": [],
+      "bestaetigt": false
     },
     {
       "geraet": "Xiaomi Redmi Note 17 Pro Max 5G",
