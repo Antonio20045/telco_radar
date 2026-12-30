@@ -43,6 +43,6 @@ Ehrliche Grenzen: Der Vodafone-Tarifschritt und die Tarifwelt-Preise sind auf de
 ## MediaMarkt / Saturn (Tarifwelt)
 
 - [OK] Tarifwelt Apple iPhone 17 Pro / Allnet Flat 200GB: Shop-Summe 545.93 € + 24 x 54.99 € = 1865.69 € stimmt mit der Tabelle überein.
-- [OK] Tarifwelt Samsung Galaxy S26 / Magenta Mobil L 5G (0e7228): Shop-Summe 46.94 € + 24 x 59.95 € = 1485.74 € stimmt mit der Tabelle überein.
+- [OK] Tarifwelt Samsung Galaxy S26 / Magenta Mobil L 5G (56fd45): Shop-Summe 46.94 € + 24 x 69.95 € = 1725.74 € stimmt mit der Tabelle überein.
 - [OK] Tarifwelt Apple iPhone 17 Pro / Magenta Mobil XL Young 5G: Shop-Summe 85.93 € + 24 x 84.95 € = 2124.73 € stimmt mit der Tabelle überein.
 - [OK] Shop-Summen oneTimeCosts/monthlyCosts.totalAmount stehen als Felder in der Tabelle und ergeben die Gesamtkosten.
