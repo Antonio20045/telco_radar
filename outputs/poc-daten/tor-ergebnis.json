@@ -1,16 +1,16 @@
 {
- "datum": "2026-12-30",
+ "datum": "2026-12-31",
  "urteil": "GRÜN",
  "tabelle": {
-  "zeilen_gesamt": 9674,
-  "zeilen_mit_gesamtkosten": 9602
+  "zeilen_gesamt": 9694,
+  "zeilen_mit_gesamtkosten": 9622
  },
  "zaehlbasis": {
-  "Vodafone": "44 Modelle mit Zeilen, frische Geräteliste 44, Leserliste 44 (api.vodafone.de), Stand 2026-12-30.",
-  "o2": "70 von 70 aus dem Katalog, Stand 2026-12-30.",
-  "Telekom": "55 von 55 aus der Shop-Liste, Stand 2026-12-30.",
-  "congstar": "32 von 34 aus der Sitemap (devices.xml), Stand 2026-12-30.",
-  "Tarifwelt": "30 von 42 aus der handgepflegten Modellliste, Stand 2026-12-30 - die Liste selbst ist ungeprüft (Regel 2)."
+  "Vodafone": "44 Modelle mit Zeilen, frische Geräteliste 44, Leserliste 44 (api.vodafone.de), Stand 2026-12-31.",
+  "o2": "70 von 70 aus dem Katalog, Stand 2026-12-31.",
+  "Telekom": "55 von 55 aus der Shop-Liste, Stand 2026-12-31.",
+  "congstar": "32 von 34 aus der Sitemap (devices.xml), Stand 2026-12-31.",
+  "Tarifwelt": "29 von 42 aus der handgepflegten Modellliste, Stand 2026-12-31 - die Liste selbst ist ungeprüft (Regel 2)."
  },
  "befunde": [
   {
@@ -53,7 +53,7 @@
    "regel": 4,
    "anbieter": "Tarifwelt",
    "art": "OK",
-   "text": "Young-Zeilen: 39"
+   "text": "Young-Zeilen: 40"
   },
   {
    "regel": 4,
@@ -71,7 +71,7 @@
    "regel": 8,
    "anbieter": "alle",
    "art": "OK",
-   "text": "Alle Zahlen neu gezählt: 9674 Zeilen, 9602 mit Summe - stimmen mit Zusammenfassung und Teil-Dateien überein."
+   "text": "Alle Zahlen neu gezählt: 9694 Zeilen, 9622 mit Summe - stimmen mit Zusammenfassung und Teil-Dateien überein."
   },
   {
    "regel": 8,
@@ -95,7 +95,7 @@
    "regel": 1,
    "anbieter": "Vodafone",
    "art": "OK",
-   "text": "Zählbasis: 44 Modelle mit Zeilen, frische Geräteliste 44, Leserliste 44 (api.vodafone.de), Stand 2026-12-30."
+   "text": "Zählbasis: 44 Modelle mit Zeilen, frische Geräteliste 44, Leserliste 44 (api.vodafone.de), Stand 2026-12-31."
   },
   {
    "regel": 1,
@@ -107,7 +107,7 @@
    "regel": 1,
    "anbieter": "o2",
    "art": "OK",
-   "text": "Zählbasis: 70 von 70 aus dem Katalog, Stand 2026-12-30."
+   "text": "Zählbasis: 70 von 70 aus dem Katalog, Stand 2026-12-31."
   },
   {
    "regel": 1,
@@ -119,7 +119,7 @@
    "regel": 1,
    "anbieter": "Telekom",
    "art": "OK",
-   "text": "Zählbasis: 55 von 55 aus der Shop-Liste, Stand 2026-12-30."
+   "text": "Zählbasis: 55 von 55 aus der Shop-Liste, Stand 2026-12-31."
   },
   {
    "regel": 1,
@@ -143,7 +143,7 @@
    "regel": 1,
    "anbieter": "congstar",
    "art": "OK",
-   "text": "Zählbasis: 32 von 34 aus der Sitemap (devices.xml), Stand 2026-12-30."
+   "text": "Zählbasis: 32 von 34 aus der Sitemap (devices.xml), Stand 2026-12-31."
   },
   {
    "regel": 1,
@@ -209,6 +209,12 @@
    "regel": 1,
    "anbieter": "Tarifwelt",
    "art": "LUECKE",
+   "text": "Ohne Zeilen, benannt: samsung-galaxy-z-fold8-ultra (Galaxy Z Fold8 Ultra - nicht lieferbar)"
+  },
+  {
+   "regel": 1,
+   "anbieter": "Tarifwelt",
+   "art": "LUECKE",
    "text": "Ohne Zeilen, benannt: xiaomi-redmi-17 (Redmi 17 - nicht lieferbar)"
   },
   {
@@ -221,7 +227,7 @@
    "regel": 1,
    "anbieter": "Tarifwelt",
    "art": "OK",
-   "text": "Zählbasis: 30 von 42 aus der handgepflegten Modellliste, Stand 2026-12-30 - die Liste selbst ist ungeprüft (Regel 2)."
+   "text": "Zählbasis: 29 von 42 aus der handgepflegten Modellliste, Stand 2026-12-31 - die Liste selbst ist ungeprüft (Regel 2)."
   },
   {
    "regel": 2,
@@ -239,13 +245,13 @@
    "regel": 2,
    "anbieter": "congstar",
    "art": "LUECKE",
-   "text": "Sitemap nennt https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/, Übersicht nicht: aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-30))."
+   "text": "Sitemap nennt https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/, Übersicht nicht: aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-31))."
   },
   {
    "regel": 2,
    "anbieter": "congstar",
    "art": "LUECKE",
-   "text": "Sitemap nennt https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/, Übersicht nicht: aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-30))."
+   "text": "Sitemap nennt https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/, Übersicht nicht: aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-31))."
   },
   {
    "regel": 2,
@@ -431,7 +437,7 @@
    "regel": 3,
    "anbieter": "Tarifwelt",
    "art": "OK",
-   "text": "Tarifwelt Samsung Galaxy S26 / Magenta Mobil L 5G (56fd45): Shop-Summe 46.94 € + 24 x 69.95 € = 1725.74 € stimmt mit der Tabelle überein."
+   "text": "Tarifwelt Samsung Galaxy S26 / Blue L: Shop-Summe 144.94 € + 24 x 24.99 € = 744.70 € stimmt mit der Tabelle überein."
   },
   {
    "regel": 3,
@@ -467,13 +473,25 @@
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "48 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil XS', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil XS', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil XS']"
+   "text": "16 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil S', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil S', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil S']"
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro Max / MagentaMobil M - Leser des Laufs hat frisch gemessen: Variante 512 GB in der Produktantwort nicht vorrätig (angeboten: [1024, 2048] GB)."
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy Z Fold8 Ultra / Magenta Mobil XL 5G (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy Z Fold8 Ultra / Allnet Flat Unlimited 100 (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro Max / MagentaMobil M - Leser des Laufs hat frisch gemessen: Farbe silber in der Produktantwort nicht vorrätig (angeboten: ['cosmic-orange'])."
   },
   {
    "regel": 7,
@@ -485,7 +503,7 @@
    "regel": 7,
    "anbieter": "alle",
    "art": "OK",
-   "text": "6 neue Zeilen gegenüber gestern (neue Modelle oder neu gelesene Kombinationen, Umbenennungen nicht mitgezählt)."
+   "text": "26 neue Zeilen gegenüber gestern (neue Modelle oder neu gelesene Kombinationen, Umbenennungen nicht mitgezählt)."
   }
  ]
 }
