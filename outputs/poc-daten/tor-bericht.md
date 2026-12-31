@@ -37,10 +37,7 @@ Tabelle: 9694 Zeilen, 9622 mit Gesamtkosten.
 - [Tarifwelt, Regel 2] 3 Sitemap-Modelle ohne Listeneintrag, lieferbar, bewusst noch nicht aufgenommen (Entscheidung 11.12.2026), heute frisch belegt nicht lieferbar (jede Speicherstufe available:false) - benannte Lücke, täglich geprüft: ['Samsung Galaxy A18 (samsung/galaxy-a18)', 'Xiaomi 18 Pro (xiaomi/18-pro)', 'Xiaomi Redmi Note 14 Pro Plus (xiaomi/redmi-note-14-pro-plus-5g)'].
 - [Tarifwelt, Regel 2] 5 Sitemap-Modelle ohne Listeneintrag, frisch belegt nicht lieferbar (jede Speicherstufe available:false): ['google/pixel-10-pro', 'samsung/galaxy-a17', 'samsung/galaxy-a26', 'xiaomi/redmi-note-14-5g', 'xiaomi/redmi-note-15-5g'].
 - [Tarifwelt, Regel 2] Listenmodell apple/iphone-duo steht nicht in der Sitemap und hat keine Zeilen (benannt: Uebersicht nicht lesbar).
-- [alle, Regel 7] 16 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil S', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil S', 'Telekom Xiaomi 17 Ultra 512 GB black / MagentaMobil S']
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Samsung Galaxy Z Fold8 Ultra / Magenta Mobil XL 5G (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Samsung Galaxy Z Fold8 Ultra / Allnet Flat Unlimited 100 (steht nicht mehr in der Shop-Liste).
-- [alle, Regel 7] 4 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro Max / MagentaMobil M - Leser des Laufs hat frisch gemessen: Farbe silber in der Produktantwort nicht vorrätig (angeboten: ['cosmic-orange']).
+- [alle, Regel 7] 36 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Xiaomi 17 Ultra 512 GB starlit-green / MagentaMobil S', 'Telekom Xiaomi 17 Ultra 512 GB starlit-green / MagentaMobil S', 'Telekom Xiaomi 17 Ultra 512 GB starlit-green / MagentaMobil S']
 
 ## ROT - Lauf scheitert, keine Tabelle freigegeben
 
@@ -110,4 +107,3 @@ Tabelle: 9694 Zeilen, 9622 mit Gesamtkosten.
 - [Telekom, Regel 3] Summen-Probe Einmalzahlung: 495 von 495 Zeilen mit Summe gegen die einmalige Shop-Summe (totalPrices) geprüft - alle bestanden.
 - [alle, Regel 6] Gegenprüfung aus den Stichproben dieses Laufs geschrieben (gegenpruefung.md, von heute, alle Anbieter abgedeckt; MediaMarkt/Saturn teilen die Tarifwelt-Quelle).
 - [alle, Regel 7] Keine Preisänderung über 25 % bei gleichen Zeilen.
-- [alle, Regel 7] 26 neue Zeilen gegenüber gestern (neue Modelle oder neu gelesene Kombinationen, Umbenennungen nicht mitgezählt).
