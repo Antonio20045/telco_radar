@@ -31,6 +31,6 @@ def zeilen_schluessel(zeile: dict) -> tuple:
 def doppelte(zeilen: list[dict]) -> int:
     """Wie viele Angebote eines Anbieters mehr als einmal dastehen."""
     felder = ("geraet", "speicher_gb", "farbe", "tarif_name", "tarif_id",
-              "netz", "zahlweise", "laufzeit_monate")
+              "netz", "zahlweise", "laufzeit_monate", "kundengruppe")
     schluessel = Counter(tuple(z.get(f) or "" for f in felder) for z in zeilen)
     return sum(1 for anzahl in schluessel.values() if anzahl > 1)

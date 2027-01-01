@@ -197,8 +197,8 @@ def main() -> int:
         print(f"ABBRUCH - {fehler}. Nichts wird freigegeben.", flush=True)
         return 1
     for anbieter in tor["eingebrochen"]:
-        print(f"::warning::{anbieter}: Massenwegfall, die fehlenden Zeilen "
-              "stehen noch mit altem Datum da", flush=True)
+        print(f"::warning::{anbieter}: Massenwegfall, "
+              "siehe tor-bericht.md", flush=True)
     print(f"\nFERTIG - {len(LESER) - len(alt)} von {len(LESER)} Anbietern "
           f"von heute, {len(zeilen)} einzelne Zeilen weitergefuehrt.",
           flush=True)
