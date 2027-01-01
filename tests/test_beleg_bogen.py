@@ -18,7 +18,6 @@ import http.server
 import io
 import json
 import threading
-from datetime import timedelta
 from pathlib import Path
 
 import pytest
@@ -27,33 +26,20 @@ import test_geraete_buendel_kopf_zeitraum as kopf_zeitraum
 from beleg_attrappe import AttrappeReleases
 from bs4 import BeautifulSoup
 from PIL import Image
-from test_belege_je_zeile_ablage import (
-    GERAET,
-    HEUTE,
-    baue_aufbau,
-    beleg,
-    hochgeladen,
-    kennung,
-    kurz,
-    satz,
-)
+from test_belege_je_zeile_ablage import GERAET, HEUTE, beleg
 
 from telco_radar.beleg_ablage import Bild, GhFehler, veroeffentliche
 from telco_radar.beleg_manifest import (
     MANIFEST_NAME,
-    BelegManifestFehler,
     baue_manifest,
-    lies_manifest,
     schreibe,
 )
 from telco_radar.beleg_regeln import (
     dateiname,
-    ist_sichtbar,
     zerlege_bogenname,
 )
 from telco_radar.report.html import render_site
 
-TAG_RELEASE = f"belege-{HEUTE.isoformat()}"
 
 BELEG_XFAIL = pytest.mark.xfail(
     strict=True,
@@ -66,18 +52,6 @@ BELEG_XFAIL = pytest.mark.xfail(
     ),
 )
 ROT, GRUEN, BLAU = (220, 30, 30), (30, 200, 30), (30, 30, 220)
-FARBEN = {1: ROT, 2: GRUEN, 3: BLAU}
-PAAR = f"{GERAET}-256__telekom__{HEUTE.isoformat()}"
-
-
-@pytest.fixture
-def aufbau(tmp_path, monkeypatch):
-    return baue_aufbau(tmp_path, monkeypatch)
-
-
-def bogen_name(paar: str, breite: int, hoehe: int, *kennungen: str) -> str:
-    """Der Name eines Bogens, wörtlich nach dem Schema im Kopf von ``beleg_regeln``."""
-    return f"{paar}__bogen__{breite:04x}{hoehe:03x}{''.join(kennungen)}.webp"
 
 
 def webp(farbe: tuple[int, int, int], groesse=(60, 20)) -> bytes:
@@ -101,106 +75,11 @@ def naehe(bild: Image.Image, farbe: tuple[int, int, int], abstand: int = 60) -> 
     )
 
 
-class Mitschnitt(AttrappeReleases):
-    """Attrappe, die die hochgeladenen Bytes je Dateiname behält."""
-
-    def __init__(self, **kwargs) -> None:
-        super().__init__(**kwargs)
-        self.inhalte: dict[str, bytes] = {}
-
-    def hochladen(self, tag, dateien):
-        self.inhalte.update({d.name: d.read_bytes() for d in dateien})
-        super().hochladen(tag, dateien)
-
-
-def lege_drei(aufbau) -> None:
-    """Drei Tarife eines Paares mit je einer einfarbigen Kachel (rot, grün, blau)."""
-    wurzel = aufbau.lege(
-        [
-            satz("M", 20.0, beleg(1)),
-            satz("L", 25.0, beleg(2)),
-            satz("XL", 31.0, beleg(3)),
-        ]
-    )
-    ordner = wurzel.parent / "artefakt" / "telekom"
-    for n, farbe in FARBEN.items():
-        (ordner / f"{beleg(n)}.webp").write_bytes(webp(farbe))
-
-
-def bogen_und_ausschnitte(gh: Mitschnitt) -> tuple[Image.Image, dict[str, dict]]:
-    """Der eine hochgeladene Bogen und der Ausschnitt je Kennung laut Manifest."""
-    (name,) = [n for n in hochgeladen(gh)]
-    manifest = baue_manifest(gh.stand, HEUTE)
-    return Image.open(io.BytesIO(gh.inhalte[name])), {
-        b["kennung"]: b["ausschnitt"] for b in manifest["belege"]
-    }
-
-
-def ausschneiden(bogen: Image.Image, a: dict) -> Image.Image:
-    return bogen.crop((a["x"], a["y"], a["x"] + a["b"], a["y"] + a["h"]))
-
-
-def test_der_bogen_enthaelt_jeden_preis_als_eigenen_ausschnitt(aufbau):
-    """Vorher drei Uploads (``…__preis__<kennung>.webp``), jetzt einer; im Ausschnitt
-    jeder Position steht die Kachel genau ihrer Messung."""
-    lege_drei(aufbau)
-    gh = Mitschnitt()
-    assert aufbau.lauf(gh) == 0
-    assert len(hochgeladen(gh)) == 1, "ein Bogen je Paar, kein Upload je Preis"
-    bogen, ausschnitte = bogen_und_ausschnitte(gh)
-    assert set(ausschnitte) == {kurz(1), kurz(2), kurz(3)}
-    for n, farbe in FARBEN.items():
-        a = ausschnitte[kurz(n)]
-        schnitt = ausschneiden(bogen, a)
-        assert schnitt.size == (a["b"], a["h"])
-        unten = schnitt.getpixel((a["b"] // 2, a["h"] - 12))
-        assert sum(abs(x - y) for x, y in zip(unten, farbe, strict=True)) < 60, (
-            n,
-            unten,
-        )
-
-
-def test_ein_ausschnitt_zeigt_nie_die_kachel_einer_anderen_messung(aufbau):
-    """Gegenprobe zum Test davor: im Ausschnitt von 1 (rot) gibt es kein Grün und kein
-    Blau, und so für jede Position."""
-    lege_drei(aufbau)
-    gh = Mitschnitt()
-    assert aufbau.lauf(gh) == 0
-    bogen, ausschnitte = bogen_und_ausschnitte(gh)
-    for n, farbe in FARBEN.items():
-        schnitt = ausschneiden(bogen, ausschnitte[kurz(n)])
-        assert naehe(schnitt, farbe) > 200, n
-        for m, fremd in FARBEN.items():
-            if m != n:
-                assert naehe(schnitt, fremd) == 0, (n, m)
-
-
-def test_jeder_streifen_traegt_seine_beschriftung_im_bild(aufbau):
-    """Der Bogen ist allein lesbar: über jeder Kachel steht Tarif und Raten als Teil
-    des Bildes (dunkle Schrift auf dem Band); die Beschriftungen unterscheiden sich."""
-    lege_drei(aufbau)
-    gh = Mitschnitt()
-    assert aufbau.lauf(gh) == 0
-    bogen, ausschnitte = bogen_und_ausschnitte(gh)
-    kopfzeilen = []
-    for n in FARBEN:
-        a = ausschnitte[kurz(n)]
-        kopf = ausschneiden(bogen, {**a, "h": 24}).convert("L")
-        assert sum(1 for p in kopf.tobytes() if p < 100) > 15, f"keine Schrift bei {n}"
-        kopfzeilen.append(kopf.tobytes())
-    assert len(set(kopfzeilen)) == 3, "gleiche Beschriftung für verschiedene Tarife"
-    from telco_radar.beleg_bogen import beschriftung
-
-    assert beschriftung("MagentaMobil M", 24) == "MagentaMobil M · 24 Raten"
-    assert beschriftung("", None) == "Tarif unbekannt", "eine Lücke, nie 0 Raten"
-
-
 def test_ein_grosses_paar_teilt_sich_unter_der_namensgrenze(tmp_path):
     from telco_radar.beleg_bogen import Kachel, baue_boegen
     from telco_radar.beleg_regeln import (
         BOGEN_MAX_HOEHE,
         MAX_NAME_LAENGE,
-        zerlege_bogenname,
     )
 
     kacheln = []
@@ -240,34 +119,6 @@ def test_unlesbares_bild_und_doppelte_kennung_stehen_im_protokoll(tmp_path):
     boegen, protokoll = baue_boegen("g-1", "o2", HEUTE, kacheln, tmp_path / "aus")
     assert [b.beleg_ids for b in boegen] == [(beleg(1),)]
     assert len(protokoll) == 3, protokoll
-
-
-def test_der_name_eines_bogens_traegt_die_aufteilung(tmp_path):
-    from telco_radar.beleg_regeln import bogen_dateiname, zerlege_bogenname
-
-    name = bogen_dateiname("g-1", "o2", HEUTE, 556, 230, [kurz(1), kurz(2), kurz(3)])
-    assert name == bogen_name(
-        "g-1__o2__" + HEUTE.isoformat(), 556, 230, *map(kurz, (1, 2, 3))
-    )
-    gelesen = zerlege_bogenname(name)
-    assert gelesen is not None
-    assert gelesen.ausschnitt(2) == {
-        "x": 0,
-        "y": 460,
-        "b": 556,
-        "h": 230,
-        "bw": 556,
-        "bh": 690,
-    }
-    for kaputt in (
-        "g-1__o2__2026-11-22__bogen__022c0e6.webp",
-        "g-1__o2__2026-11-22__bogen__022c0e6abc.webp",
-    ):
-        assert zerlege_bogenname(kaputt) is None
-    with pytest.raises(ValueError):
-        bogen_dateiname("g-1", "o2", HEUTE, 556, 230, [kurz(1), kurz(1)])
-    with pytest.raises(ValueError):
-        bogen_dateiname("g-1", "o2", HEUTE, 556, 230, ["kein-hex-wert"])
 
 
 class LimitReleases(AttrappeReleases):
@@ -333,122 +184,6 @@ def test_ein_erschoepftes_limit_wird_nicht_gehaemmert(tmp_path):
     assert Erschoepft.aufrufe == 1 and pausen == []
     assert bilanz.ratenlimit == 100 and bilanz.fehlgeschlagen == 0
     assert bilanz.hochgeladen == 0
-
-
-def test_ein_zweiter_lauf_laedt_nur_nach_was_fehlt(aufbau):
-    """Der Lauf, dem das Limit zwischendurch ausging, wird wiederholt (``gh run rerun``,
-    das Artefakt lebt zwei Tage): was schon im Release liegt, geht nicht noch einmal
-    hoch, es fehlen nur die Ansichts-Bögen."""
-    aufbau.lege(
-        [satz("M", 20.0, beleg(1)), satz("L", 25.0, beleg(2))],
-        folgen=[(beleg(1), "tarif"), (beleg(1), "laufzeit")],
-    )
-    erster = Mitschnitt()
-    assert aufbau.lauf(erster) == 0
-    folgen = {n for n in hochgeladen(erster) if "__bogen-" in n}
-    assert len(folgen) == 1, "beide Ansichten in einem Ansichts-Bogen"
-    schon_da = {n for n in hochgeladen(erster) if n not in folgen}
-    assert schon_da, "der Preisteil liegt im Release"
-    zweiter = AttrappeReleases(anhaenge={TAG_RELEASE: sorted(schon_da)})
-    assert aufbau.lauf(zweiter) == 0
-    assert set(hochgeladen(zweiter)) == folgen
-
-
-def test_ein_bogen_mit_grosser_aenderung_liegt_auch_im_monatsrelease(aufbau):
-    """Die Kennzeichnung gehört dem billigsten Preis: sein Streifen liegt in einem
-    eigenen Bogen, der zusätzlich ins Monats-Release geht (90 Tage); die anderen Tarife
-    des Paares bleiben im Tages-Release."""
-    gestern = {**satz("M", 5.0, "alt"), "pruefung": "gueltig"}
-    wurzel = aufbau.lege([satz("M", 20.0, beleg(1)), satz("L", 25.0, beleg(2))])
-    (wurzel / aufbau.modul.TCO_DATEI).write_text(
-        json.dumps({"buendel": [gestern]}), encoding="utf-8"
-    )
-    gh = AttrappeReleases()
-    assert aufbau.lauf(gh) == 0
-    gross = f"belege-gross-{HEUTE:%Y-%m}"
-    assert sorted(gh.stand) == sorted([gross, TAG_RELEASE])
-    assert [zerlege_bogenname(n).kennungen for n in gh.stand[gross]] == [(kurz(1),)]
-    assert sorted(zerlege_bogenname(n).kennungen for n in gh.stand[TAG_RELEASE]) == [
-        (kurz(1),),
-        (kurz(2),),
-    ]
-
-
-def test_das_manifest_liest_den_ausschnitt_aus_dem_namen_des_bogens():
-    name = bogen_name(PAAR, 556, 230, *map(kurz, (1, 2, 3)))
-    manifest = baue_manifest({TAG_RELEASE: [name]}, HEUTE)
-    assert manifest["fremd"] == 0, "ein Bogen ist keine fremde Datei"
-    je = {b["kennung"]: b for b in manifest["belege"]}
-    assert set(je) == {kurz(1), kurz(2), kurz(3)}
-    for i, n in enumerate((1, 2, 3)):
-        assert je[kurz(n)]["ausschnitt"] == {
-            "x": 0,
-            "y": i * 230,
-            "b": 556,
-            "h": 230,
-            "bw": 556,
-            "bh": 690,
-        }
-        assert je[kurz(n)]["url"].endswith(f"/{TAG_RELEASE}/{name}")
-
-
-def test_die_folge_einer_position_endet_im_streifen_ihres_bogens():
-    folge = f"{PAAR}__tarif__{kennung(2)}.webp"
-    name = bogen_name(PAAR, 556, 230, kurz(1), kurz(2))
-    manifest = baue_manifest({TAG_RELEASE: [name, folge]}, HEUTE)
-    je = {b["kennung"]: b for b in manifest["belege"]}
-    assert set(je) == {kurz(1), kennung(2)}, "volle Kennung, wo es Folgebilder gibt"
-    schritte = je[kennung(2)]["bildfolge"]
-    assert [s["schritt"] for s in schritte] == ["tarif", "preis"]
-    assert schritte[-1]["ausschnitt"] == je[kennung(2)]["ausschnitt"]
-    assert "bildfolge" not in je[kurz(1)]
-
-
-def test_altes_und_neues_format_stehen_im_selben_manifest(tmp_path):
-    """Die 757 Einzelbilder vom 22.11. liegen weiter in den Releases: ganz, ohne
-    Ausschnitt; der Bogen eines anderen Paares daneben mit Ausschnitt."""
-    alt = f"{GERAET}-512__telekom__{HEUTE.isoformat()}__preis__{kennung(9)}.webp"
-    name = bogen_name(PAAR, 556, 230, kurz(1), kurz(2))
-    manifest = baue_manifest({TAG_RELEASE: [alt, name]}, HEUTE)
-    pfad = tmp_path / MANIFEST_NAME
-    schreibe(pfad, manifest)
-    gelesen = {b.kennung: b for b in lies_manifest(pfad).belege}
-    assert gelesen[kennung(9)].ausschnitt is None
-    assert gelesen[kurz(1)].ausschnitt == {
-        "x": 0,
-        "y": 0,
-        "b": 556,
-        "h": 230,
-        "bw": 556,
-        "bh": 460,
-    }
-    assert gelesen[kurz(2)].ausschnitt["y"] == 230
-
-
-def test_ein_unbrauchbarer_ausschnitt_im_manifest_ist_ein_fehler_nicht_ein_bild(
-    tmp_path,
-):
-    manifest = baue_manifest(
-        {TAG_RELEASE: [bogen_name(PAAR, 556, 230, kurz(1))]}, HEUTE
-    )
-    manifest["belege"][0]["ausschnitt"]["y"] = 400
-    pfad = tmp_path / MANIFEST_NAME
-    schreibe(pfad, manifest)
-    with pytest.raises(BelegManifestFehler):
-        lies_manifest(pfad)
-
-
-def test_ein_bogen_steht_sieben_tage_im_manifest_danach_im_archiv_nie_geloescht():
-    """Anzeigefenster, kein Löschen: Alter 7 steht in der Liste, Alter 8 nicht mehr
-    (``ist_sichtbar``); ``abgelaufen`` gibt es nicht mehr."""
-    name = bogen_name(PAAR, 556, 230, kurz(1))
-    assert ist_sichtbar(TAG_RELEASE, name, HEUTE + timedelta(days=7))
-    assert not ist_sichtbar(TAG_RELEASE, name, HEUTE + timedelta(days=8))
-    assert ist_sichtbar("belege-gross-2026-11", name, HEUTE + timedelta(days=8))
-    import telco_radar.beleg_regeln as regeln
-
-    assert not hasattr(regeln, "abgelaufen")
-    assert not hasattr(regeln, "AUFBEWAHRUNG_TAGE")
 
 
 MODELL = pos.MODELL

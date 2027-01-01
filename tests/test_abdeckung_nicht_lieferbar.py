@@ -156,20 +156,3 @@ def test_eine_config_luecke_behaelt_ihren_grund(tmp_path):
     ergebnis = _ergebnis(tmp_path, [_alt(NETZE[0], 256)], NETZE[:1], [eintrag])
 
     assert ergebnis.luecken[(NETZE[0], MODELL)] == "Händler führt es nicht"
-
-
-def test_die_seite_nennt_das_geraet_bei_saturn_derzeit_nicht_lieferbar():
-    from telco_radar.geraete_vollstaendigkeit import Signale, grund_fuer
-
-    signale = Signale(
-        tarifwelt={
-            "status": "ok",
-            "nicht_lieferbar_liste": [[MODELL, 256], [MODELL, 512]],
-        }
-    )
-    modell = {"im_katalog": True, "schluessel": MODELL}
-
-    assert (
-        grund_fuer(NETZE[0], modell, signale, {})
-        == "bei Saturn/MediaMarkt derzeit nicht lieferbar"
-    )

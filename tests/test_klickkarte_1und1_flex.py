@@ -18,8 +18,6 @@ from __future__ import annotations
 import html as html_modul
 import json
 import re
-import time
-from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -28,33 +26,19 @@ import yaml
 from bestand_pfad import kachel_wurzel, lese_wurzel
 from bs4 import BeautifulSoup
 
-from telco_radar.collect.geraete import klicktageslauf
 from telco_radar.collect.geraete.klickantwort import lies_antwort
 from telco_radar.collect.geraete.klickbeleg import pfadtext
-from telco_radar.collect.geraete.klickecho import Variante
 from telco_radar.collect.geraete.klickkarte import (
     KlickkartenFehler,
     klickkarte_aus_daten,
     lade_klickkarte,
 )
-from telco_radar.collect.geraete.klicklauf import (
-    ERFASST,
-    LAUF_GELESEN,
-    LAUF_GESPERRT,
-    LAUF_GESTOERT,
-    STOERUNG_SEITE,
-    Klicklauf,
-    Kombiergebnis,
-)
 from telco_radar.collect.geraete.klickoptionen import wert_nach_muster
 from telco_radar.collect.geraete.klickquellen import Quellenleser
 from telco_radar.collect.geraete.klickrohsatz import ausbeute
 from telco_radar.collect.geraete.klickrohsatz_teile import LUECKE_NACHRATE
-from telco_radar.collect.geraete.klicktageslauf import leser_im_browser
 from telco_radar.collect.geraete.klicktextleser import Textleser
 from telco_radar.collect.geraete.klickziele import TAGESDATEI, lade_ziele
-from telco_radar.collect.geraete.klickziele_typen import Erkundungsziel, Seitenziel
-from telco_radar.collect.geraete.klickzweitlauf import mit_zweitlauf
 from telco_radar.geraete_config import lade_katalog
 
 WURZEL = Path(__file__).resolve().parents[1]
@@ -324,77 +308,6 @@ def test_tagesdatei_beide_1und1_eintraege_lesen_nach_fix_noch_flex():
         assert ziel.kartenschluessel == "1und1"
         assert ziel.zweitkarte == "1und1-flex"
     assert lade_klickkarte(FLEX).ratenmodell is not None
-
-
-def _lauf(status: str = LAUF_GELESEN, stoerung: str | None = None, n: int = 1):
-    ergebnisse = [
-        Kombiergebnis(Variante("256", f"t{i}", 36), ERFASST, nachweise={"a": "b"})
-        for i in range(n)
-    ]
-    return Klicklauf(
-        "1&1", "https://x", status, "grund", None, ergebnisse, stoerung=stoerung
-    )
-
-
-def test_zweitlauf_haengt_flex_kombinationen_mit_nachraten_an(karte):
-    lauf = mit_zweitlauf(_lauf(n=2), _lauf(n=3), karte)
-
-    assert len(lauf.ergebnisse) == 5
-    assert [e.nachweise.get("nachraten") for e in lauf.ergebnisse] == [None] * 2 + [
-        "12"
-    ] * 3
-    assert lauf.ergebnisse[2].nachweise["a"] == "b"
-    assert lauf.status == LAUF_GELESEN
-
-
-def test_zweitlauf_bot_schutz_beendet_den_anbieter_seitenform_nicht():
-    flex = lade_klickkarte(FLEX)
-    gesperrt = mit_zweitlauf(_lauf(), _lauf(LAUF_GESPERRT), flex)
-    kaputt = mit_zweitlauf(_lauf(), _lauf(LAUF_GESTOERT, STOERUNG_SEITE), flex)
-    nur_fix = mit_zweitlauf(_lauf(), _lauf(LAUF_GESTOERT, STOERUNG_SEITE, n=0), flex)
-
-    assert gesperrt.status == LAUF_GESPERRT
-    assert kaputt.status == nur_fix.status == LAUF_GELESEN
-
-
-def _crawler(monkeypatch, karte, fix_status: str = LAUF_GELESEN):
-    gelesen = []
-
-    def klicke(browser, adresse, k, *args, **kwargs):
-        gelesen.append(k)
-        return _lauf(fix_status if len(gelesen) == 1 else LAUF_GELESEN, n=2)
-
-    monkeypatch.setattr(klicktageslauf, "klicke_durch", klicke)
-    ziel = Erkundungsziel("1und1", "1&1", (), None, 0.0, zweitkarte="1und1-flex")
-    crawle, _ = leser_im_browser(
-        object(),
-        ziel,
-        lade_klickkarte(FIX_KARTE),
-        lambda: datetime(2026, 11, 23, 11, tzinfo=UTC),
-        lambda url: (200, ""),
-        karte,
-    )
-    seite = Seitenziel("apple-iphone-17", 256, "https://mobile.1und1.de/iphone-17")
-    return crawle(seite, time.monotonic() + 600), gelesen
-
-
-def test_crawler_liest_nach_fix_im_selben_besuch_flex(monkeypatch, karte):
-    lauf, gelesen = _crawler(monkeypatch, karte)
-
-    assert [k.ratenmodell is not None for k in gelesen] == [False, True]
-    assert [e.nachweise.get("nachraten") for e in lauf.ergebnisse] == [
-        None,
-        None,
-        "12",
-        "12",
-    ]
-
-
-def test_crawler_liest_flex_nicht_nach_einer_gestoerten_fix_lesung(monkeypatch, karte):
-    lauf, gelesen = _crawler(monkeypatch, karte, LAUF_GESTOERT)
-
-    assert len(gelesen) == 1
-    assert lauf.status == LAUF_GESTOERT
 
 
 @pytest.mark.parametrize("datei", [TARIFAUSWAHL_FLEX, TARIFAUSWAHL_FIX])

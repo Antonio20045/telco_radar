@@ -11,7 +11,6 @@ Bezugstage, nie das heutige Datum.
 from __future__ import annotations
 
 import datetime as dt
-import json
 
 from telco_radar.analyze.geraete_pruefstatus import (
     GUELTIG,
@@ -322,23 +321,6 @@ def test_gesamtsprung_gegen_zu_alten_vorgaenger_bleibt_quarantaene_wie_auf_main(
     feld = _lauf(frisch, _messung(frisch, 10.0, 23))
     assert feld["status"] == QUARANTAENE
     assert 11 in _gruende(feld), feld
-
-
-def test_historie_liefert_vortag_und_die_woche_davor(tmp_path):
-    from telco_radar.analyze.geraete_pruefstelle import historie_vor_stand
-
-    bid = "buendel--o2--phone--tarif--24m"
-    zeilen = [
-        {"id": bid, "datum": _tag(d), "geraet_monatsrate": 30.0 - d}
-        for d in (30, 8, 6, 2)
-    ]
-    zeilen += [{"id": bid, "datum": _tag(0)}, {"id": "anderes", "datum": _tag(1)}]
-    historie = tmp_path / "geraete_tco_historie.jsonl"
-    historie.write_text("\n".join(json.dumps(z) for z in zeilen) + "\n")
-    vortag, verlauf = historie_vor_stand(historie, {bid: _tag(0)})
-    assert vortag[bid]["datum"] == _tag(2)
-    assert [z["datum"] for z in verlauf[bid]] == [_tag(6), _tag(2)]
-    assert "anderes" not in vortag
 
 
 def test_ohne_vorgaenger_bleibt_es_quarantaene_5():

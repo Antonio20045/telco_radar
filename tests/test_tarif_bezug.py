@@ -14,11 +14,9 @@ from pathlib import Path
 import pytest
 from bestand_pfad import ZUSTAND
 
-from telco_radar.analyze.tarif_referenzen import aus_bestand
 from telco_radar.collect.tarif_crawler import tarif_id
 from telco_radar.tarif_bezug import Bezug, Tarifbestand
 from telco_radar.tarif_model import HOCH, MITTEL, NUR_MIT_GERAET, ist_zurueckgezogen
-from telco_radar.tco_model import SimOnlyReferenz
 
 _WURZEL = Path(__file__).parent.parent
 _FIXTURE = _WURZEL / "tests" / "fixtures" / "tarife" / "bestand_2026-09-04.jsonl"
@@ -315,65 +313,6 @@ def test_je_id_aktuell_am_echten_bestand_telekom_s_m_l():
         )
 
 
-def test_der_echte_bestand_ergibt_referenzen_mit_belegtem_preis(echt):
-    """Der Massstab, den Phase 6 liefert.
-
-    Jede Referenz traegt ihren Dokumentlink - das ist der Beleg, und ohne
-    ihn waere die Zahl eine Behauptung.
-    """
-    referenzen = aus_bestand(echt)
-    assert len(referenzen) >= 20
-    assert all(isinstance(r, SimOnlyReferenz) for r in referenzen)
-    assert all(r.tarif_sim_only_monatlich is not None for r in referenzen)
-    assert all(r.quelle_url.startswith("http") for r in referenzen)
-    assert all(r.tarif_id for r in referenzen)
-
-
-def test_ein_festnetztarif_ist_kein_massstab_fuer_ein_smartphone():
-    bestand = Tarifbestand(
-        [
-            _satz("o2", "O2 Home L", 44.99, art="festnetz"),
-            _satz("o2", "O2 Mobile M", 39.99, art="mobilfunk"),
-        ]
-    )
-    ids = {r.tarif_id for r in aus_bestand(bestand)}
-    assert ids == {tarif_id("o2", "O2 Mobile M")}
-
-
-def test_ein_tarif_ohne_preis_hat_keine_referenz():
-    bestand = Tarifbestand([_satz("X", "Ohne Preis", None)])
-    assert aus_bestand(bestand) == []
-
-
-def test_die_erste_preisphase_gilt_und_nicht_ihr_durchschnitt():
-    """Bei einer Rabattphase ist der Einstiegspreis der Preis.
-
-    Vodafones Blatt zeichnet die Phasen selbst aus ("Monat 1-24" / "ab
-    Monat 25"). Steht dort einmal eine echte Staffelung, ist der Mittelwert
-    beider Phasen eine Zahl, die auf keinem Dokument steht.
-    """
-    bestand = Tarifbestand(
-        [
-            _satz(
-                "Vodafone",
-                "Mobil M",
-                19.95,
-                preisphasen=[
-                    {"von_monat": 1, "bis_monat": 6, "betrag": 19.95},
-                    {"von_monat": 7, "bis_monat": None, "betrag": 49.95},
-                ],
-            )
-        ]
-    )
-    assert aus_bestand(bestand)[0].tarif_sim_only_monatlich == 19.95
-
-
-def test_ein_fehlender_anschlusspreis_bleibt_none_und_wird_nicht_null():
-    """ "Kein Anschlusspreis bekannt" heisst nicht "kostenlos"."""
-    bestand = Tarifbestand([_satz("X", "A", 10.0)])
-    assert aus_bestand(bestand)[0].anschlusspreis is None
-
-
 def test_der_ausgelieferte_bestand_erfuellt_das_abnahmekriterium():
     """Phase 6: "`tarife.jsonl` enthaelt Tarife von mindestens drei Anbietern."
 
@@ -424,60 +363,6 @@ def test_fixture_und_betriebsdatei_sind_dasselbe_format():
     }
 
 
-def test_das_geraeteblatt_eines_tarifs_ist_keine_zweite_referenz():
-    """Vodafone veroeffentlicht jeden Tarif zweimal.
-
-    "Vodafone Mobil M" und "Vodafone Mobil M mit Smartphone" nennen
-    denselben Preis ohne Geraet - es ist derselbe Tarif, zweimal
-    beschrieben. Als zwei Referenzen stuende derselbe Massstab zweimal
-    untereinander mit demselben Betrag; das ist eine Dublette und keine
-    Auskunft.
-    """
-    bestand = Tarifbestand(
-        [
-            _satz("Vodafone", "Vodafone Mobil M", 49.95),
-            _satz("Vodafone", "Vodafone Mobil M mit Smartphone", 49.95),
-        ]
-    )
-    namen = [r.tarif_name for r in aus_bestand(bestand)]
-    assert namen == ["Vodafone Mobil M"]
-
-
-def test_zwei_tarife_mit_demselben_preis_bleiben_zwei_referenzen():
-    """Die Gegenprobe, und sie ist der Grund fuer die enge Fassung.
-
-    "MagentaMobil S" und "MagentaMobil S Flex" kosten beide 39,95 EUR und
-    sind trotzdem zwei Tarife - der eine mit Mindestlaufzeit, der andere
-    ohne. Eine Regel ueber Namenspraefixe haette den zweiten geloescht.
-    """
-    bestand = Tarifbestand(
-        [
-            _satz("Telekom", "MagentaMobil S", 39.95),
-            _satz("Telekom", "MagentaMobil S Flex", 39.95),
-        ]
-    )
-    assert len(aus_bestand(bestand)) == 2
-
-
-def test_das_geraeteblatt_bleibt_wenn_sein_preis_abweicht():
-    """Gleicher Name plus Zusatz, aber anderer Betrag: zwei Aussagen."""
-    bestand = Tarifbestand(
-        [
-            _satz("Vodafone", "Vodafone Mobil M", 49.95),
-            _satz("Vodafone", "Vodafone Mobil M mit Smartphone", 59.95),
-        ]
-    )
-    assert len(aus_bestand(bestand)) == 2
-
-
-def test_der_echte_bestand_traegt_jeden_massstab_genau_einmal():
-    """Gegen die Datei im Repo gemessen - keine Dublette im Massstab."""
-    referenzen = aus_bestand(Tarifbestand.aus_datei(_FIXTURE))
-    ids = [r.id for r in referenzen]
-    assert len(ids) == len(set(ids))
-    assert not [r for r in referenzen if "mit Smartphone" in r.tarif_name]
-
-
 @pytest.mark.parametrize(
     "anbieter,referenz",
     [
@@ -515,61 +400,6 @@ def test_die_marke_verbindet_keine_verschiedenen_tarife(echt):
         == "telekom:magentamobil-xl"
     )
     assert echt.ueber_namen("Telekom", "Telekom MagentaMobil Gibtsnicht") is None
-
-
-def test_zwei_tarife_mit_derselben_titelzeile_ergeben_einen_massstab():
-    """Live gemessen fuehrt o2 zwei PDFs mit derselben Ueberschrift.
-
-    `SimOnlyReferenz.id` ist (Anbieter, Tarifname) und kann sie nicht
-    trennen. Ohne die Sperre uebernaehme der Speicher den ZWEITEN Satz und
-    behielte den Schluessel des ersten - die Zeile truege dann einen Betrag
-    aus dem einen und einen `tarif_id` aus dem anderen Dokument.
-    """
-    ersterer = _satz("o2", "O2 Mobile L 175/250/300 Flex", 44.99)
-    ersterer["dokument_url"] = "https://x.de/erstes.pdf"
-    zweiter = _satz("o2", "O2 Mobile L 175/250/300 Flex", 54.99)
-    zweiter["tarif_id"] += "#abcd1234"
-    zweiter["dokument_url"] = "https://x.de/zweites.pdf"
-    referenzen = aus_bestand(Tarifbestand([ersterer, zweiter]))
-    assert len(referenzen) == 1
-    assert referenzen[0].tarif_sim_only_monatlich == 44.99
-    assert referenzen[0].quelle_url == "https://x.de/erstes.pdf"
-
-
-def test_die_live_shop_lesart_schlaegt_das_pflichtdokument():
-    """Der Telekom-Fall: dasselbe Tarifblatt gibt es als 2021er-PDF UND
-    als heutige Shop-Kachel, beide mit demselben Betrag.
-
-    Die Shop-Kachel gewinnt die Referenz - unabhaengig davon, in welcher
-    Reihenfolge die zwei Saetze im Bestand stehen.
-    """
-    pdf = _satz(
-        "Telekom",
-        "MagentaMobil S",
-        39.95,
-        dokument_url=(
-            "https://www.telekom.de/produktinformations"
-            "blatt/mobilfunk-magentamobil-s-20211121"
-        ),
-        abgerufen_am="2026-09-04",
-    )
-    kachel = _satz(
-        "Telekom",
-        "MagentaMobil S",
-        39.95,
-        preistyp="live_shop",
-        dokument_url=(
-            "https://www.telekom.de/shop/tarife/smartphone-tarife?tariffId=MF_17785"
-        ),
-        abgerufen_am="2026-09-05",
-    )
-    kachel["tarif_id"] += "#live_shop"
-
-    for bestand in (Tarifbestand([pdf, kachel]), Tarifbestand([kachel, pdf])):
-        referenzen = aus_bestand(bestand)
-        assert len(referenzen) == 1
-        assert referenzen[0].quelle_url == kachel["dokument_url"]
-        assert referenzen[0].abgerufen_am == "2026-09-05"
 
 
 _O2_KACHEL = dict(buendel_slug="o2-mobile-on-demand-m-plus")

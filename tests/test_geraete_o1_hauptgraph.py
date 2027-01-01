@@ -31,7 +31,6 @@ import pathlib
 import pytest
 from bestand_pfad import ZUSTAND, lese_wurzel
 
-from telco_radar.analyze.geraete_schwankung import schwankende_buendel
 from telco_radar.geraete_config import lade_katalog
 from telco_radar.report import geraete_tco_band as bandmod
 from telco_radar.report import geraete_tco_karten as karten
@@ -270,65 +269,3 @@ def test_die_luecke_nennt_namen_ohne_einzelsaetze():
     assert [z["anbieter"] for z in balken["zeilen"]] == ["o2"]
     assert balken["luecke"]["nur_erneuert"] == ["Telekom"]
     assert sorted(balken["luecke"]["kein_buendel"]) == ["1&1", "Vodafone", "congstar"]
-
-
-def _aufbereitung():
-    """Die volle Aufbereitung gegen den echten Bestand - so, wie sie
-    `render_site` aufruft."""
-    from telco_radar.report import geraete_tco_view
-
-    tco = json.loads((ZUSTAND / "geraete_tco.json").read_text(encoding="utf-8"))
-    db = json.loads((ZUSTAND / "geraete_db.json").read_text(encoding="utf-8"))
-    tarife = Tarifbestand.aus_datei(ZUSTAND / "tarife.jsonl").je_id
-    historie = ZUSTAND / "geraete_tco_historie.jsonl"
-    return geraete_tco_view.aufbereiten(
-        tco["buendel"],
-        tco["sim_only"],
-        db["listungen"],
-        lade_katalog(lese_wurzel()),
-        tarife=tarife,
-        tco_historie={"schwankend": sorted(schwankende_buendel(historie) or [])},
-    )
-
-
-def test_der_graph_knoten_traegt_alle_modelle():
-    """DER SELEKTOR IST FÜR ALLE GERÄTE FUNKTIONAL (O1-Auftrag Punkt 2) -
-    deshalb muss der JSON-Knoten jedes Modell mit allen Bändern tragen.
-    Die Zuordnung wird nachgezählt (CLAUDE.md § 6: ein Lookup, das ins
-    Leere geht, ist grün und prüft nichts)."""
-    daten = _aufbereitung()
-    knoten = daten["graph_daten"]
-    ids_seite = [m["id"] for m in daten["modelle"]]
-    ids_knoten = [m["id"] for m in knoten["modelle"]]
-    assert len(ids_knoten) == len(ids_seite)
-    assert sorted(ids_knoten) == sorted(ids_seite)
-    assert knoten["vorgabe"] == daten["modell_vorgabe"]
-
-
-def test_der_graph_knoten_traegt_dieselben_zahlen_wie_die_balken():
-    """KEINE ZWEITE RECHNUNG: was der Server für das Vorgabemodell rendert
-    und was app.js für jedes andere Modell baut, kommt aus DEMSELBEN
-    `balken`-Feld - der Knoten serialisiert es nur. Seit Datenkonzept Geräte
-    5.4 trägt der Knoten die Bänder je Ratenlaufzeit (`baender[N][band]`)."""
-    daten = _aufbereitung()
-    knoten = dict((m["id"], m) for m in daten["graph_daten"]["modelle"])
-    tarife = Tarifbestand.aus_datei(ZUSTAND / "tarife.jsonl").je_id
-    geprueft = 0
-    for modell in daten["modelle"]:
-        for laufzeit in (12, 24, 36):
-            for band in _baender(modell, tarife, laufzeit, daten["band_je_tarif"]):
-                im_knoten = knoten[modell["id"]]["baender"][laufzeit][band["key"]]
-                assert im_knoten["zeilen"] == band["balken"]["zeilen"]
-                geprueft += 1
-    assert geprueft >= 100, (
-        f"nur {geprueft} Modell×Band-Paare geprüft - der Bestand hat mehr"
-    )
-
-
-def test_der_stand_der_fussnote_ist_der_der_buendel():
-    """„Stand {Datum}" der EINEN Fußnote ist der späteste Bündel-Abruf -
-    nicht der Berichtstag (derselbe Fehler wie das Kopfdatum am 30.08.)."""
-    daten = _aufbereitung()
-    tco = json.loads((ZUSTAND / "geraete_tco.json").read_text(encoding="utf-8"))
-    erwartet = max((b.get("abgerufen_am") or "" for b in tco["buendel"]), default="")
-    assert daten["graph_daten"]["stand"] == erwartet

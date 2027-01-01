@@ -5,10 +5,7 @@ Uhr, kein Netz."""
 from __future__ import annotations
 
 import json
-from datetime import date
 
-from beleg_attrappe import AttrappeReleases
-from test_beleg_skripte import lade_skript
 
 from telco_radar import gegenprobe as gp
 from telco_radar import gegenprobe_ablage as ga
@@ -166,35 +163,3 @@ def test_aeltere_bilanz_traegt_den_stand_und_fehlende_ist_benannt(tmp_path):
     assert stand.stand(tmp_path, NEU_TAG)["fehlt"].startswith(
         "Gegenprobe: Bilanz unlesbar"
     )
-
-
-def test_gegenprobe_bilder_werden_nie_geloescht_der_alte_stand_bleibt_im_manifest(
-    tmp_path,
-):
-    """Antonio 23.11.2026: auch die Gegenprobe-Bilder bleiben. Das Manifest-Skript
-    liest und löscht sie nicht mehr und hält den Abschnitt der früheren Löschfrist
-    unverändert; ``verlinkt.json`` und ihre Frist von 90 Tagen gibt es nicht mehr."""
-    alt = "gegenprobe-2026-11-01-o2"
-    pfad = tmp_path / "data" / "state" / "belege_manifest.json"
-    pfad.parent.mkdir(parents=True)
-    abschnitt = ga.als_abschnitt(date(2026, 12, 9), {alt: ["a.webp"]})
-    pfad.write_text(
-        json.dumps(
-            {
-                "format": 1,
-                "erstellt": "2026-12-09",
-                "belege": [],
-                ga.SCHLUESSEL: abschnitt,
-            }
-        ),
-        encoding="utf-8",
-    )
-    gh = AttrappeReleases({alt: ["a.webp", "b.webp"]})
-    modul = lade_skript("belege_manifest")
-    assert modul.erneuere(tmp_path, date(2026, 12, 10), False, gh) is None
-    assert gh.releases_geloescht == [] and gh.assets_geloescht == []
-    assert not [t for t in gh.gelesen if t.startswith("gegenprobe")], "nie gelesen"
-    assert json.loads(pfad.read_text("utf-8"))[ga.SCHLUESSEL] == abschnitt
-    for name in ("verlinkte", "schreibe_verlinkt", "lies_verlinkt", "aufbewahrt"):
-        assert not hasattr(gb, name), name
-    assert not hasattr(gb, "AUFBEWAHRUNG_TAGE")

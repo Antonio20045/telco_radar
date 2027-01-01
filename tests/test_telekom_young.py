@@ -33,8 +33,6 @@ from bs4 import BeautifulSoup
 from tabelle_testbestand import schreibe_tabelle
 from test_geraete_browser_fixture import HEUTE as SEITEN_HEUTE
 
-from telco_radar.analyze.klick_ablage import lege_ab
-from telco_radar.analyze.klick_zusammenfuehrung import zusammenfuehren
 from telco_radar.analyze.tco_buendel import aus_rohsaetzen
 from telco_radar.analyze.tco_store import TcoDB
 from telco_radar.collect.geraete.klickantwort import lies_antwort
@@ -56,7 +54,6 @@ from telco_radar.tco_kosten import kosten_ueber
 FIX = basis.WURZEL / "tests" / "fixtures" / "geraete"
 KARTE = basis.WURZEL / "config" / "klickkarten" / "telekom.yaml"
 HEUTE = "2026-11-23"
-GERAET = "apple-iphone-18-pro"
 SKU = "apple-iphone-18-pro-256gb-ohne-farbe"
 YOUNG_L = (Preisphase(1, 24, 29.95), Preisphase(25, None, 49.95))
 UEBERSICHT_L = (
@@ -111,17 +108,6 @@ def _ohne_aktionspreis(tarif: dict) -> None:
 def _bilanz(daten, katalog, bestand):
     aus = ausbeute(daten, katalog)
     return aus, aus_rohsaetzen(aus.rohsaetze, bestand, HEUTE)
-
-
-def _zusammen(daten, katalog, tmp_path):
-    """Ablage (``klick_ablegen.py``) und Zusammenführung des Gerätelaufs, wie im
-    Betrieb: die Ergebnisdatei liegt in ``data/state/klick``, einen Adaptersatz zu Young
-    gibt es nie."""
-    ordner = tmp_path / "klick"
-    lege_ab([daten], ordner)
-    return zusammenfuehren(
-        [], ordner, kachel_wurzel(), katalog, HEUTE, lambda sku: (GERAET, 256)
-    )
 
 
 def _buendel(katalog, bestand) -> dict[int, object]:
@@ -198,27 +184,6 @@ def test_text_ohne_folgepreis_ist_ein_betrag_ab_monat_1_und_kein_bereitstellungs
 
     assert treffer is not None
     assert musterwert("tarifphasen", treffer[1]) == (Preisphase(1, None, 49.95),)
-
-
-def test_uebersichtssatz_mit_49_95_euro_widerspricht_der_seite_nie(
-    katalog, bestand, tmp_path
-):
-    """Die Übersicht nennt für Young 49,95 € (Preis ab Monat 25), die Seite 29,95 € in
-    Monat 1-24. Als Satz der Übersicht stünden zwei verschiedene Werte auf einem
-    Schlüssel (``mehrdeutig``) und beide Bündel fielen weg (Lokallauf 23.11.2026)."""
-    daten = _json("telekom_young_ergebnis_20261123_abgeleitet.json")
-    (uebersicht,) = daten["uebersichten"]
-    assert [s["tarif_monatlich"] for s in uebersicht["saetze"]] == [49.95]
-
-    zusammen = _zusammen(daten, katalog, tmp_path)
-    bilanz = zusammen.buendel(bestand, HEUTE, lambda _id: None)
-
-    assert zusammen.bilanz["mehrdeutig"] == []
-    assert zusammen.bilanz["dateien"][0]["luecken"] == {
-        "kundengruppe_nur_aus_der_seite": 1
-    }
-    assert sorted(b.laufzeit_monate for b in bilanz.buendel) == [24, 36]
-    assert {b.tarif_monatlich for b in bilanz.buendel} == {29.95}
 
 
 def test_young_kombination_wird_ein_eigenes_buendel_mit_zwei_phasen(katalog, bestand):

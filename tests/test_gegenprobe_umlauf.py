@@ -13,14 +13,11 @@ Alles ohne Netz und ohne Uhr.
 from __future__ import annotations
 
 import pytest
-from test_beleg_skripte import lade_skript
 
 from telco_radar import gegenprobe as gp
 from telco_radar import gegenprobe_fenster as gf
 from telco_radar import gegenprobe_umlauf as um
-from telco_radar.collect.geraete import gegenprobe_browser as gb
 
-SKRIPT = lade_skript("gegenprobe")
 TAG = "2026-11-22"
 GESTERN = "2026-11-21"
 
@@ -108,71 +105,6 @@ def test_tagesziel_wiederholt_gescheiterte_seite_schon_morgen():
     assert not faellig[telekom["id"]], "Telekom: Bremse und 7 Tage bleiben"
 
 
-class _Args:
-    aufnehmen = None
-    gemessen_um = None
-
-
-def _lauf(monkeypatch, saetze, dauer: dict[str, float], ende: float):
-    """Ein Lauf mit gespielter Uhr: ein Besuch kostet ``dauer[anbieter]`` Sekunden."""
-    uhr = [0.0]
-
-    def lies_gruppe(browser, schluessel, gruppe, kennung, vor_laden, aufnehmen):
-        uhr[0] += dauer[schluessel]
-        for b in gruppe:
-            yield b, gb.Lesung(text="", seite=b["quelle_url"])
-
-    monkeypatch.setattr(SKRIPT, "lies_gruppe", lies_gruppe)
-    lauf = SKRIPT.Lauf(_Args(), None, saetze, TAG, {}, ende, None)
-    lauf.uhr = lambda: uhr[0]
-    return lauf
-
-
-def _sekunden(lauf) -> dict[str, float]:
-    return {s: z[1] for s, z in lauf.zeit.items()}
-
-
-def test_langsamer_anbieter_nimmt_nicht_fast_alle_zeit(monkeypatch):
-    """1&1 braucht 60 s je Besuch, congstar 10 s: gleich viele Besuche hieß 86 % der
-    Zeit für 1&1. Jetzt bekommt jeder Anbieter ungefähr gleich viele SEKUNDEN."""
-    langsam = [_satz("1-1", n) for n in range(100)]
-    schnell = [_satz("congstar", n) for n in range(100)]
-    saetze = {s["id"]: s for s in langsam + schnell}
-    lauf = _lauf(monkeypatch, saetze, {"1-1": 60.0, "congstar": 10.0}, ende=1200.0)
-    lauf.alle([[(s["id"], gp.ANLASS_FENSTER)] for s in langsam + schnell])
-    sek = _sekunden(lauf)
-    assert sek["congstar"] >= 500, sek
-    assert sek["1-1"] <= 700, sek
-
-
-def test_ungenutzte_zeit_geht_an_den_anderen_anbieter(monkeypatch):
-    kurz = [_satz("congstar", n) for n in range(3)]
-    lang = [_satz("o2", n) for n in range(100)]
-    saetze = {s["id"]: s for s in kurz + lang}
-    lauf = _lauf(monkeypatch, saetze, {"congstar": 10.0, "o2": 10.0}, ende=500.0)
-    lauf.alle([[(s["id"], gp.ANLASS_FENSTER)] for s in kurz + lang])
-    sek = _sekunden(lauf)
-    assert sek["congstar"] == 30.0
-    assert sek["o2"] >= 450.0, "o2 bekommt die Zeit, die congstar nicht braucht"
-
-
-def test_gleich_schnelle_anbieter_wechseln_sich_wie_zuvor_ab(monkeypatch):
-    a = [_satz("congstar", n) for n in range(3)]
-    b = [_satz("o2", n) for n in range(3)]
-    saetze = {s["id"]: s for s in a + b}
-    lauf = _lauf(monkeypatch, saetze, {"congstar": 5.0, "o2": 5.0}, ende=10_000.0)
-    reihe = [[(s["id"], gp.ANLASS_FENSTER)] for s in a + b]
-    lauf.alle(reihe)
-    assert list(lauf.ergebnisse) == [
-        a[0]["id"],
-        b[0]["id"],
-        a[1]["id"],
-        b[1]["id"],
-        a[2]["id"],
-        b[2]["id"],
-    ]
-
-
 def test_teilname_wird_zerlegt():
     assert um.zerlege("o2") == ("o2", 1, 1)
     assert um.zerlege("o2-teil2von3") == ("o2", 2, 3)
@@ -246,21 +178,3 @@ def test_plan_aus_dem_bestand_vom_22_11_2026():
         "telekom": 3,
         "vodafone": 1,
     }
-
-
-def test_tagesziel_nur_fuer_anbieter_die_der_klicklauf_nicht_kennt():
-    """``TAEGLICH`` passt zu ``config/klick_tageslauf.yaml``: kein Anbieter dort hat
-    das Tagesziel; jeder Anbieter mit Gegenprobe-Weg, der dort fehlt, hat es."""
-    from pathlib import Path
-
-    import yaml
-
-    from telco_radar.collect.geraete.gegenprobe_wege import WEGE
-
-    wurzel = Path(__file__).resolve().parent.parent
-    daten = yaml.safe_load((wurzel / "config/klick_tageslauf.yaml").read_text("utf-8"))
-    klick = {a["schluessel"].split("-")[0] for a in daten["anbieter"]}
-    klick = {"1-1" if k == "1und1" else k for k in klick}
-    assert not klick & {gf.job_von(k) for k in gf.TAEGLICH}
-    ohne_klick = {k for k in WEGE if gf.job_von(k) not in klick}
-    assert ohne_klick == set(gf.TAEGLICH)

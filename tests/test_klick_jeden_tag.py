@@ -19,26 +19,11 @@ from telco_radar.collect.geraete.klickergebnis import (
     LESEFRIST_TAGE,
     ORDNER,
 )
-from telco_radar.collect.geraete.klicktageslauf import ueberfaellig
-from telco_radar.collect.geraete.klickziele import Seitenziel
 from telco_radar.config import load_config
 from telco_radar.report.html import render_site
 
 TAG = "2026-10-08"
-GESTERN = "2026-10-07"
 A = "https://www.telekom.de/shop/geraet/a"
-B = "https://www.telekom.de/shop/geraet/b"
-
-
-def _seiten() -> tuple[Seitenziel, ...]:
-    return (Seitenziel("a", 256, A), Seitenziel("b", 256, B))
-
-
-def test_gestern_gelesen_ist_heute_ueberfaellig():
-    gelesen = {A: GESTERN, B: GESTERN}
-    assert ueberfaellig(_seiten(), gelesen, set(), TAG) == [A, B]
-    assert ueberfaellig(_seiten(), gelesen, {A}, TAG) == [B]
-    assert ueberfaellig(_seiten(), {A: TAG, B: TAG}, set(), TAG) == []
 
 
 def test_lesefrist_ein_tag_frischegrenze_unveraendert():

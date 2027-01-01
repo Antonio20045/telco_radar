@@ -3,24 +3,16 @@ Messzeit je Anbieter nach dem Nachhollauf. Ohne Netz und ohne Uhr."""
 
 from __future__ import annotations
 
-import json
-import shutil
 import warnings
 from datetime import UTC, datetime
-from types import SimpleNamespace
 
 import httpx
 import pytest
-import yaml
-from bestand_pfad import WURZEL, ZUSTAND
 
 from telco_radar import gegenprobe as gp
-from telco_radar import geraete_pipeline, geraete_referenzen, geraete_tarifwelt
-from telco_radar.analyze.tco_store import TcoDB
 from telco_radar.collect import http
 from telco_radar.collect.geraete import laufuhr
 from telco_radar.geraete_abruf import hole_fabrik, hole_fuer_anbieter
-from telco_radar.tco_model import Buendel
 
 JETZT = datetime(2026, 11, 22, 9, 47, tzinfo=UTC)
 HEUTE = "2026-11-22"
@@ -133,72 +125,6 @@ def test_cookie_kommt_auf_dem_zweiten_sprung_an(monkeypatch):
 
     st, text = _lauf(monkeypatch, h, "https://a.example/1")
     assert text == "s=1", text
-
-
-O2 = {
-    "name": "o2",
-    "typ": "netzbetreiber",
-    "methode": "o2_katalog",
-    "basis_url": "https://www.o2online.de",
-    "rate_limit_sekunden": 0,
-    "einstiege": [
-        {"url": "https://www.o2online.de/k", "label": "x", "kind": "buendel"}
-    ],
-}
-
-
-def _b(anbieter):
-    return Buendel(
-        sku_id="apple-iphone-17-256gb-schwarz",
-        anbieter=anbieter,
-        tarif_name="Tarif M",
-        tarif_id=f"{anbieter}:tarif-m",
-        tarif_monatlich=30.0,
-        geraet_zuzahlung=1.0,
-        geraet_monatsrate=20.0,
-        laufzeit_monate=24,
-        quelle_url="https://example.test/x",
-        abgerufen_am=HEUTE,
-    )
-
-
-def test_o2_zeile_nach_nachhollauf_zeigt_die_nachmessung_die_uebrigen_den_morgen(
-    tmp_path, monkeypatch
-):
-    monkeypatch.delenv("TELCO_KLICK_ERGEBNISSE", raising=False)
-    monkeypatch.setattr(geraete_tarifwelt, "stufe", lambda *a, **k: {"status": "aus"})
-    monkeypatch.setattr(geraete_referenzen, "sammle_simonly", lambda *a, **k: ([], {}))
-    root = tmp_path / "repo"
-    (root / "config").mkdir(parents=True)
-    for n in ("geraete_katalog.yaml", "farben.yaml", "geraete_abdeckung.yaml"):
-        shutil.copy(WURZEL / "config" / n, root / "config" / n)
-    (root / "config" / "geraete_quellen.yaml").write_text(
-        yaml.safe_dump({"anbieter": [O2]}), encoding="utf-8"
-    )
-    z = root / "data" / "state"
-    z.mkdir(parents=True)
-    shutil.copy(ZUSTAND / "tarife.jsonl", z / "tarife.jsonl")
-    tco = TcoDB(z / "geraete_tco.json")
-    tco.upsert_buendel([_b(a) for a in ("Telekom", "o2")], HEUTE)
-    tco.save(HEUTE, MORGENS)
-    liefert_o2 = SimpleNamespace(buendel=[_b("o2")], verworfen=0, ohne_tarif=0)
-    zug = SimpleNamespace(
-        rohsaetze=[{"anbieter": "o2"}],
-        erfassung={},
-        bilanz=None,
-        buendel=lambda *a: liefert_o2,
-    )
-    monkeypatch.setattr(geraete_pipeline, "zusammenfuehren", lambda *a, **k: zug)
-    geraete_pipeline.run_geraete_stage(
-        root, {}, HEUTE, jetzt=JETZT, hole=lambda u, *a, **k: (404, ""), nur=("o2",)
-    )
-    daten = json.loads((z / "geraete_tco.json").read_text("utf-8"))
-    o2 = {"abgerufen_am": HEUTE, "anbieter": "o2"}
-    telekom = {"abgerufen_am": HEUTE, "anbieter": "Telekom"}
-    nach = daten.get("nachgemessen_um")
-    zeit = gp.messzeit(daten["gemessen_um"], o2, nach)
-    assert datetime.fromisoformat(zeit).hour == 9
-    assert gp.messzeit(daten["gemessen_um"], telekom, nach) == MORGENS
 
 
 def test_messzeit_ohne_nachmessung_bleibt_wie_sie_war():

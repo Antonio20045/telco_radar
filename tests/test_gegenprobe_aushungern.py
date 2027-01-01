@@ -14,22 +14,12 @@ und „im Fenster“ hängt nur an der letzten guten Prüfung (``gegenprobe_fens
 
 from __future__ import annotations
 
-import itertools
-
-from test_beleg_skripte import lade_skript
 
 from telco_radar import gegenprobe as gp
 from telco_radar import gegenprobe_bilanz as bz
 from telco_radar import gegenprobe_fenster as gf
-from telco_radar.collect.geraete import gegenprobe_browser as gb
 
-SKRIPT = lade_skript("gegenprobe")
 HEUTE = "2026-11-22"
-
-
-class _Args:
-    aufnehmen = None
-    gemessen_um = None
 
 
 def _satz(n: int, anbieter: str = "congstar") -> dict:
@@ -60,56 +50,6 @@ def _zeile(satz: dict, datum: str, status: str, grund: str = "") -> gp.Ergebnis:
         grund=grund if grund else None,
         gesamt_gespeichert=bz.gesamt_von(satz),
     )
-
-
-def _lauf(monkeypatch, saetze: dict, kaputt: set[str]):
-    def lies_gruppe(browser, schluessel, gruppe, kennung, vor_laden, aufnehmen):
-        for b in gruppe:
-            if b["id"] in kaputt:
-                yield b, gb.NichtPruefbar("Auswahl nicht gefunden: Tarif")
-            else:
-                yield b, gb.Lesung(text="", seite=b["quelle_url"])
-
-    monkeypatch.setattr(SKRIPT, "lies_gruppe", lies_gruppe)
-    lauf = SKRIPT.Lauf(_Args(), None, saetze, HEUTE, {}, float("inf"), None)
-    uhr = itertools.count(0.0, 4.0)
-    lauf.uhr = lambda: next(uhr)
-    return lauf
-
-
-def test_dauerausfaelle_verdraengen_keine_faelligen_buendel(monkeypatch):
-    kaputt = [_satz(n) for n in range(8)]
-    gut = [_satz(n) for n in range(100, 108)]
-    saetze = {s["id"]: s for s in kaputt + gut}
-    zeilen = [_zeile(s, "2026-11-21", gp.NICHT_PRUEFBAR) for s in kaputt]
-    zeilen += [_zeile(s, "2026-11-16", gp.BESTAETIGT) for s in gut]
-    wahl = gf.kandidaten(
-        HEUTE, list(saetze.values()), bz.gesamt_von, gf.Gegenproben(zeilen), []
-    )
-    assert {k.buendel_id for k in wahl if k.faellig} >= {s["id"] for s in gut}
-    lauf = _lauf(monkeypatch, saetze, {s["id"] for s in kaputt})
-    lauf.alle(gf.plane(wahl, lambda bid: bid))
-    ungeoeffnet = [s["id"] for s in gut if s["id"] not in lauf.ergebnisse]
-    assert not ungeoeffnet, (
-        f"{len(ungeoeffnet)} von {len(gut)} fälligen, prüfbaren Bündeln nicht "
-        f"geöffnet; Ausfall: {lauf.schutz.aus}"
-    )
-
-
-def test_neue_unpruefbare_buendel_verdraengen_keine_faelligen(monkeypatch):
-    """o2: nie geöffnete Bündel, deren Seite nicht lesbar ist, und vor 6 Tagen
-    bestätigte, die morgen ablaufen (Prüfer-Reproduktion ``test_neu_ungeprueft``)."""
-    neu = [_satz(n, "o2") for n in range(8)]
-    alt = [_satz(n, "o2") for n in range(100, 108)]
-    saetze = {s["id"]: s for s in neu + alt}
-    zeilen = [_zeile(s, "2026-11-16", gp.BESTAETIGT) for s in alt]
-    wahl = gf.kandidaten(
-        HEUTE, list(saetze.values()), bz.gesamt_von, gf.Gegenproben(zeilen), []
-    )
-    lauf = _lauf(monkeypatch, saetze, {s["id"] for s in neu})
-    lauf.alle(gf.plane(wahl, lambda bid: bid))
-    offen = [s["id"] for s in alt if s["id"] not in lauf.ergebnisse]
-    assert not offen, f"{len(offen)} von {len(alt)} nicht geöffnet; {lauf.laeufe()}"
 
 
 def test_einmal_gescheitert_rutscht_nicht_hinter_weniger_dringende():

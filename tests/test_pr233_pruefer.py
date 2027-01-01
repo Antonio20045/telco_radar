@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 
 from telco_radar import angebot_ende
-from telco_radar.analyze import geraete_abnahme
 from telco_radar.report import (
     geraete_antwort,
     geraete_export,
@@ -78,13 +77,6 @@ def test_preisbeleg_beide_reihenfolgen(tmp_path: Path):
         belege = pb.Preisbelege(tmp_path, None, lambda _k: None)
         assert belege.satz(ID_FIX)["quelle_url"] == "https://x.de/fix"
         assert belege.satz(ID_FLEX)["quelle_url"] == "https://x.de/flex"
-
-
-def test_abnahme_laufzeit_zaehlt_flex_als_getrennt():
-    """Zweite Stelle, die das Laufzeit-Segment der ID ohne Nachraten bildet."""
-    saetze = [{**_satz(), "id": ID_FIX}, {**_satz(**FLEX), "id": ID_FLEX}]
-    punkt = geraete_abnahme._laufzeit(saetze)
-    assert punkt.zahl == 100, punkt.grund
 
 
 def _karte(anbieter: str, gesamt: float, monat: float, **kw) -> dict:

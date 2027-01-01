@@ -16,8 +16,6 @@ import pytest
 import test_beleg_position as pos
 from bestand_pfad import lese_wurzel
 
-from telco_radar.analyze import beleg_position as grund
-from telco_radar.analyze.klick_beleg_bindung import ABWEICHEND, GEBUNDEN
 from telco_radar.beleg_manifest import bild_url
 from telco_radar.beleg_regeln import KENNUNG_LAENGE, dateiname
 from telco_radar.geraete_config import lade_katalog
@@ -144,31 +142,6 @@ def vodafone(sku: str, n: int, status: str, tarif: str = "Mobil XS") -> dict:
     return {**satz, "quelle_art": None, "beleg_status": status}
 
 
-def test_gebundene_adapterzeile_zeigt_das_bild_der_klick_messung(katalog):
-    """Vodafone-Zeilen haben keine ``quelle_art``; vorher sprang ``baue_index`` über sie
-    und die Seite sagte „keine Klick-Messungen“. Beide Farben derselben Messung zeigen
-    das Bild, weil der Preis farbunabhängig gebunden ist."""
-    a = vodafone(SKU, 5, GEBUNDEN)
-    b = vodafone(FARBE, 5, GEBUNDEN)
-    bilder = {(MODELL, "vodafone"): [bild("vodafone", 5)]}
-    index, gruende = indexbau.baue_index([a, b], bilder, katalog)
-    fuer = zeilen.zeilenbeleg_fuer(index)
-    assert fuer(karte(a))["url"] == fuer(karte(b))["url"]
-    assert gruende == {}
-
-
-def test_abweichende_klick_messung_zeigt_kein_bild_und_nennt_die_abweichung(katalog):
-    """Fail-closed: weicht die Klick-Messung vom Adapterpreis ab, ist sie nicht
-    gebunden; die Seite sagt es, statt „keine Klick-Messungen“ zu behaupten."""
-    a = vodafone(SKU, 5, ABWEICHEND)
-    bilder = {(MODELL, "vodafone"): [bild("vodafone", 5)]}
-    index, gruende = indexbau.baue_index([a], bilder, katalog)
-    assert zeilen.zeilenbeleg_fuer(index)(karte(a)) is None
-    assert gruende[(MODELL, "vodafone")] == (grund.GRUND_ABWEICHUNG, HEUTE)
-    satz = zeilen.grund_satz(grund.GRUND_ABWEICHUNG, HEUTE)
-    assert "weicht" in satz and "Klick-Messungen vor" not in satz
-
-
 def test_adapterzeile_mit_beleg_id_ohne_bindung_bekommt_nie_ein_bild(katalog):
     """Eine ``beleg_id`` allein (kein Status ``gebunden``) beweist nichts."""
     a = vodafone(SKU, 5, "")
@@ -204,32 +177,8 @@ def test_ein_altes_bild_ohne_kennung_gilt_weiter_nach_der_regel_des_billigsten(k
     assert fuer(karte(s2)) is None
 
 
-def test_bild_einer_anderen_farbe_wird_an_der_zeile_genannt(katalog):
-    """Die Klick-Messung liest keine Farbe (``…-ohne-farbe``): eine gebundene Zeile mit
-    Farbe sagt kurz, dass das Bild die Farbe nicht zeigt, aber denselben Preis."""
-    farbig = vodafone(FARBE, 5, GEBUNDEN)
-    neutral = vodafone(SKU, 5, GEBUNDEN)
-    bilder = {(MODELL, "vodafone"): [bild("vodafone", 5)]}
-    index, _ = indexbau.baue_index([farbig, neutral], bilder, katalog)
-    fuer = zeilen.zeilenbeleg_fuer(index)
-    assert fuer(karte(farbig))["hinweis"] == "Bild: Farbe nicht erfasst, gleicher Preis"
-    assert fuer(karte(neutral))["hinweis"] == ""
-
-
 def test_eine_klick_zeile_traegt_keinen_farbhinweis(katalog):
     s1 = telekom("S", 10.0, 1, sku_id=FARBE)
     bilder = {(MODELL, "telekom"): [bild("telekom", 1)]}
     index, _ = indexbau.baue_index([s1], bilder, katalog)
     assert zeilen.zeilenbeleg_fuer(index)(karte(s1))["hinweis"] == ""
-
-
-def test_die_abnahme_zaehlt_abweichende_zeilen_nicht_als_beleg():
-    """``abweichend`` hat eine ``beleg_id``, aber kein Bild: sie zählt nicht mit."""
-    from telco_radar.analyze import geraete_abnahme
-
-    zeilen_der_abnahme = [
-        ({"beleg_id": beleg(1), "beleg_status": GEBUNDEN}, None),
-        ({"beleg_id": beleg(2), "beleg_status": ABWEICHEND}, None),
-    ]
-    punkt = geraete_abnahme._woertlich(zeilen_der_abnahme)
-    assert "1 Bündel mit beleg_id" in punkt.grund

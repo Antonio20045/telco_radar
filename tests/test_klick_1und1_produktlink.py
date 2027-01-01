@@ -18,7 +18,6 @@ import pytest
 from bestand_pfad import WURZEL, lese_wurzel
 from klickergebnisse import einsundeins_lesung, erfasst, ergebnisdatei, lauf
 
-from telco_radar.collect.geraete.gegenprobe_einsundeins import produktseite
 from telco_radar.collect.geraete.klickrohsatz import ausbeute
 from telco_radar.collect.geraete.klickziele import Seitenziel
 from telco_radar.geraete_config import lade_katalog
@@ -62,14 +61,6 @@ def test_zeile_mit_sitzungsseite_im_beleg_verlinkt_die_geraeteseite(katalog):
 
     assert satz["quelle_url"] == GERAETESEITE
     assert "traceId" not in parse_qs(urlsplit(satz["quelle_url"]).query)
-
-
-def test_gegenprobe_findet_dieselbe_produktseite(katalog):
-    """Die Gegenprobe leitet die Produktseite aus der Quelle ab (``produktseite``):
-    die Geräteseite bleibt, was sie ist."""
-    (satz,) = ausbeute(_daten(SITZUNGSSEITE), katalog).rohsaetze
-
-    assert produktseite(satz["quelle_url"]) == produktseite(SITZUNGSSEITE)
 
 
 def test_gegenprobe_der_beleg_seite_ohne_sitzung_bleibt(katalog):

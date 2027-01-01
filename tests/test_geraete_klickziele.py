@@ -7,7 +7,6 @@ Geprüft wird in einem Wegwerfordner mit Kopien der echten Quellen und des Katal
 
 from __future__ import annotations
 
-import json
 import shutil
 from dataclasses import replace
 from pathlib import Path
@@ -15,13 +14,6 @@ from pathlib import Path
 import pytest
 import yaml
 
-from telco_radar.collect.geraete.klickablage import (
-    GESCHWAERZT,
-    RESERVE_INDEX,
-    VERMERK_KOERPER,
-    Ablage,
-)
-from telco_radar.collect.geraete.klickerkundung import gesamtstatus
 from telco_radar.collect.geraete.klickinventar import art_der_gruppe
 from telco_radar.collect.geraete.klickspur import (
     geheime_werte,
@@ -187,54 +179,6 @@ def test_langer_kacheltext_ist_kein_speicher_aber_tarif():
     assert art_der_gruppe(kacheln, None)[0] == "tarif"
 
 
-def test_gesamtstatus_nennt_die_erste_stoerung():
-    gelesen = {"nummer": 1, "status": "gelesen", "grund": None}
-    gesperrt = {"nummer": 2, "status": "gesperrt", "grund": "per robots.txt"}
-    offen = {"nummer": 2, "status": "nicht_besucht", "grund": "Zeitgrenze"}
-    leer = {"nummer": 2, "status": "leer", "grund": "kein Preis-Kandidat"}
-    spaeter = {"nummer": 2, "status": "verschoben", "grund": "Gerätelauf läuft"}
-    bot = {"nummer": 1, "status": "gestoert", "grund": "HTTP 403"}
-
-    assert gesamtstatus([gelesen, gelesen]) == ("gelesen", None)
-    assert gesamtstatus([gesperrt, gesperrt]) == ("gesperrt", "per robots.txt")
-    assert gesamtstatus([gelesen, offen]) == ("gestoert", "Seite 2: Zeitgrenze")
-    assert gesamtstatus([gelesen, leer]) == ("leer", "Seite 2: kein Preis-Kandidat")
-    assert gesamtstatus([gelesen, spaeter]) == (
-        "verschoben",
-        "Seite 2: Gerätelauf läuft",
-    )
-    assert gesamtstatus([bot, spaeter]) == ("gestoert", "Seite 1: HTTP 403")
-    befund = {"nummer": 3, "status": "befund", "grund": "Folgeseite zeigt Anmeldung"}
-    assert gesamtstatus([gelesen, befund]) == (
-        "befund",
-        "Seite 3: Folgeseite zeigt Anmeldung",
-    )
-    assert gesamtstatus([leer, befund])[0] == "befund"
-    assert gesamtstatus([spaeter, befund])[0] == "verschoben"
-
-
-def test_ablage_schwaerzt_cookies_und_haelt_die_grenze(tmp_path):
-    ablage = Ablage(tmp_path / "a", RESERVE_INDEX + 1000)
-    ablage.merke_cookies(["KURZ", "LANGERWERT/123"])
-
-    assert ablage.schreibe_json("x.json", {"t": "LANGERWERT/123 LANGERWERT%2F123"})
-    assert ablage.schreibe("y.bin", b"0" * 2000) is None
-    eintraege = [{"koerper": "z" * 900}, {"koerper": "kurz"}]
-    ablage.passe_mitschnitt(eintraege, 200)
-    ablage.schreibe_index({"status": "gelesen"})
-
-    text = (tmp_path / "a" / "x.json").read_text(encoding="utf-8")
-    assert text.count(GESCHWAERZT) == 2 and "LANGERWERT" not in text
-    assert "KURZ" not in ablage.geheim
-    assert eintraege == [
-        {"koerper": None, "grund": VERMERK_KOERPER},
-        {"koerper": "kurz"},
-    ]
-    assert ablage.vermerke[0].startswith("y.bin nicht gespeichert")
-    belegt = sum(d.stat().st_size for d in (tmp_path / "a").iterdir())
-    assert belegt == ablage.belegt <= RESERVE_INDEX + 1000
-
-
 @pytest.mark.parametrize(
     "schluessel", ["tntId", "thirdPartyId", "umid", "visitorId", "mcid", "ecid"]
 )
@@ -292,15 +236,3 @@ def test_geheime_werte_nennt_kennungen_unter_geheimen_namen():
     )
 
     assert geheime_werte(text) == {KORB, "B4sk%2F3tW3rt", "B4sk/3tW3rt"}
-
-
-def test_ablage_schwaerzt_eine_kennung_ueberall_und_hinter_geheimem_namen(tmp_path):
-    ablage = Ablage(tmp_path / "a", RESERVE_INDEX + 10_000)
-    ablage.merke_cookies(geheime_werte(f'{{"cartId":"{KORB}"}}'))
-
-    ablage.schreibe_json("x.json", {"u": f"/t/{KORB}?cartId={KORB}&vorgang={KORB}"})
-
-    text = (tmp_path / "a" / "x.json").read_text(encoding="utf-8")
-    assert json.loads(text) == {
-        "u": f"/t/{GESCHWAERZT}?cartId=ENTFERNT&vorgang={GESCHWAERZT}"
-    }

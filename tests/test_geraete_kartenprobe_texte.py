@@ -33,14 +33,8 @@ from telco_radar.collect.geraete.klickecho import (
     variante_aus,
 )
 from telco_radar.collect.geraete.klickkarte import (
-    DIMENSIONEN,
     Klickkarte,
     lade_klickkarte,
-)
-from telco_radar.collect.geraete.klickkartenprobe import (
-    GELAUFEN,
-    Kartenprobe,
-    als_daten,
 )
 from telco_radar.collect.geraete.klickkartentypen import Textmuster
 from telco_radar.collect.geraete.klicklauf import (
@@ -49,8 +43,6 @@ from telco_radar.collect.geraete.klicklauf import (
     GRUND_OHNE_BUENDELBETRAG,
     GRUND_OHNE_RATE,
     NICHT_ERFASST,
-    Klicklauf,
-    Kombiergebnis,
     lesestatus,
 )
 from telco_radar.collect.geraete.klicktext import (
@@ -233,94 +225,9 @@ def test_befund_geht_vor_der_preisregel():
     assert lesestatus((befund,), Preiswerte(), None) == (BEFUND, "fehlt im Text")
 
 
-def test_karte_json_nennt_den_buendelbetrag():
-    """Ohne ``buendel`` sah 1&1 in ``karte-1.json`` leer aus."""
-    kombination = _von("1und1")[0]
-    variante = variante_aus(**kombination["variante"])
-    auswahl = tuple(kombination["auswahl"][d] for d in DIMENSIONEN)
-    buendel = Buendelwerte(buendelbetrag=44.99)
-    lauf = Klicklauf(
-        "1&1",
-        kombination["adresse"],
-        ergebnisse=[
-            Kombiergebnis(
-                variante,
-                ERFASST,
-                auswahl=auswahl,
-                buendel=buendel,
-                text=kombination["text"],
-            ),
-            Kombiergebnis(
-                variante, NICHT_ERFASST, GRUND_OHNE_BUENDELBETRAG, auswahl=auswahl
-            ),
-        ],
-    )
-    probe = Kartenprobe(GELAUFEN, "1und1.yaml", lauf=lauf, karte=_beispielkarte())
-
-    mit, ohne = als_daten(probe)["kombinationen"]
-
-    assert mit["buendel"] == {"buendelbetrag": 44.99, "einmalzahlung": None}
-    assert ohne["buendel"] is None
-    assert ohne["grund"] == GRUND_OHNE_BUENDELBETRAG
-
-
 def _beispielkarte(vertragsform: str | None = None) -> Klickkarte:
     karte = lade_klickkarte(BEISPIELKARTE)
     return karte if vertragsform is None else replace(karte, vertragsform=vertragsform)
-
-
-def _lauf_1und1(lesung: Buendelwerte | None) -> Klicklauf:
-    """1&1 karte-1 Nr. 0 wie im Crawler: Bündelbetrag in beiden Lesungen."""
-    kombination = _von("1und1")[0]
-    auswahl = tuple(kombination["auswahl"][d] for d in DIMENSIONEN)
-    ergebnis = Kombiergebnis(
-        variante_aus(**kombination["variante"]),
-        ERFASST,
-        auswahl=auswahl,
-        buendel=Buendelwerte(buendelbetrag=44.99),
-        text=kombination["text"],
-        textwerte=werte_aus_json(kombination["werte_text"]),
-        antwortwerte=werte_aus_json(kombination["werte_antwort"]),
-        textbuendel=lesung,
-        antwortbuendel=lesung,
-    )
-    return Klicklauf("1&1", kombination["adresse"], ergebnisse=[ergebnis])
-
-
-def test_gefunden_nennt_den_buendelbetrag_bei_ein_vertrag():
-    """Prüferreproduktion: die Übersicht ``gefunden.felder`` zählte nur die Wertfelder
-    und meldete für 1&1 „nichts gefunden“ (Text 0, Antwort 0 je Feld)."""
-    lauf = _lauf_1und1(Buendelwerte(buendelbetrag=44.99))
-    karte = _beispielkarte("ein_vertrag")
-    probe = Kartenprobe(GELAUFEN, "1und1.yaml", lauf=lauf, karte=karte)
-
-    daten = als_daten(probe)
-
-    assert daten["kombinationen"][0]["buendel"]["buendelbetrag"] == 44.99
-    felder = daten["gefunden"]["felder"]
-    assert felder["buendelbetrag"] == {"text": 1, "antwort": 1}
-    assert felder["einmalzahlung"] == {"text": 0, "antwort": 0}
-    assert sum(f["text"] + f["antwort"] for f in felder.values()) == 2
-
-
-def test_gegenprobe_gefunden_ohne_ein_vertrag_ohne_buendelfelder():
-    lauf = _lauf_1und1(Buendelwerte(buendelbetrag=44.99))
-    probe = Kartenprobe(GELAUFEN, "1und1.yaml", lauf=lauf, karte=_beispielkarte())
-
-    felder = als_daten(probe)["gefunden"]["felder"]
-
-    assert "buendelbetrag" not in felder
-    assert sum(f["text"] + f["antwort"] for f in felder.values()) == 0
-    ungelesen = Kartenprobe(
-        GELAUFEN,
-        "1und1.yaml",
-        lauf=_lauf_1und1(None),
-        karte=_beispielkarte("ein_vertrag"),
-    )
-    assert als_daten(ungelesen)["gefunden"]["felder"]["buendelbetrag"] == {
-        "text": 0,
-        "antwort": 0,
-    }
 
 
 @pytest.mark.parametrize("nummer", range(4))

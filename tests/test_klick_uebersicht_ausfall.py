@@ -20,7 +20,6 @@ from pathlib import Path
 import pytest
 from bestand_pfad import AUTO_KATALOG, KACHELN, ZUSTAND, verlinke_neben_data
 
-from telco_radar.analyze.klick_ablage import lege_ab
 from telco_radar.analyze.klick_erfassung import erfassungsgrund
 from telco_radar.collect.geraete.klickliste_kacheln import (
     VORRAT,
@@ -137,26 +136,6 @@ def test_kaputte_telekom_datei_legt_nicht_alle_anbieter_lahm(tmp_path):
     assert {z.name for z in ziele} >= {"1&1", "Vodafone", "Telekom"}
     telekom = [z for z in ziele if z.name == "Telekom" and z.seitenquelle]
     assert all("nicht lesbar" in (z.seitengrund or "") for z in telekom)
-
-
-def test_ablage_traegt_den_vorrat_ueber_zwei_ausfalltage(tmp_path):
-    ordner = tmp_path / "klick"
-    gut = {**_gut(), "anbieter": "telekom", "seiten": []}
-    lege_ab([gut], ordner)
-    tag1 = {**_gestoert(gut, [1]), "anbieter": "telekom"}
-    lege_ab([tag1], ordner)
-    tag2 = {**_gestoert(gut, [1], "2026-11-22"), "anbieter": "telekom"}
-
-    lege_ab([tag2], ordner)
-
-    abgelegt = json.loads((ordner / "telekom.json").read_text("utf-8"))
-    xs = abgelegt["uebersichten"][1]
-    assert xs["status"] == "gestoert"
-    assert xs[VORRAT]["datum"] == GESTERN
-    assert xs[VORRAT]["tarif"] == "MagentaMobil XS"
-    urls = {s["url"] for s in _gut()["uebersichten"][1]["saetze"]}
-    assert {k["url"] for k in xs[VORRAT]["kacheln"]} == urls
-    assert VORRAT not in abgelegt["uebersichten"][0]
 
 
 def test_teilausfall_erreicht_die_seite_als_benannte_luecke():

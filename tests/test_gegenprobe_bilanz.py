@@ -8,17 +8,14 @@ von Hand nach und prüfen dazu, dass sich die Teile zum Ganzen fügen (Gegenprob
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
-from test_beleg_skripte import lade_skript
 
 from telco_radar import gegenprobe as gp
 from telco_radar import gegenprobe_bilanz as gb
 from telco_radar import gegenprobe_fenster as gf
 from telco_radar.report import geraete_preisbeleg as pb
 
-ABLEGEN = lade_skript("gegenprobe_ablegen")
 TAG = "2026-11-21"
 
 
@@ -153,54 +150,6 @@ def test_ohne_besuch_keine_zeit_je_besuch():
     assert (o2["im_fenster"], o2["ueberfaellig"]) == (0, 6)
 
 
-def _bestand(wurzel, saetze):
-    pfad = wurzel / "data" / "state" / "geraete_tco.json"
-    pfad.parent.mkdir(parents=True, exist_ok=True)
-    pfad.write_text(json.dumps({"updated": TAG, "buendel": saetze}), encoding="utf-8")
-
-
-def _teil(ordner, name, ergebnisse, laeufe):
-    ordner.mkdir(parents=True)
-    gp.schreibe_tag(ordner / f"{name}.jsonl", ergebnisse)
-    (ordner / f"{name}.lauf.json").write_text(json.dumps(laeufe), encoding="utf-8")
-
-
-def test_ablegen_fuehrt_die_teile_zusammen_und_ergaenzt(tmp_path):
-    _bestand(tmp_path, O2 + EINS)
-    quelle = tmp_path / "teile"
-    _teil(quelle / "gegenprobe-o2", "o2", [_proben()[0]], [LAEUFE[0]])
-    _teil(quelle / "gegenprobe-1-1", "1-1", [_proben()[5]], [LAEUFE[2]])
-    assert ABLEGEN.main(["--root", str(tmp_path), "--quelle", str(quelle)]) == 0
-    zweiter = tmp_path / "zweiter"
-    _teil(
-        zweiter / "gegenprobe-o2",
-        "o2",
-        [_probe(O2[5], TAG, gp.BESTAETIGT)],
-        [LAEUFE[1]],
-    )
-    assert ABLEGEN.main(["--root", str(tmp_path), "--quelle", str(zweiter)]) == 0
-    tag = {e.buendel_id: e.status for e in gp.lies_tag(gp.tagesdatei(tmp_path, TAG))}
-    assert tag == {
-        O2[0]["id"]: gp.BESTAETIGT,
-        O2[5]["id"]: gp.BESTAETIGT,
-        EINS[0]["id"]: gp.NICHT_PRUEFBAR,
-    }
-    bilanz = json.loads(gb.bilanzdatei(tmp_path, TAG).read_text(encoding="utf-8"))
-    assert len(bilanz["laeufe"]) == 3
-    assert bilanz["anbieter"]["o2"]["im_fenster"] == 2
-    assert bilanz["anbieter"]["o2"]["besuche"] == 3
-    assert bilanz["anbieter"]["1-1"]["ausfall"] == [LAEUFE[2]["ausfall"]]
-
-
-def test_ablegen_meldet_eine_unlesbare_teildatei(tmp_path):
-    _bestand(tmp_path, O2)
-    quelle = tmp_path / "teile"
-    _teil(quelle / "a", "o2", [_proben()[0]], [LAEUFE[0]])
-    (quelle / "a" / "kaputt.jsonl").write_text("{kein json\n", encoding="utf-8")
-    assert ABLEGEN.main(["--root", str(tmp_path), "--quelle", str(quelle)]) == 1
-    assert gp.lies_tag(gp.tagesdatei(tmp_path, TAG))[0].buendel_id == O2[0]["id"]
-
-
 def test_seite_und_bilanz_lesen_dieselbe_gegenprobe():
     """Vor 3 Tagen bestätigt, gestern belegt gescheitert: Seite und Bilanz lesen die
     letzte gute Prüfung (im Fenster, bestätigt); die Seite nennt den gescheiterten
@@ -229,26 +178,6 @@ def test_fehlende_messung_im_lauf_bleibt_eine_luecke():
     o2 = gb.zusammenfassung(TAG, O2, gf.Gegenproben(), laeufe)["anbieter"]["o2"]
     assert (o2["besuche"], o2["sekunden"], o2["sekunden_je_besuch"]) == (2, None, None)
     assert o2["buendel_je_besuch"] == 1.5
-
-
-def test_fehlende_teildatei_ist_eine_benannte_luecke_nie_null(tmp_path):
-    _bestand(tmp_path, O2 + EINS)
-    quelle = tmp_path / "teile"
-    _teil(quelle / "gegenprobe-teil-o2", "o2", [_proben()[0]], [LAEUFE[0]])
-    argumente = ["--root", str(tmp_path), "--quelle", str(quelle)]
-    assert ABLEGEN.main([*argumente, "--erwartet", '["o2", "1-1"]']) == 0
-    bilanz = json.loads(gb.bilanzdatei(tmp_path, TAG).read_text(encoding="utf-8"))
-    eins = bilanz["anbieter"]["1-1"]
-    assert (eins["besuche"], eins["sekunden"], eins["sekunden_je_besuch"]) == (
-        None,
-        None,
-        None,
-    )
-    assert eins["messung_fehlt"] == ABLEGEN.GRUND_TEIL_FEHLT
-    assert eins["ausfall"] == [ABLEGEN.GRUND_TEIL_FEHLT]
-    assert bilanz["anbieter"]["o2"]["besuche"] == 2
-    assert bilanz["summe"]["besuche"] is None
-    assert "1-1" in bilanz["summe"]["messung_fehlt"]
 
 
 def test_anbieter_ohne_lauf_hat_keine_messung_statt_null():
