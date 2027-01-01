@@ -1864,7 +1864,8 @@ b,strong{font-weight:700}
 @media (max-width:760px){
   .lz-kopf{display:none}
   .lz-zeile{grid-template-columns:1fr;gap:10px}
-  .lz-feld::before{content:attr(data-anbieter)}
+  .lz-feld::before{content:attr(data-anbieter);display:block;
+    font-family:var(--sans);font-size:12px;font-weight:700;color:var(--ink)}
 }
 
 /* ==================================================  VERLAUF (Trend) ==== */

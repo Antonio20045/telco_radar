@@ -21,7 +21,7 @@
     {% if lieferzeit.stand %}<span class="page-date">Stand {{ lieferzeit.stand }}</span>{% endif %}
   </div>
   <p class="page-lead">Ein fester Warenkorb, immer dieselben Varianten, immer
-  dieselbe Postleitzahl – zweimal die Woche gemessen. Was ein Anbieter auf
+  dieselbe Postleitzahl – täglich gemessen. Was ein Anbieter auf
   seiner eigenen Produktseite über Verfügbarkeit und Lieferzeit sagt, mit
   Originaltext und Zeitpunkt.</p>
 </section>
@@ -39,7 +39,7 @@
       {% if z.produkt.variante %}<i>{{ z.produkt.variante }}</i>{% endif %}
     </span>
     {% for f in z.felder %}
-    <span class="lz-feld{% if f and f.engpass %} lz-engpass{% endif %}">
+    <span class="lz-feld{% if f and f.engpass %} lz-engpass{% endif %}" data-anbieter="{{ lieferzeit.anbieter[loop.index0].marke }}">
       {% if f %}
       <span class="lz-wert lz-{{ f.lage }}">{{ f.text }}</span>
       {% if f.originaltext %}<span class="lz-roh">„{{ f.originaltext }}“</span>{% endif %}

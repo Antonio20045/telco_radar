@@ -217,6 +217,44 @@ def test_die_anbieter_stehen_alphabetisch(wurzel):
     assert _text(_seite(wurzel).select_one(".lz-kopf")) == "Produkt Alpha Beta Gamma"
 
 
+def _sichtbarer_anbieter(seite) -> list[str]:
+    """Je Feld der Name, den das Stylesheet davorsetzt; leer, wenn keiner erscheint."""
+    return seite.eval_on_selector_all(
+        ".lz-zeile .lz-feld",
+        """felder => felder.map(feld => {
+            const inhalt = getComputedStyle(feld, '::before').content;
+            return inhalt === 'none' ? '' : inhalt.replaceAll('"', '');
+        })""",
+    )
+
+
+@pytest.mark.parametrize(
+    "breite, kopfzeile, am_wert",
+    [(390, False, ["Alpha", "Beta", "Gamma"]), (1440, True, ["", "", ""])],
+    ids=["Telefon", "Schreibtisch"],
+)
+def test_der_anbieter_steht_am_telefon_an_jedem_wert_sonst_in_der_kopfzeile(
+    wurzel, chromium, breite, kopfzeile, am_wert
+):
+    _messe(wurzel, {ALPHA: "Lieferzeit 2 Tage", BETA: "", GAMMA: "Lieferzeit 9 Tage"})
+    (wurzel / "data/reports").mkdir()
+    html.render_site(wurzel / "site", wurzel / "data/reports")
+    seite = chromium.new_page(viewport={"width": breite, "height": 844})
+    try:
+        seite.goto((wurzel / "site/lieferzeit.html").as_uri())
+        assert seite.locator(".lz-kopf").is_visible() is kopfzeile
+        assert _sichtbarer_anbieter(seite) == am_wert
+    finally:
+        seite.close()
+
+
+def test_besucher_liest_dass_taeglich_gemessen_wird(wurzel):
+    _messe(wurzel, {ALPHA: "Lieferzeit 2 Tage"})
+    einleitung = _text(_seite(wurzel).select_one(".page-hero .page-lead"))
+    assert "täglich gemessen" in einleitung
+    assert "die Woche" not in einleitung
+
+
 def test_von_121_messungen_bleiben_die_juengsten_120(wurzel):
     alt = {ALPHA: "keine Angabe", BETA: "Lieferzeit 5 Tage"}
     neu = {ALPHA: "keine Angabe", BETA: "Lieferzeit 7 Tage"}
