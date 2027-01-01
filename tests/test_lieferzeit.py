@@ -132,21 +132,24 @@ VERSAND = {
 
 
 @pytest.mark.parametrize(
-    "angebot, angezeigt, belegstufe",
+    "angebot, angezeigt, kennzeichnung, belegstufe",
     [
-        ({"shippingDetails": VERSAND}, "2–3 Tage", "hoch"),
-        ({"price": 1}, "14 Tage", "niedrig"),
+        ({"shippingDetails": VERSAND}, "2–3 Tage", "lz-sofort", "hoch"),
+        ({"price": 1}, "14 Tage", "lz-verzoegert", "niedrig"),
     ],
     ids=["mit schema.org-Lieferzeit", "schema.org ohne Versandangabe"],
 )
-def test_schema_org_gilt_vor_dem_fliesstext(wurzel, angebot, angezeigt, belegstufe):
+def test_schema_org_gilt_vor_dem_fliesstext(
+    wurzel, angebot, angezeigt, kennzeichnung, belegstufe
+):
     daten = json.dumps({"@type": "Product", "offers": angebot})
     shopseite = (
         f'<script type="application/ld+json">{daten}</script><p>Lieferzeit 14 Tage</p>'
     )
     _messe(wurzel, {ALPHA: shopseite})
     zelle = _zelle(_seite(wurzel))
-    assert _text(zelle.select_one(".lz-wert")) == angezeigt
+    wert = zelle.select_one(".lz-wert")
+    assert (_text(wert), wert["class"][-1]) == (angezeigt, kennzeichnung)
     assert f"Beleg: {belegstufe}" in _text(zelle)
 
 
@@ -234,6 +237,11 @@ def test_der_verlauf_zeigt_die_letzten_14_messungen(wurzel):
 def test_ohne_warenkorb_sagt_die_seite_dass_noch_nichts_gemessen_ist(tmp_path):
     _messe(tmp_path, {})
     assert "Noch keine Messung" in _text(_seite(tmp_path))
+
+
+def test_ist_kein_shop_erreichbar_ist_noch_nichts_gemessen(wurzel):
+    _messe(wurzel, {})
+    assert "Noch keine Messung" in _text(_seite(wurzel))
 
 
 def test_der_ausgelieferte_warenkorb_wird_vollstaendig_gezeigt(wurzel):
