@@ -70,7 +70,7 @@ Der Workflow [`radar.yml`](.github/workflows/radar.yml) läuft **jeden Montag 05
 2. State (`data/`) und generierte Website (`site/`) zurück ins Repo committen
 3. Warten, bis die Website den neuen Stand ausliefert
 
-Die Website läuft als **Render Static Site** (Publish Directory `site`, kein Build-Command nötig). Statische Sites liegen auf Renders CDN: **kein Spin-down, keine Kaltstarts, kostenlos.**
+Die Website läuft als **Render Static Site** (Publish Directory `site`, Build Command im Kopf von `scripts/render_bau.py`). Statische Sites liegen auf Renders CDN: **kein Spin-down, keine Kaltstarts, kostenlos.**
 
 ### Einmalige Einrichtung
 

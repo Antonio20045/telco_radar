@@ -3,8 +3,8 @@ name: Goldener Lauf aufnehmen
 # Nimmt den goldenen Lauf auf (scripts/golden_aufnehmen.py): wenige Quellen,
 # echtes LLM, feste Uhr. Nur von Hand, nur von Antonio. Die Aufnahme haengt
 # immer als Artefakt am Lauf, auch wenn die Freigabe scheitert; committet wird
-# nur eine freigegebene Aufnahme. Beruehrt data/ und site/ nicht und loest
-# keinen Render-Deploy aus.
+# nur eine freigegebene Aufnahme. Beruehrt data/ und site/ nicht; wie
+# jeder Commit auf main loest die Aufnahme einen Bau bei Render aus.
 on:
   workflow_dispatch:
 

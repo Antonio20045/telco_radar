@@ -18,7 +18,7 @@
 - Der Neuaufbau nach verlorenem Push-Rennen toleriert Exit 1 (Ausfälle), bricht nur ohne `gerendert=true` ab.
 
 ## Deploy-Prüfung (`scripts/render_deploy.sh <seite>`)
-- Vorbedingung: die lokale, eben committete `site/<seite>` trägt das heutige UTC-Datum.
+- Vorbedingung: die lokale, eben committete `site/<seite>` trägt das heutige UTC-Datum, `geraete.html` das Datum der Preis-Tabelle.
 - Render baut jeden Commit auf `main` von selbst. Einen Deploy-Hook gibt es nicht mehr: Er hat denselben Stand ein zweites Mal gebaut, und im Dezember 2026 waren die 500 Bauminuten auch deshalb nach neun Tagen verbraucht. Neu bauen ohne Commit geht im Render-Konto mit „Manual Deploy“.
 - Höchstens 48 Runden à 15 s: Live-Seite (`curl -L`, je Abruf höchstens 10 s) muss byte-gleich (md5) mit der lokalen Seite sein und das Datum tragen. Sonst rot; ein älterer Stand mit demselben Datum zählt nicht.
 - Schlimmster Fall rund 20 min (48 × (15 + 10) s). Kein `continue-on-error`.
