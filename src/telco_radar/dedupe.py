@@ -35,8 +35,7 @@ angehaengten Block speichert:
     832407f91e270301
 
 Zeilen im alten JSON-Format werden weiter gelesen (ein Bestand ohne Migration
-funktioniert also unveraendert); geschrieben wird nur noch v2. Die einmalige
-Umschreibung des Bestands macht scripts/migriere_seen_store.py.
+funktioniert also unveraendert); geschrieben wird nur noch v2.
 
 Was mit dem alten Format verloren geht, ist die Zuordnung Meldung -> Quelle.
 Die wird nicht mehr hier gebraucht: das Laufprotokoll haelt seit 08/2026 je

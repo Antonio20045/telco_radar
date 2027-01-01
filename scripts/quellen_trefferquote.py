@@ -218,8 +218,8 @@ def historie_ergaenzen(bilanzen: dict[str, Quellenbilanz], historie_pfad: Path) 
 
     Bis Lauf #67 hielt das Laufprotokoll nur fest, wie viele Meldungen eine
     Quelle GELIEFERT hat, nicht wie viele davon neu waren. Die Zahl steckte
-    stattdessen im alten Seen-Store, den scripts/migriere_seen_store.py vor
-    dem Formatwechsel einmal nach Quelle ausgewertet hat. Ohne diesen Nachtrag
+    stattdessen im alten Seen-Store, der vor dem
+    Formatwechsel einmal nach Quelle ausgewertet wurde. Ohne diesen Nachtrag
     haette die Rueckschau ueber das vorhandene Archiv gar keinen Nenner.
 
     Grenze, die man kennen muss: die Historie liefert eine SUMME je Quelle

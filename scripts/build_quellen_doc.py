@@ -2,8 +2,8 @@
 """Erzeugt TELCO_RADAR_QUELLEN.md aus config/watchlist.yaml + config/news_sources.yaml.
 
 Die Watchlist ist die Wahrheitsquelle (siehe Kopf der YAML). Dieses Skript
-liest sie und schreibt die menschenlesbare Quellenliste - anders als das
-abgeloeste scripts/build_sources.py schreibt es NICHTS nach config/ zurueck.
+liest sie und schreibt die menschenlesbare Quellenliste; nach config/
+schreibt es NICHTS zurueck.
 
     python scripts/build_quellen_doc.py              # nur aus der Watchlist
     python scripts/build_quellen_doc.py --validate   # zusaetzlich live pruefen

@@ -1,7 +1,7 @@
 # =============================================================================
 # TELCO RADAR - Promo-Uebersicht: Quellen (Deutschland)
 # =============================================================================
-# Hand-gepflegt (bewusst NICHT von scripts/build_sources.py generiert): das
+# Hand-gepflegt: das
 # sind Endkunden-Aktions-/Tarifseiten, keine Presse-Newsrooms. Andere
 # Quellenart als config/watchlist.yaml, deshalb eigene Datei und eigener
 # Collector (siehe src/telco_radar/collect/promo_snapshot.py).
@@ -25,8 +25,7 @@
 # durch die LLM-Extraktion geschickt, wenn SIE sich geaendert hat.
 #
 # WIE DIESE LISTE ENTSTANDEN IST - und wie sie zu erweitern ist:
-#   1. python scripts/finde_promo_seiten.py --yaml kandidaten.yaml
-#      Linkernte auf den bereits konfigurierten Seiten, danach Kandidatenpfade.
+#   1. Kandidaten suchen: Linkernte auf den bereits konfigurierten Seiten, danach Kandidatenpfade.
 #      Am 08.08.2026: 109 Kandidaten ueber 15 Marken.
 #   2. python scripts/pruefe_promo_seite.py kandidaten.yaml --statisch --zweimal
 #      Neun Kriterien im Code. Von 109 Kandidaten bestanden 67; nach

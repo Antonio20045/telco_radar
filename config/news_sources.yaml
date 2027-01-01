@@ -38,8 +38,7 @@ news_sources:
   # deshalb ist jede Quelle hier durch Kriterium 3 gelaufen (>= 80 % datiert) -
   # was der Parser nicht lesen kann, ist gar nicht erst hereingekommen.
   #
-  # Alle mit scripts/pruefe_quellenvorschlag.py abgenommen (05.08.2026),
-  # gefunden mit scripts/finde_quellen.py --firmen.
+  # Alle mit scripts/pruefe_quellenvorschlag.py abgenommen (05.08.2026).
   #
   # BEWUSST NICHT AUFGENOMMEN, obwohl sie den Check bestanden haben - der
   # prueft Form, nicht Wert:

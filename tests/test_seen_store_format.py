@@ -18,7 +18,6 @@ from telco_radar.dedupe import SeenStore
 from telco_radar.models import Item
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-import migriere_seen_store as migration  # noqa: E402
 
 JETZT = datetime(2026, 7, 15, 12, tzinfo=UTC)
 
@@ -110,86 +109,6 @@ def test_add_ohne_neue_meldungen_schreibt_nichts(tmp_path):
     vorher = pfad.read_text()
     store.add([a], jetzt=JETZT)
     assert pfad.read_text() == vorher
-
-
-def test_migration_erhaelt_jeden_hash(tmp_path):
-    state = tmp_path / "data" / "state"
-    state.mkdir(parents=True)
-    pfad = state / "seen.jsonl"
-    items = [
-        _item(f"https://beispiel.de/{i}", quelle=f"Quelle {i % 3}") for i in range(20)
-    ]
-    pfad.write_text("".join(_v1_zeile(i) + "\n" for i in items), encoding="utf-8")
-    vorher = {i.id for i in items}
-
-    assert migration.main(["--root", str(tmp_path), "--schreiben"]) == 0
-
-    danach = SeenStore(pfad)
-    assert set(danach._seen) == vorher
-    assert "{" not in pfad.read_text()
-
-
-def test_migration_schrumpft_deutlich(tmp_path):
-    state = tmp_path / "data" / "state"
-    state.mkdir(parents=True)
-    pfad = state / "seen.jsonl"
-    items = [_item(f"https://beispiel.de/ein-recht-langer-pfad-{i}") for i in range(50)]
-    pfad.write_text("".join(_v1_zeile(i) + "\n" for i in items), encoding="utf-8")
-    vorher = pfad.stat().st_size
-
-    migration.main(["--root", str(tmp_path), "--schreiben"])
-    assert pfad.stat().st_size < vorher / 5
-
-
-def test_migration_ohne_schreiben_aendert_nichts(tmp_path):
-    state = tmp_path / "data" / "state"
-    state.mkdir(parents=True)
-    pfad = state / "seen.jsonl"
-    inhalt = _v1_zeile(_item("https://beispiel.de/a")) + "\n"
-    pfad.write_text(inhalt, encoding="utf-8")
-
-    assert migration.main(["--root", str(tmp_path)]) == 0
-    assert pfad.read_text() == inhalt
-
-
-def test_migration_haelt_historie_je_quelle_fest(tmp_path):
-    """Die Quellen-Zuordnung geht im neuen Format verloren - vorher wird sie
-    ausgewertet, sonst waere der historische Nenner der Trefferquote weg."""
-    state = tmp_path / "data" / "state"
-    state.mkdir(parents=True)
-    zeilen = [
-        _v1_zeile(
-            _item(f"https://beispiel.de/a{i}", quelle="Alpha"),
-            "2026-07-17T12:00:00+00:00",
-        )
-        for i in range(3)
-    ]
-    zeilen += [
-        _v1_zeile(
-            _item("https://beispiel.de/b1", quelle="Beta"), "2026-07-20T12:00:00+00:00"
-        )
-    ]
-    (state / "seen.jsonl").write_text("\n".join(zeilen) + "\n", encoding="utf-8")
-
-    migration.main(["--root", str(tmp_path), "--schreiben"])
-
-    historie = json.loads(
-        (state / "seen_historie_je_quelle.json").read_text(encoding="utf-8")
-    )
-    je_quelle = {e["quelle"]: e for e in historie}
-    assert je_quelle["Alpha"]["neu_gesamt"] == 3
-    assert je_quelle["Beta"]["erste_meldung"] == "2026-07-20"
-
-
-def test_migration_ist_wiederholbar(tmp_path):
-    state = tmp_path / "data" / "state"
-    state.mkdir(parents=True)
-    pfad = state / "seen.jsonl"
-    pfad.write_text(_v1_zeile(_item("https://beispiel.de/a")) + "\n", encoding="utf-8")
-    migration.main(["--root", str(tmp_path), "--schreiben"])
-    text = pfad.read_text()
-    assert migration.main(["--root", str(tmp_path), "--schreiben"]) == 0
-    assert pfad.read_text() == text
 
 
 def test_der_stempel_ist_die_uebergebene_zeit(tmp_path):
