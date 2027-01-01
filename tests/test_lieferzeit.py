@@ -9,6 +9,7 @@ als eine Luecke.
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -16,6 +17,7 @@ import pytest
 
 from telco_radar.collect import lieferzeit as L
 from telco_radar.report import lieferzeit_view as V
+from telco_radar.report.html import _env
 
 JETZT = datetime(2026, 8, 8, 9, 0, tzinfo=timezone.utc)
 SEITE = L.AnbieterSeite(
@@ -277,3 +279,48 @@ def test_die_seite_nennt_ihre_grenzen():
     view = V.aufbereiten({"reihen": {}}, korb)
     assert view["test_plz"] == korb.test_plz
     assert view["aktiv"] is False
+
+
+@pytest.mark.parametrize(
+    "stelle, erwartet",
+    [
+        ("Stand oben rechts", "Stand 31.12.2026<"),
+        ("Messdatum der Zelle", ">30.12.2026 · Beleg"),
+        ("Text am Verlaufspunkt", 'title="27.12.2026: 3 Tage"'),
+    ],
+)
+def test_wer_lieferzeiten_liest_sieht_deutsche_daten(stelle, erwartet):
+    reihe = [
+        {"zeitstempel": "2026-12-27T09:00:00", "tage_max": 3},
+        {"zeitstempel": "2026-12-30T09:00:00", "tage_max": 3},
+    ]
+    daten = {"stand": "2026-12-31", "reihen": {"iphone-topmodell|winSIM": reihe}}
+    korb = L.Warenkorb(test_plz="40213", produkte=[PRODUKT])
+    seite = (
+        _env()
+        .get_template("lieferzeit.html.j2")
+        .render(prefix="", lieferzeit=V.aufbereiten(daten, korb))
+    )
+    assert erwartet in seite, f"{stelle}: erwartet war {erwartet!r}"
+
+
+def test_ohne_datum_steht_auf_der_lieferzeitseite_weder_datum_noch_ersatztext():
+    reihe = [{"tage_max": 3, "belastbarkeit": "hoch"}] * 2
+    daten = {"reihen": {"iphone-topmodell|winSIM": reihe}}
+    korb = L.Warenkorb(test_plz="40213", produkte=[PRODUKT])
+    seite = (
+        _env()
+        .get_template("lieferzeit.html.j2")
+        .render(prefix="", lieferzeit=V.aufbereiten(daten, korb))
+    )
+    gezeigt = {
+        "Stand": re.findall(r'class="page-date">([^<]*)', seite),
+        "Zelle": re.findall(r'class="lz-quelle">([^<]*)', seite),
+        "Verlauf": re.findall(r'class="lz-punkt[^>]*title="([^"]*)"', seite),
+    }
+    erwartet = {
+        "Stand": [],
+        "Zelle": [" · Beleg: hoch"],
+        "Verlauf": [": 3 Tage", ": 3 Tage"],
+    }
+    assert gezeigt == erwartet, f"ohne Datum erwartet: {erwartet}, gezeigt: {gezeigt}"

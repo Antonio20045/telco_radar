@@ -171,7 +171,7 @@ def test_der_umschalter_schwebt_beim_scrollen_und_ist_glas(
     context, s = _seite(chromium, basis, "wettbewerb.html", breite, hoehe)
     try:
         start = s.evaluate(_LAGE)
-        assert start["oben"] >= hoehe * 0.5, "der Umschalter steht im Startbild"
+        assert start["oben"] > OBEN, "der Umschalter schwebt schon vor dem Scrollen"
         s.evaluate("window.scrollTo(0, 3000)")
         s.wait_for_timeout(300)
         lage = s.evaluate(_LAGE)

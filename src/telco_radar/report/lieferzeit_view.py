@@ -18,6 +18,8 @@ from __future__ import annotations
 
 from datetime import datetime
 
+from .geraete_belegbild import datum_de
+
 MAX_PUNKTE = 14
 
 
@@ -54,7 +56,7 @@ def aufbereiten(daten: dict, korb, heute: str = "") -> dict:
             letzte = reihe[-1] if reihe else None
             verlauf = [
                 {
-                    "datum": (b.get("zeitstempel") or "")[:10],
+                    "datum": datum_de(b.get("zeitstempel")),
                     "tage": b.get("tage_max"),
                     "lage": b.get("verfuegbarkeit"),
                 }
@@ -69,7 +71,7 @@ def aufbereiten(daten: dict, korb, heute: str = "") -> dict:
                     "roh": (letzte or {}).get("lieferzeit_roh") or "",
                     "methode": (letzte or {}).get("methode") or "",
                     "belastbarkeit": (letzte or {}).get("belastbarkeit") or "",
-                    "gemessen": ((letzte or {}).get("zeitstempel") or "")[:10],
+                    "gemessen": datum_de((letzte or {}).get("zeitstempel")),
                     "url": (letzte or {}).get("url") or "",
                     "verlauf": verlauf,
                     "engpass": _engpass(verlauf),
@@ -101,7 +103,7 @@ def aufbereiten(daten: dict, korb, heute: str = "") -> dict:
         "zeilen": zeilen,
         "meta": meta,
         "test_plz": korb.test_plz,
-        "stand": (daten or {}).get("stand") or heute,
+        "stand": datum_de((daten or {}).get("stand") or heute),
         "n_messpunkte": sum(len(v) for v in reihen.values()),
         "n_quarantaene": sum(
             1 for v in reihen.values() for b in v if b.get("quarantaene")
