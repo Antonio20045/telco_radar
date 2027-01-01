@@ -97,7 +97,7 @@ from telekom_lauf import (  # noqa: E402
     TELEKOM_TARIFE_YOUNG,
     TELEKOM_TARIFKATEGORIE_YOUNG,
     Lauf,
-    SeiteOhneTarif,
+    UnvollstaendigeSeite,
     TarifseitenFehler,
     _basis_url,
     ausgang_fuer_tarif,
@@ -132,6 +132,10 @@ mit Grund - ein 503 ist kein Wegfall-Beleg (Lauf #13)."""
 WIEDERHOL_PAUSEN = (10.0, 20.0)
 """Pausen vor dem zweiten und dritten Versuch (mindestens der
 Abstand je Abruf); ein längeres `Retry-After` bis 60 s gilt."""
+UNVOLLSTAENDIG_BIS = 5
+"""Bleiben so viele Seiten eines Laufs trotz Wiederholung unvollständig,
+liegt es am Shop: Ab dann ein Versuch je Seite, sonst sprengen die
+Pausen den Job."""
 
 SANDBOX_CHROMIUM = "/opt/hatch/bin/hatch-chromium-sandbox"
 """Sandbox-Chromium der Laufzeit (nur in dieser VM vorhanden)."""
@@ -515,23 +519,23 @@ def seite_laden(seite, url: str, warte=time.sleep):
 
 def tarifseite_lesen(seite, url: str, tarif_id: str, kurz: str,
                      lauf: Lauf, name: str, geraet_id: str,
-                     warte=time.sleep):
+                     warte=time.sleep, versuche: int = ABRUF_VERSUCHE):
     """Eine Tarifseite laden und lesen; unvollständige Antwort
     begrenzt wiederholen.
 
     Liefert (Bündel, Seitentext). Antwortet die Seite mit HTTP 200,
-    nennt ihr Zustand aber gar keinen Tarif (`SeiteOhneTarif`,
-    Lauf #15: Galaxy A37 5G / MagentaMobil M Young), ist das eine
+    nennt ihr Zustand aber gar keinen Tarif oder keine Raten
+    (`UnvollstaendigeSeite`), ist das eine
     unvollständige Antwort wie ein reiner Serverfehler: begrenzt
     mit Pause wiederholen, gleiche Adresse und Kennung. Bleibt es
-    dabei, kommt `SeiteOhneTarif` zurück und der Aufrufer führt
+    dabei, kommt `UnvollstaendigeSeite` zurück und der Aufrufer führt
     `keine_zeilen` (ROT, kein Wegfall-Beleg). Blockade
     (202/403/406/429/Schutz), Serverfehler nach Wiederholung und
     eine Seite, die einen anderen Tarif nennt, werden nie
     wiederholt und kommen als `TarifseitenFehler` zurück."""
     def _einmal():
         try:
-            antwort, versuche, schutz = seite_laden(
+            antwort, abrufe, schutz = seite_laden(
                 seite, url, warte=warte)
         except Exception as exc:  # noqa: BLE001 - Grund nennen
             raise TarifseitenFehler(
@@ -550,9 +554,9 @@ def tarifseite_lesen(seite, url: str, tarif_id: str, kurz: str,
             # Bleibt es beim Serverfehler, bleibt es ROT mit Grund -
             # kein Wegfall-Beleg.
             raise TarifseitenFehler(
-                "fehler", f"HTTP {status} nach {versuche} Versuch(en)",
+                "fehler", f"HTTP {status} nach {abrufe} Versuch(en)",
                 f"Telekom {name} {kurz}: HTTP {status} "
-                f"nach {versuche} Versuch(en)")
+                f"nach {abrufe} Versuch(en)")
         # Die rohe Antwort lesen, NICHT seite.content(): Chrome
         # schreibt beim Serialisieren des DOM das eingebettete
         # Datenobjekt (window.__INITIAL_STATE__) leicht veraendert
@@ -571,7 +575,7 @@ def tarifseite_lesen(seite, url: str, tarif_id: str, kurz: str,
         try:
             buendel = _telekom_seite(
                 text, url, tarif_id, kurz, lauf, name, geraet_id)
-        except SeiteOhneTarif:
+        except UnvollstaendigeSeite:
             raise
         except GeraeteAbrufFehler as exc:
             raise TarifseitenFehler(
@@ -585,7 +589,7 @@ def tarifseite_lesen(seite, url: str, tarif_id: str, kurz: str,
         return buendel, text
 
     return mit_wiederholung(
-        _einmal, versuche=ABRUF_VERSUCHE,
+        _einmal, versuche=versuche,
         pausen=WIEDERHOL_PAUSEN, warte=warte)
 
 
@@ -810,6 +814,7 @@ def main() -> int:
     alter_bericht = lade_alten_bericht()
     alte_luecken = alter_bericht.get("luecken") or {}
     verarbeitete: set = set()
+    unvollstaendig = 0
     frische_modell_luecken: dict = {}
     modelle_liste = None
     zeilen_pro_modell: dict[str, list[dict]] = {}
@@ -960,13 +965,17 @@ def main() -> int:
                             url = f"{basis}?tariffId={tarif_id}"
                         try:
                             # Reiner Serverfehler und unvollständige
-                            # Antwort (Seite nennt keinen Tarif)
+                            # Antwort (kein Tarif, keine Raten)
                             # werden begrenzt wiederholt;
                             # Schutzantwort nie (tarifseite_lesen).
                             buendel, text = tarifseite_lesen(
                                 seite, url, tarif_id, kurz, lauf,
-                                name, geraet_id)
-                        except SeiteOhneTarif as exc:
+                                name, geraet_id, versuche=(
+                                    ABRUF_VERSUCHE
+                                    if unvollstaendig < UNVOLLSTAENDIG_BIS
+                                    else 1))
+                        except UnvollstaendigeSeite as exc:
+                            unvollstaendig += 1
                             lauf.luecke(f"Telekom {name} {kurz}: {exc}")
                             ausgang_fuer_tarif(
                                 lauf, name, kurz, "keine_zeilen",

@@ -340,7 +340,8 @@ def test_telekom_leser_fuehrt_inventar_und_ausgaenge(monkeypatch):
         "selectedAttributes": [
             {"name": "storage", "label": "256 GB"},
             {"name": "colour", "label": "Olive"}],
-        "installmentConfiguratorItems": {},
+        # Günstiges Gerät: Die Seite nennt zu Recht keine Raten.
+        "installmentConfiguratorItems": {"0": [{"basePrice": "49\u00a0€"}]},
         "productDetailsData": {
             "contextBar": {"selectedTariff": {
                 "id": "MF_1", "name": "MagentaMobil S Young"}},
@@ -362,10 +363,9 @@ def test_telekom_leser_fuehrt_inventar_und_ausgaenge(monkeypatch):
     assert lauf.varianten[0]["speicher_angeboten"] == [256]
     assert lauf.varianten[0]["speicher_ausgewaehlt"] == 256
     assert lauf.varianten[0]["farben_nicht_vorraetig"] == ["Grau"]
-    assert {a["ausgang"] for a in lauf.ausgaenge} == {"kein_angebot"}
-    assert {a["zahlweise"] for a in lauf.ausgaenge} == {
-        "Einmalzahlung mit Tarif", "Raten 12 Monate",
-        "Raten 24 Monate", "Raten 36 Monate"}
+    assert {a["zahlweise"] for a in lauf.ausgaenge
+            if a["ausgang"] == "kein_angebot"} == {
+        "Raten 12 Monate", "Raten 24 Monate", "Raten 36 Monate"}
 
 
 def test_telekom_luecken_praefix_trennt_modelle():

@@ -446,7 +446,12 @@ def _summen_probe(
     return True
 
 
-class SeiteOhneTarif(GeraeteAbrufFehler):
+RATEN_AB_EUR = 60.0
+"""Ab diesem Gerätepreis nach Tarifrabatt bietet die Telekom Raten an.
+Gemessen 01.01.2027: ohne Raten höchstens 59 €, mit Raten ab 79 €."""
+
+
+class UnvollstaendigeSeite(GeraeteAbrufFehler):
     """Die Produktseite antwortet mit HTTP 200, ihr Zustand nennt
     aber gar keinen Tarif (`selectedTariff.id` leer) oder keinen
     Tarifnamen: eine unvollständige Antwort, kein Angebot und
@@ -458,7 +463,20 @@ class SeiteOhneTarif(GeraeteAbrufFehler):
     reiner Serverfehler (Lauf #13) wird sie begrenzt wiederholt;
     bleibt sie, bleibt es ROT (`keine_zeilen`), nie ein
     Wegfall-Beleg. Nennt die Seite einen ANDEREN Tarif, ist das
-    keine unvollständige Antwort und wird nicht wiederholt."""
+    keine unvollständige Antwort und wird nicht wiederholt.
+    Ebenso unvollständig ist eine Seite ohne jede Ratenstufe, obwohl
+    das Gerät teuer genug dafür ist (`_raten_fehlen`)."""
+
+
+def _raten_fehlen(konfig: dict, pdd: dict) -> bool:
+    """Verschweigt die Seite ihre Raten? Am 01.01.2027 nannten 466 von
+    495 Tarifseiten nur die Vollzahlung, und 1.261 Zeilen fehlten."""
+    if any(konfig.get(stufe) for stufe in ("12", "24", "36")):
+        return False
+    voll = _preis(str(((konfig.get("0") or [{}])[0]).get("basePrice") or ""))
+    rabatt = ((pdd.get("tariff") or {}).get("additionalVariantDetails")
+              or {}).get("discount") or 0
+    return voll is None or voll - rabatt >= RATEN_AB_EUR
 
 
 class TarifseitenFehler(Exception):
@@ -478,13 +496,13 @@ class TarifseitenFehler(Exception):
 def mit_wiederholung(versuch_fn, versuche: int = 3,
                      pausen=(10.0, 20.0), warte=time.sleep):
     """Einen Tarifseiten-Abruf begrenzt wiederholen, aber nur bei
-    unvollständiger Antwort (`SeiteOhneTarif`): gleiche Adresse,
+    unvollständiger Antwort (`UnvollstaendigeSeite`): gleiche Adresse,
     gleiche ehrliche Kennung, Pause dazwischen. Blockade, fremder
     Tarif und jeder andere Fehler kommen sofort zurück."""
     for versuch in range(1, versuche + 1):
         try:
             return versuch_fn()
-        except SeiteOhneTarif:
+        except UnvollstaendigeSeite:
             if versuch >= versuche:
                 raise
             warte(pausen[versuch - 1])
@@ -569,14 +587,17 @@ def _telekom_seite(
     gewaehlt = ((pdd.get("contextBar") or {}).get("selectedTariff") or {})
     genannte_id = str(gewaehlt.get("id") or "")
     if genannte_id != tarif_id:
-        fehler = SeiteOhneTarif if not genannte_id else GeraeteAbrufFehler
+        fehler = UnvollstaendigeSeite if not genannte_id else GeraeteAbrufFehler
         raise fehler(
             f"Telekom {geraet} {kurz}: Seite nennt Tarif {gewaehlt.get('id')!r} "
             f"statt {tarif_id}"
         )
     tarif_name = str(gewaehlt.get("name") or "").strip()
     if not tarif_name:
-        raise SeiteOhneTarif(f"Telekom {geraet} {kurz}: Seite nennt keinen Tarifnamen")
+        raise UnvollstaendigeSeite(f"Telekom {geraet} {kurz}: Seite nennt keinen Tarifnamen")
+    konfig = (staat.get("productDetailed") or {}).get("installmentConfiguratorItems") or {}
+    if _raten_fehlen(konfig, pdd):
+        raise UnvollstaendigeSeite(f"Telekom {geraet} {kurz}: Seite nennt keine Raten")
     phasen, listenpreis, monatlich = _tarif_phasen(pdd, tarif_id, geraet, kurz)
     anschluss = None
     for preis in pdd.get("totalPrices") or []:
@@ -645,7 +666,6 @@ def _telekom_seite(
                 eingerechnet=False,
             )
         )
-    konfig = (staat.get("productDetailed") or {}).get("installmentConfiguratorItems") or {}
     out: list[Buendel] = []
     for schluessel in ("0", "12", "24", "36"):
         eintraege = konfig.get(schluessel) or []
@@ -915,7 +935,7 @@ def telekom_lauf(
                 try:
                     return _telekom_seite(
                         text, url, tarif_id, kurz, lauf, name, geraet_id)
-                except SeiteOhneTarif:
+                except UnvollstaendigeSeite:
                     raise
                 except GeraeteAbrufFehler as exc:
                     raise TarifseitenFehler(
@@ -929,7 +949,7 @@ def telekom_lauf(
 
             try:
                 buendel = mit_wiederholung(_einmal)
-            except SeiteOhneTarif as exc:
+            except UnvollstaendigeSeite as exc:
                 lauf.luecke(f"Telekom {name} {kurz}: {exc}")
                 ausgang_fuer_tarif(lauf, name, kurz, "keine_zeilen",
                                    str(exc), url)
