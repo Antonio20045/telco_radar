@@ -9,7 +9,6 @@
 - Der niedrigste Preis ist der wahrscheinlichste Fehler: `geraete_pruefung.py` sortiert Selbstwidersprüche aus; Ausreißer gegen den Markt werden gemeldet, nicht gelöscht.
 - Eine Datenqualitätsheuristik schaltet nie die Navigation; die Veröffentlichungsschwelle rechnet gegen den Bestand.
 - Ein Beleg-Bild öffnet nie seine Release-Adresse (GitHub liefert `attachment`, der Browser lädt die Datei herunter): `app.js` zeigt es in der Bildansicht `.gr-lb` per `<img src>` (Ausschnitt wie die Vorschau, „Original herunterladen“ als Nebenweg); jeder Link auf ein Beleg-Bild trägt eine der Klassen `gr-ausschnitt-link`, `gr-zr-rs-bild`, `gr-pb-bildlink`.
-- Arbeitsstand der Geräteseite: `outputs/fortschritt-geraeteseite.md`.
 
 ## Leitzahl der Geräteseite
 

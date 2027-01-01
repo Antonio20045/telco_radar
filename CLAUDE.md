@@ -53,13 +53,12 @@ from telco_radar.report.html import render_site; render_site(Path('/tmp/site'), 
 | `preise_holen.py`, `outputs/poc-daten/` | Täglicher Preislauf und seine Ergebnisse |
 | `src/telco_radar/tco_model.py` | Rechnung der Geräte-Leitzahl |
 | `data/state/`, `data/reports/` | Bot-Daten aus Actions; `site/` ist Bauausgabe, nicht im Repo |
-| `docs/umbau/plan.md`, `docs/umbau/pakete.md` | Umbauplan und Pakete; Fortschritt in `outputs/umbau-fortschritt.md` |
 
 ## Harte Regeln
 
 1. `site/` und `data/` werden nie von Hand bearbeitet, nie gelöscht oder gekürzt (`seen.jsonl`!) und Daten aus lokalen Läufen nie committet. Produktionsdaten entstehen nur in Actions; nach einem lokalen Lauf `git restore data` und `site/` neu bauen (`python -m telco_radar.report.bauen --root .`).
 2. Keine Secrets, Tokens oder Deploy-Hooks in Dateien, Logs, Commits oder Chat-Ausgaben; sie liegen nur als GitHub-Secrets vor.
-3. Zweig pushen, Pull Request gegen `main` öffnen, grüne CI abwarten, `gh pr merge --squash`; das ist Regel, aber technisch nicht erzwungen (Freigabe Antonio, 03.11.2026). `git add` nur mit Dateinamen. Die nächtlichen Bot-Workflows (geraete, klick, golden, publish-site, radar) pushen weiter normal (Fast-Forward) direkt auf `main`. Bei einem Bot-Commit `git pull --rebase origin main`, nie force-pushen.
+3. Zweig pushen, Pull Request gegen `main` öffnen, grüne CI abwarten, `gh pr merge --squash`; das ist Regel, aber technisch nicht erzwungen (Freigabe Antonio, 03.11.2026). `git add` nur mit Dateinamen. Die Bot-Workflows `radar` und `preise-taeglich` pushen ihre Daten weiter direkt auf `main`. Bei einem Bot-Commit `git pull --rebase origin main`, nie force-pushen.
 4. Bot-Schutz (403, Captcha, Radware) wird nicht umgangen. Eine JavaScript-Prüfung (202) darf der echte Browser mit ehrlicher Kennung durchlaufen, ohne Tarnung, Proxy oder Captcha-Löser (Antonio, 08.10.2026). robots.txt samt Crawl-delay und Visit-time gilt, IDs werden nie hochgezählt.
 5. Keine Bibliotheken oder Skripte von CDNs; JavaScript bleibt Vanilla in `app.js`, Grafiken rechnet der Server.
 6. Alles rendert ohne LLM. Fällt eine Stufe aus, nennt die Seite den Ausfall, statt „nichts gefunden“ vorzutäuschen.

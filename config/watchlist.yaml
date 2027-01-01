@@ -8,10 +8,6 @@
 # Third-party trade press lives separately in news_sources.yaml.
 #
 # DIESE DATEI IST DIE WAHRHEITSQUELLE - hier wird direkt editiert.
-# scripts/build_sources.py hat sie urspruenglich erzeugt, kann aber die seither
-# ergaenzten Felder (item_selector, link_template, timeout_seconds,
-# allow_short_titles) gar nicht abbilden. Ein erneuter Lauf wuerde die
-# Reparaturen mehrerer Sessions loeschen; das Skript sperrt sich deshalb selbst.
 # =============================================================================
 
 regions:
