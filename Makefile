@@ -1,4 +1,9 @@
 PYTHON_VERSION := $(shell cat .python-version)
+PYTHON ?= .venv/bin/python
+
+# Jeder umgezogene Bereich kommt hier dazu: Ordner und seine Tests.
+BEREICHE := src/telco_radar/lieferzeit
+BEREICHSTESTS := tests/test_lieferzeit.py
 
 .PHONY: venv
 venv:
@@ -16,6 +21,19 @@ einrichten: venv browser
 .PHONY: pruefen
 pruefen:
 	PYTHONPATH=src .venv/bin/python -m pytest -q
+
+.PHONY: stil
+stil:
+	$(PYTHON) -m ruff check $(BEREICHE) $(BEREICHSTESTS)
+	$(PYTHON) -m ruff format --check $(BEREICHE) $(BEREICHSTESTS)
+
+.PHONY: typen
+typen:
+	$(PYTHON) -m mypy --follow-imports=silent $(BEREICHE)
+
+.PHONY: importe
+importe:
+	PYTHONPATH=src $(PYTHON) -c "from importlinter.cli import lint_imports_command as c; c()"
 
 .PHONY: golden-aufnehmen
 golden-aufnehmen:

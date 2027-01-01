@@ -37,7 +37,7 @@ from telco_radar.report.html import render_site; render_site(Path('/tmp/site'), 
 ## Ablauf und Prüfung
 
 - Jede Änderung läuft nach dem Skill `aendern`: Plan, Gegenprüfung, Test, Bau, Prüfung, CI, Merge, Website.
-- Die einzige Pflichtprüfung ist die CI (Job `test`). Lokal laufen nur die betroffenen Testdateien. Ein Test wird nie gelöscht oder gelockert, nur damit die CI grün wird.
+- Die einzige Pflichtprüfung ist die CI (Job `test`): alle Tests, dazu Stil, Typen und Importe (`make stil typen importe`). Wer einen Bereich umzieht, trägt ihn im `Makefile` und in `.importlinter` ein. Lokal laufen nur die betroffenen Testdateien. Ein Test wird nie gelöscht oder gelockert, nur damit die CI grün wird.
 - `scripts/claude_hooks.py` sperrt Force-Push, `git add .` und das Überspringen von Git-Hooks; große Dateien liest Claude nur mit `limit`. `scripts/waechter_leck.py` läuft vor jedem Bot-Commit und hält Schlüssel und E-Mail-Adressen aus dem Repo.
 
 ## Dateikarte
