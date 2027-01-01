@@ -9,6 +9,7 @@ als eine Luecke.
 from __future__ import annotations
 
 import json
+import re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -301,3 +302,25 @@ def test_wer_lieferzeiten_liest_sieht_deutsche_daten(stelle, erwartet):
         .render(prefix="", lieferzeit=V.aufbereiten(daten, korb))
     )
     assert erwartet in seite, f"{stelle}: erwartet war {erwartet!r}"
+
+
+def test_ohne_datum_steht_auf_der_lieferzeitseite_weder_datum_noch_ersatztext():
+    reihe = [{"tage_max": 3, "belastbarkeit": "hoch"}] * 2
+    daten = {"reihen": {"iphone-topmodell|winSIM": reihe}}
+    korb = L.Warenkorb(test_plz="40213", produkte=[PRODUKT])
+    seite = (
+        _env()
+        .get_template("lieferzeit.html.j2")
+        .render(prefix="", lieferzeit=V.aufbereiten(daten, korb))
+    )
+    gezeigt = {
+        "Stand": re.findall(r'class="page-date">([^<]*)', seite),
+        "Zelle": re.findall(r'class="lz-quelle">([^<]*)', seite),
+        "Verlauf": re.findall(r'class="lz-punkt[^>]*title="([^"]*)"', seite),
+    }
+    erwartet = {
+        "Stand": [],
+        "Zelle": [" · Beleg: hoch"],
+        "Verlauf": [": 3 Tage", ": 3 Tage"],
+    }
+    assert gezeigt == erwartet, f"ohne Datum erwartet: {erwartet}, gezeigt: {gezeigt}"
