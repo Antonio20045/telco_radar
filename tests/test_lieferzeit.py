@@ -1,326 +1,262 @@
-"""Lieferzeit-Radar (collect/lieferzeit.py + report/lieferzeit_view.py).
+"""Lieferzeiten: gefälschte Shopseiten hinein, gelesene Seite heraus.
 
-Es gibt keine oeffentliche Studie, gegen die jemand diese Zahlen gegenpruefen
-koennte. Genau deshalb ist die Frage hier nicht "misst er?", sondern "schweigt
-er, wo er nichts weiss?" - eine unbelegte Zahl ist auf dieser Seite schlimmer
-als eine Luecke.
+Nur ``_messe`` und ``_seite`` kennen den Code des Bereichs; der letzte Test baut die
+ganze Website.
 """
 
 from __future__ import annotations
 
 import json
-import re
-from datetime import datetime, timedelta, timezone
+import shutil
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
+import yaml
+from bs4 import BeautifulSoup
 
-from telco_radar.collect import lieferzeit as L
-from telco_radar.report import lieferzeit_view as V
-from telco_radar.report.html import _env
+from telco_radar.collect import lieferzeit
+from telco_radar.report import html, lieferzeit_view
 
-JETZT = datetime(2026, 8, 8, 9, 0, tzinfo=timezone.utc)
-SEITE = L.AnbieterSeite(
-    marke="winSIM", produkt="iphone-topmodell", url="https://x.test/iphone"
-)
-PRODUKT = L.Produkt(
-    ref="iphone-topmodell", name="Apple iPhone 17 Pro", variante="256 GB"
-)
+JETZT = datetime(2026, 12, 27, 9, tzinfo=UTC)
+ALPHA = "https://alpha.test/geraet"
+BETA = "https://beta.test/geraet"
+GAMMA = "https://gamma.test/geraet"
+WARENKORB = f"""
+test_plz: "40213"
+produkte:
+  - {{ref: geraet, name: Testgerät, variante: 256 GB}}
+anbieter:
+  - marke: Gamma
+    seiten: [{{produkt: geraet, url: "{GAMMA}"}}]
+  - marke: Alpha
+    ident: Video-Ident
+    getrennte_sendung: true
+    seiten: [{{produkt: geraet, url: "{ALPHA}"}}]
+  - marke: Beta
+    seiten: [{{produkt: geraet, url: "{BETA}"}}]
+"""
 
 
-def _html(rumpf: str) -> str:
-    return f"<html><body>{rumpf}</body></html>"
+def _messe(wurzel: Path, antworten: dict[str, str], jetzt: datetime = JETZT) -> dict:
+    """Misst den Warenkorb; eine Adresse ohne Antwort ist nicht erreichbar."""
+
+    def hole(url: str) -> str:
+        if url not in antworten:
+            raise OSError("nicht erreichbar")
+        return antworten[url]
+
+    return lieferzeit.sammle(wurzel, {}, jetzt=jetzt, hole=hole)
+
+
+def _seite(wurzel: Path) -> BeautifulSoup:
+    """Die Lieferzeit-Seite, wie sie nach den bisherigen Messungen aussieht."""
+    daten = json.loads((wurzel / "data/state/lieferzeit.json").read_text("utf-8"))
+    werte = lieferzeit_view.aufbereiten(daten, lieferzeit.lade_warenkorb(wurzel))
+    vorlage = html._env().get_template("lieferzeit.html.j2")
+    return BeautifulSoup(vorlage.render(prefix="", lieferzeit=werte), "html.parser")
+
+
+def _messe_taeglich(wurzel: Path, antworten: list[dict[str, str]]) -> None:
+    for tag, antwort in enumerate(antworten):
+        _messe(wurzel, antwort, JETZT + timedelta(days=tag))
+
+
+def _text(element) -> str:
+    return " ".join(element.get_text(" ").split())
+
+
+def _zelle(seite: BeautifulSoup, anbieter="Alpha", produkt="Testgerät"):
+    """Das Feld, in dem sich Zeile (Produkt) und Spalte (Anbieter) treffen."""
+    spalten = [_text(s) for s in seite.select(".lz-kopf .lz-feld")]
+    zeilen = {_text(z.b): z.select(".lz-feld") for z in seite.select(".lz-zeile")}
+    return zeilen[produkt][spalten.index(anbieter)]
+
+
+@pytest.fixture
+def wurzel(tmp_path: Path) -> Path:
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config/lieferzeit_warenkorb.yaml").write_text(WARENKORB, "utf-8")
+    return tmp_path
 
 
 @pytest.mark.parametrize(
-    "text,lage,lo,hi",
+    "shopseite, angezeigt, kennzeichnung",
     [
-        ("Sofort lieferbar, Lieferzeit 1-3 Werktage", "sofort", 1, 3),
-        ("Lieferzeit ca. 14 Tage", "verzoegert", 14, 14),
-        ("Versand in 2 bis 4 Wochen", "verzoegert", 14, 28),
-        ("Derzeit nicht lieferbar", "nein", None, None),
-        ("Sofort lieferbar", "sofort", 0, 0),
+        ("Sofort lieferbar, Lieferzeit 1-3 Werktage", "1–3 Tage", "sofort"),
+        ("Sofort lieferbar", "sofort", "sofort"),
+        ("Lieferzeit 4 Tage", "4 Tage", "verzoegert"),
+        ("Lieferzeit ca. 14 Tage", "14 Tage", "verzoegert"),
+        ("Nicht auf Lager (Lieferzeit ca. 14 Tage)", "14 Tage", "verzoegert"),
+        ("Versand in 2 bis 4 Wochen", "14–28 Tage", "verzoegert"),
+        ("Lieferzeit 90 Tage", "90 Tage", "verzoegert"),
+        ("Derzeit nicht lieferbar", "nicht lieferbar", "nein"),
+        ("Widerruf 14 Tage · Lieferzeit 2 Tage", "2 Tage", "sofort"),
     ],
 )
-def test_lieferzeit_aus_dem_text(text, lage, lo, hi):
-    gelesen = L.aus_text(text)
-    assert gelesen is not None
-    assert (gelesen[1], gelesen[2], gelesen[3]) == (lage, lo, hi)
-
-
-def test_laufzeit_und_widerruf_sind_keine_lieferzeit():
-    """Ohne den Kontexttest liest der Regex "24 Monate Laufzeit" und
-    "14 Tage Widerrufsrecht" als Lieferzeit - beide stehen auf jeder
-    Produktseite."""
-    assert L.aus_text("Vertragslaufzeit 24 Monate, Widerruf 14 Tage") is None
-
-
-def test_der_punkt_in_ca_zerschneidet_den_satz_nicht():
-    """ "Nicht auf Lager (Lieferzeit ca. 14 Tage)" zerfiel am "ca." in zwei
-    Teile, und der erste las sich als "auf Lager" - also als sofort
-    lieferbar, wo das Gegenteil dasteht."""
-    gelesen = L.aus_text("Nicht auf Lager (Lieferzeit ca. 14 Tage)")
-    assert gelesen[1] == "verzoegert" and gelesen[3] == 14
-
-
-def test_platzhalter_gilt_nicht_als_messung():
-    """otelo traegt seine Zustaende in einem JS-Woerterbuch: "Lieferzeit ca.
-    {DELIVERY_TIME} Tage". Das ist keine Zahl, das ist eine Vorlage."""
-    b = L.beobachte(
-        _html("Lieferzeit ca. {DELIVERY_TIME} Tage"), SEITE, PRODUKT, "40213", JETZT
+def test_besucher_liest_die_lieferzeit_der_shopseite(
+    wurzel, shopseite, angezeigt, kennzeichnung
+):
+    _messe(wurzel, {ALPHA: f"<p>{shopseite}</p>"})
+    wert = _zelle(_seite(wurzel)).select_one(".lz-wert")
+    assert wert is not None, f"erwartet {angezeigt!r}, gezeigt wird kein Wert"
+    assert (_text(wert), wert["class"]) == (
+        angezeigt,
+        ["lz-wert", f"lz-{kennzeichnung}"],
     )
-    assert b.quarantaene
 
 
-def test_jsonld_wird_gelesen_wenn_es_da_ist():
-    """Gemessen am 08.08.2026 liefert kein deutscher Telko-Shop das - die
-    Stufe bleibt trotzdem, weil sie die richtige ist und nichts kostet."""
-    ld = json.dumps(
-        {
-            "@type": "Product",
-            "name": "x",
-            "offers": {
-                "@type": "Offer",
-                "shippingDetails": {
-                    "@type": "OfferShippingDetails",
-                    "deliveryTime": {
-                        "handlingTime": {"minValue": 1, "maxValue": 1},
-                        "transitTime": {"minValue": 1, "maxValue": 2},
-                    },
-                },
-            },
-        }
-    )
-    b = L.beobachte(
-        _html(f'<script type="application/ld+json">{ld}</script>'),
-        SEITE,
-        PRODUKT,
-        "40213",
-        JETZT,
-    )
-    assert b.methode == "jsonld"
-    assert b.belastbarkeit == L.HOCH
-    assert (b.tage_min, b.tage_max) == (2, 3)
-    assert b.verfuegbarkeit == "sofort"
+@pytest.mark.parametrize(
+    "shopseite",
+    [
+        "<p>Tolles Handy</p>",
+        "<p>Vertragslaufzeit 24 Monate, Widerruf 14 Tage</p>",
+        "<p>Lieferzeit 14 Tage, sonst {DELIVERY_TIME} Tage</p>",
+        "<script>'Lieferzeit 14 Tage'</script>",
+        "<noscript>Lieferzeit 14 Tage</noscript>",
+        "<p>Lieferzeit 91 Tage</p>",
+        "<p>Lieferzeit ca. 200 Tage</p>",
+    ],
+)
+def test_ohne_brauchbare_angabe_steht_nicht_erfasst(wurzel, shopseite):
+    _messe(wurzel, {ALPHA: shopseite})
+    assert _text(_zelle(_seite(wurzel))) == "nicht erfasst"
 
 
-def test_jsonld_ohne_versanddetails_faellt_auf_den_text_zurueck():
-    """Genau der gemessene Fall: winSIM liefert ein sauberes Product samt
-    Offer, aber ohne OfferShippingDetails."""
-    ld = json.dumps(
-        {"@type": "Product", "name": "x", "offers": {"@type": "Offer", "price": 1}}
-    )
-    b = L.beobachte(
-        _html(
-            f'<script type="application/ld+json">{ld}</script><p>Sofort lieferbar</p>'
-        ),
-        SEITE,
-        PRODUKT,
-        "40213",
-        JETZT,
-    )
-    assert b.methode == "text"
-    assert b.belastbarkeit == L.NIEDRIG
-
-
-def test_ohne_angabe_gibt_es_keine_zahl():
-    b = L.beobachte(_html("<p>Tolles Handy</p>"), SEITE, PRODUKT, "40213", JETZT)
-    assert b.quarantaene == "keine Lieferzeitangabe gefunden"
-    assert b.tage_max is None
-
-
-def test_unplausibler_wert_geht_in_quarantaene():
-    b = L.beobachte(
-        _html("<p>Lieferzeit ca. 200 Tage</p>"), SEITE, PRODUKT, "40213", JETZT
-    )
-    assert "unplausibel" in b.quarantaene
-
-
-def test_quarantaene_erscheint_nicht_auf_der_seite():
-    korb = L.Warenkorb(test_plz="40213", produkte=[PRODUKT])
-    daten = {
-        "reihen": {
-            "iphone-topmodell|winSIM": [
-                {
-                    "zeitstempel": "2026-08-08T09:00:00",
-                    "tage_max": 200,
-                    "quarantaene": "200 Tage - unplausibel",
-                    "anbieter": "winSIM",
-                }
-            ]
-        }
+VERSAND = {
+    "deliveryTime": {
+        "handlingTime": {"minValue": 1, "maxValue": 1},
+        "transitTime": {"minValue": 1, "maxValue": 2},
     }
-    view = V.aufbereiten(daten, korb)
-    feld = view["zeilen"][0]["felder"][0]
-    assert feld["hat_wert"] is False
-    assert view["n_quarantaene"] == 1
+}
 
 
-def test_der_sprung_ist_die_nachricht_nicht_die_zahl():
-    """Manche Anbieter liefern grundsaetzlich in zehn Tagen - das ist keine
-    Nachricht. Die Nachricht ist die Veraenderung."""
-    vorher = {"tage_max": 3}
-    jetzt = L.Beobachtung(
-        produkt_ref="p",
-        produkt_name="P",
-        anbieter="a",
-        url="u",
-        zeitstempel="t",
-        tage_max=21,
+@pytest.mark.parametrize(
+    "angebot, angezeigt, belegstufe",
+    [
+        ({"shippingDetails": VERSAND}, "2–3 Tage", "hoch"),
+        ({"price": 1}, "14 Tage", "niedrig"),
+    ],
+    ids=["mit schema.org-Lieferzeit", "schema.org ohne Versandangabe"],
+)
+def test_schema_org_gilt_vor_dem_fliesstext(wurzel, angebot, angezeigt, belegstufe):
+    daten = json.dumps({"@type": "Product", "offers": angebot})
+    shopseite = (
+        f'<script type="application/ld+json">{daten}</script><p>Lieferzeit 14 Tage</p>'
     )
-    assert L.ist_engpass(vorher, jetzt) is True
-    assert L.ist_engpass({"tage_max": 20}, jetzt) is False
-    assert L.ist_engpass(None, jetzt) is False
-
-
-def test_engpass_faerbt_die_zelle():
-    korb = L.Warenkorb(test_plz="40213", produkte=[PRODUKT])
-    reihe = [
-        {
-            "zeitstempel": "2026-08-01T09:00:00",
-            "tage_max": 2,
-            "verfuegbarkeit": "sofort",
-            "anbieter": "winSIM",
-        },
-        {
-            "zeitstempel": "2026-08-08T09:00:00",
-            "tage_max": 21,
-            "verfuegbarkeit": "verzoegert",
-            "anbieter": "winSIM",
-        },
-    ]
-    view = V.aufbereiten({"reihen": {"iphone-topmodell|winSIM": reihe}}, korb)
-    assert view["zeilen"][0]["felder"][0]["engpass"] is True
-
-
-def test_die_zeitreihe_waechst_und_hat_ein_ende(tmp_path):
-    sp = L.Lieferzeitspeicher(tmp_path / "lieferzeit.json")
-    for i in range(L.MAX_HISTORIE + 20):
-        sp.anhaengen(
-            L.Beobachtung(
-                produkt_ref="p",
-                produkt_name="P",
-                anbieter="a",
-                url="u",
-                zeitstempel=(JETZT + timedelta(days=i)).isoformat(),
-                tage_max=i,
-            )
-        )
-    assert len(sp.reihe("p", "a")) == L.MAX_HISTORIE
-    assert sp.letzte("p", "a")["tage_max"] == L.MAX_HISTORIE + 19
-
-
-def test_letzte_ueberspringt_quarantaene(tmp_path):
-    sp = L.Lieferzeitspeicher(tmp_path / "lieferzeit.json")
-    sp.anhaengen(
-        L.Beobachtung(
-            produkt_ref="p",
-            produkt_name="P",
-            anbieter="a",
-            url="u",
-            zeitstempel="t1",
-            tage_max=3,
-        )
-    )
-    sp.anhaengen(
-        L.Beobachtung(
-            produkt_ref="p",
-            produkt_name="P",
-            anbieter="a",
-            url="u",
-            zeitstempel="t2",
-            tage_max=200,
-            quarantaene="unplausibel",
-        )
-    )
-    assert sp.letzte("p", "a")["tage_max"] == 3
-
-
-def test_ein_durchlauf_ohne_netz(tmp_path):
-    (tmp_path / "config").mkdir(parents=True)
-    (tmp_path / "config" / "lieferzeit_warenkorb.yaml").write_text(
-        'test_plz: "40213"\n'
-        'produkte:\n  - ref: "p"\n    name: "Testgerät"\n'
-        'anbieter:\n  - marke: "winSIM"\n    ident: "Video-Ident"\n'
-        '    seiten:\n      - produkt: "p"\n        url: "https://x.test/1"\n',
-        encoding="utf-8",
-    )
-    bilanz = L.sammle(
-        tmp_path,
-        {},
-        jetzt=JETZT,
-        hole=lambda url: _html("<p>Lieferzeit 1-3 Werktage</p>"),
-    )
-    assert bilanz["gemessen"] == 1 and bilanz["quarantaene"] == 0
-    gespeichert = json.loads(
-        (tmp_path / "data" / "state" / "lieferzeit.json").read_text("utf-8")
-    )
-    eintrag = gespeichert["reihen"]["p|winSIM"][0]
-    assert eintrag["tage_max"] == 3
-    assert "Werktage" in eintrag["lieferzeit_roh"]
-    assert eintrag["plz"] == "40213"
-
-
-def test_fehlende_konfiguration_legt_nichts_lahm(tmp_path):
-    assert L.sammle(tmp_path, {}, jetzt=JETZT)["seiten"] == 0
-
-
-def test_der_ausgelieferte_warenkorb_ist_klein_und_fest():
-    korb = L.lade_warenkorb(Path(__file__).resolve().parents[1])
-    assert korb.test_plz, "eine feste PLZ, konsistent verwendet"
-    assert 2 <= len(korb.produkte) <= 6, "ein fester Warenkorb, kein Sortiment"
-    for p in korb.produkte:
-        assert p.typ
-    assert all(m.get("ident") for m in korb.anbieter_meta.values())
-
-
-def test_die_seite_nennt_ihre_grenzen():
-    korb = L.lade_warenkorb(Path(__file__).resolve().parents[1])
-    view = V.aufbereiten({"reihen": {}}, korb)
-    assert view["test_plz"] == korb.test_plz
-    assert view["aktiv"] is False
+    _messe(wurzel, {ALPHA: shopseite})
+    zelle = _zelle(_seite(wurzel))
+    assert _text(zelle.select_one(".lz-wert")) == angezeigt
+    assert f"Beleg: {belegstufe}" in _text(zelle)
 
 
 @pytest.mark.parametrize(
     "stelle, erwartet",
     [
-        ("Stand oben rechts", "Stand 31.12.2026<"),
-        ("Messdatum der Zelle", ">30.12.2026 · Beleg"),
-        ("Text am Verlaufspunkt", 'title="27.12.2026: 3 Tage"'),
+        (".page-date", "Stand 29.12.2026"),
+        (".lz-zeile .lz-produkt", "Testgerät 256 GB"),
+        (".lz-roh", "„Lieferzeit 1-3 Werktage“"),
+        (".lz-quelle", "28.12.2026 · Beleg: niedrig"),
+        (f'.lz-quelle a[href="{ALPHA}"]', "Seite"),
+        ('.lz-punkt.lz-verzoegert[title="27.12.2026: 5 Tage"]', ""),
+        ('.lz-punkt.lz-sofort[title="28.12.2026: 3 Tage"]', ""),
+        (".lz-grenzen", "Ident: Video-Ident · Gerät und SIM getrennt"),
     ],
 )
-def test_wer_lieferzeiten_liest_sieht_deutsche_daten(stelle, erwartet):
-    reihe = [
-        {"zeitstempel": "2026-12-27T09:00:00", "tage_max": 3},
-        {"zeitstempel": "2026-12-30T09:00:00", "tage_max": 3},
-    ]
-    daten = {"stand": "2026-12-31", "reihen": {"iphone-topmodell|winSIM": reihe}}
-    korb = L.Warenkorb(test_plz="40213", produkte=[PRODUKT])
-    seite = (
-        _env()
-        .get_template("lieferzeit.html.j2")
-        .render(prefix="", lieferzeit=V.aufbereiten(daten, korb))
-    )
-    assert erwartet in seite, f"{stelle}: erwartet war {erwartet!r}"
+def test_besucher_kann_jede_zahl_nachpruefen(wurzel, stelle, erwartet):
+    nicht_erreichbar = {}
+    erster, zweiter = {ALPHA: "Lieferzeit 5 Tage"}, {ALPHA: "Lieferzeit 1-3 Werktage"}
+    _messe_taeglich(wurzel, [erster, zweiter, nicht_erreichbar])
+    gefunden = _seite(wurzel).select_one(stelle)
+    assert gefunden is not None, f"{stelle} fehlt auf der Seite"
+    assert erwartet in _text(gefunden)
 
 
-def test_ohne_datum_steht_auf_der_lieferzeitseite_weder_datum_noch_ersatztext():
-    reihe = [{"tage_max": 3, "belastbarkeit": "hoch"}] * 2
-    daten = {"reihen": {"iphone-topmodell|winSIM": reihe}}
-    korb = L.Warenkorb(test_plz="40213", produkte=[PRODUKT])
-    seite = (
-        _env()
-        .get_template("lieferzeit.html.j2")
-        .render(prefix="", lieferzeit=V.aufbereiten(daten, korb))
+def test_unbrauchbare_messung_laesst_den_letzten_wert_stehen(wurzel):
+    _messe_taeglich(
+        wurzel, [{ALPHA: "Lieferzeit 3 Tage"}, {ALPHA: "Lieferzeit 200 Tage"}]
     )
-    gezeigt = {
-        "Stand": re.findall(r'class="page-date">([^<]*)', seite),
-        "Zelle": re.findall(r'class="lz-quelle">([^<]*)', seite),
-        "Verlauf": re.findall(r'class="lz-punkt[^>]*title="([^"]*)"', seite),
-    }
-    erwartet = {
-        "Stand": [],
-        "Zelle": [" · Beleg: hoch"],
-        "Verlauf": [": 3 Tage", ": 3 Tage"],
-    }
-    assert gezeigt == erwartet, f"ohne Datum erwartet: {erwartet}, gezeigt: {gezeigt}"
+    seite = _seite(wurzel)
+    assert _text(_zelle(seite).select_one(".lz-wert")) == "3 Tage"
+    assert "aktuell 1 Messungen in Quarantäne" in _text(seite)
+
+
+@pytest.mark.parametrize(
+    "messungen, markiert",
+    [
+        ("2 Tage, 21 Tage", True),
+        ("5 Tage, 10 Tage", True),
+        ("2 Tage, 21 Tage, unbekannt", True),
+        ("2 Tage, 21 Tage, nicht lieferbar", True),
+        ("2 Tage, nicht lieferbar, 21 Tage", True),
+        ("21 Tage", False),
+        ("20 Tage, 21 Tage", False),
+        ("2 Tage, 20 Tage, 21 Tage", False),
+        ("6 Tage, 10 Tage", False),
+        ("3 Tage, 9 Tage", False),
+        ("21 Tage, 2 Tage", False),
+    ],
+)
+def test_nur_ein_sprung_auf_lange_lieferzeit_ist_markiert(wurzel, messungen, markiert):
+    _messe_taeglich(wurzel, [{ALPHA: f"Lieferzeit {m}"} for m in messungen.split(", ")])
+    assert ("lz-engpass" in _zelle(_seite(wurzel))["class"]) is markiert
+
+
+def test_nicht_erreichbarer_shop_haelt_die_anderen_nicht_auf(wurzel):
+    bilanz = _messe(wurzel, {BETA: "Lieferzeit 2 Tage", GAMMA: "keine Angabe"})
+    erwartet = {"seiten": 3, "gemessen": 1, "quarantaene": 1, "fehler": 1}
+    assert {name: bilanz[name] for name in erwartet} == erwartet
+    wert = _zelle(_seite(wurzel), "Beta").select_one(".lz-wert")
+    assert _text(wert) == "2 Tage"
+
+
+def test_die_anbieter_stehen_alphabetisch(wurzel):
+    _messe(wurzel, dict.fromkeys([ALPHA, BETA, GAMMA], "Lieferzeit 2 Tage"))
+    assert _text(_seite(wurzel).select_one(".lz-kopf")) == "Produkt Alpha Beta Gamma"
+
+
+def test_von_121_messungen_bleiben_die_juengsten_120(wurzel):
+    alt = {ALPHA: "keine Angabe", BETA: "Lieferzeit 5 Tage"}
+    neu = {ALPHA: "keine Angabe", BETA: "Lieferzeit 7 Tage"}
+    _messe_taeglich(wurzel, [alt] * 120 + [neu])
+    seite = _seite(wurzel)
+    assert "aktuell 120 Messungen in Quarantäne" in _text(seite)
+    assert _text(_zelle(seite, "Beta").select_one(".lz-wert")) == "7 Tage"
+
+
+def test_der_verlauf_zeigt_die_letzten_14_messungen(wurzel):
+    _messe_taeglich(wurzel, [{ALPHA: f"Lieferzeit {n} Tage"} for n in range(1, 16)])
+    punkte = _zelle(_seite(wurzel)).select(".lz-punkt")
+    gezeigt = [punkt["title"].split(": ")[1] for punkt in punkte]
+    assert gezeigt == [f"{n} Tage" for n in range(2, 16)]
+
+
+def test_ohne_warenkorb_sagt_die_seite_dass_noch_nichts_gemessen_ist(tmp_path):
+    _messe(tmp_path, {})
+    assert "Noch keine Messung" in _text(_seite(tmp_path))
+
+
+def test_der_ausgelieferte_warenkorb_wird_vollstaendig_gezeigt(wurzel):
+    """Jede Adresse meldet eine eigene Zahl; sie muss im richtigen Feld stehen."""
+    echt = Path(__file__).parents[1] / "config/lieferzeit_warenkorb.yaml"
+    shutil.copy(echt, wurzel / "config")
+    korb = yaml.safe_load(echt.read_text("utf-8"))
+    namen = {p["ref"]: p["name"] for p in korb["produkte"]}
+    shops = [(a["marke"], s) for a in korb["anbieter"] for s in a["seiten"]]
+    _messe(wurzel, {s["url"]: f"Lieferzeit {n} Tage" for n, (_, s) in enumerate(shops)})
+    seite = _seite(wurzel)
+    for n, (marke, shop) in enumerate(shops):
+        zelle = _zelle(seite, marke, namen[shop["produkt"]])
+        assert f"Lieferzeit {n} Tage" in _text(zelle), f"{marke}: {shop['url']}"
+    assert f"Postleitzahl {korb['test_plz']}" in _text(seite)
+    for anbieter in korb["anbieter"]:
+        assert f"{anbieter['marke']} Ident: {anbieter['ident']}" in _text(seite)
+
+
+def test_die_gebaute_website_zeigt_den_gemessenen_wert(wurzel):
+    _messe(wurzel, {ALPHA: "Lieferzeit 2 Tage"})
+    (wurzel / "data/reports").mkdir()
+    html.render_site(wurzel / "site", wurzel / "data/reports")
+    gebaut = (wurzel / "site/lieferzeit.html").read_text("utf-8")
+    zelle = _zelle(BeautifulSoup(gebaut, "html.parser"))
+    assert _text(zelle.select_one(".lz-wert")) == "2 Tage"
