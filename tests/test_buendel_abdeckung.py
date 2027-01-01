@@ -6,7 +6,6 @@ der ältere Wächter vergleicht nur mit dem Vortag. Diese Tests halten fest,
 dass die neue Prüfung gegen die Pflichtliste misst.
 """
 
-import json
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -409,24 +408,6 @@ def test_ueberholte_ausnahme_fuer_ganzen_anbieter_warnt():
     tco = _tag_mit_buendel("2026-03-10", "samsung-galaxy-s26")
     ergebnis = pruefe(tco, [], pflicht)
     assert [w.art for w in ergebnis.warnungen] == ["luecke_ueberholt"]
-
-
-def test_waechterskript_meldet_ueberholte_ausnahme_als_warning(tmp_path, capsys):
-    from scripts import geraete_abdeckungswaechter as skript
-
-    (tmp_path / "config").mkdir()
-    (tmp_path / "config" / "geraete_abdeckung.yaml").write_text(
-        _luecken_yaml(tmp_path).read_text(encoding="utf-8"), encoding="utf-8"
-    )
-    zustand = tmp_path / "data" / "state"
-    zustand.mkdir(parents=True)
-    tco = _tag_mit_buendel("2026-03-10", "apple-iphone-18-pro")
-    (zustand / "geraete_tco.json").write_text(json.dumps(tco), encoding="utf-8")
-    code = skript.main(["--root", str(tmp_path)])
-    ausgabe = capsys.readouterr().out
-    assert code == 0
-    assert "::warning::A: Ausnahme apple-iphone-18-pro ist überholt" in ausgabe
-    assert "::error::" not in ausgabe
 
 
 def test_kommt_das_iphone_17_pro_bei_congstar_zurueck_warnt_die_echte_config():

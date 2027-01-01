@@ -1839,9 +1839,6 @@ var TelcoSearch = (function () {
  * zur Laufzeit, also gibt es hier BM25 im Browser und eine EXTRAKTIVE
  * Antwort: jede Zeile IST ein Archiveintrag, keine Umformulierung. Damit
  * kann eine Fussnote nicht auf etwas zeigen, das die Aussage nicht deckt.
- *
- * Die Konstanten unten muessen mit archiv_dossier.py uebereinstimmen -
- * ein Test haelt sie zusammen (test_archiv_dossier_js_und_python).
  * ===================================================================== */
 var TelcoFrage = (function () {
   'use strict';
