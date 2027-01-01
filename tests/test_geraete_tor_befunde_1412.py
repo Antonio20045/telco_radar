@@ -21,6 +21,8 @@ from __future__ import annotations
 import importlib.util
 import pathlib
 
+from tor_hilfe import weitergefuehrt
+
 from telco_radar.collect.geraete import o2
 
 WURZEL = pathlib.Path(__file__).resolve().parents[1]
@@ -117,6 +119,7 @@ def _s25_zeile(tarif: str, tarif_preis: str, anschluss: str,
         "gesamtkosten_eur": f"{summe:.2f}",
         "quelle_url": "https://www.o2online.de/e-shop/samsung/"
                       "samsung-galaxy-s25-128gb-grau-erneuert-details",
+        "abgerufen_am": tor.HEUTE,
     }
 
 
@@ -147,9 +150,9 @@ def test_farbwechsel_grau_icyblue_wird_gepaart(monkeypatch):
     assert luecken[0]["text"].startswith("7 Zeilen")
 
 
-def test_farbwechsel_mit_zwei_farben_bleibt_rot(monkeypatch):
+def test_farbwechsel_mit_zwei_farben_wird_weitergefuehrt(monkeypatch):
     # Negativfall: Zwei neue Farben fuer dieselbe Kombination sind
-    # kein eindeutiger Farbwechsel - ROT statt Pauschal-Paarung.
+    # kein eindeutiger Farbwechsel - weitergeführt statt Pauschal-Paarung.
     gestern = [_s25_zeile(_TARIFE[0][0], _TARIFE[0][1], _TARIFE[0][2],
                           "36", "grau-erneuert")]
     heute = [
@@ -159,15 +162,15 @@ def test_farbwechsel_mit_zwei_farben_bleibt_rot(monkeypatch):
                    "36", "silver-shadow-erneuert"),
     ]
     befunde = _regel7(monkeypatch, gestern, heute)
-    assert [b for b in befunde if b["art"] == "ROT"], befunde
+    weitergefuehrt(befunde)
 
 
-def test_farbwechsel_mit_preissprung_bleibt_rot(monkeypatch):
+def test_farbwechsel_mit_preissprung_wird_weitergefuehrt(monkeypatch):
     # Negativfall: Andere Farbe UND Preissprung ueber 25 % ist kein
-    # belegter Farbwechsel - ROT.
+    # belegter Farbwechsel - weitergeführt.
     gestern = [_s25_zeile(_TARIFE[0][0], _TARIFE[0][1], _TARIFE[0][2],
                           "36", "grau-erneuert")]
     heute = [_s25_zeile(_TARIFE[0][0], _TARIFE[0][1], _TARIFE[0][2],
                         "36", "icyblue-erneuert", zuzahlung="49.0")]
     befunde = _regel7(monkeypatch, gestern, heute)
-    assert [b for b in befunde if b["art"] == "ROT"], befunde
+    weitergefuehrt(befunde)

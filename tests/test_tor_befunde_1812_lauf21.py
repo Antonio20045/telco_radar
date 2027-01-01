@@ -28,6 +28,8 @@ import importlib.util
 import pathlib
 import sys
 
+from tor_hilfe import weitergefuehrt
+
 WURZEL = pathlib.Path(__file__).resolve().parents[1]
 TEILE = WURZEL / "outputs" / "poc-daten" / "teile"
 sys.path.insert(0, str(WURZEL / "src"))
@@ -62,6 +64,7 @@ def _zeile(anbieter, geraet, speicher, farbe, tarif, laufzeit="24",
         "tarif_monatlich": preis, "geraet_zuzahlung": "1.0",
         "geraet_monatsrate": "20.0", "anschlusspreis": "39.99",
         "gesamtkosten_eur": "900.0", "quelle_url": url,
+        "abgerufen_am": tor.HEUTE,
     }
 
 
@@ -223,7 +226,7 @@ def test_o2_farbe_nur_noch_an_anderer_stufe_ist_luecke(monkeypatch):
     assert _luecken(befunde, "256 GB tiefblau steht nicht mehr")
 
 
-def test_variante_noch_angeboten_ohne_zeile_bleibt_rot(monkeypatch):
+def test_variante_noch_angeboten_ohne_zeile_wird_weitergefuehrt(monkeypatch):
     # Negativfall: Das Paar steht noch im Inventar, die Zeile fehlt -
     # Leserlücke, keine benannte Lücke.
     gestern = [_zeile("o2", "Apple iPhone 17 Pro Max", 512, "tiefblau",
@@ -239,7 +242,7 @@ def test_variante_noch_angeboten_ohne_zeile_bleibt_rot(monkeypatch):
         "speicher_angeboten": [256, 512],
         "unvollstaendig": False}]}}
     befunde = _regel7(monkeypatch, gestern, heute, teile)
-    assert _rot(befunde), befunde
+    weitergefuehrt(befunde)
 
 
 def test_unvollstaendiges_inventar_belegt_nichts(monkeypatch):
@@ -256,13 +259,13 @@ def test_unvollstaendiges_inventar_belegt_nichts(monkeypatch):
         "speicher_angeboten": [256],
         "unvollstaendig": True}]}}
     befunde = _regel7(monkeypatch, gestern, heute, teile)
-    assert _rot(befunde), befunde
+    weitergefuehrt(befunde)
 
 
-def test_verworfene_kombination_rot_mit_grund_auch_einmalzahlung(
+def test_verworfene_kombination_weitergefuehrt_mit_grund_auch_einmalzahlung(
         monkeypatch):
     # congstar: verworfener Satz führt Ausgang für Raten UND
-    # Einmalzahlung - ROT mit Grund statt „ohne Grund".
+    # Einmalzahlung - weitergeführt mit Grund statt „ohne Grund".
     gestern = [
         _zeile("congstar", "Samsung Galaxy S26", 256, "white",
                "Allnet Flat XS", laufzeit="24"),
@@ -280,6 +283,5 @@ def test_verworfene_kombination_rot_mit_grund_auch_einmalzahlung(
         ("Raten 24 Monate", 24), ("Einmalzahlung mit Tarif", ""))]
     teile = {"congstar": {"ausgaenge": ausgaenge}}
     befunde = _regel7(monkeypatch, gestern, [], teile)
-    rot = _rot(befunde)
-    assert rot and "keine_zeilen" in rot[0]["text"], befunde
-    assert "ohne Grund" not in rot[0]["text"], befunde
+    assert "keine_zeilen" in weitergefuehrt(befunde), befunde
+    assert "ohne Grund" not in weitergefuehrt(befunde), befunde

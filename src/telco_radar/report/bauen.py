@@ -13,7 +13,7 @@ from .html import render_site
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Rendert `site/` unter `--root`; Exit 0 ohne Ausfall, sonst 1."""
+    """Rendert `site/` unter `--root`; Exit 0 ohne Ausfall, 3 mit benannten Ausfällen."""
     parser = argparse.ArgumentParser(description="Website neu bauen")
     parser.add_argument("--root", type=Path, default=Path("."))
     args = parser.parse_args(argv)
@@ -28,7 +28,7 @@ def main(argv: list[str] | None = None) -> int:
             datei.write("gerendert=true\n")
     for ausfall in ausfaelle:
         print(f"AUSFALL {ausfall.teil}: {ausfall.grund}", file=sys.stderr)
-    return 1 if ausfaelle else 0
+    return 3 if ausfaelle else 0
 
 
 if __name__ == "__main__":

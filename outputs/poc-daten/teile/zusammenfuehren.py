@@ -24,9 +24,10 @@ from __future__ import annotations
 
 import csv
 import json
-from collections import Counter
 from datetime import date
 from pathlib import Path
+
+from zeilen import doppelte
 
 ROOT = Path(__file__).resolve().parents[3]
 TEILE = ROOT / "outputs" / "poc-daten" / "teile"
@@ -82,20 +83,7 @@ def main() -> int:
                 f"Zeilen mit Gesamtkosten, Datei hat {mit_summe}"
             )
         # Pruefung: keine doppelten Zeilen innerhalb des Anbieters.
-        schluessel = Counter(
-            (
-                z.get("geraet") or "",
-                z.get("speicher_gb") or "",
-                z.get("farbe") or "",
-                z.get("tarif_name") or "",
-                z.get("tarif_id") or "",
-                z.get("netz") or "",
-                z.get("zahlweise") or "",
-                z.get("laufzeit_monate") or "",
-            )
-            for z in zeilen
-        )
-        doppelt = sum(1 for n in schluessel.values() if n > 1)
+        doppelt = doppelte(zeilen)
         if doppelt:
             raise SystemExit(f"{name}: {doppelt} doppelte Zeilen-Schluessel")
         alle_zeilen.extend(zeilen)

@@ -1,11 +1,12 @@
 """Vollstaendigkeits-Tor fuer den Telco-Radar-Geraetebau.
 
 Ein Skript, ein Urteil (GRUEN/ROT), eine Liste benannter Luecken.
-Laeuft nach jedem Bau. Bei ROT wird keine Tabelle freigegeben - der
-Lauf scheitert laut, statt still etwas Unvollstaendiges zu
-veroeffentlichen.
+Laeuft nach jedem Bau. ROT haelt die Zeilen des genannten Anbieters
+zurueck: Er behaelt seinen letzten Stand (`gescheiterte_anbieter`), die
+anderen erscheinen. Was das Tor keinem Anbieter zuordnen kann, heisst
+"alle" und haelt den ganzen Lauf auf.
 
-Die 8 Regeln (jeweils ein Befund, ROT heisst: Lauf scheitert):
+Die 8 Regeln (jeweils ein Befund, ROT heisst: Anbieter zurueckgehalten):
 
 1. Soll gegen Ist je Anbieter: die eigene Liste des Shops gegen die
    gebauten Zeilen. Stimmt es nicht ueberein, nennt das Tor die
@@ -34,10 +35,9 @@ Die 8 Regeln (jeweils ein Befund, ROT heisst: Lauf scheitert):
 6. Stichproben als Tor: 3 Preise je Anbieter werden gegen die
    sichtbare Seite bzw. die Shop-Daten geprueft (derselbe Neuabruf
    wie Regel 3). Eine Abweichung heisst ROT.
-7. Vergleich mit der Tabelle von gestern: verschwundene Modelle
-   und Zeilen und Preisaenderungen ueber 25 % stehen mit Grund in
-   der Liste (aus dem Sortiment vs. Fehler). Eine verschwundene
-   Zeile ohne Grund heisst ROT.
+7. Vergleich mit der Tabelle von gestern: Eine Zeile, deren Wegfall
+   oder Preissprung ueber 25 % der Shop heute nicht belegt, bleibt
+   mit ihrem alten Datum stehen, hoechstens 7 Tage.
 8. Alle Zahlen in der Zusammenfassung werden aus der Tabelle selbst
    neu gezaehlt, nie aus einer Zusammenfassung abgeschrieben. Die
    Tabelle nennt immer ihre Zaehlbasis (z. B. "55 von 55 aus der
@@ -114,9 +114,15 @@ from telco_radar.tco_kosten import kosten_ueber  # noqa: E402
 
 import neu_berechnen as _nb  # noqa: E402  (_buendel/_phasen wiederverwenden)
 import o2_nachmessen as _o2nm  # noqa: E402  (bestaetigt, konfiguration)
+from zeilen import anbieter_schluessel, zeilen_schluessel  # noqa: E402
 
 TOLERANZ = 0.01          # Cent-Toleranz bei Summenvergleichen
 PREIS_SPRUNG = 0.25      # Preisänderung über 25 % braucht einen Grund
+# Verliert ein Anbieter an einem Tag mehr Zeilen, glaubt das Tor keinem
+# gemeldeten Wegfall. Gemessen 11.12.2026 bis 01.01.2027: normal höchstens
+# 19 %, bei der unvollständigen Telekom-Antwort vom 01.01. waren es 69 %.
+MASSENWEGFALL = 0.30
+MASSENWEGFALL_AB_ZEILEN = 50  # darunter sagt ein Anteil nichts
 MAX_BELEG_ALTER_TAGE = 7  # ein Preisbeleg darf höchstens 7 Tage alt sein
 
 # congstar: dieselben Filter wie congstar_lauf.finde_geraete
@@ -150,19 +156,16 @@ YOUNG_TELEKOM_IDS = {"MF_17731": "S Young", "MF_17737": "M Young",
 YOUNG_TELEKOM_KATEGORIE = "page-1679"
 
 # Tabelle: Anbieterwerte -> Anbieter-Schlüssel (Tarifwelt hat 3 Netz-Zeilen).
-def anbieter_schluessel(wert: str) -> str:
-    wert = (wert or "").strip()
-    if wert.startswith("Saturn/MediaMarkt"):
-        return "tarifwelt"
-    return {"Vodafone": "vodafone", "o2": "o2", "Telekom": "telekom",
-            "congstar": "congstar"}.get(wert, wert.lower())
-
-
 BEFUNDE: list[dict] = []
+WEITERGEFUEHRT: list[dict] = []
+"""Zeilen von gestern, die stehen bleiben, weil der Shop heute weder ihren
+Preis noch ihren Wegfall belegt hat. `preise_holen.py` trägt sie ein."""
+EINGEBROCHEN: list[str] = []
+"""Anbieter mit einem Massenwegfall; `preise_holen.py` endet dann rot."""
 
 
 def befund(regel: int, anbieter: str, art: str, text: str) -> None:
-    """Ein Befund. art: ROT (Lauf scheitert), OK (geprüft, in Ordnung),
+    """Ein Befund. art: ROT (Anbieter bleibt auf altem Stand), OK (geprüft, in Ordnung),
     LUECKE (benannte Lücke mit Shop-belegtem Grund, kein Fehler)."""
     BEFUNDE.append({"regel": regel, "anbieter": anbieter, "art": art,
                     "text": text})
@@ -170,6 +173,42 @@ def befund(regel: int, anbieter: str, art: str, text: str) -> None:
 
 def rot(regel: int, anbieter: str, text: str) -> None:
     befund(regel, anbieter, "ROT", text)
+
+
+def rot_je_anbieter(regel: int, faelle: list[tuple[dict, str]],
+                    text: str) -> None:
+    """Zeilen-Befunde je Anbieter: Eine falsche Zeile hält nur die
+    Zeilen ihres Anbieters zurück."""
+    je_anbieter: dict[str, list[str]] = {}
+    for zeile, fall in faelle:
+        je_anbieter.setdefault(
+            anbieter_schluessel(zeile.get("anbieter") or ""), []).append(fall)
+    for anbieter, eigene in je_anbieter.items():
+        rot(regel, anbieter, f"{len(eigene)} {text}, z. B. {eigene[:3]}")
+
+
+def _zu_alt(zeile: dict) -> bool:
+    """Darf der Preis wegen seines Alters nicht länger stehen bleiben?"""
+    try:
+        tag = date.fromisoformat((zeile.get("abgerufen_am") or "")[:10])
+    except ValueError:
+        return True
+    return (date.fromisoformat(HEUTE) - tag).days > MAX_BELEG_ALTER_TAGE
+
+
+def weiterfuehren(zeilen: list[dict], text: str) -> None:
+    """Zeilen von gestern mit ihrem alten Datum stehen lassen, höchstens
+    `MAX_BELEG_ALTER_TAGE` lang. `text` nennt den Grund."""
+    bleibt = [z for z in zeilen if not _zu_alt(z)]
+    bekannt = {zeilen_schluessel(z) for z in WEITERGEFUEHRT}
+    WEITERGEFUEHRT.extend(
+        z for z in bleibt if zeilen_schluessel(z) not in bekannt)
+    if bleibt:
+        luecke(7, "alle", f"{len(bleibt)} Zeilen von gestern "
+               f"weitergeführt: {text}")
+    if len(bleibt) < len(zeilen):
+        luecke(7, "alle", f"{len(zeilen) - len(bleibt)} Zeilen entfallen, "
+               f"zuletzt vor über {MAX_BELEG_ALTER_TAGE} Tagen belegt: {text}")
 
 
 def ok(regel: int, anbieter: str, text: str) -> None:
@@ -435,19 +474,6 @@ def _tarifwelt_detail_url(zeile: dict) -> str:
             + f"&tfi={_eins('tfi')}&hwi={_eins('hwi')}")
 
 
-def zeilen_schluessel(zeile: dict) -> tuple:
-    return (
-        zeile.get("anbieter") or "",
-        zeile.get("geraet") or "",
-        zeile.get("speicher_gb") or "",
-        zeile.get("farbe") or "",
-        zeile.get("tarif_name") or "",
-        zeile.get("zahlweise") or "",
-        zeile.get("laufzeit_monate") or "",
-        (zeile.get("kundengruppe") or "").strip().lower(),
-    )
-
-
 def stichprobe(zeilen: list[dict], anzahl: int = 3) -> list[dict]:
     """Feste Stichprobe: erste, mittlere, letzte Zeile (sortiert) -
     damit ist die Prüfung bei jedem Lauf dieselbe."""
@@ -514,14 +540,14 @@ def regel4_tabelle(daten: dict) -> dict:
         summe = (zeile.get("gesamtkosten_eur") or "").strip()
         luecke_text = (zeile.get("luecke") or "").strip()
         if not summe and not luecke_text:
-            ohne_summe_ohne_luecke.append(zeile.get("sku_id") or "?")
+            ohne_summe_ohne_luecke.append((zeile, zeile.get("sku_id") or "?"))
         if summe and luecke_text:
-            mit_summe_mit_luecke.append(zeile.get("sku_id") or "?")
+            mit_summe_mit_luecke.append((zeile, zeile.get("sku_id") or "?"))
         for feld in ("tarif_monatlich", "geraet_monatsrate",
                      "geraet_zuzahlung", "anschlusspreis", "tarif_listenpreis"):
             wert = zahl(zeile.get(feld))
             if wert is not None and wert < 0:
-                negativ.append(f"{zeile.get('sku_id')}: {feld}={wert}")
+                negativ.append((zeile, f"{zeile.get('sku_id')}: {feld}={wert}"))
         if summe:
             fehlt = [f for f in ("tarif_monatlich", "geraet_zuzahlung",
                                  "anschlusspreis")
@@ -531,32 +557,28 @@ def regel4_tabelle(daten: dict) -> dict:
                     zahl(zeile.get("geraet_monatsrate")) is None:
                 fehlt.append("geraet_monatsrate")
             if fehlt:
-                unvollstaendig.append(
-                    f"{zeile.get('sku_id')}: fehlt {', '.join(fehlt)}")
+                unvollstaendig.append((zeile,
+                    f"{zeile.get('sku_id')}: fehlt {', '.join(fehlt)}"))
     if ohne_summe_ohne_luecke:
-        rot(4, "alle", f"{len(ohne_summe_ohne_luecke)} Zeilen ohne Summe "
-            f"und ohne benannte Lücke, z. B. {ohne_summe_ohne_luecke[:3]}")
+        rot_je_anbieter(4, ohne_summe_ohne_luecke,
+                        "Zeilen ohne Summe und ohne benannte Lücke")
     else:
         ok(4, "alle", "Jede Zeile ohne Summe hat eine benannte Lücke.")
-    if mit_summe_mit_luecke:
-        rot(4, "alle", f"{len(mit_summe_mit_luecke)} Zeilen mit Summe "
-            f"tragen trotzdem eine Lücke, z. B. {mit_summe_mit_luecke[:3]}")
-    if negativ:
-        rot(4, "alle", f"Negative Preise in der Tabelle: {negativ[:5]}")
-    if unvollstaendig:
-        rot(4, "alle", f"{len(unvollstaendig)} Zeilen mit Summe haben "
-            f"fehlende Bausteine, z. B. {unvollstaendig[:3]}")
+    rot_je_anbieter(4, mit_summe_mit_luecke,
+                    "Zeilen mit Summe tragen trotzdem eine Lücke")
+    rot_je_anbieter(4, negativ, "negative Preise")
+    rot_je_anbieter(4, unvollstaendig,
+                    "Zeilen mit Summe haben fehlende Bausteine")
     # b) Doppelte Zeilenschlüssel (gleiche Kombination zweimal).
     gesehen: dict = {}
     doppelt = []
     for zeile in tabelle:
         schluessel = zeilen_schluessel(zeile)
         if schluessel in gesehen:
-            doppelt.append(str(schluessel))
+            doppelt.append((zeile, str(schluessel)))
         gesehen[schluessel] = True
     if doppelt:
-        rot(4, "alle", f"Doppelte Zeilen: {len(doppelt)}, "
-            f"z. B. {doppelt[:2]}")
+        rot_je_anbieter(4, doppelt, "doppelte Zeilen")
     else:
         ok(4, "alle", "Keine doppelte Zeile.")
     # c) Young-Zählung je Anbieter (Testfall).
@@ -637,37 +659,30 @@ def regel5_belege(daten: dict) -> None:
         url = (zeile.get("quelle_url") or "").strip()
         datum_text = (zeile.get("abgerufen_am") or "").strip()
         if not url or not url.startswith("https://"):
-            ohne_quelle.append(zeile.get("sku_id") or "?")
+            ohne_quelle.append((zeile, zeile.get("sku_id") or "?"))
             continue
         host = urlparse(url).netloc.lower()
         erlaubt = ("vodafone.de", "o2online.de", "telekom.de",
                    "congstar.de", "mediamarkt.de", "saturn.de",
                    "tarife-api2.mediamarkt.de", "tarife.mediamarkt.de")
         if not any(h in host for h in erlaubt):
-            fremd.append(f"{zeile.get('sku_id')}: {url[:80]}")
+            fremd.append((zeile, f"{zeile.get('sku_id')}: {url[:80]}"))
         if not datum_text:
-            ohne_datum.append(zeile.get("sku_id") or "?")
+            ohne_datum.append((zeile, zeile.get("sku_id") or "?"))
             continue
         try:
             tag = date.fromisoformat(datum_text[:10])
         except ValueError:
-            ohne_datum.append(zeile.get("sku_id") or "?")
+            ohne_datum.append((zeile, zeile.get("sku_id") or "?"))
             continue
         if tag > heute:
-            alt.append(f"{zeile.get('sku_id')}: Datum in der Zukunft")
+            alt.append((zeile, f"{zeile.get('sku_id')}: Datum in der Zukunft"))
         elif (heute - tag).days > MAX_BELEG_ALTER_TAGE:
-            alt.append(f"{zeile.get('sku_id')}: Beleg vom {datum_text}")
-    if ohne_quelle:
-        rot(5, "alle", f"{len(ohne_quelle)} Zeilen ohne Quelle, "
-            f"z. B. {ohne_quelle[:3]}")
-    if ohne_datum:
-        rot(5, "alle", f"{len(ohne_datum)} Zeilen ohne Abrufdatum, "
-            f"z. B. {ohne_datum[:3]}")
-    if alt:
-        rot(5, "alle", f"Belege mit falschem oder zu altem Datum: "
-            f"{len(alt)}, z. B. {alt[:3]}")
-    if fremd:
-        rot(5, "alle", f"Quellen ausserhalb der Shops: {fremd[:3]}")
+            alt.append((zeile, f"{zeile.get('sku_id')}: Beleg vom {datum_text}"))
+    rot_je_anbieter(5, ohne_quelle, "Zeilen ohne Quelle")
+    rot_je_anbieter(5, ohne_datum, "Zeilen ohne Abrufdatum")
+    rot_je_anbieter(5, alt, "Belege mit falschem oder zu altem Datum")
+    rot_je_anbieter(5, fremd, "Quellen ausserhalb der Shops")
     if not (ohne_quelle or ohne_datum or alt or fremd):
         ok(5, "alle", "Jede Zeile hat Quelle (Shop-Adresse) und "
            "Abrufdatum (nicht älter als 7 Tage, nicht in der Zukunft).")
@@ -737,27 +752,26 @@ def regel8_zaehlen(daten: dict) -> dict:
         try:
             kosten = kosten_ueber(_nb._buendel(zeile))
         except Exception as exc:  # noqa: BLE001 - Rechenfehler ist ein Befund
-            falsch.append(f"{zeile.get('sku_id')}: Rechenfehler {exc}")
+            falsch.append((zeile, f"{zeile.get('sku_id')}: Rechenfehler {exc}"))
             continue
         alt_summe = (zeile.get("gesamtkosten_eur") or "").strip()
         neu_summe = "" if kosten.gesamt is None else str(kosten.gesamt)
         if bool(alt_summe) != bool(neu_summe):
-            falsch.append(f"{zeile.get('sku_id')}: Summe "
-                          f"{alt_summe or 'keine'} -> {neu_summe or 'keine'}")
+            falsch.append((zeile, f"{zeile.get('sku_id')}: Summe "
+                          f"{alt_summe or 'keine'} -> {neu_summe or 'keine'}"))
         elif alt_summe and not nah(float(alt_summe), float(neu_summe)):
-            falsch.append(f"{zeile.get('sku_id')}: Summe "
-                          f"{alt_summe} -> {neu_summe}")
+            falsch.append((zeile, f"{zeile.get('sku_id')}: Summe "
+                          f"{alt_summe} -> {neu_summe}"))
         elif alt_summe and (zeile.get("zeitraum_monate") or "").strip() \
                 and str(kosten.monate) != (zeile.get("zeitraum_monate") or "").strip():
-            falsch.append(f"{zeile.get('sku_id')}: Zeitraum "
-                          f"{zeile.get('zeitraum_monate')} -> {kosten.monate}")
+            falsch.append((zeile, f"{zeile.get('sku_id')}: Zeitraum "
+                          f"{zeile.get('zeitraum_monate')} -> {kosten.monate}"))
         neu_luecke = "; ".join(kosten.luecken)
         if neu_luecke != (zeile.get("luecke") or "").strip():
-            falsch.append(f"{zeile.get('sku_id')}: Lücke "
-                          f"{(zeile.get('luecke') or '')!r} -> {neu_luecke!r}")
+            falsch.append((zeile, f"{zeile.get('sku_id')}: Lücke "
+                          f"{(zeile.get('luecke') or '')!r} -> {neu_luecke!r}"))
     if falsch:
-        rot(8, "alle", f"{len(falsch)} Zeilen rechnen anders als die "
-            f"Tabelle, z. B. {falsch[:5]}")
+        rot_je_anbieter(8, falsch, "Zeilen rechnen anders als die Tabelle")
     else:
         ok(8, "alle", "Jede Zeilensumme rechnet mit der einen Regel "
            "aus ihren eigenen Bausteinen gleich nach.")
@@ -2063,10 +2077,9 @@ def _schreibe_gegenpruefung() -> None:
         "\n".join(zeilen), encoding="utf-8")
     fehlende = [n for n in ("Vodafone", "o2", "Telekom", "congstar",
                             "Tarifwelt") if n not in abgedeckt]
-    if fehlende:
-        rot(6, "alle", "Gegenprüfung deckt nicht alle Anbieter ab: "
-            f"keine Stichprobe für {fehlende}.")
-    else:
+    for anbieter in fehlende:
+        rot(6, anbieter, "Gegenprüfung: keine Stichprobe in diesem Lauf.")
+    if not fehlende:
         ok(6, "alle", "Gegenprüfung aus den Stichproben dieses Laufs "
            "geschrieben (gegenpruefung.md, von heute, alle Anbieter "
            "abgedeckt; MediaMarkt/Saturn teilen die Tarifwelt-Quelle).")
@@ -2990,9 +3003,8 @@ def _sprung_bestaetigt(zeile: dict, feld: str, daten: dict,
 # (`modelle_liste`). Regel 7 wertet das allgemein aus:
 # `kein_angebot`/`nicht_in_liste` = belegter Wegfall, benannte
 # Lücke. `blockiert`/`keine_zeilen`/`fehler` = kein Wegfall
-# belegt, ROT mit genauem Grund. Ein Neuabruf, der die
-# Kombination wieder mit Preisen zeigt, widerspricht und bleibt
-# ROT; ein blockierter Neuabruf vetoet den Lauf-Beleg nicht
+# belegt, die Zeile bleibt mit altem Datum stehen. Ebenso, wenn
+# der Neuabruf die Kombination wieder mit Preisen zeigt; ein blockierter Neuabruf vetoet den Lauf-Beleg nicht
 # (wie beim congstar-Verkaufswegfall, Lauf #10).
 
 _AUSGANG_WEGFALL = ("kein_angebot", "nicht_in_liste")
@@ -3421,9 +3433,11 @@ def regel7_gestern(daten: dict, live: dict, http_cfg: dict,
     (Tarif/Variante weg, neuer Preis steht so im Shop) oder die
     Zeile mit Grund in der Lückenliste des Lesers steht
     (Umbenennung/Schlüsselkorrektur wird 1:1 gepaart). Alles andere
-    ist ROT. Leser-Lückentexte sind nie ein Sortiment-Beleg, und
+    bleibt mit altem Datum stehen (`weiterfuehren`). Leser-Lückentexte sind nie ein Sortiment-Beleg, und
     „Modell noch im Soll" allein ist kein Fehler mehr (ein Tarif
     kann weg sein, während das Modell bleibt - FamilyCard)."""
+    WEITERGEFUEHRT.clear()
+    EINGEBROCHEN.clear()
     gestern = _tabelle_gestern()
     if gestern is None:
         rot(7, "alle", "Keine Tabelle von gestern lesbar (keine "
@@ -3586,7 +3600,22 @@ def regel7_gestern(daten: dict, live: dict, http_cfg: dict,
         gepaart_ids = {id(z) for z, _ in identitaet_gepaart}
         gepaart_neu.update(id(g) for _, g in identitaet_gepaart)
         rest = [z for z in rest if id(z) not in gepaart_ids]
-    # 2) Rest gruppieren und je Gruppe einordnen.
+    # 2) Massenwegfall: So viele Angebote streicht kein Shop an einem Tag,
+    #    auch wenn der Leser jeden einzelnen Wegfall für belegt hält.
+    gestern_je = Counter(
+        anbieter_schluessel(z.get("anbieter") or "") for z in gestern)
+    fehlend_je: dict[str, list[dict]] = defaultdict(list)
+    for z in rest:
+        fehlend_je[anbieter_schluessel(z.get("anbieter") or "")].append(z)
+    for anbieter, fehlend in sorted(fehlend_je.items()):
+        anteil = len(fehlend) / gestern_je[anbieter]
+        if len(fehlend) >= MASSENWEGFALL_AB_ZEILEN and anteil > MASSENWEGFALL:
+            EINGEBROCHEN.append(anbieter)
+            weiterfuehren(fehlend, f"{anbieter} verliert {anteil:.0%} seiner "
+                          "Zeilen an einem Tag (Massenwegfall).")
+            ids = {id(z) for z in fehlend}
+            rest = [z for z in rest if id(z) not in ids]
+    # 3) Rest gruppieren und je Gruppe einordnen.
     heute_tarife: dict[tuple, int] = Counter(
         (anbieter_schluessel(z.get("anbieter") or ""),
          z.get("tarif_name") or "") for z in heute_zeilen)
@@ -3629,10 +3658,10 @@ def regel7_gestern(daten: dict, live: dict, http_cfg: dict,
         #     nicht_in_liste, auch aus Varianten-Inventar und
         #     Geräteliste), ist das eine benannte Lücke - außer
         #     der Neuabruf zeigt die Kombination wieder mit
-        #     Preisen (Widerspruch, ROT). War der Abruf blockiert
+        #     Preisen (Widerspruch, weiterführen). War der Abruf blockiert
         #     oder die angebotene Kombination wurde verworfen
         #     (blockiert/keine_zeilen/fehler), belegt das keinen
-        #     Wegfall: ROT mit genauem Grund statt „ohne Grund".
+        #     Wegfall: weiterführen, mit genauem Grund.
         ausgaenge = [_leser_ausgang_fuer_zeile(z, daten)
                      for z in zeilen]
         if ausgaenge and all(ausgaenge):
@@ -3648,8 +3677,8 @@ def regel7_gestern(daten: dict, live: dict, http_cfg: dict,
                     widerspruch = _o2_tarif_noch_da(
                         zeilen[0], http_cfg, quellen, live) is True
                 if widerspruch:
-                    rot(7, "alle", f"{anzahl} Zeilen verschwunden, "
-                        f"aber der Neuabruf zeigt die Kombination "
+                    weiterfuehren(zeilen,
+                        f"der Neuabruf zeigt die Kombination "
                         f"noch mit Preisen: {anbieter} {geraet} / "
                         f"{tarif} - Leser-Ausgang widerspricht dem "
                         f"Shop ({gruende[0] if gruende else ''}).")
@@ -3667,7 +3696,7 @@ def regel7_gestern(daten: dict, live: dict, http_cfg: dict,
                        f"{gruende[0] if gruende else ''}.")
                 continue
             if any(w in _AUSGANG_ROT for w in werte):
-                rot(7, "alle", f"{anzahl} Zeilen verschwunden, "
+                weiterfuehren(zeilen,
                     f"kein Wegfall belegt: {anbieter} {geraet} / "
                     f"{tarif} - Leser-Ausgang "
                     f"{', '.join(sorted(set(werte)))}"
@@ -3696,11 +3725,11 @@ def regel7_gestern(daten: dict, live: dict, http_cfg: dict,
                        f"nicht mehr, {HEUTE}).")
                 continue
             if belegt is False:
-                rot(7, "alle", f"{anzahl} Zeilen verschwunden, aber "
+                weiterfuehren(zeilen,
                     f"der Tarif steht noch im Shop: {anbieter} "
                     f"{geraet} / {tarif} - ohne Grund.")
                 continue
-            # Kein Live-Beleg möglich: Lückenliste prüfen, sonst ROT.
+            # Kein Live-Beleg möglich: Lückenliste prüfen, sonst weiterführen.
         # c) Mit Grund in der Lückenliste des Lesers benannt.
         gruende = {_in_lueckenliste(z, daten) for z in zeilen}
         gruende.discard(None)
@@ -3731,13 +3760,12 @@ def regel7_gestern(daten: dict, live: dict, http_cfg: dict,
                        f"({HEUTE}).")
                 continue
         # d) Sonst: ohne Grund verschwunden.
-        rot(7, "alle", f"{anzahl} Zeilen verschwunden, obwohl Modell "
-            f"und Tarif noch im Soll stehen - ohne Grund: {anbieter} "
-            f"{geraet} / {tarif}.")
+        weiterfuehren(zeilen, "Modell und Tarif stehen noch im Soll, "
+                      f"Wegfall ohne Grund: {anbieter} {geraet} / {tarif}.")
     if not verschwunden:
         ok(7, "alle", f"Keine Zeile verschwunden (gestern {len(gestern)} "
            f"Zeilen, heute {len(heute_zeilen)}).")
-    # 3) Preissprünge über 25 % (auch 0 -> über 0), je Gruppe ein
+    # 4) Preissprünge über 25 % (auch 0 -> über 0), je Gruppe ein
     #    Vertreter im Neuabruf bestätigt.
     sprung_gruppen: dict[tuple, list[dict]] = defaultdict(list)
     summe_bekommen = 0
@@ -3761,13 +3789,15 @@ def regel7_gestern(daten: dict, live: dict, http_cfg: dict,
                 sprung_gruppen[(
                     neu_zeile.get("anbieter") or "",
                     neu_zeile.get("geraet") or "", feld,
-                    alt_wert, neu_wert)].append(neu_zeile)
+                    alt_wert, neu_wert)].append((alt_zeile, neu_zeile))
     cache: dict = {}
-    for (anbieter, geraet, feld, alt_wert, neu_wert), zeilen in \
-            sorted(sprung_gruppen.items()):
+    for (anbieter, geraet, feld, alt_wert, neu_wert), paare in \
+            sorted(sprung_gruppen.items(), key=lambda g: g[0]):
+        alte_zeilen = [alt_zeile for alt_zeile, _ in paare]
+        zeilen = [neu_zeile for _, neu_zeile in paare]
         if ohne_abruf:
-            rot(7, "alle", f"Preisänderung über 25 % ohne Neuabruf "
-                f"nicht prüfbar: {anbieter} {geraet} {feld} "
+            weiterfuehren(alte_zeilen, f"Preisänderung über 25 % ohne "
+                f"Neuabruf nicht prüfbar: {anbieter} {geraet} {feld} "
                 f"{alt_wert} -> {neu_wert} ({len(zeilen)} Zeilen).")
             continue
         bestaetigt, beleg = _sprung_bestaetigt(
@@ -3778,7 +3808,7 @@ def regel7_gestern(daten: dict, live: dict, http_cfg: dict,
                    f"{alt_wert} -> {neu_wert} ({len(zeilen)} Zeilen; "
                    f"{beleg}).")
         else:
-            rot(7, "alle", f"Preisänderung über 25 % nicht bestätigt: "
+            weiterfuehren(alte_zeilen, f"Preisänderung über 25 % nicht bestätigt: "
                 f"{anbieter} {geraet} {feld} {alt_wert} -> {neu_wert} "
                 f"({len(zeilen)} Zeilen; {beleg}).")
     if not sprung_gruppen:
@@ -3827,7 +3857,7 @@ def schreibe_bericht(urteil: str, daten: dict, je_anbieter: dict) -> None:
             zeilen.append(f"- [{b['anbieter']}, Regel {b['regel']}] {b['text']}")
     else:
         zeilen.append("- keine")
-    zeilen += ["", "## ROT - Lauf scheitert, keine Tabelle freigegeben", ""]
+    zeilen += ["", "## ROT - diese Anbieter behalten ihren letzten Stand", ""]
     if rot_befunde:
         for b in rot_befunde:
             zeilen.append(f"- [{b['anbieter']}, Regel {b['regel']}] {b['text']}")
@@ -3855,6 +3885,12 @@ def schreibe_bericht(urteil: str, daten: dict, je_anbieter: dict) -> None:
                 if (z.get("gesamtkosten_eur") or "").strip()),
         },
         "zaehlbasis": basis,
+        # Diese Anbieter behalten den zuletzt veröffentlichten Stand.
+        # „alle" heisst: Der Befund lässt sich keinem Anbieter zuordnen.
+        "gescheiterte_anbieter": sorted(
+            {anbieter_schluessel(b["anbieter"]) for b in rot_befunde}),
+        "weitergefuehrt": WEITERGEFUEHRT,
+        "eingebrochen": EINGEBROCHEN,
         "befunde": BEFUNDE,
     }
     ERGEBNIS.write_text(json.dumps(ergebnis, ensure_ascii=False, indent=1)

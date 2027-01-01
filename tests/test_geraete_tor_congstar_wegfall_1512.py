@@ -29,6 +29,8 @@ from __future__ import annotations
 import importlib.util
 import pathlib
 
+from tor_hilfe import weitergefuehrt
+
 WURZEL = pathlib.Path(__file__).resolve().parents[1]
 TEILE = WURZEL / "outputs" / "poc-daten" / "teile"
 
@@ -138,6 +140,7 @@ def _zeile(geraet: str, tarif: str, laufzeit: str, url: str) -> dict:
         "anschlusspreis": "15.0",
         "gesamtkosten_eur": "1100.99",
         "quelle_url": url,
+        "abgerufen_am": tor.HEUTE,
     }
 
 
@@ -176,15 +179,15 @@ def test_regel7_wegfall_ist_benannte_luecke(monkeypatch):
     assert all("Apple iPhone 17e" in b["text"] for b in luecken)
 
 
-def test_regel7_geraet_wieder_in_uebersicht_bleibt_rot(monkeypatch):
+def test_regel7_geraet_wieder_in_uebersicht_wird_weitergefuehrt(monkeypatch):
     befunde = _regel7(monkeypatch, [URL_17, URL_17E],
                       {URL_17E: (200, "Error 404")})
-    assert [b for b in befunde if b["art"] == "ROT"], befunde
+    weitergefuehrt(befunde)
 
 
-def test_regel7_seite_liefert_preise_bleibt_rot(monkeypatch):
+def test_regel7_seite_liefert_preise_wird_weitergefuehrt(monkeypatch):
     befunde = _regel7(monkeypatch, [URL_17], {URL_17E: (200, "ANGEBOT")})
-    assert [b for b in befunde if b["art"] == "ROT"], befunde
+    weitergefuehrt(befunde)
 
 
 # ----------------------------------------------------------------------
@@ -345,11 +348,11 @@ def test_regel7_lauf10_ist_benannte_luecke(monkeypatch):
     assert len(luecken) == 2
 
 
-def test_regel7_leser_blockiert_bleibt_rot(monkeypatch):
+def test_regel7_leser_blockiert_wird_weitergefuehrt(monkeypatch):
     befunde = _regel7(
         monkeypatch, [URL_17], {URL_17E: (403, "blocked")},
         teile_json=_cg_json(ausgang="blockiert"))
-    assert [b for b in befunde if b["art"] == "ROT"], befunde
+    weitergefuehrt(befunde)
 
 
 def test_leser_ausgang_alte_gruende_streng():

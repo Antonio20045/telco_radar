@@ -99,11 +99,11 @@ def _bauen(tmp_path, monkeypatch, ergebnis):
     return code, ausgabe.read_text(encoding="utf-8")
 
 
-def test_bauen_meldet_ausfall_mit_exit_1_und_gerendert(tmp_path, monkeypatch, capsys):
+def test_bauen_meldet_ausfall_mit_exit_3_und_gerendert(tmp_path, monkeypatch, capsys):
     code, ausgabe = _bauen(
         tmp_path, monkeypatch, [Ausfall(ZEITREIHE_TEIL, "ValueError: x")]
     )
-    assert code == 1
+    assert code == 3
     assert ausgabe.splitlines() == ["gerendert=true"]
     assert f"AUSFALL {ZEITREIHE_TEIL}: ValueError: x" in capsys.readouterr().err
 

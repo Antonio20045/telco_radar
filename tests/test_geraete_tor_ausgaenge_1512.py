@@ -38,6 +38,8 @@ import importlib.util
 import pathlib
 import sys
 
+from tor_hilfe import weitergefuehrt
+
 WURZEL = pathlib.Path(__file__).resolve().parents[1]
 TEILE = WURZEL / "outputs" / "poc-daten" / "teile"
 sys.path.insert(0, str(WURZEL / "src"))
@@ -67,6 +69,7 @@ def _zeile(anbieter, geraet, speicher, farbe, tarif, laufzeit="24",
         "tarif_monatlich": preis, "geraet_zuzahlung": "1.0",
         "geraet_monatsrate": "20.0", "anschlusspreis": "39.99",
         "gesamtkosten_eur": "900.0", "quelle_url": url,
+        "abgerufen_am": tor.HEUTE,
     }
 
 
@@ -125,7 +128,7 @@ def test_telekom_variantenwechsel_ist_benannte_luecke(monkeypatch):
     assert _luecken(befunde, "512 GB steht nicht mehr")
 
 
-def test_telekom_variante_noch_vorgabe_ohne_zeile_bleibt_rot(monkeypatch):
+def test_telekom_variante_noch_vorgabe_ohne_zeile_wird_weitergefuehrt(monkeypatch):
     # Negativfall: 512 GB ist noch die Shop-Vorgabe, Zeile fehlt -
     # Leserlücke, keine Lücke.
     gestern, heute, teile = _telekom_fall({
@@ -134,7 +137,7 @@ def test_telekom_variante_noch_vorgabe_ohne_zeile_bleibt_rot(monkeypatch):
         "speicher_ausgewaehlt": 512, "speicher_angeboten": [512],
         "speicher_nicht_vorraetig": []})
     befunde = _regel7(monkeypatch, gestern, heute, teile)
-    assert _rot(befunde), befunde
+    weitergefuehrt(befunde)
 
 
 def test_telekom_ausgang_kein_angebot_ist_luecke(monkeypatch):
@@ -153,7 +156,7 @@ def test_telekom_ausgang_kein_angebot_ist_luecke(monkeypatch):
     assert _luecken(befunde, "Ratenstufe 36 fehlt")
 
 
-def test_telekom_ausgang_blockiert_bleibt_rot(monkeypatch):
+def test_telekom_ausgang_blockiert_wird_weitergefuehrt(monkeypatch):
     gestern = [_zeile("Telekom", "Gerät A", 256, "schwarz",
                       "MagentaMobil M")]
     teile = {"telekom": {"ausgaenge": [{
@@ -161,11 +164,10 @@ def test_telekom_ausgang_blockiert_bleibt_rot(monkeypatch):
         "kundengruppe": "Standard", "ausgang": "blockiert",
         "grund": "HTTP 403"}]}}
     befunde = _regel7(monkeypatch, gestern, [], teile)
-    rot = _rot(befunde)
-    assert rot and "blockiert" in rot[0]["text"], befunde
+    assert "blockiert" in weitergefuehrt(befunde), befunde
 
 
-def test_telekom_ausgang_keine_zeilen_bleibt_rot(monkeypatch):
+def test_telekom_ausgang_keine_zeilen_wird_weitergefuehrt(monkeypatch):
     gestern = [_zeile("Telekom", "Gerät A", 256, "schwarz",
                       "MagentaMobil M")]
     teile = {"telekom": {"ausgaenge": [{
@@ -175,8 +177,7 @@ def test_telekom_ausgang_keine_zeilen_bleibt_rot(monkeypatch):
         "laufzeit_monate": "24", "ausgang": "keine_zeilen",
         "grund": "Summen-Probe geht nicht auf"}]}}
     befunde = _regel7(monkeypatch, gestern, [], teile)
-    rot = _rot(befunde)
-    assert rot and "keine_zeilen" in rot[0]["text"], befunde
+    assert "keine_zeilen" in weitergefuehrt(befunde), befunde
 
 
 # ----------------------------------------------------------------------
@@ -221,12 +222,11 @@ def test_congstar_variantenwegfall_ist_benannte_luecke(monkeypatch):
     assert _luecken(befunde, "512 GB obsidian steht nicht mehr")
 
 
-def test_congstar_variante_im_neuabruf_widerspricht_rot(monkeypatch):
+def test_congstar_variante_im_neuabruf_widerspricht_wird_weitergefuehrt(monkeypatch):
     # Negativfall: Neuabruf liefert die 512-GB-Variante noch mit
     # Preisen - das Fehlen in der Tabelle ist ein Fehler.
     befunde = _congstar_fall(monkeypatch, [256, 512])
-    rot = _rot(befunde)
-    assert rot and "Neuabruf" in rot[0]["text"], befunde
+    assert "Neuabruf" in weitergefuehrt(befunde), befunde
 
 
 def test_congstar_blockierter_neuabruf_vetoet_lauf_beleg_nicht(
@@ -272,28 +272,25 @@ def test_o2_kein_angebot_bestaetigt_ist_luecke(monkeypatch):
     assert _luecken(befunde, "belegter Wegfall")
 
 
-def test_o2_kein_angebot_aber_neuabruf_aktiv_bleibt_rot(monkeypatch):
+def test_o2_kein_angebot_aber_neuabruf_aktiv_wird_weitergefuehrt(monkeypatch):
     # Negativfall: Option im Neuabruf aktiviert mit Preisen.
     befunde = _o2_fall(monkeypatch, "kein_angebot", [
         {"displayValue": "O₂ Mobile on Demand M Plus mit 50 GB+",
          "disabled": False}])
-    rot = _rot(befunde)
-    assert rot and "Neuabruf" in rot[0]["text"], befunde
+    assert "Neuabruf" in weitergefuehrt(befunde), befunde
 
 
-def test_o2_keine_zeilen_bleibt_rot(monkeypatch):
+def test_o2_keine_zeilen_wird_weitergefuehrt(monkeypatch):
     # Der Lauf-#12-Fall: angebotene Kombination verworfen.
     befunde = _o2_fall(monkeypatch, "keine_zeilen", [
         {"displayValue": "O₂ Mobile on Demand M Plus mit 50 GB+",
          "disabled": False}])
-    rot = _rot(befunde)
-    assert rot and "keine_zeilen" in rot[0]["text"], befunde
+    assert "keine_zeilen" in weitergefuehrt(befunde), befunde
 
 
-def test_o2_blockiert_bleibt_rot(monkeypatch):
+def test_o2_blockiert_wird_weitergefuehrt(monkeypatch):
     befunde = _o2_fall(monkeypatch, "blockiert", [], status=403)
-    rot = _rot(befunde)
-    assert rot and "blockiert" in rot[0]["text"], befunde
+    assert "blockiert" in weitergefuehrt(befunde), befunde
 
 
 # ----------------------------------------------------------------------
@@ -311,10 +308,10 @@ def test_nicht_in_liste_ist_luecke_nur_bei_voller_liste(monkeypatch):
     # Teilliste (Länge != Soll) belegt nichts.
     teil = {"o2": {"modelle_soll": 71, "modelle_liste": ["Gerät Da"]}}
     befunde = _regel7(monkeypatch, gestern, heute, teil)
-    assert _rot(befunde), befunde
+    weitergefuehrt(befunde)
 
 
-def test_widerspruechliche_ausgaenge_bleiben_rot(monkeypatch):
+def test_widerspruechliche_ausgaenge_werden_weitergefuehrt(monkeypatch):
     gestern = [_zeile("Telekom", "Gerät A", 256, "schwarz",
                       "MagentaMobil M")]
     eintrag = {"geraet": "Gerät A", "tarif_name": "MagentaMobil M",
@@ -325,8 +322,7 @@ def test_widerspruechliche_ausgaenge_bleiben_rot(monkeypatch):
         {**eintrag, "ausgang": "kein_angebot"},
         {**eintrag, "ausgang": "blockiert"}]}}
     befunde = _regel7(monkeypatch, gestern, [], teile)
-    rot = _rot(befunde)
-    assert rot and "widersprüchliche" in rot[0]["text"], befunde
+    assert "widersprüchliche" in weitergefuehrt(befunde), befunde
 
 
 # ----------------------------------------------------------------------

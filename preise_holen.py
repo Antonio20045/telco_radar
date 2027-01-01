@@ -7,12 +7,19 @@ Was sie tut (in dieser Reihenfolge):
        congstar, MediaMarkt/Saturn Tarifwelt.
   2. Summen neu rechnen - jede Zeile mit der einen Rechenregel.
   3. Tabelle bauen - alle Anbieter in eine Tabelle.
-  4. Tor pruefen - ist die Tabelle vollstaendig und richtig?
-  5. Nur wenn das Tor GRUEN ist: Seite bauen.
+  4. Tor pruefen - sind die Zeilen jedes Anbieters vollstaendig und
+     richtig? Einzelne Zeilen, die der Shop heute nicht belegt hat,
+     bleiben mit ihrem alten Datum stehen.
+  5. Seite bauen.
 
-Bei ROT bricht sie laut ab (Exit 1) und baut keine Seite - die alten
-Preise bleiben dann stehen, statt dass etwas Unvollstaendiges
-veroeffentlicht wird.
+Ein Anbieter, dessen Leser scheitert oder den das Tor zurueckhaelt,
+behaelt als Ganzes seinen letzten Stand samt altem Datum. Die anderen
+erscheinen mit den Preisen von heute.
+
+Exit 0: alle Anbieter sind von heute.
+Exit 3: mindestens einer blieb auf altem Stand oder verlor auf einen
+        Schlag viele Zeilen (Zeile ::warning::).
+Exit 1: nichts Brauchbares; es darf nichts veroeffentlicht werden.
 
 Start im Repo-Wurzelverzeichnis:
     python preise_holen.py
@@ -24,6 +31,7 @@ liest jedes Geraet einzeln, mit Abstand zwischen den Abrufen).
 from __future__ import annotations
 
 import csv
+import json
 import os
 import subprocess
 import sys
@@ -32,7 +40,29 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 TEILE = ROOT / "outputs" / "poc-daten" / "teile"
+sys.path.insert(0, str(TEILE))
+
+from zeilen import anbieter_schluessel, zeilen_schluessel  # noqa: E402
+
 TABELLE = ROOT / "outputs" / "poc-daten" / "tabelle-alle.csv"
+TOR_ERGEBNIS = ROOT / "outputs" / "poc-daten" / "tor-ergebnis.json"
+
+# Die Leser je Anbieter, in der Reihenfolge des Laufs. Der Schluessel ist
+# der Name seiner Dateien unter teile/ und sein Name im Tor-Ergebnis.
+LESER = {
+    "vodafone": (["vodafone_lauf.py"],),
+    "o2": (["o2_lauf.py"], ["o2_nachmessen.py"]),
+    "telekom": (["telekom_browser.py", "--erneut"],
+                ["telekom_browser.py", "--young", "--erneut"]),
+    "congstar": (["congstar_lauf.py"], ["congstar_einmalzahlung.py"]),
+    "tarifwelt": (["tarifwelt_lauf.py"],),
+}
+# Haengt ein Leser, muessen die anderen Anbieter noch in die 300 Minuten
+# des Jobs passen; normal dauert der ganze Lauf rund 200. Gemessen Ende
+# Dezember 2026: Telekom 85 und 70 Minuten, sonst keiner ueber 25.
+SCHRITT_LIMIT_SEKUNDEN = 45 * 60
+TELEKOM_LIMIT_SEKUNDEN = 120 * 60
+SEITE_MIT_AUSFALL = 3  # Exit von telco_radar.report.bauen
 
 # Die o2-Nachmessung merkt sich in o2_nachmessung.jsonl, welche Adressen
 # sie schon gemessen hat, und misst nur neue oder fehlgeschlagene neu.
@@ -62,111 +92,117 @@ def umgebung() -> dict:
     return umg
 
 
-def schritt(name: str, befehl: list[str], umg: dict) -> float:
-    """Einen Schritt laufen lassen. Bricht bei Fehler laut ab."""
+class SchrittGescheitert(Exception):
+    """Ein Schritt endete mit Fehler oder lief zu lange."""
+
+
+def schritt(name: str, befehl: list[str], erlaubt: tuple[int, ...] = (0,)) -> int:
+    """Einen Schritt laufen lassen und seinen Exit-Code melden."""
+    limit = (TELEKOM_LIMIT_SEKUNDEN if "telekom_browser" in name
+             else SCHRITT_LIMIT_SEKUNDEN)
     start = time.monotonic()
     print(f"\n=== {name} ===", flush=True)
-    ergebnis = subprocess.run(
-        befehl, cwd=ROOT, env=umg, check=False,
-    )
-    dauer = time.monotonic() - start
-    print(f"--- {name}: fertig nach {dauer / 60:.1f} Minuten "
-          f"(Exit {ergebnis.returncode}) ---", flush=True)
-    if ergebnis.returncode != 0:
-        raise SystemExit(
-            f"ABBRUCH - Schritt '{name}' ist fehlgeschlagen "
-            f"(Exit {ergebnis.returncode}). Nichts wird freigegeben."
-        )
-    return dauer
+    try:
+        code = subprocess.run(
+            [sys.executable, *befehl], cwd=ROOT, env=umgebung(), check=False,
+            timeout=limit).returncode
+    except subprocess.TimeoutExpired as fehler:
+        raise SchrittGescheitert(
+            f"{name}: nach {limit / 60:.0f} Minuten "
+            "abgebrochen") from fehler
+    print(f"--- {name}: fertig nach {(time.monotonic() - start) / 60:.1f} "
+          f"Minuten (Exit {code}) ---", flush=True)
+    if code not in erlaubt:
+        raise SchrittGescheitert(f"{name}: Exit {code}")
+    return code
 
 
-def zaehle_tabelle() -> tuple[int, int]:
-    """Zeilen und Zeilen mit Gesamtkosten aus der fertigen Tabelle."""
-    with open(TABELLE, newline="", encoding="utf-8") as f:
-        zeilen = list(csv.DictReader(f))
-    mit_summe = sum(
-        1 for z in zeilen if (z.get("gesamtkosten_eur") or "").strip()
-    )
-    return len(zeilen), mit_summe
+def auf_altem_stand(anbieter: str, grund: str) -> None:
+    """Die Dateien des Anbieters auf den letzten Commit zuruecksetzen."""
+    subprocess.run(
+        ["git", "checkout", "HEAD", "--",
+         *(str(TEILE / f"{anbieter}{endung}") for endung in (".csv", ".json"))],
+        cwd=ROOT, check=True)
+    print(f"::warning::{anbieter} bleibt auf dem letzten Stand: {grund}",
+          flush=True)
+
+
+def tabelle_bauen() -> None:
+    """Summen, Berichte und Gesamttabelle aus den Anbieter-Dateien."""
+    for skript in ("neu_berechnen", "berichte_neu_zaehlen", "zusammenfuehren"):
+        schritt(skript, [str(TEILE / f"{skript}.py")])
+
+
+def zeilen_eintragen(zeilen: list[dict]) -> None:
+    """Weitergefuehrte Zeilen ersetzen oder ergaenzen ihre heutige."""
+    je_anbieter: dict[str, list[dict]] = {}
+    for zeile in zeilen:
+        je_anbieter.setdefault(
+            anbieter_schluessel(zeile["anbieter"]), []).append(zeile)
+    for anbieter, alte in je_anbieter.items():
+        datei = TEILE / f"{anbieter}.csv"
+        with open(datei, newline="", encoding="utf-8") as f:
+            leser = csv.DictReader(f)
+            spalten, heute = list(leser.fieldnames or []), list(leser)
+        ersetzt = {zeilen_schluessel(z) for z in alte}
+        with open(datei, "w", newline="", encoding="utf-8") as f:
+            schreiber = csv.DictWriter(f, spalten, restval="",
+                                       extrasaction="ignore")
+            schreiber.writeheader()
+            schreiber.writerows(
+                [z for z in heute if zeilen_schluessel(z) not in ersetzt]
+                + alte)
 
 
 def main() -> int:
-    python = sys.executable
-    umg = umgebung()
-    zeiten: list[tuple[str, float]] = []
-
-    # 1. Preise holen (frisch, je Anbieter).
-    zeiten.append(("Vodafone", schritt(
-        "Vodafone lesen", [python, str(TEILE / "vodafone_lauf.py")], umg)))
-    zeiten.append(("o2", schritt(
-        "o2 lesen", [python, str(TEILE / "o2_lauf.py")], umg)))
-    zeiten.append(("o2 Anschlusspreis", schritt(
-        "o2 Anschlusspreis nachmessen",
-        [python, str(TEILE / "o2_nachmessen.py")], umg)))
-    zeiten.append(("Telekom (Browser)", schritt(
-        "Telekom im Browser lesen",
-        [python, str(TEILE / "telekom_browser.py"), "--erneut"], umg)))
-    zeiten.append(("Telekom Young (Browser)", schritt(
-        "Telekom Young im Browser lesen",
-        [python, str(TEILE / "telekom_browser.py"), "--young", "--erneut"],
-        umg)))
-    zeiten.append(("congstar", schritt(
-        "congstar lesen", [python, str(TEILE / "congstar_lauf.py")], umg)))
-    zeiten.append(("congstar Einmalzahlung", schritt(
-        "congstar Einmalzahlung dazu",
-        [python, str(TEILE / "congstar_einmalzahlung.py")], umg)))
-    zeiten.append(("Tarifwelt", schritt(
-        "Tarifwelt lesen", [python, str(TEILE / "tarifwelt_lauf.py")], umg)))
-
-    # 2. Summen neu rechnen (eine Regel fuer alle).
-    zeiten.append(("Summen neu rechnen", schritt(
-        "Summen neu rechnen", [python, str(TEILE / "neu_berechnen.py")], umg)))
-    zeiten.append(("Berichte neu zaehlen", schritt(
-        "Berichte neu zaehlen",
-        [python, str(TEILE / "berichte_neu_zaehlen.py")], umg)))
-
-    # 3. Tabelle bauen.
-    zeiten.append(("Tabelle bauen", schritt(
-        "Tabelle bauen", [python, str(TEILE / "zusammenfuehren.py")], umg)))
-    zeilen, mit_summe = zaehle_tabelle()
-    print(f"Tabelle: {zeilen} Zeilen, {mit_summe} mit Gesamtkosten.",
-          flush=True)
-
-    # 4. Tor pruefen (Exit 0 = GRUEN, 1 = ROT).
-    start = time.monotonic()
-    print("\n=== Tor pruefen ===", flush=True)
-    tor = subprocess.run(
-        [python, str(TEILE / "tor.py")], cwd=ROOT, env=umg, check=False,
-    )
-    dauer = time.monotonic() - start
-    zeiten.append(("Tor", dauer))
-    print(f"--- Tor: fertig nach {dauer / 60:.1f} Minuten "
-          f"(Exit {tor.returncode}) ---", flush=True)
-    if tor.returncode != 0:
-        print("Tor ist ROT - der Lauf bricht laut ab. Die alten Preise "
-              "bleiben stehen, nichts wird freigegeben.", flush=True)
-        _zusammenfassung(zeiten)
+    alt: set[str] = set()
+    for anbieter, leser in LESER.items():
+        try:
+            for befehl in leser:
+                schritt(" ".join(befehl), [str(TEILE / befehl[0]), *befehl[1:]])
+            # Ein Rechenfehler soll nur diesen Anbieter aufhalten.
+            schritt(f"{anbieter} nachrechnen",
+                    [str(TEILE / "neu_berechnen.py"), anbieter])
+        except SchrittGescheitert as fehler:
+            auf_altem_stand(anbieter, str(fehler))
+            alt.add(anbieter)
+    if alt == set(LESER):
+        print("ABBRUCH - kein Anbieter war lesbar.", flush=True)
         return 1
 
-    # 5. Nur bei GRUEN: Seite bauen.
-    zeiten.append(("Seite bauen", schritt(
-        "Seite bauen",
-        [python, "-m", "telco_radar.report.bauen", "--root", "."],
-        umg)))
-
-    print("\nFERTIG - Tor GRUEN, Seite gebaut.", flush=True)
-    _zusammenfassung(zeiten)
-    return 0
-
-
-def _zusammenfassung(zeiten: list[tuple[str, float]]) -> None:
-    """Dauer je Schritt und gesamt (Minuten)."""
-    gesamt = sum(d for _, d in zeiten)
-    print("\nDauer je Schritt (Minuten):", flush=True)
-    for name, dauer in zeiten:
-        print(f"  {name}: {dauer / 60:.1f}", flush=True)
-    print(f"Gesamt: {gesamt / 60:.1f} Minuten "
-          f"({gesamt / 3600:.2f} Stunden).", flush=True)
+    try:
+        tabelle_bauen()
+        # Das Ergebnis von gestern darf nie als das von heute gelten.
+        TOR_ERGEBNIS.unlink(missing_ok=True)
+        schritt("Tor", [str(TEILE / "tor.py")], erlaubt=(0, 1))
+        if not TOR_ERGEBNIS.exists():
+            raise SchrittGescheitert("Tor: kein Ergebnis geschrieben")
+        tor = json.loads(TOR_ERGEBNIS.read_text(encoding="utf-8"))
+        gescheitert = set(tor["gescheiterte_anbieter"])
+        if gescheitert - set(LESER) or alt | gescheitert == set(LESER):
+            raise SchrittGescheitert(
+                f"Tor: haelt {', '.join(sorted(gescheitert))} zurueck")
+        for anbieter in sorted(gescheitert - alt):
+            auf_altem_stand(anbieter, "Tor ROT, siehe tor-bericht.md")
+        alt |= gescheitert
+        zeilen = [z for z in tor["weitergefuehrt"]
+                  if anbieter_schluessel(z["anbieter"]) not in alt]
+        if gescheitert or zeilen:
+            zeilen_eintragen(zeilen)
+            tabelle_bauen()
+        schritt("Seite bauen",
+                ["-m", "telco_radar.report.bauen", "--root", "."],
+                erlaubt=(0, SEITE_MIT_AUSFALL))
+    except SchrittGescheitert as fehler:
+        print(f"ABBRUCH - {fehler}. Nichts wird freigegeben.", flush=True)
+        return 1
+    for anbieter in tor["eingebrochen"]:
+        print(f"::warning::{anbieter}: Massenwegfall, die fehlenden Zeilen "
+              "stehen noch mit altem Datum da", flush=True)
+    print(f"\nFERTIG - {len(LESER) - len(alt)} von {len(LESER)} Anbietern "
+          f"von heute, {len(zeilen)} einzelne Zeilen weitergefuehrt.",
+          flush=True)
+    return 3 if alt or tor["eingebrochen"] else 0
 
 
 if __name__ == "__main__":

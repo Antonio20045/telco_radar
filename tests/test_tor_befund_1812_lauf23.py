@@ -25,6 +25,8 @@ import importlib.util
 import pathlib
 import sys
 
+from tor_hilfe import weitergefuehrt
+
 WURZEL = pathlib.Path(__file__).resolve().parents[1]
 TEILE = WURZEL / "outputs" / "poc-daten" / "teile"
 sys.path.insert(0, str(WURZEL / "src"))
@@ -133,6 +135,7 @@ def _zeile(laufzeit="24", zahlweise=None, preis="30.0"):
         "tarif_monatlich": preis, "geraet_zuzahlung": "49.0",
         "geraet_monatsrate": "16.5", "anschlusspreis": "15.0",
         "gesamtkosten_eur": "1200.0", "quelle_url": URL,
+        "abgerufen_am": tor.HEUTE,
     }
 
 
@@ -183,18 +186,18 @@ def test_laufzeit_wegfall_ist_benannte_luecke(monkeypatch):
                for b in befunde), befunde
 
 
-def test_laufzeit_im_neuabruf_widerspricht_rot(monkeypatch):
+def test_laufzeit_im_neuabruf_widerspricht_wird_weitergefuehrt(monkeypatch):
     # Negativfall: Inventar sagt 36 weg, Neuabruf zeigt 36 noch
-    # mit Preisen - Widerspruch bleibt ROT.
+    # mit Preisen - Widerspruch wird weitergeführt.
     gestern = [_zeile("24"), _zeile("36")]
     heute = [_zeile("24")]
     befunde = _regel7(monkeypatch, gestern, heute,
                       _inventar([24]),
                       [_satz_roh(24), _satz_roh(36)])
-    assert [b for b in befunde if b["art"] == "ROT"], befunde
+    weitergefuehrt(befunde)
 
 
-def test_kombination_noch_im_inventar_bleibt_rot(monkeypatch):
+def test_kombination_noch_im_inventar_wird_weitergefuehrt(monkeypatch):
     # Negativfall: 36 steht noch im Inventar, Zeile fehlt -
     # Leserlücke, keine benannte Lücke.
     gestern = [_zeile("24"), _zeile("36")]
@@ -202,12 +205,12 @@ def test_kombination_noch_im_inventar_bleibt_rot(monkeypatch):
     befunde = _regel7(monkeypatch, gestern, heute,
                       _inventar([24, 36]),
                       [_satz_roh(24), _satz_roh(36)])
-    assert [b for b in befunde if b["art"] == "ROT"], befunde
+    weitergefuehrt(befunde)
 
 
-def test_einmalzahlung_ausgang_rot_mit_grund(monkeypatch):
+def test_einmalzahlung_ausgang_weitergefuehrt_mit_grund(monkeypatch):
     # Nicht eindeutige Einmalzahlung: Ausgang keine_zeilen -
-    # ROT mit Grund statt Abbruch vor dem Tor.
+    # weitergeführt mit Grund statt Abbruch vor dem Tor.
     gestern = [_zeile("24"),
                _zeile("", zahlweise="Einmalzahlung mit Tarif")]
     heute = [_zeile("24")]
@@ -222,5 +225,4 @@ def test_einmalzahlung_ausgang_rot_mit_grund(monkeypatch):
                  "nicht belegt", "url": URL}]}}
     befunde = _regel7(monkeypatch, gestern, heute, teile,
                       [_satz_roh(24)])
-    rot = [b for b in befunde if b["art"] == "ROT"]
-    assert rot and "nicht belegt" in rot[0]["text"], befunde
+    assert "nicht belegt" in weitergefuehrt(befunde), befunde
