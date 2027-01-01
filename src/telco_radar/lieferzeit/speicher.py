@@ -3,29 +3,26 @@
 from __future__ import annotations
 
 import json
-import logging
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
 from .messung import Messung
 
-log = logging.getLogger(__name__)
-
 MAX_MESSUNGEN_JE_REIHE = 120
 _DATEI = "data/state/lieferzeit.json"
 
 
 def lade_messungen(wurzel: Path) -> tuple[list[Messung], str]:
-    """Alle Messungen, je Reihe die älteste zuerst, und der Tag der letzten."""
+    """Alle Messungen, je Reihe die älteste zuerst, und der Tag der letzten.
+
+    Ist die Datei unlesbar, scheitert der Aufruf. Gälte sie als leer, würde die
+    nächste Messung den Verlauf überschreiben.
+    """
     pfad = wurzel / _DATEI
     if not pfad.exists():
         return [], ""
-    try:
-        daten = json.loads(pfad.read_text("utf-8"))
-    except json.JSONDecodeError:
-        log.warning("%s unlesbar - weiter ohne alte Messungen", pfad.name)
-        return [], ""
+    daten = json.loads(pfad.read_text("utf-8"))
     reihen = daten.get("reihen", {}).values()
     return [Messung(**m) for reihe in reihen for m in reihe], daten.get("stand", "")
 
