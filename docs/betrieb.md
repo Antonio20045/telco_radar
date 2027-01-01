@@ -3,7 +3,7 @@
 ## Seitenaufbau (`report.bauen`, `render_site`)
 - `render_site()` liefert eine Liste von `Ausfall` (`teil`, `grund`). Leer = alles gebaut.
 - `python -m telco_radar.report.bauen --root .` schreibt bei gebauter Seite `gerendert=true` in `GITHUB_OUTPUT`, druckt `AUSFALL <teil>: <grund>` auf stderr.
-- Exit 0: alles gebaut. Exit 1: Ausfälle (Seite gebaut) oder Ausnahme (dann ohne `gerendert=true`).
+- Exit 0: alles gebaut. Exit 3: gebaut, aber mit benannten Ausfällen. Exit 1: Ausnahme (ohne `gerendert=true`).
 
 ## Pipeline-Exit-Codes (`telco_radar.pipeline`)
 - 0 ok, 1 Pipeline gescheitert, 3 Pipeline fertig (State, Bericht, Seite, Versand), aber Teile der Seite fehlen.
@@ -25,6 +25,9 @@
 ## Preise (`preise-taeglich.yml`, täglich 01:17 UTC)
 - `preise_holen.py` holt die Preise, baut `outputs/poc-daten/tabelle-alle.csv`, prüft sie am Tor (`outputs/poc-daten/teile/tor.py`) und baut die Seite. Dauer rund drei Stunden, Job-Timeout 300 min.
 - `scripts/daten_ablegen.sh` committet nur `outputs/poc-daten/` und holt vor dem Push den neuesten Stand. Nur wenn neue Daten abgelegt sind, startet der Lauf `publish-site.yml`.
+- Scheitert ein Leser oder hält das Tor einen Anbieter zurück, behält nur dieser seinen letzten Stand samt altem Datum; der Lauf veröffentlicht die anderen und endet rot (Exit 3 von `preise_holen.py`). Exit 1 heißt: nichts Brauchbares, nichts abgelegt.
+- Einzelne Zeilen, deren Wegfall oder Preissprung der Shop nicht belegt, bleiben höchstens 7 Tage mit altem Datum stehen. Verliert ein Anbieter über 30 % seiner Zeilen an einem Tag, gilt kein gemeldeter Wegfall, und der Lauf endet rot.
+- Nennt die Telekom-Liste eine andere Modellzahl als `outputs/poc-daten/tor-soll-telekom.json`, bleibt die Telekom auf altem Stand, bis die Datei erneuert ist.
 - Der Prüfbericht des letzten Laufs steht in `outputs/poc-daten/tor-bericht.md`.
 
 ## Radar-Lauf (`radar.yml`)

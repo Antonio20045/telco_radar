@@ -27,6 +27,7 @@ import pathlib
 import sys
 
 import pytest
+from tor_hilfe import weitergefuehrt
 
 WURZEL = pathlib.Path(__file__).resolve().parents[1]
 TEILE = WURZEL / "outputs" / "poc-daten" / "teile"
@@ -213,7 +214,7 @@ def test_tor_neuabruf_wiederholt_nur_reinen_serverfehler():
 
 
 # ----------------------------------------------------------------------
-# Tor Regel 7: Negativfälle bleiben ROT
+# Tor Regel 7: Negativfälle werden weitergeführt
 # ----------------------------------------------------------------------
 
 def _zeile(anbieter, geraet, tarif, farbe="schwarz", laufzeit="36",
@@ -227,6 +228,7 @@ def _zeile(anbieter, geraet, tarif, farbe="schwarz", laufzeit="36",
         "geraet_monatsrate": rate, "anschlusspreis": "39.99",
         "gesamtkosten_eur": "1451.62",
         "quelle_url": "https://example.invalid/x",
+        "abgerufen_am": tor.HEUTE,
     }
 
 
@@ -245,7 +247,7 @@ def _regel7(monkeypatch, gestern, heute, teile_json):
     return list(tor.BEFUNDE)
 
 
-def test_telekom_dauerhaft_503_bleibt_rot(monkeypatch):
+def test_telekom_dauerhaft_503_wird_weitergefuehrt(monkeypatch):
     gestern = [_zeile("Telekom", "Samsung Galaxy Z Fold8",
                       "MagentaMobil L Young", kundengruppe="young")]
     teile = {"telekom": {"ausgaenge": [{
@@ -253,11 +255,10 @@ def test_telekom_dauerhaft_503_bleibt_rot(monkeypatch):
         "tarif_name": "MagentaMobil L Young", "kundengruppe": "young",
         "ausgang": "fehler", "grund": "HTTP 503 nach 3 Versuch(en)"}]}}
     befunde = _regel7(monkeypatch, gestern, [], teile)
-    rot = [b for b in befunde if b["art"] == "ROT"]
-    assert rot and "503" in rot[0]["text"], befunde
+    assert "503" in weitergefuehrt(befunde), befunde
 
 
-def test_o2_verschwundene_zeile_ohne_ausgang_bleibt_rot(monkeypatch):
+def test_o2_verschwundene_zeile_ohne_ausgang_wird_weitergefuehrt(monkeypatch):
     gestern = [_zeile("o2", "Apple iPhone 16 Pro (gebraucht)",
                       "O2 Mobile on Demand M Plus mit 50 GB+ (24 Mon.)",
                       farbe="titan schwarz erneuert b")]
@@ -265,10 +266,10 @@ def test_o2_verschwundene_zeile_ohne_ausgang_bleibt_rot(monkeypatch):
                     "O2 Mobile S", farbe="titan wuestensand erneuert b",
                     preis="19.99", rate="30.0")]
     befunde = _regel7(monkeypatch, gestern, heute, {"o2": {}})
-    assert [b for b in befunde if b["art"] == "ROT"], befunde
+    weitergefuehrt(befunde)
 
 
-def test_o2_verworfene_kombination_mit_fehler_ausgang_bleibt_rot(monkeypatch):
+def test_o2_verworfene_kombination_mit_fehler_ausgang_wird_weitergefuehrt(monkeypatch):
     gestern = [_zeile("o2", "Apple iPhone 16 Pro (gebraucht)",
                       "O2 Mobile on Demand M Plus mit 50 GB+ (24 Mon.)",
                       farbe="titan schwarz erneuert b")]
@@ -283,5 +284,4 @@ def test_o2_verworfene_kombination_mit_fehler_ausgang_bleibt_rot(monkeypatch):
         "zahlweise": "Raten 36 Monate", "laufzeit_monate": 36,
         "ausgang": "fehler", "grund": "Farbseite nicht lesbar"}]}}
     befunde = _regel7(monkeypatch, gestern, heute, teile)
-    rot = [b for b in befunde if b["art"] == "ROT"]
-    assert rot and "fehler" in rot[0]["text"], befunde
+    assert "fehler" in weitergefuehrt(befunde), befunde

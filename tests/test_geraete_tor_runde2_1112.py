@@ -28,6 +28,7 @@ import json
 import pathlib
 
 import pytest
+from tor_hilfe import weitergefuehrt
 
 WURZEL = pathlib.Path(__file__).resolve().parents[1]
 TEILE = WURZEL / "outputs" / "poc-daten" / "teile"
@@ -213,6 +214,7 @@ def _s25_zeile(tarif: str, tarif_preis: str, anschluss: str,
         "gesamtkosten_eur": f"{summe:.2f}",
         "quelle_url": "https://www.o2online.de/e-shop/samsung/"
                       "samsung-galaxy-s25-128gb-grau-erneuert-details",
+        "abgerufen_am": tor.HEUTE,
     }
 
 
@@ -241,15 +243,15 @@ def test_leere_variante_wird_mit_gefuellter_gepaart(monkeypatch):
     assert luecken[0]["text"].startswith("8 Zeilen")
 
 
-def test_leere_variante_ohne_gleichen_preis_bleibt_rot(monkeypatch):
+def test_leere_variante_ohne_gleichen_preis_wird_weitergefuehrt(monkeypatch):
     gestern = [_s25_zeile(_TARIFE[0][0], _TARIFE[0][1], _TARIFE[0][2], "36")]
     heute = [_s25_zeile(_TARIFE[0][0], _TARIFE[0][1], _TARIFE[0][2], "36",
                         "128", "grau-erneuert", zuzahlung="49.0")]
     befunde = _regel7(monkeypatch, gestern, heute)
-    assert [b for b in befunde if b["art"] == "ROT"], befunde
+    weitergefuehrt(befunde)
 
 
-def test_leere_variante_mit_zwei_kandidaten_bleibt_rot(monkeypatch):
+def test_leere_variante_mit_zwei_kandidaten_wird_weitergefuehrt(monkeypatch):
     gestern = [_s25_zeile(_TARIFE[0][0], _TARIFE[0][1], _TARIFE[0][2], "36")]
     heute = [
         _s25_zeile(_TARIFE[0][0], _TARIFE[0][1], _TARIFE[0][2], "36",
@@ -258,18 +260,18 @@ def test_leere_variante_mit_zwei_kandidaten_bleibt_rot(monkeypatch):
                    "256", "grau-erneuert"),
     ]
     befunde = _regel7(monkeypatch, gestern, heute)
-    assert [b for b in befunde if b["art"] == "ROT"], befunde
+    weitergefuehrt(befunde)
 
 
-def test_gefuellte_zeile_verschwunden_bleibt_rot(monkeypatch):
+def test_gefuellte_zeile_verschwunden_wird_weitergefuehrt(monkeypatch):
     # Keine leere Variante gestern: Die Paarung greift nicht, ein
-    # wirklich verschwundenes Angebot bleibt ROT.
+    # wirklich verschwundenes Angebot wird weitergeführt.
     gestern = [_s25_zeile(_TARIFE[0][0], _TARIFE[0][1], _TARIFE[0][2], "36",
                           "128", "grau-erneuert")]
     heute = [_s25_zeile(_TARIFE[2][0], _TARIFE[2][1], _TARIFE[2][2], "36",
                         "128", "grau-erneuert", zuzahlung="49.0")]
     befunde = _regel7(monkeypatch, gestern, heute)
-    assert [b for b in befunde if b["art"] == "ROT"], befunde
+    weitergefuehrt(befunde)
 
 
 if __name__ == "__main__":

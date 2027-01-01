@@ -22,8 +22,12 @@ nur, dass eine Zeile eine Summe BEKOMMT (die 462 Zeilen mit der Luecke
 eine Zeile „Einmalzahlung mit Tarif" eine Summe bekommt und dabei die
 Luecke „Zeitraum; Geräterate" verliert (Finanzierung 0 €, Zeitraum 24
 Monate). Eine verlorene Summe, ein veraenderter Betrag oder eine andere
-Lueckenaenderung bricht den Lauf ab, und es wird NICHTS geschrieben -
-dann stimmt der Neubau nicht mit den Laeufen ueberein.
+Lueckenaenderung heisst: Der Neubau stimmt nicht mit dem Leser ueberein.
+Mit Anbieter als Argument (gleich nach seinem Leser) endet das wie eine
+doppelte Zeile mit Exit 1, und es wird NICHTS geschrieben. Ohne Argument
+rechnet das Skript alle Anbieter, auch Zeilen von frueheren Tagen; aendert
+sich dort die Summe, weil sich die Rechenregel oder der Versandpreis
+geaendert hat, gilt die neue.
 
 Einmalzahlung mit Tarif (`_buendel`): Die Zeile traegt keine Rate und
 keine Laufzeit - das ist kein fehlender Preis, sondern die Zahlweise
@@ -58,6 +62,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from telco_radar.tarif_model import Preisphase  # noqa: E402
 from telco_radar.tco_kosten import kosten_ueber  # noqa: E402
 from telco_radar.tco_model import Buendel  # noqa: E402
+from zeilen import doppelte  # noqa: E402
 
 STAEMME = ["vodafone", "o2", "telekom", "congstar", "tarifwelt"]
 PHASE = re.compile(r"Monat (\d+)-(offen|\d+): (\d+(?:\.\d+)?)")
@@ -162,7 +167,8 @@ def _erwartet_alt(luecke: str, zahlweise: str) -> str:
 def main() -> int:
     fehler: list[str] = []
     neu: dict[str, tuple[list[str], list[dict]]] = {}
-    for stamm in STAEMME:
+    staemme = sys.argv[1:] or STAEMME
+    for stamm in staemme:
         pfad = TEILE / f"{stamm}.csv"
         with open(pfad, newline="", encoding="utf-8") as f:
             leser = csv.DictReader(f)
@@ -214,19 +220,19 @@ def main() -> int:
             fehler.append(f"{stamm}: Summe verloren bei {verloren[:5]}")
         if geaendert:
             fehler.append(f"{stamm}: {geaendert[:5]}")
+        if doppelte(zeilen):
+            fehler.append(f"{stamm}: {doppelte(zeilen)} doppelte Zeilen")
         neu[stamm] = (spalten, zeilen)
-    if fehler:
-        print("ABBRUCH - Neubau stimmt nicht mit den Laeufen ueberein,")
-        print("nichts wurde geschrieben:")
-        for meldung in fehler:
-            print(" ", meldung)
+    for meldung in fehler:
+        print("ABWEICHUNG", meldung)
+    if fehler and sys.argv[1:]:
+        print("ABBRUCH - nichts wurde geschrieben.")
         return 1
     for stamm, (spalten, zeilen) in neu.items():
         with open(TEILE / f"{stamm}.csv", "w", newline="", encoding="utf-8") as f:
             schreiber = csv.DictWriter(f, fieldnames=spalten)
             schreiber.writeheader()
             schreiber.writerows(zeilen)
-    print("OK - nur die erwarteten Zeilen haben eine Summe bekommen.")
     return 0
 
 
