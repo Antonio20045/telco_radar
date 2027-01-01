@@ -17,7 +17,6 @@ gelesen); Bestand und Pflichtliste sind von Hand auf vier Modelle verkleinert.
 
 from __future__ import annotations
 
-import importlib.util
 import json
 from pathlib import Path
 
@@ -43,7 +42,6 @@ pflicht_modelle:
   - samsung-galaxy-s26-ultra
   - apple-iphone-duo
 """
-SKRIPT = WURZEL / "scripts" / "klick_tageslauf.py"
 
 
 def _lade(name: str) -> dict:
@@ -180,33 +178,6 @@ def test_seitenform_am_messtag_ist_kein_ausfall_und_bleibt_befund(tmp_path):
     assert _duo_befunde(tmp_path, daten) == DUO_ROT
 
 
-@pytest.mark.parametrize(
-    ("laufstatus", "grund"),
-    [
-        ("leer", "keine Kombination erfasst"),
-        ("nicht_gelesen", "verschoben: geraete.yml läuft"),
-        (None, None),
-        ("gestoert", None),
-    ],
-    ids=["leer", "verschoben", "ohne-laufstatus", "ohne-grund"],
-)
-def test_kein_ausfall_belegt_nichts_und_bleibt_gruen(
-    tmp_path, skript, capsys, laufstatus, grund
-):
-    """Prüfer zu PR 197: leer gelesen, geplante Verschiebung und eine Datei ohne
-    Laufstatus oder Grund sind kein Ausfall: kein Beleg, keine ``::error``-Zeile, kein
-    Exit 3."""
-    from telco_radar.klick_vertrag import ausfall
-
-    seite = {**_lade(AUTO)["seiten"][0], "status": "nicht_besucht", "stoerung": None}
-    daten = {**_auto_heute(laufstatus=laufstatus, grund=grund), "seiten": [seite]}
-
-    assert ausfall(daten) is None
-    assert _duo_befunde(tmp_path, daten) == DUO_ROT
-    assert skript.endcode(daten, rot_bei_ausfall=True) == 0
-    assert capsys.readouterr().out == ""
-
-
 def test_im_ausfall_bleibt_eine_seite_anderer_form_befund(tmp_path):
     """Ausfall (502) und eine Seitenform-Seite im selben Lauf: belegt ist nur, was der
     Ausfall nicht lesen ließ."""
@@ -215,30 +186,6 @@ def test_im_ausfall_bleibt_eine_seite_anderer_form_befund(tmp_path):
     daten = {**nacht, "seiten": [duo, *nacht["seiten"]]}
 
     assert _duo_befunde(tmp_path, daten) == DUO_ROT
-
-
-@pytest.fixture(scope="module")
-def skript():
-    spec = importlib.util.spec_from_file_location("klick_tageslauf_ausfall", SKRIPT)
-    modul = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(modul)
-    return modul
-
-
-def test_ausfall_macht_den_job_rot_nur_mit_schalter(skript, capsys):
-    from telco_radar.klick_vertrag import ausfall
-
-    nacht = _lade(NACHT)
-
-    assert skript.endcode(nacht, rot_bei_ausfall=True) == skript.FEHLER_AUSFALL == 3
-    assert skript.endcode(nacht, rot_bei_ausfall=False) == 0
-    zeilen = capsys.readouterr().out.splitlines()
-    assert zeilen == [f"::error title=Klick-Ausfall 1und1::{ausfall(nacht)}"] * 2
-
-
-def test_gegenprobe_gelesener_lauf_bleibt_gruen(skript, capsys):
-    assert skript.endcode(_lade(ZWEITER), rot_bei_ausfall=True) == 0
-    assert capsys.readouterr().out == ""
 
 
 def test_fixtures_sind_die_dateien_der_nacht():

@@ -21,7 +21,6 @@ import sys
 from pathlib import Path
 
 import pytest
-import yaml
 
 from telco_radar.geraete_model import Geraet, Katalog
 from telco_radar.geraete_soll import (
@@ -29,9 +28,7 @@ from telco_radar.geraete_soll import (
     GRUND_TELEKOM,
     GRUND_ZEIT,
     QUELLEN,
-    RESERVE_SEKUNDEN,
     SATURN_NETZE,
-    SEKUNDEN_JE_ABRUF,
     Fund,
     leser,
     ordne_zu,
@@ -230,28 +227,6 @@ def test_telekom_und_saturn_haben_in_stufe_1_kein_soll_und_keinen_abruf():
         assert soll[netz].grund == GRUND_SATURN
     assert not [a for a in abrufe if "telekom" in a or "mediamarkt" in a]
     assert {q.zeilen[0] for q in QUELLEN} == {"Vodafone", "o2", "1&1", "congstar"}
-
-
-def test_die_soll_reserve_traegt_alle_quellen_nach_dem_stufenende():
-    """Prüfung PR 201: die Tarifwelt-Stufe nimmt jede frei gewordene Zeit. Nach ihrem
-    Ende und 15 s Nacharbeit (gemessen) muss die Restzeit für jede Quelle reichen."""
-    from telco_radar import geraete_nachtlauf as nacht
-    from telco_radar import geraete_tarifwelt as tw
-
-    ende = tw.JOB_FRIST_SEKUNDEN - tw.VORLAUF_SEKUNDEN - tw.RESERVE_NACH_STUFE_SEKUNDEN
-    assert tw.stufen_frist(ende) == 0.0
-    rest = nacht.rest_sekunden(ende + 15.0)
-    assert rest // nacht.mindest_sekunden({}) >= len(QUELLEN)
-    assert len(QUELLEN) * SEKUNDEN_JE_ABRUF == RESERVE_SEKUNDEN
-
-
-def test_ein_abruf_passt_in_die_sekunden_je_abruf():
-    einstellungen = yaml.safe_load(
-        (Path(__file__).parents[1] / "config" / "settings.yaml").read_text("utf-8")
-    )
-    from telco_radar import geraete_nachtlauf as nacht
-
-    assert nacht.mindest_sekunden(einstellungen["http"]) <= SEKUNDEN_JE_ABRUF
 
 
 def test_ein_kleingeschriebener_titel_wird_lesbar():

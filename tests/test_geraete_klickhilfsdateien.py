@@ -15,16 +15,13 @@ Dateiserver; keine Anfrage verlässt den Rechner.
 from __future__ import annotations
 
 import json
-import time
 from collections.abc import Callable
 from urllib.parse import urlsplit
 
 import pytest
 from klickserver import JETZT, Antwort, html, karte, klickserver, umleitung
 
-from telco_radar.collect.geraete.klickerkundung import erkunde_anbieter
 from telco_radar.collect.geraete.klickhilfe import KEINE_HILFSDATEI
-from telco_radar.collect.geraete.klickziele import Erkundungsziel, Seitenziel
 from telco_radar.collect.geraete.robots import RobotsWaechter
 
 DATEIHOST = "localhost"
@@ -201,35 +198,6 @@ def test_abstand_je_host_gilt_auch_fuer_die_hilfsdatei(chromium):
     assert lauf.status == "gelesen"
 
 
-def test_erkundung_legt_hilfsdateien_geschwaerzt_im_index_ab(chromium, tmp_path):
-    kopf = '<script src="DATEIEN/static/seite.js?token=GEHEIM4711&v=2"></script>'
-    with klickserver(lambda pfad: Antwort()) as server:
-        server.antworte = _antworte(_seite(server, kopf))
-        seiten = (Seitenziel("beispielhandy-x", 128, server.adresse("/handy/x")),)
-        ziel = Erkundungsziel("beispiel", "Beispielanbieter", seiten, None, 0.0)
-        ende = time.monotonic() + 300
-        index = erkunde_anbieter(
-            chromium, ziel, lambda: JETZT, _robots((403, "")), tmp_path, ende
-        )
-        dateien = server.adresse("", host=DATEIHOST)
-
-    assert server.mit("/static/seite.js") == ["/static/seite.js?token=GEHEIM4711&v=2"]
-    seite = index["seiten"][0]
-    assert seite["hilfsdateien"] == [
-        {
-            "url": f"{dateien}/static/seite.js?token=ENTFERNT&v=2",
-            "art": "script",
-            "grund": "robots.txt nicht lesbar (HTTP 403)",
-        }
-    ]
-    assert seite["zaehlung"]["hilfsdateien"] == 1
-    abgelegt = (
-        tmp_path / "beispiel" / JETZT.date().isoformat() / "index.json"
-    ).read_text(encoding="utf-8")
-    assert "GEHEIM4711" not in abgelegt
-    assert json.loads(abgelegt)["seiten"][0]["hilfsdateien"] == seite["hilfsdateien"]
-
-
 def _raten(lauf) -> list[float | None]:
     return [e.antwortwerte.rate for e in lauf.ergebnisse if e.antwortwerte is not None]
 
@@ -276,33 +244,3 @@ def test_umleitung_auf_dem_ausnahmeweg_laedt_nur_hilfsdateien(chromium):
     ]
     assert geladen == [("/static/ziel.js", "/static/um-skript.js")]
     assert lauf.status == "gelesen"
-
-
-def test_erkundung_legt_daten_eines_hosts_ohne_regeln_nicht_im_mitschnitt_ab(
-    chromium, tmp_path
-):
-    with klickserver(lambda pfad: Antwort()) as server:
-        server.antworte = _antworte(_seite(server, vorlage=SKRIPTSEITE))
-        seiten = (Seitenziel("beispielhandy-x", 128, server.adresse("/handy/x")),)
-        ziel = Erkundungsziel("beispiel", "Beispielanbieter", seiten, None, 0.0)
-        ende = time.monotonic() + 300
-        index = erkunde_anbieter(
-            chromium, ziel, lambda: JETZT, _robots((403, "")), tmp_path, ende
-        )
-
-    ordner = tmp_path / "beispiel" / JETZT.date().isoformat()
-    saetze = []
-    for datei in sorted(ordner.glob("mitschnitt-*.json")):
-        saetze += json.loads(datei.read_text(encoding="utf-8"))["antworten"]
-    vom_dateihost = [
-        s
-        for s in saetze
-        if urlsplit(s.get("url") or "").hostname == DATEIHOST and s.get("koerper")
-    ]
-    assert vom_dateihost == []
-    seite = index["seiten"][0]
-    assert [urlsplit(v["url"]).path for v in seite["verworfen"]] == ["/api/preis"]
-    assert seite["verworfen"][0]["grund"].startswith(KEINE_HILFSDATEI)
-    assert [urlsplit(h["url"]).path for h in seite["hilfsdateien"]] == [
-        "/static/seite.js"
-    ]

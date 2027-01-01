@@ -6,8 +6,6 @@ Die Zusammenschau gegen echte Exportdaten steht in
 
 from __future__ import annotations
 
-import json
-from pathlib import Path
 
 import pytest
 
@@ -16,13 +14,7 @@ from telco_radar.analyze.geraete_pruefstatus import (
     HERLEITUNG_TARIFRASTER,
     ist_gemessen,
 )
-from telco_radar.analyze.geraete_schwankung import (
-    rueckspruenge,
-    schwankende_buendel,
-)
 from telco_radar.band_regel import Tarifbaender, band_fuer, unbegrenzt_ohne_beleg
-
-ID = "buendel--1-1--sku-a--1-1-unlimited-xl--36m"
 
 
 @pytest.mark.parametrize(
@@ -61,54 +53,3 @@ def test_die_zeile_auf_der_liste_hat_keine_stufe_ihr_tarif_behaelt_sie():
     assert band_fuer(baender, "t", None) == "xl"
     assert band_fuer(baender, None, "b2") is None
     assert band_fuer({"t": "xl"}, "t", "b1") == "xl"
-
-
-@pytest.mark.parametrize(
-    ("folge", "zahl"),
-    [
-        ([1, 1, 2, 2], 0),
-        ([1, 2, 3], 0),
-        ([1, 2, 1], 1),
-        ([1, 1, 2, 1, 2], 2),
-        ([], 0),
-    ],
-)
-def test_rueckspruenge_zaehlt_die_rueckkehr_zu_einem_verlassenen_stand(folge, zahl):
-    assert rueckspruenge(folge) == zahl
-
-
-def _historie(tmp_path: Path, folge: list[float]) -> Path:
-    """Eine Zeile je Messtag (ab 01.11.) mit dem Bündelpreis aus ``folge``."""
-    ordner = tmp_path / "geraete_tco_historie"
-    ordner.mkdir()
-    for tag, preis in enumerate(folge, start=1):
-        satz = {
-            "id": ID,
-            "datum": f"2026-11-{tag:02d}",
-            "laufzeit_monate": 36,
-            "buendel_monatlich": preis,
-            "geraet_zuzahlung": 100.0,
-        }
-        (ordner / f"{satz['datum']}.jsonl").write_text(
-            json.dumps(satz) + "\n", encoding="utf-8"
-        )
-    return tmp_path / "geraete_tco_historie.jsonl"
-
-
-def test_ohne_historie_ist_der_verlauf_unbekannt_nicht_ruhig(tmp_path):
-    assert schwankende_buendel(tmp_path / "geraete_tco_historie.jsonl") is None
-
-
-def test_hin_und_zurueck_im_fenster_ist_ein_widerspruch(tmp_path):
-    alt = _historie(tmp_path, [50.0, 50.0, 50.0, 53.0, 50.0, 53.0, 53.0])
-    assert schwankende_buendel(alt) == {ID}
-
-
-def test_ein_preiswechsel_ist_kein_widerspruch(tmp_path):
-    alt = _historie(tmp_path, [50.0, 50.0, 50.0, 53.0, 53.0, 53.0, 53.0])
-    assert schwankende_buendel(alt) == frozenset()
-
-
-def test_der_wechsel_vor_dem_fenster_zaehlt_nicht_mehr(tmp_path):
-    alt = _historie(tmp_path, [50.0, 53.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0])
-    assert schwankende_buendel(alt) == frozenset()

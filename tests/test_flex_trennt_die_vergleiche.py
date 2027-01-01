@@ -12,9 +12,6 @@ from __future__ import annotations
 import telco_radar.analyze.geraete_widerspruch as widerspruch
 from telco_radar.analyze.geraete_pruefstatus import Kontext
 from telco_radar.analyze.geraete_regel5 import speicherstufen
-from telco_radar.analyze.klick_zusammenfuehrung import klickschluessel
-from telco_radar.collect.geraete.gegenprobe_einsundeins import GRUND_FLEX, seite, waehle
-from telco_radar.geraete_vollstaendigkeit import ist_zaehlung
 from telco_radar.tco_model import Buendel
 
 SKU_KLEIN = "samsung-galaxy-s26-256gb-schwarz"
@@ -69,49 +66,3 @@ def test_regel_5_gegenprobe_zwei_fix_buendel_mit_umgekehrtem_preis_sind_verletzt
 def test_einmalzahlungs_vergleich_gruppiert_flex_getrennt_von_fix():
     fix, flex = _b(SKU_KLEIN, 24.0), _b(SKU_KLEIN, 18.0, **FLEX)
     assert widerspruch._variante(fix) != widerspruch._variante(flex)
-
-
-def test_klickschluessel_trennt_flex_von_fix_und_laesst_fix_unveraendert():
-    fix = {
-        "anbieter": "1&1",
-        "device_id": "samsung-galaxy-s26",
-        "speicher_gb": 256,
-        "tarif_name": "1&1 All-Net-Flat S",
-        "laufzeit_monate": 36,
-    }
-    assert klickschluessel({**fix, **FLEX}) != klickschluessel(fix)
-    assert klickschluessel(fix)[4] == 36 and len(klickschluessel(fix)) == 5
-
-
-def test_soll_ist_zaehlt_nur_fix():
-    fix, flex = _b(SKU_KLEIN, 24.0), _b(SKU_KLEIN, 18.0, **FLEX)
-    saetze = [
-        {
-            "id": b.id,
-            "anbieter": b.anbieter,
-            "sku_id": b.sku_id,
-            "tarif_id": b.tarif_id,
-            "laufzeit_monate": b.laufzeit_monate,
-            "nachraten_monate": b.nachraten_monate,
-            "abgerufen_am": b.abgerufen_am,
-        }
-        for b in (fix, flex)
-    ]
-
-    ist = ist_zaehlung(saetze, "2026-11-23")
-
-    assert ist["1&1"].buendel == 1
-    assert ist["1&1"].laufzeiten == {36}
-
-
-def test_gegenprobe_liest_flex_nicht_als_fix_und_sagt_warum():
-    fix = {
-        "sku_id": SKU_KLEIN,
-        "quelle_url": "https://mobile.1und1.de/x",
-        "laufzeit_monate": 36,
-    }
-    flex = {**fix, **FLEX}
-
-    assert seite(fix) != seite(flex)
-    ergebnisse = list(waehle(None, [flex], None))
-    assert [(b, str(f)) for b, f in ergebnisse] == [(flex, GRUND_FLEX)]

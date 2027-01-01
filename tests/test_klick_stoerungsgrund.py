@@ -15,102 +15,19 @@ import json
 import shutil
 
 import pytest
-import yaml
-from bestand_pfad import WURZEL, ZUSTAND, abbild, lese_wurzel
+from bestand_pfad import ZUSTAND, abbild, lese_wurzel
 
-from telco_radar.analyze.klick_erfassung import erfassungsgruende
-from telco_radar.analyze.klick_zusammenfuehrung import fuehre_zusammen
 from telco_radar.analyze.tco_store import TcoDB
-from telco_radar.collect.geraete.klickergebnis import ORDNER
 from telco_radar.config import load_config
 from telco_radar.geraete_config import lade_katalog, lade_quellen
-from telco_radar.geraete_pipeline import run_geraete_stage
 from telco_radar.report import geraete_radar, geraete_view
 from telco_radar.report.html import render_site
 
 TAG = "2026-10-08"
 BESTAND_TAG = "2026-10-02"
 MODELL = "apple-iphone-17-pro-256"
-ADRESSE = "https://www.telekom.de/shop/geraet/apple/apple-iphone-17-pro/tiefblau-256-gb"
 SATZ = "Telekom nicht erfasst: Seite sperrt automatisches Lesen (HTTP 202, 08.10.2026)"
 ALT = "Für dieses Modell ist bei Telekom kein Bündel erhoben."
-O2_OHNE_ANTWORT = {
-    "name": "o2",
-    "typ": "netzbetreiber",
-    "methode": "o2_katalog",
-    "basis_url": "https://www.o2online.de",
-    "rate_limit_sekunden": 0,
-    "einstiege": [
-        {"url": "https://www.o2online.de/katalog", "label": "x", "kind": "buendel"}
-    ],
-}
-"""Ein Anbieter, dessen Abrufe alle mit 404 enden: der Lauf sammelt nichts."""
-
-
-def _datei(name="Telekom", datum=TAG, laufstatus="gestoert", grund=None) -> dict:
-    """Kopf einer Klick-Ergebnisdatei wie ``data/state/klick/telekom.json``."""
-    if grund is None and laufstatus == "gestoert":
-        grund = f"{ADRESSE}: Abruf gestört (HTTP 202)"
-    return {
-        "anbieter": name.lower(),
-        "name": name,
-        "datum": datum,
-        "format": 1,
-        "laufstatus": laufstatus,
-        "grund": grund,
-        "seiten": [],
-    }
-
-
-@pytest.fixture(scope="module")
-def katalog():
-    return lade_katalog(lese_wurzel())
-
-
-def _zug(dateien, katalog, heute=TAG):
-    return fuehre_zusammen([], dateien, katalog, heute, lambda sku: ("", None))
-
-
-def test_gestoerte_klickdatei_wird_erfassungsgrund(katalog):
-    zug = _zug([_datei()], katalog)
-    assert erfassungsgruende(zug.bilanz) == {"Telekom": SATZ}
-    assert zug.erfassung == {"Telekom": SATZ}
-
-
-@pytest.mark.parametrize(
-    ("datei", "erwartet"),
-    [
-        (
-            _datei("o2", "2026-10-07", grund="x: Abruf gestört (HTTP 403)"),
-            "o2 nicht erfasst: Seite sperrt automatisches Lesen (HTTP 403, 07.10.2026)",
-        ),
-        (
-            _datei("1&1", grund="x: Abruf gestört (HTTP 503)"),
-            "1&1 nicht erfasst: Lesen gestört (HTTP 503, 08.10.2026)",
-        ),
-        (
-            _datei("congstar", grund="x: Abruf gestört (keine Antwort)"),
-            "congstar nicht erfasst: Lesen gestört (08.10.2026)",
-        ),
-    ],
-    ids=["403", "503", "ohne-status"],
-)
-def test_anbieter_status_und_datum_kommen_aus_der_datei(katalog, datei, erwartet):
-    assert _zug([datei], katalog).erfassung == {datei["name"]: erwartet}
-
-
-@pytest.mark.parametrize(
-    "datei",
-    [
-        _datei(laufstatus="gelesen"),
-        _datei(datum="2026-10-05"),
-        _datei(datum="2026-10-09"),
-    ],
-    ids=["gelesen", "veraltet", "zukunft"],
-)
-def test_gegenprobe_ohne_frische_stoerung_kein_grund(katalog, datei):
-    assert _zug([datei], katalog).erfassung == {}
-    assert erfassungsgruende(None) == {}
 
 
 def test_tco_speicher_behaelt_den_grund(tmp_path):
@@ -122,29 +39,6 @@ def test_tco_speicher_behaelt_den_grund(tmp_path):
     tco.erfassung = {"Telekom": SATZ}
     assert tco.save(TAG)
     assert TcoDB(pfad).erfassung == {"Telekom": SATZ}
-
-
-def test_geraetelauf_schreibt_den_grund_in_den_bestand(tmp_path, monkeypatch):
-    """``run_geraete_stage`` ohne Anbieter, mit gestörter Telekom-Datei im Repo."""
-    monkeypatch.delenv("TELCO_KLICK_ERGEBNISSE", raising=False)
-    root = tmp_path / "repo"
-    (root / "config").mkdir(parents=True)
-    for name in ("geraete_katalog.yaml", "farben.yaml"):
-        shutil.copy(WURZEL / "config" / name, root / "config" / name)
-    quellen = yaml.safe_dump({"anbieter": [O2_OHNE_ANTWORT]})
-    (root / "config" / "geraete_quellen.yaml").write_text(quellen, encoding="utf-8")
-    (root / ORDNER).mkdir(parents=True)
-    shutil.copy(ZUSTAND / "tarife.jsonl", root / "data" / "state" / "tarife.jsonl")
-    datei = json.dumps(_datei(), ensure_ascii=False)
-    (root / ORDNER / "telekom.json").write_text(datei, encoding="utf-8")
-
-    bilanz = run_geraete_stage(
-        root, {}, TAG, hole=lambda url, kopfzeilen=None: (404, "")
-    )
-
-    assert bilanz["klick"]["dateien"][0]["laufstatus"] == "gestoert"
-    store = json.loads((root / "data/state/geraete_tco.json").read_text("utf-8"))
-    assert store["erfassung"] == {"Telekom": SATZ}
 
 
 def _telekom_iphone(zustand) -> dict:

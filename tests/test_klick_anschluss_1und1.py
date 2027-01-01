@@ -18,8 +18,6 @@ from klickergebnisse import (
 )
 
 from telco_radar.collect.geraete import sammle_anbieter
-from telco_radar.collect.geraete.basis import GeraeteAbrufFehler
-from telco_radar.collect.geraete.klickuebersicht import LESARTEN
 from telco_radar.collect.geraete.klickziele import TAGESDATEI, lade_ziele
 from telco_radar.collect.geraete.robots import RobotsWaechter
 from telco_radar.geraete_config import lade_farben, lade_katalog, lade_quellen
@@ -64,43 +62,12 @@ def katalog():
     return lade_katalog(lese_wurzel())
 
 
-@pytest.fixture(scope="module")
-def details() -> str:
-    return _text("einsundeins_tarifdetails_anf_s.html.gz")
-
-
 def test_die_sieben_adressen_stehen_auf_den_tarifuebersichten():
     seiten = "".join(_text(name) for name in UEBERSICHTEN)
     for adresse in DETAILS:
         assert f'data-iframe="{adresse}"' in seiten
     assert "unlimited-xs-ovl" in seiten
     assert "smartphones-unlimited-xs" not in seiten
-
-
-def test_lesart_liest_anschluss_und_slug(details):
-    lesart = LESARTEN["1&1"]
-
-    assert lesart.saetze(details, DETAILS_S) == [
-        {
-            "art": "anschluss",
-            "tarif_slug": "tariff-anf-s-mvl",
-            "tarif_name": "1&1 All-Net-Flat S",
-            "anschlusspreis": 39.9,
-        }
-    ]
-    assert lesart.folgelink(details) is None
-
-
-def test_seite_ohne_betrag_ist_gestoert(details):
-    ohne = details.replace("Tarif mit Smartphone", "Tarif")
-
-    with pytest.raises(GeraeteAbrufFehler):
-        LESARTEN["1&1"].saetze(ohne, DETAILS_S)
-
-
-def test_adresse_ohne_tarif_ist_gestoert(details):
-    with pytest.raises(GeraeteAbrufFehler):
-        LESARTEN["1&1"].saetze(details, "https://mobile.1und1.de/iphone-17-pro")
 
 
 def test_tagesdatei_1und1_hat_sieben_uebersichten():

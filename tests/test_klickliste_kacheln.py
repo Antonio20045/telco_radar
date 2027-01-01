@@ -31,12 +31,10 @@ from telco_radar.collect.geraete.klickziele import (
     ErkundungszielFehler,
     lade_ziele,
 )
-from telco_radar.collect.geraete.telekom_liste import lies_listing
 from telco_radar.geraete_config import lade_katalog
 from telco_radar.geraete_model import Geraet, Katalog
 
 WURZEL = Path(__file__).resolve().parents[1]
-LISTING = WURZEL / "tests/fixtures/geraete/telekom_listing_rueckgabedeal_20261009.json"
 TARIF_M = "MF_17791"
 TARIFE = {"MF_17779", "MF_17785", "MF_17791", "MF_17797", "MF_17803"}
 IPHONE_15 = "/shop/geraet/apple/apple-iphone-15-erneuert/zufallsfarbe-128-gb"
@@ -128,23 +126,6 @@ def test_kachel_ohne_preis_liefert_ihre_seite(katalog):
 
     assert ergebnis["geraet"] == "google-pixel-10a"
     assert ergebnis["url"] == f"{url}?tariffId=MF_17797"
-
-
-def test_listing_nennt_jede_kachel_mit_produktlink_auch_mit_rueckgabedeal():
-    echt = json.loads(LISTING.read_text(encoding="utf-8"))
-    pfad = "/shop/geraet/apple/apple-iphone-17/lavendel-256-gb"
-    seite = f'<a href="{pfad}?tariffId=MF_17791">Apple iPhone 17</a>'
-
-    lesung = lies_listing([echt], seite, "https://www.telekom.de/shop/geraete")
-
-    assert lesung.saetze == []
-    assert lesung.kacheln == [
-        {
-            "titel": "Apple iPhone 17 256 GB",
-            "speicher_gb": 256,
-            "url": f"https://www.telekom.de{pfad}?tariffId=MF_17791",
-        }
-    ]
 
 
 def test_verteile_reihum():

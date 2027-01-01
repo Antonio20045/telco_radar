@@ -45,7 +45,6 @@ from bestand_pfad import lese_wurzel
 import telco_radar.collect.geraete as g
 from telco_radar.collect.geraete import sammle
 from telco_radar.geraete_config import Anbieter, Einstieg, QuellenConfig, lade_quellen
-from telco_radar.geraete_pipeline import FRIST_TAGESLAUF
 
 _FIX = Path(__file__).parent / "fixtures" / "geraete"
 _WURZEL = Path(__file__).parent.parent
@@ -183,15 +182,6 @@ def _erwarte_vollstaendigen_congstar_lauf(bilanz, produkt_urls):
         f"nicht alle {len(produkt_urls)} Produktseiten wurden gelesen "
         f"({bilanz.produkte_abgerufen} Produkte extrahiert)"
     )
-
-
-def test_congstar_bekommt_im_nachbau_von_lauf_53_einen_vollstaendigen_lauf(monkeypatch):
-    """End-to-End mit dem AUSGELIEFERTEN Budget (``FRIST_TAGESLAUF``, das
-    Stufe 0 gegen geraete.yml haelt). Deckt beide Teile der Abhilfe zusammen
-    ab: Reihenfolge UND groesseres Budget."""
-    frist = FRIST_TAGESLAUF
-    bilanz, produkt_urls = _congstar_bilanz(monkeypatch, frist)
-    _erwarte_vollstaendigen_congstar_lauf(bilanz, produkt_urls)
 
 
 def test_die_neue_reihenfolge_allein_reicht_schon_beim_alten_budget(monkeypatch):

@@ -14,30 +14,18 @@ berechnet 39,99 €).
 from __future__ import annotations
 
 import gzip
-import shutil
 from pathlib import Path
 
-import yaml
-from bestand_pfad import WURZEL, ZUSTAND, lese_wurzel
+from bestand_pfad import WURZEL, lese_wurzel
 
 from telco_radar import geraete_o2_anschluss as stufe_o2
-from telco_radar import geraete_pipeline, geraete_tarifwelt
+from telco_radar import geraete_tarifwelt
 from telco_radar.collect.geraete import o2
 from telco_radar.geraete_config import lade_katalog, lade_quellen
 from telco_radar.report.geraete_tco_view import aufbereiten
 from telco_radar.tco_model import Buendel
 
 HEUTE = "2026-11-21"
-O2_OHNE_ANTWORT = {
-    "name": "o2",
-    "typ": "netzbetreiber",
-    "methode": "o2_katalog",
-    "basis_url": "https://www.o2online.de",
-    "rate_limit_sekunden": 0,
-    "einstiege": [
-        {"url": "https://www.o2online.de/katalog", "label": "x", "kind": "buendel"}
-    ],
-}
 _FIX = Path(__file__).parent / "fixtures" / "geraete"
 _REDMI = _FIX / "o2_redmi17_tarifoptionen_20261121.json.gz"
 _URL = (
@@ -136,31 +124,6 @@ def test_restzeit_wie_bei_der_tarifwelt_mit_benannter_reserve():
     assert stufe_o2.frist(0) == voll - reserve
     assert stufe_o2.frist(voll - reserve) == 0
     assert stufe_o2.frist(voll) == 0
-
-
-def test_die_nachmessung_laeuft_nach_der_tarifwelt(tmp_path, monkeypatch):
-    """Reihenfolge im Gerätelauf: erst die Tarifwelt, dann die o2-Nachmessung."""
-    monkeypatch.delenv("TELCO_KLICK_ERGEBNISSE", raising=False)
-    folge: list[str] = []
-    monkeypatch.setattr(
-        geraete_tarifwelt,
-        "stufe",
-        lambda *a, **k: folge.append("tarifwelt") or {"status": "aus"},
-    )
-    monkeypatch.setattr(
-        geraete_pipeline, "o2_messe", lambda *a, **k: folge.append("o2") or 0
-    )
-    root = tmp_path / "repo"
-    (root / "config").mkdir(parents=True)
-    for name in ("geraete_katalog.yaml", "farben.yaml"):
-        shutil.copy(WURZEL / "config" / name, root / "config" / name)
-    (root / "config" / "geraete_quellen.yaml").write_text(
-        yaml.safe_dump({"anbieter": [O2_OHNE_ANTWORT]}), encoding="utf-8"
-    )
-    (root / "data" / "state").mkdir(parents=True)
-    shutil.copy(ZUSTAND / "tarife.jsonl", root / "data" / "state" / "tarife.jsonl")
-    geraete_pipeline.run_geraete_stage(root, {}, HEUTE, hole=lambda *a, **k: (404, ""))
-    assert folge == ["tarifwelt", "o2"]
 
 
 def test_beleg_nennt_das_messdatum_des_anschlusspreises():

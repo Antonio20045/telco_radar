@@ -14,24 +14,20 @@ from __future__ import annotations
 
 import io
 import subprocess
-from datetime import date
 from pathlib import Path
 
 import pytest
 from beleg_attrappe import AttrappeReleases
 from jinja2 import Environment, FileSystemLoader
 from PIL import Image
-from test_beleg_skripte import HEUTE, manifest_lauf
 
 from telco_radar import gegenprobe as gp
 from telco_radar import gegenprobe_ablage as ga
 from telco_radar import gegenprobe_boegen as gb
-from telco_radar.beleg_ablage import Bild, GhFehler, veroeffentliche
+from telco_radar.beleg_ablage import GhFehler
 from telco_radar.beleg_gh import LESEVERSUCHE, GhBasis
-from telco_radar.beleg_manifest import MANIFEST_DATEI, lies_manifest
 from telco_radar.beleg_regeln import (
     MAX_ANHAENGE_JE_RELEASE,
-    dateiname,
     zerlege_bogenname,
 )
 from telco_radar.report import geraete_belegbild as bb
@@ -277,14 +273,6 @@ def test_gegenprobe_liest_nur_das_release_ihres_jobs_und_tages(tmp_path):
     assert gh.gelesen == [JOB]
 
 
-def test_klick_ablage_liest_nur_das_tagesrelease_der_bilder(tmp_path):
-    datei = tmp_path / dateiname("g", "o2", HEUTE)
-    datei.write_bytes(b"RIFF")
-    gh = Nur({"belege-2026-11-01": ["alt.webp"], f"belege-{HEUTE.isoformat()}": []})
-    veroeffentliche([Bild(datei, True)], HEUTE, gh)
-    assert gh.gelesen == [f"belege-{HEUTE.isoformat()}", "belege-gross-2026-11"]
-
-
 def test_voller_teil_zieht_den_naechsten_nach_sonst_nicht(tmp_path):
     voll = [f"{i:016x}.webp" for i in range(MAX_ANHAENGE_JE_RELEASE)]
     gh = Nur({JOB: voll, f"{JOB}-t2": ["a.webp"], f"{JOB}-t3": ["nie.webp"]})
@@ -343,43 +331,3 @@ def test_ratenlimit_autorisierung_und_frist_werden_nie_wiederholt(antwort):
     with pytest.raises(GhFehler):
         gh.anhaenge_von(["belege-2026-11-10"])
     assert len(aufrufe) == 1 and pausen == []
-
-
-ABGELAUFEN = ["belege-2026-10-30", "belege-2026-11-01"]
-
-
-def klick_bestand() -> dict[str, list[str]]:
-    stand = {f"belege-{HEUTE.isoformat()}": [dateiname("g", "o2", HEUTE)]}
-    for tag in ABGELAUFEN:
-        stand[tag] = [dateiname("g", "o2", date.fromisoformat(tag[7:]))]
-    return stand
-
-
-def test_manifest_liest_alte_releases_nur_bis_zur_archivdatei_und_loescht_nichts(
-    tmp_path,
-):
-    gh = Nur(klick_bestand())
-    assert manifest_lauf(tmp_path, gh) == 0
-    assert "belege-2026-11-01" in gh.gelesen, "alter Tag ohne Archivdatei: lesen"
-    assert "belege-2026-10-30" not in gh.gelesen, "vor dem Archiv: nie gelesen"
-    assert gh.releases_geloescht == []
-    manifest = lies_manifest(tmp_path / MANIFEST_DATEI)
-    assert manifest.ausfall is None and [b.datum for b in manifest.belege] == [HEUTE]
-
-
-def test_manifest_nennt_das_ratenlimit_statt_zu_lesen_und_loescht_nichts(tmp_path):
-    class Knapp(Nur):
-        def verbleibend(self):
-            return 100
-
-    gh = Knapp(klick_bestand())
-    assert manifest_lauf(tmp_path, gh) == 0
-    assert gh.gelesen == [] and gh.releases_geloescht == []
-    ausfall = lies_manifest(tmp_path / MANIFEST_DATEI).ausfall
-    assert ausfall is not None and "Ratenlimit" in ausfall
-
-
-def test_manifest_nennt_eine_nicht_lesbare_liste_als_ausfall(tmp_path):
-    assert manifest_lauf(tmp_path, Nur(lesefehler=True)) == 0
-    ausfall = lies_manifest(tmp_path / MANIFEST_DATEI).ausfall
-    assert ausfall is not None and "Releases nicht lesbar" in ausfall

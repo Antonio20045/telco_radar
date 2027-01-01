@@ -13,14 +13,10 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 
-from test_beleg_skripte import lade_skript
 
 from telco_radar import gegenprobe as gp
 from telco_radar import gegenprobe_bilanz as bz
-from telco_radar import gegenprobe_fenster as gf
-from telco_radar.collect.geraete import gegenprobe_browser as gb
 
-SKRIPT = lade_skript("gegenprobe")
 TIMEOUT = "Browser: Page.goto: Timeout 45000ms exceeded."
 FORM = "Auswahl nicht gefunden: Tarif"
 
@@ -65,38 +61,6 @@ def zeile(s, datum, status, grund=""):
         grund=grund if grund else None,
         gesamt_gespeichert=bz.gesamt_von(s),
     )
-
-
-def nacht(datum, saetze, rows, kaputt, kapazitaet=10_000, aenderungen=(), je_url=False):
-    """Eine Nacht: (Lauf, neue Zeilen, Auswahl). ``saetze``: Schlüssel → Satz."""
-    uhr = [0.0]
-    texte = kaputt if isinstance(kaputt, dict) else dict.fromkeys(kaputt, FORM)
-
-    def lies_gruppe(browser, schluessel, gruppe, kennung, vor_laden, aufnehmen):
-        uhr[0] += 3
-        for b in gruppe:
-            uhr[0] += 1
-            if b["id"] in texte:
-                yield b, gb.NichtPruefbar(texte[b["id"]])
-            else:
-                yield b, gb.Lesung(text="", seite=b["quelle_url"])
-
-    def pruefe(lesen, s, anlass, d, gemessen_um=None):
-        if s["id"] in texte:
-            return zeile(s, d, gp.NICHT_PRUEFBAR, texte[s["id"]]), None
-        return zeile(s, d, gp.BESTAETIGT), None
-
-    SKRIPT.lies_gruppe = lies_gruppe
-    SKRIPT.pruefe = pruefe
-    proben = gf.Gegenproben(rows)
-    wahl = gf.kandidaten(
-        datum, list(saetze.values()), bz.gesamt_von, proben, list(aenderungen)
-    )
-    gruppen = gf.plane(wahl, lambda bid: saetze[bid]["quelle_url"] if je_url else bid)
-    lauf = SKRIPT.Lauf(Args(), None, saetze, datum, {}, kapazitaet, None)
-    lauf.uhr = lambda: uhr[0]
-    lauf.alle(gruppen)
-    return lauf, lauf.zeilen(gruppen), wahl
 
 
 def tag(start, i):

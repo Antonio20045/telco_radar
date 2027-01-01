@@ -50,7 +50,8 @@ from telco_radar.report.html import render_site; render_site(Path('/tmp/site'), 
 | `src/telco_radar/dedupe.py` | Seen-Store und Frischefilter |
 | `src/telco_radar/analyze/` | Analysten, Editor, Wettbewerb, Differenzierung, CTM |
 | `src/telco_radar/report/` | `render_site()`, Vorlagen, `style.css`, `app.js` (Vanilla JS) |
-| `src/telco_radar/geraete_pipeline.py`, `tco_model.py` | Tagesjob des Geräteradars, Rechnung der Geräte-Leitzahl |
+| `preise_holen.py`, `outputs/poc-daten/` | Täglicher Preislauf und seine Ergebnisse |
+| `src/telco_radar/tco_model.py` | Rechnung der Geräte-Leitzahl |
 | `data/state/`, `data/reports/` | Bot-Daten aus Actions; `site/` ist Bauausgabe, nicht im Repo |
 | `docs/umbau/plan.md`, `docs/umbau/pakete.md` | Umbauplan und Pakete; Fortschritt in `outputs/umbau-fortschritt.md` |
 

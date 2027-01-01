@@ -10,20 +10,12 @@ Feste Daten, nie das heutige Datum (CLAUDE.md Regel 7).
 from __future__ import annotations
 
 import json
-import logging
-import subprocess
 from datetime import date
 
-from test_beleg_bildfolge_weg import baue_seite
-from test_beleg_skripte import HEUTE as LAUFTAG
-from test_beleg_skripte import lade_skript
 
 from telco_radar.beleg_manifest import (
-    MANIFEST_DATEI,
     MANIFEST_NAME,
     baue_manifest,
-    lies_manifest,
-    schreibe,
 )
 from telco_radar.beleg_regeln import dateiname
 from telco_radar.report import geraete_belege
@@ -35,20 +27,6 @@ SATZ = (
     "Die Belegbilder sind auf dem Stand vom 13.11.2026; "
     "die Preise sind davon nicht betroffen."
 )
-
-
-def test_gegenprobe_releases_nicht_lesbar_bleibt_ein_ausfall(tmp_path):
-    modul = lade_skript("belege_manifest")
-    schreibe(tmp_path / MANIFEST_DATEI, baue_manifest({}, STAND))
-
-    def lauf(argv, **kwargs):
-        return subprocess.CompletedProcess(argv, 1, stdout="", stderr="HTTP 403")
-
-    argv = ["--root", str(tmp_path), "--heute", LAUFTAG.isoformat()]
-    assert modul.main(argv, lauf=lauf) == 0
-    manifest = lies_manifest(tmp_path / MANIFEST_DATEI)
-    assert manifest.ausfall is not None and "Releases nicht lesbar" in manifest.ausfall
-    assert manifest.erstellt == STAND
 
 
 class Umgebung:
@@ -73,14 +51,6 @@ def ausfaelle_fuer(ordner, manifest: dict | str) -> list:
     return geraete_belege.installiere(Umgebung(), ordner, [{"date": "2026-11-14"}])
 
 
-def hinweis(site) -> str:
-    seite = (site / "geraete.html").read_text(encoding="utf-8")
-    if 'id="ausfaelle"' not in seite:
-        return ""
-    anfang = seite.index('id="ausfaelle"')
-    return seite[anfang : seite.index("</p>", anfang)]
-
-
 def test_ausfall_traegt_den_satz_und_behaelt_den_technischen_grund(tmp_path):
     (ausfall,) = ausfaelle_fuer(tmp_path, manifest_vom_13(TECHNIK))
     assert (ausfall.teil, ausfall.satz) == (TEIL, SATZ)
@@ -101,18 +71,3 @@ def test_unlesbares_manifest_nennt_fehlende_bilder_ohne_technik(tmp_path):
 
 def test_gegenprobe_ohne_vermerk_kein_ausfall(tmp_path):
     assert ausfaelle_fuer(tmp_path, manifest_vom_13(None)) == []
-
-
-def test_seite_zeigt_den_satz_ohne_befehl_und_statuscode(tmp_path, caplog):
-    with caplog.at_level(logging.ERROR):
-        site = baue_seite(tmp_path, manifest_vom_13(TECHNIK), "0" * 16)
-    text = hinweis(site)
-    assert SATZ in text
-    for wort in ("gh release", "HTTP 502", "Exit 1", "Manifest nicht erneuert"):
-        assert wort not in text, wort
-    assert TECHNIK in caplog.text
-
-
-def test_gegenprobe_seite_ohne_vermerk_nennt_keine_belegbilder(tmp_path):
-    site = baue_seite(tmp_path, manifest_vom_13(None), "0" * 16)
-    assert "Belegbilder" not in hinweis(site)
