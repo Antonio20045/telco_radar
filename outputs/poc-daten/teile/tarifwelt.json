@@ -2,11 +2,11 @@
   "anbieter": "MediaMarkt/Saturn Tarifwelt",
   "modelle_soll": 42,
   "modelle_gelesen": 42,
-  "modelle_mit_zeilen": 29,
-  "zeilen": 550,
-  "zeilen_mit_gesamtkosten": 550,
+  "modelle_mit_zeilen": 28,
+  "zeilen": 531,
+  "zeilen_mit_gesamtkosten": 531,
   "luecken": {
-    "nicht lieferbar": 19,
+    "nicht lieferbar": 20,
     "aussortiert: Tarifname mit doppelkarte": 2,
     "aussortiert: Tarifname mit aktion": 2,
     "Uebersicht nicht lesbar": 1
@@ -33,8 +33,8 @@
     },
     "apple-iphone-17-pro-max": {
       "name": "Apple iPhone 17 Pro Max",
-      "zeilen": 14,
-      "zeilen_mit_gesamtkosten": 14,
+      "zeilen": 15,
+      "zeilen_mit_gesamtkosten": 15,
       "luecken_gruende": [
         "nicht lieferbar"
       ],
@@ -262,8 +262,8 @@
     },
     "xiaomi-15": {
       "name": "Xiaomi 15",
-      "zeilen": 15,
-      "zeilen_mit_gesamtkosten": 15,
+      "zeilen": 14,
+      "zeilen_mit_gesamtkosten": 14,
       "luecken_gruende": [],
       "fehler": []
     },
@@ -283,16 +283,18 @@
     },
     "xiaomi-17t": {
       "name": "Xiaomi 17T",
-      "zeilen": 21,
-      "zeilen_mit_gesamtkosten": 21,
+      "zeilen": 20,
+      "zeilen_mit_gesamtkosten": 20,
       "luecken_gruende": [],
       "fehler": []
     },
     "xiaomi-17t-pro": {
       "name": "Xiaomi 17T Pro",
-      "zeilen": 18,
-      "zeilen_mit_gesamtkosten": 18,
-      "luecken_gruende": [],
+      "zeilen": 0,
+      "zeilen_mit_gesamtkosten": 0,
+      "luecken_gruende": [
+        "nicht lieferbar"
+      ],
       "fehler": []
     },
     "xiaomi-redmi-17": {
@@ -558,7 +560,7 @@
       ]
     ],
     "media_markt": {
-      "sitemap_seiten": 66,
+      "sitemap_seiten": 62,
       "in_liste_nicht_in_sitemap": [
         [
           "apple",
@@ -577,10 +579,6 @@
         [
           "google",
           "pixel-10-pro"
-        ],
-        [
-          "google",
-          "pixel-11-pro-xl-trade-in"
         ],
         [
           "imoo",
@@ -619,10 +617,6 @@
           "galaxy-s26-aktion"
         ],
         [
-          "samsung",
-          "galaxy-watch9-lte"
-        ],
-        [
           "xiaomi",
           "18-pro"
         ],
@@ -657,14 +651,6 @@
         [
           "xiaomi",
           "redmi-note-17-5g"
-        ],
-        [
-          "xplora",
-          "lets-go-kinder-smartwatch"
-        ],
-        [
-          "xplora",
-          "x6-play-2nd-gen-e-sim"
         ]
       ]
     },

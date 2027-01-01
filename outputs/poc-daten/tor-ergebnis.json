@@ -1,16 +1,16 @@
 {
- "datum": "2026-12-31",
+ "datum": "2027-01-01",
  "urteil": "GRÜN",
  "tabelle": {
-  "zeilen_gesamt": 9694,
-  "zeilen_mit_gesamtkosten": 9622
+  "zeilen_gesamt": 8414,
+  "zeilen_mit_gesamtkosten": 8342
  },
  "zaehlbasis": {
-  "Vodafone": "44 Modelle mit Zeilen, frische Geräteliste 44, Leserliste 44 (api.vodafone.de), Stand 2026-12-31.",
-  "o2": "70 von 70 aus dem Katalog, Stand 2026-12-31.",
-  "Telekom": "55 von 55 aus der Shop-Liste, Stand 2026-12-31.",
-  "congstar": "32 von 34 aus der Sitemap (devices.xml), Stand 2026-12-31.",
-  "Tarifwelt": "29 von 42 aus der handgepflegten Modellliste, Stand 2026-12-31 - die Liste selbst ist ungeprüft (Regel 2)."
+  "Vodafone": "44 Modelle mit Zeilen, frische Geräteliste 44, Leserliste 44 (api.vodafone.de), Stand 2027-01-01.",
+  "o2": "70 von 70 aus dem Katalog, Stand 2027-01-01.",
+  "Telekom": "55 von 55 aus der Shop-Liste, Stand 2027-01-01.",
+  "congstar": "32 von 34 aus der Sitemap (devices.xml), Stand 2027-01-01.",
+  "Tarifwelt": "28 von 42 aus der handgepflegten Modellliste, Stand 2027-01-01 - die Liste selbst ist ungeprüft (Regel 2)."
  },
  "befunde": [
   {
@@ -41,7 +41,7 @@
    "regel": 4,
    "anbieter": "Telekom",
    "art": "OK",
-   "text": "Young-Zeilen: 811"
+   "text": "Young-Zeilen: 238"
   },
   {
    "regel": 4,
@@ -53,7 +53,7 @@
    "regel": 4,
    "anbieter": "Tarifwelt",
    "art": "OK",
-   "text": "Young-Zeilen: 40"
+   "text": "Young-Zeilen: 39"
   },
   {
    "regel": 4,
@@ -71,7 +71,7 @@
    "regel": 8,
    "anbieter": "alle",
    "art": "OK",
-   "text": "Alle Zahlen neu gezählt: 9694 Zeilen, 9622 mit Summe - stimmen mit Zusammenfassung und Teil-Dateien überein."
+   "text": "Alle Zahlen neu gezählt: 8414 Zeilen, 8342 mit Summe - stimmen mit Zusammenfassung und Teil-Dateien überein."
   },
   {
    "regel": 8,
@@ -95,7 +95,7 @@
    "regel": 1,
    "anbieter": "Vodafone",
    "art": "OK",
-   "text": "Zählbasis: 44 Modelle mit Zeilen, frische Geräteliste 44, Leserliste 44 (api.vodafone.de), Stand 2026-12-31."
+   "text": "Zählbasis: 44 Modelle mit Zeilen, frische Geräteliste 44, Leserliste 44 (api.vodafone.de), Stand 2027-01-01."
   },
   {
    "regel": 1,
@@ -107,7 +107,7 @@
    "regel": 1,
    "anbieter": "o2",
    "art": "OK",
-   "text": "Zählbasis: 70 von 70 aus dem Katalog, Stand 2026-12-31."
+   "text": "Zählbasis: 70 von 70 aus dem Katalog, Stand 2027-01-01."
   },
   {
    "regel": 1,
@@ -119,7 +119,7 @@
    "regel": 1,
    "anbieter": "Telekom",
    "art": "OK",
-   "text": "Zählbasis: 55 von 55 aus der Shop-Liste, Stand 2026-12-31."
+   "text": "Zählbasis: 55 von 55 aus der Shop-Liste, Stand 2027-01-01."
   },
   {
    "regel": 1,
@@ -143,7 +143,7 @@
    "regel": 1,
    "anbieter": "congstar",
    "art": "OK",
-   "text": "Zählbasis: 32 von 34 aus der Sitemap (devices.xml), Stand 2026-12-31."
+   "text": "Zählbasis: 32 von 34 aus der Sitemap (devices.xml), Stand 2027-01-01."
   },
   {
    "regel": 1,
@@ -215,6 +215,12 @@
    "regel": 1,
    "anbieter": "Tarifwelt",
    "art": "LUECKE",
+   "text": "Ohne Zeilen, benannt: xiaomi-17t-pro (17T Pro - nicht lieferbar)"
+  },
+  {
+   "regel": 1,
+   "anbieter": "Tarifwelt",
+   "art": "LUECKE",
    "text": "Ohne Zeilen, benannt: xiaomi-redmi-17 (Redmi 17 - nicht lieferbar)"
   },
   {
@@ -227,7 +233,7 @@
    "regel": 1,
    "anbieter": "Tarifwelt",
    "art": "OK",
-   "text": "Zählbasis: 29 von 42 aus der handgepflegten Modellliste, Stand 2026-12-31 - die Liste selbst ist ungeprüft (Regel 2)."
+   "text": "Zählbasis: 28 von 42 aus der handgepflegten Modellliste, Stand 2027-01-01 - die Liste selbst ist ungeprüft (Regel 2)."
   },
   {
    "regel": 2,
@@ -245,13 +251,13 @@
    "regel": 2,
    "anbieter": "congstar",
    "art": "LUECKE",
-   "text": "Sitemap nennt https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/, Übersicht nicht: aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-31))."
+   "text": "Sitemap nennt https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/, Übersicht nicht: aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2027-01-01))."
   },
   {
    "regel": 2,
    "anbieter": "congstar",
    "art": "LUECKE",
-   "text": "Sitemap nennt https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/, Übersicht nicht: aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2026-12-31))."
+   "text": "Sitemap nennt https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/, Übersicht nicht: aus dem Verkauf genommen, belegt (nicht in der Übersicht, Produktseite ohne Angebot (Leser des Laufs und Neuabruf 2027-01-01))."
   },
   {
    "regel": 2,
@@ -269,7 +275,7 @@
    "regel": 2,
    "anbieter": "Tarifwelt",
    "art": "OK",
-   "text": "Zweite Liste stimmt: Sitemap nennt 54 Smartphone-Modelle, 41 in der Modellliste (42 Einträge), 5 ausgeschlossen lieferbar, 3 ausgeschlossen belegt nicht lieferbar und 5 belegt nicht lieferbar (je benannte Lücke); 66 Sitemap-Seiten, davon 4 Aktionen und 8 Uhren benannt aussortiert."
+   "text": "Zweite Liste stimmt: Sitemap nennt 54 Smartphone-Modelle, 41 in der Modellliste (42 Einträge), 5 ausgeschlossen lieferbar, 3 ausgeschlossen belegt nicht lieferbar und 5 belegt nicht lieferbar (je benannte Lücke); 62 Sitemap-Seiten, davon 3 Aktionen und 5 Uhren benannt aussortiert."
   },
   {
    "regel": 2,
@@ -437,7 +443,7 @@
    "regel": 3,
    "anbieter": "Tarifwelt",
    "art": "OK",
-   "text": "Tarifwelt Samsung Galaxy S26 / Blue L: Shop-Summe 144.94 € + 24 x 24.99 € = 744.70 € stimmt mit der Tabelle überein."
+   "text": "Tarifwelt Samsung Galaxy S26 / Allnet Flat 20GB: Shop-Summe 395.93 € + 24 x 19.99 € = 875.69 € stimmt mit der Tabelle überein."
   },
   {
    "regel": 3,
@@ -455,7 +461,7 @@
    "regel": 3,
    "anbieter": "Telekom",
    "art": "OK",
-   "text": "Summen-Probe: 1346 von 1346 Raten-Zeilen mit Summe gegen die Shop-Summen (totalPrices) geprüft - alle bestanden."
+   "text": "Summen-Probe: 85 von 85 Raten-Zeilen mit Summe gegen die Shop-Summen (totalPrices) geprüft - alle bestanden."
   },
   {
    "regel": 3,
@@ -473,13 +479,2743 @@
    "regel": 7,
    "anbieter": "alle",
    "art": "LUECKE",
-   "text": "36 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Xiaomi 17 Ultra 512 GB starlit-green / MagentaMobil S', 'Telekom Xiaomi 17 Ultra 512 GB starlit-green / MagentaMobil S', 'Telekom Xiaomi 17 Ultra 512 GB starlit-green / MagentaMobil S']"
+   "text": "19 Zeilen verschwunden und mit gleichen Preisen neu benannt (Umbenennung/Schlüsselkorrektur, 1:1 gepaart): ['Telekom Apple iPhone 17e 256 GB schwarz / MagentaMobil XS', 'Telekom Apple iPhone 17e 256 GB schwarz / MagentaMobil S', 'Telekom Apple iPhone 17e 256 GB schwarz / MagentaMobil M']"
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi 17T Pro / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi 17T Pro / Allnet Flat 50GB (440c61) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi 17T Pro / Allnet Flat 50GB (722b21) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi 17T Pro / Magenta Mobil L 5G (0e7228) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi 17T Pro / Magenta Mobil L 5G (56fd45) (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi 17T Pro / Magenta Mobil M 5G (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi 17T Pro / Magenta Mobil XL 5G (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Telekom-Netz Xiaomi 17T Pro / Magenta Mobil XL Young 5G (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi 15 / Allnet Flat 20GB (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi 17T Pro / Allnet Flat 100GB (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi 17T Pro / Allnet Flat 200GB (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi 17T Pro / Allnet Flat 50GB (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi 17T Pro / Allnet Flat 75GB (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi 17T Pro / Mobil L (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi 17T Pro / Mobil M (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi 17T Pro / Mobil S (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi 17T Pro / Mobil XL (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · Vodafone-Netz Xiaomi 17T Pro / VF Allnet Unlimited Advanced 100 (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi 17T / Blue M (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, Modell aus dem Sortiment: Saturn/MediaMarkt · o2-Netz Xiaomi 17T Pro / Mobile Unlimited M Promo (steht nicht mehr in der Shop-Liste)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 13 (Erneuert Basic) / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 13 (Erneuert Basic) / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 13 (Erneuert Basic) / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 13 (Erneuert Basic) / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 13 (Erneuert Basic) / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 13 (Erneuert Basic) / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 14 (Erneuert Premium) / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 14 (Erneuert Premium) / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 14 (Erneuert Premium) / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 14 (Erneuert Premium) / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 14 (Erneuert Premium) / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 14 (Erneuert Premium) / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 14 (Erneuert Premium) / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 15 Erneuert / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 15 Erneuert / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 15 Erneuert / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 15 Erneuert / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 15 Erneuert / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 15 Erneuert / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 15 Erneuert / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 15 Erneuert / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 15 Erneuert / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 16 / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 16 / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 16 / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 16 / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 16 / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 16 / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 16 / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 16 / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 16 / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 16 Plus / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 16 Plus / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 16 Plus / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 16 Plus / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 16 Plus / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 16 Plus / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 16 Plus / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 16 Plus / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro Max / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro Max / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro Max / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro Max / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro Max / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro Max / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro Max / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro Max / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17 Pro Max / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17e / MagentaMobil L - Leser des Laufs hat frisch gemessen: Farbe schwarz in der Produktantwort nicht vorrätig (angeboten: [])."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17e / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Farbe schwarz in der Produktantwort nicht vorrätig (angeboten: [])."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17e / MagentaMobil M - Leser des Laufs hat frisch gemessen: Farbe schwarz in der Produktantwort nicht vorrätig (angeboten: [])."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17e / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Farbe schwarz in der Produktantwort nicht vorrätig (angeboten: [])."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17e / MagentaMobil S - Leser des Laufs hat frisch gemessen: Farbe schwarz in der Produktantwort nicht vorrätig (angeboten: [])."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17e / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Farbe schwarz in der Produktantwort nicht vorrätig (angeboten: [])."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17e / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Farbe schwarz in der Produktantwort nicht vorrätig (angeboten: [])."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17e / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Farbe schwarz in der Produktantwort nicht vorrätig (angeboten: [])."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 17e / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Farbe schwarz in der Produktantwort nicht vorrätig (angeboten: [])."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 18 Pro / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 18 Pro / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 18 Pro / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 18 Pro / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 18 Pro / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 18 Pro / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 18 Pro / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 18 Pro / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 18 Pro / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 18 Pro Max / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 18 Pro Max / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 18 Pro Max / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 18 Pro Max / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 18 Pro Max / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 18 Pro Max / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 18 Pro Max / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 18 Pro Max / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone 18 Pro Max / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Air / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Duo / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Duo / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Duo / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Duo / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Duo / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Duo / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Duo / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Duo / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Apple iPhone Duo / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Fairphone (Gen. 6+) / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Fairphone (Gen. 6+) / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Fairphone (Gen. 6+) / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Fairphone (Gen. 6+) / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Fairphone (Gen. 6+) / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Fairphone (Gen. 6+) / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Fairphone (Gen. 6+) / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Fairphone (Gen. 6+) / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Fairphone (Gen. 6+) / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Fairphone 6 / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Fairphone 6 / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Fairphone 6 / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Fairphone 6 / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 10a / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 10a / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 10a / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 10a / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 10a / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 10a / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 10a / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 10a / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 10a / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro Fold / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro Fold / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro Fold / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro Fold / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro Fold / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro Fold / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro Fold / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro Fold / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro Fold / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro XL / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro XL / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro XL / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro XL / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro XL / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro XL / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro XL / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Google Pixel 11 Pro XL / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Leica Leitzphone powered by Xiaomi / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Leica Leitzphone powered by Xiaomi / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Leica Leitzphone powered by Xiaomi / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Leica Leitzphone powered by Xiaomi / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Leica Leitzphone powered by Xiaomi / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Leica Leitzphone powered by Xiaomi / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Leica Leitzphone powered by Xiaomi / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Leica Leitzphone powered by Xiaomi / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Leica Leitzphone powered by Xiaomi / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Nothing Phone (4a) Pro / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Nothing Phone (4a) Pro / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Nothing Phone (4a) Pro / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Nothing Phone (4a) Pro / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Nothing Phone (4a) Pro / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Nothing Phone (4a) Pro / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Nothing Phone (4a) Pro / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Nothing Phone (4a) Pro / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Nothing Phone (4a) Pro / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A17 5G / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A17 5G / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A17 5G / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A26 5G / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A26 5G / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A26 5G / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A26 5G / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A26 5G / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A26 5G / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A26 5G / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A27 / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A27 / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A27 / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A27 / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A27 / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A27 / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A37 5G / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A37 5G / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A37 5G / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A37 5G / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A37 5G / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A37 5G / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A37 5G / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A37 5G / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A56 EE / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A56 EE / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A56 EE / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A56 EE / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A56 EE / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A57 5G / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy A57 5G / MagentaMobil L Young (Telekom Samsung Galaxy A57 5G XS: Ratenstufe 12 fehlt)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy A57 5G / MagentaMobil M (Telekom Samsung Galaxy A57 5G XS: Ratenstufe 12 fehlt)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy A57 5G / MagentaMobil M Young (Telekom Samsung Galaxy A57 5G XS: Ratenstufe 12 fehlt)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy A57 5G / MagentaMobil S (Telekom Samsung Galaxy A57 5G XS: Ratenstufe 12 fehlt)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A57 5G / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy A57 5G / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy A57 5G / MagentaMobil XS (Telekom Samsung Galaxy A57 5G XS: Ratenstufe 12 fehlt)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S25 / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S25 / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S25 / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S25 / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S25 / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S25 / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S25 / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S25 / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S25 / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S25 FE / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S25 FE / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S25 FE / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S25 FE / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S25 FE / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S25 FE / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S25 FE / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S25 FE / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S25 FE / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26 / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26 / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26 / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26 / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26 / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26 / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26 / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26 / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26 / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy S26 FE 128 GB Enterprise Edition / MagentaMobil L (Telekom Samsung Galaxy S26 FE 128 GB Enterprise Edition XS: Ratenstufe 12 fehlt)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy S26 FE 128 GB Enterprise Edition / MagentaMobil L Young (Telekom Samsung Galaxy S26 FE 128 GB Enterprise Edition XS: Ratenstufe 12 fehlt)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy S26 FE 128 GB Enterprise Edition / MagentaMobil M (Telekom Samsung Galaxy S26 FE 128 GB Enterprise Edition XS: Ratenstufe 12 fehlt)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy S26 FE 128 GB Enterprise Edition / MagentaMobil M Young (Telekom Samsung Galaxy S26 FE 128 GB Enterprise Edition XS: Ratenstufe 12 fehlt)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy S26 FE 128 GB Enterprise Edition / MagentaMobil S (Telekom Samsung Galaxy S26 FE 128 GB Enterprise Edition XS: Ratenstufe 12 fehlt)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy S26 FE 128 GB Enterprise Edition / MagentaMobil S Young (Telekom Samsung Galaxy S26 FE 128 GB Enterprise Edition XS: Ratenstufe 12 fehlt)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy S26 FE 128 GB Enterprise Edition / MagentaMobil XL (Telekom Samsung Galaxy S26 FE 128 GB Enterprise Edition XS: Ratenstufe 12 fehlt)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy S26 FE 128 GB Enterprise Edition / MagentaMobil XL Young (Telekom Samsung Galaxy S26 FE 128 GB Enterprise Edition XS: Ratenstufe 12 fehlt)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Samsung Galaxy S26 FE 128 GB Enterprise Edition / MagentaMobil XS (Telekom Samsung Galaxy S26 FE 128 GB Enterprise Edition XS: Ratenstufe 12 fehlt)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26 Ultra / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26 Ultra / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26 Ultra / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26 Ultra / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26 Ultra / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26 Ultra / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26 Ultra / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26 Ultra / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26 Ultra / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26+ / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26+ / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26+ / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26+ / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26+ / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26+ / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26+ / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26+ / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy S26+ / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy XCover7 Enterprise Edition / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy XCover7 Enterprise Edition / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy XCover7 Enterprise Edition / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy XCover7 Enterprise Edition / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy XCover7 Enterprise Edition / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy XCover7 Pro Enterprise Edition / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy XCover7 Pro Enterprise Edition / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy XCover7 Pro Enterprise Edition / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy XCover7 Pro Enterprise Edition / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy XCover7 Pro Enterprise Edition / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy XCover7 Pro Enterprise Edition / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy XCover7 Pro Enterprise Edition / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy XCover7 Pro Enterprise Edition / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy XCover7 Pro Enterprise Edition / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Flip8 / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Flip8 / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Flip8 / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Flip8 / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Flip8 / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Flip8 / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Flip8 / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Flip8 / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Flip8 / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold7 / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold7 / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold7 / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold7 / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold7 / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold7 / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold7 / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold7 / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold7 / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold8 / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold8 / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold8 / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold8 / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold8 / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold8 Ultra / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold8 Ultra / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold8 Ultra / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold8 Ultra / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold8 Ultra / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold8 Ultra / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold8 Ultra / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold8 Ultra / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Samsung Galaxy Z Fold8 Ultra / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, belegter Wegfall: Telekom Telekom T Phone 3 / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, belegter Wegfall: Telekom Telekom T Phone 3 / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, belegter Wegfall: Telekom Telekom T Phone 3 / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, belegter Wegfall: Telekom Telekom T Phone 3 Pro / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, belegter Wegfall: Telekom Telekom T Phone 3 Pro / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Telekom T Phone 3 Pro / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Xiaomi 17 Ultra / MagentaMobil L (Telekom Xiaomi 17 Ultra XS: Ratenstufe 12 fehlt)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Xiaomi 17 Ultra / MagentaMobil L Young (Telekom Xiaomi 17 Ultra XS: Ratenstufe 12 fehlt)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17 Ultra / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17 Ultra / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Xiaomi 17 Ultra / MagentaMobil S (Telekom Xiaomi 17 Ultra XS: Ratenstufe 12 fehlt)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17 Ultra / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, in der Lückenliste benannt: Telekom Xiaomi 17 Ultra / MagentaMobil XL (Telekom Xiaomi 17 Ultra XS: Ratenstufe 12 fehlt)."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17 Ultra / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17 Ultra / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17T / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17T / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17T / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17T / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17T / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17T / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17T / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17T / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17T / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17T Pro / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17T Pro / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17T Pro / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17T Pro / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17T Pro / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17T Pro / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17T Pro / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17T Pro / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 17T Pro / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 18 Pro / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 18 Pro / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 18 Pro / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 18 Pro / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 18 Pro / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 18 Pro / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 18 Pro / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 18 Pro / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 18 Pro / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 18 Pro Max / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 18 Pro Max / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 18 Pro Max / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 18 Pro Max / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 18 Pro Max / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 18 Pro Max / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 18 Pro Max / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 18 Pro Max / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi 18 Pro Max / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi 17 5G / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi 17 5G / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi 17 5G / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi 17 5G / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi 17 5G / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 5G / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 5G / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 5G / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 5G / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 5G / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 5G / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 5G / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 Pro 5G / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 Pro 5G / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 Pro 5G / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 Pro 5G / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 Pro 5G / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 Pro 5G / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 Pro 5G / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 Pro 5G / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 Pro 5G / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 Pro Max 5G / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 Pro Max 5G / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 Pro Max 5G / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 Pro Max 5G / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 Pro Max 5G / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 Pro Max 5G / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 Pro Max 5G / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom Xiaomi Redmi Note 17 Pro Max 5G / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, belegter Wegfall: Telekom motorola edge 70 fusion / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "2 Zeilen verschwunden, belegter Wegfall: Telekom motorola edge 70 fusion / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola edge 70 fusion / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola edge 70 fusion / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola edge 70 fusion / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola edge 70 fusion / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, belegter Wegfall: Telekom motorola edge 70 fusion / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, belegter Wegfall: Telekom motorola edge 70 fusion / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola edge 70 fusion / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, belegter Wegfall: Telekom motorola moto g37 / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "1 Zeilen verschwunden, belegter Wegfall: Telekom motorola moto g37 / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola moto g37 / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola moto g37 / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola signature / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola signature / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola signature / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola signature / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola signature / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola signature / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola signature / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola signature / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola signature / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola signature 27 / MagentaMobil L - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola signature 27 / MagentaMobil L Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola signature 27 / MagentaMobil M - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola signature 27 / MagentaMobil M Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola signature 27 / MagentaMobil S - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola signature 27 / MagentaMobil S Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola signature 27 / MagentaMobil XL - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola signature 27 / MagentaMobil XL Young - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "LUECKE",
+   "text": "3 Zeilen verschwunden, belegter Wegfall: Telekom motorola signature 27 / MagentaMobil XS - Leser des Laufs hat frisch gemessen: Ratenstufe 12 fehlt in der Produktantwort."
   },
   {
    "regel": 7,
    "anbieter": "alle",
    "art": "OK",
    "text": "Keine Preisänderung über 25 % bei gleichen Zeilen."
+  },
+  {
+   "regel": 7,
+   "anbieter": "alle",
+   "art": "OK",
+   "text": "1 neue Zeilen gegenüber gestern (neue Modelle oder neu gelesene Kombinationen, Umbenennungen nicht mitgezählt)."
   }
  ]
 }
