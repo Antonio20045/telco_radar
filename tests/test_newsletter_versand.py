@@ -10,6 +10,7 @@ Zwei Fehler sind hier teurer als alle anderen:
     statt das zuzulassen.
 """
 
+import importlib
 import json
 import sys
 from datetime import UTC, datetime, timezone
@@ -17,7 +18,6 @@ from pathlib import Path
 
 import pytest
 from bestand_pfad import lese_wurzel
-from test_waechter import projekt
 
 from telco_radar.newsletter import store as st
 from telco_radar.newsletter import subscription as sub
@@ -33,9 +33,8 @@ JETZT = datetime(2026, 7, 15, 12, tzinfo=UTC)
 WURZEL = Path(__file__).resolve().parents[1]
 
 
-waechter_leck = sys.modules["waechter_leck"]
-
-__all__ = ["projekt"]
+sys.path.insert(0, str(WURZEL / "scripts"))
+waechter_leck = importlib.import_module("waechter_leck")
 
 
 @pytest.fixture(scope="module")

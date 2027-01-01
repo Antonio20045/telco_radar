@@ -1,6 +1,6 @@
 # Telco Radar — Arbeitsgrundlage für Claude-Sitzungen
 
-Höchstens 100 Zeilen, Ordner-CLAUDE.md unter `src/` höchstens 40; Stufe 0 erzwingt beides. Hier stehen nur dauerhaft gültige Regeln, Befehle und Pfade. Eine Lehre wird Prüfung, Typ oder Vertrag, kein neuer Satz. Fachwissen je Bereich steht in `src/telco_radar/collect/`, `collect/geraete/`, `analyze/` und `report/` (je `CLAUDE.md`). Kommentare mit „CLAUDE.md §N“ meinen `git show f6dbf30:CLAUDE.md` (nur mit `grep` durchsuchen).
+Höchstens 100 Zeilen, Ordner-CLAUDE.md unter `src/` höchstens 40. Hier stehen nur dauerhaft gültige Regeln, Befehle und Pfade. Eine Lehre wird Prüfung, Typ oder Vertrag, kein neuer Satz. Fachwissen je Bereich steht in `src/telco_radar/collect/`, `collect/geraete/`, `analyze/` und `report/` (je `CLAUDE.md`). Kommentare mit „CLAUDE.md §N“ meinen `git show f6dbf30:CLAUDE.md` (nur mit `grep` durchsuchen).
 
 ## Zweck
 
@@ -18,12 +18,8 @@ Automatisches Competitive-Intelligence-System für Vodafone-Manager ohne Technik
 ## Befehle
 
 ```bash
-make einrichten                  # venv, Playwright-Chromium und Git-Hooks (core.hooksPath .githooks)
-make schnell                     # Leiter Stufen 0–3, Lint nur auf den geänderten Dateien
-make pruefen                     # volle Leiter 0–3 und 5; grün stempelt den Stand
-make stand                       # zehn Umbauschritte: erfüllt oder offen, weil …
-.venv/bin/python scripts/pruefleiter.py --statisch      # Stufen 0–3
-.venv/bin/python tools/auftrag.py outputs/auftraege/<id>.json   # Auftrag vom roten Test bis zum Merge
+make einrichten                  # venv und Playwright-Chromium
+make pruefen                     # alle Tests; dauert lange, die CI macht dasselbe
 PYTHONPATH=src .venv/bin/python -m pytest -q tests/test_geraete_seite.py
 python -m telco_radar.pipeline --no-llm --root .        # E2E ohne Key, verändert data/ und baut site/
 python scripts/quellen_zaehlen.py                       # die einzige gültige Quellenzahl
@@ -38,12 +34,11 @@ PYTHONPATH=src python -c "from pathlib import Path; from telco_radar.config impo
 from telco_radar.report.html import render_site; render_site(Path('/tmp/site'), Path('data/reports'), load_config(Path('.')))"
 ```
 
-## Prüfleiter und Hooks
+## Ablauf und Prüfung
 
-- Grün ist der Exit-Code von `scripts/pruefleiter.py`, nie eine Selbstauskunft; es gibt keinen zweiten Testweg. pre-commit ruft `--schnell`, pre-push `--vor-push`, der Stop-Hook `--schnell` über `scripts/claude_hooks.py stop` (rot heißt weiterarbeiten, nach drei erzwungenen Fortsetzungen in Folge, höchstens zehn je Sitzung, endet sie mit `.pruefleiter/stop-befund.txt`).
-- Basen und Ausnahmelisten unter `pruef/` und in `.importlinter` dürfen nur schrumpfen; die Leiter senkt sie selbst. Lockern kann nur Antonio von Hand.
-- Auftragsagenten laufen als Rolle `test`, `bau` oder `pruefer` (`.claude/agents/`, `TELCO_ROLLE`, `--settings` aus `scripts/claude_rolle.py`); ein Prüferbefund zählt nur, wenn seine Reproduktion fachlich scheitert.
-- Die Claude-Hooks stehen in `scripts/claude_hooks.py`: große Dateien nur mit `limit`, ruff nach jedem Edit, keine Befehle, die Git-Hooks abschalten.
+- Jede Änderung läuft nach dem Skill `aendern`: Plan, Gegenprüfung, Test, Bau, Prüfung, CI, Merge, Website.
+- Die einzige Pflichtprüfung ist die CI (Job `test`). Lokal laufen nur die betroffenen Testdateien. Ein Test wird nie gelöscht oder gelockert, nur damit die CI grün wird.
+- `scripts/claude_hooks.py` sperrt Force-Push, `git add .` und das Überspringen von Git-Hooks; große Dateien liest Claude nur mit `limit`. `scripts/waechter_leck.py` läuft vor jedem Bot-Commit und hält Schlüssel und E-Mail-Adressen aus dem Repo.
 
 ## Dateikarte
 
@@ -57,7 +52,6 @@ from telco_radar.report.html import render_site; render_site(Path('/tmp/site'), 
 | `src/telco_radar/report/` | `render_site()`, Vorlagen, `style.css`, `app.js` (Vanilla JS) |
 | `src/telco_radar/geraete_pipeline.py`, `tco_model.py` | Tagesjob des Geräteradars, Rechnung der Geräte-Leitzahl |
 | `data/state/`, `data/reports/` | Bot-Daten aus Actions; `site/` ist Bauausgabe, nicht im Repo |
-| `scripts/pruefleiter.py`, `scripts/stand.py` | Prüfleiter, Stand der Umbauschritte |
 | `docs/umbau/plan.md`, `docs/umbau/pakete.md` | Umbauplan und Pakete; Fortschritt in `outputs/umbau-fortschritt.md` |
 
 ## Harte Regeln

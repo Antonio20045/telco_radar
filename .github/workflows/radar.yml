@@ -72,8 +72,7 @@ jobs:
     # then, a long timeout is headroom, not a safety net.
     #
     # WER DIESE ZAHL AENDERT, AENDERT `job_frist_sekunden` IN
-    # config/settings.yaml MIT (= minuten * 60). Stufe 0 haelt beide
-    # gegeneinander: scripts/waechter_vertraege.py.
+    # config/settings.yaml MIT (= minuten * 60).
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4

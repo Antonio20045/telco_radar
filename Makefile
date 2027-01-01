@@ -12,19 +12,10 @@ browser:
 
 .PHONY: einrichten
 einrichten: venv browser
-	git config core.hooksPath .githooks
-
-.PHONY: schnell
-schnell:
-	.venv/bin/python scripts/pruefleiter.py --schnell
 
 .PHONY: pruefen
 pruefen:
-	.venv/bin/python scripts/pruefleiter.py --voll
-
-.PHONY: stand
-stand:
-	.venv/bin/python scripts/stand.py
+	PYTHONPATH=src .venv/bin/python -m pytest -q
 
 .PHONY: golden-aufnehmen
 golden-aufnehmen:

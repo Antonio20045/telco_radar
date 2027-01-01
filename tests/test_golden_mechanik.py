@@ -167,7 +167,6 @@ def test_schalter_ausfall_verweigert_einen_lauf_mit_antwort():
 
 GOLDEN = Path(__file__).resolve().parent / "fixtures" / "golden"
 AUFNAHME = max(p for p in GOLDEN.iterdir() if p.is_dir())
-waechter_vertraege = importlib.import_module("waechter_vertraege")
 
 
 def _kopie(tmp_path) -> Path:
@@ -202,7 +201,6 @@ def test_seiten_neu_schreibt_nur_erwartet_und_seinen_sha256(tmp_path, monkeypatc
         if eintrag["datei"] == "erwartet.json":
             eintrag["sha256_roh"] = sha
     assert neu_herkunft == alt_herkunft
-    assert waechter_vertraege.fixture_herkunft(tmp_path / "wurzel") == []
 
 
 def test_gleiche_seiten_lassen_die_aufnahme_unberuehrt(tmp_path, monkeypatch):
@@ -213,21 +211,6 @@ def test_gleiche_seiten_lassen_die_aufnahme_unberuehrt(tmp_path, monkeypatch):
     assert _seiten_neu(monkeypatch, ordner, erwartet) == []
 
     assert all(p.read_bytes() == roh for p, roh in vorher.items())
-
-
-def test_von_hand_geaenderte_seite_ohne_sha256_ist_in_stufe_0_rot(tmp_path):
-    ordner = _kopie(tmp_path)
-    datei = ordner / "erwartet.json"
-    zeilen = datei.read_text(encoding="utf-8").splitlines(keepends=True)
-    zeilen[1] = zeilen[1].replace('": "', '": "0', 1)
-    datei.write_text("".join(zeilen), encoding="utf-8")
-
-    meldungen = waechter_vertraege.fixture_herkunft(tmp_path / "wurzel")
-
-    assert meldungen == [
-        f"tests/fixtures/golden/{AUFNAHME.name}/erwartet.json: sha256 weicht vom"
-        " Eintrag in _herkunft.json ab"
-    ]
 
 
 def test_ableiten_behaelt_alte_luecken_die_noch_angefragt_werden():

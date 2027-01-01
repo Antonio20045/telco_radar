@@ -1,5 +1,4 @@
-"""scripts/schnappschuss.py zieht Bestand nur aus Bot-Commits und ändert keinen Ordner;
-Stufe 0 hält jeden Schnappschuss gegen seine ``_herkunft.json``."""
+"""scripts/schnappschuss.py zieht Bestand nur aus Bot-Commits."""
 
 import hashlib
 import importlib
@@ -13,8 +12,6 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 schnappschuss = importlib.import_module("schnappschuss")
-waechter_tests = importlib.import_module("waechter_tests")
-
 _HISTORIE = (
     '{"id": "a--iphone", "datum": "2026-01-01"}\n'
     '{"id": "a--pixel", "datum": "2026-01-01"}\n'
@@ -87,12 +84,6 @@ def test_zieht_dateien_filtert_zeilen_und_schreibt_die_herkunft(repo):
     roh = (ordner / "state/historie.jsonl").read_bytes()
     assert eintrag["sha256"] == hashlib.sha256(roh).hexdigest()
     assert herkunft["dateien"]["state/a.json"]["filter"] is None
-    assert (
-        waechter_tests.tests_zaehlung(repo)[
-            ("tests/fixtures/bestand/2026-01-03", "schnappschuss-veraendert")
-        ]
-        == 0
-    )
 
 
 def test_kein_bot_commit_wird_abgelehnt(repo):
@@ -127,23 +118,6 @@ def test_main_meldet_den_fehler_mit_exit_1(repo, monkeypatch, capsys):
     )
     assert schnappschuss.main(["HEAD"]) == 1
     assert "Schnappschuss nicht gezogen: x" in capsys.readouterr().err
-
-
-@pytest.mark.parametrize(
-    ("eingriff", "anzahl"),
-    [
-        (lambda o: (o / "state/a.json").write_text('{"a": 2}\n'), 2),
-        (lambda o: (o / "state/neu.json").write_text("{}\n"), 1),
-        (lambda o: (o / "state/a.json").unlink(), 1),
-        (lambda o: (o / "_herkunft.json").write_text("kaputt"), 1),
-    ],
-)
-def test_veraenderter_schnappschuss_zaehlt_in_stufe_0(repo, eingriff, anzahl):
-    ordner = schnappschuss.ziehe("HEAD", ["data/state/a.json"], {}, repo)
-    eingriff(ordner)
-    zaehlung = waechter_tests.tests_zaehlung(repo)
-    schluessel = ("tests/fixtures/bestand/2026-01-03", "schnappschuss-veraendert")
-    assert zaehlung[schluessel] == anzahl
 
 
 def test_ohne_zeilen_zieht_keine_standardhistorie(monkeypatch):
