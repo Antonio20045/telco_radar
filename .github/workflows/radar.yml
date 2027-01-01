@@ -256,10 +256,8 @@ jobs:
             fi
           fi
 
-      - name: Trigger Render deploy
+      - name: Confirm live HTML
         if: ${{ !cancelled() && steps.commit.outcome == 'success' && github.event.inputs.sources_only != 'true' && github.event.inputs.inspect_sources == '' }}
-        env:
-          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
         run: scripts/render_deploy.sh index.html
 
       - name: Newsletter anstossen

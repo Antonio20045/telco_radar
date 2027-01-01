@@ -44,10 +44,8 @@ jobs:
         env:
           PYTHONPATH: src
         run: python -m telco_radar.report.bauen --root .
-      # Seit 04.12.2026 liegt `site/` nicht im Repo: Render baut die Seite beim
-      # Deploy selbst (scripts/render_bau.py). Der Bau oben ist die Probe, gegen
+      # Seit 04.12.2026 liegt `site/` nicht im Repo: Render baut die Seite bei jedem
+      # Commit auf main selbst (scripts/render_bau.py). Der Bau oben ist die Probe, gegen
       # die render_deploy.sh den Live-Stand Byte fuer Byte vergleicht.
-      - name: Deploy and confirm live HTML
-        env:
-          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+      - name: Confirm live HTML
         run: scripts/render_deploy.sh geraete.html

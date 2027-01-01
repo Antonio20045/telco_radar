@@ -68,14 +68,14 @@ Der Workflow [`radar.yml`](.github/workflows/radar.yml) läuft **jeden Montag 05
 
 1. Pipeline ausführen
 2. State (`data/`) und generierte Website (`site/`) zurück ins Repo committen
-3. Render-Deploy anstoßen (Deploy Hook)
+3. Warten, bis die Website den neuen Stand ausliefert
 
 Die Website läuft als **Render Static Site** (Publish Directory `site`, kein Build-Command nötig). Statische Sites liegen auf Renders CDN: **kein Spin-down, keine Kaltstarts, kostenlos.**
 
 ### Einmalige Einrichtung
 
 1. **Secret setzen:** *Settings → Secrets and variables → Actions* → `ANTHROPIC_API_KEY` = dein Anthropic-API-Key. Ohne Key läuft alles trotzdem — es erscheint dann ein Roh-Digest statt des analysierten Briefings.
-2. **Render:** Neue *Static Site* vom Repo (Branch `main`, Publish Directory `site`). Den *Deploy Hook* aus den Render-Settings als GitHub-Secret `RENDER_DEPLOY_HOOK` hinterlegen, damit jeder Radar-Lauf sofort deployt.
+2. **Render:** Neue *Static Site* vom Repo (Branch `main`, Publish Directory `site`). *Auto-Deploy* steht auf „On Commit“: Render baut jeden Commit auf `main` von selbst.
 
 ## Konfiguration
 
