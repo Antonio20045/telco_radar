@@ -18,7 +18,7 @@ Galaxy Z Flip8 XS). Der Leser legte sie nach einem Versuch als
 `keine_zeilen` ab, statt sie wie einen reinen Serverfehler
 (Lauf #13) begrenzt zu wiederholen.
 
-Reparatur allgemein: `SeiteOhneTarif` (leere Tarif-ID oder
+Reparatur allgemein: `UnvollstaendigeSeite` (leere Tarif-ID oder
 fehlender Tarifname) wird begrenzt mit Pause wiederholt, gleiche
 Adresse und Kennung. Bleibt die Antwort tariflos, bleibt es
 `keine_zeilen` und damit ROT - kein Wegfall-Beleg, Tor nicht
@@ -72,7 +72,7 @@ def _seite_html(tarif_id, tarif_name="MagentaMobil M Young"):
 
 def test_leere_tarif_id_ist_seite_ohne_tarif():
     lauf = telekom_lauf.Lauf("Test")
-    with pytest.raises(telekom_lauf.SeiteOhneTarif,
+    with pytest.raises(telekom_lauf.UnvollstaendigeSeite,
                        match="Seite nennt Tarif '' statt MF_17737"):
         telekom_lauf._telekom_seite(
             _seite_html(""), URL, "MF_17737", "M Young", lauf,
@@ -85,7 +85,7 @@ def test_leere_tarif_id_ist_seite_ohne_tarif():
 
 def test_fehlender_tarifname_ist_seite_ohne_tarif():
     lauf = telekom_lauf.Lauf("Test")
-    with pytest.raises(telekom_lauf.SeiteOhneTarif,
+    with pytest.raises(telekom_lauf.UnvollstaendigeSeite,
                        match="keinen Tarifnamen"):
         telekom_lauf._telekom_seite(
             _seite_html("MF_17737", ""), URL, "MF_17737", "M Young",
@@ -100,7 +100,7 @@ def test_anderer_tarif_ist_keine_unvollstaendige_antwort():
             _seite_html("MF_17791", "MagentaMobil M"), URL,
             "MF_17737", "M Young", lauf,
             "Samsung Galaxy A37 5G", "samsung-galaxy-a37-5g")
-    assert not isinstance(fehler.value, telekom_lauf.SeiteOhneTarif)
+    assert not isinstance(fehler.value, telekom_lauf.UnvollstaendigeSeite)
 
 
 # ----------------------------------------------------------------------
@@ -142,7 +142,7 @@ def _lesen(seite, pausen):
 
 
 def test_tariflos_voruebergehend_wird_wiederholt(monkeypatch):
-    ergebnisse = [telekom_lauf.SeiteOhneTarif(
+    ergebnisse = [telekom_lauf.UnvollstaendigeSeite(
                       "Seite nennt Tarif '' statt MF_17737"),
                   ["buendel"]]
 
@@ -167,14 +167,14 @@ def test_tariflos_voruebergehend_wird_wiederholt(monkeypatch):
 
 def test_tariflos_dauerhaft_bleibt_keine_zeilen(monkeypatch):
     def seite_lesen(*args):
-        raise telekom_lauf.SeiteOhneTarif(
+        raise telekom_lauf.UnvollstaendigeSeite(
             "Telekom Samsung Galaxy A37 5G M Young: "
             "Seite nennt Tarif '' statt MF_17737")
 
     monkeypatch.setattr(telekom_browser, "_telekom_seite", seite_lesen)
     seite = _Seite([_Antwort(200, "leer")] * 3)
     pausen = []
-    with pytest.raises(telekom_lauf.SeiteOhneTarif,
+    with pytest.raises(telekom_lauf.UnvollstaendigeSeite,
                        match="Seite nennt Tarif ''"):
         _lesen(seite, pausen)
     assert len(seite.adressen) == telekom_browser.ABRUF_VERSUCHE == 3
