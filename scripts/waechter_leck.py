@@ -1,7 +1,7 @@
 """Sperrt Geheimnisse und Adressen in getrackten Dateien des öffentlichen Repos.
 
-Stufe 0 der Prüfleiter und die Bot-Workflows vor ihrem Commit rufen dieselbe
-Funktion ``lecks``. Es gibt keine Ausnahmeliste: ein Treffer ist rot.
+Die Bot-Workflows rufen ``lecks`` vor ihrem Commit. Es gibt keine Ausnahmeliste:
+ein Treffer ist rot.
 """
 
 from __future__ import annotations
@@ -11,8 +11,6 @@ import re
 import subprocess
 import sys
 from pathlib import Path
-
-import waechter_speicher
 
 BREVO_SCHLUESSEL = re.compile(rb"x(?:key|smtp)sib-[A-Za-z0-9]")
 ADRESSE = re.compile(rb"[A-Za-z0-9_.+-]+@[A-Za-z][A-Za-z0-9-]*\.[A-Za-z]{2,}")
@@ -44,13 +42,11 @@ def lecks(wurzel: Path) -> list[str]:
         return ["Leckprüfung: getrackte Dateien nicht lesbar (git ls-files)"]
     meldungen = []
     for eintrag in sorted(eintraege):
-        name, sha, _ = eintrag
+        name = eintrag[0]
         if eintrag in blobs:
             funde = _funde(wurzel, name, [blobs[eintrag]])
         else:
-            funde = waechter_speicher.hole(
-                "leck", name, sha, lambda n=name: _funde(wurzel, n, [])
-            )
+            funde = _funde(wurzel, name, [])
         if "schluessel" in funde:
             meldungen.append(f"{name}: Brevo-Schlüssel im Repo (gehört in ein Secret)")
         if "adresse" in funde:
@@ -142,7 +138,7 @@ kennt keine Ausnahmeliste."""
 def adressen_in_jsonl(wurzel: Path) -> list[str]:
     """Meldet je getrackter ``.jsonl`` außerhalb von ``data/`` eine E-Mail-Adresse.
 
-    Der Newsletter-Test ruft sie: Stufe 0 (``lecks``) prüft Adressen nur in
+    Der Newsletter-Test ruft sie: ``lecks`` prüft Adressen nur in
     ``data/``-JSONL, doch eine Adressliste in einer Beweis-JSONL unter
     ``outputs/`` oder in einer Fixture wäre derselbe meldepflichtige Vorfall
     (Art. 33 DSGVO, 72-Stunden-Frist). Die zwei erlaubten Adressen sind die

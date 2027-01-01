@@ -1,17 +1,17 @@
+import importlib
 import subprocess
 import sys
-from collections import Counter
+from pathlib import Path
 
 import pytest
-from test_waechter import projekt, waechter
 
-waechter_leck = sys.modules["waechter_leck"]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+waechter_leck = importlib.import_module("waechter_leck")
 
 SCHLUESSEL = "xkeysib-" + "a1b2c3d4e5f6"
 SMTP = "xsmtpsib-" + "Z9y8x7"
 ADRESSE = "kunde.mustermann+radar@beispiel-mail.de"
-
-__all__ = ["projekt"]
 
 
 def _git(wurzel, *argumente):
@@ -140,20 +140,6 @@ def test_der_kommandoweg_laeuft_als_eigenes_skript(repo):
     assert "site/index.html: Brevo-Schlüssel" in lauf.stdout
 
 
-def test_stufe_null_ist_rot_bei_schluessel_und_adresse(projekt):
-    assert waechter.pruefe(projekt, Counter())[0] == []
-    _schreibe(projekt, "data/state/seen.jsonl", f'{{"an": "{ADRESSE}"}}\n')
-    _schreibe(projekt, "site/index.html", SCHLUESSEL)
-    _commit(projekt, "bot")
-    assert waechter.pruefe(projekt, Counter()) == (
-        [
-            "data/state/seen.jsonl: E-Mail-Adresse in Bot-Daten",
-            "site/index.html: Brevo-Schlüssel im Repo (gehört in ein Secret)",
-        ],
-        [],
-    )
-
-
 def test_der_vorgemerkte_inhalt_zaehlt_auch_wenn_die_kopie_sauber_ist(repo):
     _getrackt(repo, "data/state/seen.jsonl", f'{{"an": "{ADRESSE}"}}\n')
     _schreibe(repo, "data/state/seen.jsonl", "{}\n")
@@ -262,9 +248,7 @@ def test_ein_commit_ohne_vorheriges_add_braucht_einen_scan(repo):
 )
 def test_adresse_in_jsonl_ausserhalb_data_ist_rot(repo, pfad):
     _getrackt(repo, pfad, f'{{"an": "{ADRESSE}"}}\n')
-    assert waechter_leck.adressen_in_jsonl(repo) == [
-        f"{pfad}: E-Mail-Adresse in JSONL"
-    ]
+    assert waechter_leck.adressen_in_jsonl(repo) == [f"{pfad}: E-Mail-Adresse in JSONL"]
 
 
 @pytest.mark.parametrize(
