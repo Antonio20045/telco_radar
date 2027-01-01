@@ -49,6 +49,7 @@ from telco_radar.report.html import render_site; render_site(Path('/tmp/site'), 
 | `src/telco_radar/collect/` | RSS-, Newsroom-, JS-, JSON-Collector, HTTP mit robots.txt |
 | `src/telco_radar/dedupe.py` | Seen-Store und Frischefilter |
 | `src/telco_radar/analyze/` | Analysten, Editor, Wettbewerb, Differenzierung, CTM |
+| `src/telco_radar/lieferzeit/` | Lieferzeiten, Sammeln bis Seite an einem Ort; **Vorbild für Bereiche** |
 | `src/telco_radar/report/` | `render_site()`, Vorlagen, `style.css`, `app.js` (Vanilla JS) |
 | `preise_holen.py`, `outputs/poc-daten/` | Täglicher Preislauf und seine Ergebnisse |
 | `src/telco_radar/tco_model.py` | Rechnung der Geräte-Leitzahl |

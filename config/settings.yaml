@@ -368,8 +368,7 @@ ctm_belegpruefung: true
 aenderungsradar_aktiv: true
 
 # ---------------------------------------------------------------------------
-# Lieferzeit-Radar (src/telco_radar/collect/lieferzeit.py +
-# config/lieferzeit_warenkorb.yaml)
+# Lieferzeit-Radar (src/telco_radar/lieferzeit/ + config/lieferzeit_warenkorb.yaml)
 #
 # Es existiert KEINE oeffentliche Studie, die Lieferzeiten der deutschen
 # Telko-Anbieter systematisch vergleicht. Was hier entsteht, ist deshalb
