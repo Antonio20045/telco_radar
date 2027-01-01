@@ -15,8 +15,8 @@ import pytest
 import yaml
 from bs4 import BeautifulSoup
 
-from telco_radar.collect import lieferzeit
-from telco_radar.report import html, lieferzeit_view
+from telco_radar import lieferzeit
+from telco_radar.report import html
 
 JETZT = datetime(2026, 12, 27, 9, tzinfo=UTC)
 ALPHA = "https://alpha.test/geraet"
@@ -46,14 +46,13 @@ def _messe(wurzel: Path, antworten: dict[str, str], jetzt: datetime = JETZT) -> 
             raise OSError("nicht erreichbar")
         return antworten[url]
 
-    return lieferzeit.sammle(wurzel, {}, jetzt=jetzt, hole=hole)
+    return lieferzeit.messe(wurzel, hole, jetzt)
 
 
 def _seite(wurzel: Path) -> BeautifulSoup:
     """Die Lieferzeit-Seite, wie sie nach den bisherigen Messungen aussieht."""
-    daten = json.loads((wurzel / "data/state/lieferzeit.json").read_text("utf-8"))
-    werte = lieferzeit_view.aufbereiten(daten, lieferzeit.lade_warenkorb(wurzel))
-    vorlage = html._env().get_template("lieferzeit.html.j2")
+    werte = lieferzeit.ansicht(wurzel, ersatz_stand="")
+    vorlage = html._env().get_template("lieferzeit/seite.html.j2")
     return BeautifulSoup(vorlage.render(prefix="", lieferzeit=werte), "html.parser")
 
 

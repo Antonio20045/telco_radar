@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'src/telco_radar/report/**'
+      - 'src/telco_radar/lieferzeit/**'
       # Die Preis-Tabelle des Tageslaufs. Hand-Commits lösen hierüber
       # aus; der Daten-Commit des Tages-Jobs wird mit GITHUB_TOKEN
       # gepusht und löst nichts aus (16.12.2026) - der Tages-Job

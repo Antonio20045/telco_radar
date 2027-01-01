@@ -140,8 +140,7 @@ def ist_lockpreis(preis: Optional[float]) -> bool:
 
 def _knoten(wurzel):
     """Alle dicts eines JSON-Baums, flach. Iterativ, damit ein tief
-    verschachtelter @graph nicht die Rekursionsgrenze reisst - dieselbe
-    Bauform wie `collect/lieferzeit._knoten`."""
+    verschachtelter @graph nicht die Rekursionsgrenze reisst."""
     stapel = [wurzel]
     while stapel:
         knoten = stapel.pop()

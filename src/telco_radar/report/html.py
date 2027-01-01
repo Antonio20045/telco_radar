@@ -20,7 +20,7 @@ from .ausfall import Ausfall, ohne_konfiguration
 from . import diff_bilder, differenzierung_bericht, geraete_fragmente
 from . import differenzierung_view, geraete_belege, geraete_teurer, wettbewerb_puls
 from . import geraete_ratenwort as _rw, geraete_tco_grafik as _geraete_tco_grafik
-from . import fruehwarnung as fruehwarnung_mod, lieferzeit_view as lieferzeit_view_mod
+from . import fruehwarnung as fruehwarnung_mod
 from . import glas as glas_mod, ki_vorschau, luecken as luecken_mod
 from . import rechtstexte as rechtstexte_mod
 from . import seit as seit_mod, verlauf as verlauf_mod
@@ -47,13 +47,15 @@ from ..textwerkzeug import (
     slug as _tw_slug,
     wortmenge as _wortmenge,
 )
-from .. import bild_quellen as bild_quellen_mod, promo_bilder, stil_seiten
+from .. import bild_quellen as bild_quellen_mod, lieferzeit, promo_bilder, stil_seiten
 
 _DIFF_COLOR = {t["key"]: t["color"] for t in DIFF_THEMES}
 
 log = logging.getLogger(__name__)
 
 _TEMPLATES = Path(__file__).parent / "templates"
+_BEREICHE = Path(__file__).parents[1]
+"""Jeder Bereich hat seine Vorlagen bei sich: ``lieferzeit/seite.html.j2``."""
 _DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 _SUPPRESSED_SOURCE_DOMAINS = {"inside-digital.de"}
 
@@ -119,7 +121,7 @@ def _redaktion_ausfall_ctx(report: dict) -> dict | None:
 
 def _env() -> Environment:
     env = Environment(
-        loader=FileSystemLoader(_TEMPLATES),
+        loader=FileSystemLoader([_TEMPLATES, _BEREICHE]),
         autoescape=select_autoescape(["html", "htm", "xml", "j2"]),
     )
     env.filters["domain"] = lambda u: urlsplit(u or "").netloc.removeprefix("www.")
@@ -1575,23 +1577,10 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
         encoding="utf-8",
     )
 
-    from ..collect.lieferzeit import lade_warenkorb
-
-    lieferzeit_daten: dict = {}
-    lieferzeit_pfad = state_dir / "lieferzeit.json"
-    if lieferzeit_pfad.exists():
-        try:
-            lieferzeit_daten = json.loads(lieferzeit_pfad.read_text(encoding="utf-8"))
-        except json.JSONDecodeError:
-            log.warning("lieferzeit.json unlesbar - rendere leere Seite")
-    lieferzeit_view = lieferzeit_view_mod.aufbereiten(
-        lieferzeit_daten,
-        lade_warenkorb(_wurzel),
-        heute=latest["date"] if latest else "",
-    )
     (site_dir / "lieferzeit.html").write_text(
-        env.get_template("lieferzeit.html.j2").render(
-            prefix="", lieferzeit=lieferzeit_view
+        env.get_template("lieferzeit/seite.html.j2").render(
+            prefix="",
+            lieferzeit=lieferzeit.ansicht(_wurzel, latest["date"] if latest else ""),
         ),
         encoding="utf-8",
     )

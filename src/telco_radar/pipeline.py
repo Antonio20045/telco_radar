@@ -328,7 +328,6 @@ class Sammlung:
             "tarif_seiten": b["aenderung"].get("gelesen", 0),
             "tarif_aenderungen": b["aenderung"].get("geaendert", 0),
             "lieferzeit_gemessen": b["lieferzeit"].get("gemessen", 0),
-            "lieferzeit_engpaesse": len(b["lieferzeit"].get("engpaesse") or []),
             "tarif_dokumente": b["tarif"].get("gelesen", 0),
             "tarif_dokument_aenderungen": b["tarif"].get("geaendert", 0),
             "tarif_kleingedruckt": b["tarif"].get("kleingedruckt", 0),
@@ -416,9 +415,10 @@ def _modelle_waehlen(settings: dict) -> Modelle:
 
 def _hole(art: str, root: Path, http: dict, modell: str, jetzt: datetime) -> Gesammelt:
     if art == "lieferzeit":
-        from .collect import lieferzeit
+        from . import lieferzeit
+        from .collect.http import fetch
 
-        return [], lieferzeit.sammle(root, http, jetzt=jetzt)
+        return [], lieferzeit.messe(root, lambda url: fetch(url, http).text, jetzt)
     if art == "aenderung":
         from .collect import aenderungen
 

@@ -22,20 +22,13 @@ from .. import gegenprobe as gp
 from .. import gegenprobe_belege as gb
 from ..gegenprobe_ablage import Liste
 from ..gegenprobe_boegen import ausschnitt_der_zeile
+from ..textwerkzeug import datum_de
 from .geraete_tco_grafik import euro
 
 ZEITZONE = ZoneInfo("Europe/Berlin")
 
 ROH_HOECHSTENS = 8
 """So viele gelesene Zeilen der Seite stehen am Beleg."""
-
-
-def datum_de(iso: str | None) -> str:
-    """„20.11.2026“ aus „2026-11-20“; leer bleibt leer."""
-    if not iso:
-        return ""
-    jahr, monat, tag = iso[:10].split("-")
-    return f"{tag}.{monat}.{jahr}"
 
 
 def uhrzeit(iso: str | None) -> str:

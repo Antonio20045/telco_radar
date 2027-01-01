@@ -1,13 +1,4 @@
-{# Lieferzeit-Radar.
-
-   Es gibt keine oeffentliche Studie, gegen die jemand diese Zahlen
-   gegenpruefen koennte. Genau deshalb liefert die Seite ihre eigene
-   Gegenprobe mit: den Originaltext der Quelle, die Methode, mit der er
-   gelesen wurde, den Messzeitpunkt und die Grenzen der Messung.
-
-   Was in Quarantaene steht (unplausibler Wert, Platzhalter statt Zahl, keine
-   Angabe gefunden), erscheint hier NICHT. Eine Zahl ohne Beleg ist auf dieser
-   Seite schlimmer als eine Luecke. #}
+{# Die Seite lieferzeit.html; ihre Werte baut seite.py. #}
 {% extends "base.html.j2" %}
 {% set active = 'lieferzeit' %}
 {% block title %}Vodafone Product and Services Insights · Lieferzeiten{% endblock %}
@@ -35,23 +26,23 @@
   Originaltext und Zeitpunkt.</p>
 </section>
 
-{% if lieferzeit.aktiv %}
+{% if lieferzeit.anbieter and lieferzeit.zeilen %}
 <div class="lz-tabelle">
   <div class="lz-kopf">
     <span class="lz-produkt">Produkt</span>
-    {% for a in lieferzeit.anbieter %}<span class="lz-feld">{{ a }}</span>{% endfor %}
+    {% for a in lieferzeit.anbieter %}<span class="lz-feld">{{ a.marke }}</span>{% endfor %}
   </div>
   {% for z in lieferzeit.zeilen %}
   <div class="lz-zeile">
     <span class="lz-produkt">
-      <b>{{ z.produkt }}</b>
-      {% if z.variante %}<i>{{ z.variante }}</i>{% endif %}
+      <b>{{ z.produkt.name }}</b>
+      {% if z.produkt.variante %}<i>{{ z.produkt.variante }}</i>{% endif %}
     </span>
     {% for f in z.felder %}
-    <span class="lz-feld{% if f.engpass %} lz-engpass{% endif %}">
-      {% if f.hat_wert %}
+    <span class="lz-feld{% if f and f.engpass %} lz-engpass{% endif %}">
+      {% if f %}
       <span class="lz-wert lz-{{ f.lage }}">{{ f.text }}</span>
-      {% if f.roh %}<span class="lz-roh">„{{ f.roh }}“</span>{% endif %}
+      {% if f.originaltext %}<span class="lz-roh">„{{ f.originaltext }}“</span>{% endif %}
       <span class="lz-quelle">{{ f.gemessen }} · Beleg: {{ f.belastbarkeit }}{% if f.url %} ·
         <a href="{{ f.url }}" target="_blank" rel="noopener">Seite</a>{% endif %}</span>
       {% if f.verlauf | length > 1 %}
@@ -68,9 +59,7 @@
   {% endfor %}
 </div>
 
-{# Die Grenzen der Messung. Sie stehen NICHT im Kleingedruckten, sondern
-   direkt unter der Tabelle: eine Lieferzeit ohne ihre Randbedingungen ist
-   keine Zahl, sondern eine Behauptung. #}
+{# Ohne ihre Randbedingungen wäre eine Lieferzeit nur eine Behauptung. #}
 <section class="lz-grenzen">
   <div class="rubrik"><h2>Was diese Zahlen sind – und was nicht</h2></div>
   <div class="rowtable">
@@ -87,11 +76,11 @@
         Ident-Verfahren, und wo Gerät und SIM getrennt verschickt werden,
         bestimmt der spätere der beiden den Start.</span>
     </div>
-    {% for m in lieferzeit.meta %}
+    {% for a in lieferzeit.anbieter %}
     <div class="rowtable-row">
-      <span class="col-region">{{ m.anbieter }}</span>
-      <span class="col-flex">{% if m.ident %}Ident: {{ m.ident }}{% endif %}{%
-        if m.getrennte_sendung %} · Gerät und SIM getrennt{% endif %}</span>
+      <span class="col-region">{{ a.marke }}</span>
+      <span class="col-flex">{% if a.ident %}Ident: {{ a.ident }}{% endif %}{%
+        if a.getrennte_sendung %} · Gerät und SIM getrennt{% endif %}</span>
     </div>
     {% endfor %}
     <div class="rowtable-row">

@@ -59,6 +59,14 @@ def slug(text: str) -> str:
     return s or "abschnitt"
 
 
+def datum_de(iso: str | None) -> str:
+    """„20.11.2026“ aus „2026-11-20“; leer bleibt leer."""
+    if not iso:
+        return ""
+    jahr, monat, tag = iso[:10].split("-")
+    return f"{tag}.{monat}.{jahr}"
+
+
 def wortmenge(text: str) -> set[str]:
     """Die inhaltstragenden Woerter eines Textes, kleingeschrieben."""
     return {w.lower() for w in WORT_RE.findall(text or "")}
