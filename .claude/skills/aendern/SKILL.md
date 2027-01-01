@@ -7,13 +7,14 @@ description: Ablauf für jede gewünschte Änderung an Website, Daten, Quellen o
 
 Die Person, die den Wunsch hat, ist meist kein Entwickler. Sie schreibt einen Satz und sagt am Ende Ja. Alles dazwischen machst du. Sprich mit ihr Deutsch, in kurzen ganzen Sätzen und ohne Fachbegriffe. Frag nur, wenn zwei Lesarten zu sichtbar verschiedenen Ergebnissen führen.
 
-Jeder Schritt mit „Helfer“ läuft in einem eigenen, frischen Subagenten, weil man die eigenen Fehler übersieht. Gib ihm den Wunsch im Wortlaut, den Plan und seinen Abschnitt von hier, aber nicht deine Vermutungen. Die Helfer laufen nacheinander; Git führst nur du.
+Jeder Schritt mit „Helfer“ läuft in einem eigenen, frischen Subagenten, weil man die eigenen Fehler übersieht. Gib ihm den Wunsch im Wortlaut, den Plan mit der Absicht und seinen Abschnitt von hier, aber nicht deine Vermutungen. Er arbeitet nach der Absicht, auch in Fällen, die der Plan nicht nennt, und widerspricht, wenn der Plan an ihr vorbeigeht. Die Helfer laufen nacheinander; Git führst nur du.
 
 ## 1. Plan (du)
 
 Bring zuerst `main` auf den neuesten Stand und leg einen Zweig an. Dann kläre am Code:
 
-- Was will die Person erreichen, und woran sieht man von außen, dass es fertig ist? Keine Pixelwerte als Kriterium.
+- Wozu will die Person das? Diese Absicht ist der erste Satz des Plans. Kannst du sie nicht sicher erkennen, frag nach.
+- Woran sieht man von außen, dass es fertig ist? Keine Pixelwerte als Kriterium.
 - Wo ist das heute gelöst, und gibt es dafür schon einen Weg im Repo? Den benutzt du.
 - Was darf sich nicht ändern?
 
@@ -21,7 +22,7 @@ Der Plan ist höchstens eine halbe Seite. Mehr als etwa 300 Zeilen ohne Tests he
 
 ## 2. Gegenprüfung (Helfer, ändert nichts)
 
-„Woran scheitert dieser Plan, und geht es einfacher? Prüf am Code. Nenne nur Einwände mit Datei und Zeile.“ Prüf jeden Einwand selbst nach und pass den Plan an.
+„Erfüllt dieser Plan die Absicht, woran scheitert er, und geht es einfacher? Prüf am Code. Nenne nur Einwände mit Datei und Zeile.“ Prüf jeden Einwand selbst nach und pass den Plan an.
 
 ## 3. Test (Helfer, ändert nur `tests/`)
 
@@ -43,7 +44,7 @@ Die einfachste Änderung, die den Test grün macht, an dem einen Ort, an den sie
 
 ## 5. Prüfung (Helfer, ändert nichts)
 
-Er bekommt Wunsch, Plan und `git diff origin/main`. Aufhalten dürfen nur: ein echter Fehler mit Beleg, ein zweiter Weg für etwas Vorhandenes, ein Kriterium ohne Test, wenn die Änderung dieses Verhalten berührt. Was unberührt bleibt, belegt der Vergleich unten, nicht ein zusätzlicher Test. Geschmack zählt nicht. Nach einer Korrektur prüft ein neuer Helfer noch einmal.
+Er bekommt Wunsch, Plan und `git diff origin/main` und fragt zuerst, ob die Änderung die Absicht erfüllt. Aufhalten dürfen nur: eine verfehlte Absicht, ein echter Fehler mit Beleg, ein zweiter Weg für etwas Vorhandenes, ein Kriterium ohne Test, wenn die Änderung dieses Verhalten berührt. Was unberührt bleibt, belegt der Vergleich unten, nicht ein zusätzlicher Test. Geschmack zählt nicht. Nach einer Korrektur prüft ein neuer Helfer noch einmal.
 
 Vergleich die Website selbst: Bau sie am selben Tag mit dem Befehl aus `CLAUDE.md` („Site ohne Crawl und LLM“) einmal von `origin/main` in einem eigenen `git worktree` und einmal vom Zweig, dann `diff -rq`. Nur die gewollten Seiten dürfen abweichen.
 
