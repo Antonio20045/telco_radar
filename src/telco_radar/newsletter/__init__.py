@@ -18,13 +18,11 @@ Website. Drei Regeln, in der Umsetzung nicht verhandelbar:
 
 Aufbau des Pakets:
 
-  `filters.py`      Was bekommt wer? Die vier Dimensionen, die Stichwoerter
-                    und die Verknuepfungsregel.
-  `subscription.py` Wie sieht ein Abo aus, und was ist ein gueltiges?
-  `segments.py`     Zwei Personen mit gleichen Filtern bekommen dieselbe
-                    Mail - einmal rendern, N-mal zustellen.
-  `render.py`       Aus Bericht + Treffern werden HTML und Text (N3).
-  `transport.py`    Der Versandweg hinter einer Schnittstelle (N3).
-  `store.py`        Der verschluesselte Abo-Speicher (N5).
-  `versand.py`      Sendeplan, Idempotenz, Limit-Waechter (N6).
+  `quelle.py`   Bericht und Promo-Aktionen als einheitliche Eintraege.
+  `filters.py`  Was bekommt wer? Die vier Dimensionen, die Stichwoerter
+                und die Verknuepfungsregel.
+  `render.py`   Aus Bericht + Treffern werden HTML und Text.
+
+Verschickt wird noch nichts; der Versand kommt ueber Power Automate.
+Ansehen: `PYTHONPATH=src python scripts/preview_newsletter.py`.
 """

@@ -24,10 +24,10 @@ def _seiten(site):
     return {p.name for p in site.glob("*.html")}
 
 
-def test_das_abbild_rendert_newsletter_und_rechtstexte(tmp_path):
+def test_das_abbild_rendert_die_rechtstexte(tmp_path):
     render_site(tmp_path / "site", abbild(tmp_path))
     seiten = _seiten(tmp_path / "site")
-    assert {"newsletter.html", "impressum.html", "datenschutz.html"} <= seiten
+    assert {"impressum.html", "datenschutz.html"} <= seiten
     assert {"index.html", "geraete.html", "wettbewerbsradar.html"} <= seiten
 
 

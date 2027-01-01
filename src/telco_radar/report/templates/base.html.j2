@@ -53,12 +53,6 @@
           <button type="submit" class="gsearch-btn" aria-label="Suchen"><span aria-hidden="true">→</span></button>
         </form>
         {% endif %}
-        {# "Newsletter" erscheint erst, wenn die Seite Adressen entgegennehmen
-           darf - Impressum und Datenschutz vollstaendig
-           (`rechtstexte.vollstaendig()`), Art. 13 DSGVO. #}
-        {% if newsletter_verlinkt %}
-        <a class="kopf-newsletter{% if active=='newsletter' %} on{% endif %}" href="{{ prefix }}newsletter.html">Newsletter</a>
-        {% endif %}
       </div>
     </div>
   </header>

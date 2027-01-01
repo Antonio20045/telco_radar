@@ -78,7 +78,6 @@ def _seite(tmp_path) -> str:
     seite = uv.seiten(store)[0]
     env = _env()
     env.globals.setdefault("geraete_verlinkt", False)
-    env.globals.setdefault("newsletter_verlinkt", False)
     env.globals.setdefault("rechtstexte_verlinkt", set())
     return env.get_template("uebersetzung.html.j2").render(
         prefix="../",

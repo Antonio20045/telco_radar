@@ -1,12 +1,4 @@
-"""Impressum, Datenschutz und die Schwelle, die daran haengt.
-
-Der teuerste Fehler dieses Pakets waere nicht ein haesslicher Absatz, sondern
-ein Anmeldeformular, das Adressen einsammelt, bevor es ein Impressum gibt.
-Deshalb prueft dieser Test nicht nur, DASS die Seiten entstehen, sondern dass
-die Unvollstaendigkeit einer Seite wirklich etwas AUSSCHALTET - und zwar im
-Code, nicht in einem Test (eine Regel, die nur ein Test kennt, schaltet keine
-Navigation; siehe Geraeteseite, CLAUDE.md §5).
-"""
+"""Impressum und Datenschutz werden gebaut, und eine offene Stelle ist sichtbar."""
 
 import pytest
 from bs4 import BeautifulSoup
@@ -36,9 +28,6 @@ def wurzel(tmp_path):
         "# Datenschutzerklärung\n\n## 1. Verantwortlicher\n\nMusterfirma\n",
         encoding="utf-8",
     )
-    consent = tmp_path / "content" / "consent_texts"
-    consent.mkdir(parents=True)
-    (consent / "2026-08-11.md").write_text("Ich möchte den Radar.\n", encoding="utf-8")
     return tmp_path
 
 
@@ -52,22 +41,17 @@ def _luecke_einbauen(wurzel):
     )
 
 
-def test_vollstaendige_texte_erreichen_die_schwelle(wurzel):
-    assert rechtstexte.vollstaendig(wurzel) is True
+def test_vollstaendige_texte_haben_keine_offene_stelle(wurzel):
     assert rechtstexte.offene_stellen(wurzel) == []
 
 
-def test_ein_platzhalter_reisst_die_schwelle(wurzel):
+def test_ein_platzhalter_ist_eine_offene_stelle(wurzel):
     _luecke_einbauen(wurzel)
-    assert rechtstexte.vollstaendig(wurzel) is False
     assert ("impressum", "ANSCHRIFT") in rechtstexte.offene_stellen(wurzel)
 
 
-def test_eine_fehlende_pflichtseite_reisst_die_schwelle_ebenso(wurzel):
-    """Ein vollstaendiges Impressum ohne Datenschutzerklaerung nuetzt nichts -
-    Art. 13 DSGVO verlangt die Information ZUM ZEITPUNKT der Erhebung."""
+def test_eine_fehlende_pflichtseite_ist_eine_offene_stelle(wurzel):
     (wurzel / "content" / "legal" / "datenschutz.md").unlink()
-    assert rechtstexte.vollstaendig(wurzel) is False
     assert rechtstexte.lade(wurzel, "datenschutz") is None
     offen = dict(rechtstexte.offene_stellen(wurzel))
     assert "datenschutz.md" in offen["datenschutz"]
@@ -90,34 +74,6 @@ def test_die_eigene_ueberschrift_faellt_weg(wurzel):
     text = rechtstexte.lade(wurzel, "impressum")
     assert not text.markdown.startswith("#")
     assert text.titel == "Impressum"
-
-
-def test_einwilligung_ist_versioniert_und_nachrechenbar(wurzel):
-    aktuell = rechtstexte.aktuelle_einwilligung(wurzel)
-    assert aktuell.version == "2026-08-11"
-    assert aktuell.hash.startswith("sha256:")
-    import hashlib
-
-    erwartet = hashlib.sha256(aktuell.text.strip().encode("utf-8")).hexdigest()
-    assert aktuell.hash == f"sha256:{erwartet}"
-
-
-def test_eine_alte_fassung_bleibt_abrufbar(wurzel):
-    """Die Aufsichtsbehoerde fragt nach dem Wortlaut von DAMALS."""
-    (wurzel / "content" / "consent_texts" / "2026-09-01.md").write_text(
-        "Neuer Wortlaut.\n", encoding="utf-8"
-    )
-    assert rechtstexte.aktuelle_einwilligung(wurzel).version == "2026-09-01"
-    alt = rechtstexte.einwilligung(wurzel, "2026-08-11")
-    assert alt is not None and "Ich möchte" in alt.text
-    assert alt.hash != rechtstexte.aktuelle_einwilligung(wurzel).hash
-
-
-def test_eine_geaenderte_fassung_faellt_am_hash_auf(wurzel):
-    vorher = rechtstexte.aktuelle_einwilligung(wurzel).hash
-    datei = wurzel / "content" / "consent_texts" / "2026-08-11.md"
-    datei.write_text("Ich möchte den Radar. Und noch etwas.\n", encoding="utf-8")
-    assert rechtstexte.aktuelle_einwilligung(wurzel).hash != vorher
 
 
 def _render(wurzel):
@@ -247,4 +203,3 @@ def test_das_echte_repo_hat_beide_pflichtseiten():
     echt = Path(__file__).resolve().parents[1]
     for schluessel in ("impressum", "datenschutz"):
         assert rechtstexte.lade(echt, schluessel) is not None, schluessel
-    assert rechtstexte.aktuelle_einwilligung(echt) is not None

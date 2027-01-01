@@ -66,8 +66,6 @@ class Grenzen:
     max_eintraege: int = 8
     max_stichwoerter: int = 10
     min_stichwort_laenge: int = 4
-    vorschau_warnung_ab: int = 25
-    vorschau_tage: int = 30
 
 
 @dataclass

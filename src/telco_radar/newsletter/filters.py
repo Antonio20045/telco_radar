@@ -17,7 +17,7 @@ kennt das Problem aus dem Fachpresse-Tagging: kurze, mehrdeutige Begriffe wie
 `spark`, `tim`, `globe` oder `orange` erzeugen ohne Wortgrenzen massenhaft
 Falschtreffer. Dort gibt es dagegen eine gepflegte Blockliste
 (`collect._AMBIGUOUS_TERMS`). Hier gibt es keine - die Begriffe tippt der
-Abonnent, und niemand kuratiert sie. Vier Sicherungen ersetzen die Kuration:
+Abonnent, und niemand kuratiert sie. Drei Sicherungen ersetzen die Kuration:
 
   1. **Mindestens vier Zeichen.** Damit fallen `tim`, `vi` und `au` von
      selbst weg - genau die Faelle, an denen sich das Tagging verschluckt
@@ -28,18 +28,12 @@ Abonnent, und niemand kuratiert sie. Vier Sicherungen ersetzen die Kuration:
   3. **Nur Ueberschrift und Zusammenfassung**, nie der Volltext. Ein
      Volltexttreffer ist fast immer Rauschen; die Zusammenfassung ist der
      Teil, den ein Analyst geschrieben hat.
-  4. **Die Trefferzahl-Vorschau vor dem Absenden** (`vorschau()`). Das ist
-     die wirksamste Einzelmassnahme gegen Abo-Muedigkeit, weil sie das
-     Problem loest, bevor es Mails erzeugt.
 """
 
 from __future__ import annotations
 
-import json
 import re
-from dataclasses import dataclass, field
-from datetime import date, timedelta
-from pathlib import Path
+from dataclasses import dataclass
 
 from ..textwerkzeug import begriffs_muster
 from .config import DIMENSIONEN, NUR_MELDUNGEN, NewsletterKatalog
@@ -284,117 +278,3 @@ def waehle(
     alle = sorted(ueber_filter, key=_rang) + sorted(ueber_stichwort, key=_rang)
     bereich = [t.eintrag.bereich for t in alle]
     return [t for i, t in enumerate(alle) if bereich[:i].count(bereich[i]) < deckel]
-
-
-def _bericht_dateien(reports_dir: Path, tage: int, heute: date | None):
-    if heute is None:
-        return
-    grenze = (heute - timedelta(days=tage)).isoformat()
-    for pfad in sorted(Path(reports_dir).glob("*.json")):
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", pfad.stem):
-            continue
-        if pfad.stem >= grenze:
-            yield pfad
-
-
-def _texte_aus_berichten(reports_dir: Path, tage: int, heute: date | None) -> list[str]:
-    """Ueberschrift + Zusammenfassung je Meldung der letzten `tage` Tage.
-
-    Genau die Textmenge, die auch `Eintrag.suchtext` liefert - eine Vorschau,
-    die auf einer anderen Textmenge zaehlt als der spaetere Versand, sagt
-    eine Zahl voraus, die nie eintritt.
-    """
-    texte: list[str] = []
-    for pfad in _bericht_dateien(reports_dir, tage, heute):
-        try:
-            bericht = json.loads(pfad.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            continue
-        for region in (bericht.get("regions") or {}).values():
-            for h in region.get("highlights") or []:
-                titel = h.get("headline") or h.get("title") or ""
-                texte.append(f"{titel}\n{h.get('summary') or ''}")
-    return texte
-
-
-def vorschau(
-    term: str,
-    reports_dir: Path,
-    *,
-    tage: int = 30,
-    heute: date,
-    mode: str = "",
-) -> int:
-    """Wie viele Meldungen der letzten `tage` Tage haette dieses Stichwort
-    getroffen? Die Zahl, die vor dem Absenden auf dem Formular steht."""
-    stichwort = lies_stichwoerter([{"term": term, "mode": mode}])
-    if not stichwort:
-        return 0
-    return sum(
-        1
-        for text in _texte_aus_berichten(reports_dir, tage, heute)
-        if stichwort[0].trifft(text)
-    )
-
-
-preview_keyword = vorschau
-
-
-_INDEX_WORT = re.compile(r"\w{4,}", re.UNICODE)
-
-
-def _index_woerter(text: str) -> set[str]:
-    return {w.lower() for w in _INDEX_WORT.findall(text or "")}
-
-
-def _neuester_bericht(reports_dir: Path) -> date | None:
-    """Das Datum des juengsten Berichts im Archiv - der Datenstand.
-
-    Der Anker des Vorschau-Fensters, wenn kein `heute` gegeben ist. Bis zum
-    09.09.2026 (K-1) war dieser Anker die Wanduhr des Rebuild-Moments: jedes
-    naechtliche Rendern nach Mitternacht liess die aeltesten Berichte aus dem
-    30-Tage-Fenster fallen, und `meldungen` sank ohne jede Datenveraenderung
-    (1716 auf 1624, fundiert im R3-Release; im Stand vom 09.09.: 1737 auf
-    1241, weil die Wanduhr vier Tage hinter dem juengsten Bericht lag).
-    Am juengsten Bericht angehaengt, liefert derselbe Bestand zu jeder Stunde
-    dieselbe Zahl; das Fenster wandert nur mit einem neuen Bericht.
-    """
-    stems = [
-        p.stem
-        for p in Path(reports_dir).glob("*.json")
-        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.stem)
-    ]
-    if not stems:
-        return None
-    try:
-        return date.fromisoformat(max(stems))
-    except ValueError:
-        return None
-
-
-def baue_stichwort_index(
-    reports_dir: Path, *, tage: int = 30, heute: date | None = None
-) -> dict:
-    """Der Index fuer die clientseitige Vorschau (`site/data/keyword-index.json`).
-
-    Enthaelt nur Woerter ab vier Zeichen - dieselbe Grenze wie
-    `min_stichwort_laenge`. Kuerzere kann niemand als Stichwort eintragen,
-    sie muessten also gar nicht erst ausgeliefert werden.
-
-    Ohne `heute` ist der Anker der juengste Bericht des Archivs, nicht die
-    Wanduhr (K-1, siehe `_neuester_bericht`): ein Rebuild um Mitternacht
-    erzeugt damit dieselben Zahlen wie der am Vortag.
-    """
-    if heute is None:
-        heute = _neuester_bericht(reports_dir)
-    texte = _texte_aus_berichten(reports_dir, tage, heute)
-    zaehler: dict[str, int] = {}
-    for text in texte:
-        for wort in _index_woerter(text):
-            zaehler[wort] = zaehler.get(wort, 0) + 1
-    return {
-        "stand": heute.isoformat() if heute else None,
-        "tage": tage,
-        "meldungen": len(texte),
-        "woerter": dict(sorted(zaehler.items(), key=lambda kv: (-kv[1], kv[0]))),
-    }

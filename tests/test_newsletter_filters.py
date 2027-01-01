@@ -11,10 +11,8 @@ Abonnent). Sie muessen also an der Wortgrenze und an der Mindestlaenge
 scheitern, nicht an einer Liste.
 """
 
-from datetime import date
 from pathlib import Path
 
-import json
 import pytest
 
 from telco_radar.newsletter.config import lade_katalog
@@ -22,11 +20,9 @@ from telco_radar.newsletter.filters import (
     Eintrag,
     Filtersatz,
     Stichwort,
-    baue_stichwort_index,
     lies_filtersatz,
     lies_stichwoerter,
     stichwort_fehler,
-    vorschau,
     waehle,
 )
 
@@ -284,121 +280,6 @@ def test_mehr_als_zehn_stichwoerter_werden_beschnitten(katalog):
     roh = {"keywords": [f"Stichwort{i:02d}" for i in range(25)]}
     satz = lies_filtersatz(roh, katalog)
     assert len(satz.stichwoerter) == katalog.grenzen.max_stichwoerter == 10
-
-
-@pytest.fixture()
-def archiv(tmp_path):
-    reports = tmp_path / "data" / "reports"
-    reports.mkdir(parents=True)
-
-    def bericht(datum, meldungen):
-        (reports / f"{datum}.json").write_text(
-            json.dumps(
-                {
-                    "date": datum,
-                    "regions": {
-                        "Europa": {
-                            "highlights": [
-                                {
-                                    "headline": t,
-                                    "summary": s,
-                                    "url": f"https://x.test/{i}",
-                                }
-                                for i, (t, s) in enumerate(meldungen)
-                            ]
-                        }
-                    },
-                }
-            ),
-            encoding="utf-8",
-        )
-
-    bericht(
-        "2026-08-08",
-        [
-            ("Netzausbau in Hessen", "Glasfaser kommt."),
-            ("Starlink startet", "Satellit für Mobilfunk."),
-        ],
-    )
-    bericht("2026-08-05", [("Netzausbau in Bayern", "Weiterer Ausbau.")])
-    bericht("2026-05-01", [("Netzausbau im Frühjahr", "Alt.")])
-    return reports
-
-
-def test_die_vorschau_zaehlt_meldungen_im_fenster(archiv):
-    heute = date(2026, 8, 11)
-    assert vorschau("Netzausbau", archiv, tage=30, heute=heute) == 2
-    assert vorschau("Starlink", archiv, tage=30, heute=heute) == 1
-    assert vorschau("Kernfusion", archiv, tage=30, heute=heute) == 0
-
-
-def test_das_fenster_wirkt_wirklich(archiv):
-    """Ohne diese Gegenprobe belegt der Test oben nur, dass irgendetwas
-    gezaehlt wird - der alte Bericht muss den Unterschied machen."""
-    heute = date(2026, 8, 11)
-    assert vorschau("Netzausbau", archiv, tage=200, heute=heute) == 3
-
-
-def test_der_browser_index_sagt_dasselbe_wie_die_vorschau(archiv):
-    """Die Anmeldeseite kann `vorschau()` nicht aufrufen - sie zaehlt im
-    Browser gegen diesen Index. Laufen die zwei auseinander, sagt die Seite
-    eine Zahl voraus, die der Versand nie einloest, und beide sind fuer sich
-    gruen. Dieselbe Falle wie beim Archiv-Dialog in app.js.
-
-    Geprueft wird JEDES Wort des Index, nicht ein Beispiel - und dass
-    ueberhaupt welche geprueft wurden."""
-    heute = date(2026, 8, 11)
-    index = baue_stichwort_index(archiv, tage=30, heute=heute)
-    assert index["woerter"], "leerer Index - der Test prueft sonst nichts"
-    abweichungen = []
-    for wort, n in index["woerter"].items():
-        gezaehlt = vorschau(wort, archiv, tage=30, heute=heute)
-        if gezaehlt != n:
-            abweichungen.append((wort, n, gezaehlt))
-    assert not abweichungen, abweichungen
-    assert len(index["woerter"]) >= 5
-    assert index["meldungen"] == 3
-
-
-def test_der_index_kennt_nur_woerter_ab_vier_zeichen(archiv):
-    """Dieselbe Grenze wie `min_stichwort_laenge`. Kuerzere kann niemand
-    eintragen, sie muessten also gar nicht erst ausgeliefert werden."""
-    index = baue_stichwort_index(archiv, tage=30, heute=date(2026, 8, 11))
-    assert all(len(w) >= 4 for w in index["woerter"])
-
-
-def test_der_index_zaehlt_an_jedem_rebuild_tag_dieselbe_zahl(archiv, monkeypatch):
-    """K-1: `meldungen` (und der ganze Index) haengen am DATENSTAND, nicht
-    am Kalenderdatum des Rebuild-Moments. Zwei Rebuilds zu verschiedenen
-    Tagen - hier der Tag des juengsten Berichts und zwei Wochen spaeter -
-    muessen fuer denselben Berichtsbestand byte-identisch rechnen.
-
-    Simuliert wird der Rebuild-Moment ueber die Wanduhr (`date.today()`),
-    denn genau dort las die alte Fassung ihr Fenster: jedes naechtliche
-    Rendern nach Mitternacht liess den aeltesten Bericht aus dem
-    30-Tage-Fenster fallen (08-05 am simulierten 06-09.) - 1716 zu 1624
-    im Ticket, 3 zu 2 an dieser Fixture."""
-    from telco_radar.newsletter import filters
-
-    def klebe_heute(tag):
-        class KlebeDatum(filters.date):
-            @classmethod
-            def today(cls):
-                return tag
-
-        monkeypatch.setattr(filters, "date", KlebeDatum)
-
-    ergebnisse = []
-    for rebuild_tag in (date(2026, 8, 8), date(2026, 9, 6)):
-        klebe_heute(rebuild_tag)
-        ergebnisse.append(baue_stichwort_index(archiv, tage=30))
-    assert ergebnisse[0] == ergebnisse[1], (
-        f"Rebuild am {date(2026, 8, 8)} und am {date(2026, 9, 6)} "
-        f"rechnen verschieden: {ergebnisse[0]['meldungen']} gegen "
-        f"{ergebnisse[1]['meldungen']} Meldungen"
-    )
-    assert ergebnisse[0]["meldungen"] == 3
-    assert ergebnisse[0]["stand"] == "2026-08-08"
 
 
 def test_die_kategorien_zeigen_auf_echte_ressorts():

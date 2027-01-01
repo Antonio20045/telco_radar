@@ -16,13 +16,13 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from bs4 import BeautifulSoup
 
 from . import anbieter_farben as _anbieter_farben, bilder as report_bilder
-from .ausfall import NEWSLETTER_TEIL, Ausfall, ohne_konfiguration
+from .ausfall import Ausfall, ohne_konfiguration
 from . import diff_bilder, differenzierung_bericht, geraete_fragmente
 from . import differenzierung_view, geraete_belege, geraete_teurer, wettbewerb_puls
 from . import geraete_ratenwort as _rw, geraete_tco_grafik as _geraete_tco_grafik
 from . import fruehwarnung as fruehwarnung_mod, lieferzeit_view as lieferzeit_view_mod
 from . import glas as glas_mod, ki_vorschau, luecken as luecken_mod
-from . import newsletter_protokoll, rechtstexte as rechtstexte_mod
+from . import rechtstexte as rechtstexte_mod
 from . import seit as seit_mod, verlauf as verlauf_mod
 from . import ki_seite, meldungen_seite, startseite as startseite_mod, statik, suchindex
 from .differentiation import DIFF_THEMES
@@ -1235,15 +1235,13 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
 
     rechtstexte = rechtstexte_mod.alle(_wurzel)
     env.globals["rechtstexte_verlinkt"] = {t.schluessel for t in rechtstexte}
-    env.globals["newsletter_verlinkt"] = rechtstexte_mod.vollstaendig(_wurzel)
 
     from . import uebersetzung_view as uebersetzung_view_mod
 
     uebersetzungen = uebersetzung_view_mod.lade(state_dir)
     uebersetzung_je_url = uebersetzung_view_mod.zuordnung(uebersetzungen)
-    if not env.globals["newsletter_verlinkt"]:
-        for seite, was in rechtstexte_mod.offene_stellen(_wurzel):
-            log.warning("Rechtstext unvollstaendig: %s -> %s", seite, was)
+    for seite, was in rechtstexte_mod.offene_stellen(_wurzel):
+        log.warning("Rechtstext unvollstaendig: %s -> %s", seite, was)
     rechtstext_tpl = env.get_template("rechtstext.html.j2")
     for text in rechtstexte:
         (site_dir / f"{text.schluessel}.html").write_text(
@@ -1551,67 +1549,6 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
         json.dumps(search_index, ensure_ascii=False), encoding="utf-8"
     )
 
-    from ..newsletter.filters import baue_stichwort_index
-    from ..newsletter.config import lade_katalog as _lade_nl_katalog
-
-    try:
-        _nl_tage = _lade_nl_katalog(_wurzel).grenzen.vorschau_tage
-    except (FileNotFoundError, ValueError) as exc:
-        log.warning(
-            "newsletter.yaml nicht lesbar (%s) - Stichwort-Index mit 30 Tagen", exc
-        )
-        _nl_tage = 30
-    (site_dir / "data").mkdir(exist_ok=True)
-    (site_dir / "data" / "keyword-index.json").write_text(
-        json.dumps(
-            baue_stichwort_index(reports_dir, tage=_nl_tage), ensure_ascii=False
-        ),
-        encoding="utf-8",
-    )
-
-    from . import newsletter_seite as nl_seite
-
-    try:
-        nl_katalog = _lade_nl_katalog(_wurzel)
-    except (FileNotFoundError, ValueError) as exc:
-        log.error("newsletter.yaml nicht lesbar (%s) - keine Anmeldeseite", exc)
-        ausfaelle.append(Ausfall.aus_ausnahme(NEWSLETTER_TEIL, exc))
-        nl_katalog = None
-    if nl_katalog is not None:
-        fassung = rechtstexte_mod.aktuelle_einwilligung(_wurzel)
-        nl_dienst_url = (
-            cfg.settings.get("newsletter_dienst_url", "") if cfg is not None else ""
-        )
-        (site_dir / "newsletter.html").write_text(
-            env.get_template("newsletter.html.j2").render(
-                prefix="",
-                active="newsletter",
-                dimensionen=nl_seite.dimensionen(nl_katalog),
-                grenzen=nl_katalog.grenzen,
-                dienst_da=bool(nl_dienst_url),
-                einwilligung_absaetze=nl_seite.einwilligung_absaetze(
-                    fassung.text if fassung else ""
-                ),
-                einwilligung_version=fassung.version if fassung else "—",
-                nl_config=nl_seite.konfiguration(
-                    nl_katalog,
-                    dienst_url=nl_dienst_url,
-                    frei=env.globals["newsletter_verlinkt"],
-                ),
-            ),
-            encoding="utf-8",
-        )
-        for name, (titel, text, weiter) in nl_seite.abschlussseiten().items():
-            (site_dir / f"newsletter-{name}.html").write_text(
-                env.get_template("newsletter_abschluss.html.j2").render(
-                    prefix="",
-                    active="newsletter",
-                    titel=titel,
-                    text=text,
-                    weiter=weiter,
-                ),
-                encoding="utf-8",
-            )
     (site_dir / "suche.html").write_text(
         env.get_template("suche.html.j2").render(
             prefix="", top_absender=suchindex.haeufigste_absender(search_index)
@@ -1771,9 +1708,6 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
                 for s in (3, 2, 1, 0)
             ],
             sicherheitsskala=ctm.lade_fokus(_wurzel).sicherheitsskala,
-            newsletter=newsletter_protokoll.aufbereiten(
-                state_dir / "newsletter_stats.jsonl"
-            ),
             geraete_pruefung=geraete_pruefkennzahlen.aufbereiten(state_dir),
             by_region=by_region,
             news_sources=news_sources,

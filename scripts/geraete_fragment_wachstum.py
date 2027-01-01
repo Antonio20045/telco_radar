@@ -120,7 +120,7 @@ def bericht(root: Path, heute: date | None = None, grenze: int = GRENZE_BYTES) -
         )
     zeilen.append("")
 
-    zeilen.append(f"Fragmente (gemessen):")
+    zeilen.append("Fragmente (gemessen):")
     by_name = {f.name: f for f in fragmente}
     zeitreihe = by_name.get(ZEITREIHE_NAME)
     for f in fragmente:
