@@ -10,8 +10,8 @@ ist rot. Andere Seiten (index.html, Tagesbericht) tragen weiter das
 Tagesdatum. Fehlt die Zusammenfassung oder das Feld, bricht der
 Deploy laut ab statt zu raten.
 
-Getestet wird das Skript selbst, ohne Netz: ein curl-Stub beantwortet
-den Deploy-Hook mit 202 und liefert als Live-Seite die Fixture-Datei.
+Getestet wird das Skript selbst, ohne Netz: ein curl-Stub liefert als
+Live-Seite die Fixture-Datei und vermerkt jeden Bau, den jemand anstoesst.
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKRIPT = ROOT / "scripts" / "render_deploy.sh"
 
 CURL_STUB = """#!/usr/bin/env bash
-# Test-Stub: POST (Deploy-Hook) -> 202, GET -> Fixture-Seite in die -o-Datei.
+# Test-Stub: POST (Bau anstossen) -> Vermerk und 202, GET -> Fixture-Seite.
 ziel=""
 post=0
 while [ $# -gt 0 ]; do
@@ -38,6 +38,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 if [ "$post" = 1 ]; then
+  echo bau >> "$STUB_BAUTEN"
   printf '202'
 else
   cp "$STUB_SEITE" "$ziel"
@@ -70,13 +71,13 @@ def _lauf(tmp_path: Path, seite: str, seiten_datum: str,
     umgebung.update({
         "PATH": f"{bin_dir}:{os.environ['PATH']}",
         "HOOK": "https://example.invalid/hook",
-        "HOOK_VORLAUF": "0",
         "PRUEFE_PAUSE": "0",
         "PRUEFE_RUNDEN": "2",
         "LOKALE_SEITE": str(seiten_datei),
         "ZUSAMMENFASSUNG": str(zusammenfassung_datei),
         "LIVE_BASIS": "https://example.invalid",
         "STUB_SEITE": str(seiten_datei),
+        "STUB_BAUTEN": str(tmp_path / "bauten.txt"),
     })
     return subprocess.run(
         ["bash", str(SKRIPT), seite],
@@ -91,6 +92,16 @@ def test_geraeteseite_mit_tabellendatum_geht_durch(tmp_path):
                  {"abgerufen_am": "2026-01-15"})
     assert lauf.returncode == 0, lauf.stdout + lauf.stderr
     assert "traegt 2026-01-15" in lauf.stdout
+
+
+def test_eine_veroeffentlichung_stoesst_keinen_zweiten_bau_an(tmp_path):
+    # Render baut jeden Commit auf main selbst. Im Dezember 2026 baute der
+    # Hook denselben Stand noch einmal, bis die Bauminuten verbraucht waren.
+    lauf = _lauf(tmp_path, "geraete.html", "2026-01-15",
+                 {"abgerufen_am": "2026-01-15"})
+    assert lauf.returncode == 0, lauf.stdout + lauf.stderr
+    bauten = tmp_path / "bauten.txt"
+    assert not bauten.exists(), "erwartet: 0 angestossene Bauten, es waren mehr"
 
 
 def test_geraeteseite_mit_altem_datum_scheitert(tmp_path):

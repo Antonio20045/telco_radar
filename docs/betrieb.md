@@ -10,7 +10,7 @@
 
 ## radar.yml
 - „Run pipeline“ setzt bei Exit 3 `render_ausfall=true` und endet rot.
-- „Commit“ und „Render-Hook“ laufen bei Erfolg oder `render_ausfall`; der Hook nur nach erfolgreichem Commit.
+- „Commit“ und „Confirm live HTML“ laufen bei Erfolg oder `render_ausfall`; die Live-Prüfung nur nach erfolgreichem Commit.
 - Der Newsletter-Schritt läuft nur bei vollem Erfolg.
 
 ## geraete.yml
@@ -18,11 +18,11 @@
 - Der Neuaufbau nach verlorenem Push-Rennen toleriert Exit 1 (Ausfälle), bricht nur ohne `gerendert=true` ab.
 
 ## Deploy-Prüfung (`scripts/render_deploy.sh <seite>`)
-- Vorbedingung: die lokale, eben committete `site/<seite>` trägt das heutige UTC-Datum.
-- Hook höchstens 3 Versuche (200/201/202 gelten als angenommen); dreimal abgelehnt ist rot.
-- Danach 10 Runden à 15 s: Live-Seite (`curl -L`, je Abruf höchstens 10 s) muss byte-gleich (md5) mit der lokalen Seite sein und das Datum tragen. Sonst rot; ein älterer Stand mit demselben Datum zählt nicht.
-- Schlimmster Fall rund 325 s, unter `veroeffentlichung_reserve_sekunden` (420). Kein `continue-on-error`.
-- Ein Push mit `GITHUB_TOKEN` startet keinen Deploy; `deploy.yml` gibt es nicht mehr.
+- Vorbedingung: die lokale, eben committete `site/<seite>` trägt das heutige UTC-Datum, `geraete.html` das Datum der Preis-Tabelle.
+- Render baut jeden Commit auf `main` von selbst. Einen Deploy-Hook gibt es nicht mehr: Er hat denselben Stand ein zweites Mal gebaut, und im Dezember 2026 waren die 500 Bauminuten auch deshalb nach neun Tagen verbraucht. Neu bauen ohne Commit geht im Render-Konto mit „Manual Deploy“.
+- Höchstens 48 Runden à 15 s: Live-Seite (`curl -L`, je Abruf höchstens 10 s) muss byte-gleich (md5) mit der lokalen Seite sein und das Datum tragen. Sonst rot; ein älterer Stand mit demselben Datum zählt nicht.
+- Schlimmster Fall rund 20 min (48 × (15 + 10) s). Kein `continue-on-error`.
+- Auch ein Push mit `GITHUB_TOKEN` startet den Bau bei Render, aber keinen anderen Workflow.
 
 ## CI
 - `ci.yml` läuft bei Pull Request gegen `main`, bei `merge_group`, von Hand (`workflow_dispatch`) und nachts (`schedule`, 90 min); Pflicht-Check ist der Job `test`, inklusive der Chromium-Browsertests. Zweig pushen, PR gegen `main` öffnen, grüne CI abwarten, `gh pr merge --squash` — das ist Regel, aber technisch nicht erzwungen (Freigabe Antonio, 03.11.2026). Lokal prüft `pruefleiter --vor-push` nur noch die schnellen, statischen Stufen (Wächter, Lint, Typen, Schichten); die volle Testsuite läuft in der CI, lokal bei Bedarf einzelne Testdateien ohne Browser-Marker. Die nächtlichen Bot-Workflows (geraete, klick, golden, newsletter_stats, publish-site, radar) pushen weiter normal (Fast-Forward) direkt auf `main`.

@@ -82,13 +82,3 @@ jobs:
             sleep 5
           done
           echo "::warning::Push abgewiesen - die Zahlen erscheinen mit dem naechsten Lauf."
-
-      - name: Render-Deploy anstossen
-        continue-on-error: true
-        env:
-          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
-        run: |
-          [ -n "$HOOK" ] || { echo "Kein Hook gesetzt."; exit 0; }
-          sleep 15   # den Push propagieren lassen, bevor Render klont
-          curl -sS -o /dev/null -w 'Deploy angestossen -> HTTP %{http_code}\n' \
-            -X POST "$HOOK"
