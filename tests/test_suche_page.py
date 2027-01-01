@@ -110,13 +110,9 @@ def test_navigation_hat_fuenf_eintraege(tmp_path):
     beantworten konnte. Wer die sechste Seite eintraegt, misst vorher die
     Schwelle nach und begruendet sie hier.
 
-    Zwei Eintraege schalten sich seitdem SELBST: "Geraete" (Datenlage,
-    `geraete_view.schwelle_erreicht()`) und seit dem 11.08.2026
-    "Newsletter" (`rechtstexte.vollstaendig()` - ohne vollstaendiges
-    Impressum darf keine Adresse entgegengenommen werden, Art. 13 DSGVO).
-    Dieser Test rendert OHNE cfg und mit leerem Projekt; beide Schwellen
-    sind dabei nicht erreicht, also bleiben es fuenf. Den anderen Zweig
-    misst `tests/test_newsletter_seite.py`.
+    Ein Eintrag schaltet sich seitdem SELBST: "Geraete" (Datenlage,
+    `geraete_view.schwelle_erreicht()`). Dieser Test rendert OHNE cfg und mit
+    leerem Projekt; die Schwelle ist dabei nicht erreicht.
 
     "Wettbewerbs-Radar" stand vom 08.09. bis zum 17.09.2026 als achter
     Eintrag dabei und ist mit E3 gefallen (AUFTRAG_GERAETE_EINE_SEITE_V2
@@ -166,7 +162,6 @@ def test_navigation_hat_fuenf_eintraege(tmp_path):
         "suche.html",
         "tarife.html",
         "lieferzeit.html",
-        "newsletter.html",
         "wettbewerbsradar.html",
     ):
         assert f'href="{weg}"' not in nav

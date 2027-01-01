@@ -10,7 +10,7 @@ Run: python scripts/build_sources.py
 """
 
 from __future__ import annotations
-import io, os, sys, yaml
+import sys, yaml
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]

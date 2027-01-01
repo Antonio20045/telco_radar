@@ -12,12 +12,10 @@
   {# Die offene Stelle steht OBEN, nicht als Fussnote. Wer die Seite
      aufschlaegt, um zu pruefen, ob hier jemand greifbar ist, soll es im
      ersten Bildschirm erfahren - und nicht, nachdem er den ganzen Text
-     gelesen hat. Solange dieser Kasten steht, ist das Anmeldeformular nicht
-     verlinkt (rechtstexte.vollstaendig()). #}
+     gelesen hat. #}
   <div class="rechtstext-luecke">
     <strong>Diese Seite ist noch nicht vollständig.</strong>
-    Es fehlt: {{ text.luecken | join(', ') }}. Solange das so ist, wird auf
-    dieser Website kein Anmeldeformular für den E-Mail-Versand angeboten.
+    Es fehlt: {{ text.luecken | join(', ') }}.
   </div>
   {% endif %}
 

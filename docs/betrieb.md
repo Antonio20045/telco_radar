@@ -11,7 +11,6 @@
 ## radar.yml
 - „Run pipeline“ setzt bei Exit 3 `render_ausfall=true` und endet rot.
 - „Commit“ und „Confirm live HTML“ laufen bei Erfolg oder `render_ausfall`; die Live-Prüfung nur nach erfolgreichem Commit.
-- Der Newsletter-Schritt läuft nur bei vollem Erfolg.
 
 ## geraete.yml
 - „Render site“ ist rot bei Ausfällen; „Commit site“ und Hook laufen bei `gerendert=true`.
@@ -25,7 +24,7 @@
 - Auch ein Push mit `GITHUB_TOKEN` startet den Bau bei Render, aber keinen anderen Workflow.
 
 ## CI
-- `ci.yml` läuft bei Pull Request gegen `main`, bei `merge_group`, von Hand (`workflow_dispatch`) und nachts (`schedule`, 90 min); Pflicht-Check ist der Job `test`, inklusive der Chromium-Browsertests. Zweig pushen, PR gegen `main` öffnen, grüne CI abwarten, `gh pr merge --squash` — das ist Regel, aber technisch nicht erzwungen (Freigabe Antonio, 03.11.2026). Die volle Testsuite läuft in der CI, lokal nur die betroffenen Testdateien. Die nächtlichen Bot-Workflows (geraete, klick, golden, newsletter_stats, publish-site, radar) pushen weiter normal (Fast-Forward) direkt auf `main`.
+- `ci.yml` läuft bei Pull Request gegen `main`, bei `merge_group`, von Hand (`workflow_dispatch`) und nachts (`schedule`, 90 min); Pflicht-Check ist der Job `test`, inklusive der Chromium-Browsertests. Zweig pushen, PR gegen `main` öffnen, grüne CI abwarten, `gh pr merge --squash` — das ist Regel, aber technisch nicht erzwungen (Freigabe Antonio, 03.11.2026). Die volle Testsuite läuft in der CI, lokal nur die betroffenen Testdateien. Die nächtlichen Bot-Workflows (geraete, klick, golden, publish-site, radar) pushen weiter normal (Fast-Forward) direkt auf `main`.
 
 ## Geräte-Nachtlauf (`geraete.yml`, täglich 02:17 UTC)
 - Läuft im Besuchsfenster zweier Händler (robots.txt `Visit-time` 0200–0800, medimax.de, ep.de); das Fenster gilt je Abruf mit der Uhr des Abrufs, auch für Nachbearbeitungs-Haken. Ein Anbieteranteil endet spätestens 10 s vor dem Fensterende.
@@ -47,8 +46,5 @@
 - Leeres LLM-Guthaben (402) darf ungelesene Meldungen nicht in den Seen-Store schreiben. Der Kostenzähler warnt nur; harte Grenze ist das Guthaben beim Anbieter. `LLM_API_KEY` gilt für alle OpenAI-kompatiblen Anbieter, der Anthropic-Schlüssel bleibt als Rückfall gesetzt.
 - Der Versand läuft ganz zuletzt; Mail fest montags.
 
-## Anmeldedienst und Newsletter
-- Der Anmeldedienst ist ein eigener Render-Dienst neben der Static Site; jeder Formularaufruf ist cross-origin. Stimmt `SITE_BASE_URL` im Dienst nicht, fehlt `Access-Control-Allow-Origin` still und das Formular ist tot; `/gesund` zeigt die erlaubten Herkünfte. Bestätigungs- und Abmeldelinks zeigen auf den Dienst, nicht auf die Website.
-- Die IP-Bremse des Dienstes ist nach jedem Spin-down leer; die 24-Stunden-Sperre je Adresse prüft `doi.yml` im Store. Die Bestätigungsseite antwortet sofort, `doi.yml` ist wiederholbar.
-- Brevo: Tageslimit 300 (Wächter bei 280), 30 Mails je Minute; 429 und 5xx werden wiederholt, übrige 4xx nicht. Soft Bounces schalten nach fünf in Folge ab, Hard Bounce und Beschwerde sofort; der Bounce-Abgleich merkt sich den letzten Zeitpunkt.
-- Der Versand schreibt und pusht den Plan vor der ersten Mail (Wiederanlauf nach Runner-Absturz) und gibt in Actions `::add-mask::` aus.
+## Newsletter
+- Verschickt wird noch nichts. `src/telco_radar/newsletter/` baut aus dem Bericht die Mail; den Versand übernimmt Power Automate. Ansehen: `PYTHONPATH=src python scripts/preview_newsletter.py`.

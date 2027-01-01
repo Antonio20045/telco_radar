@@ -6,20 +6,14 @@ chrome.yaml. Zahlen werden gegen den Block im Bericht gehalten.
 """
 
 import json
-import os
 import re
-import subprocess
-import sys
-from pathlib import Path
 
-import pytest
 from bs4 import BeautifulSoup, Doctype
 
 from telco_radar.newsletter import render as r
 from telco_radar.newsletter.filters import Treffer
 from telco_radar.newsletter.quelle import aus_bericht
 
-WURZEL = Path(__file__).resolve().parents[1]
 BASIS = "https://telco-radar.onrender.com"
 
 
@@ -307,156 +301,3 @@ def test_der_block_steht_nur_in_der_ersten_ausgabe_der_woche():
     assert "GERÄTE" not in _nachricht(dict(BLOCK, im_newsletter=False)).text
     assert "GERÄTE" not in _nachricht(None).text
     assert "GERÄTE" in _nachricht().text
-
-
-def _send(tmp_path, *extra, env=None):
-    bericht = tmp_path / "bericht.json"
-    bericht.write_text(json.dumps(BERICHT, ensure_ascii=False))
-    store = tmp_path / "store.jsonl"
-    umgebung = {
-        k: v
-        for k, v in os.environ.items()
-        if k not in ("TEST_EMPFAENGER", "BREVO_API_KEY", "GITHUB_ACTIONS")
-    }
-    umgebung.update(env or {}, PYTHONPATH=str(WURZEL / "src"))
-    return subprocess.run(
-        [
-            sys.executable,
-            str(WURZEL / "scripts/newsletter/send_digest.py"),
-            "--bericht",
-            str(bericht),
-            "--store",
-            str(store),
-            "--send-log",
-            str(tmp_path / "log.jsonl"),
-            "--plan",
-            str(tmp_path / "plan.json"),
-            "--nur-test",
-            *extra,
-        ],
-        capture_output=True,
-        text=True,
-        env=umgebung,
-        cwd=tmp_path,
-    )
-
-
-def test_der_testversand_ohne_adresse_verschickt_nichts(tmp_path):
-    lauf = _send(tmp_path)
-    assert lauf.returncode == 2 and "TEST_EMPFAENGER" in lauf.stdout
-
-
-def test_der_testversand_fasst_store_und_protokoll_nicht_an(tmp_path):
-    lauf = _send(
-        tmp_path,
-        "--dry-run",
-        "--ausgabe",
-        str(tmp_path / "aus"),
-        env={"TEST_EMPFAENGER": "test@example.invalid"},
-    )
-    assert lauf.returncode == 0, lauf.stderr
-    assert "Testversand: nur gerendert" in lauf.stdout
-    assert "zugestellt" not in lauf.stdout
-    assert "test@example.invalid" not in lauf.stdout + lauf.stderr
-    html = (tmp_path / "aus" / "test.html").read_text(encoding="utf-8")
-    assert "240 €" in html and "Telekom senkt Preise" in html
-    for datei in ("store.jsonl", "log.jsonl", "plan.json"):
-        assert not (tmp_path / datei).exists()
-
-
-def test_der_testversand_rechnet_den_block_fuer_alte_berichte(tmp_path):
-    """Ein Bericht von vor P4 hat keinen Block - der Test rechnet ihn aus
-    dem Geraetestand. Welcher Zustand herauskommt (Zeilen, leer, Ausfall),
-    haengt vom Stand ab; dass der Block DA ist, nicht."""
-    alt = {k: v for k, v in BERICHT.items() if k != "geraete_bewegung"}
-    bericht = tmp_path / "alt.json"
-    bericht.write_text(json.dumps(alt, ensure_ascii=False))
-    umgebung = dict(os.environ, PYTHONPATH=str(WURZEL / "src"))
-    lauf = subprocess.run(
-        [
-            sys.executable,
-            str(WURZEL / "scripts/newsletter/send_digest.py"),
-            "--bericht",
-            str(bericht),
-            "--nur-test",
-            "--dry-run",
-            "--ausgabe",
-            str(tmp_path / "aus"),
-        ],
-        capture_output=True,
-        text=True,
-        env=umgebung,
-        cwd=tmp_path,
-    )
-    assert lauf.returncode == 0, lauf.stderr[-2000:]
-    text = (tmp_path / "aus" / "test.txt").read_text(encoding="utf-8")
-    assert "GERÄTE\n" in text and "Abstand zu Vodafone" in text
-
-
-def test_in_actions_steht_die_adresse_nur_in_der_maskenzeile(tmp_path):
-    """Actions verbirgt den Wert einer `::add-mask::`-Zeile in jedem
-    spaeteren Protokoll; die Zeile selbst wird nicht angezeigt."""
-    lauf = _send(
-        tmp_path,
-        "--dry-run",
-        env={"TEST_EMPFAENGER": "test@example.invalid", "GITHUB_ACTIONS": "true"},
-    )
-    assert lauf.returncode == 0, lauf.stderr
-    zeilen = [
-        z
-        for z in (lauf.stdout + lauf.stderr).splitlines()
-        if "test@example.invalid" in z
-    ]
-    assert zeilen == ["::add-mask::test@example.invalid"]
-
-
-def _send_modul():
-    import importlib.util
-
-    spec = importlib.util.spec_from_file_location(
-        "send_digest_test", WURZEL / "scripts/newsletter/send_digest.py"
-    )
-    modul = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(modul)
-    return modul
-
-
-@pytest.mark.parametrize(
-    "trocken, ok, erwartet, code",
-    [
-        (False, True, "Testversand: zugestellt", 0),
-        (False, False, "Testversand: gescheitert (402)", 1),
-        (True, False, "Testversand: gescheitert (402)", 1),
-        (True, True, "Testversand: nur gerendert", 0),
-    ],
-)
-def test_die_testversand_zeile_sagt_was_geschah(
-    tmp_path, monkeypatch, capsys, trocken, ok, erwartet, code
-):
-    """Nur ein echter, erfolgreicher Versand heisst "zugestellt"; ein
-    Fehler schlaegt den Trockenlauf-Hinweis."""
-    from telco_radar.newsletter.transport import Ergebnis
-
-    modul = _send_modul()
-
-    class Stub:
-        def __init__(self, *a, **k):
-            pass
-
-        def send(self, nachricht, an):
-            return Ergebnis(ok=ok, status=0 if ok else 402)
-
-    monkeypatch.setattr(modul, "BrevoTransport", Stub)
-    monkeypatch.setattr(modul, "Trockenlauf", Stub)
-    monkeypatch.setenv("TEST_EMPFAENGER", "test@example.invalid")
-    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
-    bericht = tmp_path / "bericht.json"
-    bericht.write_text(json.dumps(BERICHT, ensure_ascii=False))
-    argv = ["--bericht", str(bericht), "--nur-test"]
-    if trocken:
-        argv.append("--dry-run")
-    assert modul.main(argv) == code
-    aus = capsys.readouterr().out
-    assert erwartet in aus
-    if erwartet != "Testversand: zugestellt":
-        assert "zugestellt" not in aus

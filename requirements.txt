@@ -18,12 +18,6 @@ playwright>=1.44
 # rechnet ihn auf Zeitungsmasse herunter. Ohne Pillow gaebe es weder das eine
 # noch das andere - und die Titelseite haette wieder 120x90-Bilder.
 Pillow>=10.0
-# Nur fuer die TESTS des Signup-Dienstes (tests/test_signup_service.py). Der
-# Dienst selbst laeuft auf Render aus service/signup/requirements.txt und
-# zieht die Pipeline-Abhaengigkeiten nicht mit - er ist ein eigener Prozess.
-# Hier stehen sie, damit sich der Test in CI nicht mangels Import
-# ueberspringt: ein Skip sieht im Protokoll aus wie ein Erfolg.
-fastapi>=0.115
 # Volltext-Uebersetzung (src/telco_radar/uebersetzung/). py3langid erkennt die
 # Sprache - IMMER auf dem Fliesstext, nie auf der Ueberschrift: auf Titeln
 # gemessen galt "AT&T, Ericsson demonstrate drone-sensing 5G capabilities" als

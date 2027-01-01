@@ -6,7 +6,6 @@ from dataclasses import dataclass
 from pathlib import Path
 
 KONFIGURATION_TEIL = "Konfiguration"
-NEWSLETTER_TEIL = "Newsletter-Anmeldung"
 
 
 @dataclass(frozen=True)

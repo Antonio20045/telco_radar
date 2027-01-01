@@ -24,7 +24,6 @@ es den teuren Abruf der Artikelseite?
 from __future__ import annotations
 
 import argparse
-import re
 import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor

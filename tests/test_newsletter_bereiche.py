@@ -7,7 +7,6 @@ import pytest
 from telco_radar.newsletter.config import lade_katalog
 from telco_radar.newsletter.filters import Filtersatz, waehle
 from telco_radar.newsletter.quelle import aus_promo
-from telco_radar.newsletter.segments import Segment, geraete_fuer
 
 WURZEL = Path(__file__).resolve().parents[1]
 
@@ -29,14 +28,6 @@ AKTIONEN = [
         "first_seen": "2026-10-10T08:00:00",
     },
 ]
-
-BLOCK = {
-    "im_newsletter": True,
-    "vergleichstag": "2026-10-03",
-    "stichtag": "2026-10-10",
-    "geprueft": 4,
-    "zeilen": [{"anbieter": "Telekom"}, {"anbieter": "o2"}],
-}
 
 
 @pytest.fixture(scope="module")
@@ -62,25 +53,6 @@ def test_region_und_thema_filtern_keine_aktionen_weg(katalog):
     assert [t.eintrag.titel for t in waehle(aus_promo(AKTIONEN), satz, katalog)] == [
         "Neue Aktion"
     ]
-
-
-def test_geraeteblock_nach_bereich_und_wettbewerber(katalog):
-    assert geraete_fuer(Filtersatz(), BLOCK, katalog) is BLOCK
-    assert geraete_fuer(Filtersatz(bereiche=("promo",)), BLOCK, katalog) is None
-    nur_telekom = geraete_fuer(
-        Filtersatz(bereiche=("geraete",), wettbewerber=("telekom",)), BLOCK, katalog
-    )
-    assert nur_telekom["zeilen"] == [{"anbieter": "Telekom"}]
-    assert geraete_fuer(Filtersatz(), None, katalog) is None
-
-
-def test_ein_segment_mit_geraetebewegung_ist_nicht_leer():
-    assert Segment(hash="h", filter=Filtersatz()).leer
-    assert not Segment(hash="h", filter=Filtersatz(), geraete=BLOCK).leer
-    ohne_woche = dict(BLOCK, im_newsletter=False)
-    assert Segment(hash="h", filter=Filtersatz(), geraete=ohne_woche).leer
-    ohne_zeilen = dict(BLOCK, zeilen=[])
-    assert Segment(hash="h", filter=Filtersatz(), geraete=ohne_zeilen).leer
 
 
 def test_die_mail_gliedert_nach_bereichen_wie_die_tabs():

@@ -38,7 +38,7 @@
   --al-kritisch:#e60000; --al-mittel:#c47f00;
   --al-gering:#217a3c;   --al-bestpreis:#2b5bd7;
   --al-mittel-hell:#fbf1de; --al-gering-hell:#e9f3ec;
-  --weiss:#fff; --gruen-ok:#1a7f4b; --gruen-tief:#2f6b3a; --gruen-nl:#146b3a;
+  --weiss:#fff; --gruen-ok:#1a7f4b; --gruen-tief:#2f6b3a; 
   --markierung:#fbe9a7; --red-hover:#c00; --anb-ersatz:#57534a;
 
   /* Glas ueber Bildern */
@@ -2766,110 +2766,6 @@ html.gr-lb-offen{overflow:hidden}
      statt gestaucht, also bleibt die Schrift bei 10 px. */
 }
 
-/* =========================================================================
-   NEWSLETTER-ANMELDUNG
-   =========================================================================
-   Dieselbe Designsprache wie der Rest: Linien statt Kaesten, Serife fuer
-   alles, was gelesen wird, Grotesk nur fuer Etiketten. Der einzige
-   Unterschied ist, dass hier jemand etwas TUT - also brauchen die
-   Bedienelemente eine erkennbare Flaeche, und nur sie. */
-.nl{max-width:70ch;margin:0 auto}
-.nl h1{font-size:40px;line-height:1.1;margin:0 0 14px}
-.nl-lead{font-size:17px;line-height:1.6;color:var(--ink-2);margin:0 0 30px;max-width:60ch}
-
-/* Die Veroeffentlichungsschwelle, sichtbar. Rote Haarlinie links wie bei
-   den Rechtstexten - eine Sperre ist kein Grund, die Kastenregel zu
-   brechen. */
-.nl-gesperrt{border-left:3px solid var(--red);padding:11px 0 11px 14px;
-  margin:0 0 28px;font-size:15px;line-height:1.5;color:var(--ink-2)}
-
-.nl-form{margin:0}
-/* Die Rubrikleiste gehoert an die LEGENDE, nicht ans Fieldset. Ein
-   `border-top` auf dem Fieldset laeuft durch die Legende hindurch - im
-   Screenshot vom 11.08.2026 war jede Ueberschrift durchgestrichen. Ein
-   `<legend>` sitzt per Voreinstellung IN der Rahmenlinie ihres Fieldsets;
-   das ist keine Randerscheinung, sondern die einzige Stelle im ganzen
-   Stylesheet, an der das ueberhaupt vorkommt. */
-.nl-block{border:0;padding:0 0 4px;margin:26px 0 0}
-.nl-block legend{float:left;width:100%;padding:12px 0 0;
-  border-top:3px solid var(--rule-ink)}
-.nl-block legend + *{clear:both}
-.nl-hinweis{margin:8px 0 14px;font-size:13.5px;line-height:1.5;
-  color:var(--ink-3);max-width:70ch}
-
-.nl-optionen{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:16px}
-.nl-opt{display:inline-flex;align-items:baseline;gap:7px;font-size:15px;
-  line-height:1.4;cursor:pointer}
-.nl-opt input{accent-color:var(--red);flex:none;transform:translateY(1px)}
-
-.nl-feld{font:400 15px/1.4 inherit;padding:9px 11px;border:1px solid var(--rule-ink);
-  background:var(--weiss);color:var(--ink);min-width:0}
-.nl-feld--breit{width:100%;max-width:34ch;display:block;margin-bottom:18px}
-.nl-feld:focus{outline:2px solid var(--red);outline-offset:1px}
-.nl-stichwort-zeile{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.nl-stichwort-zeile .nl-feld{flex:1 1 22ch}
-
-.nl-btn{font:700 14px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;
-  padding:13px 26px;border:0;background:var(--red);color:var(--weiss);cursor:pointer}
-.nl-btn:hover{background:var(--red-hover)}
-.nl-btn:disabled{background:var(--ink-4);cursor:not-allowed}
-.nl-btn-klein{font:700 12px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;
-  padding:0 16px;border:1px solid var(--rule-ink);background:transparent;
-  color:var(--ink);cursor:pointer}
-.nl-btn-klein:hover{border-color:var(--red);color:var(--red)}
-
-/* Die Trefferzahl-Vorschau - die wirksamste Einzelmassnahme gegen
-   Abo-Muedigkeit, weil sie das Problem loest, bevor es Mails erzeugt. */
-.nl-vorschau{margin:0 0 10px;font:600 12.5px/1.4 var(--sans);color:var(--ink-3);
-  min-height:1.2em}
-.nl-vorschau--warn{color:var(--red)}
-.nl-vorschau--null{color:var(--ink-4)}
-
-.nl-chips{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:7px}
-.nl-chip{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;
-  border:1px solid var(--rule-ink);padding:4px 6px 4px 10px}
-.nl-chip-weg{border:0;background:none;font-size:17px;line-height:1;cursor:pointer;
-  color:var(--ink-3);padding:0 3px}
-.nl-chip-weg:hover{color:var(--red)}
-
-.nl-consent{display:flex;gap:10px;align-items:flex-start;margin:4px 0 10px;
-  font-size:14.5px;line-height:1.55;color:var(--ink-2);cursor:pointer}
-.nl-consent input{accent-color:var(--red);flex:none;margin-top:4px}
-.nl-consent-text{max-width:64ch}
-/* Absaetze, nicht `white-space:pre-line`: der Umbruch gehoert dem Browser,
-   nicht der Quelldatei (siehe newsletter_seite.einwilligung_absaetze). */
-.nl-consent-p{display:block}
-.nl-consent-p + .nl-consent-p{margin-top:9px}
-.nl-fein{margin:0 0 20px;font-size:12.5px;line-height:1.5;color:var(--ink-4)}
-.nl-status{margin:12px 0 0;font:600 14px/1.5 var(--sans);min-height:1.4em}
-.nl-status--ok{color:var(--gruen-nl)}
-.nl-status--warn{color:var(--red)}
-
-/* Der Honeypot. KEIN `display:none` und kein `type=hidden` - Skripte fuellen
-   versteckte Felder gezielt NICHT aus. Aus dem Bild geschoben wird es von
-   ihnen ausgefuellt und von Menschen nie gesehen. `aria-hidden` haelt es
-   zusaetzlich von Screenreadern fern, damit es niemanden verwirrt, der die
-   Seite hoert. */
-.nl-hp{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
-
-.nl--abschluss{padding-top:6vh}
-.nl-weiter{font:700 15px/1.4 var(--sans);margin-top:26px}
-.nl-weiter a{color:var(--red);text-decoration:none}
-
-@media (max-width:640px){
-  .nl h1{font-size:30px}
-  .nl-optionen{gap:6px 14px}
-  .nl-btn{width:100%}
-}
-
-/* Newsletter-Abschnitt der Quellenseite. Nur Zahlen - die Warnung ist eine
-   Haarlinie, kein Kasten, wie ueberall sonst auf diesen Seiten. */
-.nl-prot-warn{border-left:3px solid var(--red);padding:8px 0 8px 13px;margin:0 0 16px}
-.nl-prot-warn p{margin:0 0 5px;font-size:14px;line-height:1.5;color:var(--ink-2)}
-.nl-prot-warn p:last-child{margin-bottom:0}
-.nl-prot-rot{color:var(--red);font-weight:700}
-.nl-prot-fuss{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-4)}
-
 /* Reiter 3: Preisverlauf.
    KEINE SCHRIFT UNTER 12 PX, und das gilt hier auch fuer die SVG-Texte -
    die geloeschte Grafik setzte ihre Achsen mit 10,5 px und war deshalb
@@ -4383,7 +4279,7 @@ body:not(.mit-buehne) main{padding-top:112px}
   justify-content:space-between;gap:16px;max-width:none;min-height:0;margin:0;
   padding:18px 24px;border:0}
 .kopf .kopf-inner > *{pointer-events:auto}
-.kopf .brand,.kopf .navi,.kopf .gsearch,.kopf .kopf-newsletter{
+.kopf .brand,.kopf .navi,.kopf .gsearch{
   background:var(--glas);border:1px solid var(--glas-rand);
   -webkit-backdrop-filter:blur(16px) saturate(1.35);backdrop-filter:blur(16px) saturate(1.35);
   box-shadow:var(--glas-schatten);color:var(--glas-text);
@@ -4391,7 +4287,7 @@ body:not(.mit-buehne) main{padding-top:112px}
              color var(--t-hover) var(--ease-standard);
 }
 .kopf.kopf--gerollt .brand,.kopf.kopf--gerollt .navi,
-.kopf.kopf--gerollt .gsearch,.kopf.kopf--gerollt .kopf-newsletter{background:var(--paper-2)}
+.kopf.kopf--gerollt .gsearch{background:var(--paper-2)}
 .kopf .brand{grid-column:auto;display:flex;align-items:center;gap:10px;height:46px;
   padding:0 16px 0 12px;border-radius:var(--radius-pille);justify-content:flex-start}
 .kopf .brand-logo{width:22px;height:22px}
@@ -4427,9 +4323,6 @@ body:not(.mit-buehne) main{padding-top:112px}
   padding:4px 6px;border-radius:7px;border:1px solid var(--glas-rand);color:var(--glas-text-2)}
 .kopf .gsearch-btn{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
   clip:rect(0 0 0 0);border:0}
-.kopf .kopf-newsletter{display:inline-flex;align-items:center;height:46px;padding:0 18px;
-  border-radius:var(--radius-pille);font-size:14px;font-weight:500}
-.kopf .kopf-newsletter:hover,.kopf .kopf-newsletter.on{background:var(--paper-2)}
 .uc-promo .subbar.subnav:not(.navi){display:none}
 
 /* ------------------------------------------------------------- BUEHNE -- */
@@ -5249,8 +5142,6 @@ html.panel-offen{overflow:hidden}
 .lz-kopf,
 .mz-meta,
 .mzwei .mz-meta,
-.nl-btn,
-.nl-btn-klein,
 .op-row-type,
 .page-date,
 .page-kicker,
@@ -5346,7 +5237,6 @@ html.panel-offen{overflow:hidden}
 .gr-zr-rsumme,
 .kurzpfad,
 .lz-tabelle,
-.nl-block legend,
 .promo-lage,
 .promo-method,
 .prose h2,
@@ -5402,7 +5292,7 @@ table{font-family:var(--schrift)}
    leichte Ueberschrift, das Etikett leise darueber, kein Kursiv. */
 .page-kicker,.ueb-rubrik{margin:0 0 10px;font:500 15px/1.3 var(--schrift);letter-spacing:0;
   text-transform:none;color:var(--ink-3)}
-.page-hero h1,.nl h1,.rechtstext h1,.ueb-titel,.dossier-kopf h1{font-family:var(--schrift);font-weight:500;
+.page-hero h1,.rechtstext h1,.ueb-titel,.dossier-kopf h1{font-family:var(--schrift);font-weight:500;
   letter-spacing:-.04em;line-height:1.02;color:var(--ink)}
 .rechtstext h1,.ueb-titel{font-size:clamp(36px,3.6vw,52px)}
 /* Die Schrift hat keinen Kursivschnitt, und das Design will keinen: statt
@@ -5411,7 +5301,7 @@ body{font-synthesis-style:none}
 .page-lead{font-style:normal}
 .rechtstext-body h2,.rechtstext-body h3{font-weight:500;letter-spacing:-.02em;color:var(--ink)}
 .rechtstext-body a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}
-.rechtstext-luecke,.nl-gesperrt{border:0;border-radius:var(--radius-klein);background:var(--paper-2);
+.rechtstext-luecke{border:0;border-radius:var(--radius-klein);background:var(--paper-2);
   padding:14px 16px;color:var(--ink-2);font-size:15px;line-height:1.5}
 .ueb-text p{font-family:var(--schrift)}
 .ueb-hinweis{border:0;border-radius:var(--radius-klein)}
@@ -5454,60 +5344,6 @@ body{font-synthesis-style:none}
    Platz, statt in 108 px zu einer Wortsaeule zu werden. */
 .rowtable-row > .col-flex:nth-child(2):last-child,
 .rowtable-head > .col-flex:nth-child(2):last-child{flex:1 1 60%;color:var(--ink-2)}
-
-/* ----------------------------------------------------------- NEWSLETTER -- */
-/* Kopf wie Meldungen (Antonio, 11.10.2026), darunter das Formular ohne
-   Karte: grosse Zeitungstitel je Auswahl, Pillen, eine Linie dazwischen. */
-.seite-newsletter{--wa-rand:clamp(16px,4vw,64px)}
-.nl-auftakt{height:150vh}
-.nl{max-width:880px;margin:0 auto;padding:clamp(56px,10vh,112px) 0 clamp(80px,12vh,140px)}
-.nl-regel{margin:0 0 8px;font:italic 400 clamp(22px,2.2vw,28px)/1.3 var(--zeitung);color:var(--ink-2)}
-.nl-block{margin:clamp(36px,6vh,56px) 0 0;padding:0}
-.nl-block[hidden]{display:none}
-.nl-block legend,.nl-titel{float:left;width:100%;padding:22px 0 0;border-top:1px solid var(--rule-ink);
-  font:500 clamp(30px,3.4vw,44px)/1.05 var(--zeitung);letter-spacing:-.015em;text-transform:none;color:var(--ink)}
-.nl-block legend + *{clear:both;margin-top:20px}
-.nl-hinweis{margin:0 0 16px;font-size:15px;line-height:1.5;color:var(--ink-3)}
-.nl-optionen{gap:10px;margin:0}
-.nl-opt{position:relative;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:var(--radius-pille);
-  border:1px solid var(--rule);background:transparent;cursor:pointer;font-size:16px;color:var(--ink);
-  transition:background-color var(--t-hover) var(--ease-standard),color var(--t-hover) var(--ease-standard),
-             border-color var(--t-hover) var(--ease-standard)}
-.nl-opt:hover{border-color:var(--ink-3)}
-.nl-opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.nl-opt:has(input:checked){background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.nl-opt:has(input:focus-visible){outline:2px solid var(--red);outline-offset:2px}
-.nl-marke{flex:none;width:10px;height:10px;border-radius:50%;background:var(--anb,var(--anb-ersatz))}
-.nl-opt:has(input:checked) .nl-marke{box-shadow:0 0 0 2px var(--paper)}
-.nl-feld{height:50px;padding:0 20px;border-radius:var(--radius-pille);border:1px solid var(--rule);
-  background:var(--weiss);color:var(--ink);font:400 16px/1 var(--schrift)}
-.nl-feld:focus{outline:2px solid var(--ink);outline-offset:1px}
-.nl-feld--breit{max-width:none;margin-bottom:24px}
-.nl-btn,.nl-btn-klein{border-radius:var(--radius-pille);font-family:var(--schrift);font-weight:500;
-  letter-spacing:0;text-transform:none}
-.nl-btn{height:56px;padding:0 40px;font-size:17px;background:var(--ink);color:var(--paper);border:0}
-.nl-btn:hover{background:var(--ink-2)}
-.nl-btn:disabled{background:var(--rule);color:var(--ink-3)}
-.nl-btn-klein{height:50px;padding:0 22px;font-size:15px;background:transparent;border:1px solid var(--rule);color:var(--ink)}
-.nl-btn-klein:hover{border-color:var(--ink-3);color:var(--ink)}
-.nl-chip{border-radius:var(--radius-pille);border-color:var(--rule);padding:6px 8px 6px 14px}
-.nl-consent{font-size:14.5px;line-height:1.55;color:var(--ink-2);margin-bottom:12px}
-.nl-consent input{accent-color:var(--ink)}
-.nl-fein{font-size:13px;color:var(--ink-3)}
-.nl-fein a{color:inherit}
-.nl-status{font-family:var(--schrift);font-weight:500}
-.nl-ende{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden}
-.nl-ende-text{position:absolute;left:var(--wa-rand);right:var(--wa-rand);top:50%;translate:0 -50%;margin:0;color:var(--bildtext)}
-.nl-ende-text::after{border-color:var(--bildtext)}
-.nl-ende .mg-woche,.nl-ende .mg-titel,.nl-ende .mg-datum{color:var(--bildtext)}
-.nl-ende .mg-datum{max-width:32ch;margin-left:auto;margin-right:auto}
-.nl-ende .nl-weiter{margin:28px 0 0}
-.nl-ende .nl-weiter a{color:var(--bildtext);font-weight:500}
-@media (max-width:700px){
-  .nl{padding-top:48px}
-  .nl-opt{height:42px;padding:0 16px;font-size:15px}
-  .nl-btn{width:100%}
-}
 
 /* ---------------------------------------------------------------- SUCHE -- */
 /* Das grosse Feld bleibt das Erste auf der Seite - als ruhige Pille, darunter

@@ -43,12 +43,6 @@ grenzen:
   # genau die mehrdeutigen Firmennamen, an denen sich das Fachpresse-Tagging
   # schon einmal verschluckt hat ("tim", "vi", "au").
   min_stichwort_laenge: 4
-  # Ab so vielen Treffern in 30 Tagen warnt die Vorschau. Der Wert ist
-  # gegriffen und gehoert nach vier Wochen Pilotbetrieb nachgezogen (N9,
-  # Schritt 5) - er steht hier, damit das eine Zeile ist und kein Umbau.
-  vorschau_warnung_ab: 25
-  # Das Fenster der Trefferzahl-Vorschau.
-  vorschau_tage: 30
 
 # ------------------------------------------------------------- Dimension 1 -
 # Die zwei Anwendungsfaelle des Portals. Ein drittes Feld kaeme nur mit einer
