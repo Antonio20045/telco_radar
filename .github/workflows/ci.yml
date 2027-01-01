@@ -53,14 +53,35 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
 
+  stil-typen-importe:
+    name: Stil, Typen, Importe
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Stil
+        run: make stil PYTHON=python
+      - name: Typen
+        if: always()
+        run: make typen PYTHON=python
+      - name: Importe
+        if: always()
+        run: make importe PYTHON=python
+
   test:
     name: test
-    needs: [test-shard]
+    needs: [test-shard, stil-typen-importe]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - name: Alle Teile grün?
-        if: needs.test-shard.result != 'success'
+        if: needs.test-shard.result != 'success' || needs['stil-typen-importe'].result != 'success'
         run: |
-          echo "Teil-Ergebnis: ${{ needs.test-shard.result }}"
+          echo "Tests: ${{ needs.test-shard.result }}, Stil, Typen, Importe: ${{ needs['stil-typen-importe'].result }}"
           exit 1
