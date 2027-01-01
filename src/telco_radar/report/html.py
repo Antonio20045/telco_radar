@@ -1577,10 +1577,14 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
         encoding="utf-8",
     )
 
+    try:
+        lieferzeiten = lieferzeit.ansicht(_wurzel, latest["date"] if latest else "")
+    except Exception as exc:  # noqa: BLE001
+        lieferzeiten = {}
+        ausfaelle.append(Ausfall.aus_ausnahme("Lieferzeiten", exc))
     (site_dir / "lieferzeit.html").write_text(
         env.get_template("lieferzeit/seite.html.j2").render(
-            prefix="",
-            lieferzeit=lieferzeit.ansicht(_wurzel, latest["date"] if latest else ""),
+            prefix="", lieferzeit=lieferzeiten
         ),
         encoding="utf-8",
     )

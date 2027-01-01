@@ -61,6 +61,13 @@ def _messe_taeglich(wurzel: Path, antworten: list[dict[str, str]]) -> None:
         _messe(wurzel, antwort, JETZT + timedelta(days=tag))
 
 
+def _unlesbare_messdatei(wurzel: Path) -> Path:
+    datei = wurzel / "data/state/lieferzeit.json"
+    datei.parent.mkdir(parents=True)
+    datei.write_text("{halb geschrieben", "utf-8")
+    return datei
+
+
 def _text(element) -> str:
     return " ".join(element.get_text(" ").split())
 
@@ -305,3 +312,24 @@ def test_die_gebaute_website_zeigt_den_gemessenen_wert(wurzel):
     gebaut = (wurzel / "site/lieferzeit.html").read_text("utf-8")
     zelle = _zelle(BeautifulSoup(gebaut, "html.parser"))
     assert _text(zelle.select_one(".lz-wert")) == "2 Tage"
+
+
+def test_unlesbare_messdatei_bleibt_liegen_und_wird_nicht_ueberschrieben(wurzel):
+    datei = _unlesbare_messdatei(wurzel)
+    with pytest.raises(ValueError):
+        _messe(wurzel, {ALPHA: "Lieferzeit 2 Tage"})
+    assert datei.read_text("utf-8") == "{halb geschrieben"
+
+
+def test_unlesbare_messdatei_nennt_die_seite_als_ausfall(wurzel):
+    _unlesbare_messdatei(wurzel)
+    (wurzel / "data/reports").mkdir()
+    ausfaelle = html.render_site(wurzel / "site", wurzel / "data/reports")
+    seite = _text(
+        BeautifulSoup(
+            (wurzel / "site/lieferzeit.html").read_text("utf-8"), "html.parser"
+        )
+    )
+    assert "Lieferzeiten" in [ausfall.teil for ausfall in ausfaelle]
+    assert "Nicht neu gebaut: Lieferzeiten" in seite
+    assert "Noch keine Messung" not in seite, "ein Ausfall ist kein leeres Ergebnis"

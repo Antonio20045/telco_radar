@@ -1,6 +1,7 @@
 """Lieferzeiten: misst, wie schnell Anbieter liefern, und bereitet die Seite dazu auf.
 
-Andere Teile des Programms benutzen nur ``messe`` und ``ansicht``.
+Andere Teile des Programms benutzen nur ``messe`` und ``ansicht``. Der Bereich selbst
+kennt weder die Sammler noch die Website; den Abruf bekommt ``messe`` hereingereicht.
 """
 
 from __future__ import annotations
