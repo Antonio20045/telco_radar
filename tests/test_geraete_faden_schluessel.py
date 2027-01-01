@@ -320,10 +320,10 @@ def test_radar_graph_sprung_ohne_zeitreihe_bleibt_stumm(tmp_path):
     nicht-leer - dieselbe Quelle wie der Katalog-Sprung); eine Zeile
     ausserhalb bleibt seit 09.12.2026 stumm (Antonios Auftrag: keine
     Lücken-Notizen - kein Link, kein „noch keine Zeitreihe"). Fixture:
-    `_baue_mit_auto(..., ["2026-09-15"])` haengt genau den Live-Fall an -
-    ein AUTO-iPhone-18-Pro mit EINEM Messtag (nicht waehlbar) neben dem
+    `_baue_mit_auto(..., [])` haengt genau den Live-Fall an - ein
+    AUTO-iPhone-18-Pro, das nur die heutige Tabelle nennt (nicht waehlbar) neben dem
     waehlbaren iPhone 17 Pro (Gegenprobe: der Link steht dort)."""
-    root, _state = _baue_mit_auto(tmp_path, ["2026-09-15"])
+    root, _state = _baue_mit_auto(tmp_path, [])
     s = _rendern(root)
     erlaubt = _erlaubt(s)
     zeilen = s.select("#wr-abweichung tr.gr-a-zeile[data-auf]")

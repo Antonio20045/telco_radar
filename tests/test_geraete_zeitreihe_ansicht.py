@@ -262,6 +262,13 @@ def _baue(tmp_path: pathlib.Path):
     return root, state
 
 
+def nur_historie(tco: dict) -> dict:
+    """Die Hauptansicht ohne die heutige Preis-Tabelle: diese Tests prüfen, wie die
+    Grafik gespeicherte Messtage zeichnet. Den heutigen Punkt prüft
+    `test_geraete_tarifstufe.py`."""
+    return {**tco, "tabelle": []}
+
+
 baue = _baue
 """Öffentlicher Name des Testbestands für neue Tests (Wächter PLC2701)."""
 
@@ -272,7 +279,7 @@ def ansicht(tmp_path_factory):
     g = geraete_view.aufbereiten(
         state, lade_quellen(root), lade_katalog(root), heute=HEUTE
     )
-    return geraete_zeitreihe.aufbereiten(state, g["tco"])
+    return geraete_zeitreihe.aufbereiten(state, nur_historie(g["tco"]))
 
 
 @pytest.fixture(scope="module")
@@ -772,7 +779,7 @@ def test_ohne_historie_gibt_es_den_ehrlichen_leersatz(tmp_path):
     g = geraete_view.aufbereiten(
         state, lade_quellen(root), lade_katalog(root), heute=HEUTE
     )
-    a = geraete_zeitreihe.aufbereiten(state, g["tco"])
+    a = geraete_zeitreihe.aufbereiten(state, nur_historie(g["tco"]))
     assert a["hat_daten"] is False
     paar = _paar(a, ("apple-iphone-17-pro-256", "xs"))
     assert paar["svg_breit"] == ""
@@ -898,7 +905,7 @@ def _baue_mit_auto(tmp_path: pathlib.Path, messtage: list[str]):
 
 
 def test_auto_modell_mit_einem_mestag_steht_nicht_in_der_wahl(tmp_path):
-    root, state = _baue_mit_auto(tmp_path, ["2026-09-15"])
+    root, state = _baue_mit_auto(tmp_path, [])
     g = geraete_view.aufbereiten(
         state, lade_quellen(root), lade_katalog(root), heute=HEUTE
     )

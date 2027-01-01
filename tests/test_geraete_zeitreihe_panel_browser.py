@@ -217,9 +217,9 @@ def test_klick_auf_die_preiszahl_oeffnet_den_rechenweg_des_anbieters(schreibtisc
 
     assert _panel_offen(seite)
     assert "1&1" in _kopf(seite)
-    erwartet = {"anb": "1&1", "m": "2026-09-12"}
+    erwartet = {"anb": "1&1", "m": HEUTE}
     assert seite.evaluate(_PANEL_EQ_TEMPLATE, erwartet) is True
-    assert "12. September 2026" in _kopf(seite)
+    assert "16. September 2026" in _kopf(seite)
 
 
 def test_derselbe_klick_schliesst_ein_anderer_wechselt(schreibtisch):

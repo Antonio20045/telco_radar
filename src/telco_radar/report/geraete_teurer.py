@@ -22,6 +22,10 @@ SCHWELLE_PROZENT = 10.0
 STUFEN_FOLGE = ("xs", "s", "m", "l", "xl")
 """Leiterfolge der Tarifstufen, wenn die Seite keinen Katalog der Bänder mitgibt."""
 
+NICHTS_VERGLEICHBAR = (
+    "Kein Vergleich: kein Gerät hat Preise von Vodafone und einem Wettbewerber."
+)
+
 
 def prozent(vodafone: float, preis: float) -> float | None:
     """Um wie viel Prozent Vodafone teurer ist - gemessen am Wettbewerberpreis.
@@ -88,6 +92,18 @@ def mit_tarif(katalog_modelle: list[dict]) -> list[dict]:
     return sorted(zeilen, key=lambda z: (-z["abstand"], z["titel"] or ""))
 
 
+def _einzelpreise(geraet: dict) -> tuple[float, dict] | None:
+    """(Vodafone-Preis, günstigster Wettbewerber) oder `None` ohne Vergleich."""
+    preise = geraet.get("aktuell") or []
+    eigen = [p for p in preise if p.get("eigen")]
+    fremd = [p for p in preise if not p.get("eigen")]
+    if not eigen or not fremd or not eigen[0]["preis"]:
+        return None
+    return eigen[0]["preis"], min(
+        fremd, key=lambda p: (p["preis"], p["anbieter"] or "")
+    )
+
+
 def einzelgeraet(geraete: list[dict]) -> list[dict]:
     """Geräte, die ohne Vertrag bei Vodafone über der Schwelle teurer sind.
 
@@ -96,15 +112,10 @@ def einzelgeraet(geraete: list[dict]) -> list[dict]:
     """
     zeilen = []
     for g in geraete:
-        preise = g.get("aktuell") or []
-        eigen = [p for p in preise if p.get("eigen")]
-        fremd = [p for p in preise if not p.get("eigen")]
-        if not eigen or not fremd:
+        vergleich = _einzelpreise(g)
+        if vergleich is None:
             continue
-        vodafone = eigen[0]["preis"]
-        bester = min(fremd, key=lambda p: (p["preis"], p["anbieter"] or ""))
-        if not vodafone:
-            continue
+        vodafone, bester = vergleich
         anteil = prozent(vodafone, bester["preis"])
         if anteil is None or anteil < SCHWELLE_PROZENT:
             continue
@@ -126,35 +137,34 @@ def einzelgeraet(geraete: list[dict]) -> list[dict]:
 def listen(geraete: dict) -> dict:
     """Beide Listen zur fertigen Geräteansicht.
 
-    Fehlt Vodafone im Referenzband bei zu vielen Geräten, weil das Angebot endete
-    (`basis_luecke`, `MIN_BASIS_PROZENT`), gibt es für „Mit Tarif“ keine Zahl: die
-    Liste ist leer und `tarif_luecke` (nur dann im Ergebnis) nennt den Grund - eine
-    0 wäre keine Messung."""
+    Lässt sich nichts vergleichen, ist die Liste leer und `tarif_luecke` oder
+    `geraet_luecke` (nur dann im Ergebnis) nennt den Grund: eine 0 hieße
+    „Vodafone ist nirgends teurer“ und wäre keine Messung. Mit Tarif gilt das auch,
+    wenn Vodafone im Referenzband bei zu vielen Geräten nicht mehr anbietet
+    (`basis_luecke`, `MIN_BASIS_PROZENT`)."""
     modelle = geraete.get("katalog_modelle") or []
+    einzeln = ((geraete.get("verlauf") or {}).get("geraete")) or []
+    teil = {"geraet": einzelgeraet(einzeln), "schwelle": SCHWELLE_PROZENT}
+    if not any(_einzelpreise(g) for g in einzeln):
+        teil["geraet_luecke"] = NICHTS_VERGLEICHBAR
     luecke = basis_luecke(
         m["tco_vodafone_basis"] for m in modelle if m.get("tco_vodafone_basis")
     )
-    stufen, tag = _luecken_stufen(modelle, geraete, luecke)
-    return {
-        "tarif": [] if luecke else mit_tarif(modelle),
-        "geraet": einzelgeraet(((geraete.get("verlauf") or {}).get("geraete")) or []),
-        "schwelle": SCHWELLE_PROZENT,
-        **(
-            {"tarif_luecke": kopf_satz({**luecke, "zuletzt": tag}, stufen)}
-            if luecke
-            else {}
-        ),
-    }
+    if luecke:
+        stufen, tag = _luecken_stufen(modelle, geraete, luecke)
+        satz = kopf_satz({**luecke, "zuletzt": tag}, stufen)
+        return {**teil, "tarif": [], "tarif_luecke": satz}
+    if not any(m.get("tco_vodafone_teurer") for m in modelle):
+        return {**teil, "tarif": [], "tarif_luecke": NICHTS_VERGLEICHBAR}
+    return {**teil, "tarif": mit_tarif(modelle)}
 
 
 def _luecken_stufen(
-    modelle: list[dict], geraete: dict, luecke: dict | None
+    modelle: list[dict], geraete: dict, luecke: dict
 ) -> tuple[list[str], str | None]:
     """Die Stufen, bei denen Vodafone nicht mehr anbietet (`basis_luecke` je Stufe, die
     Referenzstufe ist die ausgelöste Lücke), in Leiterfolge, und der jüngste Tag der
     letzten Nennung über alle diese Stufen."""
-    if not luecke:
-        return [], None
     katalog = (geraete.get("tco") or {}).get("baender_katalog") or []
     folge = [b["key"] for b in katalog] or list(STUFEN_FOLGE)
     je_band: dict[str, list[dict]] = {}

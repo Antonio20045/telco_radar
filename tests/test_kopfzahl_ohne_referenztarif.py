@@ -145,12 +145,13 @@ def test_gegenprobe_modelle_ohne_jede_vodafone_zeile_zaehlen_nicht_in_den_nenner
     assert gt.listen(geraete).get("tarif_luecke") is None
 
 
-def test_alle_modelle_ohne_vodafone_zeile_aendern_das_alte_verhalten_nicht():
-    """Ohne einen belegten Grund bleibt es beim bisherigen Stand (keine neue
-    Behauptung ohne Messung)."""
+def test_alle_modelle_ohne_vodafone_zeile_sind_kein_vergleich():
+    """Ohne einen einzigen Vodafone-Preis gibt es keine Zahl, auch keine 0; einen
+    Grund, den niemand gemessen hat, nennt der Satz nicht."""
     geraete = _katalog(("a", None, False), ("b", None, False))
     teurer = gt.listen(geraete)
-    assert teurer.get("tarif_luecke") is None
+    assert "Kein Vergleich" in teurer["tarif_luecke"]
+    assert "nicht mehr" not in teurer["tarif_luecke"]
     assert teurer["tarif"] == []
 
 
@@ -178,7 +179,7 @@ def test_seite_nennt_im_kopf_und_in_der_liste_keinen_grund_mehr(kopf):
         f"Kein Vergleich: Vodafone bietet Tarif M nicht mehr an "
         f"(zuletzt genannt am {ZULETZT_DE})."
     )
-    s = kopf({"tarif": [], "tarif_luecke": satz})
+    s = kopf({"tarif": [], "tarif_luecke": satz, "geraet_luecke": None})
     held = s.select_one("h1.gx-held .gx-art--tarif")
     assert held is None, "keine Tarif-Kunst ohne Vergleich"
     liste = s.select_one("#teuer > div.gx-art--tarif")

@@ -94,10 +94,31 @@ def test_listen_liest_katalog_und_verlauf():
     }
     listen = gt.listen(ansicht)
     assert len(listen["tarif"]) == 1 and len(listen["geraet"]) == 1
-    assert gt.listen({}) == {"tarif": [], "geraet": [], "schwelle": 10.0}
+    assert not {"tarif_luecke", "geraet_luecke"} & set(listen)
 
 
-def test_seite_zeigt_die_zahl_und_die_zeilen_aus_den_preisdaten(tmp_path):
+def test_ohne_vergleichbare_geraete_nennen_beide_listen_die_luecke():
+    """Nichts verglichen ist etwas anderes als „nirgends teurer“ (Live-Befund
+    01.01.2027: groß „0 Geräte“, obwohl kein einziger Vergleich stattfand)."""
+    nur_fremd = {"verlauf": {"geraete": [_geraet("p", [("o2", 50.0)])]}}
+    for ansicht in ({}, nur_fremd):
+        listen = gt.listen(ansicht)
+        assert (listen["tarif"], listen["geraet"]) == ([], [])
+        assert "Kein Vergleich" in listen["tarif_luecke"]
+        assert "Kein Vergleich" in listen["geraet_luecke"]
+
+
+def test_verglichen_und_nirgends_teurer_bleibt_eine_echte_null():
+    ansicht = {
+        "katalog_modelle": [_modell("a", 1000.0, -10.0)],
+        "verlauf": {"geraete": [_geraet("p", [("Vodafone", 50.0), ("o2", 50.0)])]},
+    }
+    listen = gt.listen(ansicht)
+    assert (listen["tarif"], listen["geraet"]) == ([], [])
+    assert not {"tarif_luecke", "geraet_luecke"} & set(listen)
+
+
+def test_seite_zeigt_ohne_vergleichbare_einzelpreise_keine_null(tmp_path):
     import json
 
     import test_geraete_seite
@@ -107,18 +128,10 @@ def test_seite_zeigt_die_zahl_und_die_zeilen_aus_den_preisdaten(tmp_path):
     s = BeautifulSoup(
         (site / "geraete.html").read_text(encoding="utf-8"), "html.parser"
     )
-    geraete = json.loads(s.select_one("#gr-verlaufdaten").get_text())
-    erwartet = 0
-    for g in geraete:
-        vf = [p["preis"] for p in g.get("aktuell") or [] if p.get("eigen")]
-        andere = [p["preis"] for p in g.get("aktuell") or [] if not p.get("eigen")]
-        if vf and andere and gt.prozent(vf[0], min(andere)) >= gt.SCHWELLE_PROZENT:
-            erwartet += 1
-    zahl = s.select_one(".gx-held .gx-art--geraet b")
-    assert int(zahl.get_text()) == erwartet
-    assert len(s.select("#teuer .gx-art--geraet a.gx-vsprung")) == erwartet
-    tarif = int(s.select_one(".gx-held .gx-art--tarif b").get_text())
-    assert len(s.select("#teuer .gx-art--tarif a.gr-sprung")) == tarif
+    for g in json.loads(s.select_one("#gr-verlaufdaten").get_text()):
+        assert len({p["eigen"] for p in g.get("aktuell") or []}) < 2, "vergleichbar"
+    assert s.select_one(".gx-held .gx-art--geraet b") is None
+    assert s.select_one("#teuer > div.gx-art--geraet") is None
     assert [b.get_text() for b in s.select(".gr-reiter button:not([hidden])")] == [
         "Mit Tarif",
         "Einzelgerät",
