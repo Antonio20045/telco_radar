@@ -43,7 +43,7 @@ Die einfachste Änderung, die den Test grün macht, an dem einen Ort, an den sie
 
 ## 5. Prüfung (Helfer, ändert nichts)
 
-Er bekommt Wunsch, Plan und `git diff origin/main`. Aufhalten dürfen nur: ein echter Fehler mit Beleg, ein zweiter Weg für etwas Vorhandenes, ein Kriterium ohne Test. Geschmack zählt nicht. Nach einer Korrektur prüft ein neuer Helfer noch einmal.
+Er bekommt Wunsch, Plan und `git diff origin/main`. Aufhalten dürfen nur: ein echter Fehler mit Beleg, ein zweiter Weg für etwas Vorhandenes, ein Kriterium ohne Test, wenn die Änderung dieses Verhalten berührt. Was unberührt bleibt, belegt der Vergleich unten, nicht ein zusätzlicher Test. Geschmack zählt nicht. Nach einer Korrektur prüft ein neuer Helfer noch einmal.
 
 Vergleich die Website selbst: Bau sie am selben Tag mit dem Befehl aus `CLAUDE.md` („Site ohne Crawl und LLM“) einmal von `origin/main` in einem eigenen `git worktree` und einmal vom Zweig, dann `diff -rq`. Nur die gewollten Seiten dürfen abweichen.
 
