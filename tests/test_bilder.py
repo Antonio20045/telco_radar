@@ -93,6 +93,24 @@ def test_das_groessere_bild_gewinnt_gegen_das_aus_dem_feed(tmp_path):
     assert (tmp_path / h["image"]).exists()
 
 
+@pytest.mark.parametrize(
+    "adresse", ["https://[kaputt/a.jpg", "https://example.com:kaputt/a.jpg"]
+)
+def test_eine_kaputte_bildadresse_kostet_nur_dieses_bild(tmp_path, adresse):
+    h = {"url": "https://example.com/artikel", "image_url": adresse}
+    artikel = httpx.Response(
+        200, content=ARTIKEL_HTML, headers={"content-type": "text/html"}
+    )
+    with _client(
+        {
+            "https://example.com/artikel": artikel,
+            "https://example.com/gross.jpg": _bild_antwort(_jpeg(1200, 630)),
+        }
+    ) as client:
+        bilder._eine_meldung(h, tmp_path, client, bilder._BREIT_GROSS)
+    assert h["image_w"] == 1200
+
+
 def test_ein_grosses_feedbild_erspart_den_abruf_der_artikelseite(tmp_path):
     """Der teure Teil ist der zusaetzliche Abruf - er unterbleibt, wenn das
     Feed-Bild schon breit genug ist."""

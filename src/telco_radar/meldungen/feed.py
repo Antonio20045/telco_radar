@@ -22,6 +22,8 @@ def lies_feed(roh: bytes, hoechstens: int) -> list[Fund]:
     feed = feedparser.parse(roh)
     if feed.bozo and not feed.entries:
         raise ValueError(f"unparseable feed: {feed.bozo_exception}")
+    if not feed.get("version"):
+        raise ValueError("kein Feed, sondern eine andere Seite")
     funde = []
     for eintrag in feed.entries[:hoechstens]:
         titel, link = _text(eintrag.get("title")), (eintrag.get("link") or "").strip()
