@@ -412,7 +412,7 @@ def test_ohne_usage_wird_nichts_gezaehlt(monkeypatch):
 
 def test_die_warnschwelle_schlaegt_erst_bei_erreichung_an(monkeypatch):
     """Die Schwelle warnt nur - was sie NICHT tut, steht in
-    tests/test_analyst_budget.py."""
+    tests/test_meldungen_bewerten.py."""
     monkeypatch.setenv("LLM_API_KEY", "k")
     monkeypatch.setenv("LLM_API_BASE", "https://example.invalid/v1")
     llm.budget_setzen(1.0, {"m": {"ein": 0.0, "aus": 1.0}})
