@@ -308,6 +308,7 @@ _MIT_ECHTEM_VERSAND = (
     "test_geraete_adapter_tarifwelt",
     "test_geraete_tarifwelt_",
     "test_geraete_einmal",
+    "test_preise_",
 )
 
 
