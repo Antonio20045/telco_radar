@@ -353,10 +353,11 @@ def test_eine_kaputte_geraeteseite_kostet_nur_dieses_geraet(
     )
     assert {z["geraet"] for z in ergebnis.zeilen} == {"Samsung Galaxy S26"}
     # Nur so bleiben seine Preise von gestern stehen.
-    gestoert = {"geraet": "Apple iPhone 17", "ausgang": "fehler"}
-    assert gestoert in ergebnis.bericht["ausgaenge"]
-    geraet = ergebnis.bericht["je_modell"]["apple-iphone-17"]
-    assert grund in " ".join(geraet["luecken_gruende"])
+    (gestoert,) = [
+        a for a in ergebnis.bericht["ausgaenge"] if a["geraet"] == "Apple iPhone 17"
+    ]
+    assert gestoert["ausgang"] == "fehler"
+    assert grund in gestoert["grund"]
 
 
 def test_verbietet_robots_txt_den_abruf_endet_der_lauf(lies):

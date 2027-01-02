@@ -61,7 +61,7 @@ def antwort(name: str) -> str:
 SCHRITTE = {
     "vodafone": ("vodafone",),
     "o2": ("o2", "o2_nachmessen"),
-    "congstar": ("congstar", "congstar_einmalzahlung"),
+    "congstar": ("congstar",),
     "tarifwelt": ("tarifwelt",),
 }
 

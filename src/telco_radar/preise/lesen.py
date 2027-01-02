@@ -7,6 +7,8 @@ steht in dessen Modul.
 
 from __future__ import annotations
 
+import csv
+import json
 import logging
 import os
 from collections.abc import Callable
@@ -61,18 +63,61 @@ SPALTEN = [
 
 
 class Lauf:
-    """Zählt die Abrufe und Lücken eines Lesers."""
+    """Was ein Leser außer den Preisen festhält.
+
+    `ausgaenge` nennt, was er heute nicht lesen konnte (`fehler`, `blockiert`,
+    `keine_zeilen`) oder was der Shop nicht mehr anbietet (`kein_angebot`); danach
+    entscheidet `abgleich`, was stehen bleibt."""
 
     def __init__(self, name: str = "") -> None:
         self.name = name
         self.abrufe = 0
         self.luecken: dict[str, int] = {}
         self.fehler: list[str] = []
+        self.ausgaenge: list[dict] = []
+
+    def ausgang(self, art: str, grund: str, **wofuer: Any) -> None:
+        """Hält fest, warum etwas fehlt; `wofuer` grenzt es ein (Gerät, Tarif …)."""
+        self.ausgaenge.append({**wofuer, "ausgang": art, "grund": grund})
 
     def luecke(self, grund: str) -> None:
         """Zählt den Grund; eine Zeile ohne Lücke hat keinen."""
         if grund:
             self.luecken[grund] = self.luecken.get(grund, 0) + 1
+
+
+def lege_ab(
+    stamm: str,
+    zeilen: list[dict],
+    lauf: Lauf,
+    *,
+    soll: int,
+    gelesen: int,
+    spalten: list[str] = SPALTEN,
+) -> None:
+    """Schreibt die Tabelle und den Bericht eines Anbieters.
+
+    `soll` sind die Geräte, die der Shop nennt, `gelesen` die davon lesbaren."""
+    with (TEILE / f"{stamm}.csv").open("w", newline="", encoding="utf-8") as f:
+        schreiber = csv.DictWriter(f, fieldnames=spalten)
+        schreiber.writeheader()
+        schreiber.writerows(zeilen)
+    bericht = {
+        "modelle_soll": soll,
+        "modelle_gelesen": gelesen,
+        "luecken": lauf.luecken,
+        "fehler": lauf.fehler,
+        "ausgaenge": lauf.ausgaenge,
+    }
+    with (TEILE / f"{stamm}.json").open("w", encoding="utf-8") as f:
+        json.dump(bericht, f, ensure_ascii=False, indent=2)
+    print(
+        f"{stamm}: {gelesen} von {soll} Geräten gelesen, {len(zeilen)} Zeilen, "
+        f"{lauf.abrufe} Abrufe",
+        flush=True,
+    )
+    for fehler in lauf.fehler:
+        print(f"  Fehler: {fehler}", flush=True)
 
 
 def lade_quellen() -> dict[str, dict]:
