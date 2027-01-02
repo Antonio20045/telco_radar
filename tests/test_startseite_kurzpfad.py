@@ -17,9 +17,8 @@ liefern als fuenf Vermutungen.
 alle vier Meldungen mit direktem Portfoliobezug (Stufe 3) in Bildpositionen
 ohne Rubriknamen standen.
 
-Die Reihenfolge im Test folgt der des Auftrags: erst die Aufnahme in den
-Kurzpfad (`analyze/ctm.py`), dann seine Darstellung, dann die Achse der
-Digest-Spalte - zuletzt als Regressionstest gegen die echte Ausgabe vom
+Was in den Kurzpfad kommt, prueft `test_meldungen_einordnung`. Hier stehen seine
+Darstellung und die Achse der Digest-Spalte, zuletzt gegen die echte Ausgabe vom
 8. August, die den Befund ausgeloest hat.
 """
 
@@ -59,117 +58,6 @@ def _h(
         "ctm_bezug": ctm_bezug,
         "ctm_satz": satz,
     }
-
-
-def test_der_kurzpfad_nimmt_hoechstens_drei_zeilen():
-    """Fuenf waren es, drei sind es. Die Zahl steht am Aufrufer (html.py),
-    nicht in der Voreinstellung: die Mail hat viel Platz und wenig Gewicht,
-    der Kasten auf der Titelseite umgekehrt."""
-    hs = [
-        _h(
-            i,
-            ctm_bezug=3,
-            satz=f"Drückt unsere Preisuntergrenze um {i}0 Prozent.",
-            operator=f"Sender {i}",
-        )
-        for i in range(6)
-    ]
-    assert len(ctm.zwei_minuten(hs, 3)) == 3
-
-
-def test_stufe_zwei_ohne_zahl_kommt_nicht_hinein():
-    """Die Aufnahmeregel. "Koennte das Einsteigersegment dominieren" ist
-    weder pruefbar noch widerlegbar und kostet trotzdem die wertvollste
-    Zeile der Seite."""
-    ohne = _h(
-        1,
-        ctm_bezug=2,
-        satz="Das könnte Vodafone zwingen, das eigene Portfolio nachzuschärfen.",
-        title="Anbieter startet neuen Tarif",
-        summary="Der Anbieter hat einen neuen Tarif angekündigt.",
-    )
-    assert ctm.zwei_minuten([ohne], 3, nur_belegt=True) == []
-    assert ctm.zwei_minuten([ohne], 3) == [ohne]
-
-
-def test_stufe_zwei_mit_zahl_aus_der_quelle_kommt_hinein():
-    mit = _h(
-        1,
-        ctm_bezug=2,
-        satz="Über 900 TV-Kanäle setzen unser Content-Bündel unter Druck.",
-        title="Anbieter führt Übersicht mit über 900 Diensten an",
-        summary="Die Übersicht listet mehr als 900 Kanäle.",
-    )
-    assert ctm.zwei_minuten([mit], 3, nur_belegt=True) == [mit]
-
-
-def test_eine_erfundene_zahl_ist_keine_zahl_aus_der_quelle():
-    """Fail closed, dieselbe Richtung wie der Prueflauf: eine Zahl, die im
-    Originaltext fehlt, macht den Satz nicht aufnahmefaehig, sondern
-    unbrauchbar."""
-    erfunden = _h(
-        1,
-        ctm_bezug=2,
-        satz="Über 900 TV-Kanäle setzen unser Content-Bündel unter Druck.",
-        title="Anbieter führt Übersicht an",
-        summary="Die Übersicht listet die Kanäle des Anbieters.",
-    )
-    assert ctm.zwei_minuten([erfunden], 3, nur_belegt=True) == []
-
-
-def test_eine_ziffer_im_modellnamen_ist_keine_zahl():
-    """Der Fehler des ersten Anlaufs, an der echten Ausgabe gemessen: "Das
-    Redmi 17C 5G koennte das Einsteigersegment dominieren" kam durch, weil
-    "17" zweistellig ist und im Titel steht. Es ist nur keine Zahl, sondern
-    ein Modellname - an der Ziffer klebt ein Buchstabe."""
-    modell = _h(
-        1,
-        ctm_bezug=2,
-        satz="Das Redmi 17C 5G könnte das Einsteigersegment dominieren.",
-        title="Redmi 17C 5G vor Europa-Start",
-        summary="Das Redmi 17C 5G kommt nach Europa.",
-    )
-    assert ctm.zwei_minuten([modell], 3, nur_belegt=True) == []
-
-
-def test_stufe_drei_braucht_keine_zahl():
-    """Direkter Portfoliobezug ist die Aufnahme selbst - die Zahl ist die
-    Ersatzanforderung fuer die Stufe darunter, nicht eine zweite Huerde."""
-    direkt = _h(
-        1,
-        ctm_bezug=3,
-        satz="Das trifft unsere Unlimited-Stufe unmittelbar im Heimatmarkt.",
-    )
-    assert ctm.zwei_minuten([direkt], 3, nur_belegt=True) == [direkt]
-
-
-def test_ein_zu_langer_satz_wird_verworfen_statt_gekuerzt():
-    """Ein auf 20 Woerter geschnittener Folgerungssatz ist ein Halbsatz, und
-    ein Halbsatz unter einem Quellenlink behauptet etwas, das die Quelle
-    nicht sagt."""
-    lang = _h(1, ctm_bezug=3, satz=" ".join(["Wort"] * 21) + ".")
-    kurz = _h(2, ctm_bezug=3, satz=" ".join(["Wort"] * 20) + ".")
-    assert ctm.zwei_minuten([lang, kurz], 3, max_woerter=20) == [kurz]
-
-
-def test_kein_auffuellen_wenn_es_nur_einen_eintrag_gibt():
-    """Gibt es nur einen, steht einer da. Die drei ist eine Obergrenze, kein
-    Soll - aufgefuellt wuerde mit genau dem, was die Regel aussortiert."""
-    hs = [_h(1, ctm_bezug=3, satz="Trifft unsere Unlimited-Stufe unmittelbar.")]
-    hs += [
-        _h(i, ctm_bezug=2, satz="Könnte uns langfristig betreffen.")
-        for i in range(2, 9)
-    ]
-    assert len(ctm.zwei_minuten(hs, 3, nur_belegt=True)) == 1
-
-
-def test_ohne_einen_einzigen_eintrag_entfaellt_der_kasten():
-    """Seine Abwesenheit ist selbst eine Aussage: diese Woche gab es nichts,
-    das direkt ins Portfolio spielt."""
-    hs = [
-        _h(i, ctm_bezug=2, satz="Könnte uns langfristig betreffen.") for i in range(5)
-    ]
-    assert ctm.zwei_minuten(hs, 3, nur_belegt=True) == []
 
 
 def baue_seite(tmp_path: Path, datum: str = AUSGABE) -> Path:

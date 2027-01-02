@@ -22,6 +22,7 @@ BEREICHSTESTS := \
   tests/test_aktionen.py \
   tests/test_meldungen_sammeln.py \
   tests/test_meldungen_bewerten.py \
+  tests/test_meldungen_einordnung.py \
   tests/test_meldungen_redaktion.py \
   tests/test_preise_abgleich.py
 
