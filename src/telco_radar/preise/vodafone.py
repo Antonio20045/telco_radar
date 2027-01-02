@@ -187,6 +187,8 @@ def vodafone_lauf(
             buendel = buendel_aus_zeile("Vodafone", zeile, geraet)
             if buendel is not None:
                 out.append((buendel, geraet))
+            else:
+                stand["ausgaenge"].append({"geraet": modell, "ausgang": "keine_zeilen"})
     return out
 
 

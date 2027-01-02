@@ -285,6 +285,9 @@ def test_ohne_lieferbare_farbe_gibt_es_keinen_preis(lies, aendere):
     ergebnis = lies(seite=lambda d: [aendere(farbe) for farbe in _farben(d)])
     assert ergebnis.zeilen == []
     assert "nicht lieferbar" in ergebnis.gruende()
+    # Ausverkauft ist gelesen: Der Preis von gestern verschwindet.
+    gestoert = {a["geraet"] for a in ergebnis.bericht["ausgaenge"]}
+    assert not gestoert & {"Apple iPhone 17", "Samsung Galaxy S26"}
 
 
 def test_ist_nur_die_vorgewaehlte_farbe_ausverkauft_gilt_eine_andere(lies):

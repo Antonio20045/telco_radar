@@ -47,6 +47,8 @@ def _mit(ausgang, **felder):
             [A_M, B_S], _mit("fehler", geraet="Gerät A"), True, id="Gerät gestört"
         ),
         pytest.param([A_M, B_S], _mit("fehler"), True, id="ganzer Shop gestört"),
+        pytest.param([A_M, B_S], _mit("blockiert"), True, id="Shop wehrt ab"),
+        pytest.param([A_M, B_S], _mit("keine_zeilen"), True, id="Seite ohne Preis"),
         pytest.param(
             [A_M, B_S],
             _mit("fehler", geraet="Gerät A", farbe="weiß"),

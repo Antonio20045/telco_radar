@@ -148,7 +148,7 @@ def lauf(vorlage, tmp_path):
         ergebnis = subprocess.run(
             [sys.executable, *start], cwd=repo, capture_output=True,
             text=True, encoding="utf-8",
-            env=_umgebung(TEST_PLAN=json.dumps(plan)))
+            env=_umgebung(TEST_PLAN=json.dumps(plan), MESSTAG=HEUTE))
         return ergebnis.returncode, ergebnis.stdout + ergebnis.stderr
 
     starte.repo = repo
@@ -222,11 +222,20 @@ def test_eine_unmoegliche_zeile_haelt_nur_ihren_anbieter_auf(lauf):
     _nur_dieser_bleibt_alt(lauf, code, ausgabe, "congstar")
 
 
-def test_ein_leser_ohne_eine_einzige_zeile_gilt_als_gescheitert(lauf):
-    datei = lauf.repo / "frisch" / "o2.csv"
-    datei.write_text(datei.read_text(encoding="utf-8").splitlines()[0] + "\n")
+def test_ein_leser_ohne_eine_zeile_von_heute_gilt_als_gescheitert(lauf):
+    _schreibe_teil(lauf.repo / "frisch", "telekom",
+                   [_zeile("telekom", "schwarz", GESTERN, "99.0")])
     code, ausgabe = lauf()
-    _nur_dieser_bleibt_alt(lauf, code, ausgabe, "o2")
+    _nur_dieser_bleibt_alt(lauf, code, ausgabe, "telekom")
+
+
+def test_alte_zeilen_aus_der_datei_des_lesers_gelten_nicht_als_heutige(lauf):
+    _schreibe_teil(lauf.repo / "frisch", "telekom", [
+        _zeile("telekom", "schwarz", HEUTE, "89.0"),
+        _zeile("telekom", "weiss", GESTERN, "99.0")])
+    code, ausgabe = lauf()
+    assert code == 0, ausgabe
+    assert _stand(lauf.repo)["telekom"] == [HEUTE]
 
 
 def test_nicht_gelesenes_bleibt_stehen_und_wegfall_verschwindet(lauf):

@@ -36,6 +36,7 @@ import shutil
 import subprocess
 import sys
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -43,6 +44,7 @@ TEILE = ROOT / "outputs" / "poc-daten" / "teile"
 
 TABELLE = ROOT / "outputs" / "poc-daten" / "tabelle-alle.csv"
 VERLAUF = TABELLE.parent / "verlauf"
+MESSTAG = datetime.now(UTC).strftime("%Y-%m-%d")
 
 # Die Leser je Anbieter (Module aus telco_radar.preise), in der Reihenfolge
 # des Laufs. Der Schluessel ist der Name seiner Dateien unter teile/.
@@ -74,6 +76,7 @@ def umgebung() -> dict:
     """Umgebung fuer alle Schritte (die Leser brauchen sie)."""
     umg = dict(os.environ)
     umg["PYTHONPATH"] = str(ROOT / "src")
+    umg.setdefault("MESSTAG", MESSTAG)
     return umg
 
 

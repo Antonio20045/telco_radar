@@ -21,7 +21,7 @@ from datetime import date
 
 from telco_radar.geraete_model import normalisiere
 
-from .lesen import ROOT, TEILE
+from .lesen import HEUTE, ROOT, TEILE
 from .zeilen import zeilen_schluessel
 
 HOECHSTALTER_TAGE = 7
@@ -112,20 +112,23 @@ def letzter_stand(anbieter: str) -> list[dict]:
 
 
 def main() -> int:
-    """Hängt die stehen gebliebenen Zeilen an die Datei des Anbieters."""
+    """Schreibt die Datei des Anbieters neu: heutige und gebliebene Zeilen."""
     anbieter = sys.argv[1]
     datei = TEILE / f"{anbieter}.csv"
     with datei.open(newline="", encoding="utf-8") as f:
         leser = csv.DictReader(f)
-        spalten, heute = list(leser.fieldnames or []), list(leser)
+        spalten = list(leser.fieldnames or [])
+        # Der Telekom-Leser lässt alte Zeilen in der Datei stehen.
+        heute = [z for z in leser if z["abgerufen_am"] == HEUTE]
     if not heute:
         print(f"{anbieter}: keine Zeile von heute")
         return 1
     bericht = json.loads((TEILE / f"{anbieter}.json").read_text(encoding="utf-8"))
-    tag = max(z["abgerufen_am"] for z in heute)
-    alte, masse = weiterfuehren(letzter_stand(anbieter), heute, bericht, tag)
-    with datei.open("a", newline="", encoding="utf-8") as f:
-        csv.DictWriter(f, spalten, restval="", extrasaction="ignore").writerows(alte)
+    alte, masse = weiterfuehren(letzter_stand(anbieter), heute, bericht, HEUTE)
+    with datei.open("w", newline="", encoding="utf-8") as f:
+        schreiber = csv.DictWriter(f, spalten, restval="", extrasaction="ignore")
+        schreiber.writeheader()
+        schreiber.writerows(heute + alte)
     print(f"{anbieter}: {len(heute)} Zeilen von heute, {len(alte)} weitergeführt")
     for zeile in alte[:10]:
         print("  bleibt:", " / ".join(zeilen_schluessel(zeile)), zeile["abgerufen_am"])
