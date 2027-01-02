@@ -11,6 +11,7 @@ import json
 import threading
 import time
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -19,8 +20,9 @@ import httpx
 import pytest
 import yaml
 
+from telco_radar import meldungen as bereich
 from telco_radar import pipeline
-from telco_radar.analyze import bewertung, einordnung, llm, llm_sitzung, themen_store
+from telco_radar.analyze import einordnung, llm, llm_sitzung, themen_store
 from telco_radar.analyze.takt import Takt
 from telco_radar.collect import http
 from telco_radar.config import load_config
@@ -202,7 +204,7 @@ def _bewerte(
     *meldungen: Item,
     tag: datetime = TAG,
     mit_ki: bool = True,
-    verstrichen: float = 0.0,
+    laufzeit: Callable[[], float] = lambda: 0.0,
     **einstellungen,
 ) -> Lauf:
     """Ein Lauf vom Bündeln bis zum Gedächtnis; Bekanntes bleibt wie im Betrieb weg."""
@@ -211,38 +213,32 @@ def _bewerte(
     )
     cfg = load_config(wurzel)
     stand = wurzel / "data/state"
-    gedaechtnis = pipeline.SeenStore(stand / "seen.jsonl")
-    neu = gedaechtnis.filter_new(list(meldungen))
+    gesehen = bereich.SeenStore(stand / "seen.jsonl")
+    neu = gesehen.filter_new(list(meldungen))
 
-    def uhr() -> float:
-        return verstrichen
-
-    takt = _takt(uhr)
+    modelle = pipeline.Modelle("modell", "", "billig", {}, "")
+    ki = pipeline._meldungen_ki(modelle)
+    phase = _takt(laufzeit).phase
+    neuheit = pipeline.Neuheit(gesehen, False, neu, {})
     buendel = pipeline._buendeln(
-        neu, cfg, stand, "billig", mit_ki, lambda: tag, uhr, takt.phase
+        neuheit, cfg, stand, ki if mit_ki else None, lambda: tag, laufzeit, phase
     )
-    sortiert = pipeline._vorsortieren(
-        buendel, cfg, wurzel, "billig", mit_ki, 0.0, uhr, takt.phase
-    )
-    hoechstens = cfg.settings.get("max_items_per_region") or None
-    urteil = bewertung._analysten(
-        cfg,
-        sortiert.items_by_region,
-        ("modell", ""),
-        "Deutsch",
-        hoechstens,
-        takt.abgesichert,
-    )
-    pipeline._belege_anhaengen(urteil.regional, {m.url: m for m in neu}, buendel)
-    pipeline._gesehen_merken(
-        pipeline.Neuheit(gedaechtnis, False, neu, {}),
-        buendel,
-        urteil.ungelesene_meldungen,
-        urteil.unanalysierte_regionen,
+    bereiche, bilanz = bereich.je_bereich(buendel.ereignisse), {}
+    if mit_ki:
+        bereiche, bilanz = pipeline._vorsortieren(
+            bereiche, cfg, ki, 0.0, laufzeit, phase
+        )
+    urteil = bereich.bewerte(bereiche, cfg, ki, "Deutsch")
+    bereich.ergaenze_herkunft(urteil, neu, buendel.ereignisse)
+    bereich.merke_gelesenes(
+        buendel.ereignisse,
+        buendel.nachdrucke,
+        urteil,
+        (gesehen, buendel.gedaechtnis),
         tag,
     )
-    bewertet = [h for r in urteil.regional.values() for h in r["highlights"]]
-    return Lauf(bewertet, list(urteil.regional), sortiert.bilanz)
+    bewertet = [h for r in urteil.bereiche.values() for h in r["highlights"]]
+    return Lauf(bewertet, list(urteil.bereiche), bilanz)
 
 
 def _pflege_themen(
@@ -727,19 +723,28 @@ def test_scheitert_das_vorsortieren_geht_nur_dieser_stapel_ungefiltert_weiter(
     assert lauf.vorsortierung["fehler_batches"] == 1
 
 
-@pytest.mark.parametrize(
-    "verstrichen, hoechstens", [(100, 480), (2_300, 280)], ids=["früh", "spät"]
-)
-def test_das_vorsortieren_bekommt_nur_die_restzeit_des_laufs(verstrichen, hoechstens):
-    """3000 Sekunden hat der Lauf, 420 davon braucht die Veröffentlichung."""
-    assert pipeline.vorsortierung_budget({}, verstrichen) == hoechstens
+@pytest.mark.parametrize("beginn, stapel", [(100, 5), (2_300, 3)], ids=["früh", "spät"])
+def test_das_vorsortieren_bekommt_nur_die_restzeit_des_laufs(
+    wurzel, ki, beginn, stapel
+):
+    """Je Stapel vergehen 100 Sekunden. 480 darf das Vorsortieren dauern; 3000 hat
+    der Lauf, 420 davon braucht die Veröffentlichung."""
+    meldungen = _viele(400)
+    ki.unwichtig = {m.title for m in meldungen}
+
+    def laufzeit() -> float:
+        return beginn + 100 * len(ki.gefragt("vorsortieren"))
+
+    lauf = _bewerte(wurzel, *meldungen, laufzeit=laufzeit, llm_max_workers=1)
+    assert len(ki.gefragt("vorsortieren")) == stapel
+    assert len(lauf.titel()) == 400 - 50 * stapel
 
 
 @pytest.mark.parametrize(
     "umstand",
     [
         {"vorsortierung_enabled": False},
-        {"verstrichen": 2550},
+        {"laufzeit": lambda: 2550.0},
         {"vorsortierung_frist_sekunden": 0},
     ],
     ids=["abgeschaltet", "der Lauf ist fast um", "eigene Frist vorbei"],

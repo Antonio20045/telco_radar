@@ -145,7 +145,11 @@ forbidden_modules =
 name = Meldungen werden nur ueber ihren Eingang benutzt
 type = protected
 protected_modules =
+    telco_radar.meldungen.aehnlichkeit
+    telco_radar.meldungen.anweisungen
+    telco_radar.meldungen.bewerten
     telco_radar.meldungen.datum
+    telco_radar.meldungen.ereignisse
     telco_radar.meldungen.feed
     telco_radar.meldungen.fund
     telco_radar.meldungen.gedaechtnis
@@ -153,6 +157,7 @@ protected_modules =
     telco_radar.meldungen.register
     telco_radar.meldungen.sammeln
     telco_radar.meldungen.schnittstelle
+    telco_radar.meldungen.vorsortieren
     telco_radar.meldungen.zuordnung
 allowed_importers =
     telco_radar.meldungen

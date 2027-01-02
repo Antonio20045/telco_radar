@@ -85,7 +85,7 @@ nachbarmarkt_marken:
   - Salt
 
 # Kategorien, in denen eine Meldung ueberhaupt direkt handlungsrelevant sein
-# KANN. Sie stammen aus derselben Liste, die der Analyst vergibt (agents.py) -
+# KANN. Sie stammen aus derselben Liste, die der Analyst vergibt (meldungen/anweisungen.py) -
 # eine zweite Klassifizierung waere eine zweite Wahrheit.
 direkte_kategorien:
   - Tarif/Pricing
