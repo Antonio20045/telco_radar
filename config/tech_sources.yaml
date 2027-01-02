@@ -13,7 +13,7 @@
 # mit "Nvidia" im Titel einer Region zuzuschlagen, und die Rundlauf-Sortierung
 # wuerde sie gegen echte Betreibermeldungen antreten lassen. Hier tragen sie
 # stattdessen ein Themen-Tag; jedes Themenfeld laeuft als eigener Analyst
-# (mit eigenem Prompt, siehe analyze/agents.py::TECH_ANALYST_SYSTEM) und
+# (mit eigenem Prompt, siehe meldungen/anweisungen.py) und
 # bekommt im Wochenbericht einen eigenen Abschnitt.
 #
 # ABNAHME: Jede Quelle hier ist mit

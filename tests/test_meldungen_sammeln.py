@@ -890,8 +890,9 @@ def test_das_gedaechtnis_waechst_nur_um_eine_kurze_zeile_je_meldung(wurzel, netz
         (404, None),
         (httpx.ReadTimeout("zu langsam"), None),
         (KEIN_FEED, None),
+        ("<html><body><p>Diese Seite ist umgezogen.</p></body></html>", None),
     ],
-    ids=["gesperrt", "abgelehnt", "fehlt", "zu langsam", "kein Feed"],
+    ids=["gesperrt", "abgelehnt", "fehlt", "zu langsam", "kein Feed", "Webseite"],
 )
 def test_eine_kaputte_quelle_haelt_die_anderen_nicht_auf(
     wurzel, netz, antwort, gesperrt

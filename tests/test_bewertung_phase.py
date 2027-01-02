@@ -34,7 +34,8 @@ def _bewerten(
         {"de": neu},
         (neu, first_run),
         llm_modus,
-        ("analyst", "editor", "ausweich"),
+        None,
+        "editor",
         "Deutsch",
         list,
         Takt(lambda: 0.0, lambda *p: phasen.append(p), lambda aufgabe, _: aufgabe()),
@@ -45,7 +46,9 @@ def _bewerten(
 def test_ohne_llm_wird_jede_meldung_unbewertet_gelistet():
     bewertung, phasen = _bewerten([_item(1), _item(2)], False, (False, True))
 
-    highlights = [h for r in bewertung.regional.values() for h in r["highlights"]]
+    highlights = [
+        h for r in bewertung.urteil.bereiche.values() for h in r["highlights"]
+    ]
     assert [h["url"] for h in highlights] == [
         "https://example.com/1",
         "https://example.com/2",
@@ -72,5 +75,5 @@ def test_ohne_modell_mit_redaktionspflicht_bricht_der_lauf_ab():
 def test_ohne_modell_ohne_redaktionspflicht_kommt_der_roh_digest():
     bewertung, _ = _bewerten([_item(1)], False, (False, False))
 
-    assert bewertung.regional
+    assert bewertung.urteil.bereiche
     assert bewertung.editor_used is False
