@@ -141,3 +141,25 @@ forbidden_modules =
     telco_radar.collect
     telco_radar.report
     httpx
+
+# Der Preislauf ist ein eigenes Programm: Er legt Dateien ab, die Seite liest sie.
+# Seine Leser benutzen die Shop-Leser aus collect.
+[importlinter:contract:preise-eingang]
+name = Nur der Preislauf selbst benutzt seine Schritte
+type = protected
+protected_modules =
+    telco_radar.preise
+allowed_importers =
+    tests
+as_packages = True
+
+[importlinter:contract:preise-unabhaengig]
+name = Preise importieren keine Seiten
+type = forbidden
+source_modules =
+    telco_radar.preise
+forbidden_modules =
+    telco_radar.report
+ignore_imports =
+    telco_radar.preise.tarifwelt -> telco_radar.report.geraete_tco_band
+allow_indirect_imports = True
