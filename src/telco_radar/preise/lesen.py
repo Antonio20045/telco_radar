@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[3]
 TEILE = ROOT / "outputs" / "poc-daten" / "teile"
 """Je Anbieter eine Tabelle (`<anbieter>.csv`) und ein Bericht (`.json`)."""
 HEUTE = os.environ.get("MESSTAG") or datetime.now(UTC).strftime("%Y-%m-%d")
-"""`preise_holen.py` gibt den Tag vor: Ein Lauf über Mitternacht hat nur einen."""
+"""`tageslauf` gibt den Tag vor: Ein Lauf über Mitternacht hat nur einen."""
 
 SPALTEN = [
     "anbieter",

@@ -6,9 +6,13 @@ BEREICHE := \
   src/telco_radar/lieferzeit \
   src/telco_radar/aktionen \
   src/telco_radar/meldungen \
+  src/telco_radar/preise/__init__.py \
+  src/telco_radar/preise/abgleich.py \
   src/telco_radar/preise/lesen.py \
+  src/telco_radar/preise/neu_berechnen.py \
+  src/telco_radar/preise/tageslauf.py \
   src/telco_radar/preise/zeilen.py \
-  src/telco_radar/preise/abgleich.py
+  src/telco_radar/preise/zusammenfuehren.py
 BEREICHSTESTS := \
   tests/test_lieferzeit.py \
   tests/test_aktionen.py \

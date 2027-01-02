@@ -19,8 +19,8 @@ import pytest
 
 WURZEL = Path(__file__).resolve().parents[1]
 DATEN = Path("outputs") / "poc-daten"
-RECHNEN = ("neu_berechnen", "berichte_neu_zaehlen", "zusammenfuehren")
-ECHT = ("lesen", "zeilen", "abgleich", *RECHNEN)
+RECHNEN = ("neu_berechnen", "zusammenfuehren")
+ECHT = ("lesen", "zeilen", "abgleich", "tageslauf", *RECHNEN)
 LESER = ("vodafone", "o2", "o2_nachmessen", "telekom_browser",
          "congstar", "congstar_einmalzahlung", "tarifwelt")
 ANBIETER = {"vodafone": "Vodafone", "o2": "o2", "telekom": "Telekom",
@@ -108,8 +108,6 @@ def vorlage(tmp_path_factory):
     preise = bericht.parent / "preise"
     for ordner in (teile, bericht, preise, repo / "frisch"):
         ordner.mkdir(parents=True)
-    (repo / "preise_holen.py").write_text(
-        STARTER.format(pfad=str(WURZEL / "preise_holen.py")))
     for name in ECHT:
         (preise / f"{name}.py").write_text(STARTER.format(
             pfad=str(WURZEL / "src" / "telco_radar" / "preise" / f"{name}.py")))
@@ -143,12 +141,13 @@ def lauf(vorlage, tmp_path):
     shutil.copytree(vorlage, repo)
 
     def starte(scheitert=(), haengt=None, seite=0,
-               start=("preise_holen.py",)):
+               start=("-m", "telco_radar.preise.tageslauf")):
         plan = {"scheitert": scheitert, "haengt": haengt, "seite": seite}
         ergebnis = subprocess.run(
             [sys.executable, *start], cwd=repo, capture_output=True,
             text=True, encoding="utf-8",
-            env=_umgebung(TEST_PLAN=json.dumps(plan), MESSTAG=HEUTE))
+            env=_umgebung(TEST_PLAN=json.dumps(plan), MESSTAG=HEUTE,
+                          PYTHONPATH="src"))
         return ergebnis.returncode, ergebnis.stdout + ergebnis.stderr
 
     starte.repo = repo
@@ -209,7 +208,8 @@ def test_scheitert_ein_leser_bleibt_nur_sein_anbieter_von_gestern(
 
 def test_haengt_ein_leser_bleibt_nur_sein_anbieter_von_gestern(lauf):
     code, ausgabe = lauf(haengt="vodafone", start=(
-        "-c", "import preise_holen as p; p.SCHRITT_LIMIT_SEKUNDEN = 8; "
+        "-c", "import telco_radar.preise.tageslauf as p; p."
+        "SCHRITT_LIMIT_SEKUNDEN = 8; "
         "raise SystemExit(p.main())"))
     _nur_dieser_bleibt_alt(lauf, code, ausgabe, "vodafone")
 
