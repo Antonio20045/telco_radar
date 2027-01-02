@@ -216,7 +216,7 @@ def _lesbar(antwort: Any) -> dict[str, Any]:
     meldungen = [h for e in eintraege if (h := _lesbare_meldung(e))]
     if eintraege and not meldungen:
         raise ValueError("keine Meldung ist lesbar")
-    zusammenfassung = _ohne_bruchstuecke(str(antwort.get("region_summary") or ""))
+    zusammenfassung = str(antwort.get("region_summary") or "")
     return {"region_summary": zusammenfassung, "highlights": meldungen}
 
 
@@ -227,7 +227,7 @@ def _lesbare_meldung(eintrag: Any) -> dict[str, Any] | None:
     """
     angaben = eintrag if isinstance(eintrag, dict) else {}
     h: dict[str, Any] = {
-        feld: _ohne_bruchstuecke(wert)
+        feld: wert
         for feld, wert in angaben.items()
         if isinstance(wert, str) and feld not in ZAHLEN
     }
@@ -243,11 +243,6 @@ def _lesbare_meldung(eintrag: Any) -> dict[str, Any] | None:
         pass
     log.warning("Unlesbarer Eintrag der KI übergangen: %.160r", eintrag)
     return None
-
-
-def _ohne_bruchstuecke(text: str) -> str:
-    """Ein halbes Emoji in der Antwort ließe sich nicht speichern."""
-    return text.encode("utf-8", "ignore").decode("utf-8")
 
 
 def _als_text(meldungen: list[Item]) -> str:
