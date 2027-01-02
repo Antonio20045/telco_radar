@@ -22,6 +22,8 @@ import re
 from bs4 import BeautifulSoup
 from test_geraete_tco_zustand import _baue
 
+from telco_radar.report import geraete_teurer as gt
+
 VERBOTSMARKER = (
     "Gerechnet wird",
     "Die Grenze:",
@@ -206,7 +208,11 @@ def test_die_grafik_nennt_nur_buendel_anbieter(tmp_path):
         assert legende.find("svg") is None
 
 
-def test_die_ueberschrift_ist_sachlich_nicht_die_gescheiterte_frage(tmp_path):
+def test_die_ueberschrift_ist_sachlich_nicht_die_gescheiterte_frage(
+    tmp_path, monkeypatch
+):
+    echt = gt.listen
+    monkeypatch.setattr(gt, "listen", lambda g: {**echt(g), "tarif_luecke": None})
     s = _baue(tmp_path)
     h1 = s.select_one("h1")
     assert "gx-held" in h1.get("class")
