@@ -276,7 +276,6 @@ def oeffne_seite(playwright: Any) -> Any:
         "--no-sandbox",
         "--disable-dev-shm-usage",
         "--disable-gpu",
-        "--disable-blink-features=AutomationControlled",
         "--disable-http2",
         *(["--ignore-certificate-errors"] if proxy else []),
     ]
