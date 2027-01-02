@@ -194,16 +194,32 @@ def test_ohne_raten_ist_eine_seite_nur_bei_kleinem_rest_vollstaendig(
 
 
 def _antwort(status, text="", **kopf):
-    return types.SimpleNamespace(status=status, headers=kopf, body=text.encode)
+    return types.SimpleNamespace(
+        status=status,
+        headers=kopf,
+        body=text.encode,
+        frame="Hauptfenster",
+        request=types.SimpleNamespace(is_navigation_request=lambda: True),
+    )
+
+
+def _verschwunden():
+    raise RuntimeError("Response body is not available: navigated away")
 
 
 FREMDER_TARIF = "die Seite nennt einen anderen Tarif als den gewählten"
 
 
 class _Browser:
-    """Steht für Playwright, Browser und Seite zugleich."""
+    """Steht für Playwright, Browser und Seite zugleich.
 
-    def __init__(self, modelle, gesamt, antworten):
+    Mit `prueft` bringt jeder Abruf erst eine Prüfung (202), nach der sich die
+    Seite selbst neu lädt."""
+
+    main_frame = "Hauptfenster"
+
+    def __init__(self, modelle, gesamt, antworten, prueft=False):
+        self.prueft, self.melde, self.danach = prueft, {}, None
         self.modelle, self.gesamt = modelle, gesamt
         self.antworten, self.adressen = antworten, []
         self.chromium = self
@@ -222,7 +238,16 @@ class _Browser:
     def route(self, *_):
         pass
 
-    on = wait_for_timeout = route
+    def on(self, ereignis, melde):
+        self.melde[ereignis] = melde
+
+    def remove_listener(self, ereignis, _):
+        del self.melde[ereignis]
+
+    def wait_for_timeout(self, _):
+        if self.danach:
+            self.melde["response"](self.danach)
+            self.danach = None
 
     def evaluate(self, _, abfrage):
         """Die Geräteliste, zwei Geräte je Seite."""
@@ -242,6 +267,13 @@ class _Browser:
         }
 
     def goto(self, url, **_):
+        antwort = self._seite(url)
+        if self.prueft:
+            self.danach, antwort = antwort, _antwort(202)
+            antwort.body = _verschwunden
+        self.melde["response"](antwort)
+
+    def _seite(self, url):
         if "tariffId=" not in url:
             return _antwort(200)
         self.adressen.append(url)
@@ -263,8 +295,8 @@ def lies(tmp_path, monkeypatch):
     monkeypatch.setattr(lesen, "TEILE", tmp_path)
     monkeypatch.setattr(time, "sleep", lambda sekunden: None)
 
-    def lauf(modelle, antworten, gesamt=None):
-        browser = _Browser(modelle, gesamt or len(modelle), antworten)
+    def lauf(modelle, antworten, gesamt=None, prueft=False):
+        browser = _Browser(modelle, gesamt or len(modelle), antworten, prueft)
         monkeypatch.setitem(
             sys.modules,
             "playwright.sync_api",
@@ -300,7 +332,8 @@ def test_ein_zweiter_versuch_liefert_alle_zeilen(lies, zuerst):
 
 
 @pytest.mark.parametrize(
-    "abwehr", [_antwort(403), _antwort(503, **{"cf-mitigated": "challenge"})]
+    "abwehr",
+    [_antwort(202), _antwort(403), _antwort(503, **{"cf-mitigated": "challenge"})],
 )
 def test_wehrt_der_shop_ab_wird_keine_seite_ein_zweites_mal_geladen(lies, abwehr):
     zeilen, bericht, adressen = lies(["Apple iPhone 17"], [abwehr, VOLL])
@@ -364,3 +397,19 @@ def test_widerspricht_ein_preis_der_summe_des_shops_gibt_es_keine_zeile(lies):
     assert {(a["ausgang"], a["laufzeit_monate"]) for a in bericht["ausgaenge"]} == {
         ("keine_zeilen", 24)
     }
+
+
+def test_nach_der_pruefung_im_browser_zaehlt_die_neu_geladene_seite(lies):
+    """So antwortet die Telekom den Rechnern von GitHub (02.01.2027)."""
+    zeilen, bericht, adressen = lies(["Apple iPhone 17"], [VOLL], prueft=True)
+    assert len(zeilen) == 4 * TARIFE
+    assert bericht["ausgaenge"] == []
+    assert len(adressen) == TARIFE
+
+
+def test_laedt_sich_die_seite_beim_lesen_neu_folgt_ein_zweiter_versuch(lies):
+    weg = _antwort(200)
+    weg.body = _verschwunden
+    zeilen, bericht, _ = lies(["Apple iPhone 17"], [weg, VOLL])
+    assert len(zeilen) == 4 * TARIFE
+    assert bericht["ausgaenge"] == []
