@@ -22,7 +22,7 @@ DATEN = Path("outputs") / "poc-daten"
 RECHNEN = ("neu_berechnen", "zusammenfuehren")
 ECHT = ("lesen", "zeilen", "abgleich", "tageslauf", *RECHNEN)
 LESER = ("vodafone", "o2", "o2_nachmessen", "telekom_browser",
-         "congstar", "congstar_einmalzahlung", "tarifwelt")
+         "congstar", "tarifwelt")
 ANBIETER = {"vodafone": "Vodafone", "o2": "o2", "telekom": "Telekom",
             "congstar": "congstar", "tarifwelt": "Saturn/MediaMarkt · o2-Netz"}
 GESTERN, HEUTE = "2026-12-19", "2026-12-20"
@@ -198,7 +198,7 @@ def test_ohne_befund_sind_alle_preise_von_heute(lauf):
 @pytest.mark.parametrize("leser, stamm", [
     ("o2", "o2"),
     ("telekom_browser --young --erneut", "telekom"),
-    ("congstar_einmalzahlung", "congstar"),
+    ("congstar", "congstar"),
 ])
 def test_scheitert_ein_leser_bleibt_nur_sein_anbieter_von_gestern(
         lauf, leser, stamm):

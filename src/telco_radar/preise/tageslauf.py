@@ -37,7 +37,7 @@ LESER = {
         ["telekom_browser", "--erneut"],
         ["telekom_browser", "--young", "--erneut"],
     ),
-    "congstar": (["congstar"], ["congstar_einmalzahlung"]),
+    "congstar": (["congstar"],),
     "tarifwelt": (["tarifwelt"],),
 }
 """Die Module je Anbieter in der Reihenfolge des Laufs. Der Schlüssel ist der Name

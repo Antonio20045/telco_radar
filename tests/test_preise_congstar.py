@@ -73,5 +73,5 @@ def test_nur_eine_geloeschte_seite_heisst_nicht_mehr_im_angebot(lies, status, au
     weg = IPHONE.replace("17", "16")
     ergebnis = lies({weg: Antwort(status, ""), IPHONE: antwort(SEITE)})
     assert len(ergebnis.zeilen) == 48
-    (ohne,) = ergebnis.bericht["modelle_ohne_zeilen"]
+    (ohne,) = ergebnis.bericht["ausgaenge"]
     assert (ohne["url"], ohne["ausgang"]) == (weg, ausgang)
