@@ -579,7 +579,8 @@ def test_die_transparenzseite_erklaert_stufen_und_unsicherheit(wurzel):
     _stelle_ein(wurzel, "ctm_fokus", FOKUS | {"sicherheitsskala": skala})
     (wurzel / "data/reports").mkdir(parents=True)
     (wurzel / "data/state").mkdir()
-    bericht = {"date": "2026-12-01", "regions": {}, "stats": {}, "run": {"duration_seconds": 1.0}}
+    lauf = {"duration_seconds": 1.0, "phases": [], "models": {}}
+    bericht = {"date": "2026-12-01", "regions": {}, "stats": {}, "run": lauf}
     (wurzel / "data/reports/2026-12-01.json").write_text(json.dumps(bericht), "utf-8")
     render_site(wurzel / "site", wurzel / "data/reports", load_config(wurzel))
     html = (wurzel / "site/transparenz.html").read_text("utf-8")
