@@ -141,7 +141,7 @@ def _urteile(
             continue
         try:
             nr = int(urteil["i"])
-        except (KeyError, TypeError, ValueError):
+        except (KeyError, TypeError, ValueError, OverflowError):
             continue
         titel = " ".join(str(urteil.get("titel") or "").split())
         liste = urteil.get("suchwoerter")

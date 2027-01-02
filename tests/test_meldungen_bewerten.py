@@ -781,7 +781,10 @@ def test_eine_fremde_adresse_oder_leere_antwort_bricht_nichts_ab(
     assert asien.title in _bewerte(wurzel, europa, asien).titel()
 
 
-@pytest.mark.parametrize("unbrauchbar", ["Orange", None, {"url": ["https://a.test"]}])
+@pytest.mark.parametrize(
+    "unbrauchbar",
+    ["Orange", None, {"url": ["https://a.test"]}, {"url": "https://[kaputt"}],
+)
 def test_ein_unbrauchbarer_eintrag_der_ki_verdirbt_die_anderen_nicht(
     wurzel, ki, unbrauchbar
 ):
@@ -795,9 +798,11 @@ def test_eine_unlesbare_angabe_der_ki_kostet_nur_diese_angabe(wurzel, ki):
     meldung = _viele(1)[0]
     kaputt = {"relevance": "hoch", "summary": {"a": 1}, "category": ["Netz"]}
     gut = {"title": meldung.title, "url": meldung.url, "ctm_bezug": "2"}
+    gut["headline"] = "Halbes Emoji \ud83d"
     ki.kaputt = _kaputt("bewerten", json.dumps({"highlights": [gut | kaputt]}))
     (h,) = _bewerte(wurzel, meldung).bewertet
-    assert h["title"] == meldung.title and h["ctm_bezug"] == 2
+    assert (h["title"], h["ctm_bezug"]) == (meldung.title, 2)
+    assert h["headline"] == "Halbes Emoji ", "sonst lässt es sich nicht speichern"
     assert not h.keys() & kaputt.keys()
 
 
@@ -857,7 +862,17 @@ def test_hohe_kosten_halten_das_lesen_nicht_an(wurzel, ki):
     assert len(_bewerte(wurzel, *_viele(72)).titel()) == 72
 
 
-@pytest.mark.parametrize("antwort", [KEIN_JSON, "", httpx.Response(401)])
+@pytest.mark.parametrize(
+    "antwort",
+    [
+        KEIN_JSON,
+        "",
+        httpx.Response(401),
+        "[]",
+        '{"highlights": "Viel los"}',
+        '{"highlights": ["Orange"]}',
+    ],
+)
 def test_was_die_ki_nicht_lesen_konnte_kommt_im_naechsten_lauf_wieder(
     wurzel, ki, antwort
 ):
@@ -884,11 +899,10 @@ def test_scheitert_ein_ganzer_bereich_kommen_alle_seine_meldungen_wieder(
 
 
 def test_eine_unbrauchbare_antwort_kostet_nur_ihren_bereich(wurzel, ki):
-    """Seine Meldungen stehen unbewertet im Bericht und werden morgen neu gelesen."""
+    """Seine Meldungen werden morgen neu gelesen."""
     europa, asien = _viele(1)[0], _meldung("Jio startet Satellitenfunk", region="asia")
     ki.kaputt = _kaputt("bewerten", "[1, 2]", titel=asien.title)
-    lauf = _bewerte(wurzel, europa, asien)
-    assert sorted(lauf.titel()) == sorted([europa.title, asien.title])
+    assert _bewerte(wurzel, europa, asien).titel() == [europa.title]
     ki.kaputt = lambda *_: None
     assert _bewerte(wurzel, europa, asien).titel() == [asien.title]
 

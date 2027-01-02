@@ -181,3 +181,15 @@ def test_ein_402_laesst_die_anbieterkette_weiterlaufen(monkeypatch, _fast):
         )
     finally:
         llm.reset_model_health()
+
+
+@pytest.mark.parametrize(
+    "antwort", ["[1]", '{"choices": [{"message": {"content": ["a"]}}]}']
+)
+def test_eine_antwort_in_fremder_form_gilt_als_gescheiterter_aufruf(
+    monkeypatch, _fast, antwort
+):
+    """RuntimeError fangen alle Stufen ab, einen TypeError nicht."""
+    monkeypatch.setattr(llm.httpx, "post", lambda url, **kw: _resp(200, antwort))
+    with pytest.raises(RuntimeError, match="LLM call failed"):
+        llm._post_with_retries("https://x/y", {}, {}, 3, llm._openai_parser("m", 10))
