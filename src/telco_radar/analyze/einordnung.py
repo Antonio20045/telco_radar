@@ -62,7 +62,14 @@ def einordnen(
             ctm_bilanz.get("saetze_verworfen", 0) + beleg_bilanz.get("verworfen", 0),
         )
 
-    takt.abgesichert(_linse, protokoll("CTM-Linse uebersprungen: %s", None))
+    def _ohne_saetze(exc: Exception) -> None:
+        """Ungeprueft erscheint kein Satz."""
+        log.error("CTM-Linse uebersprungen: %s", exc)
+        for r in regional.values():
+            for h in r.get("highlights", []):
+                h.pop("ctm_satz", None)
+
+    takt.abgesichert(_linse, _ohne_saetze)
     takt.phase(
         "Einordnen für uns",
         takt.stoppuhr() - tctm,

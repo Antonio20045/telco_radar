@@ -167,6 +167,7 @@ def _artikel(titel: str, nr: int = 0, **angaben) -> Item:
         ("Preise sinken", {"operator": "O2", "category": "Kampagne"}, DIREKT),
         ("Neues vom Anbieter", {"summary": "1&1 nennt die LIEFERZEIT."}, DIREKT),
         ("O2 mit neuer Allnet-Flat", {}, DIREKT),
+        ("Telekom leidet unter Inflation", {}, KONTEXT),
         ("DT cuts prices", {"headline": "Telekom: neue Flat"}, DIREKT),
         ("Telekom baut ein Rechenzentrum", {}, KONTEXT),
         ("Jio senkt Preise", {"category": "Tarif/Pricing"}, KONTEXT),
@@ -230,9 +231,12 @@ def test_ohne_eigene_marken_laeuft_die_einordnung_weiter(wurzel, ki, inhalt):
     assert meldung["ctm_bezug"] == UEBERTRAGBAR
 
 
-def test_eine_unlesbare_markenliste_haelt_den_lauf_nicht_auf(wurzel, ki):
+def test_eine_unlesbare_markenliste_kostet_nur_die_saetze(wurzel, ki):
+    """Der Lauf geht weiter, aber kein Satz erscheint ungeprüft."""
     (wurzel / "config/ctm_fokus.yaml").write_text("{", "utf-8")
-    _ordne_ein(wurzel, _meldung())
+    meldung = _mit_satz()
+    _ordne_ein(wurzel, meldung)
+    assert "ctm_satz" not in meldung
 
 
 # --- Der Satz „Was das für uns heißt“ -------------------------------------------------
@@ -387,6 +391,10 @@ def test_ein_gescheiterter_stapel_kostet_nur_seine_saetze(wurzel, ki):
         "",
         '{"urteile": []}',
         '{"urteile": null}',
+        "[1]",
+        "5",
+        '{"urteile": ["belegt"]}',
+        '{"urteile": [{"id": 0, "belegt": "false"}]}',
         '{"urteile": [{"id": 7, "belegt": true}]}',
         '{"urteile": [{"id": 0}]}',
         '{"urteile": [{"id": null, "belegt": true}]}',
@@ -443,9 +451,15 @@ def test_der_kasten_zeigt_die_drei_wichtigsten(wurzel):
 def test_der_kasten_bringt_jeden_anbieter_einmal():
     """Sonst stünden in einer Telekom-Woche nur Telekom-Zeilen da."""
     doppelt = [_zeile("a", operator="O2"), _zeile("b", operator="o2")]
-    assert _kasten(*doppelt, _zeile("c", operator="")) == ["a", "c"]
-    ohne = [_zeile(t, operator="", source_label=q) for t, q in ("cX", "dX", "eY")]
+    unbekannt = [_zeile("c", operator=""), _zeile("d", operator="")]
+    assert _kasten(*doppelt, *unbekannt) == ["a", "c", "d"]
+    ohne = [_zeile(t, operator="", source=q) for t, q in ("cX", "dX", "eY")]
     assert _kasten(*ohne) == ["c", "e"]
+
+
+def test_bei_gleichstand_steht_die_neuere_meldung_oben():
+    alt, neu = _zeile("alt", date="2026-11-30"), _zeile("neu", date="2026-12-01")
+    assert _kasten(_zeile("ohne Datum"), alt, neu) == ["neu", "alt", "ohne Datum"]
 
 
 @pytest.mark.parametrize(
@@ -555,6 +569,13 @@ def test_fehlende_listen_kosten_nicht_das_profil(wurzel, ki):
     assert (profil["themes"], profil["moves"], profil["error"]) == ([], [], "")
 
 
+def test_ein_unlesbarer_schritt_kostet_nur_sich_selbst(wurzel, ki):
+    ki.profil = {"summary": "Senkt Preise.", "moves": ["x", {"title": "y"}]}
+    [profil] = _profile(wurzel, [O2], _artikel("O2 senkt Preise"))
+    assert profil["summary"] == "Senkt Preise."
+    assert [z["title"] for z in profil["moves"]] == ["y"]
+
+
 def test_ein_ausfall_kostet_nur_sein_eigenes_profil(wurzel, ki):
     ki.ausfall = lambda eingabe: "O2 senkt" in eingabe
     artikel = [_artikel("O2 senkt Preise"), _artikel("Orange senkt Preise", 1)]
@@ -568,6 +589,7 @@ def test_ein_gescheitertes_profil_nennt_den_ausfall(wurzel, ki, antwort):
     ki.antwort = antwort
     [profil] = _profile(wurzel, [O2, {"aliases": ["x"]}], _artikel("O2 senkt Preise"))
     assert (profil["name"], bool(profil["error"])) == (O2["name"], True)
+    assert profil["n_items"] == 1
     assert (profil["summary"], profil["themes"], profil["moves"]) == ("", [], [])
 
 

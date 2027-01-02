@@ -163,7 +163,7 @@ def pruefe(highlights: list[dict], *, model: str, use_llm: bool) -> dict:
                 int(u.get("id", -1)): u
                 for u in (extract_json(roh).get("urteile") or [])
             }
-        except (ValueError, RuntimeError, KeyError, TypeError) as exc:
+        except Exception as exc:  # noqa: BLE001 - ungeprueft erscheint kein Satz
             log.warning(
                 "Beleg-Pruefung fehlgeschlagen (%s) - die Saetze "
                 "dieses Stapels erscheinen NICHT",
@@ -176,7 +176,7 @@ def pruefe(highlights: list[dict], *, model: str, use_llm: bool) -> dict:
             urteil = urteile.get(i)
             if urteil is None:
                 verwirf(h, "kein Prüfurteil erhalten")
-            elif urteil.get("belegt"):
+            elif urteil.get("belegt") is True:
                 h["ctm_satz_geprueft"] = True
                 bilanz["belegt"] += 1
             else:
