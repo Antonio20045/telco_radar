@@ -351,7 +351,26 @@ def lies(repo_wurzel, katalog) -> Tabellenstand:
     nicht misst. Fehlt die Tabelle oder ist sie unlesbar, ist der Stand
     leer und `fehler` nennt den Grund - nie der alte Bestand als Ersatz.
     """
-    pfad = tabelle_pfad(repo_wurzel)
+    return _lies_datei(tabelle_pfad(repo_wurzel), katalog)
+
+
+def fruehere_tage(repo_wurzel, katalog, vor: str) -> tuple[list[dict], list[str]]:
+    """(Bündel-Sätze mit Messtag vor `vor`, Fehler je unlesbarem Tag).
+
+    Der Tageslauf bewahrt seine Tabelle unter `verlauf/<Messtag>.csv` auf. Ein
+    Tag ohne Datei hatte keinen Lauf und bleibt eine Lücke.
+    """
+    buendel: list[dict] = []
+    fehler: list[str] = []
+    for pfad in sorted((tabelle_pfad(repo_wurzel).parent / "verlauf").glob("*.csv")):
+        stand = _lies_datei(pfad, katalog)
+        buendel += [b for b in stand.buendel if b["abgerufen_am"] < vor]
+        if stand.fehler:
+            fehler.append(f"Messtag {pfad.stem}: {stand.fehler}")
+    return buendel, fehler
+
+
+def _lies_datei(pfad: Path, katalog) -> Tabellenstand:
     try:
         with pfad.open(newline="", encoding="utf-8") as handle:
             zeilen = [
