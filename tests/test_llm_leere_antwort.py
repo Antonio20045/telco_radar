@@ -121,25 +121,12 @@ def test_normale_antwort_kommt_unveraendert_durch(monkeypatch):
     )
 
 
-def test_die_stufen_mit_kleinem_budget_sind_hochgezogen(monkeypatch):
-    """Die eigentliche Behebung von #84 - als Zahl festgehalten, damit sie
-    niemand versehentlich zurueckdreht. 8000 war das Budget, mit dem der
-    Analyst damals zuverlaessig durchlief; seit dem 18.08.2026 ist die
-    Untergrenze 16000, weil deepseek-v4-pro je Aufruf ~31.000 Zeichen
-    Denkspur schreibt und mit 8000 fertig war, BEVOR die Antwort begann
-    (Lauf #97: 41 von ~60 Stapeln mit finish_reason=length)."""
-    import inspect
+def test_die_differenzierung_hat_genug_platz_fuer_die_antwort(monkeypatch):
+    """Mit 8.000 Token war das Modell fertig, BEVOR die Antwort begann (Lauf #97:
+    41 von ~60 Stapeln mit finish_reason=length). Für die Aktionen prüft das
+    ``test_aktionen``."""
+    from telco_radar.analyze import category_sweep
 
-    from telco_radar.analyze import category_sweep, promo_analyst, promo_ranker
-
-    assert (
-        inspect.signature(promo_analyst.extract_promos).parameters["max_tokens"].default
-        >= 16000
-    )
-    assert (
-        inspect.signature(promo_ranker.judge_offers).parameters["max_tokens"].default
-        >= 16000
-    )
     gesehen: list[int] = []
 
     def complete(system, user, model, max_tokens=4096, **_):
