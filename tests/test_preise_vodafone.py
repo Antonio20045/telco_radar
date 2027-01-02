@@ -1,20 +1,26 @@
 """Vodafone: aus der gespeicherten Shopantwort werden die Zeilen der Preistabelle."""
 
+import json
+
 from preislauf import antwort, kurz, lies_shop
 
 # Gekürzt auf die Tarife Mobil XS, S, XL und FamilyCard XL (Abruf 21.11.2026).
 TARIFE = "vodafone_tarif_hardware_a17_20261121.json"
 
 
-def _shop():
+def _shop(liste_nennt=None, detail=True):
     liste = antwort("vodafone_hardware_liste.json")
     liste = liste.replace('"287"', '"216"').replace(
         "Google Pixel 11", "Samsung Galaxy A17 5G"
     )
+    if liste_nennt:
+        daten = json.loads(liste)
+        daten["data"]["numberOfDevices"] = liste_nennt
+        liste = json.dumps(daten)
 
     def shop(url):
         if "/virtualItem/" in url:
-            return antwort("vodafone_virtualitem_a17_20261121.json")
+            return antwort("vodafone_virtualitem_a17_20261121.json") if detail else None
         if "tariff/v2/hardware" in url:
             return None if "Online.Young" in url else antwort(TARIFE)
         return liste if "hardware/v2?" in url else None
@@ -61,3 +67,27 @@ def test_ein_geraet_im_tarifpreis_bleibt_eine_benannte_luecke(tmp_path, monkeypa
     (karte,) = [z for z in zeilen if z["tarif_name"] == "FamilyCard XL"]
     assert kurz(karte, "geraet_monatsrate", "gesamtkosten_eur") == (None, None)
     assert "Geräterate" in karte["luecke"]
+
+
+def test_fehlen_die_young_tarife_gilt_das_geraet_als_nicht_gelesen(
+    tmp_path, monkeypatch
+):
+    """Nur so bleiben seine Young-Preise von gestern stehen."""
+    bericht = lies_shop("vodafone", _shop(), tmp_path, monkeypatch).bericht
+    gestoert = {"geraet": "Samsung Galaxy A17 5G", "ausgang": "fehler"}
+    assert gestoert in bericht["ausgaenge"]
+
+
+def test_eine_gestoerte_geraeteseite_gilt_als_nicht_gelesen(tmp_path, monkeypatch):
+    bericht = lies_shop("vodafone", _shop(detail=False), tmp_path, monkeypatch).bericht
+    gestoert = {"geraet": "Samsung Galaxy A17 5G", "ausgang": "fehler"}
+    assert gestoert in bericht["ausgaenge"]
+
+
+def test_nennt_der_shop_mehr_geraete_als_er_auflistet_gilt_keines_als_weg(
+    tmp_path, monkeypatch
+):
+    bericht = lies_shop(
+        "vodafone", _shop(liste_nennt=99), tmp_path, monkeypatch
+    ).bericht
+    assert {"ausgang": "fehler"} in bericht["ausgaenge"]

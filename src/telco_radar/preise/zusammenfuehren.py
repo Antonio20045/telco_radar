@@ -22,9 +22,8 @@ from __future__ import annotations
 
 import csv
 import json
-from datetime import date
 
-from .lesen import ROOT, TEILE
+from .lesen import HEUTE, ROOT, TEILE
 from .zeilen import doppelte
 
 AUSGABE = ROOT / "outputs" / "poc-daten"
@@ -36,7 +35,6 @@ ANBIETER = [
     ("congstar", "congstar"),
     ("MediaMarkt/Saturn Tarifwelt", "tarifwelt"),
 ]
-HEUTE = date.today().isoformat()
 
 
 def main() -> int:
