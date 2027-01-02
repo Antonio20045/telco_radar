@@ -40,7 +40,7 @@ DECKEL_VORGABE = 60
 def budget(settings: dict, verstrichen: float) -> float | None:
     """Wie viel Zeit die Uebersetzungsstufe noch bekommt, oder None.
 
-    Dieselbe Rechnung wie `pipeline.vorsortierung_budget()` und aus
+    Dieselbe Rechnung wie `meldungen/vorsortieren.py` und aus
     demselben Grund: die Reserve gehoert dem Rendern, Committen und Deployen - dem
     Teil also, den ein Leser zu sehen bekommt.
     """

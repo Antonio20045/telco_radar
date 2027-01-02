@@ -112,13 +112,26 @@ class CtmFokus:
 
     _heimat_re: re.Pattern | None = None
     _nachbar_re: re.Pattern | None = None
+    _stichwort_re: re.Pattern | None = None
 
     def __post_init__(self) -> None:
         self._heimat_re = _marken_muster(self.heimatmarkt)
         self._nachbar_re = _marken_muster(self.nachbarmarkt)
+        anfaenge = "|".join(re.escape(w) for w in self.direkte_stichworte if w)
+        if anfaenge:
+            self._stichwort_re = re.compile(rf"(?<!\w)(?:{anfaenge})", re.I)
 
     def trifft_heimatmarkt(self, text: str) -> bool:
         return bool(self._heimat_re and self._heimat_re.search(text or ""))
+
+    def betrifft_uns(self, text: str) -> bool:
+        """Ob der Text eine deutsche Marke oder ein Stichwort unseres Portfolios nennt.
+
+        Ein Stichwort zählt am Wortanfang: „flat“ steckt auch in „Inflation“.
+        """
+        return self.trifft_heimatmarkt(text) or bool(
+            self._stichwort_re and self._stichwort_re.search(text)
+        )
 
     def trifft_nachbarmarkt(self, text: str) -> bool:
         return bool(self._nachbar_re and self._nachbar_re.search(text or ""))
