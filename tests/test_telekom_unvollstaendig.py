@@ -233,7 +233,9 @@ class _Browser:
     def launch(self, **_):
         return self
 
-    new_page = launch
+    def new_page(self, user_agent, **_):
+        assert user_agent.startswith("TelcoRadar"), "gibt sich als jemand anderes aus"
+        return self
 
     def route(self, *_):
         pass
