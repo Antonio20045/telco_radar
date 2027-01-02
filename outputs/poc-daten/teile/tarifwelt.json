@@ -2,14 +2,14 @@
   "anbieter": "MediaMarkt/Saturn Tarifwelt",
   "modelle_soll": 42,
   "modelle_gelesen": 42,
-  "modelle_mit_zeilen": 28,
-  "zeilen": 531,
-  "zeilen_mit_gesamtkosten": 531,
+  "modelle_mit_zeilen": 27,
+  "zeilen": 494,
+  "zeilen_mit_gesamtkosten": 494,
   "luecken": {
-    "nicht lieferbar": 20,
+    "nicht lieferbar": 19,
     "aussortiert: Tarifname mit doppelkarte": 2,
     "aussortiert: Tarifname mit aktion": 2,
-    "Uebersicht nicht lesbar": 1
+    "Uebersicht nicht lesbar": 3
   },
   "fehler": [],
   "je_modell": {
@@ -83,8 +83,8 @@
     },
     "google-pixel-10": {
       "name": "Google Pixel 10",
-      "zeilen": 14,
-      "zeilen_mit_gesamtkosten": 14,
+      "zeilen": 12,
+      "zeilen_mit_gesamtkosten": 12,
       "luecken_gruende": [],
       "fehler": []
     },
@@ -106,8 +106,8 @@
     },
     "google-pixel-11": {
       "name": "Google Pixel 11",
-      "zeilen": 26,
-      "zeilen_mit_gesamtkosten": 26,
+      "zeilen": 30,
+      "zeilen_mit_gesamtkosten": 30,
       "luecken_gruende": [],
       "fehler": []
     },
@@ -205,15 +205,15 @@
     },
     "samsung-galaxy-s26": {
       "name": "Samsung Galaxy S26",
-      "zeilen": 38,
-      "zeilen_mit_gesamtkosten": 38,
+      "zeilen": 39,
+      "zeilen_mit_gesamtkosten": 39,
       "luecken_gruende": [],
       "fehler": []
     },
     "samsung-galaxy-s26-fe": {
       "name": "Samsung Galaxy S26 FE",
-      "zeilen": 51,
-      "zeilen_mit_gesamtkosten": 51,
+      "zeilen": 42,
+      "zeilen_mit_gesamtkosten": 42,
       "luecken_gruende": [],
       "fehler": []
     },
@@ -228,8 +228,8 @@
     },
     "samsung-galaxy-s26-ultra": {
       "name": "Samsung Galaxy S26 Ultra",
-      "zeilen": 28,
-      "zeilen_mit_gesamtkosten": 28,
+      "zeilen": 26,
+      "zeilen_mit_gesamtkosten": 26,
       "luecken_gruende": [],
       "fehler": []
     },
@@ -247,7 +247,7 @@
       "zeilen": 0,
       "zeilen_mit_gesamtkosten": 0,
       "luecken_gruende": [
-        "nicht lieferbar"
+        "Uebersicht nicht lesbar"
       ],
       "fehler": []
     },
@@ -256,7 +256,7 @@
       "zeilen": 0,
       "zeilen_mit_gesamtkosten": 0,
       "luecken_gruende": [
-        "nicht lieferbar"
+        "Uebersicht nicht lesbar"
       ],
       "fehler": []
     },
@@ -308,9 +308,11 @@
     },
     "xiaomi-redmi-17c": {
       "name": "Xiaomi Redmi 17C",
-      "zeilen": 29,
-      "zeilen_mit_gesamtkosten": 29,
-      "luecken_gruende": [],
+      "zeilen": 0,
+      "zeilen_mit_gesamtkosten": 0,
+      "luecken_gruende": [
+        "nicht lieferbar"
+      ],
       "fehler": []
     },
     "xiaomi-redmi-note-15-pro-plus": {
@@ -560,11 +562,19 @@
       ]
     ],
     "media_markt": {
-      "sitemap_seiten": 62,
+      "sitemap_seiten": 60,
       "in_liste_nicht_in_sitemap": [
         [
           "apple",
           "iphone-duo"
+        ],
+        [
+          "samsung",
+          "galaxy-z-fold-8"
+        ],
+        [
+          "samsung",
+          "galaxy-z-fold-8-ultra"
         ]
       ],
       "in_sitemap_nicht_in_liste": [
