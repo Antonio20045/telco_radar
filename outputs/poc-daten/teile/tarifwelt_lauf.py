@@ -360,15 +360,14 @@ def main() -> int:
             ergebnis = tarifwelt_lauf.lies_offene(
                 ergebnis, hole, HEUTE, warte=time.sleep
             )
-        except GeraeteAbrufFehler as exc:
-            # Harter Abbruch des Lesers (Schutzantwort): kein Wiederholen,
-            # keine weiteren Modelle, was gelesen war bleibt stehen.
-            lauf.fehler.append(str(exc))
-            ergebnis = leser
-            abgebrochen = True
         except Exception as exc:  # noqa: BLE001 - Grund nennen, naechstes Modell
             lauf.fehler.append(f"{type(exc).__name__}: {exc}")
+            leser.luecken.append((modell_id, f"nicht gelesen: {exc}"))
             ergebnis = leser
+            # Abwehr, robots.txt oder Wartung (ohne HTTP-Status) gelten fuer
+            # den ganzen Shop, eine 404 oder 503 nur fuer diese Seite.
+            abgebrochen = isinstance(exc, GeraeteAbrufFehler) and (
+                exc.schutz or exc.status is None)
         _AKTUELL["lauf"] = None
         for _, grund in ergebnis.luecken:
             lauf.luecke(grund)
@@ -396,7 +395,7 @@ def main() -> int:
             flush=True,
         )
         if abgebrochen:
-            print(f"ABBRUCH nach {modell_id}: Schutzantwort, Lauf beendet",
+            print(f"ABBRUCH nach {modell_id}: {lauf.fehler[-1]}",
                   flush=True)
             break
 
