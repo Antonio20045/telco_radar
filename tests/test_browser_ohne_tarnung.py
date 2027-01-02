@@ -29,21 +29,16 @@ class _Playwright:
         raise _Gestartet
 
 
-def _telekom(monkeypatch, tmp_path):
-    for name in ("TEILE", "FORTSCHRITT", "FORTSCHRITT_YOUNG"):
-        monkeypatch.setattr(telekom_browser, name, tmp_path / name)
-    monkeypatch.setattr(sys, "argv", ["telekom_browser"])
+def _telekom():
     telekom_browser.main()
 
 
-def _newsroom(*_):
+def _newsroom():
     render_html("https://example.invalid/", 1.0, "TelcoRadar")
 
 
 @pytest.mark.parametrize("oeffne", [_telekom, _newsroom])
-def test_der_browser_gibt_sich_als_automatisch_zu_erkennen(
-    oeffne, monkeypatch, tmp_path
-):
+def test_der_browser_gibt_sich_als_automatisch_zu_erkennen(oeffne, monkeypatch):
     playwright = _Playwright()
     monkeypatch.setitem(
         sys.modules,
@@ -51,5 +46,5 @@ def test_der_browser_gibt_sich_als_automatisch_zu_erkennen(
         types.SimpleNamespace(sync_playwright=lambda: playwright),
     )
     with pytest.raises(_Gestartet):
-        oeffne(monkeypatch, tmp_path)
+        oeffne()
     assert not [s for s in playwright.schalter if "AutomationControlled" in s]

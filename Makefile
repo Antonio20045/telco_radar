@@ -6,25 +6,23 @@ BEREICHE := \
   src/telco_radar/lieferzeit \
   src/telco_radar/aktionen \
   src/telco_radar/meldungen \
-  src/telco_radar/preise/__init__.py \
-  src/telco_radar/preise/abgleich.py \
-  src/telco_radar/preise/congstar.py \
-  src/telco_radar/preise/lesen.py \
-  src/telco_radar/preise/neu_berechnen.py \
-  src/telco_radar/preise/o2.py \
-  src/telco_radar/preise/tageslauf.py \
-  src/telco_radar/preise/tarifwelt.py \
-  src/telco_radar/preise/vodafone.py \
-  src/telco_radar/preise/zeilen.py \
-  src/telco_radar/preise/zusammenfuehren.py
+  src/telco_radar/preise
 BEREICHSTESTS := \
   tests/test_lieferzeit.py \
   tests/test_aktionen.py \
-  tests/test_meldungen_sammeln.py \
   tests/test_meldungen_bewerten.py \
   tests/test_meldungen_einordnung.py \
   tests/test_meldungen_redaktion.py \
-  tests/test_preise_abgleich.py
+  tests/test_meldungen_sammeln.py \
+  tests/preislauf.py \
+  tests/test_preise_abgleich.py \
+  tests/test_preise_aktionen.py \
+  tests/test_preise_congstar.py \
+  tests/test_preise_o2.py \
+  tests/test_preise_tageslauf.py \
+  tests/test_preise_tarifwelt.py \
+  tests/test_preise_vodafone.py \
+  tests/test_telekom_unvollstaendig.py
 
 .PHONY: venv
 venv:

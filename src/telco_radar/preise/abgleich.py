@@ -118,7 +118,6 @@ def main() -> int:
     with datei.open(newline="", encoding="utf-8") as f:
         leser = csv.DictReader(f)
         spalten = list(leser.fieldnames or [])
-        # Der Telekom-Leser lässt alte Zeilen in der Datei stehen.
         heute = [z for z in leser if z["abgerufen_am"] == HEUTE]
     if not heute:
         print(f"{anbieter}: keine Zeile von heute")
