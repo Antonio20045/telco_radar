@@ -95,13 +95,13 @@ class Fokus:
 
     @cached_property
     def heimat(self) -> re.Pattern[str]:
-        """Findet deutsche Marken."""
-        return begriffs_muster(self.heimatmarkt_marken) or _NIE
+        """Findet deutsche Marken, aber nicht in Adressen wie www.telekom.de."""
+        return begriffs_muster(self.heimatmarkt_marken, kein_punkt_davor=True) or _NIE
 
     @cached_property
     def nachbarn(self) -> re.Pattern[str]:
         """Findet Marken aus Österreich und der Schweiz."""
-        return begriffs_muster(self.nachbarmarkt_marken) or _NIE
+        return begriffs_muster(self.nachbarmarkt_marken, kein_punkt_davor=True) or _NIE
 
     @cached_property
     def stichworte(self) -> re.Pattern[str]:
@@ -121,7 +121,9 @@ def lade_fokus(wurzel: Path) -> Fokus:
         log.warning("%s fehlt, keine Meldung gilt als direkt für uns", pfad)
         return Fokus()
     angaben = yaml.safe_load(pfad.read_text("utf-8")) or {}
-    return Fokus(**{name: angaben.get(name) or [] for name in Fokus.__annotations__})
+    fokus = Fokus(**{name: angaben.get(name) or [] for name in Fokus.__annotations__})
+    fokus.betrifft_uns("")  # unlesbare Angaben fallen hier auf, nicht mitten im Lauf
+    return fokus
 
 
 @dataclass(frozen=True)
@@ -231,7 +233,7 @@ def _belegte(stapel: list[Vorschlag], frage: Frage | None) -> list[Vorschlag]:
     try:
         antwort = frage(anweisungen.BELEG, json.dumps(eingabe, ensure_ascii=False))
         belegt = {
-            int(u["id"]): u.get("belegt") is True
+            int(u.get("id", -1)): u.get("belegt") is True
             for u in extract_json(antwort)["urteile"]
         }
     except Exception as exc:  # noqa: BLE001 - ungeprüft erscheint kein Satz

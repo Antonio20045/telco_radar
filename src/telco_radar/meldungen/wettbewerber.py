@@ -39,20 +39,22 @@ def _profil(
     wettbewerber: dict[str, Any], meldungen: list[Item], frage: Frage, sprache: str
 ) -> Profil:
     name = wettbewerber["name"]
-    artikel = _artikel_ueber([name, *(wettbewerber.get("aliases") or [])], meldungen)
     profil: Profil = {
         "name": name,
-        "n_items": len(artikel),
+        "n_items": 0,
         "moves": [],
         "summary": "",
         "themes": [],
         "error": "",
     }
-    if not artikel:
-        return profil
     anweisung = anweisungen.WETTBEWERBER.format(name=name, language=sprache)
     kopf = f'Recent telecom trade-press articles mentioning "{name}":\n'
     try:
+        namen = [name, *(wettbewerber.get("aliases") or [])]
+        artikel = _artikel_ueber(namen, meldungen)
+        profil["n_items"] = len(artikel)
+        if not artikel:
+            return profil
         return profil | _lies(frage(anweisung, kopf + _als_text(artikel)))
     except Exception as exc:  # noqa: BLE001 - die Seite nennt den Ausfall
         log.error("Kein Profil zu %s: %s", name, exc)

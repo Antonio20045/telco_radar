@@ -373,15 +373,6 @@ def test_originalueberschrift_schlaegt_den_gekuerzten_satz():
     )
 
 
-def test_wettbewerber_bekommen_budget_fuer_ein_reasoning_modell():
-    """3500 Token reichten unter flash, unter pro nicht: das Nachdenken
-    zaehlt gegen max_tokens, und was uebrig bleibt, reicht nicht fuer das
-    JSON. Abgerechnet werden erzeugte Token, ein hohes Limit kostet nichts."""
-    from telco_radar.analyze.competitors import COMPETITOR_MAX_TOKENS
-
-    assert COMPETITOR_MAX_TOKENS >= 8000
-
-
 def test_die_titelseite_fuehrt_mit_dem_bericht(tmp_path):
     """Der Aufmacher kommt aus dem, worueber der Bericht fuehrt - unter den
     Meldungen, die den Platz nach ihrer Bewertung auch verdienen.

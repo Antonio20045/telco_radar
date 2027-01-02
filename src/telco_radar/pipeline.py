@@ -617,7 +617,10 @@ def _wettbewerber(
 ) -> list[dict]:
     """Phase Wettbewerber-Analyse: ein Profil je Fokus-Wettbewerber."""
     beginn = takt.stoppuhr()
-    profile = meldungen.beschreibe_wettbewerber(cfg, items, ki.redaktion, sprache)
+    profile: list[dict] = takt.abgesichert(
+        lambda: meldungen.beschreibe_wettbewerber(cfg, items, ki.redaktion, sprache),
+        protokoll("Keine Wettbewerber-Profile: %s", []),
+    )
     schritte = sum(len(p["moves"]) for p in profile)
     takt.phase(
         "Wettbewerber-Analyse",

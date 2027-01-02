@@ -171,6 +171,7 @@ def _artikel(titel: str, nr: int = 0, **angaben) -> Item:
         ("Neues vom Anbieter", {"summary": "1&1 nennt die LIEFERZEIT."}, DIREKT),
         ("O2 mit neuer Allnet-Flat", {}, DIREKT),
         ("Telekom leidet unter Inflation", {}, KONTEXT),
+        ("Mehr auf www.telekom.de", {"category": "Tarif/Pricing"}, KONTEXT),
         ("DT cuts prices", {"headline": "Telekom: neue Flat"}, DIREKT),
         ("Telekom baut ein Rechenzentrum", {}, KONTEXT),
         ("Jio senkt Preise", {"category": "Tarif/Pricing"}, KONTEXT),
@@ -188,7 +189,7 @@ def test_direkt_fuer_uns_ist_nur_ein_deutsches_endkundenthema(
 
 @pytest.mark.parametrize(
     ("von_der_ki", "stufe"),
-    [(-1, 0), (0, 0), (1, 1), (2, 2), (3, 2), (9, 2), ("2", 2), ("hoch", 1), ("", 1)],
+    [(-1, 0), (0, 0), (1, 1), (2, 2), (3, 2), (9, 2), ("2", 2), ("hoch", 1), (None, 1)],
 )
 def test_direkt_fuer_uns_vergibt_nie_die_ki(wurzel, ki, von_der_ki, stufe):
     meldung = _meldung(ctm_bezug=von_der_ki)
@@ -234,9 +235,10 @@ def test_ohne_eigene_marken_laeuft_die_einordnung_weiter(wurzel, ki, inhalt):
     assert meldung["ctm_bezug"] == UEBERTRAGBAR
 
 
-def test_eine_unlesbare_markenliste_kostet_nur_die_saetze(wurzel, ki):
+@pytest.mark.parametrize("inhalt", ["{", "heimatmarkt_marken: [1, Telekom]"])
+def test_eine_unlesbare_markenliste_kostet_nur_die_saetze(wurzel, ki, inhalt):
     """Der Lauf geht weiter, aber kein Satz erscheint ungeprüft."""
-    (wurzel / "config/ctm_fokus.yaml").write_text("{", "utf-8")
+    (wurzel / "config/ctm_fokus.yaml").write_text(inhalt, "utf-8")
     meldung = _mit_satz()
     _ordne_ein(wurzel, meldung)
     assert "ctm_satz" not in meldung
@@ -378,6 +380,11 @@ def test_die_pruefung_liest_die_zusammenfassung_bis_zum_ende(wurzel, ki):
 def test_eine_kennung_als_text_zaehlt_auch(wurzel, ki):
     ki.antwort = '{"urteile": [{"id": "0", "belegt": true}]}'
     assert _ordne_ein(wurzel, _mit_satz()) == (1, 0)
+
+
+def test_ein_urteil_ohne_kennung_kostet_die_anderen_nichts(wurzel, ki):
+    ki.antwort = '{"urteile": [{"belegt": true}, {"id": 1, "belegt": true}]}'
+    assert _ordne_ein(wurzel, _mit_satz(), _mit_satz()) == (1, 1)
 
 
 def test_ein_gescheiterter_stapel_kostet_nur_seine_saetze(wurzel, ki):
@@ -570,6 +577,14 @@ def test_fehlende_listen_kosten_nicht_das_profil(wurzel, ki):
     [profil] = _profile(wurzel, [{"name": "Orange"}], _artikel("Orange senkt Preise"))
     assert (profil["n_items"], profil["summary"]) == (1, "Senkt Preise.")
     assert (profil["themes"], profil["moves"], profil["error"]) == ([], [], "")
+
+
+def test_ein_tippfehler_in_den_einstellungen_haelt_den_lauf_nicht_auf(wurzel, ki):
+    artikel = _artikel("Orange senkt Preise")
+    kaputt = {"name": "O2", "aliases": [1]}
+    o2, orange = _profile(wurzel, [kaputt, {"name": "Orange"}], artikel)
+    assert o2["error"] and orange["summary"] == "Senkt Preise."
+    assert _profile(wurzel, ["Orange"], artikel) == []
 
 
 def test_ein_unlesbarer_schritt_kostet_nur_sich_selbst(wurzel, ki):
