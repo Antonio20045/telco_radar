@@ -28,73 +28,41 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  # Für den workflow_dispatch der Veröffentlichung unten.
-  actions: write
+  contents: read
 
-# Nie einen Datenlauf abbrechen: ein Messtag ist nicht nachholbar.
 concurrency:
   group: preise-taeglich
   cancel-in-progress: false
 
+env:
+  MESSTAG: "2027-01-03"
+
 jobs:
-  preise:
+  probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
-          # daten_ablegen.sh setzt den Daten-Commit auf den neuesten main.
           fetch-depth: 0
-
       - uses: actions/setup-python@v5
         with:
           python-version-file: .python-version
           cache: pip
-
-      - name: Install requirements
-        run: pip install -r requirements.txt
-
-      # Der Telekom-Leser braucht im GitHub-Lauf einen echten Browser
-      # (ohne sichtbares Fenster): telekom.de antwortet einem reinen
-      # Abruf mit einer Prüfseite.
-      - name: Install Chromium for the Telekom browser run
-        run: python -m playwright install --with-deps chromium
-
-      - name: Preise holen, abgleichen, Tabelle und Seite bauen
-        id: preise
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - name: Telekom mit PR 61, zwei Geräte
         run: |
-          code=0
-          python preise_holen.py || code=$?
-          if [ "$code" -eq 3 ]; then
-            echo "alter_stand=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          exit "$code"
-
-      # Läuft nur, wenn preise_holen.py Brauchbares hat (Exit 0 oder 3).
-      # Das Skript rebased den Daten-Commit auf den aktuellen main,
-      # falls der sich während des Laufs bewegt hat (13.12.2026:
-      # sonst scheitert der Push und die Tagesdaten sind verloren).
-      - name: Neue Daten ablegen
-        id: daten
-        run: bash scripts/daten_ablegen.sh
-
-      # Der Daten-Commit wird mit GITHUB_TOKEN gepusht; solche Pushes
-      # lösen keine anderen Workflows aus (GitHub-Regel gegen
-      # Rekursion). Lauf #16 am 16.12.2026 war grün und legte
-      # Daten ab, aber kein Publish-Lauf folgte - die Seite blieb alt.
-      # workflow_dispatch ist die Ausnahme und löst aus. Nur bei
-      # wirklich neuen Daten.
-      # Scheitert der Dispatch, scheitert der Schritt laut.
-      - name: Veröffentlichung auslösen
-        if: steps.daten.outputs.abgelegt == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run publish-site.yml --ref "${{ github.ref_name }}"
-
-      - name: Anbieter auf altem Stand melden
-        if: steps.preise.outputs.alter_stand == 'true'
+          PYTHONPATH=src python -m telco_radar.preise.telekom_browser --erneut --nur-modelle "Apple iPhone 17,Telekom T Phone 3"
+          PYTHONPATH=src python -m telco_radar.preise.telekom_browser --young --erneut --nur-modelle "Apple iPhone 17,Telekom T Phone 3"
+          python probe/vergleich.py outputs/poc-daten/teile/telekom.csv "$MESSTAG" "Apple iPhone 17" "Telekom T Phone 3"
+      - name: Telekom mit PR 71 und 72 ohne Schalter, zwei Geräte
+        if: always()
         run: |
-          echo "::error::Mindestens ein Anbieter steht auf altem Stand, siehe die Warnungen dieses Laufs"
-          exit 1
+          git worktree add /tmp/neu origin/preise-telekom-kennung
+          sed -i '/AutomationControlled/d' /tmp/neu/src/telco_radar/preise/telekom_browser.py
+          PYTHONPATH=/tmp/neu/src python probe/neuer_leser.py "Apple iPhone 17" "Telekom T Phone 3"
+          python probe/vergleich.py /tmp/neu/outputs/poc-daten/teile/telekom.csv "$MESSTAG" "Apple iPhone 17" "Telekom T Phone 3"
+      - name: Newsrooms und Aktionsseiten ohne Schalter
+        if: always()
+        run: python probe/seiten.py https://newsroom.a1.net/ https://www.telus.com/en/about/newsroom https://institucional.telecom.com.ar/prensa/noticias https://www.vodacom.com/press-releases.php https://www.zain.com/en/media-center https://www.softbank.jp/en/corp/news/press/ https://viettel.com.vn/en/news https://www.globe.com.ph/about-us/newsroom https://www.telstra.com.au/exchange https://www.2degrees.nz/media-releases https://www.telekom.de/unterwegs/aktionen https://www.telekom.de/shop/tarife/handyvertrag https://www.telekom.de/shop/tarife/prepaid-tarife https://www.telekom.de/shop/tarife/zusatzkarten
