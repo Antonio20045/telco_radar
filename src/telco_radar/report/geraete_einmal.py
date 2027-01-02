@@ -25,6 +25,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from ..geraete_model import zustand_aus_feldern, zustand_aus_titel
 from ..versandkosten import versand_fuer
 
 log = logging.getLogger(__name__)
@@ -56,21 +57,29 @@ def tabelle_pfad(repo_wurzel) -> Path:
     return Path(repo_wurzel) / TABELLE_RELATIV
 
 
+def geraetename(zeile: dict) -> str:
+    """Der Geraetename einer Tabellen-Zeile, bei erneuerten Geraeten immer
+    mit Zusatz: congstar nennt den Zustand nur in der Adresse
+    („…/apple-iphone-15-refurbished-premium/")."""
+    name = (zeile.get("geraet") or "").strip()
+    nach_adresse = zustand_aus_feldern(name, zeile.get("quelle_url"))
+    if name and zustand_aus_titel(name) == "neu" and nach_adresse == "refurbished":
+        return f"{name} (Erneuert)"
+    return name
+
+
 def norm_modellname(name: str) -> str:
     """Der Vergleichsschluessel eines Geraetenamens.
 
-    Klein, ohne Marke vorn, ohne Klammerzusatz („(Erneuert Basic)"),
-    ohne das Wort „erneuert" und mit „Enterprise Edition" als „EE" -
+    Klein, ohne Marke vorn und mit „Enterprise Edition" als „EE" -
     damit trifft „Apple iPhone 17" auf den Katalogeintrag „iPhone 17"
     und „Samsung Galaxy XCover7 Pro Enterprise Edition" auf
     „Galaxy XCover7 Pro EE". Was danach nicht gleich ist, ist ein
-    anderes Geraet und wird nicht angeglichen: „Galaxy A17 5G" ist
-    nicht „Galaxy A17", „Fairphone 6+" ist nicht „Fairphone 6".
+    anderes Angebot und wird nicht angeglichen: „iPhone 15 Erneuert" ist
+    nicht „iPhone 15", „Galaxy A17 5G" ist nicht „Galaxy A17".
     """
     s = (name or "").lower()
-    s = re.sub(r"\(.*?\)", "", s)
     s = s.replace("enterprise edition", "ee")
-    s = re.sub(r"\berneuert\b", "", s)
     teile = [t for t in re.split(r"[^a-z0-9+]+", s) if t]
     while teile and teile[0] in _MARKEN:
         teile.pop(0)
@@ -192,7 +201,7 @@ def lies_einmalzahlung(repo_wurzel) -> tuple[list[dict], str]:
                     festwert,
                 )
                 continue
-            geraet = (zeile.get("geraet") or "").strip()
+            geraet = geraetename(zeile)
             schluessel = (geraet, int(speicher))
             gruppe = gruppen.get(schluessel)
             if gruppe is None:
