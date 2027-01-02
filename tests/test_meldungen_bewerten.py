@@ -10,6 +10,7 @@ import itertools
 import json
 import threading
 import time
+from collections import Counter
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
@@ -54,9 +55,12 @@ class Ki:
         self.kaputt = lambda art, titel: None
         self.fragen: list[tuple[str, list[str]]] = []
         self.gruppen: list[dict] = []
-        self.platz: set[int] = set()
+        self.platz: dict[str, int] = {}
+        self.modell: dict[str, str] = {}
+        self.letzte: dict[str, str] = {}
         self.dauer = 0.0
-        self.gleichzeitig = self.hoechststand = 0
+        self.laufend: Counter[str] = Counter()
+        self.hoechststand: Counter[str] = Counter()
         self._sperre = threading.Lock()
 
     def gefragt(self, art: str) -> list[list[str]]:
@@ -66,15 +70,17 @@ class Ki:
     def antworte(self, anfrage: httpx.Request) -> httpx.Response:
         auftrag = json.loads(anfrage.content)
         frage = auftrag["messages"][1]["content"]
-        self.platz.add(auftrag["max_tokens"])
         art, zeilen, titel = self._verstehe(frage)
         with self._sperre:
             self.fragen.append((art, titel))
-            self.gleichzeitig += 1
-            self.hoechststand = max(self.hoechststand, self.gleichzeitig)
+            self.letzte[art] = frage
+            self.platz[art] = auftrag["max_tokens"]
+            self.modell[art] = auftrag["model"]
+            self.laufend[art] += 1
+            self.hoechststand[art] = max(self.hoechststand[art], self.laufend[art])
         time.sleep(self.dauer)
         with self._sperre:
-            self.gleichzeitig -= 1
+            self.laufend[art] -= 1
         antwort = self.kaputt(art, titel)
         if isinstance(antwort, httpx.Response):
             return antwort
@@ -209,10 +215,10 @@ def _bewerte(
 
     takt = _takt(uhr)
     buendel = pipeline._buendeln(
-        neu, cfg, stand, "modell", mit_ki, lambda: tag, uhr, takt.phase
+        neu, cfg, stand, "billig", mit_ki, lambda: tag, uhr, takt.phase
     )
     sortiert = pipeline._vorsortieren(
-        buendel, cfg, wurzel, "modell", mit_ki, 0.0, uhr, takt.phase
+        buendel, cfg, wurzel, "billig", mit_ki, 0.0, uhr, takt.phase
     )
     hoechstens = cfg.settings.get("max_items_per_region") or None
     urteil = bewertung._analysten(
@@ -320,8 +326,13 @@ ZAYO = "Zayo teams with Nvidia to expand AI network capacity"
             "Freenet: Telekom-Flat für 34,95 € im Monat",
             "Freenet verkauft Unlimited-Angebot zum Preis von 34,95 Euro",
         ),
+        (
+            "Improving GPT-5.6 Sol in ChatGPT and expanding access to GPT-5.6 Luna "
+            "for free users",
+            "ChatGPT cambia y elimina los límites en GPT-5.6 Luna para OpenAI",
+        ),
     ],
-    ids=["fast gleiche Worte", "gemeinsame Zahl", "zwei Namen", "Preis"],
+    ids=["fast gleiche Worte", "gemeinsame Zahl", "zwei Namen", "Preis", "Version"],
 )
 def test_ein_ereignis_aus_mehreren_quellen_ist_eine_meldung_mit_belegen(
     wurzel, ki, titel
@@ -342,8 +353,15 @@ def test_ein_ereignis_aus_mehreren_quellen_ist_eine_meldung_mit_belegen(
             {"titel": "Ooredoo reveals giant Jakarta AI campus project, 1GW"},
         ),
         ({"titel": ZAYO}, {"titel": ZAYO, "vor_stunden": None}),
+        (
+            {"titel": "Indosat launches 1 GW AI play", "operator": "Ooredoo"},
+            {
+                "titel": "IOH makes 1GW Indonesian AI data centre play",
+                "operator": "Indosat Ooredoo Hutchison",
+            },
+        ),
     ],
-    ids=["die Zahl steht nur im Text", "ohne Datum"],
+    ids=["die Zahl steht nur im Text", "ohne Datum", "Betreiber mit langem Namen"],
 )
 def test_auch_diese_paare_sind_ein_ereignis(wurzel, ki, eine, andere):
     assert _bewerte(wurzel, _meldung(**eine), _meldung(**andere)).quellen() == [2]
@@ -515,14 +533,19 @@ def test_sagt_die_ki_immer_ja_bleiben_die_gruppen_trotzdem_heil(
     assert _bewerte(wurzel, *meldungen).quellen() == quellen
 
 
-@pytest.mark.parametrize("vorgabe, fragen", [(None, 40), (5, 5)])
-def test_die_zahl_der_fragen_nach_demselben_ereignis_ist_begrenzt(
-    wurzel, ki, vorgabe, fragen
+@pytest.mark.parametrize(
+    "vorgabe, andere, fragen",
+    [(None, 0, 40), (None, 100, 50), (None, 500, 120), (5, 0, 5)],
+    ids=["wenige Meldungen", "ein Viertel", "nie mehr als 120", "eingestellt"],
+)
+def test_die_zahl_der_fragen_nach_demselben_ereignis_waechst_mit_der_menge(
+    wurzel, ki, vorgabe, andere, fragen
 ):
+    paare = 50 if andere < 500 else 130
     meldungen = [
-        _meldung(f"{t} {n}", operator=f"Marke{n}") for n in range(50) for t in DIGI
+        _meldung(f"{t} {n}", operator=f"Marke{n}") for n in range(paare) for t in DIGI
     ]
-    _bewerte(wurzel, *meldungen, cluster_max_llm_pruefungen=vorgabe)
+    _bewerte(wurzel, *meldungen, *_viele(andere), cluster_max_llm_pruefungen=vorgabe)
     assert len(ki.gefragt("vergleichen")) == fragen
 
 
@@ -539,11 +562,34 @@ def test_die_zahl_der_fragen_nach_demselben_ereignis_ist_begrenzt(
 def test_ein_nachdruck_am_naechsten_tag_erscheint_nicht_noch_einmal(
     wurzel, ki, titel, tage, erscheint
 ):
-    (wurzel / "data/state/clusters.jsonl").write_text("{kaputt\n", "utf-8")
     _bewerte(wurzel, _meldung(ZAYO))
     morgen = TAG + timedelta(days=tage)
     lauf = _bewerte(wurzel, _meldung(titel, vor_stunden=-24 * tage), tag=morgen)
     assert lauf.titel() == ([titel] if erscheint else [])
+
+
+def test_ein_nachdruck_gilt_als_erledigt(wurzel, ki):
+    _bewerte(wurzel, _meldung(ZAYO))
+    nachdruck = _meldung(ZAYO, vor_stunden=-24)
+    _bewerte(wurzel, nachdruck, tag=TAG + timedelta(days=1))
+    assert _bewerte(wurzel, nachdruck, tag=TAG + timedelta(days=9)).titel() == []
+
+
+def test_ein_lauf_ohne_ki_fragt_keine_ki_nach_dubletten_oder_wichtigkeit(wurzel, ki):
+    _bewerte(wurzel, *[_meldung(t, operator="Digi") for t in DIGI], mit_ki=False)
+    assert ki.gefragt("vergleichen") == ki.gefragt("vorsortieren") == []
+
+
+def test_ein_schalter_stellt_die_fragen_nach_demselben_ereignis_ab(wurzel, ki):
+    meldungen = [_meldung(t, operator="Digi") for t in DIGI]
+    _bewerte(wurzel, *meldungen, cluster_llm_pruefung=False)
+    assert ki.gefragt("vergleichen") == []
+
+
+def test_unlesbare_zeilen_im_ereignisgedaechtnis_stoeren_nicht(wurzel, ki):
+    zeilen = ["{kaputt", "{}", '{"cluster_id": "a", "letztes_datum": "neulich"}']
+    (wurzel / "data/state/clusters.jsonl").write_text("\n".join(zeilen), "utf-8")
+    assert _bewerte(wurzel, _meldung(ZAYO)).titel() == [ZAYO]
 
 
 # --- Vorsortieren: Unwichtiges fällt weg, bevor die teure KI liest -------------------
@@ -580,8 +626,22 @@ def test_zum_vorsortieren_genuegt_der_anfang_des_textes(wurzel, ki):
 
 def test_auch_ein_nein_der_ki_wirft_geschuetztes_nicht_hinaus(wurzel, ki):
     ki.sortiert = lambda _: [{"nr": nr, "behalten": False} for nr in (0, 1)]
-    meldungen = [_meldung("Telekom beruft Chefin"), _meldung("Orange beruft Chefin")]
-    assert _bewerte(wurzel, *meldungen).titel() == ["Telekom beruft Chefin"]
+    frei = _meldung("Orange verkauft Sendemasten")
+    lauf = _bewerte(wurzel, _meldung("Telekom beruft Chefin"), frei)
+    assert ki.gefragt("vorsortieren") == [[frei.title]]
+    assert lauf.titel() == ["Telekom beruft Chefin"]
+
+
+def test_alle_bereiche_werden_gleichzeitig_und_mit_dem_billigen_modell_vorsortiert(
+    wurzel, ki
+):
+    ki.dauer = 0.1
+    europa, asien = _viele(3), _viele(2, region="asia")
+    ki.unwichtig = {europa[0].title, asien[0].title}
+    bilanz = _bewerte(wurzel, *europa, *asien).vorsortierung
+    assert (bilanz["angeboten"], bilanz["verworfen"]) == (5, 2)
+    assert ki.hoechststand["vorsortieren"] == 2
+    assert (ki.modell["vorsortieren"], ki.modell["bewerten"]) == ("billig", "modell")
 
 
 def test_ohne_lesbare_liste_deutscher_marken_wird_nichts_aussortiert(wurzel, ki):
@@ -631,6 +691,10 @@ def _mit(**felder):
         (_mit(behalten=0), True),
         (lambda zeilen: {"meldungen": _mit(behalten=False)(zeilen)}, True),
         (lambda zeilen: ["?", {"nr": "?"}, *_mit(behalten=False)(zeilen)], True),
+        (
+            lambda zeilen: [{"nr": 4711, "behalten": False}, *_mit(behalten=0)(zeilen)],
+            True,
+        ),
         (_mit(behalten="vielleicht"), False),
         (_mit(behalten=""), False),
         (_mit(behalten=None), False),
@@ -656,6 +720,15 @@ def test_scheitert_das_vorsortieren_geht_nur_dieser_stapel_ungefiltert_weiter(
     ki.kaputt = _kaputt("vorsortieren", antwort, titel=meldungen[60].title)
     lauf = _bewerte(wurzel, *meldungen)
     assert sorted(lauf.titel()) == sorted(m.title for m in meldungen[50:100])
+    assert lauf.vorsortierung["fehler_batches"] == 1
+
+
+@pytest.mark.parametrize(
+    "verstrichen, hoechstens", [(100, 480), (2_300, 280)], ids=["früh", "spät"]
+)
+def test_das_vorsortieren_bekommt_nur_die_restzeit_des_laufs(verstrichen, hoechstens):
+    """3000 Sekunden hat der Lauf, 420 davon braucht die Veröffentlichung."""
+    assert pipeline.vorsortierung_budget({}, verstrichen) == hoechstens
 
 
 @pytest.mark.parametrize(
@@ -691,20 +764,26 @@ def test_eine_bewertete_meldung_traegt_note_quelle_datum_und_bild(wurzel, ki):
     assert h["image_url"] == meldung.image_url
 
 
-def test_eine_von_der_ki_veraenderte_adresse_bricht_nichts_ab(wurzel, ki):
-    fremd = {"title": "Orange senkt Preise", "url": "https://fremd.test/a"}
-    ki.kaputt = _kaputt("bewerten", json.dumps({"highlights": [fremd]}))
-    (h,) = _bewerte(wurzel, _meldung("Orange senkt Preise")).bewertet
-    assert (h["url"], h["date"], h["source"]) == (fremd["url"], None, "")
+@pytest.mark.parametrize(
+    "highlights", [[{"title": "Orange", "url": "https://fremd.test/a"}], None]
+)
+def test_eine_fremde_adresse_oder_leere_antwort_bricht_nichts_ab(
+    wurzel, ki, highlights
+):
+    asien = _meldung("Jio startet Satellitenfunk", region="asia")
+    antwort = json.dumps({"highlights": highlights})
+    europa = _viele(1)[0]
+    ki.kaputt = _kaputt("bewerten", antwort, titel=europa.title)
+    assert asien.title in _bewerte(wurzel, europa, asien).titel()
 
 
 def test_die_ki_bekommt_genug_platz_zum_nachdenken(wurzel, ki):
     """Ihr Nachdenken zählt mit; zu knapp bemessen kommt eine leere Antwort."""
     _bewerte(wurzel, *[_meldung(t, operator="Digi") for t in DIGI])
     _pflege_themen(wurzel, *_alle(FALTHANDY))
-    arten = {"vergleichen", "vorsortieren", "bewerten", "themen"}
-    assert arten <= {art for art, _ in ki.fragen}
-    assert min(ki.platz) >= 16_000
+    arten = ("vergleichen", "vorsortieren", "bewerten", "themen")
+    assert [ki.platz[art] >= 16_000 for art in arten] == [True] * 4
+    assert ki.platz["bewerten"] >= 24 * 700, "24 Bewertungen müssen noch hineinpassen"
 
 
 @pytest.mark.parametrize(
@@ -723,7 +802,7 @@ def test_die_ki_liest_den_laengsten_vorhandenen_text(
     assert h["summary"] == gelesen
 
 
-def test_jede_meldung_wird_gelesen_und_die_reihenfolge_bleibt(wurzel, ki):
+def test_jede_meldung_wird_gelesen(wurzel, ki):
     """Was niemand liest, gälte trotzdem als erledigt und wäre für immer weg."""
     meldungen = [*_viele(60), *_viele(5, region="asia")]
     ki.dauer = 0.02
@@ -734,12 +813,14 @@ def test_jede_meldung_wird_gelesen_und_die_reihenfolge_bleibt(wurzel, ki):
     assert sorted(len(s) for s in stapel) == [5, 12, 24, 24]
 
 
-def test_mehrere_stapel_werden_gleichzeitig_gelesen(wurzel, ki):
+def test_mehrere_stapel_werden_gleichzeitig_gelesen_und_bleiben_in_reihenfolge(
+    wurzel, ki
+):
     """Nacheinander reichte die Zeit des Laufs nicht."""
     ki.dauer = 0.1
     meldungen = _viele(24 * 4)
     lauf = _bewerte(wurzel, *meldungen, vorsortierung_enabled=False)
-    assert ki.hoechststand == 4
+    assert ki.hoechststand["bewerten"] == 4
     assert lauf.titel() == [m.title for m in meldungen]
 
 
@@ -761,6 +842,21 @@ def test_was_die_ki_nicht_lesen_konnte_kommt_im_naechsten_lauf_wieder(
     assert len(_bewerte(wurzel, *meldungen).titel()) == 48
     ki.kaputt = lambda *_: None
     assert _bewerte(wurzel, *meldungen).titel() == [m.title for m in meldungen[24:48]]
+
+
+@pytest.mark.parametrize(
+    "einstellung", [{}, {"max_items_per_region": 3}], ids=["alle", "mit Höchstmenge"]
+)
+def test_scheitert_ein_ganzer_bereich_kommen_alle_seine_meldungen_wieder(
+    wurzel, ki, einstellung
+):
+    """Auch die aussortierten und die über der Höchstmenge."""
+    meldungen = _viele(5)
+    ki.unwichtig = {meldungen[0].title}
+    ki.kaputt = _kaputt("bewerten")
+    _bewerte(wurzel, *meldungen, **einstellung)
+    ki.kaputt, ki.unwichtig = lambda *_: None, set()
+    assert len(_bewerte(wurzel, *meldungen).titel()) == 5
 
 
 def test_eine_unbrauchbare_antwort_kostet_nur_ihren_bereich(wurzel, ki):
@@ -922,6 +1018,25 @@ def test_ein_unlesbares_urteil_verdirbt_die_anderen_nicht(wurzel, ki):
     assert list(_pflege_themen(wurzel, *_alle(FALTHANDY))) == [SEITE]
 
 
+def test_die_interne_einschaetzung_kommt_nicht_auf_die_themenseite(wurzel, ki):
+    """Die Seite ist öffentlich."""
+    ki.thema = URTEIL
+    welle = _alle(FALTHANDY, why_it_matters="Gefahr für Vodafone")
+    themen = _pflege_themen(wurzel, *welle)
+    assert list(themen) == [SEITE]
+    assert "Gefahr" not in json.dumps(themen)
+
+
+def test_zufaellige_nebenworte_verhindern_keine_neue_seite(wurzel, ki):
+    ki.thema = URTEIL
+    _pflege_themen(wurzel, *_alle(FALTHANDY))
+    _stille_laeufe(wurzel, 1, 2, 3, 14)
+    ki.thema = {"titel": "Nokia Titan", "suchwoerter": ["Nokia", "Titan"]}
+    neben = ["rot", "blau", "samsung galaxy grün", "samsung galaxy gelb"]
+    nokia = _alle([f"Nokia Titan {n}" for n in neben])
+    assert list(_pflege_themen(wurzel, *nokia, tag=_tage(30))) == ["nokia-titan"]
+
+
 def test_eine_seite_zeigt_die_achtzig_wichtigsten_meldungen(wurzel, ki):
     """Der KI genügen zwölf davon, um das Ereignis zu erkennen."""
     ki.thema = URTEIL
@@ -1028,6 +1143,9 @@ def test_eine_themenseite_verschwindet_nach_vier_stillen_laeufen_und_zwei_wochen
     themen = _pflege_themen(wurzel, *welle, tag=_tage(20))
     assert themen == {}, "ein beendetes Ereignis wird nicht neu entdeckt"
     assert len(ki.gefragt("themen")) == 1
+    ki.thema = URTEIL | {"suchwoerter": ["Waldi", "Trick"]}
+    andere = [f"Roboterhund Waldi lernt Trick Nummer {n}" for n in "abcd"]
+    assert _pflege_themen(wurzel, *_alle(andere), tag=_tage(21)) == {}
 
 
 def test_zwei_wochen_ruhe_mit_wenigen_laeufen_beenden_noch_nichts(wurzel, ki):
@@ -1050,7 +1168,8 @@ def test_eine_einzelne_meldung_haelt_eine_seite_nicht_am_leben(wurzel, ki):
     [
         ("2026-12-20", True, True),
         ("2026-12-20", False, False),
-        ("2026-11-20", True, False),
+        ("2026-11-29", True, False),
+        ("2027-03-11", True, False),
         ("2028-12-20", True, False),
         ("2026-02-30", True, False),
         ("bald", True, False),
@@ -1059,7 +1178,8 @@ def test_eine_einzelne_meldung_haelt_eine_seite_nicht_am_leben(wurzel, ki):
     ids=[
         "in drei Wochen",
         "schon geschehen",
-        "vorbei",
+        "vor zwei Tagen",
+        "in hundert Tagen",
         "in zwei Jahren",
         "gibt es nicht",
         "kein Datum",
@@ -1072,7 +1192,7 @@ def test_vor_einem_angekuendigten_termin_bleibt_die_seite_stehen(
     """Das Echo kommt erst mit dem Ereignis, darum zählen stille Läufe vorher nicht."""
     ki.thema = URTEIL | {"bevorstehend": bevorstehend, "event_datum": termin}
     _pflege_themen(wurzel, *_alle(FALTHANDY))
-    assert _stille_laeufe(wurzel, 5, 10, 15, 20)[-1] is bleibt
+    assert _stille_laeufe(wurzel, 1, 2, 3, 14)[-1] is bleibt
 
 
 def test_ein_spaeter_gemeldeter_termin_schuetzt_eine_bestehende_seite(wurzel, ki):
@@ -1110,6 +1230,21 @@ def test_ein_bevorstehendes_ereignis_braucht_nur_drei_meldungen(
 ):
     ki.thema = URTEIL
     assert bool(_pflege_themen(wurzel, *_ankuendigung("Kappa", termin))) is entsteht
+
+
+@pytest.mark.parametrize("wort, entsteht", [("erwartet", True), ("vorgestellt", False)])
+def test_eine_ankuendigung_zaehlt_ein_rueckblick_nicht(wurzel, ki, wort, entsteht):
+    ki.thema = URTEIL
+    titel = [f"Kappa Kappaphone {wort} {n}" for n in "abc"]
+    assert bool(_pflege_themen(wurzel, *_alle(titel))) is entsteht
+
+
+def test_die_ki_kennt_die_laufenden_themen(wurzel, ki):
+    ki.thema = URTEIL
+    _pflege_themen(wurzel, *_alle(FALTHANDY))
+    andere = [f"Roboterhund Waldi lernt Trick Nummer {n}" for n in "abcd"]
+    _pflege_themen(wurzel, *_alle(andere), tag=_tage(1))
+    assert SEITE in ki.letzte["themen"]
 
 
 def test_ein_einzelner_hinweis_auf_einen_termin_genuegt_nicht(wurzel, ki):
@@ -1156,6 +1291,7 @@ BILANZEN = [
     "{0} meldet bilanz und revenue",
     "{0} meldet quartalszahlen und millionen",
 ]
+KURZE_BILANZEN = [b.replace("meldet ", "").replace(" und", "") for b in BILANZEN]
 GRUPPEN = ("anna", "bert", "cara", "dora", "emil", "fritz")
 FIRMEN = [f"{g}haus {g}tel {{0}}" for g in GRUPPEN]
 FUELLWORTE = [" ".join(f"{g}{w}" for w in "abcdefgh") + " {0}" for g in GRUPPEN]
@@ -1165,11 +1301,18 @@ FUELLWORTE = [" ".join(f"{g}{w}" for w in "abcdefgh") + " {0}" for g in GRUPPEN]
     "stoerer, produkt",
     [
         (BILANZEN, "Apple stellt neues iPhone Ultra im September vor"),
+        (KURZE_BILANZEN, "Nokia Titan"),
         (FIRMEN, "Nokia Kamerahandy Titan kommt"),
         (FUELLWORTE, "Apple iPhone Keynote"),
         (FUELLWORTE, "Google pixel-11-serie Kamera"),
     ],
-    ids=["Bilanzen", "Firmennamen", "Füllworte", "Füllworte gegen Modellnummer"],
+    ids=[
+        "Bilanzen",
+        "nur Bilanzworte",
+        "Firmennamen",
+        "Füllworte",
+        "Füllworte gegen Modellnummer",
+    ],
 )
 def test_ein_produkt_geht_zwischen_groesseren_gruppen_nicht_unter(
     wurzel, ki, stoerer, produkt
@@ -1255,6 +1398,21 @@ def test_anlaesse_haengen_nicht_an_den_erkannten_themen(wurzel, ki):
     assert list(themen) == ["messe-2026"]
 
 
+def test_ein_unvollstaendiger_anlass_haelt_die_anderen_nicht_auf(wurzel, ki):
+    unvollstaendig = [{"titel": "Ohne Namen"}, {"slug": "leer", "titel": "Leer"}]
+    (wurzel / "config/anlaesse.yaml").write_text(
+        yaml.safe_dump({"anlaesse": [*unvollstaendig, MESSE]}), "utf-8"
+    )
+    themen = _pflege_themen(wurzel, *_alle(["Cyber Messe"] * 4), mit_ki=False)
+    assert list(themen) == ["messe-2026"]
+
+
+def test_ohne_anlassdatei_laeuft_die_themenpflege_weiter(wurzel, ki):
+    (wurzel / "config/anlaesse.yaml").unlink()
+    ki.thema = URTEIL
+    assert list(_pflege_themen(wurzel, *_alle(FALTHANDY))) == [SEITE]
+
+
 ANLAESSE = yaml.safe_load((REPO / "config/anlaesse.yaml").read_text("utf-8"))[
     "anlaesse"
 ]
@@ -1269,6 +1427,56 @@ def test_jeder_eingetragene_anlass_kann_eine_seite_bekommen(wurzel, ki, anlass):
     beginn = (anlass.get("zeitraum") or {"von": "06-01"})["von"]
     tag = date.fromisoformat(f"2026-{beginn}")
     for wort in anlass["suchwoerter"]:
-        meldungen = _alle([f"Neues: {wort}"] * anlass["mindestens"], date=str(tag))
+        meldungen = _alle(
+            [f"Neues: {wort}"] * anlass.get("mindestens", 4), date=str(tag)
+        )
         (seite,) = _pflege_themen(wurzel, *meldungen, tag=tag, mit_ki=False).values()
         assert seite["title"] == anlass["titel"]
+
+
+# --- Der ganze Lauf ------------------------------------------------------------------
+
+
+def test_im_bericht_steht_nur_was_die_vorsortierung_uebrig_liess(wurzel, ki):
+    """Und was die KI nicht lesen konnte, steht im Bericht des nächsten Tages."""
+    titel = ("Alpha baut Masten", "Beta sponsert Turnier", "Gamma senkt Preise")
+    eintraege = "".join(
+        f"<item><title>{t}</title><link>https://blatt.test/{n}</link>"
+        "<pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate></item>"
+        for n, t in enumerate(titel)
+    )
+    feed = f'<rss version="2.0"><channel>{eintraege}</channel></rss>'
+    quelle = {"name": "Blatt", "region": "europe", "url": "https://blatt.test/feed"}
+    (wurzel / "config/news_sources.yaml").write_text(
+        yaml.safe_dump({"news_sources": [quelle]}), "utf-8"
+    )
+    (wurzel / "config/settings.yaml").write_text(
+        yaml.safe_dump(EINSTELLUNGEN | {"lookback_days": 7}), "utf-8"
+    )
+
+    def netz(anfrage: httpx.Request) -> httpx.Response:
+        if anfrage.url.host == "ki.test":
+            return ki.antworte(anfrage)
+        return (
+            httpx.Response(200, text=feed)
+            if "feed" in str(anfrage.url)
+            else (httpx.Response(404))
+        )
+
+    draht = httpx.MockTransport(netz)
+    koepfe = ("Auf einen Blick", "Das Wichtigste", "Die wichtigsten Signale")
+    text = "\n\n".join(f"## {k}\n\nText." for k in (*koepfe, "Muster der Woche"))
+    ki.unwichtig = {titel[1]}
+    ungelesen = {"bewerten": KEIN_JSON, "aufheben": text}
+    ki.kaputt = lambda art, _: ungelesen.get(art)
+    berichte = []
+    for tag in (TAG, TAG + timedelta(days=1)):
+        naehte = pipeline.Naehte(draht, draht, uhr=lambda tag=tag: tag)
+        pipeline.run(wurzel, use_llm=True, naehte=naehte)
+        pfad = wurzel / f"data/reports/{tag.date()}.json"
+        berichte.append(json.loads(pfad.read_text("utf-8")))
+        ki.kaputt = lambda art, _: text if art == "aufheben" else None
+    erster, zweiter = berichte
+    assert erster["run"]["vorsortierung"]["stichprobe"][0]["titel"] == titel[1]
+    gelesen = [h["title"] for r in zweiter["regions"].values() for h in r["highlights"]]
+    assert sorted(gelesen) == [titel[0], titel[2]]
