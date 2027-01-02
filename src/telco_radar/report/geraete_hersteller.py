@@ -32,11 +32,10 @@ from __future__ import annotations
 import json
 import logging
 from datetime import date, timedelta
-from pathlib import Path
 
 from .. import rechenweise
 from ..tco_model import zeitraum_vergleichbar
-from . import geraete_notbremse, geraete_rechenweg, geraete_zeitreihe
+from . import geraete_notbremse, geraete_rechenweg
 from . import geraete_preisposition_preise as preise
 from .anbieter_farben import legendenname, slug_fuer
 from .geraete_hersteller_modelle import aktuelle_geraete
@@ -267,19 +266,6 @@ def _zelle(w: str, mittel: float | None, n: int) -> dict:
         "richtung": richtung(mittel),
         "n_text": modell_wort(n),
     }
-
-
-def ansicht(state_dir, tco: dict, katalog, tarifbestand, heute: str) -> dict:
-    """`aufbereiten` mit den Messungen der Historie, die dieses Modul selbst
-    liest (`geraete_zeitreihe._messungen`, dieselben wie die Zeitreihe)."""
-    try:
-        messungen = geraete_zeitreihe._messungen(
-            Path(state_dir), tco, tarifbestand.je_id_aktuell, heute
-        )
-    except (OSError, KeyError, TypeError, ValueError, AttributeError) as exc:
-        log.exception("Messungen der Herstellergrafik nicht lesbar")
-        return {"fehler": f"{type(exc).__name__}: {exc}", "leer": False}
-    return aufbereiten(messungen, tco, katalog, heute)
 
 
 def aufbereiten(messungen: dict | None, tco: dict, katalog, heute: str) -> dict:

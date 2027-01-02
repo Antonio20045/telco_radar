@@ -47,7 +47,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 from .tarif_model import Preisphase
-from .tco_monatsspannen import preise_im_monat, spanne, spannen
+from .tco_monatsspannen import monate_ohne_eindeutigen_preis, spanne, spannen
 from .tco_schritte import (
     REIHENFOLGE_SCHRITTE,
     SCHRITT_ANSCHLUSS,
@@ -224,7 +224,7 @@ def _tarif(k: Kosten, buendel: Buendel, h: int) -> None:
     if not phasen:
         k.luecken.append(POSTEN_TARIF)
         return
-    offen = [m for m in range(1, h + 1) if preise_im_monat(phasen, m) != 1]
+    offen = monate_ohne_eindeutigen_preis(phasen, h)
     k.luecken += [f"{POSTEN_TARIF} Monat {s}" for s in spannen(offen)]
     k.preiswiderspruch = [m for m in offen if m in buendel.tarif_widerspruch]
     k.folgepreis_ab = (
