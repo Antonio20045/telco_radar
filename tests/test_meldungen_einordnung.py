@@ -2,7 +2,7 @@
 
 Nur ``_ordne_ein``, ``_profile`` und ``_kasten`` kennen den Code des Bereichs.
 Gefälscht ist allein die KI, und zwar am Netz. Wie die Website das Ergebnis zeigt,
-prüfen ``test_startseite_kurzpfad`` und ``test_wettbewerb``.
+prüfen sonst ``test_startseite_kurzpfad`` und ``test_wettbewerb``.
 """
 
 from __future__ import annotations
@@ -15,12 +15,14 @@ from pathlib import Path
 import httpx
 import pytest
 import yaml
+from bs4 import BeautifulSoup
 
 from telco_radar import pipeline, versand
 from telco_radar.analyze import einordnung, llm_sitzung
 from telco_radar.analyze.takt import Takt
 from telco_radar.config import load_config
 from telco_radar.models import Item
+from telco_radar.report.html import render_site
 
 DIREKT, UEBERTRAGBAR, KONTEXT, HINTERGRUND = 3, 2, 1, 0
 TAG = datetime(2026, 12, 1, 8, tzinfo=UTC)
@@ -42,11 +44,14 @@ class Ki:
         self.urteil: Callable[[dict], dict | None] = lambda eintrag: BELEGT
         self.profil: dict = {"summary": "Senkt Preise.", "themes": [], "moves": []}
         self.antwort: str | httpx.Response | None = None
+        self.ausfall: Callable[[str], bool] = lambda eingabe: False
         self.fragen: list[dict] = []
 
     def antworte(self, anfrage: httpx.Request) -> httpx.Response:
         frage = json.loads(anfrage.content)
         self.fragen.append(frage)
+        if self.ausfall(frage["messages"][1]["content"]):
+            return httpx.Response(401, text="nein")
         if isinstance(self.antwort, httpx.Response):
             return self.antwort
         text = self.antwort if self.antwort is not None else self._passend(frage)
@@ -105,10 +110,17 @@ def _takt() -> Takt:
 
 
 def _ordne_ein(
-    wurzel: Path, *meldungen: dict, bereich: str = "Europa", mit_ki: bool = True
+    wurzel: Path,
+    *meldungen: dict,
+    bereich: str = "Europa",
+    davor: tuple[dict, ...] = (),
+    mit_ki: bool = True,
 ) -> tuple[int, int]:
     """Ordnet die Meldungen ein und zählt belegte und verworfene Sätze."""
-    regional = {bereich: {"region_summary": "", "highlights": list(meldungen)}}
+    regional = {
+        "Afrika": {"region_summary": "", "highlights": list(davor)},
+        bereich: {"region_summary": "", "highlights": list(meldungen)},
+    }
     cfg = load_config(wurzel)
     bilanz = einordnung.einordnen(regional, cfg, wurzel, "modell", mit_ki, _takt())
     verworfen = (
@@ -125,7 +137,7 @@ def _profile(wurzel: Path, wettbewerber: list[dict], *artikel: Item) -> list[dic
 
 
 def _kasten(*meldungen: dict) -> list[str]:
-    """Die Überschriften im Kasten der Startseite; die Mail zeigt dieselben."""
+    """Die Überschriften im Kasten der Mail; für die Startseite gilt dieselbe Regel."""
     bericht = {"regions": {"Europa": {"highlights": list(meldungen)}}}
     return [h["title"] for h in versand.zwei_minuten_zeilen(bericht)]
 
@@ -155,6 +167,7 @@ def _artikel(titel: str, nr: int = 0, **angaben) -> Item:
         ("Preise sinken", {"operator": "O2", "category": "Kampagne"}, DIREKT),
         ("Neues vom Anbieter", {"summary": "1&1 nennt die LIEFERZEIT."}, DIREKT),
         ("O2 mit neuer Allnet-Flat", {}, DIREKT),
+        ("DT cuts prices", {"headline": "Telekom: neue Flat"}, DIREKT),
         ("Telekom baut ein Rechenzentrum", {}, KONTEXT),
         ("Jio senkt Preise", {"category": "Tarif/Pricing"}, KONTEXT),
         ("Neue CO2-Bilanz", {"category": "Tarif/Pricing"}, KONTEXT),
@@ -171,7 +184,7 @@ def test_direkt_fuer_uns_ist_nur_ein_deutsches_endkundenthema(
 
 @pytest.mark.parametrize(
     ("von_der_ki", "stufe"),
-    [(-1, 0), (0, 0), (1, 1), (2, 2), (3, 2), (9, 2)],
+    [(-1, 0), (0, 0), (1, 1), (2, 2), (3, 2), (9, 2), ("2", 2), ("hoch", 1), ("", 1)],
 )
 def test_direkt_fuer_uns_vergibt_nie_die_ki(wurzel, ki, von_der_ki, stufe):
     meldung = _meldung(ctm_bezug=von_der_ki)
@@ -208,11 +221,18 @@ def test_ohne_angabe_der_ki_entscheiden_markt_und_thema(
     assert meldung["ctm_bezug"] == stufe
 
 
-def test_ohne_eigene_marken_laeuft_die_einordnung_weiter(wurzel, ki):
-    (wurzel / "config/ctm_fokus.yaml").unlink()
+@pytest.mark.parametrize("inhalt", [None, ""])
+def test_ohne_eigene_marken_laeuft_die_einordnung_weiter(wurzel, ki, inhalt):
+    datei = wurzel / "config/ctm_fokus.yaml"
+    datei.unlink() if inhalt is None else datei.write_text(inhalt, "utf-8")
     meldung = _mit_satz(titel="Telekom-Flat", ctm_bezug=9)
     assert _ordne_ein(wurzel, meldung) == (1, 0)
     assert meldung["ctm_bezug"] == UEBERTRAGBAR
+
+
+def test_eine_unlesbare_markenliste_haelt_den_lauf_nicht_auf(wurzel, ki):
+    (wurzel / "config/ctm_fokus.yaml").write_text("{", "utf-8")
+    _ordne_ein(wurzel, _meldung())
 
 
 # --- Der Satz „Was das für uns heißt“ -------------------------------------------------
@@ -233,6 +253,12 @@ def test_ein_belegter_satz_erscheint(wurzel, ki):
         "Vodafone könnte damit Kunden durch Abwanderung verlieren.",
         "Das ist bzw. bleibt ein Risiko für alle.",
         "Das ist ein Risiko " + "und " * 24,
+        "Darauf ist eine Antwort nötig.",
+        "Das wirft eine Frage auf.",
+        "Eine Chance für den nächsten Sommer.",
+        "Eine Vorlage für den nächsten Sommer.",
+        "Trifft das eigene Portfolio im Kern.",
+        "Ein Risiko, denn das zeigt Wirkung bei Kunden.",
     ],
 )
 def test_ein_satz_mit_folge_fuer_uns_bleibt(wurzel, ki, satz):
@@ -247,6 +273,12 @@ def test_ein_satz_mit_folge_fuer_uns_bleibt(wurzel, ki, satz):
         "Das zeigt den Druck auf unsere Marge.",
         "Zeigt, dass unsere Marge sinkt.",
         "Unterstreicht das Risiko für unsere Marge.",
+        "Dies zeigt den Druck auf unsere Marge.",
+        "Verdeutlicht das Risiko für unsere Marge.",
+        "Ein weiterer Schritt, der unsere Marge drückt.",
+        "Bestätigt den Trend und drückt unsere Marge.",
+        "Passt in den Trend und drückt unsere Marge.",
+        "• Das drückt unsere Marge deutlich.",
         "Der Anbieter startet heute einen Tarif.",
         "Ein Risiko mehr.",
         "- Das drückt unsere Marge deutlich.",
@@ -268,6 +300,12 @@ def test_ohne_bezug_zu_uns_gibt_es_keinen_satz(wurzel, ki, stufe):
     assert "ctm_satz" not in meldung and not ki.fragen
 
 
+def test_jeder_bereich_wird_eingeordnet(wurzel, ki):
+    meldung = _mit_satz("Der Anbieter startet heute einen Tarif.")
+    _ordne_ein(wurzel, meldung, davor=(_mit_satz(),))
+    assert "ctm_satz" not in meldung
+
+
 # --- Kein Satz erscheint ungeprüft ---------------------------------------------------
 
 
@@ -287,19 +325,25 @@ def test_eine_erfundene_zahl_kostet_den_satz(wurzel, ki, satz, bleibt):
 
 
 @pytest.mark.parametrize(
-    ("satz", "quelle", "bleibt"),
+    ("quelle", "bleibt"),
     [
-        ("Sehr wahrscheinlich müssen wir nachziehen.", "Orange prüft das.", False),
-        ("Sehr wahrscheinlich müssen wir nachziehen.", "Orange plans to cut.", False),
-        ("Sehr wahrscheinlich müssen wir nachziehen.", "Orange senkt Preise.", True),
-        ("Sehr wahrscheinlich müssen wir nachziehen.", "Plant es ab sofort.", True),
-        ("Wahrscheinlich müssen wir nachziehen.", "Orange prüft das.", True),
+        ("Orange PRÜFT das.", False),
+        ("Orange erwägt das.", False),
+        ("Orange will Preise senken.", False),
+        ("Orange könnte das tun.", False),
+        ("Orange plans to cut.", False),
+        ("Orange may cut.", False),
+        ("Orange senkt Preise.", True),
+        ("Orange plant mehr und startet heute.", True),
+        ("Orange plant das ab sofort.", True),
+        ("Orange plans to grow and launches today.", True),
     ],
 )
-def test_aus_einer_absicht_wird_keine_gewissheit(wurzel, ki, satz, quelle, bleibt):
-    meldung = _mit_satz(satz, titel="Meldung", summary=quelle)
-    _ordne_ein(wurzel, meldung)
-    assert ("ctm_satz" in meldung) == bleibt
+def test_aus_einer_absicht_wird_keine_gewissheit(wurzel, ki, quelle, bleibt):
+    gewiss = _mit_satz("Sehr wahrscheinlich müssen wir nachziehen.", titel=quelle)
+    vorsichtig = _mit_satz("Wahrscheinlich müssen wir nachziehen.", titel=quelle)
+    _ordne_ein(wurzel, gewiss, vorsichtig)
+    assert ("ctm_satz" in gewiss, "ctm_satz" in vorsichtig) == (bleibt, True)
 
 
 def test_jeder_satz_bekommt_sein_eigenes_urteil(wurzel, ki):
@@ -315,6 +359,25 @@ def test_jeder_satz_bekommt_sein_eigenes_urteil(wurzel, ki):
     assert [e["zusammenfassung"] for e in gelesen] == [f"Text {n}." for n in range(25)]
     assert {e["satz"] for e in gelesen} == {SATZ}
     assert len(ki.fragen) == 3 and ki.fragen[0]["max_tokens"] >= 16_000
+
+
+def test_die_pruefung_liest_die_zusammenfassung_bis_zum_ende(wurzel, ki):
+    text = "Der Anbieter hat einen neuen Tarif vorgestellt. " * 10 + "Ende."
+    _ordne_ein(wurzel, _mit_satz(summary=text))
+    [eintrag] = json.loads(ki.eingaben()[0])
+    assert eintrag["zusammenfassung"] == text
+
+
+def test_eine_kennung_als_text_zaehlt_auch(wurzel, ki):
+    ki.antwort = '{"urteile": [{"id": "0", "belegt": true}]}'
+    assert _ordne_ein(wurzel, _mit_satz()) == (1, 0)
+
+
+def test_ein_gescheiterter_stapel_kostet_nur_seine_saetze(wurzel, ki):
+    meldungen = [_mit_satz(titel=f"Nr {n}") for n in range(25)]
+    ki.ausfall = lambda eingabe: '"Nr 10"' in eingabe
+    assert _ordne_ein(wurzel, *meldungen) == (15, 10)
+    assert ["ctm_satz" in m for m in meldungen[9:21]] == [True, *[False] * 10, True]
 
 
 @pytest.mark.parametrize(
@@ -380,8 +443,9 @@ def test_der_kasten_zeigt_die_drei_wichtigsten(wurzel):
 def test_der_kasten_bringt_jeden_anbieter_einmal():
     """Sonst stünden in einer Telekom-Woche nur Telekom-Zeilen da."""
     doppelt = [_zeile("a", operator="O2"), _zeile("b", operator="o2")]
-    ohne_anbieter = [_zeile("c", operator=""), _zeile("d", operator="")]
-    assert _kasten(*doppelt, *ohne_anbieter) == ["a", "c", "d"]
+    assert _kasten(*doppelt, _zeile("c", operator="")) == ["a", "c"]
+    ohne = [_zeile(t, operator="", source_label=q) for t, q in ("cX", "dX", "eY")]
+    assert _kasten(*ohne) == ["c", "e"]
 
 
 @pytest.mark.parametrize(
@@ -405,6 +469,8 @@ def test_in_den_kasten_kommt_nur_ein_kurzer_satz_zu_uns(angaben, steht_da):
         ("Über 900 Kanäle setzen uns unter Druck.", "900 Kanäle.", True),
         ("Über 900 Kanäle setzen uns unter Druck.", "Viele Kanäle.", False),
         ("Viele Kanäle setzen uns unter Druck.", "900 Kanäle.", False),
+        ("Mit 34,95 Euro setzt uns das unter Druck.", "Für 34,95 Euro.", True),
+        ("Mit 9,99 Euro setzt uns das unter Druck.", "Für 9,99 Euro.", True),
         ("Alle 9 Kanäle setzen uns unter Druck.", "9 Kanäle.", False),
         ("Das Redmi 17C setzt uns unter Druck.", "Das Redmi 17C.", False),
     ],
@@ -413,8 +479,9 @@ def test_aus_anderen_maerkten_zaehlt_nur_ein_satz_mit_belegter_zahl(
     satz, quelle, steht_da
 ):
     """Ein Satz ohne nachprüfbare Zahl ist dort eine Vermutung."""
-    zeile = _zeile("a", ctm_bezug=UEBERTRAGBAR, ctm_satz=satz, summary=quelle)
-    assert _kasten(zeile) == (["a"] if steht_da else [])
+    angaben = {"ctm_bezug": UEBERTRAGBAR, "ctm_satz": satz}
+    assert _kasten(_zeile("a", summary=quelle, **angaben)) == ["a"] * steht_da
+    assert _kasten(_zeile(quelle, **angaben)) == [quelle] * steht_da
 
 
 # --- Was die Wettbewerber gerade tun -------------------------------------------------
@@ -481,11 +548,48 @@ def test_ohne_artikel_bleibt_das_profil_leer(wurzel, ki):
     assert not ki.fragen
 
 
+def test_fehlende_listen_kosten_nicht_das_profil(wurzel, ki):
+    ki.profil = {"summary": "Senkt Preise.", "themes": None, "moves": None}
+    [profil] = _profile(wurzel, [{"name": "Orange"}], _artikel("Orange senkt Preise"))
+    assert (profil["n_items"], profil["summary"]) == (1, "Senkt Preise.")
+    assert (profil["themes"], profil["moves"], profil["error"]) == ([], [], "")
+
+
+def test_ein_ausfall_kostet_nur_sein_eigenes_profil(wurzel, ki):
+    ki.ausfall = lambda eingabe: "O2 senkt" in eingabe
+    artikel = [_artikel("O2 senkt Preise"), _artikel("Orange senkt Preise", 1)]
+    o2, orange = _profile(wurzel, [O2, {"name": "Orange"}], *artikel)
+    assert (o2["n_items"], bool(o2["error"])) == (1, True)
+    assert (orange["summary"], orange["error"]) == ("Senkt Preise.", "")
+
+
 @pytest.mark.parametrize("antwort", ["kein JSON", "[1]", httpx.Response(401)])
 def test_ein_gescheitertes_profil_nennt_den_ausfall(wurzel, ki, antwort):
     ki.antwort = antwort
-    andere = {"name": "Orange"}
-    artikel = [_artikel("O2 senkt Preise"), _artikel("Nur Regen", 1)]
-    o2, orange = _profile(wurzel, [O2, andere, {"aliases": ["x"]}], *artikel)
-    assert (o2["name"], bool(o2["error"]), o2["summary"]) == (O2["name"], True, "")
-    assert (orange["name"], orange["error"], orange["moves"]) == ("Orange", "", [])
+    [profil] = _profile(wurzel, [O2, {"aliases": ["x"]}], _artikel("O2 senkt Preise"))
+    assert (profil["name"], bool(profil["error"])) == (O2["name"], True)
+    assert (profil["summary"], profil["themes"], profil["moves"]) == ("", [], [])
+
+
+# --- Was die Transparenzseite dazu erklärt --------------------------------------------
+
+
+def test_die_transparenzseite_erklaert_stufen_und_unsicherheit(wurzel):
+    skala = [{"wort": "denkbar", "bedeutung": "Die Quelle lässt es offen."}]
+    _stelle_ein(wurzel, "ctm_fokus", FOKUS | {"sicherheitsskala": skala})
+    (wurzel / "data/reports").mkdir(parents=True)
+    (wurzel / "data/state").mkdir()
+    bericht = {"date": "2026-12-01", "regions": {}, "stats": {}, "run": {"duration_seconds": 1.0}}
+    (wurzel / "data/reports/2026-12-01.json").write_text(json.dumps(bericht), "utf-8")
+    render_site(wurzel / "site", wurzel / "data/reports", load_config(wurzel))
+    html = (wurzel / "site/transparenz.html").read_text("utf-8")
+    zeilen = {
+        zeile.select_one(".col-region").text: zeile.select_one(".col-flex").text
+        for zeile in BeautifulSoup(html, "html.parser").select(".rowtable-row")
+        if zeile.select_one(".col-region") and zeile.select_one(".col-flex")
+    }
+    assert zeilen["denkbar"] == "Die Quelle lässt es offen."
+    assert zeilen["Direkt für uns"].startswith("Deutscher Markt")
+    assert "vergleichbaren Markt" in zeilen["Übertragbar"]
+    assert "mittelbarer Wirkung" in zeilen["Kontext"]
+    assert "ohne Endkundenbezug" in zeilen["Hintergrund"]
