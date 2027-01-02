@@ -15,9 +15,9 @@ import httpx
 import pytest
 import yaml
 
+from telco_radar import meldungen as bereich
 from telco_radar import pipeline, veroeffentlichen
-from telco_radar.analyze import bewertung as bewertung_mod
-from telco_radar.analyze import llm_sitzung, redaktion_kontinuitaet
+from telco_radar.analyze import llm_sitzung
 from telco_radar.config import load_config
 from telco_radar.meldungen import ReportedTopics, Urteil
 from telco_radar.models import Item
@@ -114,31 +114,28 @@ def _schreibe(
             name: {"region_summary": "", "highlights": meldungen}
             for name, meldungen in (bewertet or {}).items()
         }
-        ergebnis = bewertung_mod._redigieren(
-            cfg,
-            Urteil(regional),
-            bereiche,
-            (gemerkt.recent(), "modell", "Deutsch"),
-            pipeline._abgesichert,
-        )
+        ki = pipeline._meldungen_ki(pipeline.Modelle("x", "modell", "x", {}, ""))
+        urteil = Urteil(regional)
+        text = bereich.redigiere(urteil, bereiche, cfg, ki, gemerkt.recent(), "Deutsch")
     else:
-        ergebnis = bewertung_mod._roh_digest(cfg, bereiche, False, erster_lauf)
-    lauf = {"editor_used": ergebnis.editor_used, "duration_seconds": 1.0}
+        urteil = bereich.ohne_urteil(bereiche, cfg)
+        text = bereich.ohne_redaktion(bereiche, cfg, erster_lauf)
+    lauf = {"editor_used": text.von_ki, "duration_seconds": 1.0}
     veroeffentlichen.bericht_schreiben(
         wurzel,
         tag,
-        (ergebnis.urteil.bereiche, ergebnis.body, []),
+        (urteil.bereiche, text.text, []),
         {"sources_ok": 7, "new": 3},
         lauf,
         mit_ki,
         len(gesammelt or []),
     )
-    veroeffentlichen.themen_merken(gemerkt, ergebnis.covered, ergebnis.editor_used, tag)
+    gemerkt.add(text.themen, str(tag))
     return json.loads((wurzel / f"data/reports/{tag}.json").read_text("utf-8"))
 
 
 def _grund(ausgefallen: dict[str, str], schluessel: bool = True) -> str:
-    return redaktion_kontinuitaet.ausfallgrund(ausgefallen, schluessel)
+    return bereich.ausfallgrund(ausgefallen, schluessel)
 
 
 def _bewertet(nr: int = 1, **angaben) -> dict:

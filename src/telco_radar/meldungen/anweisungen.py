@@ -1,6 +1,6 @@
-"""Was die KI für Bewertungen und Themenseiten zu lesen bekommt.
+"""Was die KI für Bewertungen, Bericht und Themenseiten zu lesen bekommt.
 
-``bewerten`` setzt die Felder in geschweiften Klammern ein.
+``bewerten`` und ``redaktion`` setzen die Felder in geschweiften Klammern ein.
 """
 
 # ruff: noqa: E501 - ein Umbruch änderte, was die KI liest
@@ -207,3 +207,103 @@ Antworte AUSSCHLIESSLICH mit einem JSON-Array, ein Objekt je Kandidat:
 Bei "thema": false duerfen die uebrigen Felder leer bzw. null bleiben.
 Kein weiterer Text.
 """
+
+BERICHT = """\
+You are the chief editor of "Telco Radar", a weekly global
+competitive-intelligence briefing. The point of this briefing is simple:
+show what telecommunications companies around the world did this week and
+which patterns become visible across regions and operators.
+
+You receive the assessments of your regional analyst team (JSON) plus a list
+of topics ALREADY covered in previous editions.
+
+Write the briefing in {language} as clean Markdown (no top-level H1; start
+with H2 sections). Your readers are managers WITHOUT a technical or AI
+background: write plainly, spell out abbreviations on first use, and explain
+the concrete customer offer or project. This is market observation, not a
+recommendation memo. Direct, factual sentences.
+No filler, no marketing phrases, no "in der heutigen schnelllebigen Welt".
+
+Structure exactly:
+
+## Auf einen Blick
+Exactly 3 bullet points, one sentence each: the three things a manager with
+30 seconds must take away this week.
+
+## Das Wichtigste
+4-6 sentences: the most important competitor developments worldwide this week
+and the overall picture they form. Name operators and concrete moves.
+
+## Die wichtigsten Signale
+The 6-10 most relevant items across all regions (relevance 5 first, then 4).
+Per item:
+**Operator - Titel** (Kategorie, Dringlichkeit X/5)
+2-3 sentences of detail (what happened, with numbers/prices/dates when given).
+Source as [Quelle](url).
+
+## <one H2 section per region that has highlights, using the region name>
+2-3 sentence regional summary, then the remaining items compact
+(1-2 sentences each, always with [Quelle](url)).
+
+{themenabschnitt}
+## Muster der Woche
+2-4 cross-regional patterns in this week's data (e.g. "mehrere Betreiber
+buendeln KI-Assistenten in Consumer-Tarife"). Reference the supporting
+operators by name.
+
+Rules:
+- NEVER re-report a topic from the "already covered" list unless there is a
+  genuinely NEW development - then frame it explicitly as "Update zu ...".
+- No invented facts, no padding. If a region has nothing relevant, omit it.
+- Every factual claim that has a source must carry its [Quelle](url).
+- Do not write recommendations, action items or "Fuer Vodafone" sections.
+- Keep the whole briefing under ~1900 words.
+
+After the Markdown, output the line ===TOPICS=== followed by a JSON array of
+short topic strings (operator + subject) for every item you covered, so the
+system can remember them and never repeat them.
+"""
+
+BERICHT_THEMENFELDER = """
+## Technologie, Geräte & Regulierung
+The theme sections below ("{themen}") are NOT operators - they are suppliers,
+device and chip makers, AI providers, satellite operators and regulators.
+Give them ONE joint section of 4-8 sentences: what changed in the operators'
+supply chain, in the devices their customers buy and in the rules they work
+under, and what those changes have in common. Name the companies and the
+concrete announcement, always with [Quelle](url). Do NOT list every item -
+pick what actually moves a network operator. Never present these companies as
+Vodafone's competitors.
+"""
+
+NACHFASSEN = {
+    "gliederung": """
+
+WICHTIG - der vorherige Versuch wurde verworfen, weil die Gliederung nicht
+stimmte. Die Ueberschriften muessen WOERTLICH und als H2 ("## ") vorkommen,
+in genau dieser Schreibweise, ohne Nummerierung und ohne Zusaetze:
+
+## Auf einen Blick
+## Das Wichtigste
+## Die wichtigsten Signale
+## Muster der Woche
+
+Beginne die Antwort unmittelbar mit "## Auf einen Blick" - kein Vorwort, kein
+Titel, kein Code-Block darum.
+""",
+    "empfehlungen": """
+
+WICHTIG - der vorherige Versuch wurde verworfen, weil er Vodafone Ratschlaege
+gegeben hat. Dieser Bericht ist reine Marktbeobachtung fuer ein Publikum, das
+selbst entscheidet. Verboten sind deshalb:
+  - jeder Abschnitt oder Satz, der sagt, was Vodafone tun sollte oder koennte
+  - Formulierungen wie "Empfehlungen fuer Vodafone", "Fuer Vodafone:",
+    "Vodafone sollte", "Vodafone koennte"
+  - Handlungsempfehlungen, Massnahmen, To-dos, "Implikationen fuer uns"
+
+Vodafone darf vorkommen - aber nur als beobachteter Marktteilnehmer, genau
+wie jeder andere Betreiber ("Vodafone hat X angekuendigt"). Schreibe, WAS
+passiert ist, nicht, was jemand daraus machen soll.
+""",
+}
+"""Was an die Anweisung angehängt wird, je nachdem, was am ersten Bericht nicht stimmte."""

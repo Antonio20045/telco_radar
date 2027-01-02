@@ -15,8 +15,7 @@ from pathlib import Path
 import pytest
 from bestand_pfad import verlinke_neben_data
 
-from telco_radar import pipeline
-from telco_radar.analyze import redaktion_kontinuitaet as rk
+from telco_radar import meldungen, pipeline
 from telco_radar.naehte import Naehte
 from telco_radar.report.html import render_site
 
@@ -249,12 +248,12 @@ def test_pipeline_behaelt_redaktion_bei_leerer_quellenliste(
 
     daten = json.loads(report_path.with_suffix(".json").read_text(encoding="utf-8"))
     alte = json.loads((reports_dir / f"{stand}.json").read_text())
-    assert rk.bewertete_meldungen(alte) == 1
+    assert meldungen.anzahl_bewertete(alte["regions"]) == 1
 
     assert daten["stats"]["new"] == 0
     assert daten["run"]["editor_used"] is False
     assert daten["redaktion_ausfall"]["stand"] == stand
-    assert rk.bewertete_meldungen(daten) == 1
+    assert meldungen.anzahl_bewertete(daten["regions"]) == 1
 
     render_site(leeres_projekt / "site", reports_dir)
     html = (leeres_projekt / "site" / "index.html").read_text(encoding="utf-8")

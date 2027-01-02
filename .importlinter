@@ -148,6 +148,7 @@ protected_modules =
     telco_radar.meldungen.aehnlichkeit
     telco_radar.meldungen.anlaesse
     telco_radar.meldungen.anweisungen
+    telco_radar.meldungen.ausgabe
     telco_radar.meldungen.bewerten
     telco_radar.meldungen.datum
     telco_radar.meldungen.ereignisse
@@ -156,6 +157,7 @@ protected_modules =
     telco_radar.meldungen.gedaechtnis
     telco_radar.meldungen.gruppen
     telco_radar.meldungen.presseseite
+    telco_radar.meldungen.redaktion
     telco_radar.meldungen.register
     telco_radar.meldungen.sammeln
     telco_radar.meldungen.schnittstelle
