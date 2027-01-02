@@ -62,7 +62,7 @@ from ..geraete_model import (
 )
 from ..tco_plus import ohne_merkmal
 from ..tco_schluessel import buendel_id
-from .geraete_einmal import ZAHLWEISE_EINMAL, tabelle_pfad
+from .geraete_einmal import ZAHLWEISE_EINMAL, geraetename, tabelle_pfad
 
 log = logging.getLogger(__name__)
 
@@ -399,7 +399,7 @@ def _lies_datei(pfad: Path, katalog) -> Tabellenstand:
     zusaetze: dict[str, Geraet] = {}
     speicher_je_device: dict[str, set] = defaultdict(set)
     for zeile in zeilen:
-        geraet = (zeile.get("geraet") or "").strip()
+        geraet = geraetename(zeile)
         if not geraet:
             continue
         if geraet not in device_je_name:
@@ -426,7 +426,7 @@ def _lies_datei(pfad: Path, katalog) -> Tabellenstand:
     for zeile in zeilen:
         anbieter = (zeile.get("anbieter") or "").strip()
         tarif = (zeile.get("tarif_name") or "").strip()
-        geraet = (zeile.get("geraet") or "").strip()
+        geraet = geraetename(zeile)
         if not anbieter or not tarif or not geraet:
             verworfen += 1
             continue

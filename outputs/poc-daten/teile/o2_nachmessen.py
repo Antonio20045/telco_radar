@@ -224,7 +224,22 @@ def zeile_neu_rechnen(zeile: dict) -> dict:
     return neu
 
 
+def mess_adresse(zeile: dict) -> str:
+    """Die Seite, die genau das Angebot dieser Zeile zeigt.
+
+    Young-Zeilen eines Geraets teilen sich eine ``quelle_url`` ohne Tarif;
+    dort zeigt der Shop sein Standard-Angebot. Gemessen wird deshalb mit
+    der Young-Gruppe und dem Tarif der Zeile."""
+    url = zeile.get("quelle_url") or ""
+    if not url or (zeile.get("kundengruppe") or "").lower() != "young" \
+            or "&tarif=" in url or "?tarif=" in url:
+        return url
+    url = url.replace("zielgruppe=privatkunden", "zielgruppe=studenten")
+    return f"{url}&tarif={zeile.get('tarif_id') or ''}"
+
+
 def lade_fortschritt() -> dict:
+    """Die letzte Messung je gemessener Seite (``mess_adresse``)."""
     out = {}
     if FORTSCHRITT.exists():
         with open(FORTSCHRITT, encoding="utf-8") as f:
@@ -233,7 +248,7 @@ def lade_fortschritt() -> dict:
                     eintrag = json.loads(zeile)
                 except json.JSONDecodeError:
                     continue
-                out[eintrag["url"]] = eintrag
+                out[eintrag.get("mess_url") or eintrag["url"]] = eintrag
     return out
 
 
@@ -257,7 +272,8 @@ def main() -> int:
         if "Anschlusspreis" in (z.get("luecke") or "")
         or "Tarifgrundpreis Monat 25" in (z.get("luecke") or "")
     ]
-    adressen = sorted({z["quelle_url"] for z in offen if z.get("quelle_url")})
+    zeile_je_adresse = {mess_adresse(z): z for z in offen if z.get("quelle_url")}
+    adressen = sorted(zeile_je_adresse)
     # Neu gemessen wird jede offene Adresse ohne gueltige Messung: die
     # "widerspricht"-Adressen (Shop hat den Preis geaendert), Fehler und
     # neue Adressen. "gemessen"-Eintraege von heute bleiben stehen (s.
@@ -289,36 +305,28 @@ def main() -> int:
     zaehler = {"gemessen": 0, "widerspricht": 0, "nicht_gelesen": 0, "fehler": 0}
     schutz = False
     with open(FORTSCHRITT, "a", encoding="utf-8") as protokoll:
-        for i, url in enumerate(neu_adressen, 1):
-            # Angebot der Zeile, die diese Adresse traegt (erste offene).
-            zeile = next(z for z in offen if z["quelle_url"] == url)
-            mess_url = url
-            if (zeile.get("kundengruppe") or "").lower() == "young" and "&tarif=" not in url and "?tarif=" not in url:
-                # Young-Zeilen tragen keinen Tarif-Parameter ("ohne-tarif=nein"
-                # ist kein Tarif, nur der Schalter): Die Seite zeigt sonst ihr
-                # Standard-Angebot (widerspricht). Gemessen wird mit der
-                # Young-Gruppe und dem Tarif der Zeile (Sonde 08.12.2026:
-                # A17, Young S, Anschluss 39,99 Euro, Tarif 14,99 Euro).
-                mess_url = url.replace("zielgruppe=privatkunden", "zielgruppe=studenten")
-                mess_url += f"&tarif={zeile.get('tarif_id') or ''}"
+        for i, mess_url in enumerate(neu_adressen, 1):
+            # Angebot der Zeile, die diese Seite bestaetigen muss.
+            zeile = zeile_je_adresse[mess_url]
+            url = zeile["quelle_url"]
             try:
                 status, text = hole(mess_url)
             except SchutzAntwort as exc:
-                print(f"SCHUTZANTWORT bei {url}: {exc} - Lauf bricht ab", flush=True)
+                print(f"SCHUTZANTWORT bei {mess_url}: {exc} - Lauf bricht ab", flush=True)
                 schutz = True
                 break
             except Exception as exc:  # noqa: BLE001 - Grund nennen, weiter
                 eintrag = {"url": url, "status": "fehler", "grund": f"{type(exc).__name__}: {exc}"}
                 protokoll.write(json.dumps(eintrag, ensure_ascii=False) + "\n")
                 protokoll.flush()
-                fortschritt[url] = eintrag
+                fortschritt[mess_url] = eintrag
                 zaehler["fehler"] += 1
                 continue
             if not 200 <= status < 300:
                 eintrag = {"url": url, "status": "fehler", "grund": f"HTTP {status}"}
                 protokoll.write(json.dumps(eintrag, ensure_ascii=False) + "\n")
                 protokoll.flush()
-                fortschritt[url] = eintrag
+                fortschritt[mess_url] = eintrag
                 zaehler["fehler"] += 1
                 continue
             try:
@@ -328,14 +336,14 @@ def main() -> int:
                 eintrag = {"url": url, "status": "nicht_gelesen", "grund": str(exc)}
                 protokoll.write(json.dumps(eintrag, ensure_ascii=False) + "\n")
                 protokoll.flush()
-                fortschritt[url] = eintrag
+                fortschritt[mess_url] = eintrag
                 zaehler["nicht_gelesen"] += 1
                 continue
             if g is None:
                 eintrag = {"url": url, "status": "nicht_gelesen", "grund": "kein gemessener Satz"}
                 protokoll.write(json.dumps(eintrag, ensure_ascii=False) + "\n")
                 protokoll.flush()
-                fortschritt[url] = eintrag
+                fortschritt[mess_url] = eintrag
                 zaehler["nicht_gelesen"] += 1
                 continue
             # Angebot der Zeile, das die Messung bestaetigen muss.
@@ -355,7 +363,7 @@ def main() -> int:
                 }
                 protokoll.write(json.dumps(eintrag, ensure_ascii=False) + "\n")
                 protokoll.flush()
-                fortschritt[url] = eintrag
+                fortschritt[mess_url] = eintrag
                 zaehler["widerspricht"] += 1
                 continue
             optionen = o2.angebotene(pv, {})
@@ -394,7 +402,7 @@ def main() -> int:
             }
             protokoll.write(json.dumps(eintrag, ensure_ascii=False) + "\n")
             protokoll.flush()
-            fortschritt[url] = eintrag
+            fortschritt[mess_url] = eintrag
             zaehler["gemessen"] += 1
             if i % 50 == 0:
                 print(f"o2-Nachmessung: {i} von {len(neu_adressen)} Adressen ...", flush=True)
@@ -403,7 +411,7 @@ def main() -> int:
     # Zeilen neu schreiben: gemessene Werte uebernehmen, Summe neu rechnen.
     geaendert = 0
     for zeile in zeilen:
-        eintrag = fortschritt.get(zeile.get("quelle_url") or "")
+        eintrag = fortschritt.get(mess_adresse(zeile))
         if not eintrag or eintrag.get("status") != "gemessen":
             continue
         # Eine Messung gilt nur fuer den Tarif, fuer den sie genommen wurde:

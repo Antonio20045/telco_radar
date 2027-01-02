@@ -169,3 +169,46 @@ def test_ein_normales_angebot_gilt_nie_als_angebot_fuer_junge_leute(iphone_18):
     """Der Shop antwortet unter der Young-Adresse mit dem normalen Angebot."""
     normal = YOUNG["seiten"][IPHONE_18]
     assert iphone_18({YOUNG["young_url"]: normal}) == []
+
+
+def test_jeder_tarif_fuer_junge_leute_hat_seine_eigene_summe(iphone_18):
+    """Alle Young-Tarife eines Geräts haben dieselbe Shop-Adresse.
+    Summe = 7 € + 24 x 65 € + 24 x Tarif + Anschluss + 6,99 € Versand."""
+    assert {
+        z["tarif_id"].removeprefix("o2-mobile-").removesuffix("-junge-leute"): kurz(
+            z, "tarif_monatlich", "anschlusspreis", "gesamtkosten_eur"
+        )
+        for z in iphone_18()
+        if z["laufzeit_monate"] == "24"
+    } == {
+        "unlimited-l": (39.99, 0, 2533.75),
+        "unlimited-m": (29.99, 0, 2293.75),
+        "unlimited-s-special": (24.99, 0, 2173.75),
+        "l": (24.99, 0, 2173.75),
+        "m": (19.99, 0, 2053.75),
+        "s": (14.99, 39.99, 1973.74),
+    }
+
+
+def test_eine_fruehere_messung_gilt_weiter_und_nur_fuer_ihren_tarif(
+    iphone_18, tmp_path
+):
+    """Gemessene Anschlusspreise werden nicht jeden Tag neu abgerufen."""
+    seite = IPHONE_18.split("&tarif=")[0]
+    messseite = seite.replace("privatkunden", "studenten")
+    (tmp_path / "o2_nachmessung.jsonl").write_text(
+        json.dumps(
+            {
+                "url": seite,
+                "mess_url": f"{messseite}&tarif=o2-mobile-l-junge-leute",
+                "status": "gemessen",
+                "anschluss": 11.11,
+                "tarif_slug": "o2-mobile-l-junge-leute",
+            }
+        )
+        + "\n"
+    )
+    mit_altem_wert = {
+        z["tarif_id"] for z in iphone_18() if z["anschlusspreis"] == "11.11"
+    }
+    assert mit_altem_wert == {"o2-mobile-l-junge-leute"}

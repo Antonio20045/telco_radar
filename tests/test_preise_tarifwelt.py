@@ -7,6 +7,8 @@ import re
 import pytest
 from preislauf import Antwort, antwort, kurz, lies_shop
 
+from telco_radar.collect.geraete.basis import GeraeteAbrufFehler
+
 TELEKOM = "6a3e48fce8ef8ed1c9722b21"
 ZWEITER_TELEKOM = "6a4fa953e99afc2623440c61"
 O2_IPHONE, O2_GALAXY = "6a1e946e959a3938fb86c58d", "694953fa6ea7f51cc6762f38"
@@ -324,3 +326,38 @@ def test_ein_kurzer_serverfehler_kostet_keine_zeile(lies):
     fehler = [Antwort(503, "")] * 2
     ergebnis = lies(stoerung=lambda *_: fehler.pop() if fehler else None)
     assert len(ergebnis.zeilen) == 4
+
+
+def _zeitueberschreitung():
+    raise OSError("Zeitüberschreitung")
+
+
+@pytest.mark.parametrize(
+    "antwort_des_shops, grund",
+    [
+        (lambda: Antwort(404, ""), "404"),
+        (lambda: Antwort(503, ""), "503"),
+        (_zeitueberschreitung, "Zeitüberschreitung"),
+    ],
+)
+def test_eine_kaputte_geraeteseite_kostet_nur_dieses_geraet(
+    lies, antwort_des_shops, grund
+):
+    ergebnis = lies(
+        stoerung=lambda art, geraet, _: (
+            antwort_des_shops() if (art, geraet) == ("seite", IPHONE) else None
+        )
+    )
+    assert {z["geraet"] for z in ergebnis.zeilen} == {"Samsung Galaxy S26"}
+    # Ohne genannten Grund hielte das Tor den ganzen Anbieter zurück.
+    geraet = ergebnis.bericht["je_modell"]["apple-iphone-17"]
+    assert grund in " ".join(geraet["luecken_gruende"])
+
+
+def test_verbietet_robots_txt_den_abruf_endet_der_lauf(lies):
+    def verboten():
+        raise GeraeteAbrufFehler("robots.txt verbietet die Adresse")
+
+    ergebnis = lies(stoerung=lambda *_: verboten())
+    assert ergebnis.zeilen == []
+    assert len(ergebnis.abrufe) == 1
