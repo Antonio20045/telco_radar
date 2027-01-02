@@ -15,9 +15,9 @@ import httpx
 import pytest
 import yaml
 
+from telco_radar import meldungen as bereich
 from telco_radar import pipeline, veroeffentlichen
-from telco_radar.analyze import bewertung as bewertung_mod
-from telco_radar.analyze import llm_sitzung, redaktion_kontinuitaet
+from telco_radar.analyze import llm_sitzung
 from telco_radar.config import load_config
 from telco_radar.meldungen import ReportedTopics, Urteil
 from telco_radar.models import Item
@@ -85,7 +85,7 @@ def wurzel(tmp_path: Path) -> Path:
     (tmp_path / "data/state").mkdir(parents=True)
     (tmp_path / "data/reports").mkdir()
     dateien = {
-        "settings": {"publish_requires_editorial_briefing": False},
+        "settings": {},
         "watchlist": {"regions": {"europe": {"name": "Europa", "operators": []}}},
         "watchlist_extra": {"regions": {}},
         "news_sources": {"news_sources": []},
@@ -114,31 +114,28 @@ def _schreibe(
             name: {"region_summary": "", "highlights": meldungen}
             for name, meldungen in (bewertet or {}).items()
         }
-        ergebnis = bewertung_mod._redigieren(
-            cfg,
-            Urteil(regional),
-            bereiche,
-            (gemerkt.recent(), "modell", "Deutsch"),
-            pipeline._abgesichert,
-        )
+        ki = pipeline._meldungen_ki(pipeline.Modelle("x", "modell", "x", {}, ""))
+        urteil = Urteil(regional)
+        text = bereich.redigiere(urteil, bereiche, cfg, ki, gemerkt.recent(), "Deutsch")
     else:
-        ergebnis = bewertung_mod._roh_digest(cfg, bereiche, False, erster_lauf)
-    lauf = {"editor_used": ergebnis.editor_used, "duration_seconds": 1.0}
+        urteil = bereich.ohne_urteil(bereiche, cfg)
+        text = bereich.ohne_redaktion(bereiche, cfg, erster_lauf)
+    lauf = {"editor_used": text.von_ki, "duration_seconds": 1.0}
     veroeffentlichen.bericht_schreiben(
         wurzel,
         tag,
-        (ergebnis.urteil.bereiche, ergebnis.body, []),
+        (urteil.bereiche, text.text, []),
         {"sources_ok": 7, "new": 3},
         lauf,
         mit_ki,
         len(gesammelt or []),
     )
-    veroeffentlichen.themen_merken(gemerkt, ergebnis.covered, ergebnis.editor_used, tag)
+    gemerkt.add(text.themen, str(tag))
     return json.loads((wurzel / f"data/reports/{tag}.json").read_text("utf-8"))
 
 
 def _grund(ausgefallen: dict[str, str], schluessel: bool = True) -> str:
-    return redaktion_kontinuitaet.ausfallgrund(ausgefallen, schluessel)
+    return bereich.ausfallgrund(ausgefallen, schluessel)
 
 
 def _bewertet(nr: int = 1, **angaben) -> dict:
@@ -191,9 +188,9 @@ def test_der_bericht_ist_der_text_der_ki(wurzel, ki):
 
 def test_die_ki_bekommt_jede_bewertete_meldung(wurzel, ki):
     """Was sie nicht sieht, fehlt im Bericht und kommt nie wieder."""
-    _schreibe(wurzel, {"Europa": [_bewertet(n) for n in range(119)]})
+    _schreibe(wurzel, {"Europa": [_bewertet(n) for n in range(400)]})
     gelesen = ki.gelesen()["regional_analyses"]["Europa"]["highlights"]
-    assert [h["title"] for h in gelesen] == [f"Meldung {n}" for n in range(119)]
+    assert [h["title"] for h in gelesen] == [f"Meldung {n}" for n in range(400)]
 
 
 def test_die_ki_bekommt_genug_platz_zum_nachdenken(wurzel, ki):
@@ -326,25 +323,13 @@ def test_ohne_ki_listet_der_bericht_hoechstens_zehn_meldungen_je_betreiber(wurze
     assert {h["relevance"] for h in bericht["regions"]["Europa"]["highlights"]} == {
         None
     }
-    assert "Erster Lauf" not in text and ki.fragen == []
+    assert "hat keine KI gelesen" in text and "Erster Lauf" not in text
+    assert ki.fragen == []
 
 
 def test_der_erste_lauf_sagt_dass_alles_neu_ist(wurzel, ki):
     bericht = _schreibe(wurzel, gesammelt=_gesammelt(1), mit_ki=False, erster_lauf=True)
     assert bericht["briefing_md"].startswith("> **Erster Lauf (Baseline):**")
-
-
-@pytest.mark.parametrize(
-    "schluessel, hinweis",
-    [(True, "nicht erreichbar"), (False, "kein Zugang zu einem Analyse-Modell")],
-)
-def test_die_quellenliste_nennt_den_wahren_grund(
-    wurzel, ki, monkeypatch, schluessel, hinweis
-):
-    if not schluessel:
-        monkeypatch.delenv("LLM_API_KEY")
-    bericht = _schreibe(wurzel, gesammelt=_gesammelt(1), mit_ki=False)
-    assert hinweis in bericht["briefing_md"]
 
 
 # --- Ein leerer Lauf nimmt der Website nicht die letzte Ausgabe ----------------------
@@ -369,6 +354,15 @@ def test_ohne_bewertete_meldung_bleibt_die_letzte_ausgabe_stehen(wurzel, ki):
     assert _adressen(bericht) == ["https://2026-11-25.test"]
     zahlen = bericht["stats"]
     assert (zahlen["new"], zahlen["bewertete"]) == (3, 0), "Zahlen sind von heute"
+
+
+def test_fehlt_der_letzten_ausgabe_das_datum_zaehlt_der_dateiname(wurzel, ki):
+    _lege_ab(wurzel, GESTERN)
+    pfad = wurzel / f"data/reports/{GESTERN}.json"
+    bericht = json.loads(pfad.read_text("utf-8"))
+    del bericht["date"]
+    pfad.write_text(json.dumps(bericht), "utf-8")
+    assert _schreibe(wurzel, mit_ki=False)["redaktion_ausfall"]["stand"] == GESTERN
 
 
 def test_mit_bewerteten_meldungen_bleibt_die_eigene_ausgabe(wurzel, ki):

@@ -250,7 +250,7 @@ def test_der_renderer_laeuft_ohne_modellschicht():
     assert lauf.returncode == 0, lauf.stderr
     assert lauf.stdout.strip() == "True"
     gegenprobe = _ohne_modul(
-        "telco_radar.analyze.llm", "import telco_radar.analyze.editor"
+        "telco_radar.analyze.llm", "import telco_radar.analyze.faithfulness"
     )
     assert gegenprobe.returncode != 0
 

@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
+from urllib.parse import urlsplit
 
 from ..config import Config, is_theme_key
 from ..models import Item
@@ -21,17 +22,21 @@ log = logging.getLogger(__name__)
 
 STAPEL = 24
 TEXT_ZEICHEN = 2500
+ZAHLEN = ("relevance", "ctm_bezug")
+"""Alle anderen Angaben der KI zu einer Meldung sind Text."""
 
 
 @dataclass(frozen=True)
 class Ki:
-    """``billig`` und ``gut`` bekommen Anweisung und Text und liefern die Antwort.
+    """Die Modelle bekommen Anweisung und Text und liefern die Antwort.
 
+    ``billig`` sortiert, ``gut`` bewertet, ``redaktion`` schreibt den Bericht.
     ``modell`` nennt das Modell hinter ``gut``; es steht auf der Transparenzseite.
     """
 
     billig: Frage
     gut: Frage
+    redaktion: Frage
     modell: str
 
 
@@ -49,7 +54,7 @@ class Urteil:
     gescheitert: set[str] = field(default_factory=set)
 
 
-_Gelesen = tuple[dict[str, Any], dict[str, Any] | None, list[str]]
+_Gelesen = tuple[dict[str, Any], dict[str, Any], list[str]]
 """Inhalt eines Bereichs, seine Zeile im Protokoll, Kennungen ungelesener Meldungen."""
 
 
@@ -59,15 +64,7 @@ def bewerte(bereiche: Bereiche, cfg: Config, ki: Ki, sprache: str) -> Urteil:
     def lies(bereich: str) -> _Gelesen:
         name = cfg.bereich_names.get(bereich, bereich)
         meldungen = bereiche[bereich][: _hoechstmenge(cfg)]
-        try:
-            return _lies_bereich(bereich, name, meldungen, cfg, ki, sprache)
-        except Exception as exc:  # noqa: BLE001 - steht unbewertet im Bericht
-            log.error("%s nicht bewertet, Rohliste: %s", name, exc)
-            rohliste = [
-                _unbewertet(m, m.operator or "", "Sonstiges", 2, 200)
-                for m in meldungen[:10]
-            ]
-            return {"region_summary": "", "highlights": rohliste}, None, []
+        return _lies_bereich(bereich, name, meldungen, cfg, ki, sprache)
 
     urteil = Urteil({})
     gleichzeitig = max(1, int(cfg.settings.get("llm_max_workers", 4)))
@@ -77,9 +74,8 @@ def bewerte(bereiche: Bereiche, cfg: Config, ki: Ki, sprache: str) -> Urteil:
             inhalt, protokoll, offen = ergebnis
             urteil.bereiche[cfg.bereich_names.get(bereich, bereich)] = inhalt
             urteil.ungelesen.update(offen)
-            if protokoll:
-                urteil.protokoll.append(protokoll)
-            if not protokoll or not protokoll["batches_ok"]:
+            urteil.protokoll.append(protokoll)
+            if not protokoll["batches_ok"]:
                 urteil.gescheitert.add(bereich)
     return urteil
 
@@ -91,7 +87,15 @@ def ohne_urteil(bereiche: Bereiche, cfg: Config) -> Urteil:
             cfg.bereich_names.get(bereich, bereich): {
                 "region_summary": "",
                 "highlights": [
-                    _unbewertet(m, m.operator or m.source_name, "Unbewertet", None, 220)
+                    {
+                        "title": m.title,
+                        "operator": m.operator or m.source_name,
+                        "url": m.url,
+                        "category": "Unbewertet",
+                        "relevance": None,
+                        "summary": m.summary[:220],
+                        "why_it_matters": "",
+                    }
                     for m in meldungen[: _hoechstmenge(cfg)]
                 ],
             }
@@ -171,8 +175,8 @@ def _lies_bereich(
         kopf = f"NEW items for region {name} (batch {nr}/{len(stapel)}, "
         text = f"{kopf}{len(teil)} items):\n{_als_text(teil)}"
         try:
-            return extract_json(ki.gut(anweisung, text))
-        except (ValueError, RuntimeError, KeyError) as exc:
+            return _lesbar(extract_json(ki.gut(anweisung, text)))
+        except Exception as exc:  # noqa: BLE001 - der nächste Lauf liest sie erneut
             log.error("%s: %d Meldungen nicht gelesen: %s", name, len(teil), exc)
             return None
 
@@ -182,9 +186,9 @@ def _lies_bereich(
     gelesen = [a for a in antworten if a is not None]
     inhalt = {
         "region_summary": " ".join(
-            str(a["region_summary"]) for a in gelesen if a.get("region_summary")
+            a["region_summary"] for a in gelesen if a["region_summary"]
         ),
-        "highlights": [h for a in gelesen for h in a.get("highlights") or []],
+        "highlights": [h for a in gelesen for h in a["highlights"]],
     }
     offen = [
         m.id
@@ -204,6 +208,45 @@ def _lies_bereich(
     return inhalt, protokoll, offen
 
 
+def _lesbar(antwort: Any) -> dict[str, Any]:
+    """Zusammenfassung und Meldungen; taugt nichts davon, gilt alles als ungelesen."""
+    if not isinstance(antwort, dict):
+        raise ValueError("die Antwort ist kein Objekt")
+    eintraege = antwort.get("highlights") or []
+    if not isinstance(eintraege, list):
+        raise ValueError("die Meldungen sind keine Liste")
+    meldungen = [h for e in eintraege if (h := _lesbare_meldung(e))]
+    if eintraege and not meldungen:
+        raise ValueError("keine Meldung ist lesbar")
+    zusammenfassung = str(antwort.get("region_summary") or "")
+    return {"region_summary": zusammenfassung, "highlights": meldungen}
+
+
+def _lesbare_meldung(eintrag: Any) -> dict[str, Any] | None:
+    """Die Meldung ohne Angaben, mit denen die Seite nichts anfangen kann.
+
+    Ohne Adresse fällt sie ganz weg: Jede Aussage verlinkt auf ihre Quelle.
+    """
+    angaben = eintrag if isinstance(eintrag, dict) else {}
+    h: dict[str, Any] = {
+        feld: wert
+        for feld, wert in angaben.items()
+        if isinstance(wert, str) and feld not in ZAHLEN
+    }
+    for feld in ZAHLEN:
+        try:
+            h[feld] = int(angaben[feld])
+        except (KeyError, TypeError, ValueError, OverflowError):
+            continue
+    try:
+        if urlsplit(h.get("url", "")).netloc:
+            return h
+    except ValueError:
+        pass
+    log.warning("Unlesbarer Eintrag der KI übergangen: %.160r", eintrag)
+    return None
+
+
 def _als_text(meldungen: list[Item]) -> str:
     """Was die KI je Meldung sieht; ein neues Feld muss hier dazu."""
     zeilen = [
@@ -218,20 +261,6 @@ def _als_text(meldungen: list[Item]) -> str:
         for m in meldungen
     ]
     return json.dumps(zeilen, ensure_ascii=False)
-
-
-def _unbewertet(
-    m: Item, betreiber: str, kategorie: str, note: int | None, laenge: int
-) -> dict[str, Any]:
-    return {
-        "title": m.title,
-        "operator": betreiber,
-        "url": m.url,
-        "category": kategorie,
-        "relevance": note,
-        "summary": m.summary[:laenge],
-        "why_it_matters": "",
-    }
 
 
 def _hoechstmenge(cfg: Config) -> int | None:

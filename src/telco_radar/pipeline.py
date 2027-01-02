@@ -19,7 +19,6 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import TypeVar
 
-from .analyze import bewertung as bewertung_mod
 from .analyze import ctm as ctm_mod
 from .analyze import llm, llm_frei
 from .analyze import einordnung as einordnung_mod
@@ -188,7 +187,7 @@ def promo_stats(promo_result: dict) -> dict:
     }
 
 
-ANTWORT_TOKENS, URTEIL_TOKENS = 16_000, 26_000
+ANTWORT_TOKENS, URTEIL_TOKENS, BERICHT_TOKENS = 16_000, 26_000, 32_000
 """Das Nachdenken der KI zählt mit; zu knapp bemessen kommt eine leere Antwort."""
 
 
@@ -322,6 +321,9 @@ def _meldungen_ki(modelle: Modelle) -> meldungen.Ki:
             model=modelle.analyst,
             max_tokens=URTEIL_TOKENS,
             ausweich=modelle.anker_mechanik,
+        ),
+        redaktion=partial(
+            llm.complete, model=modelle.editor, max_tokens=BERICHT_TOKENS
         ),
         modell=modelle.analyst,
     )
@@ -561,12 +563,39 @@ class Analyse:
     """Ergebnis von Vorsortieren bis Themen: bewertete Bereiche samt Bilanzen."""
 
     vorsortierung: dict
-    bewertung: bewertung_mod.Bewertung
+    urteil: meldungen.Urteil
+    bericht: meldungen.Bericht
     einordnung: einordnung_mod.Einordnung
     wettbewerber: list[dict]
     alle_highlights: list[dict]
     by_url: dict[str, Item]
     topics_store: meldungen.ReportedTopics
+
+
+def _bewerten(
+    bereiche: dict[str, list[Item]],
+    neuheit: Neuheit,
+    cfg: Config,
+    ki: meldungen.Ki | None,
+    berichtet: list[str],
+    sprache: str,
+    takt: Takt,
+) -> tuple[meldungen.Urteil, meldungen.Bericht]:
+    """Phase Bewerten & Schreiben; ohne KI oder Neues bleibt es bei der Quellenliste."""
+    beginn = takt.stoppuhr()
+    if ki and neuheit.new_items:
+        urteil = meldungen.bewerte(bereiche, cfg, ki, sprache)
+        bericht = meldungen.redigiere(urteil, bereiche, cfg, ki, berichtet, sprache)
+    else:
+        urteil = meldungen.ohne_urteil(bereiche, cfg)
+        bericht = meldungen.ohne_redaktion(bereiche, cfg, neuheit.first_run)
+    anzahl = meldungen.anzahl_bewertete(urteil.bereiche)
+    takt.phase(
+        "Bewerten & Schreiben",
+        takt.stoppuhr() - beginn,
+        f"{anzahl} bewertete Meldungen" if ki else "ohne KI (Roh-Digest)",
+    )
+    return urteil, bericht
 
 
 def _analysieren(
@@ -575,12 +604,12 @@ def _analysieren(
     stufen: tuple[Sammlung, Neuheit, Buendel],
     modelle: Modelle,
     ki: meldungen.Ki | None,
-    schalter: tuple[bool, bool, bool],
+    schalter: tuple[bool, bool],
     zeit: tuple[str, str, float],
     takt: Takt,
 ) -> Analyse:
     sammlung, neuheit, buendel = stufen
-    use_llm, llm_was_explicitly_disabled, mit_llm = schalter
+    use_llm, mit_llm = schalter
     language, today_iso, t0 = zeit
     state_dir = root / "data" / "state"
     bereiche = meldungen.je_bereich(buendel.ereignisse)
@@ -593,18 +622,10 @@ def _analysieren(
         state_dir / "reported_topics.jsonl",
         max_entries=int(cfg.settings.get("reported_topics_memory", 300)),
     )
-    bewertung = bewertung_mod.bewerten(
-        cfg,
-        bereiche,
-        (neuheit.new_items, neuheit.first_run),
-        (use_llm, llm_was_explicitly_disabled),
-        ki,
-        modelle.editor,
-        language,
-        topics_store.recent,
-        takt,
+    urteil, bericht = _bewerten(
+        bereiche, neuheit, cfg, ki, topics_store.recent(), language, takt
     )
-    regional = bewertung.urteil.bereiche
+    regional = urteil.bereiche
     einordnung = einordnung_mod.einordnen(
         regional, cfg, root, modelle.mechanik, mit_llm, takt
     )
@@ -614,7 +635,7 @@ def _analysieren(
             cfg, sammlung.items, modelle.editor or modelle.analyst, language, takt
         )
     by_url = {i.url: i for i in neuheit.new_items}
-    meldungen.ergaenze_herkunft(bewertung.urteil, neuheit.new_items, buendel.ereignisse)
+    meldungen.ergaenze_herkunft(urteil, neuheit.new_items, buendel.ereignisse)
     alle_highlights = _bilder(regional, root, takt.stoppuhr, takt.phase)
     _themenseiten(
         [h for r in regional.values() for h in r.get("highlights", [])],
@@ -628,7 +649,8 @@ def _analysieren(
     )
     return Analyse(
         vorsortierung,
-        bewertung,
+        urteil,
+        bericht,
         einordnung,
         wettbewerber,
         alle_highlights,
@@ -674,7 +696,7 @@ def _lauf_protokoll(
 ) -> dict:
     started_at, finished_at, duration = zeiten
     sammlung, neuheit, analyse = stufen
-    editor_used = analyse.bewertung.editor_used
+    editor_used = analyse.bericht.von_ki
     return {
         "started_at": started_at.isoformat(),
         "finished_at": finished_at.isoformat(),
@@ -694,7 +716,7 @@ def _lauf_protokoll(
         "source_summary": sammlung.zusammenfassung(),
         "register": neuheit.register_zusammenfassung,
         "sources": sammlung.sortiert(),
-        "analysts": analyse.bewertung.urteil.protokoll,
+        "analysts": analyse.urteil.protokoll,
     }
 
 
@@ -722,7 +744,6 @@ def run(
         root, cfg, modelle.mechanik, use_llm, started_at, stoppuhr, phase
     )
     neuheit = _nur_neues(sammlung, cfg, lookback_days, started_at, stoppuhr, phase)
-    llm_was_explicitly_disabled = use_llm is False
     if use_llm is None:
         use_llm = llm_available()
 
@@ -737,7 +758,7 @@ def run(
         stufen,
         modelle,
         ki,
-        (use_llm, llm_was_explicitly_disabled, mit_llm),
+        (use_llm, mit_llm),
         (language, today.isoformat(), t0),
         takt,
     )
@@ -758,11 +779,10 @@ def run(
         phases,
         (sammlung, neuheit, analyse),
     )
-    bewertung = analyse.bewertung
     bericht = veroeffentlichen.bericht_schreiben(
         root,
         today,
-        (bewertung.urteil.bereiche, bewertung.body, analyse.wettbewerber),
+        (analyse.urteil.bereiche, analyse.bericht.text, analyse.wettbewerber),
         stats,
         run_log,
         mit_llm,
@@ -771,15 +791,13 @@ def run(
     offen = meldungen.merke_gelesenes(
         buendel.ereignisse,
         buendel.nachdrucke,
-        bewertung.urteil,
+        analyse.urteil,
         (neuheit.seen, buendel.gedaechtnis),
         uhr(),
     )
     if offen:
         log.warning("%d Meldungen ungelesen, der naechste Lauf holt sie erneut", offen)
-    veroeffentlichen.themen_merken(
-        analyse.topics_store, bewertung.covered, bewertung.editor_used, today
-    )
+    analyse.topics_store.add(analyse.bericht.themen, today.isoformat())
     ausfaelle = veroeffentlichen.nachlauf(
         bericht,
         (analyse.alle_highlights, analyse.by_url),
