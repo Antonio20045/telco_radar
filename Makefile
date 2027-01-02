@@ -3,7 +3,7 @@ PYTHON ?= .venv/bin/python
 
 # Jeder umgezogene Bereich kommt hier dazu: Ordner und seine Tests.
 BEREICHE := src/telco_radar/lieferzeit src/telco_radar/aktionen src/telco_radar/preise
-BEREICHSTESTS := tests/test_lieferzeit.py tests/test_aktionen.py tests/test_preise_abgleich.py tests/test_meldungen_sammeln.py
+BEREICHSTESTS := tests/test_lieferzeit.py tests/test_aktionen.py tests/test_meldungen_sammeln.py tests/preislauf.py $(wildcard tests/test_preise_*.py) tests/test_telekom_unvollstaendig.py
 
 .PHONY: venv
 venv:
