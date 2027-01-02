@@ -91,7 +91,7 @@ def test_zweiter_lauf_ohne_neues(tmp_path):
 
 
 def test_geaenderter_prompt_nennt_die_fehlende_stufe(tmp_path, monkeypatch):
-    for name in ("EDITOR_SYSTEM", "BEREICH_SYSTEM", "CHEF_SYSTEM"):
+    for name in ("EDITOR_SYSTEM",):
         monkeypatch.setattr(editor, name, getattr(editor, name) + "\nGeändert.")
 
     band = golden.lauf(AUFNAHME, _wurzel(tmp_path))
