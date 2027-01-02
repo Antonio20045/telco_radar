@@ -80,22 +80,10 @@ SEITE_MIT_AUSFALL = 3  # Exit von telco_radar.report.bauen
 # messen (rund 90 Minuten) und kaeme nicht mehr deutlich vor 07:00 Uhr
 # fertig. So gebaut am 08./09.12.2026 (Tabelle 9.174 Zeilen).
 
-# Der Ausgangs-Proxy dieser VM legt sein eigenes Zertifikat dazwischen.
-# Nur hier vorhanden - auf GitHub gibt es die Datei nicht, dann laeuft
-# der Lauf mit dem normalen Zertifikats-Buendel.
-VM_ZERTIFIKAT = Path("/run/hatch/egress-tls/ca-bundle.pem")
-
-
 def umgebung() -> dict:
     """Umgebung fuer alle Schritte (die Leser brauchen sie)."""
     umg = dict(os.environ)
-    # httpx stolpert in dieser VM ueber NO_PROXY mit "[::1]" - nur
-    # localhost ist hier richtig. Auf GitHub ist das harmlos.
-    umg["NO_PROXY"] = "localhost,127.0.0.1"
-    umg["no_proxy"] = "localhost,127.0.0.1"
     umg["PYTHONPATH"] = str(ROOT / "src")
-    if VM_ZERTIFIKAT.exists():
-        umg["POC_CA_BUNDLE"] = str(VM_ZERTIFIKAT)
     return umg
 
 

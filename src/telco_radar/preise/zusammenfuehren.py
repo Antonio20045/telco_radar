@@ -15,9 +15,7 @@ oneTimeCosts.totalAmount und monthlyCosts.totalAmount). Sie werden
 in fester Reihenfolge hinten angehaengt und bleiben bei den anderen
 Anbietern leer.
 
-Start im Repo-Wurzelverzeichnis:
-    ~/workspace/telco-radar/venv/bin/python \\
-        -m telco_radar.preise.zusammenfuehren
+Start: python -m telco_radar.preise.zusammenfuehren
 """
 
 from __future__ import annotations
@@ -25,12 +23,10 @@ from __future__ import annotations
 import csv
 import json
 from datetime import date
-from pathlib import Path
 
+from .lesen import ROOT, TEILE
 from .zeilen import doppelte
 
-ROOT = Path(__file__).resolve().parents[3]
-TEILE = ROOT / "outputs" / "poc-daten" / "teile"
 AUSGABE = ROOT / "outputs" / "poc-daten"
 
 ANBIETER = [

@@ -47,11 +47,7 @@ Fortschritt steht in `o2_nachmessung.jsonl` (eine Zeile je abgerufener
 Adresse); ein Neustart ueberspringt, was schon steht. Am Ende schreibt
 der Lauf o2.csv und o2.json neu (nur geaenderte Zeilen neu gerechnet).
 
-Start im Repo-Wurzelverzeichnis:
-    NO_PROXY=localhost,127.0.0.1 no_proxy=localhost,127.0.0.1 \\
-        POC_CA_BUNDLE=/run/hatch/egress-tls/ca-bundle.pem \\
-        ~/workspace/telco-radar/venv/bin/python \\
-        -m telco_radar.preise.o2_nachmessen
+Start: python -m telco_radar.preise.o2_nachmessen
 """
 
 from __future__ import annotations
@@ -59,15 +55,8 @@ from __future__ import annotations
 import csv
 import json
 import logging
-import os
 import re
-from datetime import datetime, timezone
-from pathlib import Path
 from types import SimpleNamespace
-
-ROOT = Path(__file__).resolve().parents[3]
-
-import yaml  # noqa: E402
 
 from telco_radar.collect.geraete import o2  # noqa: E402
 from telco_radar.collect.geraete.basis import GeraeteAbrufFehler  # noqa: E402
@@ -77,50 +66,26 @@ from telco_radar.collect.geraete.ratenlaufzeit import (  # noqa: E402
     phasen_aus_preiszeilen,
 )
 from telco_radar.collect.http import SchutzAntwort  # noqa: E402
-from telco_radar.geraete_abruf import hole_fabrik, hole_fuer_anbieter  # noqa: E402
 from telco_radar.geraete_o2_anschluss import bestaetigt  # noqa: E402
 from telco_radar.tarif_model import buendelphasen_aus  # noqa: E402
 from telco_radar.tco_kosten import kosten_ueber  # noqa: E402
 from telco_radar.tco_model import Buendel  # noqa: E402
 
-# Nur auf dem Testrechner: Der Ausgangs-Proxy legt sein eigenes Zertifikat
-# dazwischen (siehe o2.py).
-if os.environ.get("POC_CA_BUNDLE"):
-    from telco_radar.collect import http as http_mod
-
-    _BUENDEL = os.environ["POC_CA_BUNDLE"]
-    http_mod._ca_bundle = lambda: _BUENDEL  # noqa: SLF001 - nur PoC-Lauf
+from .lesen import (
+    HEUTE,
+    SPALTEN,
+    TEILE,
+    Lauf,
+    gebremstes_loch,
+    lade_http_cfg,
+    lade_quellen,
+)
 
 logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
 log = logging.getLogger("o2-nachmessen")
 
-HEUTE = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-AUSGABE = ROOT / "outputs" / "poc-daten" / "teile"
-FORTSCHRITT = AUSGABE / "o2_nachmessung.jsonl"
-BERICHT = AUSGABE / "o2.json"
-
-SPALTEN = [
-    "anbieter", "geraet", "speicher_gb", "farbe", "sku_id", "tarif_name",
-    "tarif_id", "netz", "kundengruppe", "zahlweise", "laufzeit_monate",
-    "tarif_bindung_monate", "tarif_monatlich", "tarif_listenpreis",
-    "tarif_phasen", "geraet_zuzahlung", "geraet_monatsrate", "anschlusspreis",
-    "gesamtkosten_eur", "zeitraum_monate", "monatlich_schnitt_eur", "luecke",
-    "aktionen", "quelle_url", "abgerufen_am",
-]
-
-
-def lade_quellen() -> dict:
-    with open(ROOT / "config" / "geraete_quellen.yaml", encoding="utf-8") as f:
-        return {a["name"]: a for a in yaml.safe_load(f)["anbieter"]}
-
-
-def lade_http_cfg() -> dict:
-    with open(ROOT / "config" / "settings.yaml", encoding="utf-8") as f:
-        return yaml.safe_load(f).get("http", {})
-
-
-def uhr() -> datetime:
-    return datetime.now(timezone.utc)
+FORTSCHRITT = TEILE / "o2_nachmessung.jsonl"
+BERICHT = TEILE / "o2.json"
 
 
 def _zahl(text):
@@ -253,16 +218,11 @@ def lade_fortschritt() -> dict:
 def main() -> int:
     http_cfg = lade_http_cfg()
     quellen = lade_quellen()
-    roh = hole_fabrik(http_cfg)
-    anbieter = SimpleNamespace(
-        user_agent=(quellen["o2"].get("user_agent") or "").strip(),
-        rate_limit_sekunden=float(quellen["o2"].get("rate_limit_sekunden") or 0.0),
-    )
-    hole = hole_fuer_anbieter(roh, anbieter, uhr)
+    hole = gebremstes_loch(http_cfg, quellen["o2"], Lauf("o2-Nachmessung"))
     fortschritt = lade_fortschritt()
     print(f"o2-Nachmessung: {len(fortschritt)} Adressen schon gemessen", flush=True)
 
-    with open(AUSGABE / "o2.csv", newline="", encoding="utf-8") as f:
+    with open(TEILE / "o2.csv", newline="", encoding="utf-8") as f:
         zeilen = list(csv.DictReader(f))
     offen = [
         z
@@ -431,7 +391,7 @@ def main() -> int:
         if zeile["anschlusspreis"] != alt_anschluss or zeile["tarif_phasen"] != alt_phasen:
             zeile.update(zeile_neu_rechnen(zeile))
             geaendert += 1
-    with open(AUSGABE / "o2.csv", "w", newline="", encoding="utf-8") as f:
+    with open(TEILE / "o2.csv", "w", newline="", encoding="utf-8") as f:
         schreiber = csv.DictWriter(f, fieldnames=SPALTEN)
         schreiber.writeheader()
         schreiber.writerows(zeilen)
@@ -474,7 +434,7 @@ def main() -> int:
         f"Gesamtkosten, {geaendert} Zeilen geaendert",
         flush=True,
     )
-    print(f"geschrieben: {AUSGABE / 'o2.csv'}", flush=True)
+    print(f"geschrieben: {TEILE / 'o2.csv'}", flush=True)
     return 0
 
 

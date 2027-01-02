@@ -42,9 +42,7 @@ nach. (Rate 0 ueber 0 Monate ginge nicht: Das Modell lehnt 0 als
 Ratenlaufzeit ab, und ohne Laufzeit meldet die Rechnung die Luecke
 „Laufzeit".)
 
-Start im Repo-Wurzelverzeichnis:
-    ~/workspace/telco-radar/venv/bin/python \\
-        -m telco_radar.preise.neu_berechnen
+Start: python -m telco_radar.preise.neu_berechnen
 """
 
 from __future__ import annotations
@@ -52,15 +50,12 @@ from __future__ import annotations
 import csv
 import re
 import sys
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[3]
-TEILE = ROOT / "outputs" / "poc-daten" / "teile"
-
 
 from telco_radar.tarif_model import Preisphase  # noqa: E402
 from telco_radar.tco_kosten import kosten_ueber  # noqa: E402
 from telco_radar.tco_model import Buendel  # noqa: E402
+
+from .lesen import TEILE
 from .zeilen import doppelte  # noqa: E402
 
 STAEMME = ["vodafone", "o2", "telekom", "congstar", "tarifwelt"]
@@ -138,12 +133,6 @@ def _behalte_alt(alt: str, neu_wert: float | int | None) -> str:
         except ValueError:
             pass
     return _text(neu_wert)
-
-
-def _ohne_monat_25(luecke: str) -> str:
-    """Die Luecke ohne den Monat-25-Anteil (Reihenfolge egal)."""
-    teile = [t for t in (luecke or "").split("; ") if t and t != LUECKE_MONAT_25]
-    return "; ".join(teile)
 
 
 EINMAL_LUECKEN = ("Zeitraum", "Geräterate")

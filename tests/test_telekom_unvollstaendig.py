@@ -82,7 +82,7 @@ def leser(tmp_path, monkeypatch):
     telekom = lade("telekom")
     monkeypatch.setitem(sys.modules, "telco_radar.preise.telekom", telekom)
     browser = lade("telekom_browser")
-    monkeypatch.setattr(browser, "AUSGABE", tmp_path)
+    monkeypatch.setattr(browser, "TEILE", tmp_path)
     monkeypatch.setattr(browser, "FORTSCHRITT", tmp_path / "stand.jsonl")
     monkeypatch.setattr(browser, "lade_fortschritt", lambda *_: {})
     return types.SimpleNamespace(
@@ -108,7 +108,7 @@ def leser(tmp_path, monkeypatch):
 ])
 def test_ohne_raten_ist_eine_seite_nur_bei_kleinem_rest_vollstaendig(
         leser, preis, rabatt, raten, erwartet):
-    lauf = leser.lauf.Lauf("Test")
+    lauf = leser.lauf.TelekomLauf("Test")
     try:
         leser.lauf._telekom_seite(
             _html(preis, rabatt, raten), "https://example.invalid/",
@@ -180,7 +180,6 @@ def _lauf(leser, monkeypatch, modelle, antworten):
     browser = _Browser(antworten)
     monkeypatch.setitem(sys.modules, "playwright.sync_api",
                         types.SimpleNamespace(sync_playwright=lambda: browser))
-    monkeypatch.setattr(leser.browser, "SANDBOX_CHROMIUM", "/gibt/es/nicht")
     monkeypatch.setattr(
         leser.browser, "kategorieliste_lesen",
         lambda *_: {"gesamt": len(modelle), "daten": [

@@ -34,9 +34,7 @@ Kombination. Zweimal laufen geht nicht: Steht schon eine
 Einmalzahlungs-Zeile da, bricht das Skript ab, statt doppelt zu
 schreiben.
 
-Start im Repo-Wurzelverzeichnis:
-    ~/workspace/telco-radar/venv/bin/python \\
-        -m telco_radar.preise.congstar_einmalzahlung
+Start: python -m telco_radar.preise.congstar_einmalzahlung
 """
 
 from __future__ import annotations
@@ -44,10 +42,8 @@ from __future__ import annotations
 import csv
 import json
 from collections import defaultdict
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-TEILE = ROOT / "outputs" / "poc-daten" / "teile"
+from .lesen import TEILE
 
 SCHLUESSEL = (
     "geraet", "speicher_gb", "farbe", "tarif_name", "tarif_id",

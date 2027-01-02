@@ -8,7 +8,7 @@ Liste voll ist, dann je Modell die Produktseite je Tarif
 (XS=MF_17779, S=MF_17785, M=MF_17791, L=MF_17797, XL=MF_17803) laden
 und `window.__INITIAL_STATE__` lesen - dieselbe Auswertung wie
 `telekom.py` (`_telekom_seite`, `_varianten_luecken`,
-`zeile_fuer_tabelle`, `kosten_ueber`). Was fehlt, steht als benannte
+`tabellenzeile`, `kosten_ueber`). Was fehlt, steht als benannte
 Luecke in der Tabelle, nie als 0. Die Produktseiten werden aus der
 rohen Antwort gelesen (`response.body()`), nicht aus dem
 serialisierten DOM (`seite.content()`): Chrome veraendert beim
@@ -19,21 +19,9 @@ Abrufe: ehrlicher Browser (Playwright-Chromium, headless, ohne sichtbares
 Fenster, mit der Browser-Kennung aus der Config), 10 s Abstand je
 Telekom-Abruf (rate_limit der Config), kein Umgehen von Bot-Schutz
 (202/403 heisst abbrechen und als Luecke melden, keine Tarnung, kein
-Proxy ausser dem Ausgangs-Proxy dieser VM, kein Captcha-Loeser).
+Proxy, kein Captcha-Loeser).
 Der Lauf schreibt nur nach outputs/poc-daten/teile/, nie nach data/
 oder site/.
-
-In dieser VM ist kein Chromium aus dem Playwright-Paket ladbar (das
-Playwright-CDN ist hinter dem Ausgangs-Proxy gesperrt, ein Chromium-
-Download ist per Laufzeitregel verboten). Darum laeuft hier der
-Sandbox-Chromium der Laufzeit (`/opt/hatch/bin/hatch-chromium-sandbox`,
-wird aktuell gehalten) ueber `executable_path`. Er hat ohne Netz
-kein Netz: er braucht `--hatch-sandbox-proxy=socks5:<pfad>`, und auf
-diesem Unix-Socket muss ein SOCKS5-Proxy lauschen, der per HTTP-CONNECT
-ueber den VM-eigenen Ausgangs-Proxy weiterleitet
-(`~/workspace/telco-radar/socks5proxy.py`, nur Standardbibliothek).
-Der Lauf startet ihn bei Bedarf selbst neu. Auf GitHub Actions gibt es
-den Sandbox-Chromium nicht; dort greift der normale Playwright-Weg.
 
 Fortschritt steht in `telekom_browser.jsonl` (eine Zeile je Modell);
 ein Neustart ueberspringt, was schon steht. Am Ende schreibt der Lauf
@@ -56,11 +44,7 @@ Modi:
     telekom_browser.py --young --nur-modelle ... --erneut
                                         Young für diese Modelle neu lesen
 
-Start im Repo-Wurzelverzeichnis:
-    NO_PROXY=localhost,127.0.0.1 no_proxy=localhost,127.0.0.1 \\
-        POC_CA_BUNDLE=/run/hatch/egress-tls/ca-bundle.pem \\
-        ~/workspace/telco-radar/venv/bin/python \\
-        -m telco_radar.preise.telekom_browser [--young] [...]
+Start: python -m telco_radar.preise.telekom_browser [--young] [...]
 """
 
 from __future__ import annotations
@@ -70,46 +54,37 @@ import csv
 import json
 import logging
 import os
-import socket
-import subprocess
-import sys
 import time
-from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-
-
-from telco_radar.collect.geraete.basis import GeraeteAbrufFehler  # noqa: E402
 from telco_radar.collect.geraete import telekom  # noqa: E402
+from telco_radar.collect.geraete.basis import GeraeteAbrufFehler  # noqa: E402
 from telco_radar.collect.http import BROWSER_UA  # noqa: E402
 from telco_radar.collect.schutz import CHALLENGE_MARKEN, ist_challenge  # noqa: E402
 from telco_radar.geraete_model import device_id  # noqa: E402
-from .telekom import (  # noqa: E402
-    AUSGABE,
+
+from .lesen import SPALTEN, TEILE, tabellenzeile
+from .telekom import (
     KATEGORIE_URL,
     MODELLE_SOLL,
-    SPALTEN,
     TELEKOM_TARIFE,
     TELEKOM_TARIFE_YOUNG,
     TELEKOM_TARIFKATEGORIE_YOUNG,
-    Lauf,
-    UnvollstaendigeSeite,
     TarifseitenFehler,
+    TelekomLauf,
+    UnvollstaendigeSeite,
     _basis_url,
-    ausgang_fuer_tarif,
-    mit_wiederholung,
     _telekom_seite,
     _varianten_luecken,
-    zeile_fuer_tabelle,
+    ausgang_fuer_tarif,
+    mit_wiederholung,
 )
 
 logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
 log = logging.getLogger("telekom-browser")
 
-HEUTE = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-FORTSCHRITT = AUSGABE / "telekom_browser.jsonl"
-FORTSCHRITT_YOUNG = AUSGABE / "telekom_browser_young.jsonl"
+FORTSCHRITT = TEILE / "telekom_browser.jsonl"
+FORTSCHRITT_YOUNG = TEILE / "telekom_browser_young.jsonl"
 """Fortschritt des Young-Laufs (eine Zeile je Modell, nur Young-Zeilen).
 Getrennt vom Standard-Fortschritt, damit ein Young-Lauf die
 Standard-Zeilen nicht anfasst und umgekehrt."""
@@ -134,49 +109,6 @@ UNVOLLSTAENDIG_BIS = 5
 liegt es am Shop: Ab dann ein Versuch je Seite, sonst sprengen die
 Pausen den Job."""
 
-SANDBOX_CHROMIUM = "/opt/hatch/bin/hatch-chromium-sandbox"
-"""Sandbox-Chromium der Laufzeit (nur in dieser VM vorhanden)."""
-SOCKS5_SKript = Path.home() / "workspace" / "telco-radar" / "socks5proxy.py"
-SOCKS5_SOCKET = "/tmp/socks5/proxy.sock"
-"""Unix-Socket, auf dem der SOCKS5-Proxy lauscht. Der Ordner muss
-unter /tmp liegen (nicht /tmp selbst): die Sandbox verlangt einen
-Pfad strikt unterhalb von /home/hatch, /tmp oder /var/tmp."""
-
-
-def socks5_proxy_sicherstellen() -> None:
-    """Startet den SOCKS5-Proxy neu, wenn auf dem Socket niemand
-    antwortet. Der Proxy leitet nur per HTTP-CONNECT ueber den
-    VM-eigenen Ausgangs-Proxy weiter (gleicher Weg wie curl)."""
-    try:
-        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
-            s.settimeout(3)
-            s.connect(SOCKS5_SOCKET)
-        return
-    except OSError:
-        pass
-    umgebung = dict(os.environ)
-    if not (umgebung.get("https_proxy") or umgebung.get("http_proxy")):
-        raise RuntimeError("kein https_proxy gesetzt - SOCKS5-Proxy kann nicht starten")
-    protokoll = open("/tmp/socks5proxy.log", "a", encoding="utf-8")
-    subprocess.Popen(
-        [sys.executable, str(SOCKS5_SKript)],
-        stdout=protokoll,
-        stderr=subprocess.STDOUT,
-        stdin=subprocess.DEVNULL,
-        env=umgebung,
-        start_new_session=True,
-    )
-    for _ in range(30):
-        time.sleep(1)
-        try:
-            with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
-                s.settimeout(3)
-                s.connect(SOCKS5_SOCKET)
-            print("SOCKS5-Proxy gestartet", flush=True)
-            return
-        except OSError:
-            continue
-    raise RuntimeError("SOCKS5-Proxy startet nicht (siehe /tmp/socks5proxy.log)")
 
 _ZUSTIMMUNG = (
     "#onetrust-accept-btn-handler",
@@ -224,7 +156,7 @@ def summen_probe_alle(fortschritte, feld: str = "summen_probe") -> int:
 
 
 def lade_alte_zeilen() -> list[dict]:
-    pfad = AUSGABE / "telekom.csv"
+    pfad = TEILE / "telekom.csv"
     if not pfad.exists():
         return []
     with open(pfad, newline="", encoding="utf-8") as f:
@@ -232,20 +164,13 @@ def lade_alte_zeilen() -> list[dict]:
 
 
 def lade_alten_bericht() -> dict:
-    pfad = AUSGABE / "telekom.json"
+    pfad = TEILE / "telekom.json"
     if not pfad.exists():
         return {}
     try:
         return json.loads(pfad.read_text(encoding="utf-8")) or {}
     except (json.JSONDecodeError, OSError):
         return {}
-
-
-def lade_alte_luecken() -> dict:
-    """Lücken der bisherigen telekom.json (Modell-Lücken je Modell,
-    Zeilen-Lücken je Zeile). Ein Teillauf darf sie nicht verlieren:
-    er ersetzt nur die Lücken der Modelle, die er neu liest."""
-    return lade_alten_bericht().get("luecken") or {}
 
 
 def _ist_modell_luecke(schluessel: str, modell: str) -> bool:
@@ -335,7 +260,7 @@ def eintraege_zusammenfuehren(
 
 
 def schreibe(
-    zeilen: list[dict], lauf: Lauf, modelle_gelesen: int,
+    zeilen: list[dict], lauf: TelekomLauf, modelle_gelesen: int,
     alte_luecken: dict | None = None, frische_luecken: dict | None = None,
     verarbeitete: set | None = None, young_modus: bool = False,
     summen_probe_zeilen: int = 0, summen_probe_einmal_zeilen: int = 0,
@@ -345,7 +270,7 @@ def schreibe(
     """telekom.csv und telekom.json neu schreiben. Alle Zahlen werden aus
     der Tabelle selbst neu gezählt; das Soll kommt aus dem Listen-Abruf
     (`lauf.soll`), nie aus einer festen Zahl."""
-    with open(AUSGABE / "telekom.csv", "w", newline="", encoding="utf-8") as f:
+    with open(TEILE / "telekom.csv", "w", newline="", encoding="utf-8") as f:
         schreiber = csv.DictWriter(f, fieldnames=SPALTEN)
         schreiber.writeheader()
         schreiber.writerows(zeilen)
@@ -385,7 +310,7 @@ def schreibe(
             (alter_bericht or {}).get("varianten_je_modell") or [],
             lauf.varianten, verarbeitete or set(), young_modus),
     }
-    with open(AUSGABE / "telekom.json", "w", encoding="utf-8") as f:
+    with open(TEILE / "telekom.json", "w", encoding="utf-8") as f:
         json.dump(bericht, f, ensure_ascii=False, indent=2)
 
 
@@ -515,7 +440,7 @@ def seite_laden(seite, url: str, warte=time.sleep):
 
 
 def tarifseite_lesen(seite, url: str, tarif_id: str, kurz: str,
-                     lauf: Lauf, name: str, geraet_id: str,
+                     lauf: TelekomLauf, name: str, geraet_id: str,
                      warte=time.sleep, versuche: int = ABRUF_VERSUCHE):
     """Eine Tarifseite laden und lesen; unvollständige Antwort
     begrenzt wiederholen.
@@ -803,7 +728,7 @@ def main() -> int:
     tarife = TELEKOM_TARIFE_YOUNG if args.young else TELEKOM_TARIFE
     protokoll_pfad = FORTSCHRITT_YOUNG if args.young else FORTSCHRITT
 
-    lauf = Lauf("Telekom-Browser-Young" if args.young else "Telekom-Browser")
+    lauf = TelekomLauf("Telekom-Browser-Young" if args.young else "Telekom-Browser")
     fortschritt = lade_fortschritt()
     fortschritt_young = lade_fortschritt(FORTSCHRITT_YOUNG)
     fortschritt_aktiv = fortschritt_young if args.young else fortschritt
@@ -831,14 +756,7 @@ def main() -> int:
         "--disable-http2",
     ]
     start_kwargs: dict = {"headless": True, "args": start_args}
-    if os.path.exists(SANDBOX_CHROMIUM):
-        # Diese VM: Sandbox-Chromium mit SOCKS5-Bruecke zum Ausgangs-Proxy.
-        socks5_proxy_sicherstellen()
-        start_args.insert(0, f"--hatch-sandbox-proxy=socks5:{SOCKS5_SOCKET}")
-        start_args.append("--ignore-certificate-errors")
-        start_kwargs["executable_path"] = SANDBOX_CHROMIUM
-    elif proxy:
-        # GitHub Actions: normales Playwright-Chromium mit Proxy-Angabe.
+    if proxy:
         start_kwargs["proxy"] = {"server": proxy}
         start_args.append("--ignore-certificate-errors")
 
@@ -1003,7 +921,9 @@ def main() -> int:
                             )
                         except GeraeteAbrufFehler as exc:
                             lauf.luecke(f"Telekom {name}: Varianten nicht lesbar ({exc})")
-                    zeilen = [zeile_fuer_tabelle(b, lauf, n) for b, n in paare]
+                    zeilen = [tabellenzeile(b, n) for b, n in paare]
+                    for zeile in zeilen:
+                        lauf.luecke(zeile["luecke"])
                     if args.young:
                         # Jedes Modell bekommt entweder Young-Zeilen oder
                         # eine benannte Lücke mit Shop-Grund (die
@@ -1092,7 +1012,7 @@ def main() -> int:
         f"{len(alle)} Zeilen, {mit_summe} mit Gesamtkosten",
         flush=True,
     )
-    print(f"geschrieben: {AUSGABE / 'telekom.csv'} ({len(alle)} Zeilen)", flush=True)
+    print(f"geschrieben: {TEILE / 'telekom.csv'} ({len(alle)} Zeilen)", flush=True)
     return 0
 
 
