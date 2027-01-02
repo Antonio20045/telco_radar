@@ -125,13 +125,12 @@ class CtmFokus:
         return bool(self._heimat_re and self._heimat_re.search(text or ""))
 
     def betrifft_uns(self, text: str) -> bool:
-        """Ob der Text eine deutsche Marke oder ein Stichwort unseres Portfolios nennt.
+        """Ob der Text eine deutsche Marke oder ein Stichwort unseres Portfolios nennt."""
+        return self.trifft_heimatmarkt(text) or self.nennt_stichwort(text)
 
-        Ein Stichwort zählt am Wortanfang: „flat“ steckt auch in „Inflation“.
-        """
-        return self.trifft_heimatmarkt(text) or bool(
-            self._stichwort_re and self._stichwort_re.search(text)
-        )
+    def nennt_stichwort(self, text: str) -> bool:
+        """Ein Stichwort zählt am Wortanfang: „flat“ steckt auch in „Inflation“."""
+        return bool(self._stichwort_re and self._stichwort_re.search(text))
 
     def trifft_nachbarmarkt(self, text: str) -> bool:
         return bool(self._nachbar_re and self._nachbar_re.search(text or ""))
@@ -180,10 +179,7 @@ def deterministische_stufe(h: dict, fokus: CtmFokus) -> int | None:
     kategorie = (h.get("category") or "").strip()
     if kategorie in fokus.direkte_kategorien:
         return DIREKT
-    klein = text.lower()
-    if any(wort in klein for wort in fokus.direkte_stichworte):
-        return DIREKT
-    return None
+    return DIREKT if fokus.nennt_stichwort(text) else None
 
 
 def _rueckfall_stufe(h: dict, fokus: CtmFokus) -> int:
@@ -393,8 +389,9 @@ def zwei_minuten(
             return False
         return True
 
+    nach_datum = sorted(highlights, key=lambda h: h.get("date") or "", reverse=True)
     kandidaten = sorted(
-        (h for h in highlights if zugelassen(h)),
+        (h for h in nach_datum if zugelassen(h)),
         key=lambda h: (
             -int(h.get("ctm_bezug") or 0),
             -int(h.get("relevance") or 0),
@@ -402,7 +399,7 @@ def zwei_minuten(
         ),
     )
     for h in kandidaten:
-        absender = (h.get("operator") or h.get("source_label") or "").lower()
+        absender = (h.get("operator") or h.get("source") or "").lower()
         if absender and absender in gesehen:
             continue
         gesehen.add(absender)

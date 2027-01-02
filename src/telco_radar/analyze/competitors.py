@@ -108,7 +108,8 @@ def analyze_competitor(name, terms, items, model, language="Deutsch", max_items=
         result["summary"] = str(parsed.get("summary", ""))
         result["themes"] = [str(t) for t in (parsed.get("themes") or [])][:6]
         result["vodafone_implication"] = str(parsed.get("vodafone_implication", ""))
-        for m in (parsed.get("moves") or [])[:8]:
+        schritte = [m for m in parsed.get("moves") or [] if isinstance(m, dict)]
+        for m in schritte[:8]:
             result["moves"].append(
                 {
                     "title": str(m.get("title", "")),
@@ -117,7 +118,7 @@ def analyze_competitor(name, terms, items, model, language="Deutsch", max_items=
                     "note": str(m.get("note", "")),
                 }
             )
-    except (ValueError, RuntimeError, KeyError) as exc:
+    except Exception as exc:  # noqa: BLE001 - der Ausfall steht im Profil
         log.error("Competitor analysis failed for %s: %s", name, exc)
         result["error"] = f"{type(exc).__name__}: {exc}"
     log.info(
