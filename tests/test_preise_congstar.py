@@ -59,8 +59,8 @@ def test_nennt_der_shop_nur_24_raten_bleibt_die_einmalzahlung(lies):
 
 def test_ohne_belegten_geraetepreis_gibt_es_keine_einmalzahlung(lies):
     """Der Einmalpreis muss der Summe aus Anzahlung und Raten entsprechen."""
-    einmalpreis = r'(UNSPECIFIED\\",\\"oneTime\\":{\\"discounted\\":)\d+'
-    seite = re.sub(einmalpreis, r"\g<1>1", antwort(SEITE))
+    einmalkauf = r'(ONE_TIME_PURCHASE.{,80}?discounted\\":)\d+(.+?total\\":)\d+'
+    seite = re.sub(einmalkauf, r"\g<1>1\g<2>1", antwort(SEITE))
     zahlweisen = {z["zahlweise"] for z in lies({IPHONE: seite}).zeilen}
     assert zahlweisen == {"Raten 24 Monate", "Raten 36 Monate"}
 
