@@ -65,7 +65,7 @@ themen:
       # der EU entscheidet mit, welches Modell ueberhaupt in einen Tarif oder
       # in den Kundenservice darf.
       - {name: "Mistral AI", type: rss, url: "https://mistral.ai/news/rss", herkunft: "Breitensuche (Kandidatenpfad)", abgenommen: "2026-08-05"}
-      - {name: "Anthropic", type: newsroom, url: "https://www.anthropic.com/news", item_selector: "article"}
+      - {name: "Anthropic", type: newsroom, url: "https://www.anthropic.com/news", item_selector: "article article, [data-expanded]"}
       # Microsofts offizieller Azure-Blog. blogs.microsoft.com/ai ist seit
       # 2026 abgeschaltet (HTTP 410); hier laufen die Telco-relevanten
       # Meldungen ("AT&T and Microsoft scale trillion-token workloads").
