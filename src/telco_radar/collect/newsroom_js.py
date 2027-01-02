@@ -45,7 +45,6 @@ def render_html(url: str, timeout_s: float, ua: str) -> str:
         "--no-sandbox",
         "--disable-dev-shm-usage",
         "--disable-gpu",
-        "--disable-blink-features=AutomationControlled",
         "--disable-http2",
     ]
     launch_kwargs: dict = {"headless": True, "args": launch_args}

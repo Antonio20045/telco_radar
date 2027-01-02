@@ -752,7 +752,6 @@ def main() -> int:
         "--no-sandbox",
         "--disable-dev-shm-usage",
         "--disable-gpu",
-        "--disable-blink-features=AutomationControlled",
         "--disable-http2",
     ]
     start_kwargs: dict = {"headless": True, "args": start_args}
