@@ -78,7 +78,7 @@ class Ereignisgedaechtnis:
                 satz = json.loads(zeile)
             except json.JSONDecodeError:
                 continue
-            if satz.get("canonical_url"):
+            if isinstance(satz, dict) and satz.get("canonical_url"):
                 self._bekannt[satz["canonical_url"]] = satz
 
     def nachdrucke(self, ereignisse: list[Ereignis], jetzt: datetime) -> list[Ereignis]:
@@ -206,7 +206,8 @@ def _ist_dasselbe(a: Item, b: Item, frage: Frage) -> bool:
     except (ValueError, RuntimeError, KeyError) as exc:
         log.warning("Ereignisse nicht verglichen, sie bleiben getrennt: %.120s", exc)
         return False
-    return bool(antwort.get("gleich"))
+    ja = antwort.get("gleich") if isinstance(antwort, dict) else None
+    return str(ja).strip().lower() in {"true", "ja"}
 
 
 def _zeitlich_nah(a: Item, b: Item) -> bool:
