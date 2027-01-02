@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "idSchluessel": "marke-zielseite-konditionen",
  "entries": [
   {
@@ -2470,9 +2470,9 @@
     "depth": 2,
     "reach": 3,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 0
    },
-   "score": 65,
+   "score": 62,
    "score_reason": "Die zeitlich begrenzte Reduzierung der Grundgebühr senkt die Einstiegshürde für Neukunden deutlich.",
    "scored_at": "2027-01-01",
    "highlight": false,
@@ -2513,9 +2513,9 @@
     "depth": 2,
     "reach": 3,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 0
    },
-   "score": 65,
+   "score": 62,
    "score_reason": "Das Angebot lockt mit einem reduzierten Einstiegspreis für Tarife mit hohem oder unbegrenztem Datenvolumen.",
    "scored_at": "2027-01-01",
    "highlight": false,
@@ -3080,15 +3080,15 @@
    "score_reason": "Die Empfehlungsprämie stellt einen direkten finanziellen Anreiz für die Neukundengewinnung durch Dritte dar.",
    "scored_at": "2027-01-01",
    "highlight": false,
-   "image": "3c36577981c77bd4-1280.jpg",
-   "image_w": 650,
-   "image_h": 232,
-   "image_src": "https://static2-blau.o9.de/resource/blob/792984/88a94bc0d68e42d4256e9144452405ce/png/fwf-content-teaser-bild-data.webp",
    "image_kind": "angebot",
    "alteIds": [
     "0f8b975bbff19454"
    ],
-   "verlauf": []
+   "verlauf": [],
+   "image": "3c36577981c77bd4-1280.jpg",
+   "image_w": 650,
+   "image_h": 232,
+   "image_src": "https://static2-blau.o9.de/resource/blob/792984/88a94bc0d68e42d4256e9144452405ce/png/fwf-content-teaser-bild-data.webp"
   },
   {
    "id": "546e8d3cd297a108",
@@ -3126,15 +3126,15 @@
    "score_reason": "Die monatliche Kündbarkeit senkt die Hemmschwelle für einen Wechsel durch den Wegfall langfristiger vertraglicher Bindungen.",
    "scored_at": "2027-01-01",
    "highlight": false,
-   "image": "6513402f2d1248dc-1280.jpg",
-   "image_w": 1280,
-   "image_h": 457,
-   "image_src": "https://static2-blau.o9.de/resource/blob/28950/100e8f0d6289c191420c17108ee08e5e/png/handy-mit-tarif-teaser-bild-data.webp",
    "image_kind": "motiv",
    "alteIds": [
     "25f937a05e4ceebf"
    ],
-   "verlauf": []
+   "verlauf": [],
+   "image": "6513402f2d1248dc-1280.jpg",
+   "image_w": 1280,
+   "image_h": 457,
+   "image_src": "https://static2-blau.o9.de/resource/blob/28950/100e8f0d6289c191420c17108ee08e5e/png/handy-mit-tarif-teaser-bild-data.webp"
   },
   {
    "id": "a1d9ce50512743a5",
@@ -3172,15 +3172,15 @@
    "score_reason": "Das Angebot kombiniert Hardware mit einem Tarif, was durch den günstigen Preis einen wirtschaftlichen Anreiz für preissensible Kunden schafft.",
    "scored_at": "2027-01-01",
    "highlight": false,
-   "image": "25383e2a068a8572-1280.jpg",
-   "image_w": 1280,
-   "image_h": 457,
-   "image_src": "https://static2-blau.o9.de/resource/blob/1248560/462938210d02f201bd8925c26a69a681/png/illustration-nachhaltig-teaser-bild-data.webp",
    "image_kind": "angebot",
    "alteIds": [
     "91207751dbad9ec6"
    ],
-   "verlauf": []
+   "verlauf": [],
+   "image": "25383e2a068a8572-1280.jpg",
+   "image_w": 1280,
+   "image_h": 457,
+   "image_src": "https://static2-blau.o9.de/resource/blob/1248560/462938210d02f201bd8925c26a69a681/png/illustration-nachhaltig-teaser-bild-data.webp"
   },
   {
    "id": "00d87eead507ba04",
@@ -3355,11 +3355,11 @@
    "scored_at": "2027-01-01",
    "highlight": false,
    "stale_since": "2026-12-16",
+   "image_kind": "angebot",
    "image": "d74c814508fdc9ef-1280.jpg",
    "image_w": 1280,
    "image_h": 551,
-   "image_src": "https://www.blau.de/content/dam/blau/images/blau-teaser-images/wide--NK-TMTA-3756-prepaid-roaming-plus-world-v2.png?preset=no_preset",
-   "image_kind": "angebot"
+   "image_src": "https://www.blau.de/content/dam/blau/images/blau-teaser-images/wide--NK-TMTA-3756-prepaid-roaming-plus-world-v2.png?preset=no_preset"
   },
   {
    "id": "fa3a75994434a152",
@@ -3637,10 +3637,6 @@
    "scored_at": "2027-01-01",
    "highlight": false,
    "stale_since": "2026-12-15",
-   "image": "22d40caeb04905f8-1280.jpg",
-   "image_w": 800,
-   "image_h": 420,
-   "image_src": "https://static2-blau.o9.de/resource/blob/59198/76a3113f2681ac93b22b10686a2b16ff/blau-og-image-image-picture-data.png",
    "image_kind": "motiv"
   },
   {
@@ -3947,11 +3943,11 @@
    "score_reason": "Diese Option erweitert Prepaid-Tarife um weltweites Datenvolumen fuer einen festen Preis von 9,99 Euro.",
    "scored_at": "2027-01-01",
    "highlight": false,
+   "image_kind": "motiv",
    "image": "b4cb4d6d71aed03c-1280.jpg",
    "image_w": 870,
    "image_h": 530,
-   "image_src": "https://www.blau.de/content/dam/blau/images/adlayer-connect-mobilfunk-netztest-article-bild-data.png?preset=no_preset",
-   "image_kind": "motiv"
+   "image_src": "https://www.blau.de/content/dam/blau/images/adlayer-connect-mobilfunk-netztest-article-bild-data.png?preset=no_preset"
   },
   {
    "id": "c52927edb038ff77",
@@ -4952,11 +4948,11 @@
     "417301cd42941b61"
    ],
    "verlauf": [],
-   "image": "b9d213f9c2868251-1280.jpg",
+   "image_kind": "angebot",
+   "image": "e5b470848b2227bd-1280.jpg",
    "image_w": 560,
    "image_h": 420,
-   "image_src": "https://static2.o9.de/resource/image/1814954/OCCL_Ratio_4x3/560/420/ed9d7d8580dea1250f7b3fe806022b08/0B733716D45BBEB8B20F3D07CF2F0F90/jpg/glasfaser-preis-leitungs-sieger-teaser-bild.webp",
-   "image_kind": "angebot"
+   "image_src": "https://static2.o9.de/resource/image/2405956/OCCL_Ratio_4x3/560/420/a2fd236b9c1a8ff3d1b6e959bec19f45/62E44593AA4C342ABBE7E35EFEFF5B44/jpg/internet-zuhause-router-promo-teaser-bild.webp"
   },
   {
    "id": "06d0541f7e593d0a",
@@ -8112,12 +8108,12 @@
    "scored_at": "2027-01-01",
    "highlight": true,
    "ended_since": "2026-11-19",
-   "image": "49e842dbe503e4e7-1280.jpg",
+   "image_kind": "motiv",
+   "stale_since": "2027-01-01",
+   "image": "4b16d87f51893b86-1280.jpg",
    "image_w": 620,
    "image_h": 280,
-   "image_src": "https://static2.o9.de/resource/blob/2377750/97b6575b3d814b0c49a7494fd6d6bf66/jpg/iphone-18-pro-airpods-pro-3-teaser-bild-data.webp",
-   "image_kind": "motiv",
-   "stale_since": "2027-01-01"
+   "image_src": "https://static2.o9.de/resource/blob/2382740/a459cb5018663dd0a0589e893cdfc6c6/jpg/iphone-17-pro-max-cosmic-orange-teaser-bild-data.webp"
   },
   {
    "id": "b77a3591df6e6a65",
@@ -10442,11 +10438,11 @@
    "scored_at": "2027-01-01",
    "highlight": true,
    "ended_since": "2026-11-17",
+   "image_kind": "motiv",
    "image": "905c5d58f57ce0fd-1280.jpg",
    "image_w": 1280,
    "image_h": 213,
-   "image_src": "https://static2.o9.de/resource/image/2410522/OCCL_Ratio_6x1_Page_Header_small/1440/240/de8ed54da90e4a9b9ba640af21ade23/C1D7135C3A1A587F5815002E6DCFF854/png/yp-unlimited-l-50-prozent-page-header-bild.webp",
-   "image_kind": "motiv"
+   "image_src": "https://static2.o9.de/resource/image/2410522/OCCL_Ratio_6x1_Page_Header_small/1440/240/de8ed54da90e4a9b9ba640af21ade23/C1D7135C3A1A587F5815002E6DCFF854/png/yp-unlimited-l-50-prozent-page-header-bild.webp"
   },
   {
    "id": "a8c5ac3111789eda",
@@ -10603,11 +10599,11 @@
    "score_reason": "Das Paket aus Top-Smartphone und unbegrenztem Datenvolumen enthält zudem einen erlassenen Anschlusspreis.",
    "scored_at": "2027-01-01",
    "highlight": true,
+   "image_kind": "angebot",
    "image": "296ec985941bebfc-1280.jpg",
    "image_w": 560,
    "image_h": 280,
-   "image_src": "https://static2.o9.de/resource/image/1470528/OCCL_Ratio_2x1/560/280/4ac43e8a9cd9af036f15280651accc84/E00A2508C215D18375F0A62D795DBDC3/jpg/iphone-kindersicherung-teaser-bild.webp",
-   "image_kind": "angebot"
+   "image_src": "https://static2.o9.de/resource/image/1470528/OCCL_Ratio_2x1/560/280/4ac43e8a9cd9af036f15280651accc84/E00A2508C215D18375F0A62D795DBDC3/jpg/iphone-kindersicherung-teaser-bild.webp"
   },
   {
    "id": "0566bcee1ab930fc",
@@ -11644,11 +11640,11 @@
    "score_reason": "Bestandskunden profitieren von einer Halbierung des Preises auf alle Datentarife.",
    "scored_at": "2027-01-01",
    "highlight": false,
+   "image_kind": "motiv",
    "image": "37db5841ea603f54-1280.jpg",
    "image_w": 1280,
    "image_h": 427,
-   "image_src": "https://static2.o9.de/resource/image/2251576/OCCL_Ratio_3x1/1440/480/d298e3ad5f18df06a13b81699c86f99c/74E22E0F665AB8A10121D3877698968F/jpg/nk-o2-data-xxl-promo-teaser-bild.webp",
-   "image_kind": "motiv"
+   "image_src": "https://static2.o9.de/resource/image/2251576/OCCL_Ratio_3x1/1440/480/d298e3ad5f18df06a13b81699c86f99c/74E22E0F665AB8A10121D3877698968F/jpg/nk-o2-data-xxl-promo-teaser-bild.webp"
   },
   {
    "id": "24d7cef50d56a15b",
@@ -11766,11 +11762,11 @@
    "scored_at": "2027-01-01",
    "highlight": true,
    "ended_since": "2026-12-30",
+   "image_kind": "motiv",
    "image": "85c436a97b431363-1280.jpg",
    "image_w": 800,
    "image_h": 544,
-   "image_src": "https://static2.o9.de/resource/blob/2159892/504f88b117442862e730e20b5d14a678/png/intro-bild-data.webp",
-   "image_kind": "motiv"
+   "image_src": "https://static2.o9.de/resource/blob/2159892/504f88b117442862e730e20b5d14a678/png/intro-bild-data.webp"
   },
   {
    "id": "af242f1c6aa64e59",
@@ -12135,11 +12131,11 @@
    "score_reason": "Günstige Kinder-Smartwatches sind mit geringer Einmalzahlung und integriertem Tarif erhältlich.",
    "scored_at": "2027-01-01",
    "highlight": false,
+   "image_kind": "motiv",
    "image": "37cbf36645e6f6f3-1280.jpg",
    "image_w": 1280,
    "image_h": 213,
-   "image_src": "https://static2.o9.de/resource/image/2045866/OCCL_Ratio_6x1_Page_Header_small/1440/240/9e3df93c216a40e5479d75cbf4444dbe/01D2EBD34A7041BE6B352DA5A916B67E/jpg/fuer-kinder-page-header-bild.webp",
-   "image_kind": "motiv"
+   "image_src": "https://static2.o9.de/resource/image/2045866/OCCL_Ratio_6x1_Page_Header_small/1440/240/9e3df93c216a40e5479d75cbf4444dbe/01D2EBD34A7041BE6B352DA5A916B67E/jpg/fuer-kinder-page-header-bild.webp"
   },
   {
    "id": "88e5cab0e6c5df03",
@@ -12221,12 +12217,12 @@
    "score_reason": "Spezielle Smartwatches für Kinder werden inklusive Kommunikations-Tarif zu niedrigen monatlichen Raten angeboten.",
    "scored_at": "2027-01-01",
    "highlight": false,
+   "image_kind": "angebot",
+   "ended_since": "2026-12-18",
    "image": "f811e59d5a28e12f-1280.jpg",
    "image_w": 560,
    "image_h": 280,
-   "image_src": "https://static2.o9.de/resource/image/1784382/OCCL_Ratio_2x1/560/280/1345e3a7da0ad46cfe80c84cd13c183f/E7004EEEC4005C7B56CB15B2B0261AB1/jpg/xplora-x6-play-einrichten-teaser-bild.webp",
-   "image_kind": "angebot",
-   "ended_since": "2026-12-18"
+   "image_src": "https://static2.o9.de/resource/image/1784382/OCCL_Ratio_2x1/560/280/1345e3a7da0ad46cfe80c84cd13c183f/E7004EEEC4005C7B56CB15B2B0261AB1/jpg/xplora-x6-play-einrichten-teaser-bild.webp"
   },
   {
    "id": "2b624911ee21a834",
@@ -12815,11 +12811,11 @@
    "scored_at": "2027-01-01",
    "highlight": false,
    "ended_since": "2026-12-29",
+   "image_kind": "angebot",
    "image": "01b67e414392a80f-1280.jpg",
    "image_w": 1280,
    "image_h": 427,
-   "image_src": "https://static2.o9.de/resource/image/2405880/OCCL_Ratio_3x1/1440/480/64fb0419afcab899fc0f3ea5f91a7e5b/EE3F42CA397668FB1FA5F825501C7CFC/jpg/internet-zuhause-router-promo-teaser-bild.webp",
-   "image_kind": "angebot"
+   "image_src": "https://static2.o9.de/resource/image/2405880/OCCL_Ratio_3x1/1440/480/64fb0419afcab899fc0f3ea5f91a7e5b/EE3F42CA397668FB1FA5F825501C7CFC/jpg/internet-zuhause-router-promo-teaser-bild.webp"
   },
   {
    "id": "acf09735bfffdc66",
@@ -13229,11 +13225,11 @@
    "scored_at": "2027-01-01",
    "highlight": true,
    "stale_since": "2027-01-01",
+   "image_kind": "motiv",
    "image": "c542eae7b0e37ff9-1280.jpg",
    "image_w": 1280,
    "image_h": 213,
-   "image_src": "https://static2.o9.de/resource/image/2410652/OCCL_Ratio_6x1_Page_Header_small/1440/240/3f11291dcb3ce9e7656e963d9e31ac0c/BC13D3406D330B2622DCB6901672DFBC/jpg/nk-30-prozent-promo-page-header-bild.webp",
-   "image_kind": "motiv"
+   "image_src": "https://static2.o9.de/resource/image/2410652/OCCL_Ratio_6x1_Page_Header_small/1440/240/3f11291dcb3ce9e7656e963d9e31ac0c/BC13D3406D330B2622DCB6901672DFBC/jpg/nk-30-prozent-promo-page-header-bild.webp"
   },
   {
    "id": "29310d09e9209355",
@@ -13631,11 +13627,11 @@
    "score_reason": "Verschiedene Premium-Smartwatches werden mit einem datenreichen Tarif und erlassenem Anschlusspreis kombiniert.",
    "scored_at": "2027-01-01",
    "highlight": true,
+   "image_kind": "angebot",
    "image": "dcd167ea05f90570-1280.jpg",
    "image_w": 560,
    "image_h": 280,
-   "image_src": "https://static2.o9.de/resource/image/1783598/OCCL_Ratio_2x1/560/280/7919ae92250ab91fe5d029fd40d1683c/13C32ABA8287615E0D24218B4FDEDFB9/jpg/apple-watch-fuer-kinder-teaser-bild.webp",
-   "image_kind": "angebot"
+   "image_src": "https://static2.o9.de/resource/image/1783598/OCCL_Ratio_2x1/560/280/7919ae92250ab91fe5d029fd40d1683c/13C32ABA8287615E0D24218B4FDEDFB9/jpg/apple-watch-fuer-kinder-teaser-bild.webp"
   },
   {
    "id": "3c4f51c4bca58065",
@@ -13942,11 +13938,11 @@
     "ffc5361991b39db2"
    ],
    "verlauf": [],
+   "image_kind": "motiv",
    "image": "c053ffc184e643f1-1280.jpg",
    "image_w": 1280,
    "image_h": 685,
-   "image_src": "https://www.otelo.de/media/cache/2580w/2026-12/1_Buehne-d.png",
-   "image_kind": "motiv"
+   "image_src": "https://www.otelo.de/media/cache/2580w/2026-12/1_Buehne-d.png"
   },
   {
    "id": "0a88d3cc7b4f92e1",
@@ -14250,11 +14246,11 @@
    "scored_at": "2027-01-01",
    "highlight": false,
    "ended_since": "2026-12-10",
+   "image_kind": "angebot",
    "image": "9ebc543142d83bec-1280.jpg",
    "image_w": 1280,
    "image_h": 933,
-   "image_src": "https://www.otelo.de/media/cache/default/2026-12/Tarif%20Young%20Standard%20weiter%20unten%20Desktop_0.png.webp",
-   "image_kind": "angebot"
+   "image_src": "https://www.otelo.de/media/cache/default/2026-12/Tarif%20Young%20Standard%20weiter%20unten%20Desktop_0.png.webp"
   },
   {
    "id": "8246f9518cabfafc",
@@ -14762,11 +14758,11 @@
    "scored_at": "2027-01-01",
    "highlight": true,
    "stale_since": "2026-12-16",
+   "image_kind": "motiv",
    "image": "12e6cec63c5d7f46-1280.jpg",
    "image_w": 1200,
    "image_h": 630,
-   "image_src": "https://www.otelo.de/media/cache/opengraph/default_images/otelo-meta-oteloyoung.jpg",
-   "image_kind": "motiv"
+   "image_src": "https://www.otelo.de/media/cache/opengraph/default_images/otelo-meta-oteloyoung.jpg"
   },
   {
    "id": "ac30bc57f7eca826",
@@ -14881,12 +14877,12 @@
    "score_reason": "Die Kombination aus Tarif und vergünstigtem Smartphone stellt eine klassische Gerätesubvention dar.",
    "scored_at": "2027-01-01",
    "highlight": false,
+   "image_kind": "motiv",
+   "stale_since": "2026-12-30",
    "image": "676e1fe09bf5e377-1280.jpg",
    "image_w": 812,
    "image_h": 1000,
-   "image_src": "https://www.otelo.de/media/cache/default/2026-08/9735_XiaomiRedmi17Pro_Blue.png",
-   "image_kind": "motiv",
-   "stale_since": "2026-12-30"
+   "image_src": "https://www.otelo.de/media/cache/default/2026-08/9735_XiaomiRedmi17Pro_Blue.png"
   },
   {
    "id": "33ef19d9e8412f01",
@@ -15004,16 +15000,16 @@
    "score_reason": "Ein gezahlter Wechselbonus direkt bei Rufnummernmitnahme greift den Wechslermotiv ab, bringt dem Kunden aber nur einen geringen finanziellen Vorteil.",
    "scored_at": "2027-01-01",
    "highlight": false,
-   "image": "df0bec96c20197bb-1280.jpg",
-   "image_w": 698,
-   "image_h": 736,
-   "image_src": "https://www.pennymobil.de/_nuxt/penny-mobil-smartphones.CNfeS6Aa.webp",
    "image_kind": "angebot",
    "alteIds": [
     "0bc9162202605d3c"
    ],
    "verlauf": [],
-   "source_url": "https://www.pennymobil.de/"
+   "source_url": "https://www.pennymobil.de/",
+   "image": "df0bec96c20197bb-1280.jpg",
+   "image_w": 698,
+   "image_h": 736,
+   "image_src": "https://www.pennymobil.de/_nuxt/penny-mobil-smartphones.CNfeS6Aa.webp"
   },
   {
    "id": "8fab2a385afed7a7",
@@ -16579,7 +16575,7 @@
    "source_url": "https://www.premiumsim.de/",
    "first_seen": "2026-12-20",
    "last_verified": "2026-12-31",
-   "status": "evtl. ausgelaufen",
+   "status": "ausgelaufen",
    "missed_checks": 1,
    "judged": {
     "lever": 2,
@@ -16609,7 +16605,7 @@
    "image_h": 1801,
    "image_src": "https://imagepool.premiumsim.de/v2/page/index/angebote/v106541-page-index-angebote-apple--mobile-v2/v106541-page-index-angebote-apple--mobile-v2-q85-1920px.webp",
    "image_kind": "angebot",
-   "ended_since": "2026-12-29",
+   "ended_since": "2027-01-02",
    "stale_since": "2027-01-01"
   },
   {
@@ -16778,9 +16774,9 @@
     "depth": 2,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 0
    },
-   "score": 52,
+   "score": 48,
    "score_reason": "Zusätzliche Gratis-Datenvolumina und erlassene Gebühren verstärken den Anreiz für Neukunden.",
    "scored_at": "2027-01-01",
    "highlight": false,
@@ -16795,24 +16791,21 @@
    "id": "36e134106fad31c9",
    "brand": "PremiumSIM",
    "tier": 2,
-   "headline": "Neujahrs-Deal: Allnet-Flat-Tarife mit bis zu 70 GB",
-   "description": "Im Rahmen des Neujahrs-Deals gibt es verschiedene Allnet-Flats mit reduziertem monatlichen Grundpreis, teilweise entfallendem Bereitstellungspreis, doppeltem Highspeed-Datenvolumen (z. B. 100 statt 50 MBit/s) und 3x 10 GB gratis. Die Tarife reichen von 10 GB für 6,99 € bis 70 GB für 15,99 € mtl.",
+   "headline": "Neujahrs-Deal: Allnet-Flats mit bis zu 70 GB und reduzierten Preisen",
+   "description": "Im Rahmen des Neujahrs-Deals gibt es verschiedene Allnet-Flat-Tarife (10 GB bis 70 GB) zu stark reduzierten Monatspreisen ab 6,99 € sowie teilweise entfallenden Bereitstellungspreisen und zusätzlichem Datenvolumen.",
    "valid_until": "05.01. 11 Uhr",
    "url": "https://www.premiumsim.de/",
    "image_url": "https://imagepool.premiumsim.de/v2/base/facebook-og/facebook-og.png",
    "source_url": "https://www.premiumsim.de/",
    "first_seen": "2026-12-27",
-   "last_verified": "2026-12-31",
-   "status": "evtl. ausgelaufen",
+   "last_verified": "2027-01-02",
+   "status": "aktiv",
    "missed_checks": 1,
    "judged": {
     "lever": 1,
     "depth": 2,
     "mechanic": "preisnachlass",
-    "evidence": "doppeltem Highspeed-Datenvolumen (z. B. 100 statt 50 MBit/s) und 3x 10 GB gratis",
-    "evidence_ok": true,
-    "reason": "Die Tarife bieten einen spürbaren wirtschaftlichen Vorteil durch reduzierte Grundpreise und zusätzliche Datenleistungen.",
-    "basis": "8c29749c8c019a8a",
+    "basis": "e08346909300f263",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
@@ -16822,19 +16815,18 @@
     "depth": 2,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 52,
+   "score": 58,
    "score_reason": "Die Tarife bieten einen spürbaren wirtschaftlichen Vorteil durch reduzierte Grundpreise und zusätzliche Datenleistungen.",
    "scored_at": "2027-01-01",
    "highlight": false,
    "ended_since": "2026-12-29",
-   "image": "6134fe3953875e45-1280.jpg",
-   "image_w": 1280,
-   "image_h": 373,
-   "image_src": "https://imagepool.premiumsim.de/v2/page/index/angebote/v86800-page-index-angebote-dsl_banner/v86800-page-index-angebote-dsl_banner-q85-3600px.webp",
    "image_kind": "angebot",
-   "stale_since": "2027-01-01"
+   "image": "b248c928f4b1dd4c-1280.jpg",
+   "image_w": 1280,
+   "image_h": 424,
+   "image_src": "https://imagepool.premiumsim.de/v2/component/tooltip/v105265-component-overlay-eu-roaming/v105265-component-overlay-eu-roaming-q85-2280px.webp"
   },
   {
    "id": "6c8d94116afa4d57",
@@ -16867,9 +16859,9 @@
     "depth": 1,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 43,
+   "score": 50,
    "score_reason": "Der monatliche Grundpreis ist dauerhaft reduziert und wird durch zusätzliches Datenvolumen aufgewertet.",
    "scored_at": "2027-01-01",
    "highlight": false
@@ -16905,17 +16897,17 @@
     "depth": 3,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 60,
+   "score": 67,
    "score_reason": "Dieses Angebot bietet einen sehr starken monatlichen Preisnachlass über die gesamte Laufzeit.",
    "scored_at": "2027-01-01",
    "highlight": false,
-   "image": "dc7a4f4c7f131e8e-1280.jpg",
+   "image_kind": "angebot",
+   "image": "78bf79ee4f0288e8-1280.jpg",
    "image_w": 1280,
-   "image_h": 512,
-   "image_src": "https://imagepool.premiumsim.de/v2/element/introTeaser/v110272-introTeaser--tablet/v110272-introTeaser--tablet-q85-3600px.webp",
-   "image_kind": "angebot"
+   "image_h": 320,
+   "image_src": "https://imagepool.premiumsim.de/v2/element/introTeaser/v110272-introTeaser--desktop/v110272-introTeaser--desktop-q85-5760px.webp"
   },
   {
    "id": "5ae017a87f1c13a4",
@@ -16948,17 +16940,17 @@
     "depth": 3,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 60,
+   "score": 67,
    "score_reason": "Der Tarif bietet eine massive Ersparnis beim monatlichen Grundpreis kombiniert mit extra Datenvolumen.",
    "scored_at": "2027-01-01",
    "highlight": false,
+   "image_kind": "motiv",
    "image": "e716b728f9b0b1a9-1280.jpg",
    "image_w": 1280,
    "image_h": 341,
-   "image_src": "https://imagepool.premiumsim.de/v2/page/tarifuebersicht/v86800-tarifuebersicht-smartphone-tarife-mit-allnet-flat/v86800-tarifuebersicht-smartphone-tarife-mit-allnet-flat-q85-3600px.webp",
-   "image_kind": "motiv"
+   "image_src": "https://imagepool.premiumsim.de/v2/page/tarifuebersicht/v86800-tarifuebersicht-smartphone-tarife-mit-allnet-flat/v86800-tarifuebersicht-smartphone-tarife-mit-allnet-flat-q85-3600px.webp"
   },
   {
    "id": "f9fb91d094f172b4",
@@ -16991,9 +16983,9 @@
     "depth": 3,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 60,
+   "score": 67,
    "score_reason": "Hier wird ein sehr hoher absoluter Preisnachlass auf einen datenreichen Tarif gewährt.",
    "scored_at": "2027-01-01",
    "highlight": false
@@ -18306,12 +18298,12 @@
     "a6aef6ee984e7696"
    ],
    "verlauf": [],
+   "image_kind": "motiv",
+   "stale_since": "2026-12-18",
    "image": "8fec12e6b297b52e-1280.jpg",
    "image_w": 1280,
    "image_h": 499,
-   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/222420687865298_winteraktion-vielfalt-buehne-background-xl@2x.webp?v=1",
-   "image_kind": "motiv",
-   "stale_since": "2026-12-18"
+   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/222420687865298_winteraktion-vielfalt-buehne-background-xl@2x.webp?v=1"
   },
   {
    "id": "2c8994c7ec3ee193",
@@ -19547,17 +19539,17 @@
     "depth": 2,
     "reach": 3,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 65,
+   "score": 72,
    "score_reason": "Der Jahrestarif bietet eine spürbare Steigerung des Datenvolumens um 120 Gigabyte bei einem festen Einmalpreis.",
    "scored_at": "2027-01-01",
    "highlight": true,
+   "image_kind": "angebot",
    "image": "cae4d6d36ccf8253-1280.jpg",
    "image_w": 1192,
    "image_h": 780,
-   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/737744801409168_prepaid-l.webp?v=1",
-   "image_kind": "angebot"
+   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/737744801409168_prepaid-l.webp?v=1"
   },
   {
    "id": "c8971cd91e458c25",
@@ -20469,11 +20461,11 @@
    "score_reason": "Direkte finanzielle Rückvergütungen in Höhe von bis zu 240 Euro schaffen einen starken und messbaren Wechselanreiz.",
    "scored_at": "2027-01-01",
    "highlight": true,
+   "image_kind": "motiv",
    "image": "2418f85dad6bf93f-1280.jpg",
    "image_w": 1280,
    "image_h": 747,
-   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/231288037691036_winter-buehne-l@2x.webp?v=1",
-   "image_kind": "motiv"
+   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/231288037691036_winter-buehne-l@2x.webp?v=1"
   },
   {
    "id": "3a99291a91eddcf9",
@@ -20552,11 +20544,11 @@
    "score_reason": "Der direkte Geld-zurück-Bonus belohnt den Neuabschluss mit bis zu 240 Euro.",
    "scored_at": "2027-01-01",
    "highlight": true,
+   "image_kind": "angebot",
    "image": "e6c595ecde8f5bf1-1280.jpg",
    "image_w": 1192,
    "image_h": 780,
-   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/737743617341307_cashback-l.webp?v=1",
-   "image_kind": "angebot"
+   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/737743617341307_cashback-l.webp?v=1"
   },
   {
    "id": "6fb77c8a51932cd9",
@@ -20685,12 +20677,12 @@
    "score_reason": "Die Kinderuhren werden durch die geringe Einmalzahlung und die mehrmonatige Grundgebührenbefreiung sehr kostengünstig angeboten.",
    "scored_at": "2027-01-01",
    "highlight": true,
+   "image_kind": "angebot",
+   "stale_since": "2026-12-23",
    "image": "6dc42b7d5730c385-1280.jpg",
    "image_w": 1192,
    "image_h": 780,
-   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/378433764292082_xplora-x6-l.webp",
-   "image_kind": "angebot",
-   "stale_since": "2026-12-23"
+   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/378433764292082_xplora-x6-l.webp"
   },
   {
    "id": "1e4ac53544554cb1",
@@ -20729,12 +20721,12 @@
    "score_reason": "Dieses Angebot bietet jungen Kunden durch vergünstigte Monatspreise und doppeltes Datenvolumen einen spürbaren finanziellen und leistungsmäßigen Vorteil.",
    "scored_at": "2027-01-01",
    "highlight": true,
+   "image_kind": "motiv",
+   "stale_since": "2026-12-26",
    "image": "2c281ab4bd3943f5-1280.jpg",
    "image_w": 1280,
    "image_h": 640,
-   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/resize-image?f=assets/de/208955130127295_iphone-young-special-lean-buehne-background-desktop-2x@1x.webp",
-   "image_kind": "motiv",
-   "stale_since": "2026-12-26"
+   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/resize-image?f=assets/de/208955130127295_iphone-young-special-lean-buehne-background-desktop-2x@1x.webp"
   },
   {
    "id": "41a64ed96b1a5811",
@@ -20818,11 +20810,11 @@
    "score_reason": "Das Flaggschiff-Smartphone wird mit einem Tarif kombiniert und durch den Wegfall der Schlussrate nach drei Jahren wirtschaftlich attraktiv gemacht.",
    "scored_at": "2027-01-01",
    "highlight": true,
+   "image_kind": "angebot",
    "image": "283999e457506feb-1280.jpg",
    "image_w": 1192,
    "image_h": 780,
-   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/737743919919197_iphone-online-special-l.webp?v=1",
-   "image_kind": "angebot"
+   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/737743919919197_iphone-online-special-l.webp?v=1"
   },
   {
    "id": "603bf2c39eb81f77",
@@ -20946,11 +20938,11 @@
    "score_reason": "GPS-Kinderuhren werden durch flexible Ratenzahlung mit geringer Anzahlung und einer günstigen Tarifoption für Familien zugänglich gemacht.",
    "scored_at": "2027-01-01",
    "highlight": false,
+   "image_kind": "angebot",
    "image": "6406c070d5c3a377-1280.jpg",
    "image_w": 1192,
    "image_h": 780,
-   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/737744519803493_magentazuhause-m-l.webp?v=1",
-   "image_kind": "angebot"
+   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/737744519803493_magentazuhause-m-l.webp?v=1"
   },
   {
    "id": "80c5a20f47ad3f2a",
@@ -20989,11 +20981,11 @@
    "score_reason": "Das Angebot bietet juengeren Zielgruppen einen sehr grossen wirtschaftlichen Vorteil durch halbe Preise und doppeltes Datenvolumen.",
    "scored_at": "2027-01-01",
    "highlight": true,
+   "image_kind": "angebot",
    "image": "d3dcc5c35c7d209c-1280.jpg",
    "image_w": 1192,
    "image_h": 780,
-   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/822657780985538_young-l.webp?v=1",
-   "image_kind": "angebot"
+   "image_src": "https://dtdl-static-natco.eshop.yo-digital.com/assets/de/822657780985538_young-l.webp?v=1"
   },
   {
    "id": "3a8f3ecc5bf36071",
@@ -21897,11 +21889,11 @@
    "mechanic": "zielgruppe",
    "score_reason": "Das Angebot richtet sich gezielt an junge Leute und bietet vergünstigte Tarife mit Smartphone.",
    "scored_at": "2027-01-01",
+   "image_kind": "motiv",
    "image": "614a27b28e7bc143-1280.jpg",
    "image_w": 992,
    "image_h": 952,
-   "image_src": "https://www.vodafone.de/media/img/teaser/s26-dc-h-496x476-m.jpg",
-   "image_kind": "motiv"
+   "image_src": "https://www.vodafone.de/media/img/teaser/s26-dc-h-496x476-m.jpg"
   },
   {
    "id": "dfa4932107bb3ac9",
@@ -22638,11 +22630,11 @@
    "scored_at": "2027-01-01",
    "highlight": true,
    "stale_since": "2026-12-15",
+   "image_kind": "motiv",
    "image": "f2071fddbc6284ad-1280.jpg",
    "image_w": 1280,
    "image_h": 216,
-   "image_src": "https://ctfi.vodafone.de/2kbwgueb9jgg/7L7fK9w4AHK6w7m8vdR6WS/bfe39cc18aff11cc6b6ce28726b759f2/callya-xmas-imageheader-ws10-2560x432-dt.jpg?fm=avif&w=3840&q=100",
-   "image_kind": "motiv"
+   "image_src": "https://ctfi.vodafone.de/2kbwgueb9jgg/7L7fK9w4AHK6w7m8vdR6WS/bfe39cc18aff11cc6b6ce28726b759f2/callya-xmas-imageheader-ws10-2560x432-dt.jpg?fm=avif&w=3840&q=100"
   },
   {
    "id": "9bb355374427a7e6",
@@ -22927,11 +22919,11 @@
    "scored_at": "2027-01-01",
    "highlight": true,
    "ended_since": "2026-11-01",
+   "image_kind": "angebot",
    "image": "83b67da4372fc8cc-1280.jpg",
    "image_w": 580,
    "image_h": 318,
-   "image_src": "https://www.vodafone.de/hilfe-themen/assets/images/components/handy/images/promo-young-new.png",
-   "image_kind": "angebot"
+   "image_src": "https://www.vodafone.de/hilfe-themen/assets/images/components/handy/images/promo-young-new.png"
   },
   {
    "id": "8b34699d3262589e",
@@ -23883,11 +23875,11 @@
    "score_reason": "Dieses Angebot richtet sich gezielt an Bestandskunden und bietet dauerhaft reduzierte Mobilfunktarife als Kombivorteil.",
    "scored_at": "2027-01-01",
    "highlight": false,
+   "image_kind": "angebot",
    "image": "3287fddedf2f2a1c-1280.jpg",
    "image_w": 580,
    "image_h": 318,
-   "image_src": "https://www.vodafone.de/hilfe-themen/assets/images/components/handy/images/deal-danke.png",
-   "image_kind": "angebot"
+   "image_src": "https://www.vodafone.de/hilfe-themen/assets/images/components/handy/images/deal-danke.png"
   },
   {
    "id": "9eab2dbb6c06cba6",
@@ -24125,11 +24117,11 @@
    "score_reason": "Eine spezielle Kindersuchkarte bietet abgesichertes Datenvolumen zu einem günstigen Monatspreis.",
    "scored_at": "2027-01-01",
    "highlight": false,
+   "image_kind": "motiv",
    "image": "7eddd6d6aa6768f3-1280.jpg",
    "image_w": 767,
    "image_h": 210,
-   "image_src": "https://www.vodafone.de/media/img/teaser/zk-imageheader-split-ws10-767x210-m.jpg",
-   "image_kind": "motiv"
+   "image_src": "https://www.vodafone.de/media/img/teaser/zk-imageheader-split-ws10-767x210-m.jpg"
   },
   {
    "id": "7c3e77a69c0867bd",
@@ -24202,12 +24194,12 @@
     "depth": 2,
     "reach": 3,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 2
    },
-   "score": 65,
+   "score": 68,
    "score_reason": "Prepaid-Kunden erhalten bei regelmässiger Aufladung dauerhaft zusätzliches Datenvolumen als Bonus.",
    "scored_at": "2027-01-01",
-   "highlight": false
+   "highlight": true
   },
   {
    "id": "c22e2f4a78cfca5d",
@@ -24240,17 +24232,17 @@
     "depth": 3,
     "reach": 3,
     "momentum": 2,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 78,
+   "score": 85,
    "score_reason": "Die Kombination aus Tarifrabatt und einem hochwertigen Fernseher als Gratiszugabe erzeugt einen sehr grossen Gesamtvorteil für den Kunden.",
    "scored_at": "2027-01-01",
    "highlight": true,
+   "image_kind": "angebot",
    "image": "2f2924ba6ef3bc84-1280.jpg",
    "image_w": 580,
    "image_h": 318,
-   "image_src": "https://www.vodafone.de/hilfe-themen/assets/images/components/handy/images/deal-samsung-tv.jpg",
-   "image_kind": "angebot"
+   "image_src": "https://www.vodafone.de/hilfe-themen/assets/images/components/handy/images/deal-samsung-tv.jpg"
   },
   {
    "id": "0d5a26345925f214",
@@ -24283,9 +24275,9 @@
     "depth": 3,
     "reach": 3,
     "momentum": 2,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 78,
+   "score": 85,
    "score_reason": "Durch den vergünstigten Gerätekauf in Verbindung mit einem Tarifrabatt und einem kostenlosen Chromebook entsteht ein sehr hoher finanzieller Mehrwert.",
    "scored_at": "2027-01-01",
    "highlight": true
@@ -24321,17 +24313,17 @@
     "depth": 3,
     "reach": 3,
     "momentum": 2,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 78,
+   "score": 85,
    "score_reason": "Das Hardware-Bundle mit hohem Tarifrabatt und einem extrem wertvollen Fernseher bietet den maximalen messbaren Vorteil.",
    "scored_at": "2027-01-01",
    "highlight": true,
+   "image_kind": "motiv",
    "image": "2c3c5ecfa14b7af5-1280.jpg",
    "image_w": 767,
    "image_h": 210,
-   "image_src": "https://www.vodafone.de/media/img/teaser/30prozent-vf-mobil-imageheader-split-ws1-1.jpg",
-   "image_kind": "motiv"
+   "image_src": "https://www.vodafone.de/media/img/teaser/30prozent-vf-mobil-imageheader-split-ws1-1.jpg"
   },
   {
    "id": "7f2b4422fdbf188a",
@@ -26047,12 +26039,16 @@
     "depth": 1,
     "reach": 2,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 50,
+   "score": 57,
    "score_reason": "Der vergünstigte Einstieg über ein rabattiertes Starterpaket senkt die initiale Hürde für Neukunden.",
    "scored_at": "2027-01-01",
-   "highlight": false
+   "highlight": false,
+   "image": "abda4b75f3293efe-1280.jpg",
+   "image_w": 573,
+   "image_h": 621,
+   "image_src": "https://www.congstar.de/fileadmin/_processed_/e/9/csm_tina-prepaid-tues_976c9b025b.webp"
   },
   {
    "id": "972ddf16ecb22b56",
@@ -26092,12 +26088,12 @@
    "scored_at": "2027-01-01",
    "highlight": false,
    "ended_since": "2026-11-18",
+   "image_kind": "angebot",
+   "stale_since": "2026-12-28",
    "image": "8ace7f22ee00b1aa-1280.jpg",
    "image_w": 800,
    "image_h": 800,
-   "image_src": "https://images.congstar.de/fileadmin/files_congstar_fair/endgeraete/samsung/samsung-galaxy-buds4-pro/samsung-galaxy-buds4-pro-black-0.png?auto=compress%2Cformat&q=80&w=160&h=160&dpr=5",
-   "image_kind": "angebot",
-   "stale_since": "2026-12-28"
+   "image_src": "https://images.congstar.de/fileadmin/files_congstar_fair/endgeraete/samsung/samsung-galaxy-buds4-pro/samsung-galaxy-buds4-pro-black-0.png?auto=compress%2Cformat&q=80&w=160&h=160&dpr=5"
   },
   {
    "id": "31d6d963cf3165d6",
@@ -26426,11 +26422,11 @@
    "score_reason": "Eine einmonatige Testphase nimmt potenziellen Neukunden das finanzielle Risiko beim Anbieterwechsel.",
    "scored_at": "2027-01-01",
    "highlight": false,
+   "image_kind": "motiv",
    "image": "6de39ad6deb629f9-1280.jpg",
    "image_w": 1232,
    "image_h": 872,
-   "image_src": "https://www.congstar.de/fileadmin/_processed_/0/5/csm_2025-08-bsp-entfall-angebote-m_7a56013741.webp",
-   "image_kind": "motiv"
+   "image_src": "https://www.congstar.de/fileadmin/_processed_/0/5/csm_2025-08-bsp-entfall-angebote-m_7a56013741.webp"
   },
   {
    "id": "d1aea38808823412",
@@ -26636,11 +26632,11 @@
    "score_reason": "Das Angebot bietet eine geldwerte Gerätesubvention mit einem spürbaren wirtschaftlichen Vorteil von über zweihundert Euro für den Kunden.",
    "scored_at": "2027-01-01",
    "highlight": true,
+   "image_kind": "angebot",
    "image": "ae5a1984b4a518ab-1280.jpg",
    "image_w": 987,
    "image_h": 873,
-   "image_src": "https://www.congstar.de/fileadmin/_processed_/e/a/csm_samsung-galaxy-a57-stage-m_ded86a7c91.webp",
-   "image_kind": "angebot"
+   "image_src": "https://www.congstar.de/fileadmin/_processed_/e/a/csm_samsung-galaxy-a57-stage-m_ded86a7c91.webp"
   },
   {
    "id": "6b25dc026013b2cb",
@@ -26679,11 +26675,11 @@
    "score_reason": "Durch die erhebliche Gerätesubvention entsteht ein sehr großer wirtschaftlicher Vorteil von fast fünfhundert Euro für den Käufer.",
    "scored_at": "2027-01-01",
    "highlight": true,
+   "image_kind": "angebot",
    "image": "8cfa9915e3be346e-1280.jpg",
    "image_w": 987,
    "image_h": 864,
-   "image_src": "https://www.congstar.de/fileadmin/_processed_/9/e/csm_xiaomi-18-pro-stage-m_3a595ea6bc.webp",
-   "image_kind": "angebot"
+   "image_src": "https://www.congstar.de/fileadmin/_processed_/9/e/csm_xiaomi-18-pro-stage-m_3a595ea6bc.webp"
   },
   {
    "id": "5168098a0fc20b2d",
@@ -26767,11 +26763,11 @@
    "score_reason": "Der zusätzliche Ankaufbonus zahlt direkt einen finanziellen Anreiz für den Gerätewechsel aus.",
    "scored_at": "2027-01-01",
    "highlight": true,
+   "image_kind": "angebot",
    "image": "c19e2bb8ed47ab95-1280.jpg",
    "image_w": 987,
    "image_h": 756,
-   "image_src": "https://www.congstar.de/fileadmin/_processed_/1/2/csm_apple-iphone-18-pro-rueckgabedeal-stage-m_05fdfd80a4.webp",
-   "image_kind": "angebot"
+   "image_src": "https://www.congstar.de/fileadmin/_processed_/1/2/csm_apple-iphone-18-pro-rueckgabedeal-stage-m_05fdfd80a4.webp"
   },
   {
    "id": "1df98a701b417d7e",
@@ -33132,35 +33128,32 @@
    "id": "be8e65f2806170d7",
    "brand": "simplytel",
    "tier": 2,
-   "headline": "Neujahrs-Deal: 50 GB 5G-Tarif für 11,99 € mtl.",
-   "description": "Sichern Sie sich den 50 GB 5G-Mobilfunktarif für 11,99 € statt 29,99 € im Monat inklusive 3x 10 GB gratis.",
+   "headline": "Neujahrs-Deal: 50 GB 5G-Tarif für 11,99 Euro mtl.",
+   "description": "Im Rahmen des Neujahrs-Deals gibt es den 50 GB 5G-Tarif für 11,99 € statt 29,99 € monatlich.",
    "valid_until": "05.01. 11 Uhr",
    "url": "https://www.simplytel.de/",
    "image_url": "https://imagepool.simplytel.de/v2/base/facebook-og/facebook-og.png",
    "first_seen": "2026-07-27",
-   "last_verified": "2027-01-01",
+   "last_verified": "2027-01-02",
    "status": "aktiv",
    "missed_checks": 0,
    "judged": {
     "lever": 1,
-    "depth": 2,
+    "depth": 3,
     "mechanic": "preisnachlass",
-    "evidence": "11,99 € statt 29,99 € im Monat",
-    "evidence_ok": true,
-    "reason": "Das Angebot bietet einen spürbaren monatlichen Preisnachlass auf den Tarif.",
-    "basis": "b9d89fccfe74e2a0",
+    "basis": "a7e32af9193b491f",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
    "mechanic": "preisnachlass",
    "score_axes": {
     "lever": 1,
-    "depth": 2,
+    "depth": 3,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 52,
+   "score": 67,
    "score_reason": "Das Angebot bietet einen spürbaren monatlichen Preisnachlass auf den Tarif.",
    "scored_at": "2027-01-01",
    "highlight": false,
@@ -33170,10 +33163,6 @@
    ],
    "verlauf": [],
    "source_url": "https://www.simplytel.de/",
-   "image": "da67cb7a6c51c2d9-1280.jpg",
-   "image_w": 1280,
-   "image_h": 424,
-   "image_src": "https://imagepool.simplytel.de/v2/component/tooltip/v105274-component-overlay-eu-roaming/v105274-component-overlay-eu-roaming-q85-2280px.webp",
    "image_kind": "motiv"
   },
   {
@@ -33229,23 +33218,20 @@
    "id": "ec74c1672a8e8776",
    "brand": "simplytel",
    "tier": 2,
-   "headline": "Neujahrs-Deal: 25 GB 5G-Tarif für 8,99 € mtl.",
-   "description": "Der 25 GB 5G-Tarif ist im Neujahrs-Deal für 8,99 € statt 19,99 € monatlich erhältlich und beinhaltet 3x 10 GB gratis.",
+   "headline": "Neujahrs-Deal: 25 GB 5G-Tarif für 8,99 Euro mtl.",
+   "description": "Im Rahmen des Neujahrs-Deals ist der 25 GB 5G-Tarif für 8,99 € statt 19,99 € monatlich erhältlich.",
    "valid_until": "05.01. 11 Uhr",
    "url": "https://www.simplytel.de/",
    "image_url": "https://imagepool.simplytel.de/v2/base/facebook-og/facebook-og.png",
    "first_seen": "2026-07-27",
-   "last_verified": "2027-01-01",
+   "last_verified": "2027-01-02",
    "status": "aktiv",
    "missed_checks": 0,
    "judged": {
     "lever": 1,
     "depth": 2,
     "mechanic": "preisnachlass",
-    "evidence": "8,99 € statt 19,99 € monatlich",
-    "evidence_ok": true,
-    "reason": "Das Angebot bietet einen spürbaren monatlichen Preisnachlass auf den Tarif.",
-    "basis": "f3b8ff3d88e0699f",
+    "basis": "2cae0f6a9097b6c8",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
@@ -33255,9 +33241,9 @@
     "depth": 2,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 52,
+   "score": 58,
    "score_reason": "Das Angebot bietet einen spürbaren monatlichen Preisnachlass auf den Tarif.",
    "scored_at": "2027-01-01",
    "highlight": false,
@@ -33277,23 +33263,20 @@
    "id": "53f1557af2277258",
    "brand": "simplytel",
    "tier": 2,
-   "headline": "Neujahrs-Deal: 10 GB 5G-Tarif für 6,99 € mtl.",
-   "description": "Im Rahmen des Neujahrs-Deals kostet der 10 GB Allnet-Tarif im 5G-Netz reduzierte 6,99 € statt 9,99 € pro Monat und bietet zusätzlich 3x 10 GB gratis.",
+   "headline": "Neujahrs-Deal: 10 GB 5G-Tarif für 6,99 Euro mtl.",
+   "description": "Im Rahmen des Neujahrs-Deals kostet der 10 GB 5G-Tarif (Allnet Flat) nur 6,99 € statt 9,99 € monatlich.",
    "valid_until": "05.01. 11 Uhr",
    "url": "https://www.simplytel.de/",
    "image_url": "https://imagepool.simplytel.de/v2/base/facebook-og/facebook-og.png",
    "first_seen": "2026-07-27",
-   "last_verified": "2027-01-01",
+   "last_verified": "2027-01-02",
    "status": "aktiv",
    "missed_checks": 0,
    "judged": {
     "lever": 1,
     "depth": 1,
     "mechanic": "preisnachlass",
-    "evidence": "6,99 € statt 9,99 € pro Monat",
-    "evidence_ok": true,
-    "reason": "Das Angebot bietet einen kleinen monatlichen Preisnachlass auf den Tarif.",
-    "basis": "a9cab6a21a0ea95a",
+    "basis": "da0e9d7ded7588c4",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
@@ -33303,9 +33286,9 @@
     "depth": 1,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 43,
+   "score": 50,
    "score_reason": "Das Angebot bietet einen kleinen monatlichen Preisnachlass auf den Tarif.",
    "scored_at": "2027-01-01",
    "highlight": false,
@@ -33894,24 +33877,21 @@
    "id": "3c371bd92e5346e7",
    "brand": "simplytel",
    "tier": 2,
-   "headline": "Neujahrs-Deal: 70 GB 5G-Tarif für 15,99 € mtl.",
-   "description": "Der größte Neujahrs-Deal bietet 70 GB Datenvolumen im 5G-Netz für 15,99 € statt 39,99 € monatlich plus 3x 10 GB gratis.",
+   "headline": "Neujahrs-Deal: 70 GB 5G-Tarif für 15,99 Euro mtl.",
+   "description": "Im Rahmen des Neujahrs-Deals wird der 70 GB 5G-Tarif für 15,99 € statt 39,99 € monatlich angeboten.",
    "valid_until": "05.01. 11 Uhr",
    "url": "https://www.simplytel.de/",
    "image_url": "https://imagepool.simplytel.de/v2/base/facebook-og/facebook-og.png",
    "source_url": "https://www.simplytel.de/",
    "first_seen": "2026-12-18",
-   "last_verified": "2027-01-01",
+   "last_verified": "2027-01-02",
    "status": "aktiv",
    "missed_checks": 0,
    "judged": {
     "lever": 1,
     "depth": 3,
     "mechanic": "preisnachlass",
-    "evidence": "15,99 € statt 39,99 € monatlich",
-    "evidence_ok": true,
-    "reason": "Das Angebot bietet einen sehr großen monatlichen Preisnachlass auf den Tarif.",
-    "basis": "263f1d0f3094d94f",
+    "basis": "a2900ef31add5cc6",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
@@ -33921,18 +33901,18 @@
     "depth": 3,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 60,
+   "score": 67,
    "score_reason": "Das Angebot bietet einen sehr großen monatlichen Preisnachlass auf den Tarif.",
    "scored_at": "2027-01-01",
    "highlight": false,
    "ended_since": "2026-12-20",
-   "image": "12580271ba732998-1280.jpg",
+   "image_kind": "angebot",
+   "image": "da67cb7a6c51c2d9-1280.jpg",
    "image_w": 1280,
-   "image_h": 410,
-   "image_src": "https://imagepool.simplytel.de/v2/page/index/dsl-banner/v86905-page-index-dsl_banner/v86905-page-index-dsl_banner-q85-3600px.webp",
-   "image_kind": "angebot"
+   "image_h": 424,
+   "image_src": "https://imagepool.simplytel.de/v2/component/tooltip/v105274-component-overlay-eu-roaming/v105274-component-overlay-eu-roaming-q85-2280px.webp"
   },
   {
    "id": "679c8c8e6775647d",
@@ -34079,7 +34059,7 @@
    "url": "https://www.winsim.de/",
    "first_seen": "2026-07-25",
    "last_verified": "2027-01-01",
-   "status": "aktiv",
+   "status": "evtl. ausgelaufen",
    "missed_checks": 0,
    "ended_since": "2026-12-30",
    "highlight": false,
@@ -34111,11 +34091,12 @@
    "score": 60,
    "score_reason": "Der Tarif bietet einen erheblichen monatlichen Preisnachlass von 15 Euro und damit einen sehr großen wirtschaftlichen Vorteil von deutlich über 30 Prozent.",
    "scored_at": "2027-01-01",
+   "image_kind": "angebot",
+   "stale_since": "2027-01-02",
    "image": "3ec8d87e51d91bd6-1280.jpg",
    "image_w": 1280,
    "image_h": 459,
-   "image_src": "https://imagepool.winsim.de/v2/page/index/v98687-page-index-unlimited-teaser/v98687-page-index-unlimited-teaser-q85-3600px.webp",
-   "image_kind": "angebot"
+   "image_src": "https://imagepool.winsim.de/v2/page/index/v98687-page-index-unlimited-teaser/v98687-page-index-unlimited-teaser-q85-3600px.webp"
   },
   {
    "id": "229b050e1f2d667b",
@@ -34638,7 +34619,7 @@
    "url": "https://www.winsim.de/",
    "first_seen": "2026-07-25",
    "last_verified": "2027-01-01",
-   "status": "aktiv",
+   "status": "evtl. ausgelaufen",
    "image_url": "https://imagepool.winsim.de/v2/base/facebook-og/facebook-og.png",
    "missed_checks": 0,
    "ended_since": "2026-12-26",
@@ -34669,7 +34650,8 @@
    },
    "score": 40,
    "score_reason": "Das Tablet-Angebot nennt lediglich einen monatlichen Paketpreis ohne jeglichen Vergleichswert oder Streichpreis zur Bezifferung der Ersparnis.",
-   "scored_at": "2027-01-01"
+   "scored_at": "2027-01-01",
+   "stale_since": "2027-01-02"
   },
   {
    "id": "17cb52f5b770173b",
@@ -35300,24 +35282,21 @@
    "id": "334e3920eaff6a96",
    "brand": "winSIM",
    "tier": 2,
-   "headline": "Handy-Bundles mit Top-Smartphones",
-   "description": "Aktuelle Smartphones wie das Apple iPhone 18 Pro oder das Samsung Galaxy S26 Ultra in Kombination mit einer Allnet-Flat ab 36,99 € mtl. erhältlich.",
+   "headline": "Apple iPhone 18 Pro und weitere Top-Smartphones mit Allnet-Flat",
+   "description": "Verschiedene aktuelle Smartphones wie das Apple iPhone 18 Pro, das Samsung Galaxy S26 Ultra oder Modelle der Xiaomi-Reihe sind in Kombination mit einer Allnet-Flat ab monatlichen Gesamtpreisen von 36,99 € erhältlich.",
    "valid_until": null,
    "url": "https://www.winsim.de/handys",
    "image_url": "https://imagepool.winsim.de/v2/base/facebook-og/facebook-og.png",
    "source_url": "https://www.winsim.de/",
    "first_seen": "2026-08-07",
-   "last_verified": "2026-12-31",
-   "status": "evtl. ausgelaufen",
+   "last_verified": "2027-01-02",
+   "status": "aktiv",
    "missed_checks": 1,
    "judged": {
     "lever": 2,
     "depth": 1,
     "mechanic": "geraetesubvention",
-    "evidence": "ab 36,99 € mtl.",
-    "evidence_ok": true,
-    "reason": "Das Angebot bietet Top-Smartphones im Hardware-Bundle, nennt jedoch keinen konkreten Vergleichswert oder Ersparnisbetrag.",
-    "basis": "c46a6e7676487551",
+    "basis": "5d923181b484c8d0",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
@@ -35338,12 +35317,11 @@
    ],
    "verlauf": [],
    "ended_since": "2026-12-29",
+   "image_kind": "angebot",
    "image": "94e0a756afc42d53-1280.jpg",
    "image_w": 1280,
    "image_h": 512,
-   "image_src": "https://imagepool.winsim.de/v2/page/confi/v110575-page-confi-header-samsung/v110575-page-confi-header-samsung-q85-3600px.webp",
-   "image_kind": "angebot",
-   "stale_since": "2027-01-01"
+   "image_src": "https://imagepool.winsim.de/v2/page/confi/v110575-page-confi-header-samsung/v110575-page-confi-header-samsung-q85-3600px.webp"
   },
   {
    "id": "9b14693d64c54e5d",
@@ -35393,24 +35371,21 @@
    "id": "0418d05f87abc69e",
    "brand": "winSIM",
    "tier": 2,
-   "headline": "Tablet-Angebote mit SIM-Karte",
-   "description": "Tablets wie das Samsung Galaxy Tab S12+ oder das Apple iPad mini mit passender SIM-Karte ab 27,99 € mtl. im Angebot.",
+   "headline": "Tablet-Angebote mit SIM-Karte inklusive Apple iPad mini",
+   "description": "Ausgewählte Tablets wie das Apple iPad mini (A20 Pro) und das Samsung Galaxy Tab S12+ 5G werden mit integrierter SIM-Karte ab einem monatlichen Gesamtpreis von 27,99 € angeboten.",
    "valid_until": null,
    "url": "https://www.winsim.de/tablets",
    "image_url": "https://imagepool.winsim.de/v2/base/facebook-og/facebook-og.png",
    "source_url": "https://www.winsim.de/",
    "first_seen": "2026-08-08",
-   "last_verified": "2026-12-31",
-   "status": "evtl. ausgelaufen",
+   "last_verified": "2027-01-02",
+   "status": "aktiv",
    "missed_checks": 1,
    "judged": {
     "lever": 2,
     "depth": 1,
     "mechanic": "geraetesubvention",
-    "evidence": "ab 27,99 € mtl.",
-    "evidence_ok": true,
-    "reason": "Hier werden Tablets mit SIM-Karte in einem Hardware-Bundle angeboten, wobei ein direkter Sparvorteil im Text nicht beziffert wird.",
-    "basis": "dfa83a604d4e370b",
+    "basis": "da71bf7640f4b5d9",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
@@ -35477,8 +35452,7 @@
      "stale_since": "2026-08-08",
      "ended_since": "2026-08-14"
     }
-   ],
-   "stale_since": "2027-01-01"
+   ]
   },
   {
    "id": "f66a2a375200ab27",
@@ -36120,18 +36094,18 @@
     "depth": 1,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 43,
+   "score": 50,
    "score_reason": "Der sehr niedrige Monatspreis für ein riesiges Datenvolumen sorgt für ein starkes Preis-Leistungs-Verhältnis, obwohl kein Streichpreis genannt wird.",
    "scored_at": "2027-01-01",
    "highlight": false,
    "ended_since": "2026-11-08",
+   "image_kind": "motiv",
    "image": "b61a33eceeb8ec99-1280.jpg",
    "image_w": 1280,
    "image_h": 244,
-   "image_src": "https://imagepool.winsim.de/v2/page/tarifuebersicht/v62233-page-tarife-guenstige-handytarife-header/v62233-page-tarife-guenstige-handytarife-header-q85-3600px.webp",
-   "image_kind": "motiv"
+   "image_src": "https://imagepool.winsim.de/v2/page/tarifuebersicht/v62233-page-tarife-guenstige-handytarife-header/v62233-page-tarife-guenstige-handytarife-header-q85-3600px.webp"
   },
   {
    "id": "cf5bd6b5032824eb",
@@ -36344,18 +36318,18 @@
     "depth": 1,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 0
    },
-   "score": 43,
+   "score": 40,
    "score_reason": "Der extrem günstige Einstiegspreis positioniert den Tarif als sehr preiswertes Einsteigerangebot im Niedrigpreissegment.",
    "scored_at": "2027-01-01",
    "highlight": false,
    "ended_since": "2026-11-06",
+   "image_kind": "angebot",
    "image": "5917b6d371470efc-1280.jpg",
    "image_w": 1280,
    "image_h": 501,
-   "image_src": "https://imagepool.winsim.de/v2/page/index/angebote/v98909-page-index-angebote-dsl_banner/v98909-page-index-angebote-dsl_banner-q85-3600px.webp",
-   "image_kind": "angebot"
+   "image_src": "https://imagepool.winsim.de/v2/page/index/angebote/v98909-page-index-angebote-dsl_banner/v98909-page-index-angebote-dsl_banner-q85-3600px.webp"
   },
   {
    "id": "2a214fb50fa4f7b2",
@@ -36388,9 +36362,9 @@
     "depth": 1,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 43,
+   "score": 50,
    "score_reason": "Ein sehr attraktiver Monatspreis für ein solides Datenvolumen, allerdings fehlt im Text ein konkreter Referenz- oder Streichpreis.",
    "scored_at": "2027-01-01",
    "highlight": false,
@@ -36490,24 +36464,21 @@
    "id": "45a73e229a001726",
    "brand": "winSIM",
    "tier": 2,
-   "headline": "Unlimited on Demand Tarif-Aktion",
-   "description": "Der unbegrenzte Datentarif mit 30 GB Grundvolumen plus kostenlosen 1-GB-Zusatzschritten per Klick wird zum Sonderpreis von 19,99 € statt 34,99 € mtl. angeboten.",
+   "headline": "Unlimited on demand Tarif-Aktion mit unbegrenztem Datenvolumen",
+   "description": "Der Tarif mit unbegrenztem Datenvolumen bei Bedarf (30 GB fix plus unbegrenzt weiteres Highspeed-Volumen in 1-GB-Schritten per Klick) ist für 19,99 € statt 34,99 € monatlich erhältlich. Je nach Tarifvariante entfällt auch hier der Bereitstellungspreis.",
    "valid_until": "05.11. 11 Uhr",
    "url": "https://www.winsim.de/unbegrenztes-datenvolumen",
    "image_url": "https://imagepool.winsim.de/v2/base/facebook-og/facebook-og.png",
    "source_url": "https://www.winsim.de/",
    "first_seen": "2026-10-13",
-   "last_verified": "2026-12-27",
-   "status": "ausgelaufen",
+   "last_verified": "2027-01-02",
+   "status": "aktiv",
    "missed_checks": 2,
    "judged": {
     "lever": 1,
     "depth": 2,
     "mechanic": "preisnachlass",
-    "evidence": "Der unbegrenzte Datentarif mit 30 GB Grundvolumen plus kostenlosen 1-GB-Zusatzschritten per Klick wird zum Sonderpreis von 19,99 € statt 34,99 € mtl. angeboten.",
-    "evidence_ok": true,
-    "reason": "Durch den deutlichen Rabatt im Vergleich zum Normalpreis entsteht ein spürbarer wirtschaftlicher Vorteil.",
-    "basis": "469e9e7f03041f63",
+    "basis": "3d86632ffb9f21b4",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
@@ -36517,9 +36488,9 @@
     "depth": 2,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 0
    },
-   "score": 52,
+   "score": 48,
    "score_reason": "Durch den deutlichen Rabatt im Vergleich zum Normalpreis entsteht ein spürbarer wirtschaftlicher Vorteil.",
    "scored_at": "2026-12-28",
    "highlight": false,
@@ -36528,8 +36499,7 @@
    "image_w": 1280,
    "image_h": 459,
    "image_src": "https://imagepool.winsim.de/v2/page/index/v98687-page-index-unlimited-teaser/v98687-page-index-unlimited-teaser-q85-3600px.webp",
-   "image_kind": "angebot",
-   "stale_since": "2026-12-28"
+   "image_kind": "angebot"
   },
   {
    "id": "8b0069b8cd7281df",
@@ -36687,9 +36657,9 @@
     "depth": 1,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 0
    },
-   "score": 43,
+   "score": 40,
    "score_reason": "Der Tarif bietet viel Datenvolumen zu einem niedrigen Kurs, lässt sich ohne direkten Vergleichswert jedoch wirtschaftlich schwer beziffern.",
    "scored_at": "2027-01-01",
    "highlight": false,
@@ -36707,7 +36677,7 @@
    "source_url": "https://www.winsim.de/",
    "first_seen": "2026-10-15",
    "last_verified": "2027-01-01",
-   "status": "aktiv",
+   "status": "evtl. ausgelaufen",
    "missed_checks": 0,
    "judged": {
     "lever": 1,
@@ -36726,18 +36696,19 @@
     "depth": 2,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 52,
+   "score": 58,
    "score_reason": "Die Tarife locken mit reduzierten Grundpreisen und erlassenen Anschlusskosten, was einen klassischen, spürbaren Preisvorteil darstellt.",
    "scored_at": "2027-01-01",
    "highlight": false,
    "ended_since": "2026-12-29",
+   "image_kind": "motiv",
+   "stale_since": "2027-01-02",
    "image": "8df050c572019a9b-1280.jpg",
    "image_w": 1280,
    "image_h": 320,
-   "image_src": "https://imagepool.winsim.de/v2/page/index/intro_teaser/v109858-page-index-intro_teaser-Mobilfunktarife/v109858-page-index-intro_teaser-Mobilfunktarife-q85-5760px.webp",
-   "image_kind": "motiv"
+   "image_src": "https://imagepool.winsim.de/v2/page/index/intro_teaser/v109858-page-index-intro_teaser-Mobilfunktarife/v109858-page-index-intro_teaser-Mobilfunktarife-q85-5760px.webp"
   },
   {
    "id": "6e638db784567c52",
@@ -36995,9 +36966,9 @@
     "depth": 3,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 0
    },
-   "score": 60,
+   "score": 57,
    "score_reason": "Ein sehr großer Preisvorteil macht diesen großen Datentarif besonders attraktiv.",
    "scored_at": "2027-01-01",
    "highlight": false,
@@ -37127,11 +37098,11 @@
    "scored_at": "2027-01-01",
    "highlight": false,
    "ended_since": "2026-12-21",
-   "image": "5c620c9bd7b8da5a-1280.jpg",
+   "image_kind": "angebot",
+   "image": "1446e04e567abd32-1280.jpg",
    "image_w": 1280,
-   "image_h": 1657,
-   "image_src": "https://imagepool.winsim.de/v2/page/confi/v106603-page-confi-header-apple--mobile/v106603-page-confi-header-apple--mobile-q85-1920px.webp",
-   "image_kind": "angebot"
+   "image_h": 512,
+   "image_src": "https://imagepool.winsim.de/v2/page/confi/v106603-page-confi-header-apple/v106603-page-confi-header-apple-q85-3600px.webp"
   },
   {
    "id": "6918b04a88da59ed",
@@ -37416,18 +37387,18 @@
     "depth": 3,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 60,
+   "score": 67,
    "score_reason": "Die Kombination aus stark reduziertem Monatspreis und erlassener Anschlussgebühr generiert einen erheblichen und klar bezifferbaren Sparvorteil.",
    "scored_at": "2027-01-01",
    "highlight": false,
    "ended_since": "2026-12-28",
+   "image_kind": "motiv",
    "image": "a587ddf91aa45ca1-1280.jpg",
    "image_w": 1280,
    "image_h": 341,
-   "image_src": "https://imagepool.winsim.de/v2/page/landingpages/handytarife-handy/v70099-page-landingpages-handytarife-mit-handy-guenstige-handytarife-header/v70099-page-landingpages-handytarife-mit-handy-guenstige-handytarife-header-q85-3600px.webp",
-   "image_kind": "motiv"
+   "image_src": "https://imagepool.winsim.de/v2/page/landingpages/handytarife-handy/v70099-page-landingpages-handytarife-mit-handy-guenstige-handytarife-header/v70099-page-landingpages-handytarife-mit-handy-guenstige-handytarife-header-q85-3600px.webp"
   },
   {
    "id": "4b72977df9b85796",
@@ -37504,9 +37475,9 @@
     "depth": 3,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 60,
+   "score": 67,
    "score_reason": "Der massive Preisnachlass und der Erlass der Bereitstellungspreise erzeugen einen sehr hohen, klar bezifferbaren wirtschaftlichen Vorteil über die Laufzeit.",
    "scored_at": "2027-01-01",
    "highlight": false,
@@ -37548,9 +37519,9 @@
     "depth": 2,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 0
    },
-   "score": 52,
+   "score": 48,
    "score_reason": "Der halbiermäßige Preisnachlass bietet einen spürbaren finanziellen Vorteil.",
    "scored_at": "2027-01-01",
    "highlight": false,
@@ -37794,7 +37765,7 @@
    "source_url": "https://www.winsim.de/",
    "first_seen": "2026-10-27",
    "last_verified": "2026-12-31",
-   "status": "evtl. ausgelaufen",
+   "status": "ausgelaufen",
    "missed_checks": 1,
    "judged": {
     "lever": 1,
@@ -37819,7 +37790,7 @@
    "score_reason": "Der Tarif bietet günstige Einstiegspreise und teilweise reduzierte Anschlussgebühren, was einen kleinen, aber direkten Preisvorteil darstellt.",
    "scored_at": "2027-01-01",
    "highlight": false,
-   "ended_since": "2026-12-23",
+   "ended_since": "2027-01-02",
    "image": "8df050c572019a9b-1280.jpg",
    "image_w": 1280,
    "image_h": 320,
@@ -38362,9 +38333,9 @@
     "depth": 1,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 0
    },
-   "score": 43,
+   "score": 40,
    "score_reason": "Das flexible Datenkonzept zu einem festen Monatspreis bietet einen starken Leistungsumfang, lässt aber eine genaue Ersparnisangabe vermissen.",
    "scored_at": "2027-01-01",
    "highlight": false,
@@ -39895,9 +39866,9 @@
     "depth": 2,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 0
    },
-   "score": 52,
+   "score": 48,
    "score_reason": "Neben dem günstigeren Tarifpreis spart der Kunde auch die einmalige Anschlussgebühr.",
    "scored_at": "2027-01-01",
    "highlight": false,
@@ -39953,36 +39924,33 @@
    "id": "2572067d08c315b6",
    "brand": "winSIM",
    "tier": 2,
-   "headline": "5G-Mobilfunktarife mit Aktionsrabatten von 10 GB bis 60 GB",
-   "description": "Verschiedene 5G-Tarife mit Datenvolumen von 10 GB (ab 6,99 € mtl.), 20 GB (ab 8,99 € mtl.), 30 GB (ab 11,99 € mtl.) bis zu 60 GB (ab 12,99 € mtl.) sowie Allnet-Flat und EU-Roaming.",
+   "headline": "5G Mobilfunktarife mit Aktionsrabatten von 10 GB bis 60 GB",
+   "description": "Verschiedene 5G-Tarife mit Datenvolumina von 10 GB bis 60 GB sind für kurze Zeit beziehungsweise bis zum 05.01. um 11 Uhr im monatlichen Preis reduziert (z. B. 10 GB für 699 € statt 999 € oder 60 GB für 1299 € statt 2999 €). Je nach gewählter Vertragsvariante entfällt zudem der Bereitstellungspreis.",
    "valid_until": "05.01. 11 Uhr",
    "url": "https://www.winsim.de/",
    "image_url": "https://imagepool.winsim.de/v2/base/facebook-og/facebook-og.png",
    "source_url": "https://www.winsim.de/",
    "first_seen": "2026-12-15",
-   "last_verified": "2026-12-30",
-   "status": "ausgelaufen",
+   "last_verified": "2027-01-02",
+   "status": "aktiv",
    "missed_checks": 2,
    "judged": {
     "lever": 1,
-    "depth": 1,
+    "depth": 2,
     "mechanic": "preisnachlass",
-    "evidence": "5G-Tarife mit Datenvolumen von 10 GB (ab 6,99 € mtl.)",
-    "evidence_ok": true,
-    "reason": "Es handelt sich um klassische Aktionsrabatte auf Tarife mit verschiedenen Datenvolumenstufen.",
-    "basis": "d58daf9073ea4f1c",
+    "basis": "d8bfac9bdb62344b",
     "model": "google:gemini-3.5-flash-lite",
     "rubric_version": 2
    },
    "mechanic": "preisnachlass",
    "score_axes": {
     "lever": 1,
-    "depth": 1,
+    "depth": 2,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 43,
+   "score": 58,
    "score_reason": "Es handelt sich um klassische Aktionsrabatte auf Tarife mit verschiedenen Datenvolumenstufen.",
    "scored_at": "2026-12-31",
    "highlight": false,
@@ -39991,8 +39959,7 @@
    "image_h": 320,
    "image_src": "https://imagepool.winsim.de/v2/page/index/intro_teaser/v109858-page-index-intro_teaser-Mobilfunktarife/v109858-page-index-intro_teaser-Mobilfunktarife-q85-5760px.webp",
    "image_kind": "motiv",
-   "ended_since": "2027-01-01",
-   "stale_since": "2026-12-31"
+   "ended_since": "2027-01-01"
   },
   {
    "id": "9877e5c9b0401cb6",
@@ -40349,9 +40316,9 @@
     "depth": 3,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 0
    },
-   "score": 60,
+   "score": 57,
    "score_reason": "Der sehr hohe Preisnachlass wird durch einen Wegfall der Bereitstellungsgebühr ergänzt.",
    "scored_at": "2027-01-01",
    "highlight": false,
@@ -40426,9 +40393,9 @@
     "depth": 2,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 52,
+   "score": 58,
    "score_reason": "Die deutliche Reduzierung der monatlichen Grundgebühr sorgt für einen spürbaren und gut kalkulierbaren wirtschaftlichen Vorteil.",
    "scored_at": "2027-01-01",
    "highlight": false,
@@ -40507,17 +40474,17 @@
     "depth": 3,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 3
    },
-   "score": 60,
+   "score": 67,
    "score_reason": "Der enorme Rabatt auf die monatliche Grundgebühr in Kombination mit viel Datenvolumen bietet einen sehr großen finanziellen Vorteil.",
    "scored_at": "2027-01-01",
    "highlight": false,
-   "image": "5917b6d371470efc-1280.jpg",
+   "image_kind": "angebot",
+   "image": "6b9b4e0b1194f89b-1280.jpg",
    "image_w": 1280,
-   "image_h": 501,
-   "image_src": "https://imagepool.winsim.de/v2/page/index/angebote/v98909-page-index-angebote-dsl_banner/v98909-page-index-angebote-dsl_banner-q85-3600px.webp",
-   "image_kind": "angebot"
+   "image_h": 341,
+   "image_src": "https://imagepool.winsim.de/v2/page/landingpages/handytarife-handy/v57992-page-landingpages-handytarife-ohne-handy-guenstige-handytarife/v57992-page-landingpages-handytarife-ohne-handy-guenstige-handytarife-q85-3600px.webp"
   },
   {
    "id": "bf45061fc55a4e77",
@@ -40720,9 +40687,9 @@
     "depth": 1,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 0
    },
-   "score": 43,
+   "score": 40,
    "score_reason": "Der Tarif wird zu einem festen monatlichen Preis ohne expliziten Rabattvergleich angeboten.",
    "scored_at": "2027-01-01",
    "highlight": false,
@@ -40759,9 +40726,9 @@
     "depth": 1,
     "reach": 1,
     "momentum": 3,
-    "campaign": 1
+    "campaign": 0
    },
-   "score": 43,
+   "score": 40,
    "score_reason": "Großes Datenvolumen zum festen Monatspreis ohne ausgewiesenen Streichpreis.",
    "scored_at": "2027-01-01",
    "highlight": false,
@@ -40779,7 +40746,7 @@
    "source_url": "https://www.winsim.de/",
    "first_seen": "2027-01-01",
    "last_verified": "2027-01-01",
-   "status": "aktiv",
+   "status": "evtl. ausgelaufen",
    "missed_checks": 0,
    "judged": {
     "lever": 2,
@@ -40803,7 +40770,8 @@
    "score": 50,
    "score_reason": "Die generelle Hardware-Aktion bündelt verschiedene Top-Smartphones mit Tarifen, nennt jedoch nur Einstiegspreise ohne konkrete Ersparnisangabe.",
    "scored_at": "2027-01-01",
-   "highlight": false
+   "highlight": false,
+   "stale_since": "2027-01-02"
   }
  ]
 }
