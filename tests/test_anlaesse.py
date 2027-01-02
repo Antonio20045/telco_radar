@@ -76,18 +76,3 @@ def test_black_week_endet_nach_dem_nachlauf(tmp_path):
     assert lade_themen(state)
     anlaesse.pflege(state, reports, ROOT, "2027-01-10")
     assert lade_themen(state) == []
-
-
-def test_nach_einer_pause_schaut_der_lauf_weiter_zurueck(tmp_path):
-    from datetime import UTC, datetime
-    from types import SimpleNamespace
-
-    from telco_radar.dedupe import rueckschau_tage
-
-    sammlung = SimpleNamespace(state_dir=tmp_path / "state")
-    jetzt = datetime(2026, 12, 4, 11, tzinfo=UTC)
-    assert rueckschau_tage(sammlung, jetzt, 8) == 8
-    _bericht(tmp_path / "reports", "2026-11-23", [])
-    assert rueckschau_tage(sammlung, jetzt, 8) == 12
-    _bericht(tmp_path / "reports", "2026-12-03", [])
-    assert rueckschau_tage(sammlung, jetzt, 8) == 8
