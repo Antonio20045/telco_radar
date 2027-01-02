@@ -344,7 +344,14 @@ def _post_with_retries(url, payload, headers, retries, parse):
                 raise LLMModelUnavailable(f"model not available: {exc}")
             log.error("LLM call fatal (no retry): %s", str(exc)[:300])
             raise LLMFatalError(f"LLM fatal error: {exc}")
-        except (httpx.HTTPError, json.JSONDecodeError, KeyError, IndexError) as exc:
+        except (
+            httpx.HTTPError,
+            json.JSONDecodeError,
+            KeyError,
+            IndexError,
+            TypeError,
+            AttributeError,
+        ) as exc:
             last_err = exc
             elapsed = time.monotonic() - started
             if elapsed >= http_timeout() * LANGSAM_AB_ANTEIL_TIMEOUT:
