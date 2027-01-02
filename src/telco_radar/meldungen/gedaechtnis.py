@@ -64,9 +64,11 @@ class ReportedTopics:
             with path.open(encoding="utf-8") as datei:
                 for zeile in datei:
                     try:
-                        self.topics.append(json.loads(zeile))
+                        satz = json.loads(zeile)
                     except json.JSONDecodeError:
                         continue
+                    if isinstance(satz, dict):
+                        self.topics.append(satz)
 
     def recent(self) -> list[str]:
         """Die letzten Themen, älteste zuerst."""
