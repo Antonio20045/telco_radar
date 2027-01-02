@@ -313,7 +313,11 @@ def _ist_zahl(text: str) -> bool:
 
 
 def extract_json(text: str):
-    """Parse JSON from an LLM response, tolerating markdown fences."""
+    """Parse JSON from an LLM response, tolerating markdown fences.
+
+    Ein halbes Emoji (``\\ud83d`` allein) fällt dabei weg, es ließe sich nicht
+    speichern.
+    """
     text = text.strip()
     if text.startswith("```"):
         text = text.split("\n", 1)[1] if "\n" in text else text
@@ -322,4 +326,5 @@ def extract_json(text: str):
     start = min((i for i in (text.find("{"), text.find("[")) if i >= 0), default=-1)
     if start > 0:
         text = text[start:]
-    return json.loads(text)
+    sauber = json.dumps(json.loads(text), ensure_ascii=False).encode("utf-8", "ignore")
+    return json.loads(sauber)

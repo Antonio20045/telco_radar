@@ -74,14 +74,14 @@ def test_fehlen_die_young_tarife_gilt_das_geraet_als_nicht_gelesen(
 ):
     """Nur so bleiben seine Young-Preise von gestern stehen."""
     bericht = lies_shop("vodafone", _shop(), tmp_path, monkeypatch).bericht
-    gestoert = {"geraet": "Samsung Galaxy A17 5G", "ausgang": "fehler"}
-    assert gestoert in bericht["ausgaenge"]
+    (gestoert,) = bericht["ausgaenge"]
+    assert kurz(gestoert, "geraet", "ausgang") == ("Samsung Galaxy A17 5G", "fehler")
 
 
 def test_eine_gestoerte_geraeteseite_gilt_als_nicht_gelesen(tmp_path, monkeypatch):
     bericht = lies_shop("vodafone", _shop(detail=False), tmp_path, monkeypatch).bericht
-    gestoert = {"geraet": "Samsung Galaxy A17 5G", "ausgang": "fehler"}
-    assert gestoert in bericht["ausgaenge"]
+    (gestoert,) = bericht["ausgaenge"]
+    assert kurz(gestoert, "geraet", "ausgang") == ("Samsung Galaxy A17 5G", "fehler")
 
 
 def test_nennt_der_shop_mehr_geraete_als_er_auflistet_gilt_keines_als_weg(
@@ -90,4 +90,5 @@ def test_nennt_der_shop_mehr_geraete_als_er_auflistet_gilt_keines_als_weg(
     bericht = lies_shop(
         "vodafone", _shop(liste_nennt=99), tmp_path, monkeypatch
     ).bericht
-    assert {"ausgang": "fehler"} in bericht["ausgaenge"]
+    (liste,) = [a for a in bericht["ausgaenge"] if "geraet" not in a]
+    assert liste["ausgang"] == "fehler"
