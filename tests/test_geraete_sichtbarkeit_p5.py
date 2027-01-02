@@ -223,7 +223,7 @@ def test_buendel_ohne_listung_mit_einem_mestag_steht_im_katalog(tmp_path):
     Katalog-Detail-Eintrag an - auch für Bündel-Modelle ohne Listung:
     `listungen`/`zeilen` tragen genau diesen einen o2-Eintrag, ohne
     Barpreis (`preis` None), mit der Bündel-Angabe 45,00 €/Monat."""
-    root, state = _baue_buendel_modell(tmp_path, ["2026-09-15"])
+    root, state = _baue_buendel_modell(tmp_path, [HEUTE])
     g = geraete_view.aufbereiten(
         state, lade_quellen(root), lade_katalog(root), heute=HEUTE
     )
@@ -254,7 +254,7 @@ def test_buendel_ohne_listung_gerendert_mit_detail_ohne_link_und_notiz(tmp_path)
     Adapters (ein Eintrag je Anbieter/SKU, hier o2 mit der Bündel-
     Angabe) statt „ohne Details“ - die Bündel-Angebote selbst stehen
     weiter im Vergleichs-Reiter und im Radar (keine Doppel-Darstellung)."""
-    root, _ = _baue_buendel_modell(tmp_path, ["2026-09-15"])
+    root, _ = _baue_buendel_modell(tmp_path, [HEUTE])
     suppe, daten = _rendern(root)
 
     zeile = _katalog_zeile(suppe, _MID)
@@ -342,7 +342,7 @@ def test_wahl_knoten_traegt_die_neuen_modelle_mit_datum(tmp_path):
     Katalog-Zeilen - mit Titel und fruehestem Belegdatum (dasselbe Datum
     wie die Katalog-Zeile, keine zweite Rechnung). Der JS-Teil zeigt daraus
     den Hinweis am Suchfeld, wenn die Wahl selbst keinen Treffer hat."""
-    root, _ = _baue_buendel_modell(tmp_path, ["2026-09-15"])
+    root, _ = _baue_buendel_modell(tmp_path, [HEUTE])
     _, daten = _rendern(root)
 
     neu = daten.get("katalog_neu") or []
