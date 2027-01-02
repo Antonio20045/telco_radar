@@ -61,3 +61,12 @@ def test_ein_geraet_im_tarifpreis_bleibt_eine_benannte_luecke(tmp_path, monkeypa
     (karte,) = [z for z in zeilen if z["tarif_name"] == "FamilyCard XL"]
     assert kurz(karte, "geraet_monatsrate", "gesamtkosten_eur") == (None, None)
     assert "Geräterate" in karte["luecke"]
+
+
+def test_fehlen_die_young_tarife_gilt_das_geraet_als_nicht_gelesen(
+    tmp_path, monkeypatch
+):
+    """Nur so bleiben seine Young-Preise von gestern stehen."""
+    bericht = lies_shop("vodafone", _shop(), tmp_path, monkeypatch).bericht
+    gestoert = {"geraet": "Samsung Galaxy A17 5G", "ausgang": "fehler"}
+    assert gestoert in bericht["ausgaenge"]

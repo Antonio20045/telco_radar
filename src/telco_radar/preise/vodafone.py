@@ -24,6 +24,7 @@ import logging
 import re
 import time
 
+from telco_radar.angebot_ende import ANGEBOT_VOLLSTAENDIG
 from telco_radar.collect.geraete import vodafone  # noqa: E402
 from telco_radar.collect.geraete.basis import GeraeteAbrufFehler  # noqa: E402
 from telco_radar.tco_model import Buendel  # noqa: E402
@@ -132,6 +133,9 @@ def vodafone_lauf(
     stand["modelle_in_liste"] = len(adressen)
     # Die Anzahl, die der Shop selbst nennt - muss mit der Liste übereinstimmen.
     stand["anzahl_laut_shop"] = (daten.get("data") or {}).get("numberOfDevices")
+    if stand["anzahl_laut_shop"] != len(adressen):
+        # Die Liste ist unvollständig: Kein fehlendes Gerät gilt als weg.
+        stand["ausgaenge"].append({"ausgang": "fehler"})
     proben: dict = {"verworfen": [], "total_ok": 0, "total_fehlt": 0}
     stand["proben"] = proben
     out: list[tuple[Buendel, str]] = []
@@ -142,9 +146,11 @@ def vodafone_lauf(
             status, text = hole(url, kopfzeilen=kopfzeilen)
         except Exception as exc:  # noqa: BLE001 - ein Geraet darf den Lauf nicht stoppen
             lauf.luecke(f"{modell or vid}: Detailabruf gescheitert ({type(exc).__name__})")
+            stand["ausgaenge"].append({"geraet": modell, "ausgang": "fehler"})
             continue
         if not 200 <= status < 300:
             lauf.luecke(f"{modell or vid}: Detailabruf HTTP {status}")
+            stand["ausgaenge"].append({"geraet": modell, "ausgang": "fehler"})
             continue
         stand["modelle_gelesen"] += 1
         try:
@@ -158,6 +164,7 @@ def vodafone_lauf(
         roh = vodafone.lies_buendel(text, url)
         if not roh:
             lauf.luecke(f"{modell or vid}: keine Buendel in Detailantwort")
+            stand["ausgaenge"].append({"geraet": modell, "ausgang": "keine_zeilen"})
             continue
         try:
             gesetzt = vodafone.loese_tarifnamen(hole, kopfzeilen, roh, proben)
@@ -169,6 +176,9 @@ def vodafone_lauf(
             modell or vid,
             gesetzt,
         )
+        if not all(zeile.get(ANGEBOT_VOLLSTAENDIG) for zeile in roh):
+            # Ein Teil der Tarife (etwa Young) war heute nicht lesbar.
+            stand["ausgaenge"].append({"geraet": modell, "ausgang": "fehler"})
         for zeile in roh:
             if not str(zeile.get("tarif_name") or "").strip():
                 lauf.luecke("Vorschau ohne Tarifname (Tarifschnittstelle ohne Treffer)")
@@ -295,6 +305,7 @@ def main() -> int:
     stand = {
         "modelle_in_liste": 0,
         "modelle_gelesen": 0,
+        "ausgaenge": [],
         "anzahl_laut_shop": None,
         "hubpages": {},
         "geraeteliste": [],
@@ -317,7 +328,7 @@ def main() -> int:
         schreiber = csv.DictWriter(f, fieldnames=SPALTEN)
         schreiber.writeheader()
         schreiber.writerows(zeilen)
-    # Verworfene Sätze (Tor Regel 4: kein Sprung ohne Grund) - gruppiert nach
+    # Verworfene Sätze, gruppiert nach
     # Grund, mit je bis zu drei Beispiel-Modellen.
     proben = stand.get("proben") or {}
     verworfen: dict[str, dict] = {}
@@ -426,6 +437,7 @@ def main() -> int:
                 "machen - offen, bis ein Browser-Agent sie durchführt."
             ),
         },
+        "ausgaenge": stand["ausgaenge"],
         "fehler": lauf.fehler,
     }
     with open(TEILE / "vodafone.json", "w", encoding="utf-8") as f:

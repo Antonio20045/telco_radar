@@ -1,8 +1,8 @@
 """Ein Shop, der heute nicht lesbar ist, kostet nur die eigene Aktualität.
 
 Der echte Preislauf läuft in einem Wegwerf-Repo. Seine Rechen-, Zähl- und
-Zusammenführskripte sind echt; die Leser und das Tor brauchen Netz und
-sind durch kleine Skripte ersetzt, der Seitenbau durch seinen Exit-Code.
+Abgleichskripte sind echt; die Leser brauchen Netz und sind durch
+kleine Skripte ersetzt, der Seitenbau durch seinen Exit-Code.
 """
 
 from __future__ import annotations
@@ -20,7 +20,7 @@ import pytest
 WURZEL = Path(__file__).resolve().parents[1]
 DATEN = Path("outputs") / "poc-daten"
 RECHNEN = ("neu_berechnen", "berichte_neu_zaehlen", "zusammenfuehren")
-ECHT = ("lesen", "zeilen", *RECHNEN)
+ECHT = ("lesen", "zeilen", "abgleich", *RECHNEN)
 LESER = ("vodafone", "o2", "o2_nachmessen", "telekom_browser",
          "congstar", "congstar_einmalzahlung", "tarifwelt")
 ANBIETER = {"vodafone": "Vodafone", "o2": "o2", "telekom": "Telekom",
@@ -49,12 +49,6 @@ if ich in PLAN["scheitert"]:
 for endung in ("csv", "json"):
     frisch = TEILE.parents[2] / "frisch" / f"{stamm}.{endung}"
     (TEILE / frisch.name).write_bytes(frisch.read_bytes())
-"""
-TOR_ERSATZ = KOPF + """
-if PLAN["tor"] is None:
-    sys.exit(1)
-(TEILE.parent / "tor-ergebnis.json").write_text(json.dumps(PLAN["tor"]))
-sys.exit(1 if PLAN["tor"]["gescheiterte_anbieter"] else 0)
 """
 SEITE_ERSATZ = KOPF + """
 Path("seite-gebaut").touch()
@@ -121,7 +115,6 @@ def vorlage(tmp_path_factory):
             pfad=str(WURZEL / "src" / "telco_radar" / "preise" / f"{name}.py")))
     for name in LESER:
         (preise / f"{name}.py").write_text(LESER_ERSATZ)
-    (preise / "tor.py").write_text(TOR_ERSATZ)
     (bericht.parent / "__init__.py").write_text(
         PAKET.format(pfad=str(WURZEL / "src" / "telco_radar")))
     (bericht / "__init__.py").write_text("")
@@ -136,8 +129,6 @@ def vorlage(tmp_path_factory):
         subprocess.run([sys.executable, "-m", f"telco_radar.preise.{name}"], cwd=repo,
                        check=True, capture_output=True,
                        env=_umgebung(PYTHONPATH=str(repo / "src")))
-    # Das Ergebnis von gestern darf nie als das von heute gelten.
-    (repo / DATEN / "tor-ergebnis.json").write_text(json.dumps(_tor()))
     for befehl in (["init", "-q"], ["add", "."],
                    ["-c", "user.name=Test", "-c",
                     "user.email=test@example.invalid", "commit", "-qm", "x"]):
@@ -146,25 +137,14 @@ def vorlage(tmp_path_factory):
     return repo
 
 
-def _tor(gescheitert=(), weiter=(), eingebrochen=()):
-    return {"urteil": "ROT" if gescheitert else "GRÜN", "befunde": [],
-            "gescheiterte_anbieter": list(gescheitert),
-            "weitergefuehrt": list(weiter),
-            "eingebrochen": list(eingebrochen)}
-
-
-OHNE_BEFUND = _tor()
-
-
 @pytest.fixture
 def lauf(vorlage, tmp_path):
     repo = tmp_path / "repo"
     shutil.copytree(vorlage, repo)
 
-    def starte(scheitert=(), haengt=None, tor=OHNE_BEFUND, seite=0,
+    def starte(scheitert=(), haengt=None, seite=0,
                start=("preise_holen.py",)):
-        plan = {"scheitert": scheitert, "haengt": haengt, "tor": tor,
-                "seite": seite}
+        plan = {"scheitert": scheitert, "haengt": haengt, "seite": seite}
         ergebnis = subprocess.run(
             [sys.executable, *start], cwd=repo, capture_output=True,
             text=True, encoding="utf-8",
@@ -173,6 +153,12 @@ def lauf(vorlage, tmp_path):
 
     starte.repo = repo
     return starte
+
+
+def _committe(repo):
+    subprocess.run(["git", "-c", "user.name=Test", "-c",
+                    "user.email=test@example.invalid", "commit", "-qam", "x"],
+                   cwd=repo, check=True, env=_umgebung())
 
 
 def _verlauf(repo):
@@ -228,47 +214,49 @@ def test_haengt_ein_leser_bleibt_nur_sein_anbieter_von_gestern(lauf):
     _nur_dieser_bleibt_alt(lauf, code, ausgabe, "vodafone")
 
 
-def test_haelt_das_tor_einen_anbieter_zurueck_bleibt_nur_er_von_gestern(lauf):
-    # Eine Zeile steht zugleich unter weitergefuehrt: trotzdem nur einmal da.
-    alt = [z for z in _tabelle(lauf.repo) if z["anbieter"] == "o2"]
-    code, ausgabe = lauf(tor=_tor(["o2"], alt[:1]))
+def test_eine_unmoegliche_zeile_haelt_nur_ihren_anbieter_auf(lauf):
+    _schreibe_teil(lauf.repo / "frisch", "congstar", [
+        _zeile("congstar", "schwarz", HEUTE, "89.0")
+        | {"geraet_zuzahlung": "-89.0"}])
+    code, ausgabe = lauf()
+    _nur_dieser_bleibt_alt(lauf, code, ausgabe, "congstar")
+
+
+def test_ein_leser_ohne_eine_einzige_zeile_gilt_als_gescheitert(lauf):
+    datei = lauf.repo / "frisch" / "o2.csv"
+    datei.write_text(datei.read_text(encoding="utf-8").splitlines()[0] + "\n")
+    code, ausgabe = lauf()
     _nur_dieser_bleibt_alt(lauf, code, ausgabe, "o2")
 
 
-def test_weitergefuehrte_zeilen_stehen_mit_altem_datum_in_der_tabelle(lauf):
-    # o2 weiss fehlt heute, Vodafone schwarz steht mit neuem Preis da.
-    _schreibe_teil(lauf.repo / "frisch", "o2",
-                   [_zeile("o2", "schwarz", HEUTE, "89.0")])
-    alt = [z for z in _tabelle(lauf.repo)
-           if (z["anbieter"], z["farbe"]) in
-           {("o2", "weiss"), ("Vodafone", "schwarz")}]
-    code, ausgabe = lauf(tor=_tor(weiter=alt))
+def test_nicht_gelesenes_bleibt_stehen_und_wegfall_verschwindet(lauf):
+    nur_schwarz = [_zeile("o2", "schwarz", HEUTE, "89.0")]
+    _schreibe_teil(lauf.repo / "frisch", "o2", nur_schwarz)
+    (lauf.repo / "frisch" / "o2.json").write_text(json.dumps(
+        {"ausgaenge": [{"geraet": "Gerät A", "farbe": "weiss",
+                        "ausgang": "fehler"}]}))
+    _schreibe_teil(lauf.repo / "frisch", "vodafone",
+                   [_zeile("vodafone", "schwarz", HEUTE, "89.0")])
+    code, ausgabe = lauf()
     assert code == 0, ausgabe
     tabelle = _tabelle(lauf.repo)
     assert sorted((z["anbieter"], z["farbe"], z["abgerufen_am"],
                    z["geraet_zuzahlung"]) for z in tabelle
                   if z["anbieter"] in ("o2", "Vodafone")) == [
-        ("Vodafone", "schwarz", GESTERN, "99.0"),
-        ("Vodafone", "weiss", HEUTE, "89.0"),
+        ("Vodafone", "schwarz", HEUTE, "89.0"),
         ("o2", "schwarz", HEUTE, "89.0"),
         ("o2", "weiss", GESTERN, "99.0")]
-    assert len(tabelle) == 10
     zusammenfassung = json.loads(
         (lauf.repo / DATEN / "zusammenfassung-alle.json").read_text(
             encoding="utf-8"))
-    assert zusammenfassung["zeilen_gesamt"] == 10
+    assert zusammenfassung["zeilen_gesamt"] == len(tabelle) == 9
 
 
-@pytest.mark.parametrize("plan", [
-    pytest.param({"tor": _tor(["alle"])}, id="Tor hält alle zurück"),
-    pytest.param({"tor": None}, id="Tor ohne Ergebnis"),
-    pytest.param({"scheitert": ALLE_LESER}, id="alle fünf Leser gescheitert"),
-    pytest.param({"tor": _tor(ANBIETER)}, id="Tor nennt alle fünf"),
-])
-def test_ohne_brauchbare_preise_bricht_der_lauf_ab(lauf, plan):
-    code, ausgabe = lauf(**plan)
+def test_ohne_brauchbare_preise_bricht_der_lauf_ab(lauf):
+    code, ausgabe = lauf(scheitert=ALLE_LESER)
     assert code == 1, ausgabe
     assert not (lauf.repo / "seite-gebaut").exists()
+    assert _verlauf(lauf.repo) == {}
 
 
 @pytest.mark.parametrize("seite, erwartet", [
@@ -294,9 +282,7 @@ def test_geaenderte_rechenregel_haelt_alte_zeilen_nicht_auf(lauf):
     richtig = zeilen[0]["gesamtkosten_eur"]
     _schreibe_teil(datei.parent, "o2",
                    [z | {"gesamtkosten_eur": "1.0"} for z in zeilen])
-    subprocess.run(["git", "-c", "user.name=Test", "-c",
-                    "user.email=test@example.invalid", "commit", "-qam", "x"],
-                   cwd=lauf.repo, check=True, env=_umgebung())
+    _committe(lauf.repo)
     code, ausgabe = lauf(scheitert=["o2"])
     _nur_dieser_bleibt_alt(lauf, code, ausgabe, "o2")
     assert {z["gesamtkosten_eur"] for z in _tabelle(lauf.repo)
@@ -304,9 +290,15 @@ def test_geaenderte_rechenregel_haelt_alte_zeilen_nicht_auf(lauf):
 
 
 def test_ein_massenwegfall_wird_veroeffentlicht_und_endet_rot(lauf):
-    code, ausgabe = lauf(tor=_tor(eingebrochen=["telekom"]))
+    viele = [_zeile("telekom", f"farbe {n}", GESTERN, "99.0")
+             | {"tarif_name": f"Tarif {n}"} for n in range(120)]
+    _schreibe_teil(lauf.repo / DATEN / "teile", "telekom", viele)
+    _committe(lauf.repo)
+    _schreibe_teil(lauf.repo / "frisch", "telekom",
+                   [z | {"abgerufen_am": HEUTE} for z in viele[:60]])
+    code, ausgabe = lauf()
     assert code == 3, ausgabe
-    assert _stand(lauf.repo) == _nur_alt()
+    assert sorted(_stand(lauf.repo)["telekom"]) == [GESTERN] * 60 + [HEUTE] * 60
     assert "::warning::telekom" in ausgabe
 
 
@@ -320,8 +312,3 @@ def test_jeder_lauf_bewahrt_seine_tabelle_unter_dem_messtag_auf(lauf):
     assert _verlauf(lauf.repo) == {
         GESTERN: b"Preise von gestern",
         HEUTE: (lauf.repo / DATEN / "tabelle-alle.csv").read_bytes()}
-
-
-def test_ohne_brauchbare_preise_entsteht_kein_messtag(lauf):
-    lauf(tor=_tor(["alle"]))
-    assert _verlauf(lauf.repo) == {}
