@@ -22,8 +22,10 @@ import yaml
 from telco_radar import pipeline
 from telco_radar.analyze import bewertung, einordnung, llm, llm_sitzung, themen_store
 from telco_radar.analyze.takt import Takt
+from telco_radar.collect import http
 from telco_radar.config import load_config
 from telco_radar.models import Item
+from telco_radar.report import bilder
 
 REPO = Path(__file__).parents[1]
 TAG = datetime(2026, 12, 1, 11, tzinfo=UTC)
@@ -168,6 +170,8 @@ def ki(monkeypatch) -> Ki:
     monkeypatch.setenv("LLM_API_BASE", "https://ki.test")
     monkeypatch.setenv("LLM_API_KEY", "platzhalter")
     monkeypatch.setattr(llm_sitzung.LlmSitzung, "_aktiv", None)
+    for netz in (http, bilder):
+        monkeypatch.setattr(netz, "TRANSPORT", None)
     return ki
 
 
