@@ -99,7 +99,7 @@ def schaetzung_html(satz: dict | None, mess: dict, serien: dict) -> str:
         serie, tage = serien.get(anbieter), mess.get(anbieter)
         if not serie or not tage:
             continue
-        if not notbremse.zaehlt(tage.get(serie[-1][0]) or {}):
+        if not notbremse.zaehlt_am_tag(tage.get(serie[-1][0]) or {}):
             continue
         eigene = [k for k in karten if k["anbieter"] == anbieter]
         zahl, zeile = _euro0(serie[-1][1]), zeilen.get(anbieter)
