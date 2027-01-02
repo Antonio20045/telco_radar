@@ -37,7 +37,6 @@ from pathlib import Path
 from .. import rechenweise
 from ..tco_model import zeitraum_vergleichbar
 from . import geraete_notbremse, geraete_rechenweg, geraete_zeitreihe
-from . import geraete_preisposition_preise as preise
 from .anbieter_farben import legendenname, slug_fuer
 from .geraete_hersteller_modelle import aktuelle_geraete
 from .geraete_hersteller_punkte import MASSE, achse, ergaenze, zelle_werte
@@ -171,7 +170,6 @@ def berechne(
     return {
         "stand": stand,
         "modelle": modelle,
-        "basis": [preise.eigen_zustand(modell_je_id.get(m["id"])) for m in modelle],
         "ohne": ohne,
         "tarife": {a: sorted(t) for a, t in tarife.items()},
         "tage": tage,
@@ -349,7 +347,6 @@ def aufbereiten(messungen: dict | None, tco: dict, katalog, heute: str) -> dict:
             {"name": w, "text": f"{legendenname(w)}: kein {LAUFZEIT}-Monats-Preis"}
             for w in ohne_wb
         ],
-        "basis": rechnung["basis"],
         "zeilen": zeilen,
         "modelle": len(rechnung["modelle"]),
         "erklaerung": erklaerung(rechnung["tarife"], spalten, ohne_wb, nur_ohne),

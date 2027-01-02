@@ -15,12 +15,9 @@ liest den letzten gemessenen Preis je Anbieter aus dem Preisverlauf.
 from __future__ import annotations
 
 from .anbieter_farben import slug_fuer
-from .geraete_preisposition_preise import BAND, basis_luecke, kopf_satz
 from .geraete_tco_band import band_label
 
 SCHWELLE_PROZENT = 10.0
-STUFEN_FOLGE = ("xs", "s", "m", "l", "xl")
-"""Leiterfolge der Tarifstufen, wenn die Seite keinen Katalog der Bänder mitgibt."""
 
 NICHTS_VERGLEICHBAR = (
     "Kein Vergleich: kein Gerät hat Preise von Vodafone und einem Wettbewerber."
@@ -139,42 +136,12 @@ def listen(geraete: dict) -> dict:
 
     Lässt sich nichts vergleichen, ist die Liste leer und `tarif_luecke` oder
     `geraet_luecke` (nur dann im Ergebnis) nennt den Grund: eine 0 hieße
-    „Vodafone ist nirgends teurer“ und wäre keine Messung. Mit Tarif gilt das auch,
-    wenn Vodafone im Referenzband bei zu vielen Geräten nicht mehr anbietet
-    (`basis_luecke`, `MIN_BASIS_PROZENT`)."""
+    „Vodafone ist nirgends teurer“ und wäre keine Messung."""
     modelle = geraete.get("katalog_modelle") or []
     einzeln = ((geraete.get("verlauf") or {}).get("geraete")) or []
     teil = {"geraet": einzelgeraet(einzeln), "schwelle": SCHWELLE_PROZENT}
     if not any(_einzelpreise(g) for g in einzeln):
         teil["geraet_luecke"] = NICHTS_VERGLEICHBAR
-    luecke = basis_luecke(
-        m["tco_vodafone_basis"] for m in modelle if m.get("tco_vodafone_basis")
-    )
-    if luecke:
-        stufen, tag = _luecken_stufen(modelle, geraete, luecke)
-        satz = kopf_satz({**luecke, "zuletzt": tag}, stufen)
-        return {**teil, "tarif": [], "tarif_luecke": satz}
     if not any(m.get("tco_vodafone_teurer") for m in modelle):
         return {**teil, "tarif": [], "tarif_luecke": NICHTS_VERGLEICHBAR}
     return {**teil, "tarif": mit_tarif(modelle)}
-
-
-def _luecken_stufen(
-    modelle: list[dict], geraete: dict, luecke: dict
-) -> tuple[list[str], str | None]:
-    """Die Stufen, bei denen Vodafone nicht mehr anbietet (`basis_luecke` je Stufe, die
-    Referenzstufe ist die ausgelöste Lücke), in Leiterfolge, und der jüngste Tag der
-    letzten Nennung über alle diese Stufen."""
-    katalog = (geraete.get("tco") or {}).get("baender_katalog") or []
-    folge = [b["key"] for b in katalog] or list(STUFEN_FOLGE)
-    je_band: dict[str, list[dict]] = {}
-    for m in modelle:
-        for band, zustand in (m.get("tco_vodafone_basis_je_band") or {}).items():
-            je_band.setdefault(band, []).append(zustand)
-    luecken = {BAND: luecke}
-    for band, zustaende in je_band.items():
-        if band != BAND and (lz := basis_luecke(zustaende)):
-            luecken[band] = lz
-    stufen = sorted(luecken, key=lambda b: (folge.index(b) if b in folge else 99, b))
-    tage = [str(lz["zuletzt"]) for lz in luecken.values() if lz.get("zuletzt")]
-    return stufen, max(tage) if tage else None

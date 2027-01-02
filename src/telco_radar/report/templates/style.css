@@ -6417,7 +6417,6 @@ a.ki-k1-pille:hover{border-color:var(--ink)}
 .gr-pp-legende--null .gr-pp-nullmarke{display:inline-block;flex:none;width:3px;height:14px;background:var(--red)}
 .gr-pp-spanne[hidden]{display:none}
 .gr-hm-ohne{margin:12px 0 0;font:500 13px var(--sans);color:var(--ink-3)}
-.gr-hm-basis{margin:12px 0 18px;color:var(--ink-2)}
 /* RUHIGER-RUNDE2-1717 Aufgabe 2: die Spaltenbreite wuchs von 358px auf
    460px, damit der gekuerzte Einzeiler ("Anbieter: gemessen TT.MM.JJJJ -
    n von m Preisen") bei normaler Fensterbreite nicht umbricht und doch

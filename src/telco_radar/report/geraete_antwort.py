@@ -10,10 +10,8 @@ from __future__ import annotations
 
 from ..tco_model import TCO_HORIZONT
 from . import geraete_notbremse as notbremse
-from . import geraete_preisstand
 from .geraete_laufzeit import NICHT_ERFASST, ansicht, schnitt_anzeige, zeitraum
 from .geraete_rechenweg import EIGEN, _datum_de, _esc, euro
-from .geraete_tco_band import band_label
 from .geraete_tco_karten import kurz_datum
 from .geraete_zeitraum_wort import zeitraum_text, zeitraum_wort
 
@@ -241,9 +239,6 @@ def _vodafone_fehlt(modell: dict, band: str, laufzeit: int) -> str:
         return f" — Vodafone ist mit {laufzeit} Raten {NICHT_ERFASST}."
     if not any(k.get("band") == band for k in eigene):
         return f" — Vodafone führt in diesem Band kein Bündel mit {laufzeit} Raten."
-    im_band = [k for k in eigene if k.get("band") == band]
-    if all(geraete_preisstand.nicht_mehr_im_angebot(k) for k in im_band):
-        return f" — Vodafone bietet Band {band_label(band)} derzeit nicht an."
     return f" — Vodafone mit {laufzeit} Raten ohne Zahl."
 
 

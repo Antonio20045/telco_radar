@@ -9,7 +9,7 @@ des Diagramms „Preispositionierung“ (Tarif M, 24 Monate, geprüft)."""
 from __future__ import annotations
 
 from . import geraete_teurer
-from .geraete_preisposition_preise import eigen_zustand, preise_je_anbieter
+from .geraete_preisposition_preise import preise_je_anbieter
 from .geraete_tco_grafik import euro
 
 NAEHERUNG = "≈"
@@ -65,15 +65,4 @@ def ergaenze(felder: dict, modell_tco: dict | None) -> dict:
         "tco_vodafone_teurer": geraete_teurer.vergleich_m(
             preise_je_anbieter(modell_tco)
         ),
-        "tco_vodafone_basis": eigen_zustand(modell_tco),
-        "tco_vodafone_basis_je_band": {
-            band: eigen_zustand(modell_tco, band)
-            for band in sorted(
-                {
-                    k["band"]
-                    for k in (modell_tco or {}).get("karten") or []
-                    if k.get("band")
-                }
-            )
-        },
     }
