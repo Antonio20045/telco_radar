@@ -15,7 +15,7 @@ from collections import Counter, defaultdict
 from collections.abc import Callable
 from functools import partial
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import TypeVar
 
@@ -24,7 +24,7 @@ from .analyze import ctm as ctm_mod
 from .analyze import llm, llm_frei
 from .analyze import einordnung as einordnung_mod
 from .analyze.llm import llm_available, active_backend
-from .analyze.takt import Takt
+from .analyze.takt import Takt, protokoll
 from .collect.quellenabruf import zugang
 from . import meldungen
 from .config import Config, load_config
@@ -478,6 +478,31 @@ def _abgesichert(aufgabe: Callable[[], T], bei_fehler: Callable[[Exception], T])
         return bei_fehler(exc)
 
 
+def _themenseiten(
+    highlights: list[dict],
+    root: Path,
+    heute: date,
+    modelle: Modelle | None,
+    takt: Takt,
+) -> None:
+    """Führt erkannte Themen und feste Anlässe nach; ohne Modelle ohne neue Themen."""
+    stand, berichte = root / "data/state", root / "data/reports"
+    frage = None
+    if modelle:
+        modell = modelle.editor or modelle.analyst
+        frage = partial(llm.complete, model=modell, max_tokens=ANTWORT_TOKENS)
+    takt.abgesichert(
+        lambda: meldungen.pflege_themen(highlights, stand, berichte, heute, frage),
+        protokoll("Themenseiten nicht gepflegt: %s", None),
+    )
+    takt.abgesichert(
+        lambda: meldungen.pflege_anlaesse(
+            highlights, stand, berichte, heute, root / "config/anlaesse.yaml"
+        ),
+        protokoll("Anlässe nicht gepflegt: %s", None),
+    )
+
+
 def _vorsortieren(
     bereiche: dict[str, list[Item]],
     cfg: Config,
@@ -591,13 +616,15 @@ def _analysieren(
     by_url = {i.url: i for i in neuheit.new_items}
     meldungen.ergaenze_herkunft(bewertung.urteil, neuheit.new_items, buendel.ereignisse)
     alle_highlights = _bilder(regional, root, takt.stoppuhr, takt.phase)
-    einordnung_mod.themen_und_moves(
-        regional,
-        cfg,
-        (state_dir, root / "data" / "reports", today_iso),
-        (modelle.editor or modelle.analyst, modelle.mechanik),
-        mit_llm,
+    _themenseiten(
+        [h for r in regional.values() for h in r.get("highlights", [])],
+        cfg.root,
+        date.fromisoformat(today_iso),
+        modelle if mit_llm else None,
         takt,
+    )
+    einordnung_mod.moves(
+        regional, cfg, state_dir, today_iso, modelle.mechanik, mit_llm, takt
     )
     return Analyse(
         vorsortierung,

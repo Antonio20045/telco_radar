@@ -29,7 +29,7 @@ from .differentiation import DIFF_THEMES
 from .thema import build_thema_view
 from .wettbewerb import anker as _wb_anker, build_wettbewerb_view
 from ..analyze import ctm, geraete_pruefkennzahlen
-from ..analyze import ki_inhalte, ki_modelle, themen_store
+from ..analyze import ki_inhalte, ki_modelle
 from ..analyze.diff_curator import DiffStore
 from ..analyze.begriffe import (
     MECHANICS as PROMO_MECHANICS,
@@ -44,7 +44,8 @@ from ..textwerkzeug import (
     slug as _tw_slug,
     wortmenge as _wortmenge,
 )
-from .. import aktionen, bild_quellen as bild_quellen_mod, lieferzeit, stil_seiten
+from .. import aktionen, bild_quellen as bild_quellen_mod, lieferzeit, meldungen
+from .. import stil_seiten
 
 _DIFF_COLOR = {t["key"]: t["color"] for t in DIFF_THEMES}
 
@@ -1132,7 +1133,7 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
                         h.pop(feld, None)
     state_dir = reports_dir.parent / "state"
     ausfaelle.extend(geraete_belege.installiere(env, state_dir, reports))
-    themen = themen_store.lade_themen(state_dir)
+    themen = meldungen.lade_themen(state_dir)
     for thema in themen:
         for item in thema.get("items") or []:
             if item.get("image") and item["image"] not in vorhandene_bilder:
