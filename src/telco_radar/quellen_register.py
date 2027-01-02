@@ -61,7 +61,7 @@ class Quelleneintrag:
     fehlserie: int = 0
     quarantaene_seit: str = ""
     quarantaene_grund: str = ""
-    seit_probe: int = 0
+    laeufe_seit_abruf: int = PROBE_ALLE_LAEUFE
 
     @property
     def in_quarantaene(self) -> bool:
@@ -101,7 +101,7 @@ class Quellenregister:
         e = self.eintraege.get(url)
         if e is None or not e.in_quarantaene:
             return True
-        return e.seit_probe >= PROBE_ALLE_LAEUFE
+        return e.laeufe_seit_abruf >= PROBE_ALLE_LAEUFE
 
     def stillgelegte(self) -> list[Quelleneintrag]:
         return [e for e in self.eintraege.values() if e.in_quarantaene]
@@ -115,10 +115,9 @@ class Quellenregister:
     ) -> dict:
         """Ein Laufergebnis einarbeiten. Liefert eine Zusammenfassung.
 
-        `ergebnisse` sind die source_results der Sammelphase. Quellen, die in
-        diesem Lauf gar nicht abgerufen wurden (Quarantaene ohne Bewaehrung),
-        stehen nicht darin - sie bekommen trotzdem ihren Zaehler hochgesetzt,
-        sonst kaeme ihr Bewaehrungsabruf nie.
+        `ergebnisse` sind die source_results der Sammelphase. Uebersprungene
+        Quellen stehen mit Status `quarantaene` darin; fuer sie zaehlt nur
+        `laeufe_seit_abruf` hoch, sonst kaeme ihr Bewaehrungsabruf nie.
         """
         neu_stillgelegt: list[str] = []
         rehabilitiert: list[str] = []
@@ -126,7 +125,7 @@ class Quellenregister:
 
         for rec in ergebnisse:
             url = rec.get("url") or ""
-            if not url:
+            if not url or rec.get("status") == "quarantaene":
                 continue
             abgerufen.add(url)
             e = self.eintraege.get(url)
@@ -138,6 +137,7 @@ class Quellenregister:
             e.kind = rec.get("kind") or e.kind
             e.region = rec.get("region") or e.region
             e.letzter_lauf = heute
+            e.laeufe_seit_abruf = 0
             e.laeufe += 1
             e.meldungen_gesamt += int(rec.get("count") or 0)
             e.neu_gesamt += int(rec.get("new") or 0)
@@ -147,14 +147,12 @@ class Quellenregister:
                 e.erfolge += 1
                 e.letzter_erfolg = heute
                 e.fehlserie = 0
-                e.seit_probe = 0
                 if e.in_quarantaene:
                     e.quarantaene_seit = ""
                     e.quarantaene_grund = ""
                     rehabilitiert.append(url)
             else:
                 e.fehlserie += 1
-                e.seit_probe = 0
                 if not e.in_quarantaene and e.fehlserie >= quarantaene_nach:
                     e.quarantaene_seit = heute
                     e.quarantaene_grund = (
@@ -171,7 +169,7 @@ class Quellenregister:
 
         for url, e in self.eintraege.items():
             if url not in abgerufen and e.in_quarantaene:
-                e.seit_probe += 1
+                e.laeufe_seit_abruf += 1
 
         for url, angaben in (quellen_der_config or {}).items():
             e = self.eintraege.get(url)

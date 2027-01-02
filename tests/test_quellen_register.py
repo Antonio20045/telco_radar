@@ -226,6 +226,32 @@ def test_sammelphase_ueberspringt_stillgelegte_quellen(monkeypatch, tmp_path):
     assert status["https://tot.de/feed"] == "quarantaene"
 
 
+def test_sammelphase_fragt_eine_stillgelegte_quelle_nach_zehn_laeufen_wieder(
+    monkeypatch, tmp_path
+):
+    """Die Sammelphase meldet uebersprungene Quellen mit Status `quarantaene`. Bis
+    02.01.2027 zaehlte das als Abruf, und 40 Quellen kamen nie zurueck."""
+    import telco_radar.collect as collect_mod
+
+    abrufe = []
+    monkeypatch.setattr(collect_mod, "collect_rss", lambda *a, **k: abrufe.append(1) or [])
+    r = Quellenregister(tmp_path / "reg.json")
+    url = "https://tot.de/feed"
+    for _ in range(6 + PROBE_ALLE_LAEUFE + 1):
+        _, results = collect_all(_Cfg([url]), register=r, jetzt=JETZT)
+        r.verbuche_lauf(results, "2026-08-01")
+    assert len(abrufe) == 6 + 1
+    assert r.eintrag(url).laeufe == 6 + 1
+
+
+def test_bestand_aus_der_zeit_ohne_wiederholung_wird_sofort_gefragt(tmp_path):
+    pfad = tmp_path / "reg.json"
+    alt = {"url": "https://a.de/feed", "quarantaene_seit": "2026-08-07"}
+    alt["seit_probe"] = 0
+    pfad.write_text(json.dumps({"quellen": {alt["url"]: alt}}), encoding="utf-8")
+    assert Quellenregister(pfad).wird_abgerufen(alt["url"])
+
+
 def test_ohne_register_wird_nichts_uebersprungen(monkeypatch):
     import telco_radar.collect as collect_mod
 
