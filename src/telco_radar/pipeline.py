@@ -27,12 +27,19 @@ from .analyze import einordnung as einordnung_mod
 from .analyze import vorsortierung as vorsortierung_mod
 from .analyze.llm import llm_available, active_backend
 from .analyze.takt import Takt
-from .collect import collect_all, tag_news_regions
+from .collect.quellenabruf import zugang
 from .config import Config, load_config
-from .dedupe import ReportedTopics, SeenStore, filter_fresh, rueckschau_tage
+from .meldungen import (
+    STILLGELEGT,
+    Quellenregister,
+    ReportedTopics,
+    SeenStore,
+    filter_fresh,
+    rueckschau_tage,
+    sammle,
+)
 from .models import Item
 from .naehte import PRODUKTION, Naehte
-from .quellen_register import Quellenregister, quellen_der_config
 from .report import bilder as report_bilder
 from .report.ausfall import Ausfall
 from . import veroeffentlichen, zusatzstufen
@@ -471,12 +478,11 @@ def _sammeln(
     tc = stoppuhr()
     state_dir = root / "data" / "state"
     register = Quellenregister(state_dir / "quellen_register.json")
-    items, source_results = collect_all(cfg, register=register, jetzt=jetzt)
-    tag_news_regions(items, cfg.operators)
+    items, source_results = sammle(cfg, zugang(cfg.settings), register, jetzt)
     zusatz, bilanzen = _zusatzsammler(root, cfg.settings, ct_modell, jetzt)
     items.extend(zusatz)
     sammlung = Sammlung(items, source_results, register, bilanzen, state_dir)
-    n_quarantaene = sammlung.zaehle("quarantaene")
+    n_quarantaene = sammlung.zaehle(STILLGELEGT)
     phase(
         "Sammeln",
         stoppuhr() - tc,
@@ -506,7 +512,9 @@ def _nur_neues(
     td = stoppuhr()
     seen = SeenStore(sammlung.state_dir / "seen.jsonl")
     first_run = len(seen) == 0
-    lookback = lookback_days or rueckschau_tage(sammlung, jetzt, cfg.lookback_days)
+    lookback = lookback_days or rueckschau_tage(
+        sammlung.state_dir.parent / "reports", jetzt.date(), cfg.lookback_days
+    )
     new_items = filter_fresh(seen.filter_new(sammlung.items), lookback, jetzt)
     neu_je_quelle: dict[str, int] = defaultdict(int)
     for i in new_items:
@@ -514,14 +522,8 @@ def _nur_neues(
     for rec in sammlung.source_results:
         rec["new"] = neu_je_quelle.get(rec["url"], 0)
     register_zusammenfassung = sammlung.register.verbuche_lauf(
-        sammlung.source_results,
-        jetzt.date().isoformat(),
-        quarantaene_nach=int(
-            cfg.settings.get("quellen_quarantaene_nach_laeufen", 6) or 6
-        ),
-        quellen_der_config=quellen_der_config(cfg),
+        sammlung.source_results, jetzt.date().isoformat(), cfg
     )
-    sammlung.register.speichern()
     phase(
         "Nur Neues",
         stoppuhr() - td,

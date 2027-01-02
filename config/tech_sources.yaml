@@ -65,7 +65,7 @@ themen:
       # der EU entscheidet mit, welches Modell ueberhaupt in einen Tarif oder
       # in den Kundenservice darf.
       - {name: "Mistral AI", type: rss, url: "https://mistral.ai/news/rss", herkunft: "Breitensuche (Kandidatenpfad)", abgenommen: "2026-08-05"}
-      - {name: "Anthropic", type: newsroom, url: "https://www.anthropic.com/news", item_selector: "article"}
+      - {name: "Anthropic", type: newsroom, url: "https://www.anthropic.com/news", item_selector: "article article, [data-expanded]"}
       # Microsofts offizieller Azure-Blog. blogs.microsoft.com/ai ist seit
       # 2026 abgeschaltet (HTTP 410); hier laufen die Telco-relevanten
       # Meldungen ("AT&T and Microsoft scale trillion-token workloads").
@@ -276,7 +276,7 @@ themen:
       # ausgerechnet fuer den Markt, in dem die Kollegin arbeitet. Der Grund
       # war technisch: der Feed traegt WEDER pubDate NOCH dc:date, damit galten
       # alle 50 Meldungen als undatiert, und undatiert heisst unsichtbar
-      # (Kriterium 3). Seit collect/rss.py das Datum notfalls aus dem LINK
+      # (Kriterium 3). Seit meldungen/feed.py das Datum notfalls aus dem LINK
       # liest (/Pressemitteilungen/DE/2026/20260806_...), sind es 10 von 10.
       #
       # BEWUSST der Pressemitteilungs-Feed und NICHT "Aktuelles": letzterer

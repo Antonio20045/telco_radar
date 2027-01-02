@@ -26,7 +26,7 @@ from bs4 import BeautifulSoup
 from telco_radar import pipeline
 from telco_radar.collect import http, newsroom_js
 from telco_radar.config import load_config
-from telco_radar.dedupe import SeenStore
+from telco_radar.meldungen import SeenStore
 from telco_radar.report import geraete_bewegung
 
 REPO = Path(__file__).parents[1]

@@ -75,7 +75,7 @@ def test_ohne_ausfall_ist_nichts_ungelesen(monkeypatch):
 
 def test_pipeline_haelt_ungelesene_meldungen_aus_dem_seen_store(tmp_path):
     """Der Schutz muss am Ende im Seen-Store ankommen, nicht nur im Ergebnis."""
-    from telco_radar.dedupe import SeenStore
+    from telco_radar.meldungen import SeenStore
 
     alle = _items(45)
     ungelesen = {i.id for i in alle[15:30]}
