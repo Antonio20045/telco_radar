@@ -5,7 +5,7 @@ import re
 from base64 import b64decode
 
 import pytest
-from preislauf import antwort, kurz, lies_shop
+from preislauf import Antwort, antwort, kurz, lies_shop
 
 MITSCHNITT = json.loads(antwort("o2_vertiefung_iphone17pro.json.gz"))
 YOUNG = json.loads(antwort("o2_young_iphone18pro_20261123.json.gz"))
@@ -132,8 +132,9 @@ def iphone_18(tmp_path, monkeypatch):
         einstieg = IPHONE_18.replace("ratenzahlung=24", "ratenzahlung=36")
         seiten = {einstieg: YOUNG["seiten"][IPHONE_18]} | (stattdessen or {})
         shop = _shop(YOUNG["seiten"], json.loads(katalog), seiten)
-        zeilen = lies_shop("o2", shop, tmp_path, monkeypatch).zeilen
-        return [z for z in zeilen if z["kundengruppe"] == "young"]
+        ergebnis = lies_shop("o2", shop, tmp_path, monkeypatch)
+        lauf.ausgaenge = ergebnis.bericht["ausgaenge"]
+        return [z for z in ergebnis.zeilen if z["kundengruppe"] == "young"]
 
     return lauf
 
@@ -212,3 +213,19 @@ def test_eine_fruehere_messung_gilt_weiter_und_nur_fuer_ihren_tarif(
         z["tarif_id"] for z in iphone_18() if z["anschlusspreis"] == "11.11"
     }
     assert mit_altem_wert == {"o2-mobile-l-junge-leute"}
+
+
+def test_eine_gestoerte_young_seite_gilt_als_nicht_gelesen(iphone_18):
+    """Nur so bleiben die Young-Preise des Geräts von gestern stehen."""
+    assert iphone_18({YOUNG["young_url"]: ""}) == []
+    assert ("Apple iPhone 18 Pro", "young", "fehler") in {
+        (a.get("geraet"), a.get("kundengruppe"), a["ausgang"])
+        for a in iphone_18.ausgaenge
+    }
+
+
+def test_wehrt_o2_mittendrin_ab_gilt_kein_geraet_als_gelesen(iphone_18):
+    """Nach der Abwehr fragt der Lauf nicht weiter; was fehlt, ist unbekannt."""
+    iphone_18({YOUNG["young_url"]: Antwort(403, "", schutz=True)})
+    ohne_geraet = [a for a in iphone_18.ausgaenge if not a.get("geraet")]
+    assert "fehler" in {a["ausgang"] for a in ohne_geraet if not a.get("url")}

@@ -285,6 +285,9 @@ def test_ohne_lieferbare_farbe_gibt_es_keinen_preis(lies, aendere):
     ergebnis = lies(seite=lambda d: [aendere(farbe) for farbe in _farben(d)])
     assert ergebnis.zeilen == []
     assert "nicht lieferbar" in ergebnis.gruende()
+    # Ausverkauft ist gelesen: Der Preis von gestern verschwindet.
+    gestoert = {a["geraet"] for a in ergebnis.bericht["ausgaenge"]}
+    assert not gestoert & {"Apple iPhone 17", "Samsung Galaxy S26"}
 
 
 def test_ist_nur_die_vorgewaehlte_farbe_ausverkauft_gilt_eine_andere(lies):
@@ -349,7 +352,9 @@ def test_eine_kaputte_geraeteseite_kostet_nur_dieses_geraet(
         )
     )
     assert {z["geraet"] for z in ergebnis.zeilen} == {"Samsung Galaxy S26"}
-    # Ohne genannten Grund hielte das Tor den ganzen Anbieter zurück.
+    # Nur so bleiben seine Preise von gestern stehen.
+    gestoert = {"geraet": "Apple iPhone 17", "ausgang": "fehler"}
+    assert gestoert in ergebnis.bericht["ausgaenge"]
     geraet = ergebnis.bericht["je_modell"]["apple-iphone-17"]
     assert grund in " ".join(geraet["luecken_gruende"])
 

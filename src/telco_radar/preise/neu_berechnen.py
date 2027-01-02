@@ -24,7 +24,8 @@ Luecke „Zeitraum; Geräterate" verliert (Finanzierung 0 €, Zeitraum 24
 Monate). Eine verlorene Summe, ein veraenderter Betrag oder eine andere
 Lueckenaenderung heisst: Der Neubau stimmt nicht mit dem Leser ueberein.
 Mit Anbieter als Argument (gleich nach seinem Leser) endet das wie eine
-doppelte Zeile mit Exit 1, und es wird NICHTS geschrieben. Ohne Argument
+doppelte oder unmoegliche Zeile (`unmoeglich`) mit Exit 1, und es wird
+NICHTS geschrieben. Ohne Argument
 rechnet das Skript alle Anbieter, auch Zeilen von frueheren Tagen; aendert
 sich dort die Summe, weil sich die Rechenregel oder der Versandpreis
 geaendert hat, gilt die neue.
@@ -36,9 +37,7 @@ die Mindestlaufzeit des Tarifs (ohne Bindung 24 Vergleichsmonate, wie
 `mindestlaufzeit()`): Der Zeitraum ist dann die Mindestlaufzeit, und
 die Summe ist Einmalzahlung + Tarif x Zeitraum + Anschluss + Versand.
 Die 0-EUR-Rate traegt einen Posten von 0,00 EUR bei - sie aendert
-nichts. Die Formel selbst (`kosten_ueber`) wird nicht geaendert - der
-Tor laeuft mit demselben `_buendel`, darum rechnet er dieselben Summen
-nach. (Rate 0 ueber 0 Monate ginge nicht: Das Modell lehnt 0 als
+nichts. Die Formel selbst (`kosten_ueber`) wird nicht geaendert. (Rate 0 ueber 0 Monate ginge nicht: Das Modell lehnt 0 als
 Ratenlaufzeit ab, und ohne Laufzeit meldet die Rechnung die Luecke
 „Laufzeit".)
 
@@ -152,6 +151,24 @@ def _erwartet_alt(luecke: str, zahlweise: str) -> str:
     return "; ".join(teile)
 
 
+BETRAEGE = (
+    "tarif_monatlich", "tarif_listenpreis", "geraet_zuzahlung",
+    "geraet_monatsrate", "anschlusspreis", "gesamtkosten_eur",
+)
+
+
+def unmoeglich(zeile: dict) -> str | None:
+    """Warum es diese Zeile nicht geben kann, oder None. Gegen die Summen des
+    Shops haben die Leser sie schon geprueft."""
+    if any((_zahl(zeile.get(feld) or "") or 0) < 0 for feld in BETRAEGE):
+        return "negativer Betrag"
+    if not (zeile.get("quelle_url") or "").startswith("https://"):
+        return "ohne Quelle"
+    if not zeile.get("abgerufen_am"):
+        return "ohne Abrufdatum"
+    return None
+
+
 def main() -> int:
     fehler: list[str] = []
     neu: dict[str, tuple[list[str], list[dict]]] = {}
@@ -208,6 +225,10 @@ def main() -> int:
             fehler.append(f"{stamm}: Summe verloren bei {verloren[:5]}")
         if geaendert:
             fehler.append(f"{stamm}: {geaendert[:5]}")
+        falsch = [f"{z.get('sku_id')}: {grund}" for z in zeilen
+                  if (grund := unmoeglich(z))]
+        if falsch:
+            fehler.append(f"{stamm}: {len(falsch)} unmoeglich, {falsch[:5]}")
         if doppelte(zeilen):
             fehler.append(f"{stamm}: {doppelte(zeilen)} doppelte Zeilen")
         neu[stamm] = (spalten, zeilen)

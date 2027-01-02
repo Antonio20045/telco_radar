@@ -172,10 +172,14 @@ def vertiefe_young(
             )
             break
         start = abruf(link, zy)
-        if start is None:
-            continue
-        if not ist_young(start):
-            zy["andere_gruppe"] = int(zy.get("andere_gruppe", 0)) + 1
+        if start is None or not ist_young(start):
+            if start is not None:
+                zy["andere_gruppe"] = int(zy.get("andere_gruppe", 0)) + 1
+            zy.setdefault("ausgaenge", []).append({
+                "geraet": basis.get("strukturierter_name") or "",
+                "ausgang": "fehler",
+                "grund": "Young-Seite nicht lesbar",
+            })
             continue
         zy["geraete"] = int(zy.get("geraete", 0)) + 1
         ausgaenge_vor = len(zy.get("ausgaenge") or [])
@@ -197,11 +201,14 @@ def vertiefe_young(
                 _als_young(s, pv, beleg)
                 for s in saetze_aus(pv, basis, stand.tarife, beleg, zy)
             )
+    if not darf():
+        zy.setdefault("ausgaenge", []).append({
+            "ausgang": "fehler", "grund": "Young-Stufe abgebrochen"})
     zy["zeilen"] = len(out)
     # 0 heißt: die Zeitreserve reichte, kein Gerät fiel der Frist zum Opfer.
     zy.setdefault("frist", 0)
     # Die Ausgänge verworfener Young-Kombinationen gehören in dieselbe
-    # Liste wie die des Standards (Tor Regel 7 liest `ausgaenge`), mit
+    # Liste wie die des Standards (`preise.abgleich` liest `ausgaenge`), mit
     # ihrer Kundengruppe - sonst verschwindet eine Young-Zeile ohne
     # Grund, obwohl der Leser den Grund kannte.
     for ausgang in zy.pop("ausgaenge", []):

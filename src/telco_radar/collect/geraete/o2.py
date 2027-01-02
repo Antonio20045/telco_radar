@@ -841,12 +841,6 @@ def vertiefe_buendel(
             continue
         if not weiter():
             _zaehle(z, "frist")
-            z.setdefault("ausgaenge", []).append({
-                "geraet": basis.get("strukturierter_name") or "",
-                "ausgang": "fehler",
-                "grund": "Vertiefung wegen Frist nicht gelesen",
-                "url": url,
-            })
             break
         start = _hole_seite(hole, url, z)
         if start is None:
@@ -896,6 +890,10 @@ def vertiefe_buendel(
             stand.ergaenze(pv, url)
             beleg = url if "/e-shop/rest/" in pv_url else pv_url
             out.extend(saetze_aus_konfiguration(pv, basis, stand.tarife, beleg, z))
+    if not weiter():
+        # Ohne Gerät: Ab hier ist bei keinem bekannt, was fehlt.
+        z.setdefault("ausgaenge", []).append({
+            "ausgang": "fehler", "grund": "Vertiefung abgebrochen"})
     # Young-Nachweis (08.12.2026): Wie viele der vertieften Geräte tragen
     # überhaupt einen Young-Link ("Unter 29 Jahre") auf ihrer Startseite -
     # ohne diese Zähler ist nicht unterscheidbar, ob o2 kein Young mit

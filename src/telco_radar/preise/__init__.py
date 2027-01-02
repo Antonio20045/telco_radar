@@ -2,7 +2,8 @@
 
 `preise_holen.py` im Wurzelverzeichnis startet die Schritte nacheinander:
 je Anbieter ein Leser (`vodafone`, `o2` mit `o2_nachmessen`, `telekom_browser`
-mit `telekom`, `congstar` mit `congstar_einmalzahlung`, `tarifwelt`), dann
-`neu_berechnen`, `berichte_neu_zaehlen`, `zusammenfuehren` und zuletzt das `tor`.
+mit `telekom`, `congstar` mit `congstar_einmalzahlung`, `tarifwelt`), danach
+`neu_berechnen` und `abgleich` für diesen Anbieter; am Ende für alle
+`neu_berechnen`, `berichte_neu_zaehlen` und `zusammenfuehren`.
 Ihre Ergebnisse liegen unter `outputs/poc-daten/`.
 """
