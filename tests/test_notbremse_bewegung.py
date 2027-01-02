@@ -16,10 +16,10 @@ from __future__ import annotations
 import json
 
 import pytest
-from test_geraete_zeitreihe_ansicht import HEUTE, baue
+from test_geraete_zeitreihe_ansicht import HEUTE, baue, nur_historie
 
 from telco_radar.geraete_config import lade_katalog, lade_quellen
-from telco_radar.report import geraete_view
+from telco_radar.report import geraete_view, geraete_zeitreihe
 
 O2, CONGSTAR, VODAFONE, EINS_IPHONE, CONGSTAR_MITTEL, EINS_S26, TELEKOM_S26 = range(7)
 """Indizes in ``_BUENDEL`` des Testbestands."""
@@ -101,7 +101,7 @@ def _zeitreihe(root, state) -> dict:
     g = geraete_view.aufbereiten(
         state, lade_quellen(root), lade_katalog(root), heute=HEUTE
     )
-    return g["zeitreihe"]
+    return geraete_zeitreihe.aufbereiten(state, nur_historie(g["tco"]), heute=HEUTE)
 
 
 def _mit_vergleichstag(tmp_path):
