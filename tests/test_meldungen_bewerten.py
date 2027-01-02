@@ -22,7 +22,7 @@ import yaml
 
 from telco_radar import meldungen as bereich
 from telco_radar import pipeline
-from telco_radar.analyze import einordnung, llm, llm_sitzung, themen_store
+from telco_radar.analyze import llm, llm_sitzung
 from telco_radar.analyze.takt import Takt
 from telco_radar.collect import http
 from telco_radar.config import load_config
@@ -245,26 +245,19 @@ def _pflege_themen(
     wurzel: Path, *meldungen: dict, tag: date | None = None, mit_ki: bool = True
 ) -> dict[str, dict]:
     """Führt die Themenseiten nach und legt den Bericht des Tages ins Archiv."""
-    heute = (tag or TAG.date()).isoformat()
-    (wurzel / "config/settings.yaml").write_text("{}", "utf-8")
-    berichte = wurzel / "data/reports"
+    heute = tag or TAG.date()
+    modelle = pipeline.Modelle("modell", "", "billig", {}, "") if mit_ki else None
+    takt = _takt(time.monotonic)
+    pipeline._themenseiten(list(meldungen), wurzel, heute, modelle, takt)
     regional = {"europe": {"highlights": list(meldungen)}}
-    einordnung.themen_und_moves(
-        regional,
-        load_config(wurzel),
-        (wurzel / "data/state", berichte, heute),
-        ("modell", "modell"),
-        mit_ki,
-        _takt(time.monotonic),
-    )
-    bericht = json.dumps({"date": heute, "regions": regional})
-    (berichte / f"{heute}.json").write_text(bericht, "utf-8")
+    bericht = json.dumps({"date": heute.isoformat(), "regions": regional})
+    (wurzel / f"data/reports/{heute}.json").write_text(bericht, "utf-8")
     return _themen(wurzel)
 
 
 def _themen(wurzel: Path) -> dict[str, dict]:
     """Die Themen, die gerade eine Seite haben."""
-    return {t["slug"]: t for t in themen_store.lade_themen(wurzel / "data/state")}
+    return {t["slug"]: t for t in bereich.lade_themen(wurzel / "data/state")}
 
 
 _laufend = itertools.count()

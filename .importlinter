@@ -146,6 +146,7 @@ name = Meldungen werden nur ueber ihren Eingang benutzt
 type = protected
 protected_modules =
     telco_radar.meldungen.aehnlichkeit
+    telco_radar.meldungen.anlaesse
     telco_radar.meldungen.anweisungen
     telco_radar.meldungen.bewerten
     telco_radar.meldungen.datum
@@ -153,10 +154,13 @@ protected_modules =
     telco_radar.meldungen.feed
     telco_radar.meldungen.fund
     telco_radar.meldungen.gedaechtnis
+    telco_radar.meldungen.gruppen
     telco_radar.meldungen.presseseite
     telco_radar.meldungen.register
     telco_radar.meldungen.sammeln
     telco_radar.meldungen.schnittstelle
+    telco_radar.meldungen.themen
+    telco_radar.meldungen.themenspeicher
     telco_radar.meldungen.vorsortieren
     telco_radar.meldungen.zuordnung
 allowed_importers =

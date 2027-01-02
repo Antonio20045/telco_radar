@@ -1,4 +1,7 @@
-"""Was die KI beim Bewerten zu lesen bekommt; ``bewerten`` setzt die Felder ein."""
+"""Was die KI für Bewertungen und Themenseiten zu lesen bekommt.
+
+``bewerten`` setzt die Felder in geschweiften Klammern ein.
+"""
 
 # ruff: noqa: E501 - ein Umbruch änderte, was die KI liest
 
@@ -164,3 +167,43 @@ Your own "summary" stays 1-2 sentences no matter how long "text" is. If you
 put a number in "summary" or in any other field, it must be a number you
 actually read - a later automatic check compares your fields against each
 other and silently drops what it cannot verify."""
+
+THEMENSEITE = """\
+Du entscheidest, ob eine Gruppe von Nachrichtenmeldungen ein eigenes
+EREIGNIS beschreibt, das eine temporäre Themenseite trägt.
+
+Du bekommst Kandidatengruppen (automatisch über gemeinsame seltene Wörter
+gefunden) und die bereits laufenden Themen. Ein Kandidat kann als
+"bevorstehendes_ereignis" markiert sein: seine Meldungen KÜNDIGEN etwas an
+(eine Keynote, einen Marktstart), das zum Zeitpunkt dieses Laufs noch nicht
+stattgefunden hat - das darf trotzdem ein Thema sein.
+
+Ein Ereignis ist zum Beispiel: die Vorstellung einer Gerätegeneration, eine
+Übernahme, ein Netzausfall, eine Regulierungsentscheidung, ein Markteintritt.
+KEIN Ereignis ist: eine Firma („Deutsche Telekom"), eine Technologie („5G",
+„KI"), eine Region oder eine Kategorie. Wenn die Meldungen einer Gruppe nur
+denselben Absender haben, aber von verschiedenen Dingen handeln, ist das
+kein Thema.
+
+Prüfe zuerst, ob die Gruppe zu einem der laufenden Themen gehört. Wenn ja,
+nenne dessen slug und entscheide nicht neu.
+
+Antworte AUSSCHLIESSLICH mit einem JSON-Array, ein Objekt je Kandidat:
+[{"i": <index>,
+  "thema": true|false,
+  "gehoert_zu": "<slug eines laufenden Themas oder null>",
+  "titel": "<deutscher Titel, höchstens 7 Wörter, kein Doppelpunkt-Kicker>",
+  "leitsatz": "<ein Satz, der einer Managerin ohne Technikhintergrund sagt,
+     worum es geht und warum es zählt. Keine Fachbegriffe ohne Erklärung.>",
+  "suchwoerter": ["<4 bis 8 Wörter, mit denen weitere Meldungen zu genau
+     diesem Ereignis erkannt werden. Eigennamen bevorzugt (Produktnamen,
+     Firmennamen, Ortsnamen). Keine Allerweltswörter wie 'Netz' oder
+     'Kunden'.>"],
+  "bevorstehend": true|false,
+  "event_datum": "<JJJJ-MM-TT, wenn die Meldungen ein konkretes Datum fuer
+     ein noch NICHT stattgefundenes Ereignis nennen, sonst null. Fuer ein
+     bereits eingetretenes Ereignis bleibt es null, auch wenn ein Datum in
+     der Vergangenheit genannt wird.>"}]
+Bei "thema": false duerfen die uebrigen Felder leer bzw. null bleiben.
+Kein weiterer Text.
+"""

@@ -3,12 +3,12 @@
 from __future__ import annotations
 
 import json
+from datetime import date
+from pathlib import Path
 
-import pytest
 from bs4 import BeautifulSoup
 
-from telco_radar.analyze import highlight_topics as ht
-from telco_radar.analyze import themen_store as ts
+from telco_radar import meldungen
 from telco_radar.report.html import render_site
 
 
@@ -94,37 +94,25 @@ RAUSCHEN = [
 ]
 
 
-def _urteil(**kwargs) -> str:
-    grund = {
-        "i": 0,
-        "thema": True,
-        "gehoert_zu": None,
-        "titel": "Samsung Galaxy Fold8 kommt",
-        "leitsatz": "Samsung bringt sein neues Falt-Handy auf den Markt.",
-        "suchwoerter": ["Samsung", "Fold8", "Galaxy"],
-    }
-    grund.update(kwargs)
-    return json.dumps([grund], ensure_ascii=False)
+URTEIL = {
+    "i": 0,
+    "thema": True,
+    "titel": "Samsung Galaxy Fold8 kommt",
+    "leitsatz": "Samsung bringt sein neues Falt-Handy auf den Markt.",
+    "suchwoerter": ["Samsung", "Fold8", "Galaxy"],
+}
 
 
-@pytest.fixture
-def agent(monkeypatch):
-    """Der Themen-Agent als Attrappe - der Rest laeuft echt."""
-    aufrufe: list[str] = []
-
-    def stelle(antwort):
-        aufrufe.clear()
-
-        def fake(system, user, model, max_tokens=0, **_):
-            aufrufe.append(user)
-            if isinstance(antwort, Exception):
-                raise antwort
-            return antwort
-
-        monkeypatch.setattr(ht, "complete", fake)
-        return aufrufe
-
-    return stelle
+def _pflege(wurzel: Path, highlights: list[dict], tag: str = "2026-08-07") -> None:
+    """Ein Lauf der Themenpflege; die KI hält jede Gruppe für den Launch."""
+    daten = wurzel / "data"
+    meldungen.pflege_themen(
+        highlights,
+        daten / "state",
+        daten / "reports",
+        date.fromisoformat(tag),
+        lambda anweisung, text: json.dumps([URTEIL]),
+    )
 
 
 def test_slug_ist_stabil_und_kommt_aus_dem_titel():
@@ -175,16 +163,9 @@ def _projekt(tmp_path, highlights):
     return reports
 
 
-def test_aktives_thema_bekommt_eine_seite_ein_beendetes_nicht(tmp_path, agent):
+def test_aktives_thema_bekommt_eine_seite_ein_beendetes_nicht(tmp_path):
     reports = _projekt(tmp_path, LAUNCH + RAUSCHEN)
-    agent(_urteil())
-    ht.pflege_highlight_themen(
-        LAUNCH + RAUSCHEN,
-        tmp_path / "data" / "state",
-        "2026-08-07",
-        model="m",
-        use_llm=True,
-    )
+    _pflege(tmp_path, LAUNCH + RAUSCHEN)
 
     site = tmp_path / "site"
     render_site(site, reports)
@@ -203,22 +184,16 @@ def test_aktives_thema_bekommt_eine_seite_ein_beendetes_nicht(tmp_path, agent):
     ).read_text(encoding="utf-8")
 
     for datum in ("2026-08-11", "2026-08-14", "2026-08-18", "2026-08-21"):
-        agent(json.dumps([]))
-        ht.pflege_highlight_themen(
-            [], tmp_path / "data" / "state", datum, model="m", use_llm=True
-        )
+        _pflege(tmp_path, [], datum)
     render_site(site, reports)
     assert not seite.exists()
     assert "thema/" not in (site / "index.html").read_text(encoding="utf-8")
 
 
-def test_themenseite_zeigt_nur_belegbare_aktionen(tmp_path, agent):
+def test_themenseite_zeigt_nur_belegbare_aktionen(tmp_path):
     _projekt(tmp_path, LAUNCH)
-    agent(_urteil())
-    ht.pflege_highlight_themen(
-        LAUNCH, tmp_path / "data" / "state", "2026-08-07", model="m", use_llm=True
-    )
-    thema = ts.lade_themen(tmp_path / "data" / "state")[0]
+    _pflege(tmp_path, LAUNCH)
+    thema = meldungen.lade_themen(tmp_path / "data" / "state")[0]
 
     from telco_radar.report.thema import build_thema_view
 
@@ -249,14 +224,11 @@ def test_themenseite_zeigt_nur_belegbare_aktionen(tmp_path, agent):
     assert [a["url"] for a in view["aktionen"]] == ["https://promo.example/a"]
 
 
-def test_themenseite_verweist_nicht_auf_geloeschte_bilder(tmp_path, agent):
+def test_themenseite_verweist_nicht_auf_geloeschte_bilder(tmp_path):
     """Wie bei den Archivwochen: `raeume_auf()` loescht die Bilder aelterer
     Ausgaben, die Verweise bleiben im Speicher stehen."""
     reports = _projekt(tmp_path, LAUNCH)
-    agent(_urteil())
-    ht.pflege_highlight_themen(
-        LAUNCH, tmp_path / "data" / "state", "2026-08-07", model="m", use_llm=True
-    )
+    _pflege(tmp_path, LAUNCH)
     from telco_radar.report.bilder import bildordner
 
     for bild in bildordner(tmp_path).iterdir():
@@ -270,7 +242,7 @@ def test_themenseite_verweist_nicht_auf_geloeschte_bilder(tmp_path, agent):
     assert "images/" not in html
 
 
-def test_kein_zu_kleines_bild_in_einer_grossen_position(tmp_path, agent):
+def test_kein_zu_kleines_bild_in_einer_grossen_position(tmp_path):
     """Abnahmekriterium 6 des Portals, als Test.
 
     Der Aufmacher stellt sein Bild rund 500 px breit dar, die zweite Reihe
@@ -283,22 +255,18 @@ def test_kein_zu_kleines_bild_in_einer_grossen_position(tmp_path, agent):
         dict(h, image=f"klein{i}.jpg", image_w=320, image_h=180)
         for i, h in enumerate(LAUNCH)
     ]
-    agent(_urteil())
-    ht.pflege_highlight_themen(schmal, tmp_path, "2026-08-07", model="m", use_llm=True)
-    view = build_thema_view(ts.lade_themen(tmp_path)[0])
+    _pflege(tmp_path, schmal)
+    view = build_thema_view(meldungen.lade_themen(tmp_path / "data/state")[0])
 
     assert view["aufmacher"] is not None, "die Position bleibt besetzt"
     assert "image" not in view["aufmacher"], "nur das Bild faellt weg"
     assert all("image" not in h for h in view["zwei"])
 
-    agent(_urteil())
     breit = (
         schmal[:3]
         + [dict(schmal[3], image="gross.jpg", image_w=MIND_BREITE_BILD, image_h=400)]
         + schmal[4:]
     )
-    ht.pflege_highlight_themen(
-        breit, tmp_path / "b", "2026-08-07", model="m", use_llm=True
-    )
-    view = build_thema_view(ts.lade_themen(tmp_path / "b")[0])
+    _pflege(tmp_path / "b", breit)
+    view = build_thema_view(meldungen.lade_themen(tmp_path / "b/data/state")[0])
     assert view["aufmacher"]["image"] == "gross.jpg"

@@ -3,7 +3,7 @@
 # =============================================================================
 # Antonio, 04.12.2026: Bei grossen Ereignissen wie Black Week oder neuen
 # Apple-Produkten soll automatisch eine Themenseite mit allen Meldungen
-# entstehen. Die Wortsuche ueber seltene Woerter (highlight_topics.py) ist
+# entstehen. Die Wortsuche ueber seltene Woerter (meldungen/gruppen.py) ist
 # fuer genau diese Faelle blind: je groesser das Ereignis, desto haeufiger
 # sein Wort, und haeufige Woerter wirft sie weg. Deshalb hier eine kurze,
 # feste Liste. Ein Anlass wird zur Seite, sobald mindestens `mindestens`
