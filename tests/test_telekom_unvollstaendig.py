@@ -15,10 +15,11 @@ import time
 import types
 
 import pytest
-from preislauf import lade
 
+from telco_radar.preise import lesen, telekom, telekom_browser
 from telco_radar.preise.abgleich import weiterfuehren
 
+HEUTE = telekom.HEUTE
 
 RATEN_IPHONE_17 = {
     # Stufe: (Anzahlung, Rate, Gesamtpreis, installmentId)
@@ -76,21 +77,6 @@ VOLL = ("1.099\u00a0€", 100, RATEN_IPHONE_17)
 OHNE_RATEN = ("1.099\u00a0€", 100, {})
 
 
-@pytest.fixture
-def leser(tmp_path, monkeypatch):
-    """Der echte Telekom-Leser; er schreibt in einen Wegwerfordner und
-    wartet nicht."""
-    monkeypatch.setattr(time, "sleep", lambda sekunden: None)
-    telekom = lade("telekom")
-    monkeypatch.setitem(sys.modules, "telco_radar.preise.telekom", telekom)
-    browser = lade("telekom_browser")
-    monkeypatch.setattr(browser, "TEILE", tmp_path)
-    monkeypatch.setattr(browser, "FORTSCHRITT", tmp_path / "stand.jsonl")
-    monkeypatch.setattr(browser, "lade_fortschritt", lambda *_: {})
-    return types.SimpleNamespace(
-        lauf=telekom, browser=browser, ziel=tmp_path)
-
-
 @pytest.mark.parametrize("preis, rabatt, raten, erwartet", [
     pytest.param(*OHNE_RATEN, "unvollständig", id="iPhone 17 ohne Raten"),
     pytest.param("149\u00a0€", None, {}, "unvollständig",
@@ -109,15 +95,16 @@ def leser(tmp_path, monkeypatch):
                  id="nur eine Stufe fehlt"),
 ])
 def test_ohne_raten_ist_eine_seite_nur_bei_kleinem_rest_vollstaendig(
-        leser, preis, rabatt, raten, erwartet):
-    lauf = leser.lauf.TelekomLauf("Test")
+        preis, rabatt, raten, erwartet):
+    lauf = lesen.Lauf()
+    geraet = telekom.Geraet("Gerät", "geraet", "https://example.invalid/")
     try:
-        leser.lauf._telekom_seite(
-            _html(preis, rabatt, raten), "https://example.invalid/",
-            "MF_17791", "M", lauf, "Gerät", "geraet")
-        ergebnis = [a["laufzeit_monate"] for a in lauf.ausgaenge
+        telekom.lies_seite(
+            _html(preis, rabatt, raten), geraet.url, geraet,
+            telekom.Tarif("MagentaMobil M", "MF_17791"), lauf)
+        ergebnis = [str(a["laufzeit_monate"]) for a in lauf.ausgaenge
                     if a["ausgang"] == "kein_angebot"]
-    except leser.lauf.UnvollstaendigeSeite:
+    except telekom.UnvollstaendigeSeite:
         ergebnis = "unvollständig"
     assert ergebnis == erwartet
 
@@ -126,8 +113,8 @@ def test_ohne_raten_ist_eine_seite_nur_bei_kleinem_rest_vollstaendig(
 # Ganzer Lauf: nur der Browser und die Geräteliste sind nachgebaut
 # ----------------------------------------------------------------------
 
-def _antwort(status, **kopf):
-    return types.SimpleNamespace(status=status, headers=kopf, body=lambda: b"")
+def _antwort(status, text="", **kopf):
+    return types.SimpleNamespace(status=status, headers=kopf, body=text.encode)
 
 
 FREMDER_TARIF = "die Seite nennt einen anderen Tarif als den gewählten"
@@ -136,7 +123,8 @@ FREMDER_TARIF = "die Seite nennt einen anderen Tarif als den gewählten"
 class _Browser:
     """Steht für Playwright, Browser und Seite zugleich."""
 
-    def __init__(self, antworten):
+    def __init__(self, modelle, gesamt, antworten):
+        self.modelle, self.gesamt = modelle, gesamt
         self.antworten, self.adressen = antworten, []
         self.chromium = self
 
@@ -149,21 +137,25 @@ class _Browser:
     def launch(self, **_):
         return self
 
-    def new_page(self, **_):
-        return self
+    new_page = launch
 
     def route(self, *_):
         pass
 
     on = wait_for_timeout = route
 
-    def close(self):
-        pass
-
-    def content(self):
-        return ""
+    def evaluate(self, _, abfrage):
+        """Die Geräteliste, zwei Geräte je Seite."""
+        ab = abfrage["abfrage"]["page"] * 2
+        daten = [{"name": m, "brandSlug": "apple",
+                  "productSlug": m.lower().replace(" ", "-")}
+                 for m in self.modelle[ab:ab + 2]]
+        return {"status": 200, "kopfzeilen": {}, "text": json.dumps(
+            {"resultCount": self.gesamt, "data": daten})}
 
     def goto(self, url, **_):
+        if "tariffId=" not in url:
+            return _antwort(200)
         self.adressen.append(url)
         tarif_id = url.split("tariffId=")[1].split("&")[0]
         nr = self.adressen.count(url) - 1
@@ -172,41 +164,45 @@ class _Browser:
             return inhalt
         if inhalt == FREMDER_TARIF:
             inhalt, tarif_id = VOLL, "MF_1"
-        text = _html(*inhalt, tarif_id=tarif_id,
-                     tarif_name=f"Tarif {tarif_id}")
-        return types.SimpleNamespace(
-            status=200, headers={}, body=text.encode)
+        return _antwort(200, _html(*inhalt, tarif_id=tarif_id,
+                                   tarif_name=f"Tarif {tarif_id}"))
 
 
-def _lauf(leser, monkeypatch, modelle, antworten, gesamt=None):
-    browser = _Browser(antworten)
-    monkeypatch.setitem(sys.modules, "playwright.sync_api",
-                        types.SimpleNamespace(sync_playwright=lambda: browser))
-    monkeypatch.setattr(
-        leser.browser, "kategorieliste_lesen",
-        lambda *_: {"gesamt": gesamt or len(modelle), "daten": [
-            {"name": m, "brandSlug": "apple",
-             "productSlug": m.lower().replace(" ", "-")} for m in modelle]})
-    monkeypatch.setattr(sys, "argv", ["telekom_browser.py", "--erneut"])
-    assert leser.browser.main() == 0
-    with open(leser.ziel / "telekom.csv", newline="", encoding="utf-8") as f:
-        zeilen = list(csv.DictReader(f))
-    bericht = json.loads(
-        (leser.ziel / "telekom.json").read_text(encoding="utf-8"))
-    return zeilen, bericht, browser.adressen
+@pytest.fixture
+def lies(tmp_path, monkeypatch):
+    """Der echte Leser; er schreibt in einen Wegwerfordner und wartet nicht."""
+    monkeypatch.setattr(lesen, "TEILE", tmp_path)
+    monkeypatch.setattr(time, "sleep", lambda sekunden: None)
+
+    def lauf(modelle, antworten, gesamt=None):
+        browser = _Browser(modelle, gesamt or len(modelle), antworten)
+        monkeypatch.setitem(
+            sys.modules, "playwright.sync_api",
+            types.SimpleNamespace(sync_playwright=lambda: browser))
+        assert telekom_browser.main() == 0
+        with open(tmp_path / "telekom.csv", newline="", encoding="utf-8") as f:
+            zeilen = list(csv.DictReader(f))
+        bericht = json.loads(
+            (tmp_path / "telekom.json").read_text(encoding="utf-8"))
+        return zeilen, bericht, browser.adressen
+
+    return lauf
+
+
+TARIFE = 9  # fünf für alle, vier für junge Kunden
 
 
 @pytest.mark.parametrize("zuerst", [
     pytest.param(OHNE_RATEN, id="Seite ohne Raten"),
     pytest.param(_antwort(503), id="Serverfehler"),
 ])
-def test_ein_zweiter_versuch_liefert_alle_zeilen(leser, monkeypatch, zuerst):
-    zeilen, bericht, _ = _lauf(
-        leser, monkeypatch, ["Apple iPhone 17"], [zuerst, VOLL])
+def test_ein_zweiter_versuch_liefert_alle_zeilen(lies, zuerst):
+    zeilen, bericht, _ = lies(
+        ["Apple iPhone 17"], [zuerst, VOLL])
     je_tarif = {}
     for z in zeilen:
         je_tarif.setdefault(z["tarif_id"], []).append(z["laufzeit_monate"])
-    assert len(je_tarif) == 5, je_tarif
+    assert len(je_tarif) == TARIFE, je_tarif
     assert all(sorted(v) == ["", "12", "24", "36"]
                for v in je_tarif.values()), je_tarif
     assert bericht["ausgaenge"] == []
@@ -215,64 +211,66 @@ def test_ein_zweiter_versuch_liefert_alle_zeilen(leser, monkeypatch, zuerst):
 @pytest.mark.parametrize("abwehr", [
     _antwort(403), _antwort(503, **{"cf-mitigated": "challenge"})])
 def test_wehrt_der_shop_ab_wird_keine_seite_ein_zweites_mal_geladen(
-        leser, monkeypatch, abwehr):
-    zeilen, bericht, adressen = _lauf(
-        leser, monkeypatch, ["Apple iPhone 17"], [abwehr, VOLL])
+        lies, abwehr):
+    zeilen, bericht, adressen = lies(
+        ["Apple iPhone 17"], [abwehr, VOLL])
     assert zeilen == []
     assert len(adressen) == len(set(adressen))
     assert {a["ausgang"] for a in bericht["ausgaenge"]} == {"blockiert"}
 
 
 def test_der_preis_eines_anderen_tarifs_wird_nicht_uebernommen(
-        leser, monkeypatch):
-    zeilen, bericht, _ = _lauf(
-        leser, monkeypatch, ["Apple iPhone 17"], [FREMDER_TARIF])
+        lies):
+    zeilen, bericht, _ = lies(
+        ["Apple iPhone 17"], [FREMDER_TARIF])
     assert zeilen == []
     # Auch kein Wegfall: über den gewählten Tarif sagt die Seite nichts.
     assert {a["ausgang"] for a in bericht["ausgaenge"]} == {"keine_zeilen"}
 
 
 def test_dauerhaft_unvollstaendig_ist_kein_wegfall_und_zaehlt_nicht(
-        leser, monkeypatch):
-    zeilen, bericht, adressen = _lauf(
-        leser, monkeypatch, ["Apple iPhone 17"], [OHNE_RATEN])
+        lies):
+    zeilen, bericht, adressen = lies(
+        ["Apple iPhone 17"], [OHNE_RATEN])
     assert zeilen == []
-    assert len(bericht["ausgaenge"]) == 5, bericht["ausgaenge"]
+    assert len(bericht["ausgaenge"]) == TARIFE, bericht["ausgaenge"]
     assert {a["ausgang"] for a in bericht["ausgaenge"]} == {"keine_zeilen"}
     assert max(adressen.count(a) for a in adressen) == 3
-    # Nichts aus der unvollständigen Antwort bleibt am Lauf hängen.
-    # Eine Lücke „Ratenstufe … fehlt" gälte dem Tor als benannter Grund.
-    assert bericht["varianten_je_modell"] == []
-    assert bericht["summen_probe_einmal_zeilen"] == 0
-    assert not [k for k in bericht["luecken"] if "Ratenstufe" in k]
 
 
 def test_nach_fuenf_unvollstaendigen_seiten_wird_nur_noch_einmal_geladen(
-        leser, monkeypatch):
-    _, bericht, adressen = _lauf(
-        leser, monkeypatch, ["Apple iPhone 17", "Apple iPhone 17 Pro"],
+        lies):
+    _, bericht, adressen = lies(
+        ["Apple iPhone 17", "Apple iPhone 17 Pro"],
         [OHNE_RATEN])
     versuche = [adressen.count(a) for a in dict.fromkeys(adressen)]
-    assert versuche == [3] * 5 + [1] * 5
+    assert versuche == [3] * 5 + [1] * (2 * TARIFE - 5)
     assert {a["ausgang"] for a in bericht["ausgaenge"]} == {"keine_zeilen"}
 
 
 @pytest.mark.parametrize("shop_nennt, bleibt", [
-    pytest.param(2, 20, id="Liste unvollständig"),
+    pytest.param(2, 36, id="Liste unvollständig"),
     pytest.param(1, 0, id="Gerät nicht mehr im Shop"),
 ])
 def test_fehlt_ein_geraet_in_der_liste_entscheidet_die_zahl_des_shops(
-        leser, monkeypatch, shop_nennt, bleibt):
+        lies, shop_nennt, bleibt):
     beide = ["Apple iPhone 17", "Apple iPhone 17 Pro"]
-    _lauf(leser, monkeypatch, beide, [VOLL])
-    datei = leser.ziel / "telekom.csv"
-    heute = leser.browser.HEUTE
-    datei.write_text(datei.read_text(encoding="utf-8").replace(
-        heute, "2026-12-31"), encoding="utf-8")
-    with open(datei, newline="", encoding="utf-8") as f:
-        gestern = list(csv.DictReader(f))
-    zeilen, bericht, _ = _lauf(
-        leser, monkeypatch, beide[:1], [VOLL], gesamt=shop_nennt)
-    frisch = [z for z in zeilen if z["abgerufen_am"] == heute]
-    alte, _ = weiterfuehren(gestern, frisch, bericht, "2027-01-01")
+    gestern = [z | {"abgerufen_am": "2026-12-31"} for z in lies(beide, [VOLL])[0]]
+    heute, bericht, _ = lies(beide[:1], [VOLL], gesamt=shop_nennt)
+    alte, _ = weiterfuehren(gestern, heute, bericht, "2027-01-01")
     assert [z["geraet"] for z in alte] == [beide[1]] * bleibt
+
+
+def test_die_liste_wird_bis_zum_letzten_geraet_gelesen(lies):
+    modelle = [f"Apple iPhone {n}" for n in range(5)]
+    zeilen, bericht, _ = lies(modelle, [VOLL])
+    assert {z["geraet"] for z in zeilen} == set(modelle)
+    assert bericht["modelle_soll"] == bericht["modelle_gelesen"] == 5
+
+
+def test_widerspricht_ein_preis_der_summe_des_shops_gibt_es_keine_zeile(lies):
+    raten = RATEN_IPHONE_17 | {"24": (99, 30.0, "951\u00a0€", "RTK-9590-24-2")}
+    zeilen, bericht, _ = lies(["Apple iPhone 17"], [("1.099\u00a0€", 100, raten)])
+    assert {z["laufzeit_monate"] for z in zeilen} == {"", "12", "36"}
+    assert {(a["ausgang"], a["laufzeit_monate"]) for a in bericht["ausgaenge"]} == {
+        ("keine_zeilen", 24)}

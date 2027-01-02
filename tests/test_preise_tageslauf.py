@@ -26,8 +26,6 @@ LESER = ("vodafone", "o2", "telekom_browser",
 ANBIETER = {"vodafone": "Vodafone", "o2": "o2", "telekom": "Telekom",
             "congstar": "congstar", "tarifwelt": "Saturn/MediaMarkt · o2-Netz"}
 GESTERN, HEUTE = "2026-12-19", "2026-12-20"
-ALLE_LESER = ("vodafone", "o2", "telekom_browser --erneut",
-              "congstar", "tarifwelt")
 
 # Führt das echte Skript aus, mit dem Wegwerf-Repo als Wurzel.
 STARTER = """from importlib.machinery import SourceFileLoader
@@ -197,7 +195,7 @@ def test_ohne_befund_sind_alle_preise_von_heute(lauf):
 
 @pytest.mark.parametrize("leser, stamm", [
     ("o2", "o2"),
-    ("telekom_browser --young --erneut", "telekom"),
+    ("telekom_browser", "telekom"),
     ("congstar", "congstar"),
 ])
 def test_scheitert_ein_leser_bleibt_nur_sein_anbieter_von_gestern(
@@ -262,7 +260,7 @@ def test_nicht_gelesenes_bleibt_stehen_und_wegfall_verschwindet(lauf):
 
 
 def test_ohne_brauchbare_preise_bricht_der_lauf_ab(lauf):
-    code, ausgabe = lauf(scheitert=ALLE_LESER)
+    code, ausgabe = lauf(scheitert=LESER)
     assert code == 1, ausgabe
     assert not (lauf.repo / "seite-gebaut").exists()
     assert _verlauf(lauf.repo) == {}

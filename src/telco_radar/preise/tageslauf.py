@@ -31,23 +31,19 @@ from .zusammenfuehren import TABELLE
 VERLAUF = TABELLE.parent / "verlauf"
 
 LESER = {
-    "vodafone": (["vodafone"],),
-    "o2": (["o2"],),
-    "telekom": (
-        ["telekom_browser", "--erneut"],
-        ["telekom_browser", "--young", "--erneut"],
-    ),
-    "congstar": (["congstar"],),
-    "tarifwelt": (["tarifwelt"],),
+    "vodafone": "vodafone",
+    "o2": "o2",
+    "telekom": "telekom_browser",
+    "congstar": "congstar",
+    "tarifwelt": "tarifwelt",
 }
-"""Die Module je Anbieter in der Reihenfolge des Laufs. Der Schlüssel ist der Name
-seiner Dateien unter `teile/`."""
+"""Je Anbieter das Modul, das ihn liest. Der Schlüssel ist der Name seiner Dateien
+unter `teile/`."""
 
-# Hängt ein Leser, müssen die anderen Anbieter noch in die 300 Minuten
-# des Jobs passen; normal dauert der ganze Lauf rund 200. Gemessen Ende
-# Dezember 2026: Telekom 85 und 70 Minuten, sonst keiner über 25.
+# Hängt ein Leser, müssen die anderen Anbieter noch in die 300 Minuten des Jobs
+# passen. Gemessen am 02.01.2027: Telekom 155 Minuten, sonst keiner über 20.
 SCHRITT_LIMIT_SEKUNDEN = 45 * 60
-TELEKOM_LIMIT_SEKUNDEN = 120 * 60
+TELEKOM_LIMIT_SEKUNDEN = 210 * 60
 SEITE_MIT_AUSFALL = 3  # Exit von telco_radar.report.bauen
 
 
@@ -58,7 +54,7 @@ class SchrittGescheitert(Exception):
 def schritt(name: str, modul: list[str], erlaubt: tuple[int, ...] = (0,)) -> int:
     """Lässt ein Modul als eigenen Prozess laufen und meldet seinen Exit-Code."""
     limit = (
-        TELEKOM_LIMIT_SEKUNDEN if "telekom_browser" in name else SCHRITT_LIMIT_SEKUNDEN
+        TELEKOM_LIMIT_SEKUNDEN if name == "telekom_browser" else SCHRITT_LIMIT_SEKUNDEN
     )
     start = time.monotonic()
     print(f"\n=== {name} ===", flush=True)
@@ -92,8 +88,7 @@ def preisschritt(name: str, *argumente: str, erlaubt: tuple[int, ...] = (0,)) ->
 
 def lies_anbieter(anbieter: str) -> bool:
     """Bringt einen Anbieter auf den Stand von heute; wahr bei einem Massenwegfall."""
-    for leser in LESER[anbieter]:
-        preisschritt(*leser)
+    preisschritt(LESER[anbieter])
     # Ein Rechenfehler soll nur diesen Anbieter aufhalten.
     preisschritt("neu_berechnen", anbieter)
     code = preisschritt("abgleich", anbieter, erlaubt=(0, EXIT_MASSENWEGFALL))
