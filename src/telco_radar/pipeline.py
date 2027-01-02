@@ -14,30 +14,20 @@ import time
 from collections import Counter, defaultdict
 from collections.abc import Callable
 from functools import partial
-from itertools import zip_longest
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import TypeVar
 
 from .analyze import bewertung as bewertung_mod
-from .analyze import clustering, llm, llm_frei
 from .analyze import ctm as ctm_mod
+from .analyze import llm, llm_frei
 from .analyze import einordnung as einordnung_mod
-from .analyze import vorsortierung as vorsortierung_mod
 from .analyze.llm import llm_available, active_backend
-from .analyze.takt import Takt
+from .analyze.takt import Takt, protokoll
 from .collect.quellenabruf import zugang
+from . import meldungen
 from .config import Config, load_config
-from .meldungen import (
-    STILLGELEGT,
-    Quellenregister,
-    ReportedTopics,
-    SeenStore,
-    filter_fresh,
-    rueckschau_tage,
-    sammle,
-)
 from .models import Item
 from .naehte import PRODUKTION, Naehte
 from .report import bilder as report_bilder
@@ -186,81 +176,6 @@ def _registriere_anker(
     return gesetzt
 
 
-def zu_merkende_meldungen(
-    new_items: list[Item],
-    vertreter_item_von: dict[str, Item],
-    ungelesene_meldungen: set[str],
-    unanalysierte_regionen: set[str],
-) -> list[Item]:
-    """Welche Meldungen als gesehen gelten; ein Beleg zählt über seinen Vertreter."""
-
-    def gelesen(item: Item) -> bool:
-        chef = vertreter_item_von.get(item.id, item)
-        return (
-            chef.id not in ungelesene_meldungen
-            and chef.region not in unanalysierte_regionen
-        )
-
-    return [i for i in new_items if gelesen(i)]
-
-
-_VORSORTIERUNG_MINDESTBUDGET = 60.0
-
-
-def vorsortierung_budget(settings: dict, verstrichen: float) -> float | None:
-    """Zeit für die Vorsortierung aus der Restzeit; ``None`` heißt nicht anfangen."""
-    if not vorsortierung_mod.ist_eingeschaltet(settings):
-        return None
-    rest = (
-        float(settings.get("job_frist_sekunden", 3000))
-        - verstrichen
-        - float(settings.get("veroeffentlichung_reserve_sekunden", 420))
-    )
-    if rest < _VORSORTIERUNG_MINDESTBUDGET:
-        return None
-    return min(float(settings.get("vorsortierung_frist_sekunden", 480)), rest)
-
-
-def vorsortieren(
-    items_by_region: dict[str, list[Item]],
-    *,
-    settings: dict,
-    root: Path,
-    model: str,
-    use_llm: bool,
-    verstrichen: float = 0.0,
-) -> tuple[dict[str, list[Item]], dict]:
-    """Die Vorsortierung, wie der Lauf sie aufruft; fällt sie aus, bleibt alles."""
-    if not (
-        use_llm and items_by_region and vorsortierung_mod.ist_eingeschaltet(settings)
-    ):
-        return dict(items_by_region), {}
-    frist = vorsortierung_budget(settings, verstrichen)
-    if frist is None:
-        log.warning(
-            "Vorsortierung uebersprungen: unter %.0fs Restzeit im Job "
-            "- alle Meldungen gehen ungefiltert zum Analysten",
-            _VORSORTIERUNG_MINDESTBUDGET,
-        )
-        return dict(items_by_region), {}
-    try:
-        behalten, bilanz = vorsortierung_mod.sortiere_regionen_vor(
-            dict(items_by_region),
-            model=model,
-            fokus=ctm_mod.lade_fokus(root),
-            workers=int(settings.get("llm_max_workers", 4) or 1),
-            deadline=time.monotonic() + frist,
-        )
-    except Exception as exc:  # noqa: BLE001
-        log.error(
-            "Vorsortierung fehlgeschlagen (%s) - alle Meldungen gehen "
-            "ungefiltert zum Analysten",
-            str(exc)[:200],
-        )
-        return dict(items_by_region), {}
-    return behalten, bilanz.als_dict()
-
-
 def promo_stats(promo_result: dict) -> dict:
     """Die Promo-Zahlen fürs Laufprotokoll; leer, wenn die Stufe nicht lief."""
     if not promo_result:
@@ -273,22 +188,8 @@ def promo_stats(promo_result: dict) -> dict:
     }
 
 
-def _sort_key(item: Item):
-    pub = item.published
-    if pub is None:
-        return (0, "")
-    return (1, pub.isoformat())
-
-
-def _interleave_by_source(items: list[Item]) -> list[Item]:
-    buckets: dict[str, list[Item]] = defaultdict(list)
-    for item in sorted(items, key=_sort_key, reverse=True):
-        buckets[item.operator or item.source_name].append(item)
-    order = sorted(buckets.values(), key=lambda b: _sort_key(b[0]), reverse=True)
-    out: list[Item] = []
-    for round_items in zip_longest(*order):
-        out.extend(i for i in round_items if i is not None)
-    return out
+ANTWORT_TOKENS, URTEIL_TOKENS = 16_000, 26_000
+"""Das Nachdenken der KI zählt mit; zu knapp bemessen kommt eine leere Antwort."""
 
 
 @dataclass(frozen=True)
@@ -308,7 +209,7 @@ class Sammlung:
 
     items: list[Item]
     source_results: list[dict]
-    register: Quellenregister
+    register: meldungen.Quellenregister
     bilanzen: dict[str, dict]
     state_dir: Path
 
@@ -363,7 +264,7 @@ class Sammlung:
 class Neuheit:
     """Ergebnis der Phase Nur Neues: Seen-Store, neue Meldungen, Registerbilanz."""
 
-    seen: SeenStore
+    seen: meldungen.SeenStore
     first_run: bool
     new_items: list[Item]
     register_zusammenfassung: dict
@@ -371,19 +272,11 @@ class Neuheit:
 
 @dataclass(frozen=True)
 class Buendel:
-    """Ergebnis der Phase Bündeln: Ereignisse, Nachklapp und Meldungen je Bereich."""
+    """Ergebnis der Phase Bündeln: neue Ereignisse und schon berichtete."""
 
-    cluster_store: clustering.ClusterStore
-    aktuelle: list[clustering.Gruppe]
-    nachklapp: list[clustering.Gruppe]
-    vertreter_items: list[Item]
-    vertreter_item_von: dict[str, Item]
-    items_by_region: dict[str, list[Item]]
-
-    @property
-    def belege_je_url(self) -> dict[str, clustering.Gruppe]:
-        """Die Gruppe jedes aktuellen Ereignisses unter der Adresse ihres Vertreters."""
-        return {g.vertreter.url: g for g in self.aktuelle}
+    gedaechtnis: meldungen.Ereignisgedaechtnis
+    ereignisse: list[meldungen.Ereignis]
+    nachdrucke: list[meldungen.Ereignis]
 
 
 def _phase_eintragen(liste: list[dict], name: str, sek: float, detail: str) -> None:
@@ -418,6 +311,20 @@ def _modelle_waehlen(settings: dict) -> Modelle:
         settings.get("llm_budget_usd", 1.5) or "keine",
     )
     return Modelle(analyst_model, editor_model, mechanik_model, anker, anker_mechanik)
+
+
+def _meldungen_ki(modelle: Modelle) -> meldungen.Ki:
+    """Das billige Modell sortiert, das gute bewertet, mit eigenem Ersatzmodell."""
+    return meldungen.Ki(
+        billig=partial(llm.complete, model=modelle.mechanik, max_tokens=ANTWORT_TOKENS),
+        gut=partial(
+            llm.complete,
+            model=modelle.analyst,
+            max_tokens=URTEIL_TOKENS,
+            ausweich=modelle.anker_mechanik,
+        ),
+        modell=modelle.analyst,
+    )
 
 
 def _hole(art: str, root: Path, http: dict, modell: str, jetzt: datetime) -> Gesammelt:
@@ -477,12 +384,12 @@ def _sammeln(
     ct_modell = modell if (use_llm is not False and llm_available()) else ""
     tc = stoppuhr()
     state_dir = root / "data" / "state"
-    register = Quellenregister(state_dir / "quellen_register.json")
-    items, source_results = sammle(cfg, zugang(cfg.settings), register, jetzt)
+    register = meldungen.Quellenregister(state_dir / "quellen_register.json")
+    items, source_results = meldungen.sammle(cfg, zugang(cfg.settings), register, jetzt)
     zusatz, bilanzen = _zusatzsammler(root, cfg.settings, ct_modell, jetzt)
     items.extend(zusatz)
     sammlung = Sammlung(items, source_results, register, bilanzen, state_dir)
-    n_quarantaene = sammlung.zaehle(STILLGELEGT)
+    n_quarantaene = sammlung.zaehle(meldungen.STILLGELEGT)
     phase(
         "Sammeln",
         stoppuhr() - tc,
@@ -510,12 +417,12 @@ def _nur_neues(
     phase: Callable[[str, float, str], None],
 ) -> Neuheit:
     td = stoppuhr()
-    seen = SeenStore(sammlung.state_dir / "seen.jsonl")
+    seen = meldungen.SeenStore(sammlung.state_dir / "seen.jsonl")
     first_run = len(seen) == 0
-    lookback = lookback_days or rueckschau_tage(
+    lookback = lookback_days or meldungen.rueckschau_tage(
         sammlung.state_dir.parent / "reports", jetzt.date(), cfg.lookback_days
     )
-    new_items = filter_fresh(seen.filter_new(sammlung.items), lookback, jetzt)
+    new_items = meldungen.filter_fresh(seen.filter_new(sammlung.items), lookback, jetzt)
     neu_je_quelle: dict[str, int] = defaultdict(int)
     for i in new_items:
         neu_je_quelle[i.source_url] += 1
@@ -538,115 +445,30 @@ def _nur_neues(
 
 
 def _buendeln(
-    new_items: list[Item],
+    neuheit: Neuheit,
     cfg: Config,
     state_dir: Path,
-    mechanik_model: str,
-    use_llm: bool,
+    ki: meldungen.Ki | None,
     uhr: Callable[[], datetime],
     stoppuhr: Callable[[], float],
     phase: Callable[[str, float, str], None],
 ) -> Buendel:
-    tk = stoppuhr()
-    cluster_store = clustering.ClusterStore(state_dir / "clusters.jsonl")
-    gruppen = clustering.gruppiere(
-        sorted(new_items, key=_sort_key, reverse=True),
-        model=mechanik_model,
-        use_llm=bool(use_llm and cfg.settings.get("cluster_llm_pruefung", True)),
-        max_llm_pruefungen=cfg.settings.get("cluster_max_llm_pruefungen"),
+    beginn = stoppuhr()
+    gedaechtnis = meldungen.Ereignisgedaechtnis(state_dir / "clusters.jsonl")
+    fragen = ki and cfg.settings.get("cluster_llm_pruefung", True)
+    alle = meldungen.buendle(
+        neuheit.new_items,
+        ki.billig if ki and fragen else None,
+        cfg.settings.get("cluster_max_llm_pruefungen"),
     )
-    jetzt = uhr()
-    nachklapp: list[clustering.Gruppe] = []
-    aktuelle: list[clustering.Gruppe] = []
-    for g in gruppen:
-        if cluster_store.zuordnen(g.vertreter, jetzt) is not None:
-            nachklapp.append(g)
-        else:
-            aktuelle.append(g)
-    vertreter_items = [g.vertreter for g in aktuelle]
-    vertreter_item_von: dict[str, Item] = {}
-    for g in gruppen:
-        vertreter_item_von[g.vertreter.id] = g.vertreter
-        for m in g.mitglieder:
-            vertreter_item_von[m.id] = g.vertreter
-    phase(
-        "Ereignisse buendeln",
-        stoppuhr() - tk,
-        f"{len(vertreter_items)} Ereignisse aus {len(new_items)} Meldungen"
-        + (f", {len(nachklapp)} Nachklapp" if nachklapp else ""),
+    nachdrucke = gedaechtnis.nachdrucke(alle, uhr())
+    ereignisse = [e for e in alle if e not in nachdrucke]
+    detail = f"{len(ereignisse)} Ereignisse aus {len(neuheit.new_items)} Meldungen" + (
+        f", {len(nachdrucke)} Nachklapp" if nachdrucke else ""
     )
-    log.info(
-        "Ereignis-Cluster: %d Meldungen -> %d Ereignisse (%d gebuendelt, "
-        "%d Nachklapp zu frueher berichteten Ereignissen)",
-        len(new_items),
-        len(vertreter_items),
-        len(new_items) - len(vertreter_items),
-        len(nachklapp),
-    )
-    items_by_region: dict[str, list[Item]] = defaultdict(list)
-    for item in sorted(vertreter_items, key=_sort_key, reverse=True):
-        items_by_region[item.region].append(item)
-    for region_key, region_items in items_by_region.items():
-        items_by_region[region_key] = _interleave_by_source(region_items)
-    return Buendel(
-        cluster_store,
-        aktuelle,
-        nachklapp,
-        vertreter_items,
-        vertreter_item_von,
-        items_by_region,
-    )
-
-
-def _belege_anhaengen(
-    regional: dict[str, dict], by_url: dict[str, Item], buendel: Buendel
-) -> None:
-    for region in regional.values():
-        for h in region.get("highlights", []):
-            item = by_url.get(h.get("url", ""))
-            if item is None:
-                h.setdefault("date", None)
-                h.setdefault("source", "")
-                h.setdefault("source_url", "")
-                continue
-            h.setdefault(
-                "date", item.published.date().isoformat() if item.published else None
-            )
-            h.setdefault("source", item.source_name)
-            h.setdefault("source_url", item.source_url)
-            if getattr(item, "image_url", ""):
-                h.setdefault("image_url", item.image_url)
-            gruppe = buendel.belege_je_url.get(h.get("url", ""))
-            if gruppe is not None and gruppe.mitglieder:
-                h.setdefault("weitere_quellen", gruppe.belege())
-                h.setdefault("quellenzahl", gruppe.quellen)
-                h.setdefault("cluster_id", gruppe.id)
-
-
-def _gesehen_merken(
-    neuheit: Neuheit,
-    buendel: Buendel,
-    ungelesene: set[str],
-    unanalysierte: set[str],
-    jetzt: datetime,
-) -> None:
-    zu_merken = zu_merkende_meldungen(
-        neuheit.new_items, buendel.vertreter_item_von, ungelesene, unanalysierte
-    )
-    gemerkt = {i.id for i in zu_merken}
-    uebersprungen = len(neuheit.new_items) - len(zu_merken)
-    if uebersprungen:
-        log.warning(
-            "%d Meldungen NICHT als gesehen markiert (%d Region(en) "
-            "ganz ohne Analyse, %d Meldungen aus gescheiterten "
-            "Stapeln) - der naechste Lauf holt sie erneut",
-            uebersprungen,
-            len(unanalysierte),
-            len(ungelesene),
-        )
-    neuheit.seen.add(zu_merken, jetzt)
-    aktuelle = [g for g in buendel.aktuelle if g.vertreter.id in gemerkt]
-    buendel.cluster_store.merke(aktuelle, jetzt.date().isoformat())
+    phase("Ereignisse buendeln", stoppuhr() - beginn, detail)
+    log.info("Ereignisse gebuendelt: %s", detail)
+    return Buendel(gedaechtnis, ereignisse, nachdrucke)
 
 
 def _abgesichert(aufgabe: Callable[[], T], bei_fehler: Callable[[Exception], T]) -> T:
@@ -656,41 +478,60 @@ def _abgesichert(aufgabe: Callable[[], T], bei_fehler: Callable[[Exception], T])
         return bei_fehler(exc)
 
 
-@dataclass(frozen=True)
-class Vorsortierung:
-    """Ergebnis der Phase Vorsortieren: Meldungen je Bereich und ihre Bilanz."""
-
-    items_by_region: dict[str, list[Item]]
-    bilanz: dict
+def _themenseiten(
+    highlights: list[dict],
+    root: Path,
+    heute: date,
+    modelle: Modelle | None,
+    takt: Takt,
+) -> None:
+    """Führt erkannte Themen und feste Anlässe nach; ohne Modelle ohne neue Themen."""
+    stand, berichte = root / "data/state", root / "data/reports"
+    frage = None
+    if modelle:
+        modell = modelle.editor or modelle.analyst
+        frage = partial(llm.complete, model=modell, max_tokens=ANTWORT_TOKENS)
+    takt.abgesichert(
+        lambda: meldungen.pflege_themen(highlights, stand, berichte, heute, frage),
+        protokoll("Themenseiten nicht gepflegt: %s", None),
+    )
+    takt.abgesichert(
+        lambda: meldungen.pflege_anlaesse(
+            highlights, stand, berichte, heute, root / "config/anlaesse.yaml"
+        ),
+        protokoll("Anlässe nicht gepflegt: %s", None),
+    )
 
 
 def _vorsortieren(
-    buendel: Buendel,
+    bereiche: dict[str, list[Item]],
     cfg: Config,
-    root: Path,
-    mechanik_model: str,
-    use_llm: bool,
+    ki: meldungen.Ki,
     t0: float,
     stoppuhr: Callable[[], float],
     phase: Callable[[str, float, str], None],
-) -> Vorsortierung:
-    tvs = stoppuhr()
-    items_by_region, bilanz = vorsortieren(
-        buendel.items_by_region,
-        settings=cfg.settings,
-        root=root,
-        model=mechanik_model,
-        use_llm=use_llm,
-        verstrichen=stoppuhr() - t0,
+) -> tuple[dict[str, list[Item]], dict]:
+    beginn = stoppuhr()
+    try:
+        fokus = ctm_mod.lade_fokus(cfg.root)
+    except Exception as exc:  # noqa: BLE001
+        log.error("Nicht vorsortiert, config/ctm_fokus.yaml ist unlesbar: %s", exc)
+        return bereiche, {}
+    uebrig, bilanz = meldungen.sortiere_vor(
+        bereiche,
+        cfg.settings,
+        ki.billig,
+        fokus.betrifft_uns,
+        lambda: stoppuhr() - t0,
     )
     if bilanz:
-        phase(
-            "Vorsortieren",
-            stoppuhr() - tvs,
+        detail = (
             f"{bilanz['verworfen']} von {bilanz['angeboten']} aussortiert, "
-            f"{bilanz['durchlass']} direkt durchgelassen",
+            f"{bilanz['durchlass']} direkt durchgelassen"
         )
-    return Vorsortierung(items_by_region, bilanz)
+        phase("Vorsortieren", stoppuhr() - beginn, detail)
+        log.info("Vorsortiert: %s", bilanz)
+    return uebrig, bilanz
 
 
 def _bilder(
@@ -719,13 +560,13 @@ def _bilder(
 class Analyse:
     """Ergebnis von Vorsortieren bis Themen: bewertete Bereiche samt Bilanzen."""
 
-    vorsortierung: Vorsortierung
+    vorsortierung: dict
     bewertung: bewertung_mod.Bewertung
     einordnung: einordnung_mod.Einordnung
     wettbewerber: list[dict]
     alle_highlights: list[dict]
     by_url: dict[str, Item]
-    topics_store: ReportedTopics
+    topics_store: meldungen.ReportedTopics
 
 
 def _analysieren(
@@ -733,6 +574,7 @@ def _analysieren(
     root: Path,
     stufen: tuple[Sammlung, Neuheit, Buendel],
     modelle: Modelle,
+    ki: meldungen.Ki | None,
     schalter: tuple[bool, bool, bool],
     zeit: tuple[str, str, float],
     takt: Takt,
@@ -741,24 +583,28 @@ def _analysieren(
     use_llm, llm_was_explicitly_disabled, mit_llm = schalter
     language, today_iso, t0 = zeit
     state_dir = root / "data" / "state"
-    vorsortierung = _vorsortieren(
-        buendel, cfg, root, modelle.mechanik, mit_llm, t0, takt.stoppuhr, takt.phase
-    )
-    topics_store = ReportedTopics(
+    bereiche = meldungen.je_bereich(buendel.ereignisse)
+    vorsortierung: dict = {}
+    if ki and mit_llm:
+        bereiche, vorsortierung = _vorsortieren(
+            bereiche, cfg, ki, t0, takt.stoppuhr, takt.phase
+        )
+    topics_store = meldungen.ReportedTopics(
         state_dir / "reported_topics.jsonl",
         max_entries=int(cfg.settings.get("reported_topics_memory", 300)),
     )
     bewertung = bewertung_mod.bewerten(
         cfg,
-        vorsortierung.items_by_region,
+        bereiche,
         (neuheit.new_items, neuheit.first_run),
         (use_llm, llm_was_explicitly_disabled),
-        (modelle.analyst, modelle.editor, modelle.anker_mechanik),
+        ki,
+        modelle.editor,
         language,
         topics_store.recent,
         takt,
     )
-    regional = bewertung.regional
+    regional = bewertung.urteil.bereiche
     einordnung = einordnung_mod.einordnen(
         regional, cfg, root, modelle.mechanik, mit_llm, takt
     )
@@ -768,15 +614,17 @@ def _analysieren(
             cfg, sammlung.items, modelle.editor or modelle.analyst, language, takt
         )
     by_url = {i.url: i for i in neuheit.new_items}
-    _belege_anhaengen(regional, by_url, buendel)
+    meldungen.ergaenze_herkunft(bewertung.urteil, neuheit.new_items, buendel.ereignisse)
     alle_highlights = _bilder(regional, root, takt.stoppuhr, takt.phase)
-    einordnung_mod.themen_und_moves(
-        regional,
-        cfg,
-        (state_dir, root / "data" / "reports", today_iso),
-        (modelle.editor or modelle.analyst, modelle.mechanik),
-        mit_llm,
+    _themenseiten(
+        [h for r in regional.values() for h in r.get("highlights", [])],
+        cfg.root,
+        date.fromisoformat(today_iso),
+        modelle if mit_llm else None,
         takt,
+    )
+    einordnung_mod.moves(
+        regional, cfg, state_dir, today_iso, modelle.mechanik, mit_llm, takt
     )
     return Analyse(
         vorsortierung,
@@ -800,9 +648,9 @@ def _kennzahlen(
     stats = {
         **sammlung.kennzahlen(cfg),
         "new": len(neuheit.new_items),
-        "events": len(buendel.vertreter_items),
-        "bundled": len(neuheit.new_items) - len(buendel.vertreter_items),
-        "followups": len(buendel.nachklapp),
+        "events": len(buendel.ereignisse),
+        "bundled": len(neuheit.new_items) - len(buendel.ereignisse),
+        "followups": len(buendel.nachdrucke),
         "ctm_direkt": ctm_bilanz.get("direkt", 0),
         "ctm_uebertragbar": ctm_bilanz.get("uebertragbar", 0),
         "ctm_saetze": beleg_bilanz.get("belegt", 0),
@@ -841,12 +689,12 @@ def _lauf_protokoll(
             "anker": modelle.anker or None,
         },
         "kosten": llm.kosten_stand(),
-        "vorsortierung": analyse.vorsortierung.bilanz or None,
+        "vorsortierung": analyse.vorsortierung or None,
         "phases": phases,
         "source_summary": sammlung.zusammenfassung(),
         "register": neuheit.register_zusammenfassung,
         "sources": sammlung.sortiert(),
-        "analysts": analyse.bewertung.analyst_telemetry,
+        "analysts": analyse.bewertung.urteil.protokoll,
     }
 
 
@@ -878,16 +726,8 @@ def run(
     if use_llm is None:
         use_llm = llm_available()
 
-    buendel = _buendeln(
-        neuheit.new_items,
-        cfg,
-        state_dir,
-        modelle.mechanik,
-        use_llm,
-        uhr,
-        stoppuhr,
-        phase,
-    )
+    ki = _meldungen_ki(modelle) if use_llm else None
+    buendel = _buendeln(neuheit, cfg, state_dir, ki, uhr, stoppuhr, phase)
     mit_llm = bool(use_llm and neuheit.new_items)
     takt = Takt(stoppuhr, phase, _abgesichert)
     stufen = (sammlung, neuheit, buendel)
@@ -896,6 +736,7 @@ def run(
         root,
         stufen,
         modelle,
+        ki,
         (use_llm, llm_was_explicitly_disabled, mit_llm),
         (language, today.isoformat(), t0),
         takt,
@@ -921,19 +762,21 @@ def run(
     bericht = veroeffentlichen.bericht_schreiben(
         root,
         today,
-        (bewertung.regional, bewertung.body, analyse.wettbewerber),
+        (bewertung.urteil.bereiche, bewertung.body, analyse.wettbewerber),
         stats,
         run_log,
         mit_llm,
         len(neuheit.new_items),
     )
-    _gesehen_merken(
-        neuheit,
-        buendel,
-        bewertung.ungelesene_meldungen,
-        bewertung.unanalysierte_regionen,
+    offen = meldungen.merke_gelesenes(
+        buendel.ereignisse,
+        buendel.nachdrucke,
+        bewertung.urteil,
+        (neuheit.seen, buendel.gedaechtnis),
         uhr(),
     )
+    if offen:
+        log.warning("%d Meldungen ungelesen, der naechste Lauf holt sie erneut", offen)
     veroeffentlichen.themen_merken(
         analyse.topics_store, bewertung.covered, bewertung.editor_used, today
     )

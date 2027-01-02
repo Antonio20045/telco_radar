@@ -1,14 +1,7 @@
-"""E3B: eine leere Bewertungsrunde darf die Titelseite nicht leerraeumen.
+"""Bleibt ein Lauf ohne Bewertung, zeigt die Website die letzte Ausgabe mit ihrem Stand.
 
-Drei Ebenen, von unten nach oben:
-  1. Die reine Logik in analyze/redaktion_kontinuitaet.py.
-  2. Das Rendern (report/html.py + woche.html.j2): zeigt die Titelseite bei
-     einer uebernommenen Redaktion wirklich den alten Aufmacher UND den
-     alten Wochenbericht, jeweils mit sichtbarem "Stand: ..."?
-  3. pipeline.run() selbst, mit `quellen=[]` (leere Watchlist/Fachpresse/
-     Themenfelder) als Simulation einer Runde ohne neue Meldungen - genau
-     der im Brief verlangte Testfall. Das lauft OHNE jeden LLM-Aufruf, weil
-     `new_items` dabei leer ist (pipeline.py: `if use_llm and new_items`).
+Welche Ausgabe das ist, prüft ``test_meldungen_redaktion``; hier geht es um die Seiten
+und einen ganzen Lauf ohne Quellen.
 """
 
 from __future__ import annotations
@@ -84,105 +77,6 @@ def _bericht(
     if redaktion_ausfall:
         d["redaktion_ausfall"] = redaktion_ausfall
     return d
-
-
-def test_bewertete_meldungen_zaehlt_ueber_alle_regionen():
-    bericht = _bericht("2026-08-01", highlights=[{"url": "a"}, {"url": "b"}])
-    assert rk.bewertete_meldungen(bericht) == 2
-    assert rk.bewertete_meldungen({"regions": {}}) == 0
-    assert rk.bewertete_meldungen({}) == 0
-
-
-def test_ist_gueltige_redaktion_braucht_editor_und_meldungen():
-    assert rk.ist_gueltige_redaktion(_bericht("2026-08-01"))
-    assert not rk.ist_gueltige_redaktion(_bericht("2026-08-01", editor_used=False))
-    assert not rk.ist_gueltige_redaktion(_bericht("2026-08-01", highlights=[]))
-
-
-def test_ist_gueltige_redaktion_verwirft_eine_uebernahme():
-    """Eine Kette von Uebernahmen zeigt immer auf den echten Ursprung."""
-    bericht = _bericht(
-        "2026-08-01", redaktion_ausfall={"stand": "2026-07-20", "grund": "x"}
-    )
-    assert not rk.ist_gueltige_redaktion(bericht)
-
-
-def test_letzte_gueltige_redaktion_findet_den_juengsten_treffer(tmp_path):
-    reports = tmp_path / "reports"
-    reports.mkdir()
-    for datum, gueltig in (
-        ("2026-08-01", True),
-        ("2026-08-05", False),
-        ("2026-08-10", True),
-        ("2026-08-15", True),
-    ):
-        (reports / f"{datum}.json").write_text(
-            json.dumps(_bericht(datum, editor_used=gueltig)), encoding="utf-8"
-        )
-
-    treffer = rk.letzte_gueltige_redaktion(reports, "2026-08-20")
-    assert treffer is not None
-    assert treffer["date"] == "2026-08-15"
-
-    treffer2 = rk.letzte_gueltige_redaktion(reports, "2026-08-10")
-    assert treffer2["date"] == "2026-08-01"
-
-
-def test_letzte_gueltige_redaktion_ohne_treffer_ist_none(tmp_path):
-    reports = tmp_path / "reports"
-    reports.mkdir()
-    assert rk.letzte_gueltige_redaktion(reports, "2026-08-01") is None
-    (reports / "2026-07-01.json").write_text(
-        json.dumps(_bericht("2026-07-01", editor_used=False)), encoding="utf-8"
-    )
-    assert rk.letzte_gueltige_redaktion(reports, "2026-08-01") is None
-
-
-def test_uebernehmen_greift_nur_bei_null_bewerteten_meldungen(tmp_path):
-    reports = tmp_path / "reports"
-    reports.mkdir()
-    (reports / "2026-08-01.json").write_text(
-        json.dumps(_bericht("2026-08-01")), encoding="utf-8"
-    )
-
-    eigene = [{"url": "https://example.de/heute", "title": "Heute"}]
-    regional, body, comp, ausfall = rk.uebernehmen(
-        {"Europa": {"highlights": eigene}},
-        "eigener Text",
-        [],
-        reports,
-        "2026-08-10",
-        "grund",
-    )
-    assert ausfall is None
-    assert regional == {"Europa": {"highlights": eigene}}
-    assert body == "eigener Text"
-
-
-def test_uebernehmen_holt_die_letzte_gueltige_redaktion(tmp_path):
-    reports = tmp_path / "reports"
-    reports.mkdir()
-    (reports / "2026-08-01.json").write_text(
-        json.dumps(_bericht("2026-08-01")), encoding="utf-8"
-    )
-
-    regional, body, comp, ausfall = rk.uebernehmen(
-        {}, "", [], reports, "2026-08-10", "keine neuen Meldungen"
-    )
-    assert ausfall == {"stand": "2026-08-01", "grund": "keine neuen Meldungen"}
-    assert rk.bewertete_meldungen({"regions": regional}) == 1
-    assert "Auf einen Blick" in body
-
-
-def test_uebernehmen_ohne_vorgeschichte_bleibt_unveraendert(tmp_path):
-    reports = tmp_path / "reports"
-    reports.mkdir()
-    regional, body, comp, ausfall = rk.uebernehmen(
-        {}, "", [], reports, "2026-08-01", "grund"
-    )
-    assert ausfall is None
-    assert regional == {}
-    assert body == ""
 
 
 def test_titelseite_zeigt_die_uebernommene_redaktion_mit_stand(tmp_path):
@@ -367,18 +261,3 @@ def test_pipeline_behaelt_redaktion_bei_leerer_quellenliste(
     assert "Testbetreiber senkt Preis" in html
     assert "Diese Woche keine priorisierte Meldung" not in html
     assert "Roh-Digest" not in html
-
-
-def test_zweiter_lauf_am_selben_tag_ersetzt_den_bericht_nicht(tmp_path):
-    """04.12.2026: der Nachlauf mit leerem Kontingent ersetzte die bewerteten
-    Meldungen des Tages durch eine Kopie vom 24.11."""
-    from telco_radar.analyze.redaktion_kontinuitaet import mit_heutigem
-
-    vormittag = _bericht("2026-12-04")
-    (tmp_path / "2026-12-04.json").write_text(json.dumps(vormittag), encoding="utf-8")
-    leer = {k: dict(v, highlights=[]) for k, v in vormittag["regions"].items()}
-    zusammen = mit_heutigem(leer, tmp_path, "2026-12-04")
-    assert rk.bewertete_meldungen({"regions": zusammen}) == rk.bewertete_meldungen(
-        vormittag
-    )
-    assert mit_heutigem(leer, tmp_path, "2026-12-05") == leer

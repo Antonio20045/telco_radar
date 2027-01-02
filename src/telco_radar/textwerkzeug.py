@@ -5,7 +5,7 @@ ausrechnen:
 
   * `report/html._faden()` sucht zu jedem Fuehrungssatz des Wochenberichts
     die Meldung, die ihn belegt.
-  * `analyze/highlight_topics` sucht Gruppen von Meldungen, die dasselbe
+  * `meldungen/gruppen` sucht Gruppen von Meldungen, die dasselbe
     Ereignis beschreiben.
 
 Beide beantworten die Frage "reden diese zwei Texte von derselben Sache?",
