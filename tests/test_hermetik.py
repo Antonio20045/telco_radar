@@ -317,9 +317,9 @@ def _quelltext_probe(tmp_path, rumpf):
             "src/telco_radar/report/templates/style.css",
         ),
         (
-            "importlib.util.find_spec('telco_radar.dedupe').loader"
-            ".get_data(str(w / 'src/telco_radar/dedupe.py'))",
-            "src/telco_radar/dedupe.py",
+            "importlib.util.find_spec('telco_radar.models').loader"
+            ".get_data(str(w / 'src/telco_radar/models.py'))",
+            "src/telco_radar/models.py",
         ),
         (
             "pkgutil.get_data('telco_radar.report', 'templates/app.js')",
@@ -331,8 +331,8 @@ def _quelltext_probe(tmp_path, rumpf):
             "src/telco_radar/report/templates/_explorer.html.j2",
         ),
         (
-            "subprocess.run(['cat', 'src/telco_radar/dedupe.py'], cwd=w)",
-            "src/telco_radar/dedupe.py",
+            "subprocess.run(['cat', 'src/telco_radar/models.py'], cwd=w)",
+            "src/telco_radar/models.py",
         ),
         (
             "subprocess.run('grep -c def scripts/waechter.py', shell=True, cwd=w)",

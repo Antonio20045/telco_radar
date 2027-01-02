@@ -465,7 +465,7 @@ def test_ee_slicing_dubletten_der_ausgabe_vom_27_august_werden_ein_ereignis():
     Titel und URLs stammen wortgleich aus data/reports/2026-08-27.json.
 
     Ursache: "EE" hat zwei Buchstaben und faellt sowohl durch
-    `tag_news_regions` (verlangt drei, collect/__init__.py) als auch durch
+    `meldungen/zuordnung.py` (verlangt drei) als auch durch
     die Laengenpruefung in `akteur_kandidaten` - das Betreiberfeld bleibt
     leer, kein Titelwort gilt als Akteur, und `_urteil` gab bisher sofort
     "verschieden" zurueck, OHNE die Titel je zu vergleichen."""

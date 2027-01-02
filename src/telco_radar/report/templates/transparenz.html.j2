@@ -237,7 +237,7 @@
 </div>
 
 {# Gesperrte Quellen: kommen aus run.sources (Feld schutz, gesetzt von
-   collect_all bei SchutzAntwort); nichts davon steht hier fest. #}
+   meldungen.sammle bei SchutzAntwort); nichts davon steht hier fest. #}
 {% set gesperrt = run.sources | selectattr('schutz') | list %}
 <div class="card" id="gesperrt">
   <div class="card-head"><h2>Gesperrte Quellen</h2></div>
