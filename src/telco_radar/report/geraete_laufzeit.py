@@ -32,6 +32,7 @@ LAUFZEIT_STANDARD = karten_modul.LAUFZEIT_STANDARD
 NICHT_ERFASST = "nicht erfasst"
 DELTA_VF_NICHT_ERFASST = "Vodafone nicht erfasst"
 DELTA_VF_OHNE_ZAHL = "Vodafone ohne Zahl"
+DELTA_OHNE_STUFE = "Datenvolumen unbekannt"
 DELTA_VF_NICHT_ANGEBOTEN = "Vodafone bietet das nicht an"
 DELTA_VF_NICHT_IM_ANGEBOT = "Vodafone derzeit nicht im Angebot"
 ALLE = "alle"
@@ -257,6 +258,14 @@ def _ohne_referenz(karte: dict, karten: list) -> dict | None:
     if gesperrt := notbremse.zustand(karte):
         return gesperrt
     band, laufzeit = gruppe(karte)
+    if band is None:
+        return {
+            "kurz": DELTA_OHNE_STUFE,
+            "satz": (
+                "Kein Abstand: das Datenvolumen dieses Tarifs ist nicht bekannt, "
+                "also auch nicht, welcher Vodafone-Tarif dazu passt."
+            ),
+        }
     if laufzeit is None:
         return {
             "kurz": karten_modul.DELTA_ANDERE_LAUFZEIT,

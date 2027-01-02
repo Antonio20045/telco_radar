@@ -33,7 +33,7 @@ from test_geraete_sichtbarkeit_p5 import _MID, _baue_buendel_modell
 
 
 def _baue_site(tmp_path: pathlib.Path) -> pathlib.Path:
-    root, _ = _baue_buendel_modell(tmp_path, ["2026-09-15"])
+    root, _ = _baue_buendel_modell(tmp_path, [HEUTE])
     reports = root / "data" / "reports"
     reports.mkdir(parents=True, exist_ok=True)
     (reports / f"{HEUTE}.json").write_text(

@@ -604,17 +604,14 @@ def test_der_antwort_satz_nennt_keine_finanzierungssumme_als_geraetepreis(_seite
     )
 
 
-def test_der_graph_traegt_keine_tooltips_mehr(_seite):
-    """E2: der Graph ist ein SVG - und trägt KEIN <title>: jeder Wert
-    steht als <text> im Bild (am letzten und ersten Punkt), der beste
-    zusätzlich im Antwort-Satz. Ein Tooltip-Fehler käme zurück, wenn
-    Werte NUR in <title> steckten."""
+def test_der_graph_nennt_seine_werte_ohne_maus(_seite):
+    """Jeder Wert am Kurvenende steht als Text im Bild und der beste zusätzlich im
+    Antwort-Satz, nicht nur im Tooltip des Punkts."""
     waehle_band(_seite, "xs")
     _seite.wait_for_timeout(250)
-    assert _seite.eval_on_selector_all("#tafel-tco title", "e => e.length") == 0
     werte = _seite.eval_on_selector_all(
         "#tafel-tco svg.gr-zr text.gr-zr-wert", "e => e.length"
     )
     antwort = _seite.eval_on_selector("#tafel-tco .gr-zr-antwort", "e => e.innerText")
     assert "€" in antwort, f"Antwort ohne gedruckten Wert: {antwort!r}"
-    assert werte >= 0
+    assert werte > 0

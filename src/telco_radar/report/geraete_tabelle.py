@@ -32,9 +32,9 @@ Geräts („Fairphone 6+“ / „Fairphone (Gen. 6+)“) werden nicht
 zusammengelegt - das entscheidet kein Adapter.
 
 Was die Tabelle nicht hergibt, wird nicht erfunden: keine
-SIM-only-Referenzen, keine Klick-Erfassung, kein Tarif-Stamm (also
-keine Tarifbänder), keine Historie. Die Seite nennt diese Lücken
-über ihre bestehenden Leerzustände.
+SIM-only-Referenzen, keine Klick-Erfassung, keine Historie. Die Seite
+nennt diese Lücken über ihre bestehenden Leerzustände. Das Datenvolumen
+je Tarif, aus dem die Tarifstufe folgt, ergänzt `geraete_datenvolumen`.
 
 Zwei Angaben stehen in der Tabelle, ohne als eigenes Feld dazustehen,
 und werden hier an der Grenze abgeleitet, nicht erfunden: der

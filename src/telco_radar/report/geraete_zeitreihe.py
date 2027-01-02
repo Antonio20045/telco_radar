@@ -38,7 +38,9 @@ from __future__ import annotations
 import json
 import logging
 import math
+from collections.abc import Iterator
 from datetime import date
+from itertools import chain
 from pathlib import Path
 
 from .. import rechenweise, tco_historie
@@ -213,6 +215,43 @@ def buendel_schluessel(satz: dict) -> str | None:
     return roh or None
 
 
+def _historienzeilen(historie: Path) -> Iterator[dict]:
+    """Die lesbaren Zeilen der alten Klick-Historie (endet am 11.12.2026)."""
+    if not tco_historie.vorhanden(historie):
+        return
+    for zeile in tco_historie.zeilen(historie):
+        if not zeile.strip():
+            continue
+        try:
+            yield json.loads(zeile)
+        except json.JSONDecodeError:
+            continue
+
+
+def _heutige_zeilen(
+    tabelle: list[dict], tarife: dict | None, heute: str
+) -> Iterator[tuple[dict, dict]]:
+    """`(Zeile wie aus der Historie, Bündel)` je zählendem Bündel der Preis-Tabelle.
+
+    Ohne sie endete jede Kurve bei einem alten Preis, den die Tafel nicht mehr nennt."""
+    for b in tabelle:
+        if not notbremse.zaehlt(notbremse.felder_aus_satz(b, heute)):
+            continue
+        try:
+            date.fromisoformat(b.get("abgerufen_am") or "")
+        except ValueError:
+            log.warning("Zeitreihe: %s ohne lesbares Abrufdatum", b.get("id"))
+            continue
+        messung = {"satz": b, "stand": b}
+        zeile = {
+            **b,
+            "datum": b.get("abgerufen_am"),
+            "gesamt": _messwert(messung, tarife)[0],
+            **rechenweise.felder(_buendel_aus_messung(messung, tarife)),
+        }
+        yield zeile, b
+
+
 def _messungen(
     state_dir: Path,
     tco: dict,
@@ -220,7 +259,8 @@ def _messungen(
     heute: str = "",
     lauftage: set[str] | None = None,
 ) -> dict:
-    """{(modell, band, laufzeit): {anbieter: {datum: MESSUNG}}} aus der Historie.
+    """{(modell, band, laufzeit): {anbieter: {datum: MESSUNG}}} aus der Historie
+    und, als jüngster Punkt, aus der heutigen Preis-Tabelle (`tco["tabelle"]`).
 
     Datenkonzept Geräte Schritt 2: je Ratenlaufzeit eine eigene Reihe - 24
     Raten stehen nie gegen 36. Eine Laufzeit ausserhalb `LAUFZEITEN` hat
@@ -268,24 +308,18 @@ def _messungen(
     messungen: dict[tuple, dict] = {}
     letzte_je_buendel: dict[tuple, dict[str, tuple[str, dict]]] = {}
     historie = state_dir / "geraete_tco_historie.jsonl"
-    if not tco_historie.vorhanden(historie):
-        return {}
     ohne_id = ohne_stand = ueber_basis = ohne_wert = 0
     fremder_zeitraum = fremde_laufzeit = 0
-    for zeile in tco_historie.zeilen(historie):
-        if not zeile.strip():
-            continue
-        try:
-            satz = json.loads(zeile)
-        except json.JSONDecodeError:
-            continue
+    alte = ((satz, None) for satz in _historienzeilen(historie))
+    neue = _heutige_zeilen(tco.get("tabelle") or [], tarife, heute)
+    for satz, b in chain(alte, neue):
         if lauftage is not None and satz.get("datum"):
             lauftage.add(satz["datum"])
         hid = buendel_schluessel(satz)
         if hid is None:
             ohne_id += 1
             continue
-        b = buendel.get(hid)
+        b = b or buendel.get(hid)
         if b is None:
             basis = basis_aus_satz(satz)
             b = buendel_basis.get(basis) if basis else None

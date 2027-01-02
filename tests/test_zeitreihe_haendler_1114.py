@@ -27,7 +27,7 @@ import re
 from datetime import date, timedelta
 
 import pytest
-from test_geraete_zeitreihe_ansicht import HEUTE, baue
+from test_geraete_zeitreihe_ansicht import HEUTE, baue, nur_historie
 
 from telco_radar.geraete_config import lade_katalog, lade_quellen
 from telco_radar.report import geraete_view, geraete_zeitreihe
@@ -156,7 +156,7 @@ def _ansicht(root, state) -> dict:
     g = geraete_view.aufbereiten(
         state, lade_quellen(root), lade_katalog(root), heute=HEUTE
     )
-    return geraete_zeitreihe.aufbereiten(state, g["tco"])
+    return geraete_zeitreihe.aufbereiten(state, nur_historie(g["tco"]))
 
 
 def _paar_block(ansicht: dict) -> dict:

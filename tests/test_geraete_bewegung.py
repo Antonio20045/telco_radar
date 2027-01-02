@@ -274,10 +274,10 @@ def test_die_zeitreihe_liefert_den_block_aus_ihrer_historie(tmp_path):
     Fixture der Zeitreihen-Tests bekommt einen Vergleichstag dazu: o2 war
     am 08.09. um 3 EUR Rate teurer (24 x 3 = 72 EUR), Vodafone und congstar
     unveraendert."""
-    from test_geraete_zeitreihe_ansicht import _baue
+    from test_geraete_zeitreihe_ansicht import _baue, nur_historie
 
     from telco_radar.geraete_config import lade_katalog, lade_quellen
-    from telco_radar.report import geraete_view
+    from telco_radar.report import geraete_view, geraete_zeitreihe
 
     root, state = _baue(tmp_path)
     historie = state / "geraete_tco_historie.jsonl"
@@ -304,7 +304,10 @@ def test_die_zeitreihe_liefert_den_block_aus_ihrer_historie(tmp_path):
     g = geraete_view.aufbereiten(
         state, lade_quellen(root), lade_katalog(root), heute="2026-09-16"
     )
-    b = g["zeitreihe"]["bewegung_woche"]
+    zeitreihe = geraete_zeitreihe.aufbereiten(
+        state, nur_historie(g["tco"]), heute="2026-09-16"
+    )
+    b = zeitreihe["bewegung_woche"]
     assert (b["error"], b["stichtag"], b["vergleichstag"]) == (
         None,
         "2026-09-15",
@@ -322,4 +325,4 @@ def test_die_zeitreihe_liefert_den_block_aus_ihrer_historie(tmp_path):
         "geraete.html?modell=" + z["modell"] + "&band=" + z["band"] + "&laufzeit=24"
     ), "der Link öffnet genau das Paar samt Ratenlaufzeit (Teil B)"
     assert z["laufzeit"] == 24
-    assert z["band"] in g["zeitreihe"]["daten"]["erlaubt"][z["modell"]]
+    assert z["band"] in zeitreihe["daten"]["erlaubt"][z["modell"]]

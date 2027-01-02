@@ -96,7 +96,7 @@ def test_nur_die_zeitreihe_ist_svg_in_der_vergleichsansicht(geraete):
         )
 
 
-def test_der_beginn_der_tco_historie_ist_der_echte(geraete):
+def test_der_beginn_der_tco_historie_ist_der_echte(geraete, site):
     """E3 (S1) hat den TCO-Historie-Absatz dieses Reiters FALLEN lassen:
     Seit E2 ist die TCO-Zeitreihe die Hauptansicht des Vergleichs-Reiters,
     und ihre Messtag-Zeile nennt den echten Beginn selbst - dieselbe
@@ -124,9 +124,13 @@ def test_der_beginn_der_tco_historie_ist_der_echte(geraete):
     seit = min(tage)
     _y, m, d = seit.split("-")
     erwartet = f"{int(d)}.{int(m)}."
-    vergleich = geraete.select_one("#tafel-tco")
-    assert vergleich is not None
-    achse = [t.get_text(strip=True) for t in vergleich.select(".gr-zr-xtick")]
+    # Das Startmodell wechselt mit dem heutigen Preis und kann neu sein; dieses
+    # Modell misst der Schnappschuss vom ersten Tag an.
+    grafik = BeautifulSoup(
+        (site / "data/zr/apple-iphone-17-256.html").read_text(encoding="utf-8"),
+        "html.parser",
+    )
+    achse = [t.get_text(strip=True) for t in grafik.select(".gr-zr-xtick")]
     assert erwartet in achse, (
         f"Der Vergleichs-Reiter nennt nicht den echten Beginn {seit} "
         f"der TCO-Historie ({erwartet!r} fehlt in der Messtag-Zeile)"

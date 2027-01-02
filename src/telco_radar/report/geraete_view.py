@@ -67,6 +67,7 @@ from . import (
 from . import geraete_delta_wort, geraete_messdatum, geraete_sortiment
 from . import geraete_notbremse as notbremse
 from . import geraete_eigen_pruefung as eigen_pruefung
+from .geraete_datenvolumen import tarif_saetze
 from .geraete_katalog_buendel import buendel_je_anbieter_modell
 from .geraete_laufzeit import LAUFZEIT_STANDARD, ansicht, schnitt_anzeige, schnitt_grund
 from .geraete_tco_band import band_label
@@ -1645,14 +1646,14 @@ def aufbereiten(state_dir: Path, quellen, katalog, heute: str = "") -> dict:
     historie = Preishistorie(state_dir / "geraete_preise.jsonl")
     tarifbestand = Tarifbestand.aus_datei(state_dir / "tarife.jsonl")
     # Der Tarif-Stamm reichert nur bei exakter Tarif-ID an (Phasen,
-    # Bindung, Band). Die Tabellen-IDs sind die der Shops und treffen
-    # den alten Stamm nicht (gemessen 12.12.2026: 0 von 3.174), also
-    # berührt keine alte Phase eine gemessene Zeile und die Bänder
-    # bleiben benannte Lücke, bis der Tageslauf Volumina mitliefert.
-    # Die Zeitreihe bekommt den Stamm nicht: ihre Punkte wären die
-    # alte Klick-Serie, die Serie startet mit der neuen Tabelle.
+    # Bindung). Die Tabellen-IDs sind die der Shops und treffen ihn
+    # nicht, also berührt keine alte Phase eine gemessene Zeile; ihre
+    # Tarife kommen mit nichts als dem Datenvolumen dazu (Tarifstufe).
+    # Die Zeitreihe bekommt den Stamm nicht: ihre Punkte rechnen nur
+    # mit den Phasen, die an der Messung selbst stehen.
     tarife_je_id = tarifbestand.je_id_aktuell
     stand = geraete_tabelle.lies(state_dir.parent.parent, katalog)
+    tarife_je_id = {**tarif_saetze(stand.buendel, tarife_je_id), **tarife_je_id}
     if stand.katalog_zusaetze:
         # Tabellen-Modelle ohne Katalog-Eintrag stehen unter ihrem
         # echten Namen; der Katalog des Aufrufers bleibt unverändert.
@@ -1811,6 +1812,7 @@ def aufbereiten(state_dir: Path, quellen, katalog, heute: str = "") -> dict:
         heute=tco_heute,
         anbieter_anzeige=anzeige,
     )
+    tco["tabelle"] = sichtbar
     for modell in tco["modelle"]:
         modell["erfassung"] = erfassung.fuer_modell({}, modell)
         modell["belegte_luecken"] = geraete_luecken_beleg.fuer_modell(

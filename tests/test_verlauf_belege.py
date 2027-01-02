@@ -14,7 +14,7 @@ import re
 from datetime import date
 
 import pytest
-from test_geraete_zeitreihe_ansicht import HEUTE, baue
+from test_geraete_zeitreihe_ansicht import HEUTE, baue, nur_historie
 
 from telco_radar import beleg_archiv
 from telco_radar.beleg_manifest import MANIFEST_NAME, baue_manifest, schreibe
@@ -93,7 +93,7 @@ def panel(tmp_path_factory):
     g = geraete_view.aufbereiten(
         state, lade_quellen(root), lade_katalog(root), heute=HEUTE
     )
-    zr = geraete_zeitreihe.aufbereiten(state, g["tco"])
+    zr = geraete_zeitreihe.aufbereiten(state, nur_historie(g["tco"]))
     return zr, state
 
 
@@ -150,7 +150,7 @@ def test_bezug_ohne_bild_im_archiv_ist_eine_benannte_luecke(tmp_path):
     g = geraete_view.aufbereiten(
         state, lade_quellen(root), lade_katalog(root), heute=HEUTE
     )
-    zr = geraete_zeitreihe.aufbereiten(state, g["tco"])
+    zr = geraete_zeitreihe.aufbereiten(state, nur_historie(g["tco"]))
     html = _vorlage(zr, "2026-09-14")
     assert "Screenshot nicht im Archiv" in html and "<img" not in html
 
@@ -164,7 +164,7 @@ def test_ein_kaputtes_archiv_ist_ein_ausfall_der_seite_nie_ein_leerer_tag(tmp_pa
     g = geraete_view.aufbereiten(
         state, lade_quellen(root), lade_katalog(root), heute=HEUTE
     )
-    zr = geraete_zeitreihe.aufbereiten(state, g["tco"])
+    zr = geraete_zeitreihe.aufbereiten(state, nur_historie(g["tco"]))
     assert any("2026-09-13.json" in a.grund for a in zr["ausfaelle"])
     assert any(
         a.teil == "Belege im Preisverlauf" and "2026-09-13.json" in a.grund
@@ -178,8 +178,8 @@ def test_ein_tag_ohne_messung_ist_eine_luecke_mit_dem_letzten_beobachtungstag():
         "o2": [("2026-09-12", 880.0), ("2026-09-13", 880.0), ("2026-09-14", 880.0)],
     }
     satz = geo._luecken_satz(serien)
-    assert "Vodafone 12.9.–14.9. nicht gemessen" in satz
-    assert "zuletzt erfolgreich beobachtet am 12.9." in satz
+    assert "Vodafone 12.9.–14.9. ohne gespeicherten Preis" in satz
+    assert "letzter Punkt davor am 12.9." in satz
     assert "o2" not in satz
 
 
@@ -240,7 +240,7 @@ def zwei_buendel(tmp_path_factory):
     g = geraete_view.aufbereiten(
         state, lade_quellen(root), lade_katalog(root), heute=HEUTE
     )
-    return geraete_zeitreihe.aufbereiten(state, g["tco"])
+    return geraete_zeitreihe.aufbereiten(state, nur_historie(g["tco"]))
 
 
 def _panels(zr, tag: str) -> dict[str, str]:
@@ -308,7 +308,7 @@ def test_die_gegenprobe_des_tages_ist_am_verlaufspunkt_oeffenbar(tmp_path):
     g = geraete_view.aufbereiten(
         state, lade_quellen(root), lade_katalog(root), heute=HEUTE
     )
-    zr = geraete_zeitreihe.aufbereiten(state, g["tco"])
+    zr = geraete_zeitreihe.aufbereiten(state, nur_historie(g["tco"]))
     zwoelf = _vorlage(zr, "2026-09-12")
     assert "Gegenprobe vom 12.09.2026, 10:00 Uhr" in zwoelf
     assert "gegenprobe-2026-09-12-vodafone" in zwoelf
@@ -338,7 +338,7 @@ def test_ausfall_eines_alleinstehenden_anbieters_ist_eine_sichtbare_luecke(tmp_p
     g = geraete_view.aufbereiten(
         state, lade_quellen(root), lade_katalog(root), heute=HEUTE
     )
-    zr = geraete_zeitreihe.aufbereiten(state, g["tco"])
+    zr = geraete_zeitreihe.aufbereiten(state, nur_historie(g["tco"]))
     (paar,) = [
         p
         for p in zr["paare"]
@@ -346,9 +346,9 @@ def test_ausfall_eines_alleinstehenden_anbieters_ist_eine_sichtbare_luecke(tmp_p
     ]
     assert paar["anbieter"] == ["congstar"] and paar["punkte"] == 3
     saetze = re.findall(
-        r"Gepunktet: echte Messlücke[^<]*", json.dumps(paar, ensure_ascii=False)
+        r"Gepunktet: kein Preis im Verlauf[^<]*", json.dumps(paar, ensure_ascii=False)
     )
     assert any(
-        "congstar 13.9.–15.9." in s and "beobachtet am 13.9." in s for s in saetze
+        "congstar 13.9.–15.9." in s and "davor am 13.9." in s for s in saetze
     )
     assert "gr-zr-linie--luecke" in paar["svg_breit"]

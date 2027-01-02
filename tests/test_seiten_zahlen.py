@@ -1328,17 +1328,6 @@ def test_der_katalog_uebersteht_eine_unlesbare_preis_tabelle(tmp_path):
     )
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason=(
-        "Tarifbänder ohne Daten: die Preis-Tabelle trägt kein "
-        "Datenvolumen, und ihre Shop-Tarif-IDs treffen den Tarifstamm "
-        "nicht (gemessen 12.12.2026: 0 von 3.174) - jede Zeile zeigt "
-        "benannt \\u201e–\\u201c statt einer Stufe. Erst wenn der "
-        "Tageslauf Volumina mitliefert, kann die Band-Spalte wieder "
-        "eine Stufe nennen."
-    ),
-)
 def test_die_band_spalte_nennt_die_stufe_der_zeile(tmp_path):
     """Die Spalte "Band" der Katalogtabelle zeigt die Stufe des guenstigsten
     Buendels als Etikett der Tarifleiter ("XS"), eine Zeile ohne Buendel "–".

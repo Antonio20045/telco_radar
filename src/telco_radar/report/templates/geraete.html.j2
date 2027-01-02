@@ -90,8 +90,9 @@
         <h1 class="gx-held">
           {% if not teurer.tarif_luecke %}<span class="gx-art gx-art--tarif"><b>{{ teurer.tarif | length }}</b>
             <span>Geräte sind mit Tarif bei Vodafone über {{ teurer.schwelle | int }}&nbsp;% teurer als beim günstigsten Wettbewerber.</span></span>{% endif %}
-          <span class="gx-art gx-art--geraet"><b>{{ teurer.geraet | length }}</b>
-            <span>Geräte sind ohne Vertrag bei Vodafone über {{ teurer.schwelle | int }}&nbsp;% teurer als beim günstigsten Wettbewerber.</span></span>
+          {% if teurer.geraet_luecke %}<span class="gx-art gx-art--geraet gx-art--luecke"><span class="gx-luecke">Gerätepreise ohne Vertrag</span></span>
+          {% else %}<span class="gx-art gx-art--geraet"><b>{{ teurer.geraet | length }}</b>
+            <span>Geräte sind ohne Vertrag bei Vodafone über {{ teurer.schwelle | int }}&nbsp;% teurer als beim günstigsten Wettbewerber.</span></span>{% endif %}
         </h1>
       </div>
     </div>
@@ -190,10 +191,10 @@
 {% include "_geraete_hersteller.html.j2" %}
 {% include "_geraete_portfolio.html.j2" %}
 
-<section class="gx-teuer" id="teuer">
+<section class="gx-teuer{% if teurer.geraet_luecke %} gx-art gx-art--tarif{% endif %}" id="teuer">
   <div class="gx-kopf"><h2>Über {{ teurer.schwelle | int }}&nbsp;% teurer</h2></div>
   {% if not teurer.tarif_luecke %}<div class="gx-art gx-art--tarif">{{ teuerliste(teurer.tarif, true) }}</div>{% endif %}
-  <div class="gx-art gx-art--geraet">{{ teuerliste(teurer.geraet, false) }}</div>
+  {% if not teurer.geraet_luecke %}<div class="gx-art gx-art--geraet">{{ teuerliste(teurer.geraet, false) }}</div>{% endif %}
 </section>
 
 
