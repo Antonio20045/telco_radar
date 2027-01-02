@@ -370,6 +370,11 @@ def test_wer_nicht_gelesen_wurde_gilt_nicht_als_beendet(wurzel, netz, hindernis)
     assert _gespeichert(wurzel)["Bonus"]["status"] == "aktiv"
 
 
+def test_die_fassung_vor_dem_umzug_erkennt_den_bestand_wieder(wurzel, netz):
+    _sammle(wurzel)
+    assert _bestand(wurzel)["idSchluessel"] == "marke-zielseite-konditionen"
+
+
 def test_eine_alte_aktion_ohne_vermerkte_seite_gehoert_zur_hauptseite(wurzel, netz):
     """Bis August 2026 hatte jede Marke nur eine Seite; der Bestand hat noch solche."""
     netz.seiten[ALPHA] = [Angebot("Bonus")]
