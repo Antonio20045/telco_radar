@@ -2,7 +2,7 @@
 
 Warum es das gibt
 -----------------
-Der Seen-Store (dedupe.py) dedupliziert die normalisierte URL. Das ist genau
+Der Seen-Store (meldungen/gedaechtnis.py) dedupliziert die normalisierte URL. Das ist genau
 richtig fuer seine Aufgabe ("kenne ich diesen Artikel schon?") und genau
 falsch fuer die Frage, die der Leser stellt ("was ist passiert?"). Berichtet
 dieselbe Sache ueber drei Fachmedien, entstehen drei Items, drei
@@ -51,7 +51,7 @@ Promo-Zweig schon einmal bezahlt.
 
 **Die Cluster-Luecke vom 27.08.2026.** Vier Fachpressequellen berichteten
 EEs 5G-Network-Slicing-Start als vier getrennte Meldungen. Ursache: "EE" hat
-zwei Buchstaben und faellt sowohl durch `tag_news_regions` (verlangt drei,
+zwei Buchstaben und faellt sowohl durch `meldungen/zuordnung.py` (verlangt drei,
 collect/__init__.py) als auch durch die Laengenpruefung in
 `akteur_kandidaten` - das Betreiberfeld blieb leer UND kein Titelwort wurde
 als Akteur erkannt, und `_urteil` gab darauf hin "verschieden" zurueck, OHNE

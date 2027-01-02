@@ -276,7 +276,7 @@ themen:
       # ausgerechnet fuer den Markt, in dem die Kollegin arbeitet. Der Grund
       # war technisch: der Feed traegt WEDER pubDate NOCH dc:date, damit galten
       # alle 50 Meldungen als undatiert, und undatiert heisst unsichtbar
-      # (Kriterium 3). Seit collect/rss.py das Datum notfalls aus dem LINK
+      # (Kriterium 3). Seit meldungen/feed.py das Datum notfalls aus dem LINK
       # liest (/Pressemitteilungen/DE/2026/20260806_...), sind es 10 von 10.
       #
       # BEWUSST der Pressemitteilungs-Feed und NICHT "Aktuelles": letzterer

@@ -998,7 +998,7 @@ regions:
       # Akamai blockt Chromium (deshalb die alte newsroom_js-Sperre), aber nicht
       # curl: das statische HTML enthaelt die Meldungen als JSON im
       # datamodel-Attribut der AEM-ArticleList. Siehe
-      # _extract_datamodel_articles in collect/newsroom.py.
+      # _mitgelieferte in meldungen/presseseite.py.
       - type: newsroom
         url: https://www.optus.com.au/about/media-centre/media-releases
     - name: TPG Telecom

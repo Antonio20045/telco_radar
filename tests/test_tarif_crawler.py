@@ -733,7 +733,7 @@ def test_adressen_ohne_datum_bleiben_unberuehrt():
 
 
 def test_eine_achtstellige_zahl_ohne_jahr_ist_kein_datum():
-    """Dieselbe Vorsicht wie beim Datum aus dem Link in `collect/rss.py`.
+    """Dieselbe Vorsicht wie beim Datum aus dem Link in `meldungen/datum.py`.
 
     `-19990101` waere ein Datum, `-12345678` ist eine Artikelnummer. Ohne
     die Jahresgrenze frisst die Regel jede numerierte Adresse - und
