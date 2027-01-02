@@ -5,20 +5,27 @@ from __future__ import annotations
 
 import logging
 import os
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import date
+from functools import partial
 from pathlib import Path
 
-from .analyze import category_sweep, differentiation_editor, ki_modelle, ki_videos
+from . import aktionen
+from .analyze import category_sweep, differentiation_editor, ki_modelle, ki_videos, llm
 from .analyze.begriffe import THEME_LABEL
 from .analyze.diff_curator import DiffStore
 from .analyze.diff_db import DiffDB
 from .analyze.takt import Takt, protokoll
+from .collect.newsroom_js import hole_html
 from .config import Config
-from .report import diff_bilder, differenzierung_view
+from .report import bilder as report_bilder, diff_bilder, differenzierung_view
 
 log = logging.getLogger(__name__)
+
+AKTIONSBILD_BREITE = 1280
+AKTIONSBILD_MIND_BREITE = 500
 
 
 @dataclass(frozen=True)
@@ -109,6 +116,31 @@ def _ki_videos(cfg: Config, root: Path, heute: date, takt: Takt) -> None:
     takt.abgesichert(_lauf, protokoll("KI-Videos uebersprungen: %s", None))
 
 
+@contextmanager
+def aktionen_zugang(
+    http_cfg: dict, modelle: tuple[str, str] | None
+) -> Iterator[aktionen.Zugang]:
+    """Netz und KI für die Aktionen; ``modelle`` zum Lesen und zum Schreiben."""
+
+    def frage(modell: str, anweisung: str, text: str) -> str:
+        return llm.complete(anweisung, text, model=modell, max_tokens=16000)
+
+    with report_bilder.abrufer() as client:
+        yield aktionen.Zugang(
+            hole_seite=lambda url, art: hole_html(url, art, http_cfg),
+            lege_bild_ab=lambda url, ordner: report_bilder.lade_und_lege_ab(
+                url, ordner, AKTIONSBILD_BREITE, client, AKTIONSBILD_MIND_BREITE
+            ),
+            ki=aktionen.Ki(
+                lies=partial(frage, modelle[0]),
+                schreibe=partial(frage, modelle[1]),
+                modell=modelle[0],
+            )
+            if modelle
+            else None,
+        )
+
+
 def _promo(
     cfg: Config,
     root: Path,
@@ -119,28 +151,12 @@ def _promo(
 ) -> dict:
     if not cfg.settings.get("promo_enabled", True):
         return {}
-    editor_model, mechanik_model, language = sprache
+    editor_model, mechanik_model, _ = sprache
 
     def _lauf() -> dict:
-        from .promo_pipeline import run_promo_stage
-
-        ergebnis = run_promo_stage(
-            root,
-            cfg.settings.get("http", {}),
-            use_llm,
-            editor_model,
-            language=language,
-            settings=cfg.settings,
-            score_model=mechanik_model,
-            extract_model=mechanik_model,
-            heute=heute,
-        )
-        log.info(
-            "Promo-Uebersicht: %s (%d aktive Aktionen)",
-            ergebnis.get("mode"),
-            ergebnis.get("active", 0),
-        )
-        return ergebnis
+        modelle = (mechanik_model, editor_model) if use_llm else None
+        with aktionen_zugang(cfg.settings.get("http", {}), modelle) as zugang:
+            return aktionen.sammle(root, zugang, heute)
 
     return takt.abgesichert(_lauf, protokoll("Promo-Uebersicht uebersprungen: %s", {}))
 

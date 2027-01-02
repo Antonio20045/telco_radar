@@ -1,44 +1,3 @@
-{# Die Promo Uebersicht (Redesign 10.10.2026): das Vollbild ist eine laufende
-   Wand aus den Motiven der Wettbewerber, darueber die Zahl der Aktionen;
-   darunter, was der Markt faehrt, und je Marke eine Schaufensterreihe.
-   Frueher (09.10.2026): oben eine Zeile - was neu ist,
-   was bald endet -, darunter je Marke eine Reihe Aktionskarten. Jede Karte
-   zeigt den Kern als grosse Zahl. Nur zwei Markierungen: Neu und Endet bald
-   (`startseite.fristen_markieren`). Vermutlich ausgelaufene Aktionen stehen
-   nicht mehr auf der Seite.
-
-   Frueherer Kopf dieser Datei:
-   Die Promo Uebersicht: wer wirbt gerade womit.
-
-   Dritter Anlauf, 08.08.2026. Der zweite (Vortag) hatte die Kampagnenmotive
-   eingefuehrt und die vier Bauformen auf eine Karte reduziert - aber er
-   stellte die Karten NACH DER AUSWAHL zusammen ("die staerkste Aktion je
-   Wettbewerber") und schob alles Weitere als dreispaltige Zeilenwand
-   darunter. Damit standen wieder zwei Darstellungen derselben Sache auf der
-   Seite. Antonio:
-
-     "Mir gefaellt absolut nicht, wie das Layout aussieht. Total
-      unuebersichtlich, nicht zugaenglich, nicht schoen. Ich will wissen,
-      welche Promo-Aktionen bei meinen Wettbewerbern laufen."
-
-   Der Leser denkt in Wettbewerbern, nicht in Rangfolgen. Also gliedert die
-   Seite jetzt nach MARKEN, und je Marke steht ALLES in einem Raster:
-
-     LAGE       Welche Mechanik faehrt der Markt gerade, als schmale Leiste.
-     BLOECKE    Je Marke eine Rubrikleiste, darunter ihre staerkste Aktion
-                gross und die uebrigen kleiner - dieselbe Karte, zwei
-                Gewichte. Jede Aktion steht genau einmal.
-     EIGEN      Vodafone am Ende, als Vergleichsanker markiert.
-     TIEFE      Methodik und Wochentext hinter einem Klick.
-
-   Was auf einer Karte steht, beantwortet die Frage "worum geht es in dieser
-   Aktion" ohne Klick: Motiv, Schlagzeile, (bei der grossen) ein Satz,
-   Mechanik, Frist. Was NICHT mehr darauf steht: das Pruefdatum (es gilt fuer
-   die ganze Seite und steht einmal im Fuss), die Quelldomain (sie ist der
-   Absender des Blocks) und der nackte Score (die Methodik erklaert ihn; auf
-   der Karte steht nur, ob sie hervorgehoben ist).
-
-   Jede Schlagzeile traegt `szl` (Wahrheitstests, siehe CLAUDE.md §5). #}
 {% extends "base.html.j2" %}
 {% from "_seit.html.j2" import seit_block %}
 {% import "_design.html.j2" as d %}
@@ -48,31 +7,8 @@
 {% set active = 'promo_uebersicht' %}
 {% block title %}Vodafone Product and Services Insights · Promo{% endblock %}
 
-{# Das Motiv einer Karte. JEDE Karte hat eins - entweder das Kampagnenbild
-   oder die Kernzahl des Angebots als Schriftkachel ("20 GB · 6,99 €").
-
-   Bis zum 08.08.2026 bekam nur die grosse Karte ohne Bild eine Kachel, die
-   kleinen blieben leer. Auf der Ausgabe vom 8.8. traf das 37 von 77 Karten,
-   und weil die Reihen eines Rasters gleich hoch sind, stand neben jeder
-   bebilderten Karte eine handbreite Luecke mit einer Schlagzeile darin.
-   Antonio: "da fehlen bei einigen Aktionen die Bilder, das wirkt so richtig
-   scheisse." Die Kachel ist nicht der Notnagel fuer ein fehlendes Bild -
-   sie ist die zweite gueltige Form einer Karte, und sie sagt in zwei Zahlen,
-   worum es geht. Die Mechanik steht nur darunter, nie darin: vier Marken
-   fahren dieselbe, vier identische Kacheln lesen sich als Fehler. #}
-{# 16.08.2026: JEDES Motiv steht in DERSELBEN Flaeche - 16:9, so breit wie
-   seine Karte. Bis dahin bestimmte der Inhalt die Hoehe: ein 16:9-Bild
-   156 px, ein Banner 46 px, eine Schriftkachel je nach Textlaenge 95 bis
-   179 px. In einem Raster, dessen Karten oben buendig beginnen, faengt
-   damit jede Schlagzeile einer Reihe auf einer anderen Hoehe an, und die
-   naechste Reihe steht versetzt darunter. Antonio: "die ganzen Artikel sind
-   kreuz und quer, das sieht total bescheuert aus." Eine Zeitungsseite
-   entsteht aus einem Raster - und ein Raster hat gleiche Zellen. #}
-{# 11.10.2026 (Antonio: "In jeder Kachel sollte ein cooles Bild sein"):
-   fehlt das Kampagnenbild oder ist es nur ein Streifen, steht ein Foto zur
-   Mechanik in der Flaeche. Jedes Foto steht hoechstens einmal auf der Seite:
-   erst ein freies der eigenen Mechanik, dann irgendein freies Promo-Foto,
-   sonst die Schriftkachel. #}
+{# Jede Karte hat ein Motiv: das Bild der Aktion, sonst ein noch freies Foto zur Art des
+   Vorteils, sonst ihre Kernzahl. #}
 {% set fotos_vergeben = [] %}
 {% macro foto_waehlen(k) -%}
 {%- set ns = namespace(wahl='') -%}
@@ -88,35 +24,22 @@
 {%- set klein = (bilder_klein or {}).get(foto) %}
 <span class="pk-bild pk-bild--foto"><img class="motiv pk-foto" src="{{ prefix }}static/bilder/{{ foto }}.jpg" alt=""{% if klein %} srcset="{{ prefix }}static/bilder/{{ klein }} 1200w, {{ prefix }}static/bilder/{{ foto }}.jpg 1600w" sizes="(max-width: 900px) 100vw, 600px"{% endif %} width="1600" height="900" decoding="async" loading="lazy"></span>
 {%- elif k.bild %}
-{# Kein `max-width` mehr: die Flaeche ist gesetzt, und in sie darf nur, was
-   sie fuellen kann. Der Aufmacher (579 px) verlangt dafuer
-   promo.LEAD_MIND_BREITE, jede kleine Karte (277 px) die Mindestbreite des
-   Bildholers - beides mit Reserve ueber dem, was Kriterium 6 verbietet. #}
 {# Laedt das Bild nicht, baut app.js aus data-ersatz-* die Schriftkachel. #}
 <span class="pk-bild{% if k.bild_panorama %} pk-bild--banner{% endif %}" data-bild-ersatz="" data-ersatz-typo="{{ k.kachel }}"{% if k.mechanic and k.mechanic != k.kachel %} data-ersatz-mechanik="{{ k.mechanic }}"{% endif %}{% if not gross %} data-ersatz-klein{% endif %}><img src="{{ k.bild }}" alt=""
   {% if k.bild_w %}width="{{ k.bild_w }}" height="{{ k.bild_h }}"{% endif %}
   loading="lazy">
 </span>
 {%- if k.bild_ist_motiv and gross %}
-{# Stufe 4 der Zuordnung: das Buehnenbild der Aktionsseite. Es belegt,
-   WOMIT die Marke gerade wirbt - nicht, dass es genau dieses Angebot
-   zeigt. Ohne diese Zeile behauptet die Kachel mehr, als belegt ist.
-   Steht ausserhalb der Bildflaeche: in ihr wuerde sie das Motiv
-   beschneiden, seit die Flaeche fest ist. #}
 <span class="pk-bildquelle" data-nur-mit-bild>Motiv der Aktionsseite</span>
 {%- endif %}
 {%- else %}
 <span class="pk-bild pk-bild--typo{% if not gross %} pk-bild--typo-klein{% endif %}">
   <span class="pk-typo-zahl">{{ k.kachel }}</span>
-  {# Die Mechanik nur, wenn die Kachel nicht ohnehin schon sie ist - sonst
-     steht dasselbe Wort zweimal untereinander. #}
-  {% if k.mechanic and k.mechanic != k.kachel %}<span class="pk-typo-mechanik">{{ k.mechanic }}</span>{% endif %}
+    {% if k.mechanic and k.mechanic != k.kachel %}<span class="pk-typo-mechanik">{{ k.mechanic }}</span>{% endif %}
 </span>
 {%- endif %}
 {% endmacro %}
 
-{# Eine Aktion als Karte. Dieselbe Form und dieselbe Feldreihenfolge fuer
-   jede Marke und jedes Gewicht - das ist der Punkt der Seite. #}
 {% macro karte(k, gross=false, hoch=false) %}
 <article class="pkarte{% if gross %} pkarte--gross{% if hoch %} pkarte--hoch{% endif %}{% endif %}{% if k.neu %} pkarte--neu{% endif %}{% if k.endet_bald %} pkarte--endet{% endif %}">
   <a class="pk-flaeche" href="{{ k.offer.url }}" target="_blank" rel="noopener">
@@ -134,35 +57,26 @@
 </article>
 {% endmacro %}
 
-{# Ein Markenblock: Markenkopf plus Kartenraster.
-
-   Der Name traegt den Block. Bis zum 08.08.2026 stand er als 11,5-px-Etikett
-   in derselben Zeile wie "Discount- und Zweitmarke" und war damit kleiner
-   gesetzt als jede Schlagzeile darunter - Antonio: "die Namen der
-   Wettbewerber prominenter, zu dezent." Wer eine Seite nach Anbietern
-   ordnet, muss den Anbieter auch lesen koennen, ohne ihn zu suchen. Jetzt:
-   Serife, gross, mit der Konzernzugehoerigkeit als Etikett daneben - denn
-   dass congstar zur Telekom gehoert, ist die halbe Aussage. #}
 {% macro block(b, eigen=false) %}
-{% set sichtbar = b.karten | rejectattr('offer.fading') | list %}
+{% set sichtbar = b.karten | rejectattr('fading') | list %}
 {% if sichtbar %}
 {% set n_neu = sichtbar | selectattr('neu') | list | length %}
-<section class="pmarke{% if eigen %} pmarke--eigen{% endif %}" id="{{ b.anker }}" style="--c:{{ b.color }}" data-tier="{{ b.tier }}" data-auftritt>
+<section class="pmarke{% if eigen %} pmarke--eigen{% endif %}" id="{{ b.anker }}" style="--c:{{ farben.VODAFONE_ROT if eigen else farben.BLAU if b.tier == 1 else farben.ORANGE }}" data-tier="{{ b.tier }}" data-auftritt>
   <div class="pmarke-kopf">
     <h2 class="pmarke-name"><a href="{{ b.url }}" target="_blank" rel="noopener">{{ b.name }}</a></h2>
     <span class="pmarke-zusatz">{% if eigen %}Vergleich{% else %}{{ b.tier_label }}{% if b.group and b.group != b.name %} · {{ b.group }}{% endif %}{% endif %}</span>
     <p class="pmarke-zahl"><b>{{ sichtbar | length }}</b> Aktion{{ 'en' if sichtbar | length != 1 else '' }}{% if n_neu %} · {{ n_neu }} neu{% endif %}</p>
   </div>
   <div class="promo-karten">
-    {% if not b.lead.offer.fading %}{{ karte(b.lead, b.lead_gross, b.lead_hoch) }}{% endif %}
-    {% for k in b.weitere if not k.offer.fading %}{{ karte(k) }}{% endfor %}
+    {% if not b.lead.fading %}{{ karte(b.lead, b.lead_gross, b.lead_hoch) }}{% endif %}
+    {% for k in b.weitere if not k.fading %}{{ karte(k) }}{% endfor %}
   </div>
 </section>
 {% endif %}
 {% endmacro %}
 
 {% block buehne %}
-{% set aktiv_karten = promo_view.karten | rejectattr('offer.fading') | list %}
+{% set aktiv_karten = promo_view.karten | rejectattr('fading') | list %}
 {% set motive = aktiv_karten | selectattr('bild') | map(attribute='bild') | unique | list %}
 <section class="pw-auftakt kopfband">
   <div class="pw-buehne">
@@ -220,12 +134,12 @@
     rel="noopener">{{ b.name }}</a>{% if not loop.last %} · {% endif %}{% endfor %}
 </p>
 {% endif %}
-{% if promo_report_html %}
+{% if bericht_html %}
 <div class="promo-tiefe">
   <details class="evidence" id="promo-wochentext">
-    <summary><span>Der ganze Wochentext</span><small>{% if promo_report_date %}{{ promo_report_date }}{% endif %}</small></summary>
+    <summary><span>Der ganze Wochentext</span><small>{{ promo_view.bericht_vom | date_de }}</small></summary>
     <div class="evidence-body">
-      <article class="prose">{{ promo_report_html | safe }}</article>
+      <article class="prose">{{ bericht_html | safe }}</article>
     </div>
   </details>
 </div>

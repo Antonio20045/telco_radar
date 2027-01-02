@@ -1,5 +1,5 @@
 """Anzeige-Vorbereitung fuer eine temporaere Themenseite (reine
-Datenaufbereitung, kein LLM - wie report/wettbewerb.py und report/promo.py).
+Datenaufbereitung, kein LLM - wie report/wettbewerb.py).
 
 Eine Themenseite entsteht, wenn viele Meldungen dasselbe Ereignis meinen
 (analyze/highlight_topics.py). Sie beantwortet genau eine Frage: **was ist

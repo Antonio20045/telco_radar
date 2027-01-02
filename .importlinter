@@ -39,7 +39,6 @@ source_modules =
     telco_radar.report
 forbidden_modules =
     telco_radar.collect
-    telco_radar.analyze.promo_store
     telco_radar.analyze.tco_store
     telco_radar.analyze.geraete_store
     telco_radar.analyze.diff_curator
@@ -49,7 +48,6 @@ ignore_imports =
     telco_radar.report.html -> telco_radar.geraete_config
     telco_radar.report.geraete_bewegung -> telco_radar.geraete_config
     telco_radar.report.geraete_view -> telco_radar.tarif_bezug
-    telco_radar.report.html -> telco_radar.promo_bilder
     telco_radar.report.bilder -> httpx
     telco_radar.report.diff_bilder -> httpx
     telco_radar.report.html -> telco_radar.collect.tarif_crawler
@@ -58,7 +56,6 @@ ignore_imports =
     telco_radar.report.geraete_view -> telco_radar.analyze.geraete_lifecycle
     telco_radar.report.geraete_view -> telco_radar.collect.geraete.strukturdaten
     telco_radar.report.geraete_zeitreihe -> telco_radar.analyze.tco_store
-    telco_radar.report.promo -> telco_radar.analyze.promo_store
 
 [importlinter:contract:adapter-unabhaengig]
 name = Geraeteadapter kennen einander nicht
@@ -79,6 +76,7 @@ type = forbidden
 source_modules =
     tests.orakel
 forbidden_modules =
+    telco_radar.aktionen
     telco_radar.analyze
     telco_radar.collect
     telco_radar.dedupe
@@ -87,9 +85,6 @@ forbidden_modules =
     telco_radar.models
     telco_radar.newsletter
     telco_radar.pipeline
-    telco_radar.promo_bilder
-    telco_radar.promo_config
-    telco_radar.promo_pipeline
     telco_radar.quellen_register
     telco_radar.tarif_bezug
     telco_radar.tarif_model
@@ -120,3 +115,29 @@ source_modules =
 forbidden_modules =
     telco_radar.collect
     telco_radar.report
+
+[importlinter:contract:aktionen-eingang]
+name = Aktionen werden nur ueber ihren Eingang benutzt
+type = protected
+protected_modules =
+    telco_radar.aktionen.abgleich
+    telco_radar.aktionen.anbieterseite
+    telco_radar.aktionen.angebote
+    telco_radar.aktionen.bericht
+    telco_radar.aktionen.bewertung
+    telco_radar.aktionen.bilder
+    telco_radar.aktionen.quellen
+    telco_radar.aktionen.seite
+    telco_radar.aktionen.speicher
+allowed_importers =
+    telco_radar.aktionen
+
+[importlinter:contract:aktionen-unabhaengig]
+name = Aktionen importieren weder collect noch report
+type = forbidden
+source_modules =
+    telco_radar.aktionen
+forbidden_modules =
+    telco_radar.collect
+    telco_radar.report
+    httpx

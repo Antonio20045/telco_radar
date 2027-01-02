@@ -259,10 +259,10 @@ def promo_stats(promo_result: dict) -> dict:
     if not promo_result:
         return {}
     return {
-        "promo_seiten_gelesen": promo_result.get("seiten_gelesen", 0),
-        "promo_angebote_neu": promo_result.get("angebote_neu", 0),
-        "promo_angebote_bestaetigt": promo_result.get("angebote_bestaetigt", 0),
-        "promo_extraktion_fehler": promo_result.get("extraktion_fehlgeschlagen", 0),
+        "promo_seiten_gelesen": promo_result["seiten_gelesen"],
+        "promo_angebote_neu": promo_result["neu"],
+        "promo_angebote_bestaetigt": promo_result["bestaetigt"],
+        "promo_extraktion_fehler": promo_result["fehler"],
     }
 
 

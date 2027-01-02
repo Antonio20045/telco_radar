@@ -12,8 +12,10 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import threading
 from pathlib import Path
+from urllib.parse import urlsplit
 
 log = logging.getLogger(__name__)
 
@@ -23,10 +25,22 @@ YOUTUBE = "youtube"
 ARTEN = (ZEITUNG, YOUTUBE)
 
 _SPERRE = threading.Lock()
+_KEIN_INHALT = re.compile(
+    r"(logo|sprite|favicon|/icons?[-_/.]|placeholder|avatar|1x1|"
+    r"pixel|spacer|blank)",
+    re.I,
+)
 
 
 class QuellenUnlesbar(ValueError):
     """Die Quellenliste eines Bildordners ist kein lesbares JSON-Objekt."""
+
+
+def taugt(url: str) -> bool:
+    """Ob die Adresse nach einem Inhaltsbild aussieht, nicht nach Logo oder Zählpixel."""
+    if not url.startswith(("http://", "https://")):
+        return False
+    return not _KEIN_INHALT.search(urlsplit(url).path)
 
 
 def datei(bildordner: Path) -> Path:

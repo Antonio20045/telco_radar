@@ -19,6 +19,7 @@ import io
 import httpx
 import pytest
 
+from telco_radar import bild_quellen
 from telco_radar.report import bilder
 
 PIL = pytest.importorskip("PIL.Image")
@@ -163,10 +164,10 @@ def test_share_image_ist_kein_muell():
     """`og:image` IST per Definition das Share-Bild, und mehrere
     Redaktionssysteme benennen die Datei so. Bis zum 06.08.2026 warf der
     Muellfilter genau die weg."""
-    assert bilder._taugt("https://example.com/media/share-image-12345.jpg")
-    assert bilder._taugt("https://example.com/default-image/artikel.jpg")
-    assert not bilder._taugt("https://example.com/assets/logo.png")
-    assert not bilder._taugt("https://example.com/img/1x1.gif")
+    assert bild_quellen.taugt("https://example.com/media/share-image-12345.jpg")
+    assert bild_quellen.taugt("https://example.com/default-image/artikel.jpg")
+    assert not bild_quellen.taugt("https://example.com/assets/logo.png")
+    assert not bild_quellen.taugt("https://example.com/img/1x1.gif")
 
 
 def test_es_gibt_keinen_deckel_mehr(tmp_path, monkeypatch):

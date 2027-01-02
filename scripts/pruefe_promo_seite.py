@@ -3,7 +3,7 @@
 
 Das Gegenstueck zu scripts/pruefe_quellenvorschlag.py, aber fuer die andere
 Quellenart: dort Presse-Feeds mit datierten Meldungen, hier Endkunden-
-Aktionsseiten ohne jedes Datum (siehe collect/promo_snapshot.py). Die
+Aktionsseiten ohne jedes Datum (siehe src/telco_radar/aktionen/). Die
 Kriterien muessen deshalb andere sein - "wie viele Meldungen im
 Frischefenster" hat auf einer Aktionsseite keine Bedeutung.
 
@@ -14,7 +14,7 @@ angesehen, da laufen Aktionen" sagt, zaehlt nicht. Der Fehler ist hier sogar
 billiger zu machen, weil fast jede Anbieterseite irgendwo das Wort "Angebot"
 traegt. Eine Seite taugt als Promo-Quelle nur, wenn sie
   (a) ueber GENAU den Pfad der Pipeline abrufbar ist
-      (collect.promo_snapshot.fetch_snapshot),
+      (collect.newsroom_js.hole_html, aktionen.zerlege),
   (b) genug sichtbaren Text hat, damit der Extraktor ueberhaupt etwas sieht,
   (c) konkrete Angebotssignale traegt (Preise, Datenvolumen, Mechanik-Woerter)
       statt reiner Markenprosa,
@@ -77,9 +77,9 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from telco_radar.collect.promo_snapshot import fetch_snapshot  # noqa: E402
+from telco_radar import aktionen  # noqa: E402
+from telco_radar.collect.newsroom_js import hole_html  # noqa: E402
 from telco_radar.config import load_config  # noqa: E402
-from telco_radar.promo_config import _normalize_url, load_promo_config  # noqa: E402
 
 MIN_TEXT = 500
 MIN_SIGNALE = 4
@@ -177,6 +177,12 @@ _STOPP = {
 }
 
 
+def hole(url: str, kind: str, http_cfg: dict) -> dict:
+    """Text, Links und Bilder der Seite, so wie der tägliche Lauf sie liest."""
+    seite = aktionen.zerlege(hole_html(url, kind, http_cfg), url)
+    return {"text": seite.text, "links": seite.links, "images": seite.bilder}
+
+
 def _registrable(host: str) -> str:
     """Grobe Registrierdomain: die letzten zwei Labels, bei bekannten
     zweistufigen Endungen die letzten drei. Reicht fuer den Zweck hier
@@ -222,7 +228,7 @@ def angebotsbreite(text: str) -> tuple[int, int]:
     beschreibt EINEN Tarif und nennt entsprechend ein bis zwei Preise; eine
     Aktionsuebersicht nennt ein Dutzend. Der Unterschied ist wichtig, weil
     Einzeltarifseiten die Promo-Datenbank mit fast gleichlautenden Eintraegen
-    fluten wuerden - genau das, wogegen promo_analyst._MAX_ENTRIES_PER_PAGE
+    fluten wuerden - genau das, wogegen aktionen.angebote.MAX_ANGEBOTE
     und die Prompt-Anweisung "keine SKU-Liste" gebaut sind.
     """
     return (
@@ -252,8 +258,6 @@ def _pruefungen(
     """Die eigentliche Kriterienliste. Getrennt vom Abruf, damit die Tests sie
     ohne Netz durchspielen koennen."""
     text = snap.get("text") or ""
-    links = snap.get("links") or []
-    bilder = snap.get("images") or []
     url = kandidat["url"]
     aus: list[dict] = []
 
@@ -290,7 +294,7 @@ def _pruefungen(
         f"{kand_host or '?'} gegen {marken_host or '?'}",
     )
 
-    schon_da = _normalize_url(url) in bestand.get("konfiguriert", set())
+    schon_da = aktionen.vergleichsform(url) in bestand.get("konfiguriert", set())
     kriterium(
         6,
         "noch nicht konfiguriert",
@@ -354,7 +358,7 @@ def _pruefungen(
 
 
 def hole_kandidat(
-    kandidat: dict, http_cfg: dict, zweimal: bool = False, fetch=fetch_snapshot
+    kandidat: dict, http_cfg: dict, zweimal: bool = False, fetch=hole
 ) -> dict:
     """Nur der Abruf - getrennt von der Bewertung, weil der Abruf nebenlaeufig
     laufen darf, die Bewertung aber nicht: Kriterium 7 vergleicht jeden
@@ -419,7 +423,7 @@ def sammle_bestand(
     root: Path,
     http_cfg: dict,
     marken: set[str],
-    fetch=fetch_snapshot,
+    fetch=hole,
     statisch: bool = False,
 ) -> dict[str, dict]:
     """Fuer jede betroffene Marke: die schon konfigurierten Seiten samt ihrem
@@ -431,10 +435,10 @@ def sammle_bestand(
     js-Marke in der Sandbox alle Bestandsseiten unerreichbar, Kriterium 7
     haette nichts zu vergleichen, und jeder Kandidat kaeme ungeprueft durch.
     """
-    promo_cfg = load_promo_config(root)
-    alle_urls = {_normalize_url(p.url) for s in promo_cfg.sources for p in s.pages}
+    alle_marken = aktionen.lade_quellen(root)
+    alle_urls = {aktionen.vergleichsform(p.url) for m in alle_marken for p in m.pages}
     aus: dict[str, dict] = {}
-    for src in promo_cfg.sources:
+    for src in alle_marken:
         if marken and src.name not in marken:
             continue
         seiten: dict[str, str] = {}

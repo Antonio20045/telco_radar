@@ -207,15 +207,9 @@ def test_der_meldungstermin_schlaegt_den_ausgabetag():
     assert ohne[0]["date"] == "2026-08-07"
 
 
-def test_der_markenanker_ist_derselbe_wie_auf_der_promo_uebersicht():
-    """Der Index schreibt den Link, promo.py setzt den Anker - laufen die
-    zwei auseinander, springt die Suche ins Leere."""
-    from telco_radar.report.promo import marken_anker as promo_seite
-
-    assert promo_seite("O2 / Telefónica Deutschland") == suchindex.marken_anker(
-        "O2 / Telefónica Deutschland"
-    )
-    assert suchindex.marken_anker("1&1 Mobilfunk") == "marke-1-1-mobilfunk"
+def test_der_treffer_einer_aktion_springt_zum_block_ihrer_marke():
+    index = suchindex.bauen([], [], {}, promo_aktionen=[_aktion(brand="1&1 Mobilfunk")])
+    assert index[0]["deep_link"] == "promo/index.html#marke-1-1-mobilfunk"
 
 
 def test_meistgenannt_zaehlt_die_redaktionellen_bereiche_nicht_die_aktionen():

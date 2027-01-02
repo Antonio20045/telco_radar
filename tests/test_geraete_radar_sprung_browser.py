@@ -66,7 +66,7 @@ def _radar_zeigen(seite):
     Sprung- und Zeilenklick-Tests oeffnen ihn hier, sonst wartet der
     Klick auf eine unsichtbare Zeile."""
     seite.evaluate("location.hash = '#tafel-radar'")
-    seite.wait_for_timeout(80)
+    seite.wait_for_selector("#wr-abweichung", state="attached")  # wird nachgeladen
     auf = seite.query_selector("#wr-abweichung details.gr-auf:not([open])")
     if auf:
         auf.query_selector("summary").click()
