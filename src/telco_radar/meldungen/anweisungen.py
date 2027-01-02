@@ -1,23 +1,10 @@
-"""Regional analyst agents.
+"""Was die KI beim Bewerten zu lesen bekommt; ``bewerten`` setzt die Felder ein."""
 
-One agent call per region: gets only the NEW items of its region and returns
-a structured assessment (relevance for Vodafone, category, why it matters).
-Keeping the intelligence in the delta layer and the judgment in small,
-focused agent calls is what makes this cheap and reliable.
-"""
+# ruff: noqa: E501 - ein Umbruch änderte, was die KI liest
 
 from __future__ import annotations
 
-import json
-import logging
-from concurrent.futures import ThreadPoolExecutor
-
-from ..models import Item
-from .llm import complete, extract_json
-
-log = logging.getLogger(__name__)
-
-ANALYST_SYSTEM = """\
+BETREIBER = """\
 You are a senior competitive-intelligence analyst inside Vodafone Group's
 strategy team. Vodafone is a global telecommunications operator (mobile,
 broadband, fixed-mobile convergence, B2B/IoT) active in Europe and Africa.
@@ -78,8 +65,7 @@ Rules:
 - Keep it factual and specific. Prefer a concrete number over an adjective.
 """
 
-
-TECH_ANALYST_SYSTEM = """\
+THEMENFELD = """\
 You are a senior technology analyst inside Vodafone Group's strategy team.
 Vodafone is a global telecommunications operator (mobile, broadband,
 fixed-mobile convergence, B2B/IoT) active in Europe and Africa.
@@ -145,7 +131,6 @@ Rules:
 - Keep it factual and specific. Prefer a concrete number over an adjective.
 """
 
-
 CTM_FELDER = """\
 "ctm_bezug": <0, 1 oder 2 - wie unmittelbar diese Meldung ein deutsches
         Endkunden-Portfolio (Tarife, Optionen, Geraete, Logistik) beruehrt:
@@ -179,165 +164,3 @@ Your own "summary" stays 1-2 sentences no matter how long "text" is. If you
 put a number in "summary" or in any other field, it must be a number you
 actually read - a later automatic check compares your fields against each
 other and silently drops what it cannot verify."""
-
-BATCH_SIZE = 24
-
-ANALYST_MAX_TOKENS = 26000
-
-ANALYST_TEXT_ZEICHEN = 2500
-
-
-def analyst_text(item: Item) -> str:
-    """Der laengste Text, der ohne einen zusaetzlichen Abruf zu haben ist.
-
-    Bewusst KEIN Artikelabruf: diese Funktion laeuft ueber jede neue Meldung
-    eines Laufs (am 14.08.2026 waren das 944), und 944 zusaetzliche HTTP-
-    Abrufe vor der Analyse waeren eine zweite Sammelphase. Der Abruf hat
-    seinen Ort in der Uebersetzungsstufe, die ihn fuer eine Handvoll
-    Meldungen mit Frist und Deckel macht.
-    """
-    volltext = (item.volltext or "").strip()
-    teaser = (item.summary or "").strip()
-    text = volltext if len(volltext) > len(teaser) else teaser
-    return text[:ANALYST_TEXT_ZEICHEN]
-
-
-def _items_payload(items: list[Item]) -> str:
-    rows = []
-    for item in items:
-        rows.append(
-            {
-                "title": item.title,
-                "operator": item.operator or "",
-                "source": item.source_name,
-                "date": item.published.date().isoformat() if item.published else None,
-                "url": item.url,
-                "text": analyst_text(item),
-            }
-        )
-    return json.dumps(rows, ensure_ascii=False)
-
-
-def analyze_region(
-    region_name: str,
-    items: list[Item],
-    model: str,
-    language: str = "Deutsch",
-    max_items: int | None = None,
-    is_theme: bool = False,
-    batch_workers: int = 1,
-    ausweich: str = "",
-) -> dict:
-    """Run one regional analyst (in batches). Returns the merged assessment.
-
-    Items are processed in batches of BATCH_SIZE so the JSON response never
-    hits the output-token limit. A failing batch is skipped, not fatal.
-    Also returns lightweight per-batch telemetry for the run log.
-
-    max_items=None means "no cap", which is the point: the seen-store marks
-    every new item as known regardless of whether an analyst ever read it, so
-    anything dropped here is dropped for good, not deferred to the next run.
-
-    is_theme=True schaltet auf TECH_ANALYST_SYSTEM um - fuer die Themenfelder
-    aus config/tech_sources.yaml, deren Absender keine Wettbewerber sind.
-
-    `ausweich` ist der Anker DIESER Stufe - das Modell, das einspringt, wenn
-    das Primaermodell hart gescheitert ist (leeres Guthaben, toter Endpunkt).
-    Er wird je AUFRUF mitgegeben statt in `llm.LlmSitzung.ausweich` registriert, weil
-    Analyst und Redaktion sich in jeder heutigen Anbieter-Konfiguration
-    denselben Modellnamen teilen ("deepseek-v4-pro") und eine Registrierung
-    am Namen deshalb nur EINEN Anker fuer beide kennt. Der Analyst macht die
-    allermeisten Aufrufe und gehoert ins kleinste Modell; die Redaktion
-    schreibt den Bericht und gehoert ins grosse. Ohne diesen Parameter erbt
-    der Analyst den Redaktionsanker (siehe pipeline._registriere_anker).
-    Leer heisst: die registrierte Kette gilt unveraendert.
-
-    batch_workers > 1 laesst die Stapel EINER Region ueberlappen. Das ist der
-    Hebel gegen die Laufzeit, seit der Quellen-Ausbau die Zahl der Meldungen
-    vervielfacht: die Stapel sind voneinander unabhaengig, jeder ist reine
-    Wartezeit auf den Anbieter, und der Lauf vom 31.07.2026 brauchte mit 220
-    neuen Meldungen bereits 49 von 50 zulaessigen Minuten. Eine Kappung waere
-    die falsche Antwort - der Seen-Store merkt sich jede neue Meldung als
-    erledigt, egal ob ein Analyst sie gelesen hat.
-    """
-    vorlage = TECH_ANALYST_SYSTEM if is_theme else ANALYST_SYSTEM
-    system = vorlage.format(
-        region=region_name,
-        language=language,
-        CTM_FELDER=CTM_FELDER.format(language=language),
-        TEXTFELD=TEXTFELD,
-    )
-    capped = items if not max_items else items[:max_items]
-    batches = [capped[i : i + BATCH_SIZE] for i in range(0, len(capped), BATCH_SIZE)]
-
-    def _ein_stapel(n: int, batch: list[Item]) -> dict | None:
-        user = (
-            f"NEW items for region {region_name} "
-            f"(batch {n}/{len(batches)}, {len(batch)} items):\n" + _items_payload(batch)
-        )
-        try:
-            raw = complete(
-                system,
-                user,
-                model=model,
-                max_tokens=ANALYST_MAX_TOKENS,
-                ausweich=ausweich,
-            )
-            return extract_json(raw)
-        except (ValueError, RuntimeError, KeyError) as exc:
-            log.error(
-                "Analyst %s batch %d/%d failed: %s - skipping batch",
-                region_name,
-                n,
-                len(batches),
-                exc,
-            )
-            return None
-
-    if batch_workers > 1 and len(batches) > 1:
-        with ThreadPoolExecutor(max_workers=batch_workers) as pool:
-            ergebnisse = list(
-                pool.map(
-                    lambda p: _ein_stapel(p[0], p[1]),
-                    [(n, b) for n, b in enumerate(batches, 1)],
-                )
-            )
-    else:
-        ergebnisse = [_ein_stapel(n, b) for n, b in enumerate(batches, 1)]
-
-    highlights: list[dict] = []
-    summaries: list[str] = []
-    batches_ok = 0
-    ungelesen: list[str] = []
-    for result, batch in zip(ergebnisse, batches):
-        if result is None:
-            ungelesen.extend(i.id for i in batch)
-            continue
-        batches_ok += 1
-        highlights.extend(result.get("highlights") or [])
-        if result.get("region_summary"):
-            summaries.append(str(result["region_summary"]))
-
-    log.info(
-        "Analyst %-25s: %d items in %d batch(es, %d parallel) -> %d "
-        "highlights, %d ungelesen",
-        region_name,
-        len(capped),
-        len(batches),
-        batch_workers,
-        len(highlights),
-        len(ungelesen),
-    )
-    return {
-        "region_summary": " ".join(summaries),
-        "highlights": highlights,
-        "_telemetry": {
-            "items_in": len(capped),
-            "batches": len(batches),
-            "batches_ok": batches_ok,
-            "highlights": len(highlights),
-            "unread_items": len(ungelesen),
-            "model": model,
-        },
-        "_ungelesen": ungelesen,
-    }

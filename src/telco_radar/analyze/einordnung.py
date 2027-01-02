@@ -69,8 +69,6 @@ def einordnen(
         f"{ctm_bilanz.get('direkt', 0)} direkt handlungsrelevant, "
         f"{beleg_bilanz.get('belegt', 0)} belegte Folgerungssätze",
     )
-    for r in regional.values():
-        r.pop("_telemetry", None)
     return Einordnung(ctm_bilanz, beleg_bilanz)
 
 
