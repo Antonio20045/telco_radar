@@ -21,7 +21,7 @@ WURZEL = Path(__file__).resolve().parents[1]
 DATEN = Path("outputs") / "poc-daten"
 RECHNEN = ("neu_berechnen", "zusammenfuehren")
 ECHT = ("lesen", "zeilen", "abgleich", "tageslauf", *RECHNEN)
-LESER = ("vodafone", "o2", "o2_nachmessen", "telekom_browser",
+LESER = ("vodafone", "o2", "telekom_browser",
          "congstar", "tarifwelt")
 ANBIETER = {"vodafone": "Vodafone", "o2": "o2", "telekom": "Telekom",
             "congstar": "congstar", "tarifwelt": "Saturn/MediaMarkt · o2-Netz"}

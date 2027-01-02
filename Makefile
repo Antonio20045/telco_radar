@@ -11,6 +11,7 @@ BEREICHE := \
   src/telco_radar/preise/congstar.py \
   src/telco_radar/preise/lesen.py \
   src/telco_radar/preise/neu_berechnen.py \
+  src/telco_radar/preise/o2.py \
   src/telco_radar/preise/tageslauf.py \
   src/telco_radar/preise/tarifwelt.py \
   src/telco_radar/preise/vodafone.py \

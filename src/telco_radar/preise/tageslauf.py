@@ -32,7 +32,7 @@ VERLAUF = TABELLE.parent / "verlauf"
 
 LESER = {
     "vodafone": (["vodafone"],),
-    "o2": (["o2"], ["o2_nachmessen"]),
+    "o2": (["o2"],),
     "telekom": (
         ["telekom_browser", "--erneut"],
         ["telekom_browser", "--young", "--erneut"],
