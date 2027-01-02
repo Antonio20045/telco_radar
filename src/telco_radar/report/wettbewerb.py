@@ -21,7 +21,7 @@ Die Seite entsteht vollstaendig beim Rendern aus dem Berichtsarchiv - es
 gibt keinen eigenen Pipeline-State und keinen zusaetzlichen LLM-Aufruf.
 Zwei Quellen speisen die Chronik:
 
-  * die `moves` der Wettbewerber-Profile (analyze/competitors.py) - vom
+  * die `moves` der Wettbewerber-Profile (meldungen/wettbewerber.py) - vom
     Analysten ausgewaehlt und mit einer Notiz versehen, und
   * die Meldungen der Wochenberichte selbst, deren Absender zum
     Wettbewerber gehoert.
@@ -96,7 +96,7 @@ _ohne_vodafone_teil = ohne_vodafone_teil
 
 def _matcher(begriffe) -> list[re.Pattern]:
     """Wortgrenzen-Muster je Name/Alias - dieselbe Regel wie in
-    analyze/competitors.py. Ohne die Grenzen faende "O2" jedes "CO2"."""
+    meldungen/wettbewerber.py. Ohne die Grenzen faende "O2" jedes "CO2"."""
     muster = []
     for t in begriffe:
         t = (t or "").strip()

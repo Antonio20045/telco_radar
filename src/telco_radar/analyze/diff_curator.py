@@ -26,6 +26,7 @@ import json
 import logging
 from pathlib import Path
 
+from ..config import Config
 from ..models import normalize_url
 from .differenzierung_hebel import classify
 from .llm import complete, extract_json
@@ -215,3 +216,24 @@ def curate(
         candidates = _llm_judge(candidates, model)
 
     return store.add(candidates, report_date)
+
+
+def kuratiere_lauf(
+    regional: dict[str, dict],
+    cfg: Config,
+    state_dir: Path,
+    heute: str,
+    modell: str,
+    use_llm: bool,
+) -> None:
+    """Nimmt neue Moves aus den Ländern auf; Themenfelder gehören nicht dazu."""
+    themenfelder = set(cfg.theme_names.values())
+    neu = [
+        {**h, "region": name}
+        for name, bereich in regional.items()
+        if name not in themenfelder
+        for h in bereich["highlights"]
+    ]
+    store = DiffStore(state_dir / "differentiation.jsonl")
+    added = curate(neu, store, heute, model=modell, use_llm=use_llm)
+    log.info("Differenzierung: %d neue Move(s), Speicher %d", len(added), len(store))

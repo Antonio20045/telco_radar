@@ -14,7 +14,6 @@ _VERBOTEN = ("httpx", "requests", "telco_radar.analyze.llm")
         "telco_radar.analyze.begriffe",
         "telco_radar.meldungen",
         "telco_radar.analyze.diff_db",
-        "telco_radar.analyze.ctm",
         "telco_radar.geraete_model",
         "telco_radar.report.thema",
         "telco_radar.report.wettbewerb",

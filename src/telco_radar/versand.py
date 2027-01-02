@@ -11,7 +11,7 @@ Zwei Kanaele mit zwei verschiedenen Aufgaben
 --------------------------------------------
 **Mail, feste Kadenz, fester Wochentag.** Sie ist das Primaerformat: planbar,
 weiterleitbar an Fuehrungskraefte, verschwindet nicht im Chatverlauf. Inhalt
-ist der Zwei-Minuten-Pfad (analyze/ctm.py) und sonst nichts, plus der Link auf
+ist der Zwei-Minuten-Pfad (meldungen/kurzpfad.py) und sonst nichts, plus der Link auf
 die Ausgabe. Nicht der Wochenbericht - wer ihn lesen will, klickt.
 
 **Teams nur fuer die Ausnahme.** Die Schwelle ist bewusst so hoch gesetzt,
@@ -121,11 +121,11 @@ def zwei_minuten_zeilen(report: dict) -> list[dict]:
     vom 8. August gemessen stand danach genau EINE der drei Seitenzeilen
     auch in der Mail, und die Mail fuehrte mit einem Satz, den die Seite
     ausdruecklich nicht mehr zeigt. Der Zuschnitt liegt seitdem in
-    `ctm.kurzpfad()` - eine Auswahl, ein Ort.
+    `meldungen.waehle_kurzpfad()` - eine Auswahl, ein Ort.
     """
-    from .analyze.ctm import kurzpfad
+    from .meldungen import waehle_kurzpfad
 
-    return kurzpfad(_highlights(report))
+    return waehle_kurzpfad(_highlights(report))
 
 
 def ausnahmen(report: dict) -> list[dict]:

@@ -19,9 +19,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import TypeVar
 
-from .analyze import ctm as ctm_mod
-from .analyze import llm, llm_frei
-from .analyze import einordnung as einordnung_mod
+from .analyze import diff_curator, llm, llm_frei
 from .analyze.llm import llm_available, active_backend
 from .analyze.takt import Takt, protokoll
 from .collect.quellenabruf import zugang
@@ -515,7 +513,7 @@ def _vorsortieren(
 ) -> tuple[dict[str, list[Item]], dict]:
     beginn = stoppuhr()
     try:
-        fokus = ctm_mod.lade_fokus(cfg.root)
+        fokus = meldungen.lade_fokus(cfg.root)
     except Exception as exc:  # noqa: BLE001
         log.error("Nicht vorsortiert, config/ctm_fokus.yaml ist unlesbar: %s", exc)
         return bereiche, {}
@@ -565,7 +563,7 @@ class Analyse:
     vorsortierung: dict
     urteil: meldungen.Urteil
     bericht: meldungen.Bericht
-    einordnung: einordnung_mod.Einordnung
+    einordnung: meldungen.Einordnung
     wettbewerber: list[dict]
     alle_highlights: list[dict]
     by_url: dict[str, Item]
@@ -598,6 +596,37 @@ def _bewerten(
     return urteil, bericht
 
 
+def _einordnen(
+    regional: dict[str, dict], cfg: Config, ki: meldungen.Ki | None, takt: Takt
+) -> meldungen.Einordnung:
+    """Phase Einordnen für uns; ohne KI oder Belegprüfung erscheint kein Satz."""
+    beginn = takt.stoppuhr()
+    pruefen = ki and cfg.settings.get("ctm_belegpruefung", True)
+    ergebnis = meldungen.ordne_ein(regional, cfg.root, ki.billig if pruefen else None)
+    takt.phase(
+        "Einordnen für uns",
+        takt.stoppuhr() - beginn,
+        f"{ergebnis.direkt} direkt handlungsrelevant, "
+        f"{ergebnis.belegt} belegte Folgerungssätze",
+    )
+    return ergebnis
+
+
+def _wettbewerber(
+    cfg: Config, items: list[Item], ki: meldungen.Ki, sprache: str, takt: Takt
+) -> list[dict]:
+    """Phase Wettbewerber-Analyse: ein Profil je Fokus-Wettbewerber."""
+    beginn = takt.stoppuhr()
+    profile = meldungen.beschreibe_wettbewerber(cfg, items, ki.redaktion, sprache)
+    schritte = sum(len(p["moves"]) for p in profile)
+    takt.phase(
+        "Wettbewerber-Analyse",
+        takt.stoppuhr() - beginn,
+        f"{len(profile)} Profile ({schritte} Moves)",
+    )
+    return profile
+
+
 def _analysieren(
     cfg: Config,
     root: Path,
@@ -626,14 +655,10 @@ def _analysieren(
         bereiche, neuheit, cfg, ki, topics_store.recent(), language, takt
     )
     regional = urteil.bereiche
-    einordnung = einordnung_mod.einordnen(
-        regional, cfg, root, modelle.mechanik, mit_llm, takt
-    )
+    einordnung = _einordnen(regional, cfg, ki if mit_llm else None, takt)
     wettbewerber: list[dict] = []
-    if use_llm and cfg.focus_competitors:
-        wettbewerber = einordnung_mod.wettbewerber(
-            cfg, sammlung.items, modelle.editor or modelle.analyst, language, takt
-        )
+    if ki and cfg.focus_competitors:
+        wettbewerber = _wettbewerber(cfg, sammlung.items, ki, language, takt)
     by_url = {i.url: i for i in neuheit.new_items}
     meldungen.ergaenze_herkunft(urteil, neuheit.new_items, buendel.ereignisse)
     alle_highlights = _bilder(regional, root, takt.stoppuhr, takt.phase)
@@ -644,8 +669,11 @@ def _analysieren(
         modelle if mit_llm else None,
         takt,
     )
-    einordnung_mod.moves(
-        regional, cfg, state_dir, today_iso, modelle.mechanik, mit_llm, takt
+    takt.abgesichert(
+        lambda: diff_curator.kuratiere_lauf(
+            regional, cfg, state_dir, today_iso, modelle.mechanik, mit_llm
+        ),
+        protokoll("Differenzierungs-Kurator uebersprungen: %s", None),
     )
     return Analyse(
         vorsortierung,
@@ -662,23 +690,18 @@ def _analysieren(
 def _kennzahlen(
     cfg: Config,
     stufen: tuple[Sammlung, Neuheit, Buendel],
-    einordnung: einordnung_mod.Einordnung,
+    einordnung: meldungen.Einordnung,
     zusatz: zusatzstufen.Zusatz,
 ) -> dict:
     sammlung, neuheit, buendel = stufen
-    ctm_bilanz, beleg_bilanz = einordnung.ctm, einordnung.beleg
     stats = {
         **sammlung.kennzahlen(cfg),
         "new": len(neuheit.new_items),
         "events": len(buendel.ereignisse),
         "bundled": len(neuheit.new_items) - len(buendel.ereignisse),
         "followups": len(buendel.nachdrucke),
-        "ctm_direkt": ctm_bilanz.get("direkt", 0),
-        "ctm_uebertragbar": ctm_bilanz.get("uebertragbar", 0),
-        "ctm_saetze": beleg_bilanz.get("belegt", 0),
-        "ctm_saetze_verworfen": (
-            ctm_bilanz.get("saetze_verworfen", 0) + beleg_bilanz.get("verworfen", 0)
-        ),
+        "ctm_saetze": einordnung.belegt,
+        "ctm_saetze_verworfen": einordnung.verworfen,
         **sammlung.zusatz_kennzahlen(),
         "operators": len(cfg.operators),
         "regions": len(cfg.region_names) - 1,

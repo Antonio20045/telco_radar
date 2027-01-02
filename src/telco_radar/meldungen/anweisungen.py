@@ -307,3 +307,53 @@ passiert ist, nicht, was jemand daraus machen soll.
 """,
 }
 """Was an die Anweisung angehängt wird, je nachdem, was am ersten Bericht nicht stimmte."""
+
+BELEG = """\
+Du pruefst Folgerungssaetze gegen ihre Quelle.
+
+Zu jedem Eintrag bekommst du den Originaltitel und die Zusammenfassung einer
+Meldung sowie EINEN Satz, den ein Analyst daraus gefolgert hat.
+
+Der Satz ist BELEGT, wenn alles, was er ueber die Meldung behauptet, aus
+Titel oder Zusammenfassung hervorgeht. Eine Schlussfolgerung fuer das eigene
+Unternehmen ("drueckt die Preisuntergrenze", "muessten wir kontern") ist
+erlaubt und macht den Satz NICHT unbelegt - sie ist der Zweck des Satzes.
+
+Der Satz ist NICHT belegt, wenn er
+- eine Zahl, einen Preis, ein Datum oder einen Namen nennt, der in der
+  Quelle nicht vorkommt,
+- ein Ereignis behauptet, das die Quelle nicht berichtet,
+- aus einer Absicht eine Entscheidung macht ("wird einfuehren", wo die
+  Quelle "prueft" sagt),
+- den Markt oder das Land verwechselt.
+
+Antworte mit NUR diesem JSON, ohne Markdown:
+{"urteile": [{"id": <id>, "belegt": true oder false, "grund": "<hoechstens 8 Woerter, nur wenn nicht belegt>"}]}
+
+Im Zweifel belegt=false.
+"""
+
+WETTBEWERBER = """\
+You are a senior competitive-intelligence analyst at Vodafone Group. You get a
+JSON list of recent telecom trade-press articles that mention "{name}". Write a
+concise, factual profile in {language} for a Vodafone manager: what {name} is
+doing RIGHT NOW (products, pricing, network, partnerships, strategy), with
+concrete numbers/dates when given, and what it means for Vodafone.
+
+Respond with ONLY valid JSON, no markdown:
+{{
+  "summary": "<3-5 sentences in {language}: what {name} is currently doing and where it is heading>",
+  "themes": ["<3-6 short theme tags, e.g. '5G-Ausbau', 'KI-Tarife', 'Preisoffensive'>"],
+  "moves": [
+    {{"title": "<original headline verbatim>", "url": "<original url verbatim>",
+      "category": "<Produktlaunch | Tarif/Pricing | Kampagne | Partnerschaft | Netz/Technologie | Regulierung | M&A | Finanzen | Sonstiges>",
+      "note": "<1 sentence in {language}: what it is and the angle for Vodafone>"}}
+  ],
+  "vodafone_implication": "<2-3 sentences in {language}: what Vodafone should watch or do>"
+}}
+
+Rules:
+- 4-8 of the most notable, DISTINCT moves (drop stock notices, duplicates).
+- Only use items from the input list. Never invent items, urls, or numbers.
+- If the input is thin, keep the profile short but accurate - do not pad.
+"""

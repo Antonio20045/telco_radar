@@ -29,6 +29,7 @@ from telco_radar.collect.tarif_crawler import (
     tarif_id,
     vergleiche,
 )
+from telco_radar.meldungen import DIREKT, ordne_ein
 from telco_radar.tarif_model import Tarif
 
 JETZT = datetime(2026, 8, 8, tzinfo=timezone.utc)
@@ -204,21 +205,14 @@ def test_drosselaenderung_bei_gleichem_preis_ist_kleingedrucktes():
     assert "ohne dass der Preis sich bewegt" in item.summary
 
 
-def test_kleingedrucktes_erreicht_ctm_stufe_drei():
-    """Die Meldung muss durch die CTM-Linse auf Stufe 3 (DIREKT) kommen -
-    sonst steht der stille Konditionswechsel unter "ferner liefen"."""
-    from telco_radar.analyze.ctm import DIREKT, deterministische_stufe, lade_fokus
-
-    fokus = lade_fokus(Path(__file__).resolve().parents[1])
+def test_kleingedrucktes_gilt_als_direkt_fuer_uns():
+    """Sonst steht der stille Konditionswechsel unter „ferner liefen“."""
     ae = [Feldaenderung("datenvolumen_gb", 80.0, 50.0)]
     item = als_item(_tarif(datenvolumen_gb=50.0), ae, JETZT)
-    h = {
-        "operator": item.operator,
-        "title": item.title,
-        "summary": item.summary,
-        "category": "Tarif/Pricing",
-    }
-    assert deterministische_stufe(h, fokus) == DIREKT
+    h = {"operator": item.operator, "title": item.title, "summary": item.summary}
+    h |= {"category": "Tarif/Pricing"}
+    ordne_ein({"Europa": {"highlights": [h]}}, Path(__file__).resolve().parents[1], None)
+    assert h["ctm_bezug"] == DIREKT
 
 
 def test_preisaenderung_heisst_anders():

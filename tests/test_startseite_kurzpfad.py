@@ -31,7 +31,7 @@ from pathlib import Path
 from bestand_pfad import BILDER_BESTAND, verlinke_neben_data
 from bs4 import BeautifulSoup
 
-from telco_radar.analyze import ctm
+from telco_radar.meldungen import DIREKT, waehle_kurzpfad
 from telco_radar.report import html
 from telco_radar.report.html import render_site
 
@@ -190,7 +190,7 @@ def test_keine_meldung_steht_zweimal_in_der_rechten_spalte(tmp_path):
     for h in hs:
         h.setdefault("category", "Tarif/Pricing")
 
-    gesperrt = [h["url"] for h in ctm.kurzpfad(hs)]
+    gesperrt = [h["url"] for h in waehle_kurzpfad(hs)]
     assert gesperrt, "der Testfall braucht einen belegten Kurzpfad"
     ohne = html._titelseite(hs, None)
     assert {h["url"] for h in ohne["wichtig"]} & set(gesperrt), (
@@ -237,11 +237,11 @@ def test_mail_und_seite_zeigen_dieselben_zeilen():
     Am 09.08.2026 war die Zusicherung kurz gebrochen: die Seite bekam drei
     Zeilen mit Aufnahmeregel, die Mail behielt fünf ohne. Gemessen an der
     Ausgabe vom 8. August stand danach genau EINE der drei Seitenzeilen auch
-    in der Mail. Beide holen ihren Zuschnitt jetzt aus `ctm.kurzpfad()`."""
+    in der Mail. Beide holen ihren Zuschnitt jetzt aus `waehle_kurzpfad()`."""
     from telco_radar import versand
 
     daten = json.loads((BERICHT_DIR / f"{AUSGABE}.json").read_text(encoding="utf-8"))
-    seite = [h["url"] for h in ctm.kurzpfad(html._flatten(daten))]
+    seite = [h["url"] for h in waehle_kurzpfad(html._flatten(daten))]
     mail = [h["url"] for h in versand.zwei_minuten_zeilen(daten)]
     assert seite and mail == seite
 
@@ -348,6 +348,6 @@ def test_breko_steht_nicht_vor_den_meldungen_mit_hoeherem_ctm_bezug(tmp_path):
         )
         platz = zeilen.index(h.get("url"))
         davor = [int(z.get("ctm_bezug") or 0) for z in ohne_kurzpfad["wichtig"][:platz]]
-        assert all(s >= ctm.DIREKT for s in davor), (
+        assert all(s >= DIREKT for s in davor), (
             f"{h.get('schlagzeile')} steht hinter Stufe {davor}"
         )

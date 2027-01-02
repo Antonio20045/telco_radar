@@ -18,9 +18,10 @@ import yaml
 from bs4 import BeautifulSoup
 
 from telco_radar import pipeline, versand
-from telco_radar.analyze import einordnung, llm_sitzung
+from telco_radar.analyze import llm_sitzung
 from telco_radar.analyze.takt import Takt
 from telco_radar.config import load_config
+from telco_radar.meldungen import Ki as Modelle
 from telco_radar.models import Item
 from telco_radar.report.html import render_site
 
@@ -105,6 +106,10 @@ def _stelle_ein(wurzel: Path, name: str, inhalt: dict) -> None:
     (wurzel / f"config/{name}.yaml").write_text(yaml.safe_dump(inhalt), "utf-8")
 
 
+def _modelle() -> Modelle:
+    return pipeline._meldungen_ki(pipeline.Modelle("x", "modell", "modell", {}, ""))
+
+
 def _takt() -> Takt:
     return Takt(lambda: 0.0, lambda *_: None, pipeline._abgesichert)
 
@@ -122,18 +127,16 @@ def _ordne_ein(
         bereich: {"region_summary": "", "highlights": list(meldungen)},
     }
     cfg = load_config(wurzel)
-    bilanz = einordnung.einordnen(regional, cfg, wurzel, "modell", mit_ki, _takt())
-    verworfen = (
-        bilanz.ctm.get("saetze_verworfen", 0),
-        bilanz.beleg.get("verworfen", 0),
+    ergebnis = pipeline._einordnen(
+        regional, cfg, _modelle() if mit_ki else None, _takt()
     )
-    return bilanz.beleg.get("belegt", 0), sum(verworfen)
+    return ergebnis.belegt, ergebnis.verworfen
 
 
 def _profile(wurzel: Path, wettbewerber: list[dict], *artikel: Item) -> list[dict]:
     _stelle_ein(wurzel, "settings", {"focus_competitors": wettbewerber})
     cfg = load_config(wurzel)
-    return einordnung.wettbewerber(cfg, list(artikel), "modell", "Deutsch", _takt())
+    return pipeline._wettbewerber(cfg, list(artikel), _modelle(), "Deutsch", _takt())
 
 
 def _kasten(*meldungen: dict) -> list[str]:

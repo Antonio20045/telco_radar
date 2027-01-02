@@ -19,7 +19,7 @@ aus der er stammt, und `pruefe_belege()` erzwingt, dass diese Zeile im
 Rohtext wirklich vorkommt. Ohne das waere dieses Modul das Gegenteil dessen,
 wofuer das Projekt gebaut ist: eine Zahl ohne Nachweis, huebsch formatiert.
 
-Der Vorlaeufer dieser Regel steht in `analyze/faithfulness.py` und heisst
+Der Vorlaeufer dieser Regel steht in `meldungen/einordnung.py` und heisst
 dort "fail closed" - was nicht geprueft werden konnte, erscheint nicht.
 
 Confidence nach METHODE, nicht nach Gefuehl

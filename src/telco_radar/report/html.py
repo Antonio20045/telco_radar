@@ -16,6 +16,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from bs4 import BeautifulSoup
 
 from . import anbieter_farben as _anbieter_farben, bilder as report_bilder
+from ..meldungen import DIREKT, STUFEN, lade_fokus, waehle_kurzpfad
 from .ausfall import Ausfall, ohne_konfiguration
 from . import diff_bilder, differenzierung_bericht, geraete_fragmente
 from . import differenzierung_view, geraete_belege, geraete_teurer, wettbewerb_puls
@@ -28,7 +29,7 @@ from . import ki_seite, meldungen_seite, startseite as startseite_mod, statik, s
 from .differentiation import DIFF_THEMES
 from .thema import build_thema_view
 from .wettbewerb import anker as _wb_anker, build_wettbewerb_view
-from ..analyze import ctm, geraete_pruefkennzahlen
+from ..analyze import geraete_pruefkennzahlen
 from ..analyze import ki_inhalte, ki_modelle
 from ..analyze.diff_curator import DiffStore
 from ..analyze.begriffe import (
@@ -333,7 +334,7 @@ def _flatten(report: dict) -> list[dict]:
                 h["ctm_bezug"] = int(h.get("ctm_bezug"))
             except (TypeError, ValueError):
                 h["ctm_bezug"] = _CTM_BEZUG_ALTBERICHT
-            h.setdefault("ctm_label", ctm.STUFEN_LABEL.get(h["ctm_bezug"], ""))
+            h.setdefault("ctm_label", STUFEN.get(h["ctm_bezug"], ("",))[0])
             out.append(h)
     out.sort(key=lambda h: (*_rangschluessel(h), h.get("date") or ""), reverse=True)
     for i, h in enumerate(out):
@@ -614,7 +615,7 @@ def _ctm_achse(highlights: list[dict]) -> list[dict]:
 
     Die ersten zwei Schluessel teilt sie mit `_flatten`, der dritte nicht:
     dort entscheidet bei Gleichstand das Datum, hier die Zahl der Quellen -
-    weil `ctm.zwei_minuten()` es so haelt, und weil "dieselbe Achse wie der
+    weil `meldungen.waehle_kurzpfad()` es so haelt, und weil "dieselbe Achse wie der
     Kurzpfad" der ganze Zweck dieser Funktion ist. Dass mehrere unabhaengige
     Redaktionen dieselbe Sache melden, ist in der Regel der bessere
     Wichtigkeitsbeleg als das juengere Datum.
@@ -820,7 +821,7 @@ def _titelseite(
             h
             for h in _ctm_achse(highlights)
             if h.get("url") not in gesperrt
-            and int(h.get("ctm_bezug") or 0) >= ctm.DIREKT
+            and int(h.get("ctm_bezug") or 0) >= DIREKT
         ],
     )
     vier = nimm(4, mind_breite=1, streng=True)
@@ -1234,7 +1235,7 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
             _strip_suppressed_source_content(report.get("briefing_md", ""))
         )
         briefing_html, toc = _anchor_headings(_md_to_html(briefing_md))
-        kurzpfad = ctm.kurzpfad(highlights)
+        kurzpfad = waehle_kurzpfad(highlights)
         front = _titelseite(
             highlights,
             _faden(highlights, _fuehrende_saetze(briefing_md)),
@@ -1590,14 +1591,10 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
             ),
             date_de=_fmt_date_de(latest["date"]) if latest else "",
             ctm_stufen=[
-                {
-                    "stufe": s,
-                    "label": ctm.STUFEN_LABEL[s],
-                    "text": ctm.STUFEN_ERKLAERUNG[s],
-                }
-                for s in (3, 2, 1, 0)
+                {"stufe": stufe, "label": name, "text": erklaerung}
+                for stufe, (name, erklaerung) in STUFEN.items()
             ],
-            sicherheitsskala=ctm.lade_fokus(_wurzel).sicherheitsskala,
+            sicherheitsskala=lade_fokus(_wurzel).sicherheitsskala,
             geraete_pruefung=geraete_pruefkennzahlen.aufbereiten(state_dir),
             by_region=by_region,
             news_sources=news_sources,

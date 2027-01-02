@@ -69,7 +69,7 @@ class Indikator:
 
 def _muster(begriff: str) -> re.Pattern:
     """Wortgrenzen - ohne sie faende "d2d" jedes "ad2do" und "O2" jedes
-    "CO2". Dieselbe Regel wie in analyze/competitors.py."""
+    "CO2". Dieselbe Regel wie in meldungen/wettbewerber.py."""
     return re.compile(r"(?<!\w)" + re.escape(begriff.strip().lower()) + r"(?!\w)")
 
 

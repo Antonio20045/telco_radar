@@ -188,7 +188,7 @@ def pruefe_zahlen(text: str, erlaubt: set) -> bool:
     ansetzen, und dann muss die Sperre schon dastehen statt erst gebaut zu
     werden.
 
-    Vorbild ist `analyze/faithfulness.py`: fail closed. Was sich nicht
+    Vorbild ist `meldungen/einordnung.py`: fail closed. Was sich nicht
     pruefen laesst, erscheint nicht.
     """
     return zahlen_im_text(text).issubset({round(float(z), 2) for z in erlaubt})

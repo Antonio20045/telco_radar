@@ -151,11 +151,13 @@ protected_modules =
     telco_radar.meldungen.ausgabe
     telco_radar.meldungen.bewerten
     telco_radar.meldungen.datum
+    telco_radar.meldungen.einordnung
     telco_radar.meldungen.ereignisse
     telco_radar.meldungen.feed
     telco_radar.meldungen.fund
     telco_radar.meldungen.gedaechtnis
     telco_radar.meldungen.gruppen
+    telco_radar.meldungen.kurzpfad
     telco_radar.meldungen.presseseite
     telco_radar.meldungen.redaktion
     telco_radar.meldungen.register
@@ -164,6 +166,7 @@ protected_modules =
     telco_radar.meldungen.themen
     telco_radar.meldungen.themenspeicher
     telco_radar.meldungen.vorsortieren
+    telco_radar.meldungen.wettbewerber
     telco_radar.meldungen.zuordnung
 allowed_importers =
     telco_radar.meldungen

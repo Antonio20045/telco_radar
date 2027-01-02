@@ -5,9 +5,12 @@ Offline, deterministisch (use_llm=False) – kein Netz/LLM nötig.
 
 from types import SimpleNamespace
 
-from telco_radar.analyze import einordnung
-from telco_radar.analyze.diff_curator import DiffStore, curate, MAX_PER_THEME
-from telco_radar.analyze.takt import Takt
+from telco_radar.analyze.diff_curator import (
+    MAX_PER_THEME,
+    DiffStore,
+    curate,
+    kuratiere_lauf,
+)
 
 
 def _hl(**kw):
@@ -153,8 +156,7 @@ def test_ein_lauf_merkt_sich_bewertete_meldungen_der_laender(tmp_path):
         "Geräte": {"highlights": [hl | {"url": "https://blatt.test/2"}]},
     }
     cfg = SimpleNamespace(theme_names={"thema:geraete": "Geräte"})
-    takt = Takt(lambda: 0.0, lambda *_: None, lambda aufgabe, _: aufgabe())
-    einordnung.moves(regional, cfg, tmp_path, "2026-12-01", "", False, takt)
+    kuratiere_lauf(regional, cfg, tmp_path, "2026-12-01", "", False)
     gemerkt = DiffStore(tmp_path / "differentiation.jsonl").entries()
     assert [(e["url"], e["region"]) for e in gemerkt] == [
         ("https://blatt.test/1", "Europa")

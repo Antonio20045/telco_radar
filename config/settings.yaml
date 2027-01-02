@@ -285,9 +285,9 @@ cluster_llm_pruefung: true
 cluster_max_llm_pruefungen: null
 
 # ---------------------------------------------------------------------------
-# CTM-Linse (src/telco_radar/analyze/ctm.py + config/ctm_fokus.yaml)
+# CTM-Linse (src/telco_radar/meldungen/einordnung.py + config/ctm_fokus.yaml)
 #
-# Der Prueflauf gegen den Originaltext (analyze/faithfulness.py). Er ist KEIN
+# Der Prueflauf gegen den Originaltext (ebenda). Er ist KEIN
 # optionales Extra, sondern die Bedingung dafuer, dass das System ueberhaupt
 # folgern darf: solange es zusammenfasst, ist ein Fehler eine ungenaue Zeile;
 # sobald es "drueckt die Preisuntergrenze fuer unsere Unlimited-Stufe"

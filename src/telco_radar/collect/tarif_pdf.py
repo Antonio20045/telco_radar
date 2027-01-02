@@ -19,7 +19,7 @@ wandert als Fundstelle mit in den Datensatz.
 
 Ein Modell, das "39,99" sagt, ohne dass jemand nachsehen kann, wo es das her
 hat, ist in diesem Projekt wertlos - dieselbe Ueberlegung wie beim
-Prueflauf gegen den Originaltext (`analyze/faithfulness.py`).
+Prueflauf gegen den Originaltext (`meldungen/einordnung.py`).
 
 Die Trennung, die diese Datei traegt
 ------------------------------------
