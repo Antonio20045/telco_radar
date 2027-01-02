@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        anbieter: [vodafone, o2, telekom, congstar, tarifwelt]
+        anbieter: [telekom]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,6 +37,9 @@ jobs:
           alle = t.lies_geraeteliste
           nur = {"Apple iPhone 17", "Telekom T Phone 3", "Samsung Galaxy A37 5G"}
           def auswahl(seite, lauf):
+              seite.on("response", lambda r: r.request.is_navigation_request()
+                       and print(r.status, r.url, flush=True))
+              print(seite.evaluate('navigator.userAgent'))
               liste = alle(seite, lauf)
               print("Liste:", len(liste), "Geräte")
               return [g for g in liste if g.name in nur]
