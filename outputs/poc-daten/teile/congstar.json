@@ -1,40 +1,16 @@
 {
   "anbieter": "congstar",
-  "modelle_soll": 34,
-  "modelle_gefunden": 34,
+  "modelle_soll": 32,
+  "modelle_gefunden": 32,
   "modelle_gelesen": 32,
   "zeilen": 1096,
   "zeilen_mit_gesamtkosten": 1096,
   "luecken": {},
   "fehler": [
-    "Sitemap nennt 34 Modelle, erwartet 33",
-    "https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/: congstar-Seite weder mit prefetchedPlansWithDevicesPrices (Produktseite) noch mit prefetchedPlan.variants (Tarifseite) - keine Buendelantwort",
-    "https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/: congstar-Seite weder mit prefetchedPlansWithDevicesPrices (Produktseite) noch mit prefetchedPlan.variants (Tarifseite) - keine Buendelantwort"
+    "Sitemap nennt 32 Modelle, erwartet 33"
   ],
-  "modelle_ohne_zeilen": [
-    {
-      "url": "https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/",
-      "grund": "https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/: congstar-Seite weder mit prefetchedPlansWithDevicesPrices (Produktseite) noch mit prefetchedPlan.variants (Tarifseite) - keine Buendelantwort",
-      "ausgang": "kein_angebot"
-    },
-    {
-      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/",
-      "grund": "https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/: congstar-Seite weder mit prefetchedPlansWithDevicesPrices (Produktseite) noch mit prefetchedPlan.variants (Tarifseite) - keine Buendelantwort",
-      "ausgang": "kein_angebot"
-    }
-  ],
-  "ausgaenge": [
-    {
-      "url": "https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/",
-      "ausgang": "kein_angebot",
-      "grund": "https://www.congstar.de/geraete/fairphone/fairphone-gen-6-1/: congstar-Seite weder mit prefetchedPlansWithDevicesPrices (Produktseite) noch mit prefetchedPlan.variants (Tarifseite) - keine Buendelantwort"
-    },
-    {
-      "url": "https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/",
-      "ausgang": "kein_angebot",
-      "grund": "https://www.congstar.de/geraete/samsung/samsung-galaxy-s25/: congstar-Seite weder mit prefetchedPlansWithDevicesPrices (Produktseite) noch mit prefetchedPlan.variants (Tarifseite) - keine Buendelantwort"
-    }
-  ],
+  "modelle_ohne_zeilen": [],
+  "ausgaenge": [],
   "varianten_je_modell": [
     {
       "geraet": "Apple iPhone 14",
@@ -4957,10 +4933,6 @@
   ],
   "sitemap_aussortiert": [
     {
-      "url": "https://www.congstar.de/geraete/anio/anio-6/",
-      "grund": "Kinderuhr, kein Smartphone"
-    },
-    {
       "url": "https://www.congstar.de/geraete/apple/airpods-5-mit-kabellosem-ladecase/",
       "grund": "Kopfhörer, kein Smartphone"
     },
@@ -4985,27 +4957,11 @@
       "grund": "Tablet, kein Smartphone"
     },
     {
-      "url": "https://www.congstar.de/geraete/apple/apple-ipad-a16-wifi-5g/",
-      "grund": "Tablet, kein Smartphone"
-    },
-    {
-      "url": "https://www.congstar.de/geraete/apple/apple-ipad-a16-wifi/",
-      "grund": "Tablet, kein Smartphone"
-    },
-    {
-      "url": "https://www.congstar.de/geraete/apple/apple-ipad-air-11-wifi-5g/",
-      "grund": "Tablet, kein Smartphone"
-    },
-    {
       "url": "https://www.congstar.de/geraete/apple/apple-ipad-pro-11-wifi-5g-m5/",
       "grund": "Tablet, kein Smartphone"
     },
     {
       "url": "https://www.congstar.de/geraete/apple/apple-ipad-pro-11-wifi-m5/",
-      "grund": "Tablet, kein Smartphone"
-    },
-    {
-      "url": "https://www.congstar.de/geraete/apple/apple-ipad-pro-13-wifi-5g-m5/",
       "grund": "Tablet, kein Smartphone"
     },
     {

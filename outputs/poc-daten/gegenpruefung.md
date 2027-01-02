@@ -1,4 +1,4 @@
-# Gegenprüfung: Stichproben im Neuabruf (01.01.2027)
+# Gegenprüfung: Stichproben im Neuabruf (02.01.2027)
 
 Verfahren: Das Tor hat je Anbieter 3 Zeilen der Tabelle frisch beim Shop neu abgerufen (dieselben Daten, die die Seite an den Browser schickt und die auch die Leser lesen) und jeden Baustein plus die Shop-Summe verglichen. „Bestätigt" heißt: Die Zahl steht so in den Shop-Daten. Eine Abweichung ist ein ROT-Befund und stoppt den Lauf.
 
@@ -27,7 +27,7 @@ Ehrliche Grenzen: Der Vodafone-Tarifschritt und die Tarifwelt-Preise sind auf de
 
 ## Telekom
 
-- [OK] Summen-Probe: 85 von 85 Raten-Zeilen mit Summe gegen die Shop-Summen (totalPrices) geprüft - alle bestanden.
+- [OK] Summen-Probe: 1346 von 1346 Raten-Zeilen mit Summe gegen die Shop-Summen (totalPrices) geprüft - alle bestanden.
 - [OK] Summen-Probe Einmalzahlung: 495 von 495 Zeilen mit Summe gegen die einmalige Shop-Summe (totalPrices) geprüft - alle bestanden.
 
 ## congstar
@@ -43,6 +43,6 @@ Ehrliche Grenzen: Der Vodafone-Tarifschritt und die Tarifwelt-Preise sind auf de
 ## MediaMarkt / Saturn (Tarifwelt)
 
 - [OK] Tarifwelt Apple iPhone 17 Pro / Allnet Flat 200GB: Shop-Summe 545.93 € + 24 x 54.99 € = 1865.69 € stimmt mit der Tabelle überein.
-- [OK] Tarifwelt Samsung Galaxy S26 / Allnet Flat 20GB: Shop-Summe 395.93 € + 24 x 19.99 € = 875.69 € stimmt mit der Tabelle überein.
+- [OK] Tarifwelt Samsung Galaxy S25 FE / Allnet Flat 50GB: Shop-Summe 95.93 € + 24 x 39.99 € = 1055.69 € stimmt mit der Tabelle überein.
 - [OK] Tarifwelt Apple iPhone 17 Pro / Magenta Mobil XL Young 5G: Shop-Summe 85.93 € + 24 x 84.95 € = 2124.73 € stimmt mit der Tabelle überein.
 - [OK] Shop-Summen oneTimeCosts/monthlyCosts.totalAmount stehen als Felder in der Tabelle und ergeben die Gesamtkosten.
