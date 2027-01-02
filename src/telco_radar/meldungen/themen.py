@@ -78,7 +78,11 @@ def pflege_themen(
 
 def _ordne_zu(thema: Thema, neue: list[Eintrag]) -> int:
     passend = [
-        m for m in neue if themenspeicher.passt_zum_thema(thema, gruppen.text(m))
+        m
+        for m in neue
+        if themenspeicher.passt_zum_thema(
+            thema, m["headline"], m["operator"], m["title"], m["summary"]
+        )
     ]
     return _nimm_auf(thema, passend)
 
@@ -140,7 +144,9 @@ def _urteile(
         except (KeyError, TypeError, ValueError):
             continue
         titel = " ".join(str(urteil.get("titel") or "").split())
-        suchworte = [str(w) for w in urteil.get("suchwoerter") or [] if str(w).strip()]
+        liste = urteil.get("suchwoerter")
+        liste = liste if isinstance(liste, list) else []
+        suchworte = [str(w) for w in liste if str(w).strip()]
         genug = len(suchworte) >= themenspeicher.MIND_SUCHWORTE
         if 0 <= nr < len(offene) and titel and genug:
             urteile.append(
@@ -208,7 +214,7 @@ def _neues(urteil: dict[str, Any], gruppe: Gruppe, heute: date) -> Thema:
         "last_active": heute.isoformat(),
         "runs_ohne_zuwachs": 0,
         "status": "aktiv",
-        "items": gruppe.meldungen,
+        "items": gruppe.meldungen[: themenspeicher.MELDUNGEN_HOECHSTENS],
     }
 
 

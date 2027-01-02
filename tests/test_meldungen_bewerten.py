@@ -458,8 +458,10 @@ def test_im_zweifel_entscheidet_die_ki_ob_es_dasselbe_ereignis_ist(
     assert ki.gefragt("vergleichen") == [list(DIGI)]
 
 
-@pytest.mark.parametrize("antwort", [KEIN_JSON, "", httpx.Response(401)])
-def test_ohne_antwort_der_ki_bleiben_zweifelsfaelle_getrennt(wurzel, ki, antwort):
+@pytest.mark.parametrize(
+    "antwort", [KEIN_JSON, "", httpx.Response(401), "[true]", '{"gleich": "false"}']
+)
+def test_ohne_klares_ja_der_ki_bleiben_zweifelsfaelle_getrennt(wurzel, ki, antwort):
     ki.kaputt = _kaputt("vergleichen", antwort)
     meldungen = [_meldung(t, operator="Digi") for t in DIGI]
     assert _bewerte(wurzel, *meldungen).quellen() == [1, 1]
@@ -580,7 +582,7 @@ def test_ein_schalter_stellt_die_fragen_nach_demselben_ereignis_ab(wurzel, ki):
 
 
 def test_unlesbare_zeilen_im_ereignisgedaechtnis_stoeren_nicht(wurzel, ki):
-    zeilen = ["{kaputt", "{}", '{"cluster_id": "a", "letztes_datum": "neulich"}']
+    zeilen = ["{kaputt", "{}", "5", '{"cluster_id": "a", "letztes_datum": "neulich"}']
     (wurzel / "data/state/clusters.jsonl").write_text("\n".join(zeilen), "utf-8")
     assert _bewerte(wurzel, _meldung(ZAYO)).titel() == [ZAYO]
 
@@ -777,6 +779,26 @@ def test_eine_fremde_adresse_oder_leere_antwort_bricht_nichts_ab(
     europa = _viele(1)[0]
     ki.kaputt = _kaputt("bewerten", antwort, titel=europa.title)
     assert asien.title in _bewerte(wurzel, europa, asien).titel()
+
+
+@pytest.mark.parametrize("unbrauchbar", ["Orange", None, {"url": ["https://a.test"]}])
+def test_ein_unbrauchbarer_eintrag_der_ki_verdirbt_die_anderen_nicht(
+    wurzel, ki, unbrauchbar
+):
+    meldung = _viele(1)[0]
+    gut = {"title": meldung.title, "url": meldung.url}
+    ki.kaputt = _kaputt("bewerten", json.dumps({"highlights": [unbrauchbar, gut]}))
+    assert _bewerte(wurzel, meldung).titel() == [meldung.title]
+
+
+def test_eine_unlesbare_angabe_der_ki_kostet_nur_diese_angabe(wurzel, ki):
+    meldung = _viele(1)[0]
+    kaputt = {"relevance": "hoch", "summary": {"a": 1}, "category": ["Netz"]}
+    gut = {"title": meldung.title, "url": meldung.url, "ctm_bezug": "2"}
+    ki.kaputt = _kaputt("bewerten", json.dumps({"highlights": [gut | kaputt]}))
+    (h,) = _bewerte(wurzel, meldung).bewertet
+    assert h["title"] == meldung.title and h["ctm_bezug"] == 2
+    assert not h.keys() & kaputt.keys()
 
 
 def test_die_ki_bekommt_genug_platz_zum_nachdenken(wurzel, ki):
@@ -982,10 +1004,11 @@ def test_ohne_welle_aus_mehreren_quellen_entsteht_keine_seite(wurzel, ki, meldun
         URTEIL | {"titel": " "},
         URTEIL | {"suchwoerter": ["Samsung"]},
         URTEIL | {"suchwoerter": None},
+        URTEIL | {"suchwoerter": "Samsung Fold8"},
         URTEIL | {"i": 99},
         URTEIL | {"i": "?"},
     ],
-    ids=["kein Ereignis", "kein Titel", "ein Suchwort", "keins", "fremd", "unlesbar"],
+    ids=["kein Ereignis", "kein Titel", "ein Suchwort", "keins", "Text", "fremd", "?"],
 )
 def test_ohne_brauchbares_urteil_der_ki_entsteht_keine_seite(wurzel, ki, urteil):
     ki.thema = urteil
@@ -1044,7 +1067,8 @@ def test_eine_seite_zeigt_die_achtzig_wichtigsten_meldungen(wurzel, ki):
     ki.thema = URTEIL
     noten = [2] * 50 + [5] * 50
     welle = [_bewertet("Galaxy Fold8 im Test", relevance=n) for n in noten]
-    _pflege_themen(wurzel, *welle, *_viele_bewertet(450))
+    themen = _pflege_themen(wurzel, *welle, *_viele_bewertet(450))
+    assert [m["relevance"] for m in themen[SEITE]["items"]] == [5] * 50 + [2] * 30
     assert len(ki.gefragt("themen")[0]) == 12
     zuwachs = _bewertet("Galaxy Fold8 in Indien", relevance=5)
     themen = _pflege_themen(wurzel, zuwachs, tag=_tage(1))
@@ -1094,6 +1118,16 @@ def test_neue_meldungen_kommen_auf_die_seite_wenn_zwei_suchwoerter_passen(wurzel
     adressen = [m["url"] for m in themen[SEITE]["items"]]
     assert sorted(adressen) == sorted(_adressen([*welle, *passend]))
     assert themen[SEITE]["last_active"] == "2026-12-02"
+
+
+def test_ein_suchwort_gilt_nicht_ueber_das_ende_der_ueberschrift_hinweg(wurzel, ki):
+    ki.thema = URTEIL | {"suchwoerter": ["Galaxy Fold8", "Samsung"]}
+    _pflege_themen(wurzel, *_alle(FALTHANDY))
+    zufall = _bewertet("Samsung zeigt Galaxy", summary="Fold8 kostet weniger.")
+    passend = _bewertet("Samsung zeigt etwas", summary="Das Galaxy Fold8 ist da.")
+    themen = _pflege_themen(wurzel, zufall, passend, tag=_tage(1))
+    dazu = _adressen(themen[SEITE]["items"]) & _adressen([zufall, passend])
+    assert dazu == {passend["url"]}
 
 
 @pytest.mark.parametrize(

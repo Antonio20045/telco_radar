@@ -21,6 +21,8 @@ log = logging.getLogger(__name__)
 
 STAPEL = 24
 TEXT_ZEICHEN = 2500
+ZAHLEN = ("relevance", "ctm_bezug")
+"""Alle anderen Angaben der KI zu einer Meldung sind Text."""
 
 
 @dataclass(frozen=True)
@@ -184,7 +186,12 @@ def _lies_bereich(
         "region_summary": " ".join(
             str(a["region_summary"]) for a in gelesen if a.get("region_summary")
         ),
-        "highlights": [h for a in gelesen for h in a.get("highlights") or []],
+        "highlights": [
+            h
+            for a in gelesen
+            for roh in a.get("highlights") or []
+            if (h := _lesbar(roh))
+        ],
     }
     offen = [
         m.id
@@ -202,6 +209,26 @@ def _lies_bereich(
         "region": name,
     }
     return inhalt, protokoll, offen
+
+
+def _lesbar(roh: Any) -> dict[str, Any] | None:
+    """Die Meldung ohne Angaben, mit denen die Seite nichts anfangen kann.
+
+    Ohne Adresse fällt sie ganz weg: Jede Aussage verlinkt auf ihre Quelle.
+    """
+    angaben = roh if isinstance(roh, dict) else {}
+    h: dict[str, Any]
+    h = {feld: wert for feld, wert in angaben.items() if isinstance(wert, str)}
+    for feld in ZAHLEN:
+        h.pop(feld, None)
+        try:
+            h[feld] = int(angaben[feld])
+        except (KeyError, TypeError, ValueError, OverflowError):
+            continue
+    if h.get("url"):
+        return h
+    log.warning("Unlesbarer Eintrag der KI übergangen: %.160r", roh)
+    return None
 
 
 def _als_text(meldungen: list[Item]) -> str:
