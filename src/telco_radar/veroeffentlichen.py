@@ -12,7 +12,7 @@ from pathlib import Path
 from .analyze import editor, llm, redaktion_kontinuitaet
 from .analyze.takt import Takt, protokoll
 from .config import Config
-from .dedupe import ReportedTopics
+from .meldungen import ReportedTopics
 from .models import Item
 from .report import bilder as report_bilder
 from .report import geraete_bewegung

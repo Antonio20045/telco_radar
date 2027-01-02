@@ -34,7 +34,7 @@ news_sources:
   # Fachpresse fruehestens Tage spaeter und meist gar nicht.
   #
   # Der Analyst versteht diese Sprachen; die Grenze ist der Datums-Parser in
-  # collect/newsroom.py, der nur die eingetragenen Monatsnamen kennt. Genau
+  # meldungen/datum.py, der nur die eingetragenen Monatsnamen kennt. Genau
   # deshalb ist jede Quelle hier durch Kriterium 3 gelaufen (>= 80 % datiert) -
   # was der Parser nicht lesen kann, ist gar nicht erst hereingekommen.
   #

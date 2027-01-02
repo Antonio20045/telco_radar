@@ -24,7 +24,7 @@ import pytest
 
 from telco_radar import golden
 from telco_radar.analyze import editor
-from telco_radar.dedupe import SeenStore
+from telco_radar.meldungen import SeenStore
 
 pytestmark = pytest.mark.golden
 
