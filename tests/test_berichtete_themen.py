@@ -1,6 +1,6 @@
 """Das Gedächtnis der Redaktion: worüber schon berichtet wurde."""
 
-from telco_radar.dedupe import ReportedTopics
+from telco_radar.meldungen import ReportedTopics
 
 
 def test_reported_topics_memory(tmp_path):

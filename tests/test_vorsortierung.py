@@ -17,7 +17,7 @@ from pathlib import Path
 import httpx
 import pytest
 
-from telco_radar import dedupe, pipeline
+from telco_radar import meldungen, pipeline
 from telco_radar.analyze import ctm as ctm_mod
 from telco_radar.analyze import vorsortierung as vs
 from telco_radar.models import Item
@@ -99,7 +99,7 @@ def fake_http(monkeypatch):
     monkeypatch.setattr(
         pipeline,
         "filter_fresh",
-        lambda items, tage, _jetzt: dedupe.filter_fresh(items, tage, JETZT),
+        lambda items, tage, _jetzt: meldungen.filter_fresh(items, tage, JETZT),
     )
 
 
