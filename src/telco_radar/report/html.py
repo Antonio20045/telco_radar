@@ -26,19 +26,16 @@ from . import rechtstexte as rechtstexte_mod
 from . import seit as seit_mod, verlauf as verlauf_mod
 from . import ki_seite, meldungen_seite, startseite as startseite_mod, statik, suchindex
 from .differentiation import DIFF_THEMES
-from .promo import prepare_promo_view
 from .thema import build_thema_view
 from .wettbewerb import anker as _wb_anker, build_wettbewerb_view
 from ..analyze import ctm, geraete_pruefkennzahlen
 from ..analyze import ki_inhalte, ki_modelle, themen_store
 from ..analyze.diff_curator import DiffStore
 from ..analyze.begriffe import (
-    DIGEST_MARKER,
     MECHANICS as PROMO_MECHANICS,
     THEMES as SWEEP_THEMES,
 )
 from ..analyze.diff_db import DiffDB
-from ..promo_config import load_promo_config
 from ..textwerkzeug import (
     ABKUERZUNGEN as _ABK,
     gewicht as _gewicht,
@@ -47,7 +44,7 @@ from ..textwerkzeug import (
     slug as _tw_slug,
     wortmenge as _wortmenge,
 )
-from .. import bild_quellen as bild_quellen_mod, lieferzeit, promo_bilder, stil_seiten
+from .. import aktionen, bild_quellen as bild_quellen_mod, lieferzeit, stil_seiten
 
 _DIFF_COLOR = {t["key"]: t["color"] for t in DIFF_THEMES}
 
@@ -914,17 +911,6 @@ def _schlagzeile(h: dict, max_zeichen: int = 0) -> str:
     return " ".join((h.get("de_title") or "").split()).rstrip("… ")
 
 
-def _text_aus_html(html: str) -> str:
-    """Reintext aus gerendertem HTML - inklusive Aufloesung der Entitaeten.
-
-    Wichtig: der Vorspann der Promo-Uebersicht (_promo_lead) zieht Text aus
-    bereits gerendertem HTML. Wer dort nur die Tags per Regex entfernt,
-    behaelt "&amp;" als Zeichenfolge - und Jinja escaped die beim Einsetzen
-    ein zweites Mal. Auf der Titelseite stand deshalb "mit AT&amp;T".
-    """
-    return " ".join(BeautifulSoup(html or "", "html.parser").get_text(" ").split())
-
-
 _SATZENDE = re.compile(
     r"(?:(?<=[a-z\u00e4\u00f6\u00fc\u00dfA-Z\u00c4\u00d6\u00dc\)\"'\u00bb])[.!?](?=\s+[A-Z\u00c4\u00d6\u00dc\u00ab\"\u201e])"
     r"|(?<=\s)[.!?](?=\s))"
@@ -1027,41 +1013,6 @@ def _strip_vodafone_advice(md_text: str) -> str:
         if rest:
             blocks.append(rest)
     return "\n\n".join(blocks).strip()
-
-
-_PROMO_SATZENDE = re.compile(r"(?<=[a-zäöüßA-ZÄÖÜ\)\"'»])[.!?](?=\s+\S)")
-
-
-def _promo_lead(md_text: str) -> str:
-    """Kurzer Vorspann aus dem Promo-Wochenbericht fuer die Karte "Was diese
-    Woche auffaellt". Der Bericht beginnt mit einem gleichnamigen Abschnitt,
-    es wird also nur dessen erster Satz gekuerzt - keine separate
-    Zusammenfassung wird erfunden.
-
-    Nur, wenn es ueberhaupt Saetze sind. Scheitert der Promo-Editor, faellt
-    die Pipeline auf `build_digest()` zurueck, und der schreibt unter
-    derselben Ueberschrift eine Liste von Angebotstiteln. Am 06.08.2026 stand
-    daraus auf der Seite "ALDI TALK imoo Kinder-Smartwatch kaufen + 2
-    MovieChoice-Kinogutscheine ALDI TALK - imoo Kinder-Smartwatch kaufen + 2
-    MovieChoice-Kinogutscheine ." Der Digest sagt jetzt selbst, dass er
-    keiner ist (`DIGEST_MARKER`); hier wird darauf gehoert und lieber nichts
-    zurueckgegeben, als eine Aufzaehlung als Analyse auszugeben. Die Karte
-    zeigt in dem Fall die Datenlage statt eines Textes (siehe Vorlage).
-    """
-
-    secs = _briefing_sections(md_text)
-    if not secs:
-        return ""
-    text = _text_aus_html(secs[0]["html"])
-    if text.startswith(DIGEST_MARKER):
-        return ""
-    geschuetzt = text
-    for abk in _ABK:
-        geschuetzt = geschuetzt.replace(abk, "\x00" * len(abk))
-    m = _PROMO_SATZENDE.search(geschuetzt)
-    if m and m.end() <= 280:
-        return text[: m.end()]
-    return _first_sentence(text, 280)
 
 
 def _stats(report):
@@ -1408,84 +1359,25 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
         encoding="utf-8",
     )
 
-    promo_entries: list[dict] = []
-    promo_sources: list = []
+    promo: dict = {}
     if cfg is not None:
-        promo_cfg = load_promo_config(cfg.root)
-        promo_sources = promo_cfg.sources
-        promo_db_raw: dict = {}
-        promo_db_path = state_dir / "promo_db.json"
-        if promo_db_path.exists():
-            try:
-                promo_db_raw = json.loads(promo_db_path.read_text(encoding="utf-8"))
-            except json.JSONDecodeError:
-                log.warning("promo_db.json unlesbar - rendere leere Promo-Uebersicht")
-        promo_entries = promo_db_raw.get("entries") or []
-        promo_updated = promo_db_raw.get("updated") or (
-            latest["date"] if latest else ""
-        )
-
-        promo_dir_images = site_dir / "promo" / "images"
-        promo_bild_ordner = promo_bilder.bildordner(cfg.root)
-        promo_bekannt = bild_quellen_mod.vorhanden(promo_bild_ordner)
-        ausgeliefert: set[str] = set()
-        for e in promo_entries:
-            name = e.get("image")
-            if not name:
-                continue
-            quelle = promo_bild_ordner / name
-            if name not in promo_bekannt:
-                for feld in ("image", "image_w", "image_h"):
-                    e.pop(feld, None)
-                continue
-            if quelle.exists() and name not in ausgeliefert:
-                promo_dir_images.mkdir(parents=True, exist_ok=True)
-                shutil.copyfile(quelle, promo_dir_images / name)
-                ausgeliefert.add(name)
-        if promo_dir_images.exists():
-            for veraltet in promo_dir_images.iterdir():
-                if veraltet.is_file() and veraltet.name not in ausgeliefert:
-                    veraltet.unlink()
-
-        promo_view = prepare_promo_view(promo_entries, promo_cfg.sources, promo_updated)
-        startseite_mod.fristen_markieren(promo_view, promo_updated)
-
-        promo_report_dir = reports_dir / "promo"
-        promo_report = None
-        if promo_report_dir.exists():
-            cands = [
-                f for f in promo_report_dir.glob("*.md") if _DATE_RE.fullmatch(f.stem)
-            ]
-            if cands:
-                p = max(cands, key=lambda f: f.stem)
-                promo_report = {
-                    "date": p.stem,
-                    "briefing_md": p.read_text(encoding="utf-8"),
-                }
-
+        promo = aktionen.ansicht(cfg.root, latest["date"] if latest else "")
         promo_dir = site_dir / "promo"
-        promo_dir.mkdir(exist_ok=True)
+        aktionen.veroeffentliche(cfg.root, promo_dir / "images", promo["alle"])
         (promo_dir / "index.html").write_text(
-            env.get_template("promo_index.html.j2").render(
+            env.get_template("aktionen/seite.html.j2").render(
                 prefix="../",
-                date_de=_fmt_date_de(promo_updated),
-                promo_view=promo_view,
-                seit=seit_mod.fuer_promo(promo_view),
-                promo_report_html=_md_to_html(promo_report["briefing_md"])
-                if promo_report
-                else "",
-                promo_report_date=_fmt_date_de(promo_report["date"])
-                if promo_report
-                else "",
-                promo_lead=_promo_lead(promo_report["briefing_md"])
-                if promo_report
-                else "",
+                date_de=_fmt_date_de(promo["stand"]),
+                promo_view=promo,
+                seit=seit_mod.fuer_promo(promo),
+                bericht_html=_md_to_html(promo["bericht"]),
+                farben=_anbieter_farben,
             ),
             encoding="utf-8",
         )
         (promo_dir / "quellen.html").write_text(
-            env.get_template("promo_quellen.html.j2").render(
-                prefix="../", sources=promo_cfg.sources
+            env.get_template("aktionen/quellen.html.j2").render(
+                prefix="../", sources=promo["quellen"]
             ),
             encoding="utf-8",
         )
@@ -1493,7 +1385,7 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
     if latest_ctx is not None:
         latest_ctx["fruehwarnung"] = fruehwarnung_mod.aufbereiten(wochen, _wurzel)
         latest_ctx["fenster"] = startseite_mod.fenster(
-            latest_ctx, geraete, cfg and promo_view, cfg and promo_updated
+            latest_ctx, geraete, promo
         )
         (site_dir / "index.html").write_text(
             woche_tpl.render(prefix="", show_explorer=False, **latest_ctx),
@@ -1506,7 +1398,7 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
         thema_dir.mkdir(exist_ok=True)
         thema_tpl = env.get_template("thema.html.j2")
         for thema in themen:
-            view = build_thema_view(thema, promo_entries)
+            view = build_thema_view(thema, promo.get("alle", []))
             for schluessel in ("aufmacher", "zwei", "rest"):
                 wert = view.get(schluessel)
                 for h in [wert] if isinstance(wert, dict) else (wert or []):
@@ -1544,7 +1436,7 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
         wochen,
         diff["bestand"],
         theme_label_map,
-        promo_aktionen=promo_entries,
+        promo_aktionen=promo.get("alle", []),
         mechanik_label=PROMO_MECHANICS,
     )
     (site_dir / "search_index.json").write_text(
@@ -1561,8 +1453,8 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
     wettbewerb_view = build_wettbewerb_view(
         wochen,
         getattr(cfg, "focus_competitors", None) or [],
-        promo_entries,
-        promo_sources,
+        promo.get("alle", []),
+        promo.get("quellen", []),
         diff_bestand=diff["bestand"],
         theme_label=theme_label_map,
     )

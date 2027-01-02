@@ -19,7 +19,7 @@ from datetime import datetime
 from ..config import Source
 from ..models import Item
 from .newsroom import parse_newsroom_html
-from .http import BROWSER_UA
+from .http import BROWSER_UA, fetch
 
 log = logging.getLogger(__name__)
 
@@ -98,3 +98,11 @@ def collect_newsroom_js(
     max_links = int(http_cfg.get("max_links_per_newsroom", 30))
     html = render_html(source.url, timeout_s, ua)
     return parse_newsroom_html(html, source, region, operator, origin, jetzt, max_links)
+
+
+def hole_html(url: str, art: str, http_cfg: dict) -> str:
+    """Das HTML einer Seite: ``js`` aus dem Browser, sonst der einfache Abruf."""
+    if art != "js":
+        return fetch(url, http_cfg).text
+    frist = http_cfg.get("render_timeout_seconds", http_cfg.get("timeout_seconds", 25))
+    return render_html(url, float(frist), http_cfg.get("user_agent", BROWSER_UA))

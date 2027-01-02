@@ -9,7 +9,7 @@ from types import SimpleNamespace
 import pytest
 
 from telco_radar import (
-    promo_pipeline,
+    aktionen,
     veroeffentlichen,
     versand,
     zusatzstufen,
@@ -44,7 +44,7 @@ def _wirft(name: str):
 
 def test_jede_zusatzstufe_faellt_einzeln_aus(tmp_path, monkeypatch):
     monkeypatch.setattr(category_sweep, "run_sweep", _wirft("sweep"))
-    monkeypatch.setattr(promo_pipeline, "run_promo_stage", _wirft("promo"))
+    monkeypatch.setattr(aktionen, "sammle", _wirft("promo"))
     monkeypatch.setattr(diff_bilder, "beschaffe", _wirft("diff-bilder"))
     gefangen: list[str] = []
     cfg = SimpleNamespace(settings={"promo_enabled": True})

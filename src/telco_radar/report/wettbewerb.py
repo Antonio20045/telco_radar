@@ -1,5 +1,5 @@
 """Anzeige-Vorbereitung fuer die Dauerseite "Der deutsche Wettbewerb"
-(reine Datenaufbereitung, kein LLM - wie report/promo.py).
+(reine Datenaufbereitung, kein LLM - wie aktionen/seite.py).
 
 Antonio am 08.08.2026: "Eine ganz genaue Wettbewerbsseite, wo ich fuer
 Deutschland ueber Telekom, O2 und 1&1 sehe, was sie gerade machen ...

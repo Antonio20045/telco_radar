@@ -47,13 +47,8 @@ def fuer_differenzierung(diff: dict) -> dict:
 def fuer_promo(promo_view: dict) -> dict:
     """Neue und ausgelaufene Aktionen. Beides ist eine Bewegung des Marktes -
     eine ausgelaufene Aktion sagt so viel wie eine neue."""
-    angebote = [k.get("offer") or {} for k in (promo_view.get("karten") or [])]
-    neu = sum(1 for a in angebote if a.get("neu"))
-    weg = sum(
-        1
-        for a in angebote
-        if (a.get("status") or "").startswith(("ausgelaufen", "evtl. ausgelaufen"))
-    )
+    neu = sum(k["neu"] for k in promo_view["karten"])
+    weg = sum(k["fading"] for k in promo_view["karten"])
     return _zusammen(
         _zeile(neu, "neue Aktion", "neue Aktionen", "#marken"),
         _zeile(weg, "ausgelaufen", "ausgelaufen", "#marken"),

@@ -513,7 +513,7 @@ editor_model_fallback: true
 # ---------------------------------------------------------------------------
 
 # Promo Uebersicht (Deutschland): eigener zweiter Anwendungsfall neben der
-# globalen Marktrecherche (siehe promo_pipeline.py, config/promo_sources.yaml).
+# globalen Marktrecherche (siehe src/telco_radar/aktionen/, config/promo_sources.yaml).
 # Eigene Quellen und eigener State - kann bei Bedarf ausgeschaltet werden,
 # ohne den Hauptlauf/die Hauptseite zu beruehren.
 promo_enabled: true
@@ -541,36 +541,6 @@ ki_videos_aktiv: true
 job_frist_sekunden: 10800
 veroeffentlichung_reserve_sekunden: 420
 
-# Wichtigkeits-Score der Promo-Uebersicht (src/telco_radar/analyze/promo_ranker.py).
-# Methodisch ein composite indicator nach OECD/JRC-Handbuch: fuenf Achsen mit
-# je 0-3 Punkten und FESTEN Ankertexten, gewichtete Summe, skaliert auf 0-100.
-#
-#   lever     Wechselhebel        (LLM)   Praemie/Abloesung > Geraetesubvention
-#                                         > reiner Rabatt
-#   depth     Angebotstiefe       (LLM)   bezifferbarer wirtschaftlicher Vorteil
-#   reach     Marktreichweite     (Code)  Feld "reach" in promo_sources.yaml
-#   momentum  Marktbewegung       (Code)  wie viele andere Marken fahren gerade
-#                                         dieselbe Mechanik
-#   campaign  Kampagnencharakter  (Code)  befristete Aktion vs. Dauerpreis
-#
-# Die Gewichte sind Trade-off-Raten, keine "Wichtigkeiten" im Alltagssinn -
-# wer sie dreht, sollte danach einmal die Rangfolge gegenpruefen (Paruolo/
-# Saisana/Saltelli 2013, "Ratings and rankings: voodoo or science?").
-# Werte muessen nicht auf 1.0 summieren, sie werden normiert.
-promo_score:
-  weights:
-    lever: 0.30
-    depth: 0.25
-    reach: 0.20
-    momentum: 0.15
-    campaign: 0.10
-  # Hysterese-Band gegen Flackern an der Grenze: ein Angebot wird ab
-  # highlight_enter zum Highlight und faellt erst unter highlight_exit wieder
-  # heraus. Kalibriert am echten Bestand vom 27.07.2026 (72 aktive Angebote);
-  # nach dem ersten echten Bewertungslauf gegenpruefen.
-  highlight_enter: 68
-  highlight_exit: 60
-
 # Focus competitors for the dedicated "Wettbewerber" deep-dive tab.
 focus_competitors:
   - name: "Deutsche Telekom"
@@ -584,10 +554,6 @@ focus_competitors:
 http:
   timeout_seconds: 20
   render_timeout_seconds: 16   # headless (newsroom_js) page render budget
-  image_timeout_seconds: 17    # Promo-Uebersicht hero-screenshot page-load budget
-                                # (collect/promo_snapshot.py::capture_hero_image;
-                                # separate navigation from render_timeout_seconds
-                                # above - images/CSS load, unlike the text fetch)
   user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
   max_links_per_newsroom: 30
   # Wie viele Eintraege eines RSS-Feeds gelesen werden. Am 07.08.2026 lieferten

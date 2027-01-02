@@ -18,7 +18,7 @@ import re
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urljoin
 
 import httpx
 
@@ -59,21 +59,10 @@ _OG_RE = (
         r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)', re.I
     ),
 )
-_MUELL = re.compile(
-    r"(logo|sprite|favicon|/icons?[-_/.]|placeholder|avatar|1x1|"
-    r"pixel|spacer|blank)",
-    re.I,
-)
 
 
 def bildordner(root: Path) -> Path:
     return Path(root) / "data" / "state" / "report_images"
-
-
-def _taugt(url: str) -> bool:
-    if not url or not url.startswith(("http://", "https://")):
-        return False
-    return not _MUELL.search(urlsplit(url).path)
 
 
 def og_bild(seiten_url: str, client: httpx.Client) -> str:
@@ -87,7 +76,7 @@ def og_bild(seiten_url: str, client: httpx.Client) -> str:
             m = muster.search(kopf)
             if m:
                 url = urljoin(str(r.url), m.group(1).strip())
-                if _taugt(url):
+                if bild_quellen.taugt(url):
                     return url
     except (httpx.HTTPError, ValueError, UnicodeDecodeError) as exc:
         log.debug("og:image fehlgeschlagen fuer %s: %s", seiten_url, exc)
@@ -235,7 +224,7 @@ def lade_und_lege_ab(
 
     Gemeinsam fuer Promo und Differenzierung, damit die Mindestbreite nur an
     einer Stelle steht. Ein schon abgelegtes Bild wird nicht erneut geholt."""
-    if not _taugt(bild_url):
+    if not bild_quellen.taugt(bild_url):
         return None
     fertig = ordner / _dateiname(bild_url, max_breite)
     schon = _bekannt(ordner, fertig.name, mind_breite)
@@ -267,7 +256,7 @@ def _eine_meldung(
         h.pop(feld, None)
 
     feed_url = (h.get("image_url") or "").strip()
-    if feed_url and not _taugt(feed_url):
+    if feed_url and not bild_quellen.taugt(feed_url):
         z["muellfilter"] += 1
         feed_url = ""
 

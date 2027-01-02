@@ -15,18 +15,14 @@ from pathlib import Path
 
 import httpx
 import pytest
-import yaml
 from bs4 import BeautifulSoup
 from PIL import Image
 
-from telco_radar import pipeline, promo_pipeline
+from telco_radar import aktionen, pipeline, zusatzstufen
 from telco_radar.config import load_config
-from telco_radar.promo_config import load_promo_config
-from telco_radar.report import html, seit, startseite
-from telco_radar.report.promo import prepare_promo_view
+from telco_radar.report import anbieter_farben, html, seit
 
 REPO = Path(__file__).parents[1]
-EINSTELLUNGEN = yaml.safe_load((REPO / "config/settings.yaml").read_text("utf-8"))
 TAG = date(2026, 12, 1)
 ALPHA = "https://alpha.test/aktionen"
 ALPHA_HANDYS = "https://alpha.test/handys"
@@ -191,10 +187,8 @@ def netz(monkeypatch) -> Netz:
 def _sammle(
     wurzel: Path, tag: date = TAG, ki: bool = True, modell: str = "modell"
 ) -> dict:
-    """Ein Lauf mit den ausgelieferten Gewichten der Bewertung."""
-    return promo_pipeline.run_promo_stage(
-        wurzel, {}, ki, modell, settings=EINSTELLUNGEN, heute=tag
-    )
+    with zusatzstufen.aktionen_zugang({}, (modell, modell) if ki else None) as zugang:
+        return aktionen.sammle(wurzel, zugang, tag)
 
 
 def _bilanz(ergebnis: dict) -> dict:
@@ -213,20 +207,22 @@ def _gespeichert(wurzel: Path) -> dict[str, dict]:
 
 def _seite(wurzel: Path) -> BeautifulSoup:
     """Die Aktionsseite, wie sie nach den bisherigen Läufen aussieht."""
-    bestand = _bestand(wurzel)
-    stand = bestand["updated"]
-    quellen = load_promo_config(wurzel).sources
-    ansicht = prepare_promo_view(bestand["entries"], quellen, stand)
-    startseite.fristen_markieren(ansicht, stand)
-    vorlage = html._env().get_template("promo_index.html.j2")
-    fertig = vorlage.render(
-        prefix="../", promo_view=ansicht, seit=seit.fuer_promo(ansicht)
+    ansicht = aktionen.ansicht(wurzel, "")
+    fertig = (
+        html._env()
+        .get_template("aktionen/seite.html.j2")
+        .render(
+            prefix="../",
+            promo_view=ansicht,
+            seit=seit.fuer_promo(ansicht),
+            farben=anbieter_farben,
+        )
     )
     return BeautifulSoup(fertig, "html.parser")
 
 
 def _echte_quellen() -> list:
-    return load_promo_config(REPO).sources
+    return aktionen.lade_quellen(REPO)
 
 
 def _text(element) -> str:

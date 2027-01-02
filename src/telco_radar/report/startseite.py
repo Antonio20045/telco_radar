@@ -12,7 +12,6 @@ from __future__ import annotations
 import hashlib
 import html as html_lib
 import re
-from datetime import date, timedelta
 
 from .bilder import MIND_BREITE_GROSS
 from .geraete_laufzeit import echte24_fehlzeilen
@@ -20,7 +19,6 @@ from .geraete_messdatum import stand_vom
 from .geraete_preisstand import anzeige as preis_anzeige
 from .geraete_stufen import widerspruch_stand
 
-ENDET_BALD_TAGE = 7
 ERSATZBILD = "kapitel-global"
 STARTBILD = "kapitel-auf-einen-blick"
 KAPITEL_BILD = {
@@ -62,24 +60,6 @@ _ZAHL = re.compile(
     r"((?:\s| )?(?:Prozentpunkte|Prozent|%|Mbit/s|Gbit/s|Gbps|MHz|GHz|GB|TB"
     r"|Mio\.|Millionen|Milliarden|Mrd\.|Euro|€|US-Dollar|Dollar|Punkte))(?![\w])"
 )
-_MONATE = {
-    "januar": 1,
-    "februar": 2,
-    "märz": 3,
-    "april": 4,
-    "mai": 5,
-    "juni": 6,
-    "juli": 7,
-    "august": 8,
-    "september": 9,
-    "oktober": 10,
-    "november": 11,
-    "dezember": 12,
-}
-_ISO = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
-_PUNKT_DATUM = re.compile(r"(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})?")
-_WORT_DATUM = re.compile(r"(\d{1,2})\.\s*([A-Za-zäÄ]+)(?:\s+(\d{4}))?")
-_KURZJAHR = 2000
 
 
 def bild_fuer(titel: str) -> str:
@@ -220,64 +200,10 @@ def szenen(
     return folge
 
 
-def frist_datum(text: str, bezug: str) -> date | None:
-    """Liest das Enddatum einer Aktion aus ihrer Fristangabe.
-
-    Erkannt werden ``2026-08-31``, ``31.08.2026``, ``31.08.`` und
-    ``6. August 2026``. Fehlt das Jahr, gilt das Jahr des Stands. Was nicht
-    erkannt wird, ist ``None`` und bekommt keine Markierung.
-    """
-    if not text:
-        return None
-    try:
-        stand = date.fromisoformat(bezug[:10])
-    except ValueError:
-        return None
-    treffer = _ISO.search(text)
-    if treffer:
-        return _datum(int(treffer[1]), int(treffer[2]), int(treffer[3]))
-    treffer = _PUNKT_DATUM.search(text)
-    if treffer:
-        jahr = treffer[3]
-        j = stand.year
-        if jahr:
-            j = int(jahr) + _KURZJAHR if len(jahr) == 2 else int(jahr)
-        return _datum(j, int(treffer[2]), int(treffer[1]))
-    treffer = _WORT_DATUM.search(text)
-    if treffer and treffer[2].lower() in _MONATE:
-        jahr = int(treffer[3]) if treffer[3] else stand.year
-        return _datum(jahr, _MONATE[treffer[2].lower()], int(treffer[1]))
-    return None
-
-
-def _datum(jahr: int, monat: int, tag: int) -> date | None:
-    try:
-        return date(jahr, monat, tag)
-    except ValueError:
-        return None
-
-
-def fristen_markieren(promo_view: dict | None, stand: str) -> None:
-    """Markiert jede Aktionskarte, deren Frist in den nächsten Tagen endet."""
-    if not promo_view:
-        return
-    try:
-        heute = date.fromisoformat((stand or "")[:10])
-    except ValueError:
-        return
-    grenze = heute + timedelta(days=ENDET_BALD_TAGE)
-    eigen = (promo_view.get("eigen") or {}).get("karten") or []
-    for karte in [*(promo_view.get("karten") or []), *eigen]:
-        ende = frist_datum(karte.get("frist") or "", stand)
-        karte["endet_bald"] = bool(ende and heute <= ende <= grenze)
-        karte["neu"] = bool((karte.get("offer") or {}).get("neu"))
-
-
 def fenster(
     ctx: dict,
     geraete: dict | None,
-    promo_view: dict | None,
-    promo_stand: str | None,
+    promo: dict,
 ) -> dict:
     """Die drei Fenster des ersten Bildschirms: Meldung, Geräte, Promo."""
     return {
@@ -285,7 +211,7 @@ def fenster(
             ctx.get("front") or {}, ctx.get("highlights") or []
         ),
         "geraete": _geraetefenster(geraete),
-        "promo": _promofenster(promo_view, promo_stand or ""),
+        "promo": _promofenster(promo),
     }
 
 
@@ -316,20 +242,20 @@ def _geraetefenster(geraete: dict | None) -> dict | None:
     }
 
 
-def _promofenster(promo_view: dict | None, stand: str) -> dict | None:
-    karten = (promo_view or {}).get("karten") or []
+def _promofenster(promo: dict) -> dict | None:
+    karten = promo.get("karten")
     if not karten:
         return None
     beste = max(
         karten,
-        key=lambda k: (bool(k.get("highlight")), k.get("score") or 0),
+        key=lambda k: (k["highlight"], k["score"] or 0),
     )
     return {
         "karte": beste,
-        "neu": sum(1 for k in karten if k.get("neu")),
-        "endet_bald": sum(1 for k in karten if k.get("endet_bald")),
-        "aktiv": (promo_view or {}).get("active_total"),
-        "stand": stand,
+        "neu": sum(k["neu"] for k in karten),
+        "endet_bald": sum(k["endet_bald"] for k in karten),
+        "aktiv": promo["active_total"],
+        "stand": promo["stand"],
     }
 
 

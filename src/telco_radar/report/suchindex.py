@@ -31,6 +31,8 @@ from __future__ import annotations
 
 from urllib.parse import urlsplit
 
+from .. import aktionen
+
 BEREICHE = (
     ("bericht", "Meldungen"),
     ("differenzierung", "Differenzierung"),
@@ -124,22 +126,6 @@ def eintrag_promo(a: dict, mechanik_label: str, marken_anker: str) -> dict:
     }
 
 
-def marken_anker(name: str) -> str:
-    """Sprungziel eines Markenblocks auf der Promo-Uebersicht.
-
-    Bewusst hier und nicht in `promo.py`: der Index schreibt den Link, die
-    Vorlage setzt den Anker - laufen die zwei auseinander, springt die Suche
-    ins Leere. Ein Ort, zwei Aufrufer.
-    """
-    rein = []
-    for zeichen in _text(name).lower():
-        if zeichen.isalnum():
-            rein.append(zeichen)
-        elif rein and rein[-1] != "-":
-            rein.append("-")
-    return "marke-" + "".join(rein).strip("-")
-
-
 def bauen(
     wochen: list[dict],
     diff_bestand: list[dict],
@@ -173,7 +159,7 @@ def bauen(
             eintrag_promo(
                 a,
                 mechanik_label.get(a.get("mechanic") or "", ""),
-                marken_anker(a.get("brand") or ""),
+                aktionen.anker(a.get("brand") or ""),
             )
         )
     return out
