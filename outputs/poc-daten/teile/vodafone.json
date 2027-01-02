@@ -276,5 +276,39 @@
     "status": "offen - braucht einen Browser",
     "grund": "Die Geräteseite zeigt keine Tarifpreise ('Noch keinen Tarif ausgewählt'), sie kommen erst im Schritt 'Zur Tarifauswahl'. Die Seite ruft dafür dieselbe Tarifschnittstelle auf wie der Sammel-Abruf (glados/v2/tariff/v2/hardware, Beleg: vodafone_sicht, Skriptbündel device-details.bundle.js) - der Sammel-Abruf liefert alle Tarifpreise, die der Tarifschritt zeigen kann, gefiltert nach dem, was die Seite ausblendet (Mobil M/L, Young 140/141, XS/S ohne 36 Raten). Die Stichprobe 'Tarifpreise im Tarifschritt gegen die Tabelle' braucht einen echten Browser (Klick auf 'Zur Tarifauswahl') und ist mit einem reinen Abruf nicht zu machen - offen, bis ein Browser-Agent sie durchführt."
   },
+  "ausgaenge": [
+    {
+      "geraet": "iPad Pro 11 (2025)",
+      "ausgang": "fehler"
+    },
+    {
+      "geraet": "iPad Pro 13 (2025)",
+      "ausgang": "fehler"
+    },
+    {
+      "geraet": "iPad Pro 11 2024",
+      "ausgang": "fehler"
+    },
+    {
+      "geraet": "iPad (2025)",
+      "ausgang": "fehler"
+    },
+    {
+      "geraet": "Samsung Galaxy Tab S10 FE 5G",
+      "ausgang": "fehler"
+    },
+    {
+      "geraet": "Samsung Galaxy Tab A11+",
+      "ausgang": "fehler"
+    },
+    {
+      "geraet": "Apple Watch SE 3",
+      "ausgang": "fehler"
+    },
+    {
+      "geraet": "GigaCube 4G",
+      "ausgang": "fehler"
+    }
+  ],
   "fehler": []
 }

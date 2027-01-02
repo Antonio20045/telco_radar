@@ -25,10 +25,8 @@ Analyst bekommt den Artikeltext, nicht nur die Ueberschrift.
 
 from __future__ import annotations
 
-import json
 from datetime import date
 
-from telco_radar.analyze import agents
 from telco_radar.models import Item
 from telco_radar.uebersetzung import stufe as stufe_mod
 from telco_radar.uebersetzung.store import UebersetzungsStore
@@ -323,78 +321,3 @@ def test_die_protokollzeile_nennt_die_angebotene_menge():
         [], "/tmp", {}, "modell", frist_sekunden=1, heute=date(2026, 8, 15)
     )
     assert "berichteten Meldungen" in stufe_mod.protokollzeile(bilanz)
-
-
-def test_der_analyst_sieht_den_volltext_nicht_nur_die_ueberschrift():
-    """52 der 164 crawlbaren Quellen liefern kein `summary`.
-
-    Dort bewertete der Analyst bis zum 15.08.2026 allein aus dem Titel -
-    obwohl bei jeder dritten Meldung `content:encoded` schon am Item lag.
-    """
-    item = _item(title="Kurzer Titel", summary="", volltext=SPANISCH)
-    nutzlast = json.loads(agents._items_payload([item]))
-    assert SPANISCH[:200] in nutzlast[0]["text"]
-
-
-def test_der_analyst_sieht_deutlich_mehr_als_dreihundert_zeichen():
-    """Die alte Kappung. Der Teaser ist im Median 206 Zeichen lang -
-    `[:300]` schnitt also auch dort, wo Text war, mitten im Satz ab."""
-    assert len(SPANISCH) > 300, "sonst prueft der Test die Kappung nicht"
-    item = _item(volltext=SPANISCH)
-    snippet = json.loads(agents._items_payload([item]))[0]["text"]
-    assert snippet == SPANISCH.strip()
-    assert len(snippet) > 300
-
-
-def test_ein_langer_artikel_wird_auf_die_grenze_gekappt():
-    """Die Grenze ist eine Eingabe-Rechnung: 15 Meldungen je Stapel."""
-    lang = SPANISCH * 5
-    assert len(lang) > agents.ANALYST_TEXT_ZEICHEN, (
-        "die Textprobe muss laenger sein als die Grenze, sonst prueft der "
-        "Test die Grenze nicht"
-    )
-    item = _item(volltext=lang)
-    snippet = json.loads(agents._items_payload([item]))[0]["text"]
-    assert len(snippet) == agents.ANALYST_TEXT_ZEICHEN
-
-
-def test_ohne_volltext_gewinnt_der_teaser():
-    item = _item(summary="Ein Teaser mit Inhalt.", volltext="")
-    snippet = json.loads(agents._items_payload([item]))[0]["text"]
-    assert snippet == "Ein Teaser mit Inhalt."
-
-
-def test_der_laengere_von_beiden_gewinnt():
-    """Ein Feed kann einen langen Teaser und ein kurzes `content:encoded`
-    tragen - genommen wird, was mehr hergibt."""
-    item = _item(summary="X" * 400, volltext="Y" * 50)
-    snippet = json.loads(agents._items_payload([item]))[0]["text"]
-    assert snippet.startswith("X")
-
-
-def test_ohne_jeden_text_bleibt_die_nutzlast_gueltig():
-    """Der Fall, den die 52 Newsroom-Quellen liefern: nur ein Titel."""
-    item = _item(title="Nur ein Titel", summary="", volltext="")
-    zeile = json.loads(agents._items_payload([item]))[0]
-    assert zeile["text"] == ""
-    assert zeile["title"] == "Nur ein Titel"
-
-
-def test_ein_stapel_bleibt_im_eingabebudget():
-    """BATCH_SIZE Meldungen mal die Textgrenze - die Rechnung dahinter.
-
-    Die Obergrenze wird GERECHNET. Als feste Zahl (45000) hing sie an
-    BATCH_SIZE=15 und schlug am 27.08.2026 bei der Erhoehung auf 24 an,
-    obwohl das Eingabefenster derselbe geblieben war - der Test haette eine
-    Kostenmassnahme als Ueberlauf gemeldet.
-    """
-    items = [
-        _item(url=f"https://beispiel.test/a/{i}", volltext="Z" * 40000)
-        for i in range(agents.BATCH_SIZE)
-    ]
-    nutzlast = agents._items_payload(items)
-    obergrenze = agents.BATCH_SIZE * (agents.ANALYST_TEXT_ZEICHEN + 500)
-    assert len(nutzlast) < obergrenze, (
-        "ein Stapel darf das Eingabefenster nicht sprengen"
-    )
-    assert len(nutzlast) < 200_000

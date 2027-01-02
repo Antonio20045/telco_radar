@@ -40,7 +40,11 @@ def taugt(url: str) -> bool:
     """Ob die Adresse nach einem Inhaltsbild aussieht, nicht nach Logo oder Zählpixel."""
     if not url.startswith(("http://", "https://")):
         return False
-    return not _KEIN_INHALT.search(urlsplit(url).path)
+    try:
+        pfad = urlsplit(url).path
+    except ValueError:
+        return False
+    return not _KEIN_INHALT.search(pfad)
 
 
 def datei(bildordner: Path) -> Path:

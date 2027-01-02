@@ -95,7 +95,7 @@ def _hol(bild_url: str, client: httpx.Client) -> bytes:
         if len(r.content) < _MIND_BYTES_BILD:
             return b""
         return r.content
-    except (httpx.HTTPError, OSError) as exc:
+    except (httpx.HTTPError, httpx.InvalidURL, OSError) as exc:
         log.debug("Bild-Download fehlgeschlagen fuer %s: %s", bild_url, exc)
     return b""
 
