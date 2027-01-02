@@ -6,19 +6,34 @@ import pytest
 from preislauf import Antwort, antwort, kurz, lies_shop
 
 IPHONE = "https://www.congstar.de/geraete/apple/apple-iphone-17/"
+SITEMAP = "https://www.congstar.de/sitemap/devices.xml"
+UEBERSICHT = "https://www.congstar.de/geraete/"
 SEITE = "congstar_produkt_iphone17_20260929.html.gz"
+
+
+def _sitemap(*adressen):
+    return "<urlset>" + "".join(f"<loc>{a}</loc>" for a in adressen) + "</urlset>"
+
+
+def _uebersicht(*adressen):
+    """Die Übersicht verlinkt relativ und mit vorgewählter Variante."""
+    return "".join(
+        f'<a href="{a.removeprefix("https://www.congstar.de")}?deviceVariantId=7&amp;x=1">'
+        for a in adressen
+    )
 
 
 @pytest.fixture
 def lies(tmp_path, monkeypatch):
-    """Ein Lauf über die Seiten des Shops (Adresse -> Antwort)."""
+    """Ein Lauf über die Seiten des Shops (Adresse -> Antwort). Beide Gerätelisten
+    nennen alle Seiten, außer `sitemap` oder `uebersicht` ersetzen sie."""
 
-    def lauf(seiten):
-        sitemap = "".join(f"<url><loc>{url}</loc></url>" for url in seiten)
-        seiten = seiten | {
-            "https://www.congstar.de/sitemap.xml": f"<urlset>{sitemap}</urlset>"
+    def lauf(seiten, sitemap=None, uebersicht=None):
+        listen = {
+            SITEMAP: _sitemap(*seiten) if sitemap is None else sitemap,
+            UEBERSICHT: _uebersicht(*seiten) if uebersicht is None else uebersicht,
         }
-        return lies_shop("congstar", seiten.get, tmp_path, monkeypatch)
+        return lies_shop("congstar", (seiten | listen).get, tmp_path, monkeypatch)
 
     return lauf
 
@@ -75,3 +90,32 @@ def test_nur_eine_geloeschte_seite_heisst_nicht_mehr_im_angebot(lies, status, au
     assert len(ergebnis.zeilen) == 48
     (ohne,) = ergebnis.bericht["ausgaenge"]
     assert (ohne["url"], ohne["ausgang"]) == (weg, ausgang)
+
+
+@pytest.mark.parametrize("liste", ["sitemap", "uebersicht"])
+def test_ein_neues_geraet_wird_gelesen_sobald_eine_liste_es_nennt(lies, liste):
+    andere = IPHONE.replace("17", "16")
+    nur_altes = {"sitemap": _sitemap, "uebersicht": _uebersicht}[liste](andere)
+    ergebnis = lies({IPHONE: antwort(SEITE)}, **{liste: nur_altes})
+    assert IPHONE in {z["quelle_url"] for z in ergebnis.zeilen}
+
+
+@pytest.mark.parametrize("liste", ["sitemap", "uebersicht"])
+@pytest.mark.parametrize("inhalt", [Antwort(500, ""), "<urlset></urlset>"])
+def test_fehlt_eine_liste_gilt_kein_geraet_als_weg(lies, liste, inhalt):
+    """Gelesen wird trotzdem, was die andere Liste nennt."""
+    ergebnis = lies({IPHONE: antwort(SEITE)}, **{liste: inhalt})
+    assert len(ergebnis.zeilen) == 48
+    (ausgang,) = ergebnis.bericht["ausgaenge"]
+    assert ausgang["ausgang"] == "fehler"
+    assert not {"geraet", "url"} & set(ausgang)
+
+
+def test_uhren_kopfhoerer_und_tablets_sind_keine_handys(lies):
+    andere = [
+        IPHONE.replace("apple-iphone-17", geraet)
+        for geraet in ("apple-watch-12-5g-42mm", "airpods-5", "apple-ipad-11-m4-wifi")
+    ]
+    uebersicht = _uebersicht(IPHONE, *andere, IPHONE.replace("apple-iphone-17/", ""))
+    ergebnis = lies({IPHONE: antwort(SEITE)}, uebersicht=uebersicht)
+    assert ergebnis.bericht["modelle_soll"] == 1

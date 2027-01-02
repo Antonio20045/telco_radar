@@ -2,7 +2,8 @@
 
 Beide Shops verkaufen dieselben Angebote. Das Netz steht in der Antwort und landet
 in der Spalte `netz`. Gelesen werden die Modelle aus `tarifwelt_modelle`, jede Seite
-über `collect.geraete.tarifwelt_lauf`.
+über `collect.geraete.tarifwelt_lauf`. Verkauft der Shop ein Modell, das dort fehlt,
+warnt der Lauf: Seinen Namen im Katalog muss ein Mensch zuordnen.
 
 Start: python -m telco_radar.preise.tarifwelt
 """
@@ -10,12 +11,15 @@ Start: python -m telco_radar.preise.tarifwelt
 from __future__ import annotations
 
 import logging
+import re
 import time
+import xml.etree.ElementTree as ET
 from collections.abc import Callable
 
 from telco_radar.collect.geraete import tarifwelt_lauf
 from telco_radar.collect.geraete.basis import GeraeteAbrufFehler
-from telco_radar.collect.geraete.tarifwelt_modelle import MODELL_SLUGS
+from telco_radar.collect.geraete.tarifwelt_modelle import AUSGESCHLOSSEN, MODELL_SLUGS
+from telco_radar.collect.geraete.tarifwelt_uebersicht import lies_uebersicht
 from telco_radar.report.geraete_tco_band import tarifleiter
 from telco_radar.tarif_bezug import Tarifbestand
 
@@ -47,6 +51,10 @@ NETZE = {
     "Saturn/MediaMarkt · Telekom-Netz": "freenet-Telekom",
     "Saturn/MediaMarkt · Vodafone-Netz": "freenet-Vodafone",
 }
+SITEMAP_URL = "https://tarife.mediamarkt.de/sitemap.xml"
+MODELLSEITE = re.compile(r"https://tarife\.mediamarkt\.de/smartphones/([^/]+)/([^/]+)/")
+KEIN_NEUES_HANDY = ("-aktion", "-online-bonus", "watch-")
+"""Dasselbe Gerät noch einmal, mit einer Aktion, und Kinderuhren."""
 
 
 class ShopGesperrt(Exception):
@@ -97,6 +105,48 @@ def geraetename(hersteller: str, name: str) -> str:
     return f"{hersteller} {name}"
 
 
+def finde_neue_modelle(hole: Callable) -> list[str]:
+    """Modelle, die der Shop verkauft und die `tarifwelt_modelle` nicht kennt."""
+    bekannt = {(m[2], m[3]) for m in (MODELL_SLUGS | AUSGESCHLOSSEN).values()}
+    adressen = (
+        MODELLSEITE.fullmatch((el.text or "").strip())
+        for el in ET.fromstring(_lies(hole, SITEMAP_URL)).iter()
+        if el.tag.endswith("loc")
+    )
+    fremd = {m.groups() for m in adressen if m} - bekannt
+    return [
+        f"{hersteller} {slug}"
+        for hersteller, slug in sorted(fremd)
+        if not any(teil in slug for teil in KEIN_NEUES_HANDY)
+        and _ist_lieferbar(_lies(hole, f"{tarifwelt_lauf.API}/{slug}"))
+    ]
+
+
+def _lies(hole: Callable, url: str) -> str:
+    status, text = hole(url)
+    if status != 200:
+        raise GeraeteAbrufFehler(f"{url}: HTTP {status}", status=status)
+    return text
+
+
+def _ist_lieferbar(seite: str) -> bool:
+    return bool((lies_uebersicht(seite) or {}).get("je_speicher"))
+
+
+def melde_neue_modelle(hole: Callable, lauf: Lauf) -> None:
+    """Warnt im Lauf und im Bericht; die Preise der bekannten Modelle bleiben."""
+    try:
+        meldungen = [
+            f"{modell} fehlt in tarifwelt_modelle.py"
+            for modell in finde_neue_modelle(hole)
+        ]
+    except Exception as exc:  # noqa: BLE001 - die Suche hält die Preise nicht auf
+        meldungen = [f"Suche nach neuen Modellen: {type(exc).__name__}: {exc}"]
+    for meldung in meldungen:
+        lauf.fehler.append(meldung)
+        print(f"::warning::{ANBIETER}: {meldung}", flush=True)
+
+
 def main() -> int:
     """Liest alle Modelle und legt Tabelle und Bericht ab."""
     lauf = Lauf(ANBIETER)
@@ -115,6 +165,8 @@ def main() -> int:
             zeilen += exc.args[0]
             break
         gelesen += len(lauf.fehler) == fehler_vorher
+    else:
+        melde_neue_modelle(hole, lauf)
     for zeile in zeilen:
         lauf.luecke(zeile["luecke"])
     lege_ab("tarifwelt", zeilen, lauf, soll=len(MODELL_SLUGS), gelesen=gelesen)

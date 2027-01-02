@@ -1,6 +1,6 @@
 """Liest die Preise von congstar: je Gerät und Tarif die Raten und die Einmalzahlung.
 
-Die Geräte stehen in der Sitemap, die Preise in der Seite des Geräts
+Die Geräte stehen in der Sitemap und der Übersicht, die Preise in der Seite des Geräts
 (`collect.geraete.congstar.lies_buendel`). Aktionen stehen dabei und senken keinen
 Preis. Was fehlt, ist eine benannte Lücke, nie eine 0.
 
@@ -14,6 +14,7 @@ import re
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from collections.abc import Callable, Iterable
+from urllib.parse import urljoin
 
 from telco_radar.collect.geraete.basis import GeraeteAbrufFehler
 from telco_radar.collect.geraete.congstar import KeineBuendelantwort, lies_buendel
@@ -32,8 +33,8 @@ from .lesen import (
 
 log = logging.getLogger(__name__)
 
-SITEMAP_URL = "https://www.congstar.de/sitemap.xml"
-GERAETE_SITEMAP_URL = "https://www.congstar.de/sitemap/devices.xml"
+SITEMAP_URL = "https://www.congstar.de/sitemap/devices.xml"
+UEBERSICHT_URL = "https://www.congstar.de/geraete/"
 GERAET_URL = re.compile(r"https://www\.congstar\.de/geraete/[^/]+/[^/]+/")
 KEIN_HANDY = (
     "-watch-",
@@ -62,23 +63,32 @@ JE_ANGEBOT_GLEICH = (
 """Darin müssen alle Ratenlaufzeiten eines Angebots übereinstimmen."""
 
 
-def finde_geraete(hole: Callable) -> list[str]:
-    """Die Adressen aller Handys. Fällt der Index der Sitemap aus, gilt die Datei
-    mit den Geräten, auf die er zeigt."""
-    try:
-        adressen = _lies_sitemap(hole, SITEMAP_URL)
-        for teil in [a for a in adressen if a.endswith(".xml")]:
-            adressen += _lies_sitemap(hole, teil)
-    except Exception as exc:  # noqa: BLE001 - der zweite Weg meldet seinen Fehler
-        log.warning("congstar: Index der Sitemap nicht lesbar (%s)", exc)
-        adressen = _lies_sitemap(hole, GERAETE_SITEMAP_URL)
-    return _nur_handys(adressen)
+def finde_geraete(hole: Callable, lauf: Lauf) -> list[str]:
+    """Die Adressen aller Handys, die Sitemap oder Übersicht nennen.
+
+    Fehlt eine der Listen, gilt kein Gerät als weg: Es könnte auf ihr stehen."""
+    gefunden: set[str] = set()
+    for url, lies_adressen in (
+        (SITEMAP_URL, _aus_sitemap),
+        (UEBERSICHT_URL, _aus_uebersicht),
+    ):
+        try:
+            status, text = hole(url)
+            if status != 200:
+                raise GeraeteAbrufFehler(f"HTTP {status}", status=status)
+            handys = _nur_handys(lies_adressen(text))
+            if not handys:
+                raise GeraeteAbrufFehler("nennt keine Handys")
+        except Exception as exc:  # noqa: BLE001 - eine Liste genügt zum Lesen
+            grund = f"Geräteliste {url}: {exc}"
+            lauf.fehler.append(grund)
+            lauf.ausgang("fehler", grund)
+        else:
+            gefunden |= handys
+    return sorted(gefunden)
 
 
-def _lies_sitemap(hole: Callable, url: str) -> list[str]:
-    status, text = hole(url)
-    if status != 200:
-        raise GeraeteAbrufFehler(f"{url}: HTTP {status}", status=status)
+def _aus_sitemap(text: str) -> list[str]:
     return [
         (el.text or "").strip()
         for el in ET.fromstring(text).iter()
@@ -86,14 +96,18 @@ def _lies_sitemap(hole: Callable, url: str) -> list[str]:
     ]
 
 
-def _nur_handys(adressen: Iterable[str]) -> list[str]:
-    return sorted(
-        {
-            a
-            for a in adressen
-            if GERAET_URL.fullmatch(a) and not any(teil in a for teil in KEIN_HANDY)
-        }
-    )
+def _aus_uebersicht(text: str) -> list[str]:
+    """Die Links der Übersicht, ohne die Variante dahinter."""
+    links = re.findall(r'href="([^"?#]+)', text)
+    return [urljoin(UEBERSICHT_URL, link) for link in links]
+
+
+def _nur_handys(adressen: Iterable[str]) -> set[str]:
+    return {
+        a
+        for a in adressen
+        if GERAET_URL.fullmatch(a) and not any(teil in a for teil in KEIN_HANDY)
+    }
 
 
 def lies_geraet(hole: Callable, url: str, lauf: Lauf) -> list[dict]:
@@ -238,11 +252,7 @@ def main() -> int:
     """Liest alle Handys und legt Tabelle und Bericht ab."""
     lauf = Lauf("congstar")
     hole = gebremstes_loch(lade_http_cfg(), lade_quellen()["congstar"], lauf)
-    try:
-        adressen = finde_geraete(hole)
-    except Exception as exc:  # noqa: BLE001 - ohne Liste gibt es keine Zeile von heute
-        lauf.fehler.append(f"Geräteliste: {type(exc).__name__}: {exc}")
-        adressen = []
+    adressen = finde_geraete(hole, lauf)
     je_geraet = [lies_geraet(hole, url, lauf) for url in adressen]
     zeilen = [zeile for eines in je_geraet for zeile in eines]
     for zeile in zeilen:
