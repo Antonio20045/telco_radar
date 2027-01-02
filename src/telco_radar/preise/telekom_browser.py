@@ -63,7 +63,7 @@ from telco_radar.collect.http import BROWSER_UA  # noqa: E402
 from telco_radar.collect.schutz import CHALLENGE_MARKEN, ist_challenge  # noqa: E402
 from telco_radar.geraete_model import device_id  # noqa: E402
 
-from .lesen import SPALTEN, TEILE, tabellenzeile
+from .lesen import HEUTE, SPALTEN, TEILE, tabellenzeile
 from .telekom import (
     KATEGORIE_URL,
     MODELLE_SOLL,
@@ -241,14 +241,15 @@ def eintraege_zusammenfuehren(
     zusammenführen: Ein Lauf ersetzt nur die Einträge der Modelle,
     die er neu gelesen hat, und nur seine Kundengruppe - der
     Young-Lauf darf die Standard-Ausgänge nicht löschen und
-    umgekehrt. Einträge ohne Kundengruppe (Modell ohne Adresse)
+    umgekehrt. Einträge ohne Gerät gelten nur für ihren Lauf,
+    Einträge ohne Kundengruppe (Modell ohne Adresse)
     ersetzt jeder Lauf für sein Modell."""
     gruppe = "young" if young_modus else "Standard"
     final = []
     for eintrag in alte or []:
         if not isinstance(eintrag, dict):
             continue
-        if eintrag.get("geraet") in verarbeitete and (
+        if (not eintrag.get("geraet") or eintrag["geraet"] in verarbeitete) and (
                 not eintrag.get("kundengruppe")
                 or eintrag.get("kundengruppe") == gruppe):
             continue
@@ -712,6 +713,12 @@ def _ersetze_gruppe(zeilen_pro_modell: dict, fortschritt: dict, jung: bool) -> N
         zeilen_pro_modell[name] = list(eintrag.get("zeilen") or [])
 
 
+def heute_gelesen(zeilen_pro_modell: dict[str, list[dict]]) -> int:
+    """Modelle mit einer Zeile von heute; alte Zeilen zählen nicht."""
+    return sum(any(z["abgerufen_am"] == HEUTE for z in zeilen)
+               for zeilen in zeilen_pro_modell.values())
+
+
 def main() -> int:
     from playwright.sync_api import sync_playwright
 
@@ -821,6 +828,11 @@ def main() -> int:
             modelle_liste = None if nur else [
                 {"name": name, "url": eintrag.get("url") or ""}
                 for name, eintrag in sorted(modelle.items())]
+            if not isinstance(gesamt, int) or gesamt > len(modelle):
+                # Kein Gerät, das in der Liste fehlt, gilt als weg.
+                lauf.ausgang({
+                    "ausgang": "fehler", "grund": "Geräteliste unvollständig",
+                    "kundengruppe": "young" if args.young else "Standard"})
             if isinstance(gesamt, int) and gesamt > len(modelle):
                 lauf.luecken[
                     "Kategorieseite liefert im Browser nur "
@@ -972,7 +984,7 @@ def main() -> int:
                     alle = [z for zs in zeilen_pro_modell.values() for z in zs]
                     schreibe(
                         alle, lauf,
-                        len([m for m in zeilen_pro_modell if zeilen_pro_modell[m]]),
+                        heute_gelesen(zeilen_pro_modell),
                         alte_luecken, frische_modell_luecken, verarbeitete,
                         young_modus=args.young,
                         summen_probe_zeilen=summen_probe_alle(
@@ -992,7 +1004,7 @@ def main() -> int:
         finally:
             browser.close()
     alle = [z for zs in zeilen_pro_modell.values() for z in zs]
-    modelle_gelesen = len([m for m in zeilen_pro_modell if zeilen_pro_modell[m]])
+    modelle_gelesen = heute_gelesen(zeilen_pro_modell)
     schreibe(
         alle, lauf, modelle_gelesen,
         alte_luecken, frische_modell_luecken, verarbeitete,

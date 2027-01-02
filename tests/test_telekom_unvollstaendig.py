@@ -17,6 +17,8 @@ import types
 import pytest
 from preislauf import lade
 
+from telco_radar.preise.abgleich import weiterfuehren
+
 
 RATEN_IPHONE_17 = {
     # Stufe: (Anzahlung, Rate, Gesamtpreis, installmentId)
@@ -176,13 +178,13 @@ class _Browser:
             status=200, headers={}, body=text.encode)
 
 
-def _lauf(leser, monkeypatch, modelle, antworten):
+def _lauf(leser, monkeypatch, modelle, antworten, gesamt=None):
     browser = _Browser(antworten)
     monkeypatch.setitem(sys.modules, "playwright.sync_api",
                         types.SimpleNamespace(sync_playwright=lambda: browser))
     monkeypatch.setattr(
         leser.browser, "kategorieliste_lesen",
-        lambda *_: {"gesamt": len(modelle), "daten": [
+        lambda *_: {"gesamt": gesamt or len(modelle), "daten": [
             {"name": m, "brandSlug": "apple",
              "productSlug": m.lower().replace(" ", "-")} for m in modelle]})
     monkeypatch.setattr(sys, "argv", ["telekom_browser.py", "--erneut"])
@@ -253,3 +255,24 @@ def test_nach_fuenf_unvollstaendigen_seiten_wird_nur_noch_einmal_geladen(
     versuche = [adressen.count(a) for a in dict.fromkeys(adressen)]
     assert versuche == [3] * 5 + [1] * 5
     assert {a["ausgang"] for a in bericht["ausgaenge"]} == {"keine_zeilen"}
+
+
+@pytest.mark.parametrize("shop_nennt, bleibt", [
+    pytest.param(2, 20, id="Liste unvollständig"),
+    pytest.param(1, 0, id="Gerät nicht mehr im Shop"),
+])
+def test_fehlt_ein_geraet_in_der_liste_entscheidet_die_zahl_des_shops(
+        leser, monkeypatch, shop_nennt, bleibt):
+    beide = ["Apple iPhone 17", "Apple iPhone 17 Pro"]
+    _lauf(leser, monkeypatch, beide, [VOLL])
+    datei = leser.ziel / "telekom.csv"
+    heute = leser.browser.HEUTE
+    datei.write_text(datei.read_text(encoding="utf-8").replace(
+        heute, "2026-12-31"), encoding="utf-8")
+    with open(datei, newline="", encoding="utf-8") as f:
+        gestern = list(csv.DictReader(f))
+    zeilen, bericht, _ = _lauf(
+        leser, monkeypatch, beide[:1], [VOLL], gesamt=shop_nennt)
+    frisch = [z for z in zeilen if z["abgerufen_am"] == heute]
+    alte, _ = weiterfuehren(gestern, frisch, bericht, "2027-01-01")
+    assert [z["geraet"] for z in alte] == [beide[1]] * bleibt
