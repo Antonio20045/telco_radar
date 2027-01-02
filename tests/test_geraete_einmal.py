@@ -32,6 +32,7 @@ def test_guenstigstes_angebot_steht_beim_geraet(tmp_path):
         ("iPhone 17 5G", True),
         ("Apple iPhone 17 Erneuert", True),
         ("Apple iPhone 17 (Erneuert Premium)", True),
+        ("Apple iPhone 17 (gebraucht)", True),
     ],
 )
 def test_nur_dasselbe_geraet_teilt_sich_eine_zeile(
@@ -41,6 +42,24 @@ def test_nur_dasselbe_geraet_teilt_sich_eine_zeile(
     daten = ansicht(tmp_path, [raten(), angebot])
     assert len(daten["katalog_modelle"]) == 1 + eigene_zeile
     assert (_modell(daten).get("einmal_ab") is None) == eigene_zeile
+
+
+CONGSTAR_ERNEUERT = {
+    "anbieter": "congstar",
+    "quelle_url": "https://www.congstar.de/geraete/apple-iphone-17-refurbished-premium/",
+}
+
+
+def test_congstar_nennt_erneuerte_geraete_nur_in_der_adresse(tmp_path):
+    """Ihr Preis darf nicht als Preis des neuen Geräts erscheinen."""
+    daten = ansicht(
+        tmp_path,
+        [raten(), raten(geraet_monatsrate=5) | CONGSTAR_ERNEUERT]
+        + [einmal(preis=300, gesamt=1024.99) | CONGSTAR_ERNEUERT],
+    )
+    neu = _modell(daten)
+    assert (neu["tco_ab"], neu["einmal_ab"]) == (1209.98, None)
+    assert _modell(daten, "iPhone 17 (Erneuert)")["einmal_ab"] == 1024.99
 
 
 @pytest.mark.parametrize(

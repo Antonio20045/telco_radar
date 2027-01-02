@@ -25,6 +25,7 @@ import re
 from collections import Counter
 from pathlib import Path
 
+from ..geraete_model import zustand_aus_feldern, zustand_aus_titel
 from ..versandkosten import versand_fuer
 
 log = logging.getLogger(__name__)
@@ -54,6 +55,17 @@ _MARKEN = {
 def tabelle_pfad(repo_wurzel) -> Path:
     """Die Tabelle, gemessen an der Wurzel des Repos."""
     return Path(repo_wurzel) / TABELLE_RELATIV
+
+
+def geraetename(zeile: dict) -> str:
+    """Der Geraetename einer Tabellen-Zeile, bei erneuerten Geraeten immer
+    mit Zusatz: congstar nennt den Zustand nur in der Adresse
+    („…/apple-iphone-15-refurbished-premium/")."""
+    name = (zeile.get("geraet") or "").strip()
+    nach_adresse = zustand_aus_feldern(name, zeile.get("quelle_url"))
+    if name and zustand_aus_titel(name) == "neu" and nach_adresse == "refurbished":
+        return f"{name} (Erneuert)"
+    return name
 
 
 def norm_modellname(name: str) -> str:
@@ -189,7 +201,7 @@ def lies_einmalzahlung(repo_wurzel) -> tuple[list[dict], str]:
                     festwert,
                 )
                 continue
-            geraet = (zeile.get("geraet") or "").strip()
+            geraet = geraetename(zeile)
             schluessel = (geraet, int(speicher))
             gruppe = gruppen.get(schluessel)
             if gruppe is None:
