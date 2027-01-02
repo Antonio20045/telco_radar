@@ -29,9 +29,6 @@
   {% if k.bild_w %}width="{{ k.bild_w }}" height="{{ k.bild_h }}"{% endif %}
   loading="lazy">
 </span>
-{%- if k.bild_ist_motiv and gross %}
-<span class="pk-bildquelle" data-nur-mit-bild>Motiv der Aktionsseite</span>
-{%- endif %}
 {%- else %}
 <span class="pk-bild pk-bild--typo{% if not gross %} pk-bild--typo-klein{% endif %}">
   <span class="pk-typo-zahl">{{ k.kachel }}</span>
@@ -94,12 +91,14 @@
       {% endif %}
       <div class="pw-schleier" aria-hidden="true"></div>
       <div class="pw-text">
+        {% if promo_view %}
         <p class="pw-zahl"><b>{{ promo_view.active_total }}</b></p>
         <p class="pw-zahl-text">Aktionen bei {{ promo_view.brands_active }} Marken</p>
         <ul class="pw-neben">
           <li><b>{{ aktiv_karten | selectattr('neu') | list | length }}</b>neu diese Woche</li>
           <li><b>{{ aktiv_karten | selectattr('endet_bald') | list | length }}</b>enden in 7 Tagen</li>
         </ul>
+        {% endif %}
       </div>
     </div>
   </div>
@@ -121,9 +120,9 @@
 <div class="pw-seit">{{ seit_block(seit, date_de) }}</div>
 
 <div id="marken" class="pw-marken">
-{% for b in promo_view.bloecke %}{{ block(b) }}{% else %}
+{% for b in promo_view.bloecke %}{{ block(b) }}{% else %}{% if promo_view %}
 <p class="empty-note">Zurzeit ist bei keinem beobachteten Wettbewerber eine Aktion bestätigt.
-  Welche Seiten geprüft werden, steht auf der <a href="{{ prefix }}promo/quellen.html">Quellenseite</a>.</p>
+  Welche Seiten geprüft werden, steht auf der <a href="{{ prefix }}promo/quellen.html">Quellenseite</a>.</p>{% endif %}
 {% endfor %}
 {% if promo_view.eigen %}{{ block(promo_view.eigen, true) }}{% endif %}
 </div>

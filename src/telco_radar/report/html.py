@@ -1361,23 +1361,27 @@ def render_site(site_dir: Path, reports_dir: Path, cfg=None) -> list[Ausfall]:
 
     promo: dict = {}
     if cfg is not None:
-        promo = aktionen.ansicht(cfg.root, latest["date"] if latest else "")
+        try:
+            promo = aktionen.ansicht(cfg.root, latest["date"] if latest else "")
+        except Exception as exc:  # noqa: BLE001
+            satz = "Die Aktionen sind gerade nicht lesbar."
+            ausfaelle.append(Ausfall("Aktionen", f"{type(exc).__name__}: {exc}", satz))
         promo_dir = site_dir / "promo"
-        aktionen.veroeffentliche(cfg.root, promo_dir / "images", promo["alle"])
+        aktionen.veroeffentliche(cfg.root, promo_dir / "images", promo.get("alle", []))
         (promo_dir / "index.html").write_text(
             env.get_template("aktionen/seite.html.j2").render(
                 prefix="../",
-                date_de=_fmt_date_de(promo["stand"]),
+                date_de=_fmt_date_de(promo.get("stand", "")),
                 promo_view=promo,
-                seit=seit_mod.fuer_promo(promo),
-                bericht_html=_md_to_html(promo["bericht"]),
+                seit=seit_mod.fuer_promo(promo) if promo else {},
+                bericht_html=_md_to_html(promo.get("bericht", "")),
                 farben=_anbieter_farben,
             ),
             encoding="utf-8",
         )
         (promo_dir / "quellen.html").write_text(
             env.get_template("aktionen/quellen.html.j2").render(
-                prefix="../", sources=promo["quellen"]
+                prefix="../", sources=aktionen.lade_quellen(cfg.root)
             ),
             encoding="utf-8",
         )

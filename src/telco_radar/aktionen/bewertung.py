@@ -11,7 +11,6 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
-import re
 from collections import defaultdict
 from collections.abc import Callable, Iterable
 from concurrent.futures import ThreadPoolExecutor
@@ -21,6 +20,7 @@ from typing import Any
 
 from ..analyze.begriffe import MECHANICS
 from ..textwerkzeug import extract_json
+from .frist import enddatum
 from .quellen import Marke
 from .speicher import AUSGELAUFEN
 
@@ -246,26 +246,13 @@ def _befristung(frist: str | None, heute: date) -> int:
     """0 ohne Frist oder vorbei, 1 ungenau, 2 mit Enddatum, 3 endet bald."""
     if not frist:
         return 0
-    ende = _enddatum(frist)
+    ende = enddatum(frist, heute)
     if ende is None:
         return 1
     tage = (ende - heute).days
     if tage < 0:
         return 0
     return 3 if tage <= ENDET_BALD_TAGE else 2
-
-
-def _enddatum(frist: str) -> date | None:
-    """Liest ``31.08.2026`` und ``2026-08-31``."""
-    punkte = re.search(r"\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b", frist)
-    striche = re.search(r"\b(\d{4})-(\d{2})-(\d{2})\b", frist)
-    for zahlen in (punkte and punkte.groups()[::-1], striche and striche.groups()):
-        if zahlen:
-            try:
-                return date(*map(int, zahlen))
-            except ValueError:
-                continue
-    return None
 
 
 def _stufe(wert: object) -> int:

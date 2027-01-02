@@ -146,7 +146,10 @@ def _lies_neues(
     ki: Ki | None,
     heute: date,
 ) -> dict[str, int]:
-    """Lässt die KI jede geänderte Seite lesen und führt den Bestand nach."""
+    """Lässt die KI jede geänderte Seite lesen und führt den Bestand nach.
+
+    Was sie nicht lesen konnte, gilt weiter als geändert und kommt morgen dran.
+    """
     staende = lade_seitenstaende(wurzel)
     tier = {m.name: m.tier for m in marken}
     bilanz = {"seiten_gelesen": len(seiten), "neu": 0, "bestaetigt": 0, "fehler": 0}
@@ -155,9 +158,10 @@ def _lies_neues(
     for (marke, url), seite in seiten.items():
         schluessel = f"{marke} | {url}"
         stand = {"hash": seite.fingerabdruck, "fetched_at": heute.isoformat()}
-        geaendert = staende.get(schluessel, {}).get("hash") != stand["hash"]
-        staende[schluessel] = stand
-        if not geaendert or not ki or not seite.text:
+        if staende.get(schluessel, {}).get("hash") == stand["hash"]:
+            staende[schluessel] = stand
+            continue
+        if not ki or not seite.text:
             continue
         try:
             angebote = lies_angebote(marke, seite, url, ki.lies)
@@ -165,6 +169,7 @@ def _lies_neues(
             bilanz["fehler"] += 1
             log.warning("KI konnte %s (%s) nicht lesen: %s", url, marke, exc)
             continue
+        staende[schluessel] = stand
         herkunft = {"brand": marke, "tier": tier[marke], "source_url": url}
         abgleich = gleiche_ab(bestand, [herkunft | a for a in angebote], heute)
         bilanz["neu"] += len(abgleich.neu)
