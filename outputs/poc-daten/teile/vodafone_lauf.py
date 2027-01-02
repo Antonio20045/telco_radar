@@ -194,20 +194,12 @@ def zeile_fuer_tabelle(buendel: Buendel, geraet: str, lauf: Lauf) -> dict:
         zahlweise = f"Raten {buendel.laufzeit_monate} Monate"
     elif buendel.laufzeit_monate is not None:
         # FamilyCard-„sub": das Geraet steckt im Tarifpreis, es gibt keine
-        # Geraeterate - keine Schaetzung, sondern eine benannte Luecke.
+        # Geraeterate - keine Schaetzung, sondern die Luecke „Geräterate".
         zahlweise = "Geraet im Tarifpreis"
     else:
         zahlweise = "unbekannt"
-    luecken = list(kosten.luecken)
-    if (
-        buendel.geraet_monatsrate is None
-        and buendel.laufzeit_monate is not None
-    ):
-        luecken.append(
-            "Geraet im Tarifpreis enthalten, keine Geraeterate (FamilyCard/sub)"
-        )
-    luecke = "; ".join(luecken)
-    for grund in luecken:
+    luecke = "; ".join(kosten.luecken)
+    for grund in kosten.luecken:
         lauf.luecke(grund)
     return {
         "anbieter": buendel.anbieter,
