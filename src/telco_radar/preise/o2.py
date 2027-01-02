@@ -2,8 +2,8 @@
 
 Der Katalog nennt die Geräte mit je einem Angebot, die Seiten der Geräte den Rest
 (`collect.geraete.o2.vertiefe_buendel`). Für manche Tarife stehen Anschlusspreis oder
-Tarifpreis ab Monat 25 nur auf der Seite genau dieses Angebots: Sie wird einmal
-gelesen, die Messung steht in `MESSUNGEN` und gilt auch an den folgenden Tagen.
+Tarifpreis ab Monat 25 nur auf der Seite genau dieses Angebots. Die Messung steht in
+`MESSUNGEN` und gilt auch an den folgenden Tagen; nach einer Woche wird sie erneuert.
 
 Start: python -m telco_radar.preise.o2
 """
@@ -15,6 +15,7 @@ import logging
 import re
 from collections.abc import Callable
 from dataclasses import replace
+from datetime import date, timedelta
 
 from telco_radar.collect.geraete import o2
 from telco_radar.collect.geraete.basis import GeraeteAbrufFehler
@@ -52,6 +53,10 @@ MESSUNGEN = TEILE / "o2_nachmessung.jsonl"
 """Je gemessener Seite eine Zeile; die neueste je Adresse gilt."""
 NACHMESSBAR = ("Anschlusspreis", "Tarifgrundpreis Monat 25")
 """Lücken, die die Seite des Angebots füllen kann."""
+ERNEUERN_NACH_TAGEN = 7
+ERNEUERN_HOECHSTENS = 400
+"""Je Lauf, die ältesten zuerst: rund 15 Minuten. Am 02.01.2027 waren fast alle
+Messungen zwei bis vier Wochen alt, auf einmal dauerte es Stunden."""
 MIT_ZUBEHOER = re.compile(r"\bmit\b", re.IGNORECASE)
 
 
@@ -144,18 +149,37 @@ def miss_nach(shop: Shop, buendel: list[Buendel], lauf: Lauf) -> list[Buendel]:
         for b in buendel
         if any(luecke.startswith(NACHMESSBAR) for luecke in kosten_ueber(b).luecken)
     }
+    gemessen = {u for u, m in messungen.items() if m["status"] == "gemessen"}
+    nicht_erneuert = 0
     with MESSUNGEN.open("a", encoding="utf-8") as datei:
-        for url in sorted(offen):
-            if (messungen.get(url) or {}).get("status") == "gemessen":
-                continue
+        for url in [*sorted(offen.keys() - gemessen), *veraltete(offen, messungen)]:
             if not shop.offen:
                 break
-            messungen[url] = {"url": url, **messung(shop, url, offen[url])}
+            neu = messung(shop, url, offen[url])
+            if url in gemessen and neu["status"] != "gemessen":
+                # Der alte Wert bleibt; am nächsten Tag sind erst andere dran.
+                neu = {**messungen[url], "versucht_am": HEUTE}
+                nicht_erneuert += 1
+            messungen[url] = {**neu, "url": url}
             datei.write(json.dumps(messungen[url], ensure_ascii=False) + "\n")
             datei.flush()
+    if nicht_erneuert:
+        lauf.fehler.append(f"{nicht_erneuert} alte Messungen nicht erneuert")
     if not shop.offen:
         lauf.fehler.append("o2 wehrt ab, der Rest ist nicht gelesen")
     return [mit_messung(b, messungen.get(angebotsseite(b))) for b in buendel]
+
+
+def veraltete(offen: dict[str, Buendel], messungen: dict[str, dict]) -> list[str]:
+    """Die Adressen, deren Messung heute erneuert wird, die älteste zuerst."""
+    grenze = date.fromisoformat(HEUTE) - timedelta(days=ERNEUERN_NACH_TAGEN)
+    stand = {
+        url: messungen[url].get("versucht_am") or messungen[url]["gemessen_am"]
+        for url in offen
+        if messungen.get(url, {}).get("status") == "gemessen"
+    }
+    stand = {url: tag for url, tag in stand.items() if tag < grenze.isoformat()}
+    return sorted(stand, key=lambda url: (stand[url], url))[:ERNEUERN_HOECHSTENS]
 
 
 def lade_messungen() -> dict[str, dict]:

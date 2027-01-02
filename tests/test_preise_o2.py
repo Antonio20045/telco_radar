@@ -134,6 +134,7 @@ def iphone_18(tmp_path, monkeypatch):
         shop = _shop(YOUNG["seiten"], json.loads(katalog), seiten)
         ergebnis = lies_shop("o2", shop, tmp_path, monkeypatch)
         lauf.ausgaenge = ergebnis.bericht["ausgaenge"]
+        lauf.fehler = ergebnis.bericht["fehler"]
         return [z for z in ergebnis.zeilen if z["kundengruppe"] == "young"]
 
     return lauf
@@ -191,28 +192,46 @@ def test_jeder_tarif_fuer_junge_leute_hat_seine_eigene_summe(iphone_18):
     }
 
 
+def _frueher_gemessen(tmp_path, tag):
+    """Für den Tarif L stehen 11,11 € Anschlusspreis von `tag` in der Messdatei."""
+    seite = IPHONE_18.split("&tarif=")[0]
+    messseite = seite.replace("privatkunden", "studenten")
+    satz = {
+        "url": seite,
+        "mess_url": f"{messseite}&tarif=o2-mobile-l-junge-leute",
+        "status": "gemessen",
+        "anschluss": 11.11,
+        "tarif_slug": "o2-mobile-l-junge-leute",
+        "gemessen_am": tag,
+    }
+    (tmp_path / "o2_nachmessung.jsonl").write_text(json.dumps(satz) + "\n")
+    return satz["mess_url"]
+
+
+def _mit_altem_wert(zeilen):
+    return {z["tarif_id"] for z in zeilen if z["anschlusspreis"] == "11.11"}
+
+
 def test_eine_fruehere_messung_gilt_weiter_und_nur_fuer_ihren_tarif(
     iphone_18, tmp_path
 ):
     """Gemessene Anschlusspreise werden nicht jeden Tag neu abgerufen."""
-    seite = IPHONE_18.split("&tarif=")[0]
-    messseite = seite.replace("privatkunden", "studenten")
-    (tmp_path / "o2_nachmessung.jsonl").write_text(
-        json.dumps(
-            {
-                "url": seite,
-                "mess_url": f"{messseite}&tarif=o2-mobile-l-junge-leute",
-                "status": "gemessen",
-                "anschluss": 11.11,
-                "tarif_slug": "o2-mobile-l-junge-leute",
-            }
-        )
-        + "\n"
-    )
-    mit_altem_wert = {
-        z["tarif_id"] for z in iphone_18() if z["anschlusspreis"] == "11.11"
-    }
-    assert mit_altem_wert == {"o2-mobile-l-junge-leute"}
+    _frueher_gemessen(tmp_path, "2026-12-26")
+    assert _mit_altem_wert(iphone_18()) == {"o2-mobile-l-junge-leute"}
+
+
+def test_nach_einer_woche_wird_neu_gemessen(iphone_18, tmp_path):
+    _frueher_gemessen(tmp_path, "2026-12-25")
+    assert _mit_altem_wert(iphone_18()) == set()
+
+
+def test_laesst_sich_nicht_neu_messen_bleibt_der_alte_wert(iphone_18, tmp_path):
+    messseite = _frueher_gemessen(tmp_path, "2026-12-25")
+    assert _mit_altem_wert(iphone_18({messseite: ""})) == {"o2-mobile-l-junge-leute"}
+    assert "1 alte Messungen nicht erneuert" in iphone_18.fehler
+    # Ohne den Versuch zu merken, versperrt er jeden Tag einer anderen den Platz.
+    letzte = (tmp_path / "o2_nachmessung.jsonl").read_text().splitlines()[-1]
+    assert json.loads(letzte)["versucht_am"] == "2027-01-02"
 
 
 def test_eine_gestoerte_young_seite_gilt_als_nicht_gelesen(iphone_18):
