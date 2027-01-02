@@ -80,7 +80,7 @@ def congstar_seite():
 @pytest.fixture
 def pruefe(tmp_path, monkeypatch):
     def lauf(gestern, heute, ausgaenge=(), ohne_probe=None, aendere=None,
-             vodafone_liste=None, congstar_seite=None):
+             vodafone_liste=None, congstar_seite=None, echtes_soll=False):
         je_stamm = {s: [z for z in heute if z["anbieter"] == name]
                     for s, (name, _) in ANBIETER.items()}
         teile = {s: {"zeilen": len(z), "zeilen_mit_gesamtkosten": len(z),
@@ -124,7 +124,9 @@ def pruefe(tmp_path, monkeypatch):
             "ERGEBNIS": tmp_path / "ergebnis.json",
             "lade_tabelle": lambda: daten,
             "_tabelle_gestern": lambda: gestern,
-            "_modell_noch_im_soll": lambda zeile, live: True,
+            "_modell_noch_im_soll": (
+                tor._modell_noch_im_soll if echtes_soll
+                else lambda zeile, live: True),
             "regel1_soll": (
                 tor.regel1_soll if vodafone_liste else lambda *_: {}),
             "regel2_zweite_liste": lambda *_: None,
@@ -382,6 +384,32 @@ def test_ein_geraet_der_shopliste_ohne_zeilen_haelt_den_anbieter_zurueck(
         _grundstock(GESTERN), _grundstock(), vodafone_liste=liste)
     assert ("vodafone" in ergebnis["gescheiterte_anbieter"]) == scheitert, \
         _rot(ergebnis)
+
+
+@pytest.mark.parametrize("name, slug", [
+    ("Samsung Galaxy S26", "galaxy-s26"), ("Xiaomi 15", "15")])
+def test_preise_einer_kaputten_geraeteseite_bleiben_stehen(pruefe, name, slug):
+    """MediaMarkt und Saturn: Die Seite eines Geräts antwortet heute mit 404."""
+    shop = "https://tarife.mediamarkt.de/smartphones/x/"
+    iphone = {"geraet": "Apple iPhone 17", "quelle_url": f"{shop}iphone-17/"}
+
+    def tabelle(datum):
+        return [z | iphone if z["anbieter"] == TARIFWELT else z
+                for z in _grundstock(datum)]
+
+    def nicht_gelesen(daten):
+        daten["teile_json"]["tarifwelt"]["je_modell"] = {
+            modell: {"zeilen": 0, "luecken_gruende": ["nicht gelesen: HTTP 404"]}
+            for modell in tor.MODELL_SLUGS}
+
+    kaputt = _zeile("tarifwelt", datum=GESTERN) | {
+        "geraet": name, "quelle_url": f"{shop}{slug}/?speicher=256"}
+    _, ergebnis = pruefe([*tabelle(GESTERN), kaputt], tabelle(HEUTE),
+                         vodafone_liste=["Gerät A"],
+                         aendere=nicht_gelesen, echtes_soll=True)
+    assert "tarifwelt" not in ergebnis["gescheiterte_anbieter"], _rot(ergebnis)
+    assert [(z["geraet"], z["abgerufen_am"])
+            for z in ergebnis["weitergefuehrt"]] == [(name, GESTERN)]
 
 
 def test_ohne_tabelle_von_gestern_sind_alle_betroffen(pruefe):
