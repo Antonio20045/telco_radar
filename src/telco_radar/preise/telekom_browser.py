@@ -20,7 +20,7 @@ from typing import Any
 
 from telco_radar.collect.geraete import telekom as shop
 from telco_radar.collect.geraete.basis import GeraeteAbrufFehler
-from telco_radar.collect.http import BROWSER_UA
+from telco_radar.collect.http import BOT_UA
 from telco_radar.collect.schutz import ist_challenge, retry_after
 from telco_radar.geraete_model import device_id
 from telco_radar.tco_model import Buendel
@@ -261,7 +261,7 @@ def oeffne_seite(playwright: Any) -> Any:
         proxy={"server": proxy} if proxy else None,
     )
     seite = browser.new_page(
-        user_agent=BROWSER_UA,
+        user_agent=BOT_UA,
         viewport={"width": 1366, "height": 900},
         locale="de-DE",
     )
