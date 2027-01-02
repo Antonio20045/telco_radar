@@ -1843,7 +1843,7 @@ def aufbereiten(state_dir: Path, quellen, katalog, heute: str = "") -> dict:
         zeitreihe = geraete_zeitreihe.leer()
         ausfaelle.append(Ausfall.aus_ausnahme(ZEITREIHE_TEIL, exc))
     hm = geraete_portfolio.hersteller(
-        state_dir, tco, katalog, tarifbestand, tco_heute, {}
+        state_dir, tco, katalog, zeitreihe.pop("messungen", None), tco_heute, {}
     )
     zr_daten = zeitreihe.get("daten") or {}
     zr_erlaubt = {k: b for k, b in (zr_daten.get("erlaubt") or {}).items() if b}

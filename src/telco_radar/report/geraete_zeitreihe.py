@@ -230,8 +230,9 @@ def _historienzeilen(historie: Path) -> Iterator[dict]:
 
 def _tabellenzeilen(
     tabelle: list[dict], tarife: dict | None, heute: str
-) -> Iterator[tuple[dict, dict]]:
-    """`(Zeile wie aus der Historie, Bündel)` je zählendem Bündel der Preis-Tabelle.
+) -> Iterator[tuple[dict, dict, tuple]]:
+    """`(Zeile wie aus der Historie, Bündel, Messwert)` je zählendem Bündel der
+    Preis-Tabelle.
 
     Das sind die Messtage seit dem 12.12.2026. Ohne den heutigen endete jede Kurve
     bei einem alten Preis, den die Tafel nicht mehr nennt. Gefragt ist, ob das
@@ -247,13 +248,14 @@ def _tabellenzeilen(
             log.warning("Zeitreihe: %s ohne lesbares Abrufdatum", b.get("id"))
             continue
         messung = {"satz": b, "stand": b}
+        messwert = _messwert(messung, tarife)
         zeile = {
             **b,
             "datum": b.get("abgerufen_am"),
-            "gesamt": _messwert(messung, tarife)[0],
+            "gesamt": messwert[0],
             **rechenweise.felder(_buendel_aus_messung(messung, tarife)),
         }
-        yield zeile, b
+        yield zeile, b, messwert
 
 
 def _messungen(
@@ -314,9 +316,9 @@ def _messungen(
     historie = state_dir / "geraete_tco_historie.jsonl"
     ohne_id = ohne_stand = ueber_basis = ohne_wert = 0
     fremder_zeitraum = fremde_laufzeit = 0
-    alte = ((satz, None) for satz in _historienzeilen(historie))
+    alte = ((satz, None, None) for satz in _historienzeilen(historie))
     neue = _tabellenzeilen(tco.get("tabelle") or [], tarife, heute)
-    for satz, b in chain(alte, neue):
+    for satz, b, messwert in chain(alte, neue):
         if lauftage is not None and satz.get("datum"):
             lauftage.add(satz["datum"])
         hid = buendel_schluessel(satz)
@@ -341,7 +343,7 @@ def _messungen(
         datum, gesamt = satz.get("datum"), satz.get("gesamt")
         if not datum or gesamt is None:
             continue
-        wert, monate = _messwert({"satz": satz, "stand": b}, tarife)
+        wert, monate = messwert or _messwert({"satz": satz, "stand": b}, tarife)
         if wert is None:
             ohne_wert += 1
             continue
@@ -1084,6 +1086,7 @@ def aufbereiten(
         "band_folge": list(band_katalog),
         "suchindex": suchindex,
         "daten": daten,
+        "messungen": messungen_alle,
         "bewegung_woche": bewegung_woche,
         "ausfaelle": verlauf_belege.ausfaelle(belege),
     }
