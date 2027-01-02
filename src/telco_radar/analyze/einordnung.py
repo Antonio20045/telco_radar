@@ -1,4 +1,4 @@
-"""Die Phasen Einordnen für uns und Wettbewerber-Analyse, dazu Themen und Moves."""
+"""Die Phasen Einordnen für uns und Wettbewerber-Analyse, dazu die Moves."""
 
 from __future__ import annotations
 
@@ -8,9 +8,9 @@ from pathlib import Path
 
 from ..config import Config
 from ..models import Item
-from . import anlaesse, diff_curator, faithfulness, highlight_topics
 from . import competitors as competitor_mod
 from . import ctm as ctm_mod
+from . import diff_curator, faithfulness
 from .takt import Takt, protokoll
 
 log = logging.getLogger(__name__)
@@ -69,8 +69,6 @@ def einordnen(
         f"{ctm_bilanz.get('direkt', 0)} direkt handlungsrelevant, "
         f"{beleg_bilanz.get('belegt', 0)} belegte Folgerungssätze",
     )
-    for r in regional.values():
-        r.pop("_telemetry", None)
     return Einordnung(ctm_bilanz, beleg_bilanz)
 
 
@@ -102,35 +100,16 @@ def wettbewerber(
     return profile
 
 
-def themen_und_moves(
+def moves(
     regional: dict[str, dict],
     cfg: Config,
-    orte: tuple[Path, Path, str],
-    modelle: tuple[str, str],
+    state_dir: Path,
+    heute: str,
+    modell: str,
     use_llm: bool,
     takt: Takt,
 ) -> None:
-    """Pflegt Highlight-Themen und nimmt neue Differenzierungs-Moves auf."""
-    state_dir, reports_dir, today_iso = orte
-    themen_model, mechanik_model = modelle
-    alle_highlights = [h for r in regional.values() for h in r.get("highlights", [])]
-
-    def _themen() -> None:
-        themen_bilanz = highlight_topics.pflege_highlight_themen(
-            alle_highlights,
-            state_dir,
-            today_iso,
-            model=themen_model,
-            use_llm=use_llm,
-            reports_dir=reports_dir,
-        )
-        log.info(
-            "Highlight-Themen: %d aktiv, %d Kandidat(en), neu: %s, beendet: %s",
-            themen_bilanz["aktiv"],
-            themen_bilanz["kandidaten"],
-            ", ".join(themen_bilanz["neu"]) or "keins",
-            ", ".join(themen_bilanz["beendet"]) or "keins",
-        )
+    """Nimmt neue Differenzierungs-Moves auf."""
 
     def _moves() -> None:
         themen_namen = set(cfg.theme_names.values())
@@ -142,7 +121,7 @@ def themen_und_moves(
         ]
         diff_store = diff_curator.DiffStore(state_dir / "differentiation.jsonl")
         added = diff_curator.curate(
-            flat_new, diff_store, today_iso, model=mechanik_model, use_llm=use_llm
+            flat_new, diff_store, heute, model=modell, use_llm=use_llm
         )
         log.info(
             "Differenzierung: %d neue Move(s) aufgenommen (Speicher: %d)",
@@ -150,14 +129,6 @@ def themen_und_moves(
             len(diff_store),
         )
 
-    def _anlaesse() -> None:
-        bilanz = anlaesse.pflege(
-            state_dir, reports_dir, cfg.root, today_iso, alle_highlights
-        )
-        log.info("Anlass-Seiten: %s", bilanz or "keine")
-
-    takt.abgesichert(_themen, protokoll("Highlight-Themen uebersprungen: %s", None))
-    takt.abgesichert(_anlaesse, protokoll("Anlass-Seiten uebersprungen: %s", None))
     takt.abgesichert(
         _moves, protokoll("Differenzierungs-Kurator uebersprungen: %s", None)
     )
