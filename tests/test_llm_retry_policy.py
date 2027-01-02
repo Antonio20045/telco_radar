@@ -8,6 +8,8 @@ auf - bei den billigen Fehlern viel zu frueh, bei den teuren viel zu spaet.
 
 from __future__ import annotations
 
+import contextlib
+
 import httpx
 import pytest
 
@@ -181,6 +183,28 @@ def test_ein_402_laesst_die_anbieterkette_weiterlaufen(monkeypatch, _fast):
         )
     finally:
         llm.reset_model_health()
+
+
+def test_complete_merkt_den_grund_je_modell():
+    """Der Hinweis auf der Titelseite nennt ihn."""
+
+    def antwort(s, u, m, t, r):
+        raise llm.LLMModelUnavailable("HTTP 401: Your api key is invalid")
+
+    llm.LlmSitzung(naehte=_Naehte(antwort)).aktivieren()
+    try:
+        with contextlib.suppress(llm.LLMModelUnavailable):
+            llm.complete("s", "u", "a")
+        assert "HTTP 401" in llm.LlmSitzung.aktive().tote_modelle["a"]
+    finally:
+        llm.LlmSitzung().aktivieren()
+
+
+class _Naehte:
+    transport = None
+
+    def __init__(self, client):
+        self.llm_client = client
 
 
 @pytest.mark.parametrize(
