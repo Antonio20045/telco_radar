@@ -85,7 +85,7 @@ def wurzel(tmp_path: Path) -> Path:
     (tmp_path / "data/state").mkdir(parents=True)
     (tmp_path / "data/reports").mkdir()
     dateien = {
-        "settings": {"publish_requires_editorial_briefing": False},
+        "settings": {},
         "watchlist": {"regions": {"europe": {"name": "Europa", "operators": []}}},
         "watchlist_extra": {"regions": {}},
         "news_sources": {"news_sources": []},
@@ -191,9 +191,9 @@ def test_der_bericht_ist_der_text_der_ki(wurzel, ki):
 
 def test_die_ki_bekommt_jede_bewertete_meldung(wurzel, ki):
     """Was sie nicht sieht, fehlt im Bericht und kommt nie wieder."""
-    _schreibe(wurzel, {"Europa": [_bewertet(n) for n in range(119)]})
+    _schreibe(wurzel, {"Europa": [_bewertet(n) for n in range(400)]})
     gelesen = ki.gelesen()["regional_analyses"]["Europa"]["highlights"]
-    assert [h["title"] for h in gelesen] == [f"Meldung {n}" for n in range(119)]
+    assert [h["title"] for h in gelesen] == [f"Meldung {n}" for n in range(400)]
 
 
 def test_die_ki_bekommt_genug_platz_zum_nachdenken(wurzel, ki):
@@ -326,25 +326,13 @@ def test_ohne_ki_listet_der_bericht_hoechstens_zehn_meldungen_je_betreiber(wurze
     assert {h["relevance"] for h in bericht["regions"]["Europa"]["highlights"]} == {
         None
     }
-    assert "Erster Lauf" not in text and ki.fragen == []
+    assert "hat keine KI gelesen" in text and "Erster Lauf" not in text
+    assert ki.fragen == []
 
 
 def test_der_erste_lauf_sagt_dass_alles_neu_ist(wurzel, ki):
     bericht = _schreibe(wurzel, gesammelt=_gesammelt(1), mit_ki=False, erster_lauf=True)
     assert bericht["briefing_md"].startswith("> **Erster Lauf (Baseline):**")
-
-
-@pytest.mark.parametrize(
-    "schluessel, hinweis",
-    [(True, "nicht erreichbar"), (False, "kein Zugang zu einem Analyse-Modell")],
-)
-def test_die_quellenliste_nennt_den_wahren_grund(
-    wurzel, ki, monkeypatch, schluessel, hinweis
-):
-    if not schluessel:
-        monkeypatch.delenv("LLM_API_KEY")
-    bericht = _schreibe(wurzel, gesammelt=_gesammelt(1), mit_ki=False)
-    assert hinweis in bericht["briefing_md"]
 
 
 # --- Ein leerer Lauf nimmt der Website nicht die letzte Ausgabe ----------------------

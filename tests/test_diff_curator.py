@@ -3,7 +3,11 @@
 Offline, deterministisch (use_llm=False) – kein Netz/LLM nötig.
 """
 
+from types import SimpleNamespace
+
+from telco_radar.analyze import einordnung
 from telco_radar.analyze.diff_curator import DiffStore, curate, MAX_PER_THEME
+from telco_radar.analyze.takt import Takt
 
 
 def _hl(**kw):
@@ -132,3 +136,26 @@ def test_store_caps_per_theme(tmp_path):
     ]
     curate(many, store, "2026-07-20", use_llm=False)
     assert len(store) == MAX_PER_THEME
+
+
+def test_ein_lauf_merkt_sich_bewertete_meldungen_der_laender(tmp_path):
+    """Meldungen aus Themenfeldern gehören nicht auf die Differenzierungsseite."""
+    hl = {
+        "title": "Orange startet Kinder-Tarif mit Netflix",
+        "summary": "Netflix ist im Kinder-Tarif enthalten.",
+        "url": "https://blatt.test/1",
+        "operator": "Orange",
+        "category": "Produktlaunch",
+        "relevance": 4,
+    }
+    regional = {
+        "Europa": {"highlights": [hl]},
+        "Geräte": {"highlights": [hl | {"url": "https://blatt.test/2"}]},
+    }
+    cfg = SimpleNamespace(theme_names={"thema:geraete": "Geräte"})
+    takt = Takt(lambda: 0.0, lambda *_: None, lambda aufgabe, _: aufgabe())
+    einordnung.moves(regional, cfg, tmp_path, "2026-12-01", "", False, takt)
+    gemerkt = DiffStore(tmp_path / "differentiation.jsonl").entries()
+    assert [(e["url"], e["region"]) for e in gemerkt] == [
+        ("https://blatt.test/1", "Europa")
+    ]

@@ -264,46 +264,6 @@ lookback_days: 8
 # 25 statt 7 Aufrufe pro Lauf.
 max_items_per_region: 0
 
-# Wie viele bewertete Meldungen die Redaktion (Editor-Agent) zu sehen bekommt.
-# 0 = alle, und so ist es gedacht: ein Wochenbericht, der die Haelfte der Woche
-# stillschweigend auslaesst, ist keiner.
-# Preis dafuer ist die Prompt-Laenge. An einem echten Analysten-Lauf gemessen:
-# rund 750 Zeichen je bewerteter Meldung, eine Woche mit 362 Meldungen sind also
-# etwa 265 KB oder ~68k Token Eingabe. Das braucht ein Modell mit grossem
-# Kontextfenster; die aktuell konfigurierten schaffen das mit Abstand
-# (deepseek-v4-pro 1M, claude-sonnet-5 1M). Nur wenn ein Anbieter
-# einen kuerzeren Prompt erzwingt, hier eine Zahl eintragen: dann behaelt die
-# Auswahl die staerksten Meldungen je Region reihum, damit nicht eine volle
-# Region alle anderen verdraengt.
-editor_max_highlights: 0
-
-# ---------------------------------------------------------------------------
-# Zweistufige Redaktion (analyze/editor.py::synthesize_zweistufig)
-#
-#   auto        unter der Schwelle einstufig, ab der Schwelle zweistufig
-#   einstufig   immer EIN Editor-Aufruf ueber alle Meldungen (Stand bis 08/2026)
-#   zweistufig  immer Bereichsredakteure + Chefredaktion
-#
-# Warum eine Schwelle und keine Grundsatzentscheidung: bei 36 bewerteten
-# Meldungen (Lauf #67) schreibt ein einzelner Aufruf den besseren, weil
-# zusammenhaengenderen Bericht - und kostet ein Zwoelftel. Ab einigen hundert
-# Meldungen kippt das: dann kann ein Aufruf nicht mehr abwaegen, sondern nur
-# noch aufzaehlen, ein Fehlschlag kostet den ganzen Wochenbericht, und die
-# Latenz eines 120k-Token-Calls ist nach oben offen.
-#
-# 120 ist bewusst niedrig angesetzt. Hochgerechnet auf 1000 Quellen waeren es
-# ~650 bewertete Meldungen; die Schwelle greift also lange vorher, naemlich bei
-# der ersten groesseren Quellenwelle - und wird damit im echten Betrieb
-# ausprobiert, statt beim ersten Grosslauf zum ersten Mal zu laufen.
-# ABGENOMMEN im Lauf #75 (05.08.2026, erzwungen zweistufig): 167 Quellen,
-# 426 neue Meldungen, 92 bewertet, 14 Bereichsredakteure plus Chefredaktion,
-# 24,8 min. Der montierte Bericht hielt die Pflichtgliederung ein
-# (Chefteil -> Regionen -> Themen-H2 mit H3 je Themenfeld -> Muster der
-# Woche), 2 877 Woerter. Bereiche ohne bewertete Meldungen bekommen korrekt
-# keinen Abschnitt.
-editor_modus: "auto"
-editor_zweistufig_ab_meldungen: 120
-
 # How many previously reported topics the editor gets as "do not repeat" memory
 reported_topics_memory: 300
 
@@ -474,10 +434,6 @@ llm_max_workers: 3
 # ob der Anbieter das ohne 429 mitmacht; llm.py faengt sie zwar mit Backoff ab,
 # aber gewonnen ist damit nichts.
 analyst_batch_workers: 4
-
-# A temporary LLM outage must not leave the public site stale. The pipeline
-# publishes a clearly labelled, source-linked fallback digest instead.
-publish_requires_editorial_briefing: false
 
 # NVIDIA's shared endpoint hands out worker slots by model size. Measured on
 # 2026-07-25: v4-flash answers a 400-token request in 3s, while v4-pro accepts

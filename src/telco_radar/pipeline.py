@@ -575,12 +575,12 @@ def _analysieren(
     stufen: tuple[Sammlung, Neuheit, Buendel],
     modelle: Modelle,
     ki: meldungen.Ki | None,
-    schalter: tuple[bool, bool, bool],
+    schalter: tuple[bool, bool],
     zeit: tuple[str, str, float],
     takt: Takt,
 ) -> Analyse:
     sammlung, neuheit, buendel = stufen
-    use_llm, llm_was_explicitly_disabled, mit_llm = schalter
+    use_llm, mit_llm = schalter
     language, today_iso, t0 = zeit
     state_dir = root / "data" / "state"
     bereiche = meldungen.je_bereich(buendel.ereignisse)
@@ -597,7 +597,7 @@ def _analysieren(
         cfg,
         bereiche,
         (neuheit.new_items, neuheit.first_run),
-        (use_llm, llm_was_explicitly_disabled),
+        use_llm,
         ki,
         modelle.editor,
         language,
@@ -722,7 +722,6 @@ def run(
         root, cfg, modelle.mechanik, use_llm, started_at, stoppuhr, phase
     )
     neuheit = _nur_neues(sammlung, cfg, lookback_days, started_at, stoppuhr, phase)
-    llm_was_explicitly_disabled = use_llm is False
     if use_llm is None:
         use_llm = llm_available()
 
@@ -737,7 +736,7 @@ def run(
         stufen,
         modelle,
         ki,
-        (use_llm, llm_was_explicitly_disabled, mit_llm),
+        (use_llm, mit_llm),
         (language, today.isoformat(), t0),
         takt,
     )
