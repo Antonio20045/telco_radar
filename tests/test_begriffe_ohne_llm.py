@@ -1,4 +1,4 @@
-"""Die Module, die `report/` aus `analyze/` liest, laden weder LLM noch Netz."""
+"""Was die Seiten von anderen Teilen lesen, lädt weder LLM noch Netz."""
 
 import subprocess
 import sys
@@ -12,7 +12,7 @@ _VERBOTEN = ("httpx", "requests", "telco_radar.analyze.llm")
     "modul",
     [
         "telco_radar.analyze.begriffe",
-        "telco_radar.analyze.themen_store",
+        "telco_radar.meldungen",
         "telco_radar.analyze.diff_db",
         "telco_radar.analyze.ctm",
         "telco_radar.geraete_model",

@@ -2,7 +2,7 @@
 Datenaufbereitung, kein LLM - wie report/wettbewerb.py).
 
 Eine Themenseite entsteht, wenn viele Meldungen dasselbe Ereignis meinen
-(analyze/highlight_topics.py). Sie beantwortet genau eine Frage: **was ist
+(meldungen/themen.py). Sie beantwortet genau eine Frage: **was ist
 bei dieser einen Sache passiert?** Also braucht sie dieselbe Gewichtung wie
 die Titelseite und sonst nichts:
 
@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from urllib.parse import urlsplit
 
-from ..analyze.begriffe import MIND_TREFFER, suchmuster, treffer
+from ..meldungen import passt_zum_thema
 
 MIND_BREITE_BILD = 600
 MAX_AKTIONEN = 6
@@ -62,9 +62,6 @@ def passende_aktionen(thema: dict, promo_entries) -> list[dict]:
     zum Samsung-Launch jede Aktion, in der das Wort "Samsung" vorkommt - eine
     falsche Verbindung ist schlimmer als keine (CLAUDE.md §5, roter Faden).
     """
-    muster = suchmuster(thema.get("keywords"))
-    if not muster:
-        return []
     passend = []
     for e in promo_entries or []:
         if e.get("status") != "aktiv":
@@ -73,7 +70,7 @@ def passende_aktionen(thema: dict, promo_entries) -> list[dict]:
             f"{e.get('brand') or ''} {e.get('headline') or ''} "
             f"{e.get('description') or ''}"
         )
-        if treffer(text, muster) >= MIND_TREFFER:
+        if passt_zum_thema(thema, text):
             passend.append(e)
     passend.sort(
         key=lambda e: (e.get("highlight") is True, e.get("score") or 0), reverse=True

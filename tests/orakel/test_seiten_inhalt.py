@@ -1640,7 +1640,7 @@ def test_der_folgerungssatz_traegt_seine_marke(tmp_path):
 
 
 def test_belege_eines_ereignisses_stehen_unter_der_meldung(tmp_path):
-    """Die weiteren Quellen desselben Ereignisses (analyze/clustering.py) -
+    """Die weiteren Quellen desselben Ereignisses (meldungen/ereignisse.py) -
     einzeln anklickbar und NICHT als eigene Meldungszeile."""
     h = highlight(1, 5, "Tarif/Pricing")
     h["weitere_quellen"] = [

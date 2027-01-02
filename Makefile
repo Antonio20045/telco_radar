@@ -20,6 +20,8 @@ BEREICHSTESTS := \
   tests/test_lieferzeit.py \
   tests/test_aktionen.py \
   tests/test_meldungen_sammeln.py \
+  tests/test_meldungen_bewerten.py \
+  tests/test_meldungen_redaktion.py \
   tests/test_preise_abgleich.py
 
 .PHONY: venv

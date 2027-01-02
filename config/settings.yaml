@@ -131,7 +131,7 @@ bedrock_editor_model: ""
 # Am 27.08.2026 stand der Wechsel auf flash erneut zur Debatte (der Lauf
 # kostete 1,95 $, davon rund 90 % der Analyst). Antonio hat ihn erneut
 # abgelehnt: gespart wird an den TOKEN, nicht am Urteil - groessere Stapel
-# (weniger Denkspur je Meldung, siehe BATCH_SIZE in analyze/agents.py),
+# (weniger Denkspur je Meldung, siehe STAPEL in meldungen/bewerten.py),
 # weniger Dubletten (E7) und weniger Ballastquellen (E9).
 deepseek_api_base: "https://api.deepseek.com"
 deepseek_analyst_model: "deepseek-v4-pro"
@@ -162,7 +162,7 @@ vorsortierung_enabled: true
 
 # Das Zeitbudget der Stufe in Sekunden - eine OBERGRENZE, keine Zuteilung.
 # Gerechnet wird gegen die Restzeit des Jobs abzueglich
-# `veroeffentlichung_reserve_sekunden` (pipeline.vorsortierung_budget), und
+# `veroeffentlichung_reserve_sekunden` (meldungen/vorsortieren.py), und
 # unterhalb einer Minute Rest faengt die Stufe gar nicht erst an.
 #
 # Der Unterschied zu `uebersetzung_frist_sekunden` ist die POSITION: die Vorsortierung steht VOR dem
@@ -259,7 +259,7 @@ lookback_days: 8
 # Eine hier verworfene Meldung ist damit dauerhaft weg, nicht auf den naechsten
 # Lauf verschoben. Mit 15 wurden im Lauf vom 31.07.2026 von 220 neuen
 # Meldungen nur 70 bewertet.
-# Kosten: der Analyst arbeitet in Stapeln zu BATCH_SIZE (15) Meldungen, ein
+# Kosten: der Analyst arbeitet in Stapeln zu STAPEL (24) Meldungen, ein
 # LLM-Aufruf je Stapel. Ohne Kappung sind das bei ~360 neuen Meldungen rund
 # 25 statt 7 Aufrufe pro Lauf.
 max_items_per_region: 0
@@ -308,7 +308,7 @@ editor_zweistufig_ab_meldungen: 120
 reported_topics_memory: 300
 
 # ---------------------------------------------------------------------------
-# Ereignis-Clustering (src/telco_radar/analyze/clustering.py)
+# Ereignis-Clustering (src/telco_radar/meldungen/ereignisse.py)
 #
 # Der Seen-Store dedupliziert die URL, nicht das Ereignis. Ohne diese Stufe
 # stand dieselbe Sache aus drei Quellen dreimal auf der Seite - am 07.08.2026
@@ -463,7 +463,7 @@ collect_host_min_interval_seconds: 0.5
 # editor synthesis still runs once, after the analysts. Same models, same output.
 llm_max_workers: 3
 
-# Wie viele Stapel EINER Region gleichzeitig laufen (analyze/agents.py).
+# Wie viele Stapel EINER Region gleichzeitig laufen (meldungen/bewerten.py).
 # Bis zum Quellen-Ausbau lief jede Region ihre Stapel strikt nacheinander ab.
 # Das war die eigentliche Laufzeitbremse: der Lauf vom 31.07.2026 brauchte mit
 # 220 neuen Meldungen 49 von 50 zulaessigen Minuten, und mit doppelt so vielen
