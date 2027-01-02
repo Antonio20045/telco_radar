@@ -543,6 +543,14 @@ def test_die_staerkere_aktion_steht_vorn(wurzel, netz, vorteil):
         (ALPHA, {"hebel": 0, "tiefe": 3, "frist": "16.12.2026"}, 4, (0, 3, 2, 3, 2)),
         (ALPHA, {"hebel": 2, "tiefe": 2, "frist": "30.11.2026"}, 0, (2, 2, 2, 0, 0)),
         (ALPHA, {"hebel": 2, "tiefe": 2, "frist": "6. Dezember"}, 0, (2, 2, 2, 0, 3)),
+        (ALPHA, {"hebel": 2, "tiefe": 2, "frist": "31.01."}, 0, (2, 2, 2, 0, 2)),
+        (ALPHA, {"hebel": 2, "tiefe": 2, "frist": "29.11. 11 Uhr"}, 0, (2, 2, 2, 0, 0)),
+        (
+            ALPHA,
+            {"hebel": 2, "tiefe": 2, "frist": "01.11. bis 31.12.2026"},
+            0,
+            (2, 2, 2, 0, 2),
+        ),
     ],
     ids=[
         "Netzbetreiber",
@@ -550,6 +558,9 @@ def test_die_staerkere_aktion_steht_vorn(wurzel, netz, vorteil):
         "ganzer Markt zieht mit",
         "Frist vorbei",
         "Frist mit Monatsnamen",
+        "Frist im nächsten Jahr",
+        "Frist ohne Jahr vorbei",
+        "Zeitspanne",
     ],
 )
 def test_die_punktzahl_folgt_der_festen_formel(
@@ -564,6 +575,16 @@ def test_die_punktzahl_folgt_der_festen_formel(
     _sammle(wurzel)
     erwartet = sum(g * a for g, a in zip((30, 25, 20, 15, 10), achsen, strict=True)) / 3
     assert _gespeichert(wurzel)["Geprüft"]["score"] == round(erwartet)
+
+
+def test_eine_dezemberfrist_ist_im_januar_vorbei(wurzel, netz):
+    netz.seiten = {
+        ALPHA: [Angebot("Vorbei", frist="31.12.")],
+        ALPHA_HANDYS: [Angebot("Läuft", frist="31.12.2027")],
+    }
+    _sammle(wurzel, date(2027, 1, 2))
+    vorbei, laeuft = (_gespeichert(wurzel)[t]["score"] for t in ("Vorbei", "Läuft"))
+    assert vorbei < laeuft
 
 
 def test_eine_nicht_mehr_beobachtete_marke_kostet_keine_ki_anfrage(wurzel, netz):
