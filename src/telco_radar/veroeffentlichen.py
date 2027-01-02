@@ -9,10 +9,10 @@ from dataclasses import dataclass
 from datetime import date, datetime
 from pathlib import Path
 
-from .analyze import editor, llm, redaktion_kontinuitaet
+from . import meldungen
+from .analyze import llm
 from .analyze.takt import Takt, protokoll
 from .config import Config
-from .meldungen import ReportedTopics
 from .models import Item
 from .report import bilder as report_bilder
 from .report import geraete_bewegung
@@ -44,26 +44,29 @@ def bericht_schreiben(
     """Übernimmt bei Redaktionsausfall den letzten Stand, schreibt Markdown und JSON."""
     regional, body, competitor_profiles = inhalt
     reports_dir = root / "data" / "reports"
-    regional = redaktion_kontinuitaet.mit_heutigem(
-        regional, reports_dir, heute.isoformat()
-    )
-    stats["bewertete"] = redaktion_kontinuitaet.bewertete_meldungen(
-        {"regions": regional}
-    )
-    grund = (
-        "es gab keine neuen Meldungen zu bewerten"
-        if not neue
-        else redaktion_kontinuitaet.ausfallgrund(
-            llm.LlmSitzung.aktive().tote_modelle, llm.llm_available()
+    regional = meldungen.ergaenze_tagesbericht(regional, reports_dir, heute.isoformat())
+    stats["bewertete"] = meldungen.anzahl_bewertete(regional)
+    ausfall: dict = {}
+    letzte = None
+    if not stats["bewertete"]:
+        letzte = meldungen.letzte_ausgabe(reports_dir, heute.isoformat())
+    if letzte:
+        grund = (
+            meldungen.ausfallgrund(
+                llm.LlmSitzung.aktive().tote_modelle, llm.llm_available()
+            )
+            if neue
+            else "es gab keine neuen Meldungen zu bewerten"
         )
-    )
-    regional, body, competitor_profiles, redaktion_ausfall = (
-        redaktion_kontinuitaet.uebernehmen(
-            regional, body, competitor_profiles, reports_dir, heute.isoformat(), grund
+        log.warning(
+            "Ohne bewertete Meldung bleibt %s stehen: %s", letzte["date"], grund
         )
-    )
+        regional = letzte["regions"]
+        body = letzte.get("briefing_md") or ""
+        competitor_profiles = letzte.get("competitors") or []
+        ausfall = {"redaktion_ausfall": {"stand": letzte["date"], "grund": grund}}
 
-    report_md = editor.report_header(heute, stats) + body
+    report_md = _kopf(heute, stats) + body
     report_path = reports_dir / f"{heute.isoformat()}.md"
     report_path.write_text(report_md, encoding="utf-8")
 
@@ -75,9 +78,8 @@ def bericht_schreiben(
         "regions": regional,
         "competitors": competitor_profiles,
         "run": run_log,
+        **ausfall,
     }
-    if redaktion_ausfall:
-        report_json["redaktion_ausfall"] = redaktion_ausfall
     report_json["geraete_bewegung"] = geraete_bewegung.fuer_bericht(
         root, heute, reports_dir
     )
@@ -92,18 +94,14 @@ def bericht_schreiben(
     return bericht
 
 
-def themen_merken(
-    topics_store: ReportedTopics, covered: list[str], editor_used: bool, heute: date
-) -> None:
-    """Merkt berichtete Themen, aber nur, wenn die Redaktion sie geschrieben hat."""
-    if covered and editor_used:
-        topics_store.add(covered, heute.isoformat())
-    elif covered:
-        log.warning(
-            "%d Themen stammen aus dem Notfall-Digest, nicht aus der "
-            "Redaktion - sie werden NICHT als berichtet gemerkt",
-            len(covered),
-        )
+def _kopf(tag: date, stats: dict) -> str:
+    return (
+        f"# Telco Radar - {tag.isoformat()}\n\n"
+        f"_Quellen abgefragt: {stats.get('sources_ok', 0)} ok / "
+        f"{stats.get('sources_failed', 0)} fehlgeschlagen · "
+        f"Meldungen gesammelt: {stats.get('collected', 0)} · "
+        f"davon neu: {stats.get('new', 0)}_\n\n"
+    )
 
 
 def nachlauf(

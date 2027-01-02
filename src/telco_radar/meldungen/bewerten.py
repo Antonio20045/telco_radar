@@ -28,13 +28,15 @@ ZAHLEN = ("relevance", "ctm_bezug")
 
 @dataclass(frozen=True)
 class Ki:
-    """``billig`` und ``gut`` bekommen Anweisung und Text und liefern die Antwort.
+    """Die Modelle bekommen Anweisung und Text und liefern die Antwort.
 
+    ``billig`` sortiert, ``gut`` bewertet, ``redaktion`` schreibt den Bericht.
     ``modell`` nennt das Modell hinter ``gut``; es steht auf der Transparenzseite.
     """
 
     billig: Frage
     gut: Frage
+    redaktion: Frage
     modell: str
 
 

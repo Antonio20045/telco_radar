@@ -23,7 +23,6 @@ from pathlib import Path
 import pytest
 
 from telco_radar import golden
-from telco_radar.analyze import editor
 from telco_radar.meldungen import SeenStore
 
 pytestmark = pytest.mark.golden
@@ -91,13 +90,14 @@ def test_zweiter_lauf_ohne_neues(tmp_path):
 
 
 def test_geaenderter_prompt_nennt_die_fehlende_stufe(tmp_path, monkeypatch):
-    for name in ("EDITOR_SYSTEM",):
-        monkeypatch.setattr(editor, name, getattr(editor, name) + "\nGeändert.")
+    monkeypatch.setattr(
+        "telco_radar.meldungen.anweisungen.BERICHT", "Geändert {language}{themenabschnitt}"
+    )
 
     band = golden.lauf(AUFNAHME, _wurzel(tmp_path))
 
     assert (
-        "LLM-Antwort für Stufe editor fehlt, neu aufnehmen mit make golden-aufnehmen"
+        "LLM-Antwort für Stufe redaktion fehlt, neu aufnehmen mit make golden-aufnehmen"
         in band.fehlend
     )
 

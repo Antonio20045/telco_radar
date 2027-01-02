@@ -106,7 +106,7 @@ def _redaktion_ausfall_ctx(report: dict) -> dict | None:
 
     `pipeline.run()` traegt das Feld nur ein, wenn es selbst die letzte
     gueltige Redaktion uebernommen hat (siehe
-    analyze/redaktion_kontinuitaet.py) - hier wird es nur noch angezeigt.
+    meldungen/ausgabe.py) - hier wird es nur noch angezeigt.
     """
     ausfall = report.get("redaktion_ausfall")
     if not ausfall:
