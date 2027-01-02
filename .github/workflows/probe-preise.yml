@@ -1,0 +1,74 @@
+# Kleine Probe der Preis-Leser auf GitHub: je Anbieter ein eigener Job, schreibt nichts ins Repo.
+name: Probe Preise
+on:
+  push:
+    branches: [preise-probe]
+permissions:
+  contents: read
+concurrency:
+  group: preise-taeglich
+  cancel-in-progress: false
+jobs:
+  lesen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        anbieter: [vodafone, o2, telekom, congstar, tarifwelt]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - run: pip install -r requirements.txt
+      - if: matrix.anbieter == 'telekom'
+        run: python -m playwright install --with-deps chromium
+      - name: Lesen und mit dem letzten Stand abgleichen
+        env:
+          PYTHONPATH: src
+          ANBIETER: ${{ matrix.anbieter }}
+        run: |
+          cp "outputs/poc-daten/teile/$ANBIETER.csv" /tmp/vorher.csv
+          if [ "$ANBIETER" = telekom ]; then
+            python - <<'PY'
+          from telco_radar.preise import telekom_browser as t
+          alle = t.lies_geraeteliste
+          nur = {"Apple iPhone 17", "Telekom T Phone 3", "Samsung Galaxy A37 5G"}
+          def auswahl(seite, lauf):
+              liste = alle(seite, lauf)
+              print("Liste:", len(liste), "Geräte")
+              return [g for g in liste if g.name in nur]
+          t.lies_geraeteliste = auswahl
+          raise SystemExit(t.main())
+          PY
+          else
+            python -m "telco_radar.preise.$ANBIETER"
+            python -m telco_radar.preise.neu_berechnen "$ANBIETER"
+            python -m telco_radar.preise.abgleich "$ANBIETER"
+          fi
+          python - <<'PY'
+          import csv, json, os
+          from telco_radar.preise.zeilen import zeilen_schluessel as s
+          a = os.environ["ANBIETER"]
+          alt = {s(z): z for z in csv.DictReader(open("/tmp/vorher.csv", encoding="utf-8"))}
+          zeilen = list(csv.DictReader(open(f"outputs/poc-daten/teile/{a}.csv", encoding="utf-8")))
+          neu = {s(z): z for z in zeilen}
+          if a == "telekom":
+              alt = {k: z for k, z in alt.items() if z["geraet"] in {n["geraet"] for n in zeilen}}
+          preise = ("tarif_monatlich", "geraet_zuzahlung", "geraet_monatsrate", "anschlusspreis")
+          def zahl(x): return float(x) if x else None
+          anders = [k for k in alt.keys() & neu.keys()
+                    if any(zahl(alt[k][p]) != zahl(neu[k][p]) for p in preise)]
+          print(a, "vorher", len(alt), "jetzt", len(zeilen), "weg", len(alt.keys() - neu.keys()),
+                "dazu", len(neu.keys() - alt.keys()), "anderer Preis", len(anders))
+          for k in list(alt.keys() - neu.keys())[:5] + anders[:5]:
+              print("  ", k)
+          b = json.load(open(f"outputs/poc-daten/teile/{a}.json", encoding="utf-8"))
+          print("Geräte", b["modelle_gelesen"], "von", b["modelle_soll"], "Fehler", b["fehler"][:10])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.anbieter }}
+          path: outputs/poc-daten/teile/${{ matrix.anbieter }}.*
