@@ -60,7 +60,7 @@ def letzte_ausgabe(berichte: Path, heute: str) -> Bericht | None:
             and (bericht.get("run") or {}).get("editor_used")
             and anzahl_bewertete(bericht.get("regions") or {})
         ):
-            return bericht
+            return {"date": pfad.stem} | bericht
     return None
 
 

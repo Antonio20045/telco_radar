@@ -93,7 +93,7 @@ class Band:
 
 
 def stufe() -> str:
-    """Das Modul, das ``llm.complete`` gerufen hat, etwa ``editor``."""
+    """Das Modul, das ``llm.complete`` gerufen hat, etwa ``redaktion``."""
     rahmen = sys._getframe(1)
     while rahmen.f_back and rahmen.f_globals.get("__name__") in (
         __name__,

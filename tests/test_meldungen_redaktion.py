@@ -356,6 +356,15 @@ def test_ohne_bewertete_meldung_bleibt_die_letzte_ausgabe_stehen(wurzel, ki):
     assert (zahlen["new"], zahlen["bewertete"]) == (3, 0), "Zahlen sind von heute"
 
 
+def test_fehlt_der_letzten_ausgabe_das_datum_zaehlt_der_dateiname(wurzel, ki):
+    _lege_ab(wurzel, GESTERN)
+    pfad = wurzel / f"data/reports/{GESTERN}.json"
+    bericht = json.loads(pfad.read_text("utf-8"))
+    del bericht["date"]
+    pfad.write_text(json.dumps(bericht), "utf-8")
+    assert _schreibe(wurzel, mit_ki=False)["redaktion_ausfall"]["stand"] == GESTERN
+
+
 def test_mit_bewerteten_meldungen_bleibt_die_eigene_ausgabe(wurzel, ki):
     _lege_ab(wurzel, GESTERN)
     bericht = _schreibe(wurzel, {"Europa": [_bewertet()]})
