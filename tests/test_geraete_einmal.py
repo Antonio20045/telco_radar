@@ -30,6 +30,8 @@ def test_guenstigstes_angebot_steht_beim_geraet(tmp_path):
         ("Apple iPhone 17", False),
         ("iPhone 17 Pro", True),
         ("iPhone 17 5G", True),
+        ("Apple iPhone 17 Erneuert", True),
+        ("Apple iPhone 17 (Erneuert Premium)", True),
     ],
 )
 def test_nur_dasselbe_geraet_teilt_sich_eine_zeile(

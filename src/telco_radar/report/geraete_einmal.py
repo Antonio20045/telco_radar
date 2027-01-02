@@ -59,18 +59,15 @@ def tabelle_pfad(repo_wurzel) -> Path:
 def norm_modellname(name: str) -> str:
     """Der Vergleichsschluessel eines Geraetenamens.
 
-    Klein, ohne Marke vorn, ohne Klammerzusatz („(Erneuert Basic)"),
-    ohne das Wort „erneuert" und mit „Enterprise Edition" als „EE" -
+    Klein, ohne Marke vorn und mit „Enterprise Edition" als „EE" -
     damit trifft „Apple iPhone 17" auf den Katalogeintrag „iPhone 17"
     und „Samsung Galaxy XCover7 Pro Enterprise Edition" auf
     „Galaxy XCover7 Pro EE". Was danach nicht gleich ist, ist ein
-    anderes Geraet und wird nicht angeglichen: „Galaxy A17 5G" ist
-    nicht „Galaxy A17", „Fairphone 6+" ist nicht „Fairphone 6".
+    anderes Angebot und wird nicht angeglichen: „iPhone 15 Erneuert" ist
+    nicht „iPhone 15", „Galaxy A17 5G" ist nicht „Galaxy A17".
     """
     s = (name or "").lower()
-    s = re.sub(r"\(.*?\)", "", s)
     s = s.replace("enterprise edition", "ee")
-    s = re.sub(r"\berneuert\b", "", s)
     teile = [t for t in re.split(r"[^a-z0-9+]+", s) if t]
     while teile and teile[0] in _MARKEN:
         teile.pop(0)
