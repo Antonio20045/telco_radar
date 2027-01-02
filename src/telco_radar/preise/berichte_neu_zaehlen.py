@@ -28,12 +28,12 @@ import json
 import sys
 from pathlib import Path
 
-HIER = Path(__file__).resolve().parent
+TEILE = Path(__file__).resolve().parents[3] / "outputs" / "poc-daten" / "teile"
 STAEMME = ("vodafone", "o2", "telekom", "congstar", "tarifwelt")
 
 
 def zeilen_csv(stamm: str) -> list[dict]:
-    pfad = HIER / f"{stamm}.csv"
+    pfad = TEILE / f"{stamm}.csv"
     with pfad.open(newline="", encoding="utf-8") as fh:
         return list(csv.DictReader(fh))
 
@@ -43,7 +43,7 @@ def main() -> int:
         rows = zeilen_csv(stamm)
         mit_summe = sum(1 for z in rows
                         if (z.get("gesamtkosten_eur") or "").strip())
-        pfad = HIER / f"{stamm}.json"
+        pfad = TEILE / f"{stamm}.json"
         bericht = json.loads(pfad.read_text(encoding="utf-8"))
         alt_zeilen = bericht.get("zeilen")
         alt_summe = bericht.get("zeilen_mit_gesamtkosten")

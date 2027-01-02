@@ -26,7 +26,7 @@ nie nach data/ oder site/.
 Start im Repo-Wurzelverzeichnis:
     NO_PROXY=localhost,127.0.0.1 no_proxy=localhost,127.0.0.1 \\
       POC_CA_BUNDLE=/run/hatch/egress-tls/ca-bundle.pem \\
-      ~/workspace/telco-radar/venv/bin/python outputs/poc-daten/teile/tarifwelt_lauf.py
+      ~/workspace/telco-radar/venv/bin/python -m telco_radar.preise.tarifwelt
 Hinweis: Das alte Buendel `~/workspace/telco-radar/ca-bundle.pem` ist
 veraltet (Proxy-CA gewechselt, Abrufe schlagen mit TLS-Fehler fehl);
 das aktuelle Laufzeit-Buendel steht in `SSL_CERT_FILE`.
@@ -39,15 +39,13 @@ import json
 import logging
 import os
 import re
-import sys
 import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
-ROOT = Path(__file__).resolve().parents[3]  # teile/ liegt eine Ebene tiefer als der PoC
-sys.path.insert(0, str(ROOT / "src"))
+ROOT = Path(__file__).resolve().parents[3]
 
 import yaml  # noqa: E402
 

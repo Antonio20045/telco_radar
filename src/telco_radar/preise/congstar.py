@@ -21,7 +21,7 @@ abbrechen und melden). Der Lauf schreibt nur nach
 outputs/poc-daten/teile/, nie nach data/ oder site/.
 
 Start im Repo-Wurzelverzeichnis:
-    NO_PROXY=localhost,127.0.0.1 POC_CA_BUNDLE=~/workspace/telco-radar/ca-bundle.pem ~/workspace/telco-radar/venv/bin/python outputs/poc-daten/teile/congstar_lauf.py
+    NO_PROXY=localhost,127.0.0.1 POC_CA_BUNDLE=~/workspace/telco-radar/ca-bundle.pem ~/workspace/telco-radar/venv/bin/python -m telco_radar.preise.congstar
 Hinweis: Das Arbeitsplatz-Buendel von 07.12. ist veraltet (Proxy-CA
 inzwischen gewechselt) - am 08.12. laeuft der Abruf nur mit dem
 aktuellen Laufzeit-Buendel /run/hatch/egress-tls/ca-bundle.pem
@@ -35,14 +35,12 @@ import json
 import logging
 import os
 import re
-import sys
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "src"))
 
 import yaml  # noqa: E402
 

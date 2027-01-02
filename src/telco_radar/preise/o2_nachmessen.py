@@ -51,7 +51,7 @@ Start im Repo-Wurzelverzeichnis:
     NO_PROXY=localhost,127.0.0.1 no_proxy=localhost,127.0.0.1 \\
         POC_CA_BUNDLE=/run/hatch/egress-tls/ca-bundle.pem \\
         ~/workspace/telco-radar/venv/bin/python \\
-        outputs/poc-daten/teile/o2_nachmessen.py
+        -m telco_radar.preise.o2_nachmessen
 """
 
 from __future__ import annotations
@@ -61,18 +61,16 @@ import json
 import logging
 import os
 import re
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "src"))
 
 import yaml  # noqa: E402
 
 from telco_radar.collect.geraete import o2  # noqa: E402
-from telco_radar.collect.geraete.basis import GeraeteAbrufFehler, _gleich  # noqa: E402
+from telco_radar.collect.geraete.basis import GeraeteAbrufFehler  # noqa: E402
 from telco_radar.collect.geraete.ratenlaufzeit import (  # noqa: E402
     konfiguration,
     o2_phasen,
@@ -86,7 +84,7 @@ from telco_radar.tco_kosten import kosten_ueber  # noqa: E402
 from telco_radar.tco_model import Buendel  # noqa: E402
 
 # Nur auf dem Testrechner: Der Ausgangs-Proxy legt sein eigenes Zertifikat
-# dazwischen (siehe o2_lauf.py).
+# dazwischen (siehe o2.py).
 if os.environ.get("POC_CA_BUNDLE"):
     from telco_radar.collect import http as http_mod
 
@@ -445,7 +443,7 @@ def main() -> int:
                 luecken[grund] = luecken.get(grund, 0) + 1
     modelle = {z["geraet"] for z in zeilen}
     # Das Soll, die Young-Zaehler und die Pruefungen kommen aus dem Lauf
-    # (o2_lauf.py) - sie bleiben stehen, nur die Tabellenwerte werden neu
+    # (o2.py) - sie bleiben stehen, nur die Tabellenwerte werden neu
     # gezaehlt. Das Soll steht nie als feste Zahl hier.
     alt_bericht: dict = {}
     if BERICHT.exists():

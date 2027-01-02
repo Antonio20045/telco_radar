@@ -51,7 +51,7 @@ from telco_radar.report.html import render_site; render_site(Path('/tmp/site'), 
 | `src/telco_radar/analyze/` | Analysten, Editor, Wettbewerb, Differenzierung, CTM |
 | `src/telco_radar/lieferzeit/` | Lieferzeiten, Sammeln bis Seite an einem Ort; **Vorbild für Bereiche** |
 | `src/telco_radar/report/` | `render_site()`, Vorlagen, `style.css`, `app.js` (Vanilla JS) |
-| `preise_holen.py`, `outputs/poc-daten/` | Täglicher Preislauf und seine Ergebnisse |
+| `preise_holen.py`, `src/telco_radar/preise/` | Täglicher Preislauf; seine Ergebnisse liegen in `outputs/poc-daten/` |
 | `src/telco_radar/tco_model.py` | Rechnung der Geräte-Leitzahl |
 | `data/state/`, `data/reports/` | Bot-Daten aus Actions; `site/` ist Bauausgabe, nicht im Repo |
 

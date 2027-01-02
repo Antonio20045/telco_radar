@@ -36,7 +36,7 @@ schreiben.
 
 Start im Repo-Wurzelverzeichnis:
     ~/workspace/telco-radar/venv/bin/python \\
-        outputs/poc-daten/teile/congstar_einmalzahlung.py
+        -m telco_radar.preise.congstar_einmalzahlung
 """
 
 from __future__ import annotations

@@ -17,7 +17,7 @@ Anbietern leer.
 
 Start im Repo-Wurzelverzeichnis:
     ~/workspace/telco-radar/venv/bin/python \\
-        outputs/poc-daten/teile/zusammenfuehren.py
+        -m telco_radar.preise.zusammenfuehren
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ import json
 from datetime import date
 from pathlib import Path
 
-from zeilen import doppelte
+from .zeilen import doppelte
 
 ROOT = Path(__file__).resolve().parents[3]
 TEILE = ROOT / "outputs" / "poc-daten" / "teile"

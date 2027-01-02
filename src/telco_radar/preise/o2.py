@@ -23,7 +23,7 @@ abbrechen und melden). Der Lauf schreibt nur nach
 outputs/poc-daten/teile/, nie nach data/ oder site/.
 
 Start im Repo-Wurzelverzeichnis:
-    NO_PROXY=localhost,127.0.0.1 no_proxy=localhost,127.0.0.1 POC_CA_BUNDLE=/run/hatch/egress-tls/ca-bundle.pem ~/workspace/telco-radar/venv/bin/python outputs/poc-daten/teile/o2_lauf.py
+    NO_PROXY=localhost,127.0.0.1 no_proxy=localhost,127.0.0.1 POC_CA_BUNDLE=/run/hatch/egress-tls/ca-bundle.pem ~/workspace/telco-radar/venv/bin/python -m telco_radar.preise.o2
 """
 
 from __future__ import annotations
@@ -33,13 +33,11 @@ import json
 import logging
 import os
 import re
-import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "src"))
 
 import yaml  # noqa: E402
 

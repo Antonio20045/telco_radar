@@ -54,7 +54,7 @@ Soll-Pruefung, damit es nie wieder unbemerkt vorbeigehen kann.
 
 Start im Repo-Wurzelverzeichnis:
     ~/workspace/telco-radar/venv/bin/python \\
-        outputs/poc-daten/teile/tor.py [--ohne-abruf]
+        -m telco_radar.preise.tor [--ohne-abruf]
 
 Ergebnis: outputs/poc-daten/tor-ergebnis.json (Maschine) und
 outputs/poc-daten/tor-bericht.md (Mensch, deutsch).
@@ -73,9 +73,7 @@ import json
 import os
 import re
 import subprocess
-import sys
 import time
-import xml.etree.ElementTree as ET
 from datetime import date, datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -93,8 +91,6 @@ ERGEBNIS = AUSGABE / "tor-ergebnis.json"
 SOLL_TELEKOM = AUSGABE / "tor-soll-telekom.json"
 HEUTE = date.today().isoformat()
 
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(TEILE))
 
 import yaml  # noqa: E402
 from telco_radar.collect.geraete import (  # noqa: E402
@@ -112,9 +108,9 @@ from telco_radar.geraete_abruf import hole_fabrik, hole_fuer_anbieter  # noqa: E
 from telco_radar.geraete_model import normalisiere  # noqa: E402
 from telco_radar.tco_kosten import kosten_ueber  # noqa: E402
 
-import neu_berechnen as _nb  # noqa: E402  (_buendel/_phasen wiederverwenden)
-import o2_nachmessen as _o2nm  # noqa: E402  (bestaetigt, konfiguration)
-from zeilen import anbieter_schluessel, zeilen_schluessel  # noqa: E402
+from . import neu_berechnen as _nb  # noqa: E402  (_buendel/_phasen wiederverwenden)
+from . import o2_nachmessen as _o2nm  # noqa: E402  (bestaetigt, konfiguration)
+from .zeilen import anbieter_schluessel, zeilen_schluessel  # noqa: E402
 
 TOLERANZ = 0.01          # Cent-Toleranz bei Summenvergleichen
 PREIS_SPRUNG = 0.25      # Preisänderung über 25 % braucht einen Grund
@@ -125,11 +121,11 @@ MASSENWEGFALL = 0.30
 MASSENWEGFALL_AB_ZEILEN = 50  # darunter sagt ein Anteil nichts
 MAX_BELEG_ALTER_TAGE = 7  # ein Preisbeleg darf höchstens 7 Tage alt sein
 
-# congstar: dieselben Filter wie congstar_lauf.finde_geraete
+# congstar: dieselben Filter wie congstar.finde_geraete
 GERAET_URL_RE = re.compile(r"^https://www\.congstar\.de/geraete/[^/]+/[^/]+/$")
 AUSSCHLUSS = ("-watch-", "/airpods-", "-ipad-", "-galaxy-tab-", "-buds",
               "/anio/", "/xplora/")
-# o2: derselbe Zubehör-Filter wie o2_lauf.ist_zubehoer
+# o2: derselbe Zubehör-Filter wie o2.ist_zubehoer
 _BUENDEL_RE = re.compile(r"\bmit\b", re.IGNORECASE)
 
 LISTE_VODAFONE = (
@@ -824,7 +820,7 @@ def _sitemap_urls(text: str) -> list[str]:
 def _vodafone_liste_eintraege(text: str) -> list[dict]:
     """Geräteliste der Schnittstelle als Einträge (Name, ID,
     Hubpage), eine Zeile je virtualItemId - dieselbe Form wie der
-    Snapshot des Lesers (vodafone_lauf.geraeteliste_snapshot), damit
+    Snapshot des Lesers (vodafone.geraeteliste_snapshot), damit
     Leserliste und frische Liste vergleichbar sind."""
     try:
         daten = json.loads(text or "")
@@ -2820,7 +2816,7 @@ def _sprung_bestaetigt(zeile: dict, feld: str, daten: dict,
                 cache[url] = hole_tk(url)
             status, text = cache[url]
             if 200 <= status < 300 and "__INITIAL_STATE__" in (text or ""):
-                import telekom_lauf as _tkl
+                from . import telekom as _tkl
                 lauf = _tkl.Lauf("tor-sprung")
                 buendel = _tkl._telekom_seite(
                     text, url, zeile.get("tarif_id") or "",
