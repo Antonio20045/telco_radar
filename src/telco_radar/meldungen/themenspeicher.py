@@ -35,9 +35,13 @@ def lade_themen(stand: Path) -> list[Thema]:
     )
 
 
-def passt_zum_thema(thema: Thema, text: str) -> bool:
-    """Ob mindestens zwei Suchwörter des Themas als ganze Worte im Text stehen."""
-    text = text.lower()
+def passt_zum_thema(thema: Thema, *texte: str) -> bool:
+    """Ob mindestens zwei Suchwörter des Themas als ganze Worte darin stehen.
+
+    Ein Suchwort aus zwei Worten zählt nur innerhalb eines Textes, nicht über die
+    Grenze zwischen Überschrift und Meldung hinweg.
+    """
+    text = " | ".join(texte).lower()
     worte = [
         " ".join(str(w or "").lower().split()) for w in thema.get("keywords") or []
     ]

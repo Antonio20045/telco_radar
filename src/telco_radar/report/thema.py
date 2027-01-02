@@ -66,11 +66,8 @@ def passende_aktionen(thema: dict, promo_entries) -> list[dict]:
     for e in promo_entries or []:
         if e.get("status") != "aktiv":
             continue
-        text = (
-            f"{e.get('brand') or ''} {e.get('headline') or ''} "
-            f"{e.get('description') or ''}"
-        )
-        if passt_zum_thema(thema, text):
+        texte = [e.get(f) or "" for f in ("brand", "headline", "description")]
+        if passt_zum_thema(thema, *texte):
             passend.append(e)
     passend.sort(
         key=lambda e: (e.get("highlight") is True, e.get("score") or 0), reverse=True
