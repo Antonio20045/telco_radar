@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import re
 
+from .geraete_tco_band import _zahl
+
 _GB_IM_NAMEN = re.compile(r"(\d+(?:,\d+)?)\s*GB\b", re.I)
 _UNBEGRENZT = re.compile(r"\bunlimited\b", re.I)
 _KLAMMER = re.compile(r"\([^)]*\)")
@@ -32,11 +34,11 @@ def _bestand(tarife: dict) -> dict[tuple[str, str], float]:
     mit: dict[tuple, set] = {}
     ohne: dict[tuple, set] = {}
     for satz in tarife.values():
-        name, gb = satz.get("name") or "", satz.get("datenvolumen_gb")
+        name, gb = satz.get("name") or "", _zahl(satz.get("datenvolumen_gb"))
         if gb is None:
             continue
         ziel = mit if _MIT_SMARTPHONE in name.lower() else ohne
-        ziel.setdefault((satz.get("anbieter"), _kern(name)), set()).add(float(gb))
+        ziel.setdefault((satz.get("anbieter"), _kern(name)), set()).add(gb)
     return {k: min(v) for k, v in {**ohne, **mit}.items() if len(v) == 1}
 
 
@@ -55,7 +57,7 @@ def tarif_saetze(zeilen: list[dict], tarife: dict) -> dict[str, dict]:
         if not tarif_id or tarif_id in saetze:
             continue
         if im_namen := _GB_IM_NAMEN.search(name):
-            gb = float(im_namen.group(1).replace(",", "."))
+            gb: float | None = float(im_namen.group(1).replace(",", "."))
         elif _UNBEGRENZT.search(name):
             gb = float("inf")
         else:

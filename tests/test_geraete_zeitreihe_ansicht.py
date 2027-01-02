@@ -29,6 +29,7 @@ import pytest
 import yaml
 from tarifleiter_testbestand import mit_leiter
 
+from telco_radar import rechenweise
 from telco_radar.geraete_config import lade_katalog, lade_quellen
 from telco_radar.report import geraete_view, geraete_zeitreihe
 from telco_radar.report.geraete_luecken import fehlzeilen
@@ -230,6 +231,7 @@ def _baue(tmp_path: pathlib.Path):
                 "abgerufen_am": tag,
                 "zustand": "neu",
                 "gesamt": round(1.0 + 24 * 20.0 + 24 * rate, 2),
+                "rechenweise": rechenweise.fuer_anbieter(b["anbieter"]),
                 "sku_id": b["sku_id"].replace("schwarz", farbe),
             }
         )

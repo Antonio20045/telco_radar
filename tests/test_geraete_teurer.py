@@ -156,7 +156,9 @@ def test_seite_zeigt_acht_zeilen_und_den_rest_hinter_einem_klick(tmp_path, monke
         for i in range(11)
     ]
     monkeypatch.setattr(
-        gt, "listen", lambda g: {"tarif": [], "geraet": zeilen, "schwelle": 10.0}
+        gt,
+        "listen",
+        lambda g: {"tarif": zeilen[:2], "geraet": zeilen, "schwelle": 10.0},
     )
     site = test_geraete_seite._baue(tmp_path)
     s = BeautifulSoup(
@@ -167,8 +169,8 @@ def test_seite_zeigt_acht_zeilen_und_den_rest_hinter_einem_klick(tmp_path, monke
     assert len(teil.select(":scope > ol > li")) == 8
     assert teil.select_one("details.gx-mehr summary").get_text() == "Alle 11 zeigen"
     assert len(teil.select("details.gx-mehr li")) == 3
-    assert s.select_one(".gx-held .gx-art--tarif b").get_text() == "0"
-    assert s.select_one("#teuer > div.gx-art--tarif .gx-leer") is not None
+    assert s.select_one(".gx-held .gx-art--tarif b").get_text() == "2"
+    assert len(s.select("#teuer > div.gx-art--tarif li")) == 2
 
 
 def _karte_m(anbieter, band, gesamt):

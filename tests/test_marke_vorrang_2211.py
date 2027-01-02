@@ -61,7 +61,9 @@ def _paar(tmp_path, feld):
     g = geraete_view.aufbereiten(
         state, lade_quellen(root), lade_katalog(root), heute=HEUTE
     )
-    a = geraete_zeitreihe.aufbereiten(state, g["tco"], heute=HEUTE)
+    a = geraete_zeitreihe.aufbereiten(
+        state, basis.nur_historie(g["tco"]), heute=HEUTE
+    )
     return next(
         p
         for p in a["paare"]

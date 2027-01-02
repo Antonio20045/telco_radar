@@ -237,6 +237,11 @@ def _heutige_zeilen(
     for b in tabelle:
         if not notbremse.zaehlt(notbremse.felder_aus_satz(b, heute)):
             continue
+        try:
+            date.fromisoformat(b.get("abgerufen_am") or "")
+        except ValueError:
+            log.warning("Zeitreihe: %s ohne lesbares Abrufdatum", b.get("id"))
+            continue
         messung = {"satz": b, "stand": b}
         zeile = {
             **b,

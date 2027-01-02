@@ -280,8 +280,8 @@ def _luecken_satz(
             gross = (date.fromisoformat(jetzt) - date.fromisoformat(davor)).days
             if gross > schwelle_tage or any(davor < t < jetzt for t in messtage):
                 eigene.append(
-                    f"{name} {_tag_monat(davor)}–{_tag_monat(jetzt)} nicht gemessen, "
-                    f"zuletzt erfolgreich beobachtet am {_tag_monat(davor)}"
+                    f"{name} {_tag_monat(davor)}–{_tag_monat(jetzt)} ohne "
+                    f"gespeicherten Preis, letzter Punkt davor am {_tag_monat(davor)}"
                 )
         danach = [t for t in messtage if t > tage[-1]]
         if anbieter in weg:
@@ -300,11 +300,11 @@ def _luecken_satz(
             saetze.append(f"{name}: {mehr} frühere Lücken")
     if not saetze:
         return ""
-    text = "Gepunktet: echte Messlücke – " + "; ".join(saetze) + "."
+    text = "Gepunktet: kein Preis im Verlauf – " + "; ".join(saetze) + "."
     if len(saetze) <= LUECKEN_OFFEN:
         return f"<p class='gr-erklaer gr-zr-luecken-hinweis'>{text}</p>"
     return (
         "<details class='gr-erklaer gr-zr-luecken-hinweis'>"
-        f"<summary>Messlücken ({len(saetze)}), gepunktet gezeichnet</summary>"
+        f"<summary>Lücken im Verlauf ({len(saetze)}), gepunktet gezeichnet</summary>"
         f"<p>{text}</p></details>"
     )
