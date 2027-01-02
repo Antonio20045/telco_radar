@@ -9,12 +9,14 @@ from __future__ import annotations
 from .tarif_model import Preisphase
 
 
-def preise_im_monat(phasen: list[Preisphase], monat: int) -> int:
-    """Wie viele Phasen einen Preis für `monat` nennen."""
-    return sum(
-        p.von_monat <= monat and (p.bis_monat is None or monat <= p.bis_monat)
-        for p in phasen
-    )
+def monate_ohne_eindeutigen_preis(phasen: list[Preisphase], h: int) -> list[int]:
+    """Die Monate 1 bis `h`, für die nicht genau eine Phase einen Preis nennt."""
+    nennungen = [0] * (h + 1)
+    for p in phasen:
+        bis = h if p.bis_monat is None else min(p.bis_monat, h)
+        for monat in range(max(p.von_monat, 1), bis + 1):
+            nennungen[monat] += 1
+    return [monat for monat in range(1, h + 1) if nennungen[monat] != 1]
 
 
 def spannen(monate: list[int]) -> list[str]:

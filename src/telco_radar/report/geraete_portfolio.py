@@ -349,15 +349,13 @@ def hersteller(
     state_dir,
     tco: dict,
     katalog,
-    tarifbestand,
+    messungen: dict | None,
     heute: str,
     erfassung_roh: dict[str, str] | None = None,
 ) -> dict:
     """Die Herstellergrafik samt Portfolio-Ansicht (Schlüssel `portfolio`) - ein
     Aufruf für die Seite, damit `geraete_view` nicht wächst."""
-    herstellergrafik = geraete_hersteller.ansicht(
-        state_dir, tco, katalog, tarifbestand, heute
-    )
+    herstellergrafik = geraete_hersteller.aufbereiten(messungen, tco, katalog, heute)
     return {
         **herstellergrafik,
         "portfolio": ansicht(state_dir, tco, katalog, heute, erfassung_roh),

@@ -21,13 +21,13 @@ WURZEL = Path(__file__).resolve().parents[1]
 DATEN = Path("outputs") / "poc-daten"
 RECHNEN = ("neu_berechnen", "berichte_neu_zaehlen", "zusammenfuehren")
 ECHT = ("zeilen", *RECHNEN)
-LESER = ("vodafone_lauf", "o2_lauf", "o2_nachmessen", "telekom_browser",
-         "congstar_lauf", "congstar_einmalzahlung", "tarifwelt_lauf")
+LESER = ("vodafone", "o2", "o2_nachmessen", "telekom_browser",
+         "congstar", "congstar_einmalzahlung", "tarifwelt")
 ANBIETER = {"vodafone": "Vodafone", "o2": "o2", "telekom": "Telekom",
             "congstar": "congstar", "tarifwelt": "Saturn/MediaMarkt · o2-Netz"}
 GESTERN, HEUTE = "2026-12-19", "2026-12-20"
-ALLE_LESER = ("vodafone_lauf", "o2_lauf", "telekom_browser --erneut",
-              "congstar_lauf", "tarifwelt_lauf")
+ALLE_LESER = ("vodafone", "o2", "telekom_browser --erneut",
+              "congstar", "tarifwelt")
 
 # Führt das echte Skript aus, mit dem Wegwerf-Repo als Wurzel.
 STARTER = """from importlib.machinery import SourceFileLoader
@@ -36,7 +36,7 @@ exec(SourceFileLoader("echt", {pfad!r}).get_code("echt"), globals())
 KOPF = """import json, os, sys, time
 from pathlib import Path
 PLAN = json.loads(os.environ["TEST_PLAN"])
-HIER = Path(__file__).resolve().parent
+TEILE = Path("outputs", "poc-daten", "teile").resolve()
 """
 LESER_ERSATZ = KOPF + """
 ich = " ".join([Path(__file__).stem, *sys.argv[1:]])
@@ -44,16 +44,16 @@ stamm = ich.split("_")[0]
 if ich == PLAN["haengt"]:
     time.sleep(30)
 if ich in PLAN["scheitert"]:
-    (HIER / f"{stamm}.csv").write_text("halb geschrieben")
+    (TEILE / f"{stamm}.csv").write_text("halb geschrieben")
     sys.exit(1)
 for endung in ("csv", "json"):
-    frisch = HIER.parents[2] / "frisch" / f"{stamm}.{endung}"
-    (HIER / frisch.name).write_bytes(frisch.read_bytes())
+    frisch = TEILE.parents[2] / "frisch" / f"{stamm}.{endung}"
+    (TEILE / frisch.name).write_bytes(frisch.read_bytes())
 """
 TOR_ERSATZ = KOPF + """
 if PLAN["tor"] is None:
     sys.exit(1)
-(HIER.parent / "tor-ergebnis.json").write_text(json.dumps(PLAN["tor"]))
+(TEILE.parent / "tor-ergebnis.json").write_text(json.dumps(PLAN["tor"]))
 sys.exit(1 if PLAN["tor"]["gescheiterte_anbieter"] else 0)
 """
 SEITE_ERSATZ = KOPF + """
@@ -111,19 +111,21 @@ def vorlage(tmp_path_factory):
     repo = tmp_path_factory.mktemp("preislauf") / "repo"
     teile = repo / DATEN / "teile"
     bericht = repo / "src" / "telco_radar" / "report"
-    for ordner in (teile, bericht, repo / "frisch"):
+    preise = bericht.parent / "preise"
+    for ordner in (teile, bericht, preise, repo / "frisch"):
         ordner.mkdir(parents=True)
     (repo / "preise_holen.py").write_text(
         STARTER.format(pfad=str(WURZEL / "preise_holen.py")))
     for name in ECHT:
-        (teile / f"{name}.py").write_text(STARTER.format(
-            pfad=str(WURZEL / DATEN / "teile" / f"{name}.py")))
+        (preise / f"{name}.py").write_text(STARTER.format(
+            pfad=str(WURZEL / "src" / "telco_radar" / "preise" / f"{name}.py")))
     for name in LESER:
-        (teile / f"{name}.py").write_text(LESER_ERSATZ)
-    (teile / "tor.py").write_text(TOR_ERSATZ)
+        (preise / f"{name}.py").write_text(LESER_ERSATZ)
+    (preise / "tor.py").write_text(TOR_ERSATZ)
     (bericht.parent / "__init__.py").write_text(
         PAKET.format(pfad=str(WURZEL / "src" / "telco_radar")))
     (bericht / "__init__.py").write_text("")
+    (preise / "__init__.py").write_text("")
     (bericht / "bauen.py").write_text(SEITE_ERSATZ)
     for stamm in ANBIETER:
         _schreibe_teil(teile, stamm, [
@@ -131,7 +133,7 @@ def vorlage(tmp_path_factory):
         _schreibe_teil(repo / "frisch", stamm, [
             _zeile(stamm, f, HEUTE, "89.0") for f in ("schwarz", "weiss")])
     for name in RECHNEN:
-        subprocess.run([sys.executable, str(teile / f"{name}.py")], cwd=repo,
+        subprocess.run([sys.executable, "-m", f"telco_radar.preise.{name}"], cwd=repo,
                        check=True, capture_output=True,
                        env=_umgebung(PYTHONPATH=str(repo / "src")))
     # Das Ergebnis von gestern darf nie als das von heute gelten.
@@ -209,7 +211,7 @@ def test_ohne_befund_sind_alle_preise_von_heute(lauf):
 
 
 @pytest.mark.parametrize("leser, stamm", [
-    ("o2_lauf", "o2"),
+    ("o2", "o2"),
     ("telekom_browser --young --erneut", "telekom"),
     ("congstar_einmalzahlung", "congstar"),
 ])
@@ -220,7 +222,7 @@ def test_scheitert_ein_leser_bleibt_nur_sein_anbieter_von_gestern(
 
 
 def test_haengt_ein_leser_bleibt_nur_sein_anbieter_von_gestern(lauf):
-    code, ausgabe = lauf(haengt="vodafone_lauf", start=(
+    code, ausgabe = lauf(haengt="vodafone", start=(
         "-c", "import preise_holen as p; p.SCHRITT_LIMIT_SEKUNDEN = 8; "
         "raise SystemExit(p.main())"))
     _nur_dieser_bleibt_alt(lauf, code, ausgabe, "vodafone")
@@ -295,7 +297,7 @@ def test_geaenderte_rechenregel_haelt_alte_zeilen_nicht_auf(lauf):
     subprocess.run(["git", "-c", "user.name=Test", "-c",
                     "user.email=test@example.invalid", "commit", "-qam", "x"],
                    cwd=lauf.repo, check=True, env=_umgebung())
-    code, ausgabe = lauf(scheitert=["o2_lauf"])
+    code, ausgabe = lauf(scheitert=["o2"])
     _nur_dieser_bleibt_alt(lauf, code, ausgabe, "o2")
     assert {z["gesamtkosten_eur"] for z in _tabelle(lauf.repo)
             if z["anbieter"] == "o2"} == {richtig}
@@ -313,7 +315,7 @@ def test_jeder_lauf_bewahrt_seine_tabelle_unter_dem_messtag_auf(lauf):
     gestern.parent.mkdir()
     gestern.write_text("Preise von gestern")
     # Ein Anbieter auf altem Stand ändert nichts am Messtag der Tabelle.
-    code, ausgabe = lauf(scheitert=["o2_lauf"])
+    code, ausgabe = lauf(scheitert=["o2"])
     assert code == 3, ausgabe
     assert _verlauf(lauf.repo) == {
         GESTERN: b"Preise von gestern",

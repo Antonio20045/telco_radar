@@ -7,7 +7,7 @@ Darum: die Seite im echten Browser oeffnen, nach unten blättern, bis die
 Liste voll ist, dann je Modell die Produktseite je Tarif
 (XS=MF_17779, S=MF_17785, M=MF_17791, L=MF_17797, XL=MF_17803) laden
 und `window.__INITIAL_STATE__` lesen - dieselbe Auswertung wie
-`telekom_lauf.py` (`_telekom_seite`, `_varianten_luecken`,
+`telekom.py` (`_telekom_seite`, `_varianten_luecken`,
 `zeile_fuer_tabelle`, `kosten_ueber`). Was fehlt, steht als benannte
 Luecke in der Tabelle, nie als 0. Die Produktseiten werden aus der
 rohen Antwort gelesen (`response.body()`), nicht aus dem
@@ -60,7 +60,7 @@ Start im Repo-Wurzelverzeichnis:
     NO_PROXY=localhost,127.0.0.1 no_proxy=localhost,127.0.0.1 \\
         POC_CA_BUNDLE=/run/hatch/egress-tls/ca-bundle.pem \\
         ~/workspace/telco-radar/venv/bin/python \\
-        outputs/poc-daten/teile/telekom_browser.py [--young] [...]
+        -m telco_radar.preise.telekom_browser [--young] [...]
 """
 
 from __future__ import annotations
@@ -78,17 +78,14 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "outputs" / "poc-daten" / "teile"))
 
-import yaml  # noqa: E402
 
 from telco_radar.collect.geraete.basis import GeraeteAbrufFehler  # noqa: E402
 from telco_radar.collect.geraete import telekom  # noqa: E402
 from telco_radar.collect.http import BROWSER_UA  # noqa: E402
 from telco_radar.collect.schutz import CHALLENGE_MARKEN, ist_challenge  # noqa: E402
 from telco_radar.geraete_model import device_id  # noqa: E402
-from telekom_lauf import (  # noqa: E402
+from .telekom import (  # noqa: E402
     AUSGABE,
     KATEGORIE_URL,
     MODELLE_SOLL,
@@ -367,7 +364,7 @@ def schreibe(
         # Zaehler mit den Einmalzahlungs-Zeilen mit Summe. Fehlt das
         # Feld, ist die Probe nicht zaehlbar und der Lauf ROT - genau
         # das war Befund 1 des Beweis-Laufs vom 11.12.2026: Der
-        # Browser-Leser schrieb den Zaehler nie, nur telekom_lauf.py
+        # Browser-Leser schrieb den Zaehler nie, nur telekom.py
         # tat es, und der laeuft im Tages-Lauf nicht.
         "summen_probe_einmal_zeilen": summen_probe_einmal_zeilen,
         "luecken": luecken_zusammenfuehren(

@@ -33,6 +33,6 @@ Auf dem eigenen Rechner reicht `make einrichten`, danach prüft `make pruefen` a
 |---|---|
 | `config/` | Quellen, Geräte, Einstellungen |
 | `src/telco_radar/` | das Programm |
-| `preise_holen.py`, `outputs/poc-daten/` | der tägliche Preislauf und seine Ergebnisse |
+| `preise_holen.py`, `src/telco_radar/preise/` | der tägliche Preislauf; seine Ergebnisse liegen in `outputs/poc-daten/` |
 | `data/` | gesammelte Daten; nur die Läufe schreiben hier |
 | `tests/` | automatische Prüfungen |
