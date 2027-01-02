@@ -23,9 +23,9 @@
 - `ci.yml` läuft bei Pull Request gegen `main`, bei `merge_group`, von Hand (`workflow_dispatch`) und nachts (`schedule`, 90 min); Pflicht-Check ist der Job `test`, inklusive der Chromium-Browsertests. Zweig pushen, PR gegen `main` öffnen, grüne CI abwarten, `gh pr merge --squash` — das ist Regel, aber technisch nicht erzwungen (Freigabe Antonio, 03.11.2026). Die volle Testsuite läuft in der CI, lokal nur die betroffenen Testdateien. Die Bot-Workflows `radar` und `preise-taeglich` pushen ihre Daten weiter direkt auf `main`.
 
 ## Preise (`preise-taeglich.yml`, täglich 01:17 UTC)
-- `preise_holen.py` holt die Preise, rechnet sie je Anbieter nach (`preise/neu_berechnen.py`), gleicht sie mit dem letzten Stand ab (`preise/abgleich.py`), baut `outputs/poc-daten/tabelle-alle.csv` und die Seite. Dauer rund drei Stunden, Job-Timeout 300 min.
+- `python -m telco_radar.preise.tageslauf` holt die Preise, rechnet sie je Anbieter nach (`preise/neu_berechnen.py`), gleicht sie mit dem letzten Stand ab (`preise/abgleich.py`), baut `outputs/poc-daten/tabelle-alle.csv` und die Seite. Dauer rund drei Stunden, Job-Timeout 300 min.
 - `scripts/daten_ablegen.sh` committet nur `outputs/poc-daten/` und holt vor dem Push den neuesten Stand. Nur wenn neue Daten abgelegt sind, startet der Lauf `publish-site.yml`.
-- Scheitert ein Leser oder stimmt eine Rechnung nicht, behält nur dieser seinen letzten Stand samt altem Datum; der Lauf veröffentlicht die anderen und endet rot (Exit 3 von `preise_holen.py`). Exit 1 heißt: nichts Brauchbares, nichts abgelegt.
+- Scheitert ein Leser oder stimmt eine Rechnung nicht, behält nur dieser seinen letzten Stand samt altem Datum; der Lauf veröffentlicht die anderen und endet rot (Exit 3 von `preise/tageslauf.py`). Exit 1 heißt: nichts Brauchbares, nichts abgelegt.
 - Ein Angebot, das heute fehlt, verschwindet, wenn der Shop sein Gerät und seinen Tarif zeigt, nur nicht mehr zusammen. Konnte der Leser es nur nicht lesen, bleibt es höchstens 7 Tage mit altem Datum stehen. Verliert ein Anbieter über 30 % seiner Zeilen an einem Tag, gilt kein gemeldeter Wegfall, und der Lauf endet rot.
 - Warum etwas stehen blieb, steht im Protokoll des Laufs (Schritte „… abgleichen“ und Zeilen `::warning::`).
 

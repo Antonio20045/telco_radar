@@ -40,7 +40,7 @@ aber 39,99 € (Neuabruf 11.12.2026, beide Geräte, 36 Raten; die 0,00 € stand
 Tabelle vom 09.12. und war nie gemessen). Eine Fußnote belegt den berechneten
 Anschlusspreis eines anderen Tarifs also nie. Darum leitet
 ``abgeleiteter_anschluss`` nichts mehr ab: Der Anschlusspreis kommt nur noch aus
-der Messung der eigenen Seite (o2_nachmessen.py), sonst bleibt die benannte
+der Messung der eigenen Seite (`preise.o2`), sonst bleibt die benannte
 Lücke „Anschlusspreis".
 """
 

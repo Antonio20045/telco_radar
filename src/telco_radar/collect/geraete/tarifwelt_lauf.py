@@ -201,6 +201,22 @@ def vergleichbare_tarife(liste: list[dict], leiter_gb) -> list[dict]:
     )
 
 
+def aussortierte(
+    liste: list[dict], tarife: list[dict], wo: str
+) -> list[tuple[str, str]]:
+    """Je Tarif der Liste, der nicht unter `tarife` ist, eine benannte Lücke."""
+    bleibt = {t["tarif_id"] for t in tarife}
+    gruende = {}
+    for satz in liste:
+        if satz["tarif_id"] in bleibt:
+            continue
+        grund = unvergleichbar_grund(satz)
+        if grund is None and tarifwelt.anbieter_zeile(satz.get("netz")) is None:
+            grund = "unbekanntes Netz"
+        gruende.setdefault(satz["tarif_id"], f"aussortiert: {grund or 'kein Band'}")
+    return [(f"{wo} {tarif_id}", grund) for tarif_id, grund in gruende.items()]
+
+
 def plain_halter(buendel: list[dict]) -> dict[tuple[str, str, str], set[str]]:
     """(Anbieterzeile, SKU, normierter Tarifname) -> Tarif-IDs, die diesen Namen im
     Bestand (`TcoDB.buendel()`) schon OHNE Zusatz tragen. Daran haengt die
@@ -298,6 +314,7 @@ def lies_modell(
             lauf.luecken.append((f"{modell_id} {speicher} GB", f"Tarifliste: {fehler}"))
             continue
         tarife = vergleichbare_tarife(liste, leiter_gb)
+        lauf.luecken += aussortierte(liste, tarife, f"{modell_id} {speicher} GB")
         if not tarife:
             lauf.luecken.append((f"{modell_id} {speicher} GB", "keine Tarife"))
             continue
@@ -390,11 +407,6 @@ def _lies_zeile(
             "Young" if "young" in (satz["tarif_name"] or "").lower() else None
         ),
     )
-    # Die Shop-Summen als Felder ans Buendel - sie gehoeren nicht ins
-    # Rechenmodell, sondern in die Tabelle, wo das Tor sie gegen unsere
-    # Summe prueft (`tarifwelt_pruefung` hat sie schon verglichen).
-    buendel.shop_einmal_summe = satz.get("einmal_summe_shop")
-    buendel.shop_monat_summe = satz.get("monat_summe_shop")
     lauf.buendel.append(buendel)
 
 

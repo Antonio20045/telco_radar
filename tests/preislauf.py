@@ -57,11 +57,11 @@ def antwort(name: str) -> str:
     return pfad.read_text(encoding="utf-8")
 
 
-# Was der Preislauf je Anbieter nacheinander ausführt (`LESER` in preise_holen.py).
+# Was der Preislauf je Anbieter nacheinander ausführt (`LESER` in preise/tageslauf.py).
 SCHRITTE = {
     "vodafone": ("vodafone",),
-    "o2": ("o2", "o2_nachmessen"),
-    "congstar": ("congstar", "congstar_einmalzahlung"),
+    "o2": ("o2",),
+    "congstar": ("congstar",),
     "tarifwelt": ("tarifwelt",),
 }
 
