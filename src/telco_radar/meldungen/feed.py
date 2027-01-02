@@ -17,7 +17,7 @@ VOLLTEXT_MINDESTLAENGE = 1200
 _BILD_IM_TEXT = re.compile(r'<img[^>]+src=["\']([^"\']+)', re.I)
 
 
-def lies_feed(roh: bytes, jetzt: datetime, hoechstens: int) -> list[Fund]:
+def lies_feed(roh: bytes, hoechstens: int) -> list[Fund]:
     """Die ersten Einträge; ``ValueError``, wenn das kein Feed ist."""
     feed = feedparser.parse(roh)
     if feed.bozo and not feed.entries:
@@ -32,7 +32,7 @@ def lies_feed(roh: bytes, jetzt: datetime, hoechstens: int) -> list[Fund]:
             Fund(
                 titel,
                 link,
-                _datum(eintrag, link, jetzt),
+                _datum(eintrag, link),
                 anreisser[:ANREISSER_LAENGE],
                 _bild(eintrag),
                 _volltext(eintrag, anreisser),
@@ -47,14 +47,17 @@ def _text(roh: str | None) -> str:
     return BeautifulSoup(roh, "html.parser").get_text(" ", strip=True)
 
 
-def _datum(eintrag: Any, link: str, jetzt: datetime) -> datetime | None:
+def _datum(eintrag: Any, link: str) -> datetime | None:
     for feld in ("published", "updated"):
-        if gelesen := eintrag.get(f"{feld}_parsed"):
-            return datetime.fromtimestamp(timegm(gelesen), UTC)
+        try:
+            if gelesen := eintrag.get(f"{feld}_parsed"):
+                return datetime.fromtimestamp(timegm(gelesen), UTC)
+        except (ValueError, OverflowError):
+            continue
     for feld in ("published", "updated"):
         if datum := lies_datum(eintrag.get(feld) or ""):
             return datum
-    datum, mit_tag = datum_aus_link(link, jetzt)
+    datum, mit_tag = datum_aus_link(link)
     return datum if mit_tag else None
 
 

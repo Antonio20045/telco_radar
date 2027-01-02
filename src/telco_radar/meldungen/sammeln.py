@@ -129,7 +129,7 @@ def _lies(
     quelle = auftrag.quelle
     if quelle.kind in ("rss", "trade_press"):
         hoechstens = int(http.get("max_entries_per_feed") or 60)
-        return _lies_feed(quelle, zugang, jetzt, hoechstens)
+        return _lies_feed(quelle, zugang, hoechstens)
     if quelle.kind == "json_api":
         roh = zugang.hole(quelle).content
         return lies_schnittstelle(roh, quelle.url, quelle.link_template)
@@ -142,17 +142,15 @@ def _lies(
     return lies_presseseite(seite, quelle, auftrag.betreiber, jetzt, hoechstens)
 
 
-def _lies_feed(
-    quelle: Source, zugang: Zugang, jetzt: datetime, hoechstens: int
-) -> list[Fund]:
+def _lies_feed(quelle: Source, zugang: Zugang, hoechstens: int) -> list[Fund]:
     """Manche Server schicken statt des Feeds ab und zu eine Webseite."""
     for versuch in range(1, FEED_VERSUCHE):
         try:
-            return lies_feed(zugang.hole(quelle).content, jetzt, hoechstens)
+            return lies_feed(zugang.hole(quelle).content, hoechstens)
         except ValueError as exc:
             log.info("%s ist kein Feed (%s), neuer Versuch", quelle.url, exc)
             time.sleep(_PAUSE_VOR_NEUEM_VERSUCH * versuch)
-    return lies_feed(zugang.hole(quelle).content, jetzt, hoechstens)
+    return lies_feed(zugang.hole(quelle).content, hoechstens)
 
 
 def _auftraege(cfg: Config) -> list[Auftrag]:

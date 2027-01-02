@@ -14,7 +14,7 @@ from typing import Any
 from urllib.parse import urljoin
 
 from .datum import lies_datum
-from .fund import ANREISSER_LAENGE, Fund, ohne_marken
+from .fund import ANREISSER_LAENGE, Fund, Satz, feld, ohne_marken
 
 HOECHSTENS = 40
 _GELESEN_HOECHSTENS = 400
@@ -54,16 +54,14 @@ _KEIN_TITEL = {
 }
 _OHNE_DATUM = datetime(1970, 1, 1, tzinfo=UTC)
 
-_Satz = dict[str, Any]
-
 
 def lies_schnittstelle(roh: bytes, adresse: str, vorlage: str | None) -> list[Fund]:
     """Die neuesten Meldungen; ``vorlage`` baut den Link aus Feldern des Satzes."""
     funde = []
     for satz in _saetze(json.loads(roh))[:_GELESEN_HOECHSTENS]:
-        anreisser = ohne_marken(unescape(_feld(satz, _ANREISSER)))
-        titel = unescape(_feld(satz, _TITEL, _KEIN_TITEL)) or anreisser
-        link = _aus_vorlage(satz, vorlage) or _feld(satz, _LINK)
+        anreisser = ohne_marken(unescape(feld(satz, _ANREISSER)))
+        titel = unescape(feld(satz, _TITEL, _KEIN_TITEL)) or anreisser
+        link = _aus_vorlage(satz, vorlage) or feld(satz, _LINK)
         if titel and link:
             link = urljoin(urljoin(adresse, "/"), link)
             kurz = anreisser[:ANREISSER_LAENGE]
@@ -72,33 +70,19 @@ def lies_schnittstelle(roh: bytes, adresse: str, vorlage: str | None) -> list[Fu
     return funde[:HOECHSTENS]
 
 
-def _feld(
-    satz: _Satz, namen: tuple[str, ...], nicht: set[str] | frozenset[str] = frozenset()
-) -> str:
-    """Der erste Text unter diesen Namen, auch in ``rendered`` oder ``fields``."""
-    for name in namen:
-        wert = satz.get(name)
-        if isinstance(wert, dict):
-            wert = ohne_marken(str(wert.get("rendered") or ""))
-        if isinstance(wert, str) and wert.strip() and wert.strip().lower() not in nicht:
-            return wert.strip()
-    innen = satz.get("fields")
-    return _feld(innen, namen, nicht) if isinstance(innen, dict) else ""
-
-
-def _aus_vorlage(satz: _Satz, vorlage: str | None) -> str:
+def _aus_vorlage(satz: Satz, vorlage: str | None) -> str:
     try:
         return vorlage.format_map(satz) if vorlage else ""
     except (KeyError, IndexError):
         return ""
 
 
-def _datum(satz: _Satz) -> datetime | None:
-    teile = (satz.get(k) or satz.get(k.title()) for k in ("day", "month", "year"))
-    return lies_datum(_feld(satz, _DATUM) or " ".join(map(str, teile)))
+def _datum(satz: Satz) -> datetime | None:
+    teile = (satz.get(k) for k in ("day", "month", "year"))
+    return lies_datum(feld(satz, _DATUM) or " ".join(map(str, teile)))
 
 
-def _saetze(antwort: Any) -> list[_Satz]:
+def _saetze(antwort: Any) -> list[Satz]:
     """Die Meldungen der Antwort: eine Liste, bekannt benannt oder tief vergraben."""
     if isinstance(antwort, dict):
         for name in _LISTEN:
@@ -107,26 +91,23 @@ def _saetze(antwort: Any) -> list[_Satz]:
                 break
     if isinstance(antwort, list) and (direkt := _nur_saetze(antwort)):
         return direkt
-    je_titel: dict[str, _Satz] = {}
+    je_titel: dict[str, Satz] = {}
     for satz in _vergrabene(antwort):
-        je_titel.setdefault(_feld(satz, _TITEL) or str(id(satz)), satz)
+        je_titel.setdefault(feld(satz, _TITEL), satz)
     return list(je_titel.values())
 
 
-def _nur_saetze(liste: list[Any]) -> list[_Satz]:
+def _nur_saetze(liste: list[Any]) -> list[Satz]:
     return [s for s in liste if isinstance(s, dict)]
 
 
-def _vergrabene(knoten: Any) -> Iterator[_Satz]:
-    """Sucht Listen, deren Sätze mindestens zur Hälfte einen Titel tragen."""
+def _vergrabene(knoten: Any) -> Iterator[Satz]:
+    """Sucht in die Tiefe nach Sätzen mit Titel."""
     if isinstance(knoten, dict):
         for wert in knoten.values():
             yield from _vergrabene(wert)
     elif isinstance(knoten, list):
-        saetze = _nur_saetze(knoten)
-        mit_titel = sum(any(t in s for t in _TITEL) for s in saetze)
-        if saetze and mit_titel >= max(1, len(saetze) // 2):
-            yield from saetze
-            return
-        for wert in knoten:
+        saetze = [s for s in _nur_saetze(knoten) if feld(s, _TITEL)]
+        yield from saetze
+        for wert in [] if saetze else knoten:
             yield from _vergrabene(wert)

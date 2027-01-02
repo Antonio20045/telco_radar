@@ -24,7 +24,7 @@ import yaml
 from bs4 import BeautifulSoup
 
 from telco_radar import pipeline
-from telco_radar.collect import http, newsroom_js
+from telco_radar.collect import http, newsroom_js, quellenabruf
 from telco_radar.config import load_config
 from telco_radar.meldungen import SeenStore
 from telco_radar.report import geraete_bewegung
@@ -241,6 +241,8 @@ def test_eine_feed_meldung_kommt_mit_allen_angaben_an(wurzel, netz):
         ("", "/DE/2026/20261126_Netz.html", "2026-11-26"),
         ("", "/2026/11/26/meldung", "2026-11-26"),
         ("", "/news/2026-11-26-meldung", "2026-11-26"),
+        ("", "/2026/11/meldung", None),
+        ("", "/2026/11/20261126_x", "2026-11-26"),
         ("", "/artikel/261126", None),
         ("", "/id/20261199.html", None),
         ("", "/nr/202611261234", None),
@@ -308,6 +310,24 @@ def test_ein_atom_feed_ohne_erscheinungsdatum_traegt_die_aenderung(wurzel, netz)
         "<updated>2026-11-28T08:00:00Z</updated></entry></feed>"
     )
     assert [_datum(m) for m in _sammle(wurzel).neu] == ["2026-11-28"]
+
+
+def test_ein_feed_mit_kleinen_schreibfehlern_wird_trotzdem_gelesen(wurzel, netz):
+    """Sequans schickt eine Leerzeile vor dem ersten Zeichen."""
+    _einrichten(wurzel, FEED)
+    netz[FEED] = "\n" + _feed({})
+    assert _sammle(wurzel).titel() == [TITEL]
+
+
+@pytest.mark.parametrize("datum", ["0000-00-00 00:00:00", "0001-01-01T00:00:00+05:00"])
+def test_ein_unmoegliches_datum_kostet_nicht_den_ganzen_feed(wurzel, netz, datum):
+    """Redaktionssysteme schreiben so ein leeres Datum."""
+    _einrichten(wurzel, FEED)
+    netz[FEED] = _feed({"titel": "A", "datum": datum}, {"titel": "B", "datum": _vor(1)})
+    assert [(m.title, _datum(m)) for m in _sammle(wurzel).neu] == [
+        ("A", None),
+        ("B", "2026-11-30"),
+    ]
 
 
 def test_ein_feed_wird_nur_bis_zur_eingestellten_menge_gelesen(wurzel, netz):
@@ -537,6 +557,28 @@ def test_ein_vorangestelltes_datum_verschwindet_aus_dem_titel(
     assert _sammle(wurzel).titel() == [bleibt + titel]
 
 
+def test_eine_karte_erbt_nichts_von_ihren_nachbarn(wurzel, netz):
+    """Sonst trägt jede Meldung das Datum im Kopf der Seite und gilt als frisch."""
+    _einrichten(wurzel, newsroom={"item_selector": ".k"})
+    karten = (
+        '<section class="k"><a href="/a">Diese Meldung nennt kein Datum</a></section>'
+        '<a class="k" href="/b">Auch diese Meldung nennt keins</a>'
+    )
+    netz[NEWSROOM] = f"<div><h2>News</h2>1 Dec 2026 {karten}</div>"
+    assert [_datum(m) for m in _sammle(wurzel).neu] == [None, None]
+
+
+def test_ein_unlesbares_feld_kostet_nur_dieses_feld(wurzel, netz):
+    _einrichten(wurzel, newsroom={})
+    gut = VERSTECKT["articles"][0]
+    kaputt = {"title": "Ohne Datum", "link": "/b", "curator": 5, "description": {}}
+    fremd = {"title": "Von anderswo", "link": "https://fremd.test/a"}
+    saetze = [{"title": 7, "link": "/c"}, fremd, kaputt, gut]
+    netz[NEWSROOM] = _als_attribut({"articles": saetze, "fuell": "x" * 200})
+    gefunden = [(m.title, _datum(m)) for m in _sammle(wurzel).gefunden]
+    assert gefunden == [("Ohne Datum", None), (TITEL, "2026-11-28")]
+
+
 def test_eine_doppelt_verlinkte_meldung_zaehlt_einmal(wurzel, netz):
     """Bild und Titel führen oft zum selben Artikel; gelesen werden nur die ersten."""
     _einrichten(wurzel, newsroom={}, http={"max_links_per_newsroom": 3})
@@ -622,12 +664,19 @@ def test_nach_monaten_gruppierte_meldungen_kommen_alle_an(wurzel, netz):
         ),
         ({"title": "Read more", "description": f"<b>{SATZ}</b>"}, SATZ),
         ({"title": "Ohne Link", "url": ""}, None),
+        ({"title": "Ohne Feld für die Vorlage"}, "Ohne Feld für die Vorlage"),
         ({"date": "2026-11-28"}, None),
     ],
-    ids=["Sonderzeichen", "Platzhalter als Titel", "ohne Link", "ohne Titel"],
+    ids=[
+        "Sonderzeichen",
+        "Platzhalter als Titel",
+        "ohne Link",
+        "keine Vorlage",
+        "leer",
+    ],
 )
 def test_ein_eintrag_braucht_link_und_lesbaren_titel(wurzel, netz, eintrag, titel):
-    _einrichten(wurzel, newsroom=JSON_QUELLE)
+    _einrichten(wurzel, newsroom=JSON_QUELLE | {"link_template": "/{slug}"})
     netz[SCHNITTSTELLE] = [{"url": "/a"} | eintrag]
     assert _sammle(wurzel).titel() == ([titel] if titel else [])
 
@@ -869,6 +918,17 @@ def test_das_protokoll_zaehlt_je_quelle_gefundene_und_neue_meldungen(wurzel, net
     assert [quellen[FEED_B][k] for k in ("status", "count", "new")] == ["empty", 0, 0]
 
 
+def test_nach_ablauf_der_frist_wird_eine_quelle_nicht_noch_einmal_gefragt(
+    wurzel, netz, monkeypatch
+):
+    monkeypatch.setattr(quellenabruf, "QUELLEN_FRIST", 0.02)
+    netz.dauer = 0.03
+    netz[FEED] = 500
+    _einrichten(wurzel, FEED)
+    assert _sammle(wurzel).quellen[FEED]["status"] == "fail"
+    assert netz.abrufe == [FEED]
+
+
 def test_ein_server_bekommt_nur_so_viele_abrufe_wie_eingestellt(wurzel, netz):
     netz.dauer = 0.03
     quellen = [f"https://fachblatt.test/feed{n}" for n in range(6)]
@@ -918,6 +978,16 @@ def test_eine_stillgelegte_gesperrte_quelle_nennt_weiter_die_sperre(wurzel, netz
     quelle = _sammle(wurzel, TAG + timedelta(days=9)).quellen[FEED]
     assert quelle["status"] == "quarantaene"
     assert (quelle["schutz_status"], quelle["schutz_datum"]) == (403, "2026-12-06")
+
+
+def test_ein_abgeschafftes_feld_im_quellenregister_stoert_nicht(wurzel, netz):
+    register = wurzel / "data/state/quellen_register.json"
+    register.parent.mkdir(parents=True)
+    eintrag = {"url": FEED, "laeufe": 4, "gibt_es_nicht_mehr": 1}
+    register.write_text(json.dumps({"quellen": {FEED: eintrag}}), "utf-8")
+    _einrichten(wurzel, FEED)
+    _sammle(wurzel)
+    assert json.loads(register.read_text("utf-8"))["quellen"][FEED]["laeufe"] == 5
 
 
 def test_ein_kaputtes_quellenregister_haelt_den_lauf_nicht_auf(wurzel, netz):

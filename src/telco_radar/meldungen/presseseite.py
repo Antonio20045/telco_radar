@@ -9,16 +9,15 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Iterator
-from datetime import datetime
+from datetime import datetime, timedelta
 from html import unescape
-from typing import Any
 from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup, Tag
 
 from ..config import Source
 from .datum import MUSTER, datum_aus_link, lies_datum
-from .fund import ANREISSER_LAENGE, Fund, ohne_marken
+from .fund import ANREISSER_LAENGE, Fund, Satz, feld, ohne_marken
 
 TITEL_MINDESTENS = 25
 TITEL_MINDESTENS_KURZ = 6
@@ -129,32 +128,25 @@ _KARTEN = re.compile(r"\beds-card\s*=\s*'(\[.*?\])'", re.S)
 """Entel."""
 _DATENMODELL = re.compile(r'\bdatamodel\s*=\s*"([^"]{200,})"')
 """Optus und Singtel."""
+_DATUMSFELDER = ("text", "curator", "publishDate", "date", "publishedDate")
 
 
 def _mitgelieferte(seite: str, adresse: str) -> list[Fund]:
     funde = []
     for satz in _datensaetze(seite):
-        titel = satz.get("text") or satz.get("title") or satz.get("articleHeading")
-        link = satz.get("href") or satz.get("link") or satz.get("pagePath")
-        if not titel or not link:
+        titel = feld(satz, ("text", "title", "articleHeading", "heading"))
+        link = feld(satz, ("href", "link", "pagePath", "url"))
+        link = urljoin(urljoin(adresse, "/"), link) if link else ""
+        if not titel or not _vom_betreiber(link, adresse):
             continue
-        link = urljoin(urljoin(adresse, "/"), link)
-        if not _vom_betreiber(link, adresse):
-            continue
-        datum = (satz.get("badge") or {}).get("text") or satz.get("curator")
-        text = satz.get("description") or satz.get("articleDesc") or ""
-        funde.append(
-            Fund(
-                titel,
-                link,
-                lies_datum(datum or satz.get("publishDate") or ""),
-                ohne_marken(text)[:ANREISSER_LAENGE],
-            )
-        )
+        marke = satz.get("badge")
+        datum = feld(marke if isinstance(marke, dict) else satz, _DATUMSFELDER)
+        text = ohne_marken(feld(satz, ("description", "articleDesc", "summary")))
+        funde.append(Fund(titel, link, lies_datum(datum), text[:ANREISSER_LAENGE]))
     return funde
 
 
-def _datensaetze(seite: str) -> Iterator[dict[str, Any]]:
+def _datensaetze(seite: str) -> Iterator[Satz]:
     bloecke = [*_KARTEN.findall(seite), *map(unescape, _DATENMODELL.findall(seite))]
     for block in bloecke:
         try:
@@ -229,7 +221,7 @@ def _titelkandidaten(a: Tag, karte: Tag, eigener: str) -> Iterator[str]:
     if ueberschrift := a.select_one("[class*=heading], [class*=title]"):
         yield _text(ueberschrift)
     yield eigener
-    zeile = _umgebung(a, karte, ("tr",)) or (a if a is karte else a.parent)
+    zeile = _umgebung(a, karte, ("tr",))
     if zeile and (zelle := zeile.select_one("[class*=title]")):
         yield _text(zelle)
     ueberschriften = karte.select("h1, h2, h3, h4, h5, h6") or karte.select(
@@ -241,7 +233,9 @@ def _titelkandidaten(a: Tag, karte: Tag, eigener: str) -> Iterator[str]:
 
 def _datum(a: Tag, karte: Tag | None, adresse: str, jetzt: datetime) -> datetime | None:
     """Vom Link nach außen; ein Monat im Link gilt nur, wenn sonst keins da ist."""
-    im_link, mit_tag = datum_aus_link(adresse, jetzt)
+    im_link, mit_tag = datum_aus_link(adresse)
+    if im_link and im_link > jetzt + timedelta(days=1):
+        im_link, mit_tag = None, False
     if mit_tag:
         return im_link
     umgebung = _umgebung(a, karte, ("tr",)) or _umgebung(
