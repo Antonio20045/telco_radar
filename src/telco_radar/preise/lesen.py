@@ -202,7 +202,8 @@ def aktionen_text(buendel: Buendel) -> str:
     teile = []
     for a in buendel.aktionen or []:
         betrag = f"{a.betrag:.2f} EUR" if a.betrag is not None else "ohne Betrag"
-        drin = "ja" if a.eingerechnet else "nein"
+        # Bisher meldet nur Vodafone, was im Preis steckt; die anderen immer „nein“.
+        drin = "ja" if a.eingerechnet and buendel.anbieter == "Vodafone" else "nein"
         teile.append(f"{a.art} ({betrag}, eingerechnet: {drin}): {a.bedingung}")
     return " | ".join(teile)
 
