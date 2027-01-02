@@ -16,6 +16,9 @@ AUSGELAUFEN = "ausgelaufen"
 
 _AKTIONEN = "data/state/promo_db.json"
 _SEITENSTAENDE = "data/state/promo_snapshots.json"
+_BAUART_DER_KENNUNGEN = {"idSchluessel": "marke-zielseite-konditionen"}
+"""Liest nur noch die Fassung vor dem Umzug: Ohne den Vermerk legte sie nach einer
+Rücknahme des Umzugs den ganzen Bestand neu zusammen. Ab Februar 2027 entbehrlich."""
 
 
 def lade_aktionen(wurzel: Path) -> tuple[list[dict[str, Any]], str]:
@@ -29,7 +32,8 @@ def speichere_aktionen(
 ) -> None:
     """Schreibt alle Aktionen, auch die ausgelaufenen."""
     sortiert = sorted(aktionen, key=lambda e: (e["brand"], e["first_seen"]))
-    _schreibe(wurzel / _AKTIONEN, {"updated": heute.isoformat(), "entries": sortiert})
+    kopf = {"updated": heute.isoformat()} | _BAUART_DER_KENNUNGEN
+    _schreibe(wurzel / _AKTIONEN, kopf | {"entries": sortiert})
 
 
 def lade_seitenstaende(wurzel: Path) -> dict[str, dict[str, str]]:

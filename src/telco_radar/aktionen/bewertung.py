@@ -271,7 +271,7 @@ def _enddatum(frist: str) -> date | None:
 def _stufe(wert: object) -> int:
     try:
         return max(0, min(3, round(float(str(wert)))))
-    except ValueError:
+    except (ValueError, OverflowError):
         return 0
 
 

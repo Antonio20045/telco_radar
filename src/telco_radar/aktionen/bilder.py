@@ -155,7 +155,12 @@ def hole(
         for feld in _FELDER:
             eintrag.pop(feld, None)
         for url in w.urls:
-            if abgelegt := lege_ab(url, _bildordner(wurzel)):
+            try:
+                abgelegt = lege_ab(url, _bildordner(wurzel))
+            except Exception as exc:  # noqa: BLE001 - ein Bild hält den Lauf nicht auf
+                log.warning("Bild %s nicht ladbar: %s", url, exc)
+                continue
+            if abgelegt:
                 eintrag.update(zip(_FELDER, (*abgelegt, url, w.art), strict=True))
                 break
 
@@ -201,12 +206,12 @@ def _guete(e: dict[str, Any], bild: Bild, haeufig: Counter[str], anzahl: int) ->
     breite = min((bild.breite or 0) / 10_000, 1)
     if bild.ziel and bild.ziel == e["url"]:
         return 3 * ABSTAND_DER_STUFEN + breite
-    if bild.ziel and _ohne_parameter(bild.ziel) == _ohne_parameter(e["url"]):
+    if bild.ziel and _gleiche_unterseite(bild.ziel, e["url"]):
         return 2 * ABSTAND_DER_STUFEN + breite
     gemeinsam = _worte(f"{e['headline']} {e['description']}") & _worte(bild.text)
     grenze = max(2, int(anzahl * ZU_HAEUFIG_AB_ANTEIL))
     gewicht = sum(1 / haeufig[w] for w in gemeinsam if haeufig[w] <= grenze)
-    return min(gewicht, ABSTAND_DER_STUFEN) if gewicht >= BELEG_AB else 0
+    return min(gewicht, ABSTAND_DER_STUFEN) + breite / 10 if gewicht >= BELEG_AB else 0
 
 
 def _ist_motiv(bild: Bild) -> bool:
@@ -218,6 +223,9 @@ def _worte(text: str) -> set[str]:
     return set(_WORT.findall(text.lower())) - _FUELLWOERTER
 
 
-def _ohne_parameter(url: str) -> tuple[str, str]:
-    teile = urlsplit(url)
-    return teile.netloc.lower(), teile.path.rstrip("/").lower()
+def _gleiche_unterseite(a: str, b: str) -> bool:
+    """Gleich bis auf Parameter. Die Startseite belegt nichts: Dorthin führt alles."""
+    (host_a, pfad_a), (host_b, pfad_b) = (
+        (t.netloc.lower(), t.path.rstrip("/").lower()) for t in map(urlsplit, (a, b))
+    )
+    return pfad_a != "" and (host_a, pfad_a) == (host_b, pfad_b)

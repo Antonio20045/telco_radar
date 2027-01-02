@@ -75,7 +75,7 @@ def lies_angebote(
     """Die Angebote der Seite; ``url`` gilt, wo die KI keinen eigenen Link nennt.
 
     Eine leere Liste heißt: Hier läuft keine Aktion. Scheitert die KI oder ist ihre
-    Antwort unlesbar, wirft der Aufruf, damit die Seite als ungelesen gilt.
+    Antwort kein JSON, wirft der Aufruf, damit die Seite als ungelesen gilt.
     """
     anweisung = _ANWEISUNG.format(brand=marke)
     text = seite.text[:MAX_ZEICHEN_AN_DIE_KI]
@@ -106,7 +106,7 @@ def lies_angebote(
 
 def _gewaehlter_link(nummer: object, links: list[Link]) -> str:
     """Nur ein Link der Seite zählt, nie eine Adresse, die die KI selbst nennt."""
-    text = str(nummer)
+    text = str(nummer).strip().removesuffix(".0")
     if text.isdecimal() and 1 <= int(text) <= len(links):
         return links[int(text) - 1].url
     return ""

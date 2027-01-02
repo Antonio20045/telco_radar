@@ -1,5 +1,5 @@
 """Anzeige-Vorbereitung fuer die Differenzierungs-Seite (reine
-Datenaufbereitung, kein LLM - Muster: report/promo.py).
+Datenaufbereitung, kein LLM - Muster: aktionen/seite.py).
 
 Die Frage der Seite ist eine einzige: **womit heben sich Telkos ab, jenseits
 von Preis und Datenvolumen?** Antonio am 08.08.2026: "Es geht darum, was

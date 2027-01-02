@@ -43,15 +43,13 @@ def test_einzahl_und_mehrzahl():
     assert zeilen[0]["text"] == "neues Beispiel"
 
 
-def test_promo_zaehlt_auf_den_angeboten_nicht_auf_den_karten():
-    """`neu` und der Status stehen am Angebot; die Karte traegt nur, was sie
-    anzeigt. Auf der Karte gezaehlt kam immer 0 heraus."""
+def test_promo_zaehlt_neue_und_auslaufende_aktionen():
     view = {
         "karten": [
-            {"offer": {"neu": True, "status": "aktiv"}},
-            {"offer": {"neu": False, "status": "ausgelaufen"}},
-            {"offer": {"neu": False, "status": "evtl. ausgelaufen"}},
-            {"offer": {"neu": False, "status": "aktiv"}},
+            {"neu": True, "fading": False},
+            {"neu": False, "fading": True},
+            {"neu": False, "fading": True},
+            {"neu": False, "fading": False},
         ]
     }
     zeilen = seit.fuer_promo(view)["zeilen"]
