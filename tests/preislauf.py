@@ -19,7 +19,6 @@ from pathlib import Path
 from tarifleiter_testbestand import _satz, leiter_saetze
 
 WURZEL = Path(__file__).resolve().parents[1]
-TEILE = WURZEL / "outputs" / "poc-daten" / "teile"
 ANTWORTEN = Path(__file__).parent / "fixtures" / "geraete"
 HEUTE = "2027-01-02"
 NACHTS = datetime(2027, 1, 2, 3, 0, tzinfo=UTC)
@@ -60,10 +59,10 @@ def antwort(name: str) -> str:
 
 # Was der Preislauf je Anbieter nacheinander ausführt (`LESER` in preise_holen.py).
 SCHRITTE = {
-    "vodafone": ("vodafone_lauf",),
-    "o2": ("o2_lauf", "o2_nachmessen"),
-    "congstar": ("congstar_lauf", "congstar_einmalzahlung"),
-    "tarifwelt": ("tarifwelt_lauf",),
+    "vodafone": ("vodafone",),
+    "o2": ("o2", "o2_nachmessen"),
+    "congstar": ("congstar", "congstar_einmalzahlung"),
+    "tarifwelt": ("tarifwelt",),
 }
 
 
@@ -96,7 +95,7 @@ def lies_shop(anbieter, shop, tmp_path, monkeypatch, leiter=()) -> Ergebnis:
     monkeypatch.setattr(time, "sleep", pausen.append)
     monkeypatch.setattr(sys, "argv", ["preislauf", anbieter])
     for skript in (*SCHRITTE[anbieter], "neu_berechnen"):
-        schritt = _lade(skript)
+        schritt = lade(skript)
         for feld, wert in {
             "ROOT": wurzel,
             "AUSGABE": tmp_path,
@@ -116,10 +115,9 @@ def lies_shop(anbieter, shop, tmp_path, monkeypatch, leiter=()) -> Ergebnis:
     return Ergebnis(zeilen, bericht, abrufe, sum(pausen))
 
 
-def _lade(skript: str):
-    if str(TEILE) not in sys.path:
-        sys.path.insert(0, str(TEILE))
-    spec = importlib.util.spec_from_file_location(skript, TEILE / f"{skript}.py")
+def lade(skript: str):
+    """Ein frisch geladener Schritt: was der Test vorher ersetzt, gilt darin schon."""
+    spec = importlib.util.find_spec(f"telco_radar.preise.{skript}")
     modul = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(modul)
     return modul

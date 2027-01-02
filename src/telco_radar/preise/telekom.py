@@ -19,7 +19,7 @@ Start im Repo-Wurzelverzeichnis:
     NO_PROXY=localhost,127.0.0.1 no_proxy=localhost,127.0.0.1 \\
         POC_CA_BUNDLE=/run/hatch/egress-tls/ca-bundle.pem \\
         ~/workspace/telco-radar/venv/bin/python \\
-        outputs/poc-daten/teile/telekom_lauf.py
+        -m telco_radar.preise.telekom
 """
 
 from __future__ import annotations
@@ -29,14 +29,12 @@ import json
 import logging
 import os
 import re
-import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "src"))
 
 from telco_radar.collect.geraete.basis import GeraeteAbrufFehler  # noqa: E402
 from telco_radar.geraete_abruf import hole_fabrik, hole_fuer_anbieter  # noqa: E402

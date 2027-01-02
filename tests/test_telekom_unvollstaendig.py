@@ -9,17 +9,14 @@ sind Auszüge echter Antworten vom 01.01.2027.
 from __future__ import annotations
 
 import csv
-import importlib.util
 import json
-import pathlib
 import sys
 import time
 import types
 
 import pytest
+from preislauf import lade
 
-WURZEL = pathlib.Path(__file__).resolve().parents[1]
-TEILE = WURZEL / "outputs" / "poc-daten" / "teile"
 
 RATEN_IPHONE_17 = {
     # Stufe: (Anzahlung, Rate, Gesamtpreis, installmentId)
@@ -82,19 +79,14 @@ def leser(tmp_path, monkeypatch):
     """Der echte Telekom-Leser; er schreibt in einen Wegwerfordner und
     wartet nicht."""
     monkeypatch.setattr(time, "sleep", lambda sekunden: None)
-    module = {}
-    for name in ("telekom_lauf", "telekom_browser"):
-        spec = importlib.util.spec_from_file_location(
-            name, TEILE / f"{name}.py")
-        module[name] = importlib.util.module_from_spec(spec)
-        monkeypatch.setitem(sys.modules, name, module[name])
-        spec.loader.exec_module(module[name])
-    browser = module["telekom_browser"]
+    telekom = lade("telekom")
+    monkeypatch.setitem(sys.modules, "telco_radar.preise.telekom", telekom)
+    browser = lade("telekom_browser")
     monkeypatch.setattr(browser, "AUSGABE", tmp_path)
     monkeypatch.setattr(browser, "FORTSCHRITT", tmp_path / "stand.jsonl")
     monkeypatch.setattr(browser, "lade_fortschritt", lambda *_: {})
     return types.SimpleNamespace(
-        lauf=module["telekom_lauf"], browser=browser, ziel=tmp_path)
+        lauf=telekom, browser=browser, ziel=tmp_path)
 
 
 @pytest.mark.parametrize("preis, rabatt, raten, erwartet", [

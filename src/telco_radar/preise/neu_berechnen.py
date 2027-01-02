@@ -44,7 +44,7 @@ Ratenlaufzeit ab, und ohne Laufzeit meldet die Rechnung die Luecke
 
 Start im Repo-Wurzelverzeichnis:
     ~/workspace/telco-radar/venv/bin/python \\
-        outputs/poc-daten/teile/neu_berechnen.py
+        -m telco_radar.preise.neu_berechnen
 """
 
 from __future__ import annotations
@@ -57,12 +57,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 TEILE = ROOT / "outputs" / "poc-daten" / "teile"
 
-sys.path.insert(0, str(ROOT / "src"))
 
 from telco_radar.tarif_model import Preisphase  # noqa: E402
 from telco_radar.tco_kosten import kosten_ueber  # noqa: E402
 from telco_radar.tco_model import Buendel  # noqa: E402
-from zeilen import doppelte  # noqa: E402
+from .zeilen import doppelte  # noqa: E402
 
 STAEMME = ["vodafone", "o2", "telekom", "congstar", "tarifwelt"]
 PHASE = re.compile(r"Monat (\d+)-(offen|\d+): (\d+(?:\.\d+)?)")

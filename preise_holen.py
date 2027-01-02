@@ -42,23 +42,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 TEILE = ROOT / "outputs" / "poc-daten" / "teile"
-sys.path.insert(0, str(TEILE))
+sys.path.insert(0, str(ROOT / "src"))
 
-from zeilen import anbieter_schluessel, zeilen_schluessel  # noqa: E402
+from telco_radar.preise.zeilen import (  # noqa: E402
+    anbieter_schluessel,
+    zeilen_schluessel,
+)
 
 TABELLE = ROOT / "outputs" / "poc-daten" / "tabelle-alle.csv"
 VERLAUF = TABELLE.parent / "verlauf"
 TOR_ERGEBNIS = ROOT / "outputs" / "poc-daten" / "tor-ergebnis.json"
 
-# Die Leser je Anbieter, in der Reihenfolge des Laufs. Der Schluessel ist
-# der Name seiner Dateien unter teile/ und sein Name im Tor-Ergebnis.
+# Die Leser je Anbieter (Module aus telco_radar.preise), in der Reihenfolge
+# des Laufs. Der Schluessel ist der Name seiner Dateien unter teile/ und sein
+# Name im Tor-Ergebnis.
 LESER = {
-    "vodafone": (["vodafone_lauf.py"],),
-    "o2": (["o2_lauf.py"], ["o2_nachmessen.py"]),
-    "telekom": (["telekom_browser.py", "--erneut"],
-                ["telekom_browser.py", "--young", "--erneut"]),
-    "congstar": (["congstar_lauf.py"], ["congstar_einmalzahlung.py"]),
-    "tarifwelt": (["tarifwelt_lauf.py"],),
+    "vodafone": (["vodafone"],),
+    "o2": (["o2"], ["o2_nachmessen"]),
+    "telekom": (["telekom_browser", "--erneut"],
+                ["telekom_browser", "--young", "--erneut"]),
+    "congstar": (["congstar"], ["congstar_einmalzahlung"]),
+    "tarifwelt": (["tarifwelt"],),
 }
 # Haengt ein Leser, muessen die anderen Anbieter noch in die 300 Minuten
 # des Jobs passen; normal dauert der ganze Lauf rund 200. Gemessen Ende
@@ -130,10 +134,15 @@ def auf_altem_stand(anbieter: str, grund: str) -> None:
           flush=True)
 
 
+def modul(name: str, *argumente: str) -> list[str]:
+    """Der Aufruf eines Schritts aus telco_radar.preise."""
+    return ["-m", f"telco_radar.preise.{name}", *argumente]
+
+
 def tabelle_bauen() -> None:
     """Summen, Berichte und Gesamttabelle aus den Anbieter-Dateien."""
     for skript in ("neu_berechnen", "berichte_neu_zaehlen", "zusammenfuehren"):
-        schritt(skript, [str(TEILE / f"{skript}.py")])
+        schritt(skript, modul(skript))
 
 
 def zeilen_eintragen(zeilen: list[dict]) -> None:
@@ -170,10 +179,10 @@ def main() -> int:
     for anbieter, leser in LESER.items():
         try:
             for befehl in leser:
-                schritt(" ".join(befehl), [str(TEILE / befehl[0]), *befehl[1:]])
+                schritt(" ".join(befehl), modul(*befehl))
             # Ein Rechenfehler soll nur diesen Anbieter aufhalten.
             schritt(f"{anbieter} nachrechnen",
-                    [str(TEILE / "neu_berechnen.py"), anbieter])
+                    modul("neu_berechnen", anbieter))
         except SchrittGescheitert as fehler:
             auf_altem_stand(anbieter, str(fehler))
             alt.add(anbieter)
@@ -185,7 +194,7 @@ def main() -> int:
         tabelle_bauen()
         # Das Ergebnis von gestern darf nie als das von heute gelten.
         TOR_ERGEBNIS.unlink(missing_ok=True)
-        schritt("Tor", [str(TEILE / "tor.py")], erlaubt=(0, 1))
+        schritt("Tor", modul("tor"), erlaubt=(0, 1))
         if not TOR_ERGEBNIS.exists():
             raise SchrittGescheitert("Tor: kein Ergebnis geschrieben")
         tor = json.loads(TOR_ERGEBNIS.read_text(encoding="utf-8"))

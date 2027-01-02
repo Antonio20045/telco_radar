@@ -10,21 +10,14 @@ Das echte Tor läuft durch; nachgebaut sind nur die Abrufe bei den Shops
 
 from __future__ import annotations
 
-import importlib.util
 import json
-import pathlib
 import sys
 
 import pytest
 from preislauf import antwort
 
-TEILE = (pathlib.Path(__file__).resolve().parents[1]
-         / "outputs" / "poc-daten" / "teile")
-sys.path.insert(0, str(TEILE))
-_spec = importlib.util.spec_from_file_location(
-    "tor_je_anbieter_test", TEILE / "tor.py")
-tor = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(tor)
+from telco_radar.preise import tor
+
 
 HEUTE, GESTERN = "2026-12-20", "2026-12-19"
 VOR_7_TAGEN, VOR_8_TAGEN = "2026-12-13", "2026-12-12"

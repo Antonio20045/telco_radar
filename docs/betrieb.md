@@ -23,7 +23,7 @@
 - `ci.yml` läuft bei Pull Request gegen `main`, bei `merge_group`, von Hand (`workflow_dispatch`) und nachts (`schedule`, 90 min); Pflicht-Check ist der Job `test`, inklusive der Chromium-Browsertests. Zweig pushen, PR gegen `main` öffnen, grüne CI abwarten, `gh pr merge --squash` — das ist Regel, aber technisch nicht erzwungen (Freigabe Antonio, 03.11.2026). Die volle Testsuite läuft in der CI, lokal nur die betroffenen Testdateien. Die Bot-Workflows `radar` und `preise-taeglich` pushen ihre Daten weiter direkt auf `main`.
 
 ## Preise (`preise-taeglich.yml`, täglich 01:17 UTC)
-- `preise_holen.py` holt die Preise, baut `outputs/poc-daten/tabelle-alle.csv`, prüft sie am Tor (`outputs/poc-daten/teile/tor.py`) und baut die Seite. Dauer rund drei Stunden, Job-Timeout 300 min.
+- `preise_holen.py` holt die Preise, baut `outputs/poc-daten/tabelle-alle.csv`, prüft sie am Tor (`src/telco_radar/preise/tor.py`) und baut die Seite. Dauer rund drei Stunden, Job-Timeout 300 min.
 - `scripts/daten_ablegen.sh` committet nur `outputs/poc-daten/` und holt vor dem Push den neuesten Stand. Nur wenn neue Daten abgelegt sind, startet der Lauf `publish-site.yml`.
 - Scheitert ein Leser oder hält das Tor einen Anbieter zurück, behält nur dieser seinen letzten Stand samt altem Datum; der Lauf veröffentlicht die anderen und endet rot (Exit 3 von `preise_holen.py`). Exit 1 heißt: nichts Brauchbares, nichts abgelegt.
 - Einzelne Zeilen, deren Wegfall oder Preissprung der Shop nicht belegt, bleiben höchstens 7 Tage mit altem Datum stehen. Verliert ein Anbieter über 30 % seiner Zeilen an einem Tag, gilt kein gemeldeter Wegfall, und der Lauf endet rot.
