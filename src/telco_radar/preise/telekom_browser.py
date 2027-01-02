@@ -1,7 +1,7 @@
 """Liest die Preise der Telekom im Browser: jedes Gerät der Liste mit jedem Tarif.
 
 Ohne Browser nennt die Geräteliste nur zehn Geräte. Die Produktseiten wertet
-`telekom` aus. Zwischen zwei Abrufen liegen zehn Sekunden. Zeigt der Shop eine
+`telekom` aus. Zwischen zwei Abrufen liegen zehn Sekunden. Bleibt es bei einer
 Prüfseite (202, 403, Captcha), lädt der Leser diese Seite kein zweites Mal.
 
 Start: python -m telco_radar.preise.telekom_browser
@@ -80,6 +80,9 @@ SETZT_DER_BROWSER = re.compile(
 ABSTAND_SEKUNDEN = 10.0
 NACHLADEN_MS = 5000
 FRIST_MS = 60_000
+IM_BROWSER_GEPRUEFT = 202
+PRUEFUNG_RUNDEN = 4
+"""So oft wartet der Leser `NACHLADEN_MS`, bis die Prüfung im Browser fertig ist."""
 PRUEFSEITE = (202, 403, 406, 429)
 SERVERFEHLER = (500, 502, 503)
 PAUSEN = (10.0, 20.0)
@@ -135,10 +138,32 @@ def lade(seite: Any, url: str) -> str:
     """Der Text der Seite, wie der Shop ihn schickt.
 
     Nicht `seite.content()`: Der Browser schreibt die eingebetteten Daten verändert
-    zurück, und sie lassen sich nicht mehr lesen."""
-    antwort = seite.goto(url, wait_until="domcontentloaded", timeout=FRIST_MS)
-    seite.wait_for_timeout(NACHLADEN_MS)
-    text = antwort.body().decode("utf-8", errors="replace")
+    zurück, und sie lassen sich nicht mehr lesen. Der erste Abruf von einem neuen
+    Rechner bringt oft nur eine Prüfung (202), die der Browser ausführt; danach lädt
+    sich die Seite selbst neu. Es zählt deshalb die letzte Antwort."""
+    antworten = []
+
+    def merke(antwort: Any) -> None:
+        if (
+            antwort.request.is_navigation_request()
+            and antwort.frame == seite.main_frame
+        ):
+            antworten.append(antwort)
+
+    seite.on("response", merke)
+    try:
+        seite.goto(url, wait_until="domcontentloaded", timeout=FRIST_MS)
+        for _ in range(PRUEFUNG_RUNDEN):
+            seite.wait_for_timeout(NACHLADEN_MS)
+            if antworten[-1].status != IM_BROWSER_GEPRUEFT:
+                break
+    finally:
+        seite.remove_listener("response", merke)
+    antwort = antworten[-1]
+    try:
+        text = antwort.body().decode("utf-8", errors="replace")
+    except Exception as exc:
+        raise UnvollstaendigeSeite(f"Antwort nicht lesbar: {exc}") from exc
     pruefe(antwort.status, antwort.headers, text)
     return text
 
