@@ -39,8 +39,10 @@ def lies(tmp_path, monkeypatch):
     """Ein Lauf; `stoerung(art, geraet, tarif)` ersetzt eine Antwort, `aendere(daten)`
     verändert jedes Angebot, `seite(daten)` jede Geräteseite."""
 
-    def lauf(aendere=None, seite=None, stoerung=lambda *_: None):
+    def lauf(aendere=None, seite=None, stoerung=lambda *_: None, sitemap=None):
         def shop(url):
+            if url == "https://tarife.mediamarkt.de/sitemap.xml":
+                return sitemap
             if "/v1/productdetail/" not in url:
                 return None
             rest = url.split("/v1/productdetail/")[1]
@@ -367,3 +369,52 @@ def test_verbietet_robots_txt_den_abruf_endet_der_lauf(lies):
     ergebnis = lies(stoerung=lambda *_: verboten())
     assert ergebnis.zeilen == []
     assert len(ergebnis.abrufe) == 1
+
+
+def _sitemap(*modelle):
+    seiten = (f"https://tarife.mediamarkt.de/smartphones/{m}/" for m in modelle)
+    return "<urlset>" + "".join(f"<loc>{s}</loc>" for s in seiten) + "</urlset>"
+
+
+BEKANNT = "apple/iphone-17", "samsung/galaxy-a18"
+NEU = "apple/iphone-99"
+
+
+def _neue_modelle(ergebnis):
+    fehler = ergebnis.bericht["fehler"]
+    return [f.split(" fehlt in ")[0] for f in fehler if " fehlt in " in f]
+
+
+def _seite_von_iphone_99(text):
+    def antworte(art, geraet, _):
+        return text if (art, geraet) == ("seite", "iphone-99") else None
+
+    return antworte
+
+
+def test_verkauft_der_shop_ein_unbekanntes_modell_warnt_der_lauf(lies, capsys):
+    ergebnis = lies(
+        stoerung=_seite_von_iphone_99(_datei(SEITEN[IPHONE])),
+        sitemap=_sitemap(*BEKANNT, NEU, f"{NEU}-aktion"),
+    )
+    assert _neue_modelle(ergebnis) == ["apple iphone-99"]
+    assert "::warning::" in capsys.readouterr().out
+    assert len(ergebnis.zeilen) == 4
+    # Die bekannten Geräte sind trotzdem gelesen.
+    assert ergebnis.bericht["modelle_gelesen"] == ergebnis.bericht["modelle_soll"]
+
+
+def test_ein_unbekanntes_modell_ohne_lieferbare_farbe_ist_keine_warnung(lies):
+    def ausverkauft(daten):
+        for farbe in _farben(daten):
+            farbe["available"] = False
+
+    seite = _veraendert(_datei(SEITEN[IPHONE]), ausverkauft)
+    ergebnis = lies(stoerung=_seite_von_iphone_99(seite), sitemap=_sitemap(NEU))
+    assert ergebnis.bericht["fehler"] == []
+
+
+def test_ohne_modellliste_des_shops_bleiben_die_preise(lies):
+    ergebnis = lies(sitemap=Antwort(500, ""))
+    assert len(ergebnis.zeilen) == 4
+    assert "HTTP 500" in " ".join(ergebnis.bericht["fehler"])
