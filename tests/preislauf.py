@@ -94,20 +94,13 @@ def lies_shop(anbieter, shop, tmp_path, monkeypatch, leiter=()) -> Ergebnis:
     )
     monkeypatch.setattr(time, "sleep", pausen.append)
     monkeypatch.setattr(sys, "argv", ["preislauf", anbieter])
+    lesen = lade("lesen")
+    lesen.ROOT, lesen.TEILE, lesen.HEUTE = wurzel, tmp_path, HEUTE
+    lesen.uhr = lambda: NACHTS
+    lesen.hole_fabrik = lambda _: hole
+    monkeypatch.setitem(sys.modules, "telco_radar.preise.lesen", lesen)
     for skript in (*SCHRITTE[anbieter], "neu_berechnen"):
         schritt = lade(skript)
-        for feld, wert in {
-            "ROOT": wurzel,
-            "AUSGABE": tmp_path,
-            "TEILE": tmp_path,
-            "FORTSCHRITT": tmp_path / "o2_nachmessung.jsonl",
-            "BERICHT": tmp_path / "o2.json",
-            "HEUTE": HEUTE,
-            "uhr": lambda: NACHTS,
-            "hole_fabrik": lambda _: hole,
-        }.items():
-            if hasattr(schritt, feld):
-                monkeypatch.setattr(schritt, feld, wert)
         assert schritt.main() == 0, skript
     with (tmp_path / f"{anbieter}.csv").open(newline="", encoding="utf-8") as datei:
         zeilen = list(csv.DictReader(datei))

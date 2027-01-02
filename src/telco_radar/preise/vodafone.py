@@ -1,7 +1,6 @@
 """Voll-Lauf Vodafone: alle Geraete aus den Daten der Seite.
 
-Verallgemeinerung von outputs/poc-daten/poc_iphone17.py (dort: nur das
-iPhone 17) auf alle Geraete der Vodafone-Liste. Eine Zeile je Kombination,
+Alle Geraete der Vodafone-Liste. Eine Zeile je Kombination,
 die Gesamtkosten rechnet die vorhandene Funktion
 `tco_kosten.kosten_ueber()`; Aktionen stehen daneben und werden nie in die
 Summe eingerechnet. Was fehlt, steht als benannte Luecke in der Tabelle,
@@ -14,10 +13,7 @@ abbrechen und melden). Die Geraeteliste ist langsam: 90 s Wartezeit,
 einmal wiederholen. Der Lauf schreibt nur nach outputs/poc-daten/teile/,
 nie nach data/ oder site/.
 
-Start im Repo-Wurzelverzeichnis:
-    NO_PROXY=localhost,127.0.0.1 POC_CA_BUNDLE=/run/hatch/egress-tls/ca-bundle.pem ~/workspace/telco-radar/venv/bin/python -m telco_radar.preise.vodafone
-(Das Laufzeit-Bündel, nicht ~/workspace/telco-radar/ca-bundle.pem - die Datei
-ist veraltet, die Proxy-CA hat gewechselt.)
+Start: python -m telco_radar.preise.vodafone
 """
 
 from __future__ import annotations
@@ -25,41 +21,28 @@ from __future__ import annotations
 import csv
 import json
 import logging
-import os
 import re
 import time
-from datetime import datetime, timezone
-from pathlib import Path
-from types import SimpleNamespace
 
-ROOT = Path(__file__).resolve().parents[3]
-
-import yaml  # noqa: E402
-
-from telco_radar.collect.geraete.basis import GeraeteAbrufFehler  # noqa: E402
-from telco_radar.geraete_abruf import hole_fabrik, hole_fuer_anbieter  # noqa: E402
-from telco_radar.geraete_model import device_id, sku_id  # noqa: E402
-from telco_radar.tarif_model import buendelphasen_aus  # noqa: E402
-from telco_radar.tco_kosten import kosten_ueber  # noqa: E402
-from telco_radar.tco_model import Buendel, aktionen_aus  # noqa: E402
 from telco_radar.collect.geraete import vodafone  # noqa: E402
+from telco_radar.collect.geraete.basis import GeraeteAbrufFehler  # noqa: E402
+from telco_radar.tco_model import Buendel  # noqa: E402
 
-# Nur auf dem Testrechner: Der Ausgangs-Proxy legt sein eigenes Zertifikat
-# dazwischen. Die Umgebungsvariable nennt ein zusaetzliches Pruefbuendel
-# (echte CAs plus Proxy-CA); ohne sie laeuft der Lauf mit dem
-# certifi-Buendel des Repos. Es wird nichts abgeschaltet.
-if os.environ.get("POC_CA_BUNDLE"):
-    from telco_radar.collect import http as http_mod
-
-    _BUENDEL = os.environ["POC_CA_BUNDLE"]
-    http_mod._ca_bundle = lambda: _BUENDEL  # noqa: SLF001 - nur PoC-Lauf
+from .lesen import (
+    HEUTE,
+    SPALTEN,
+    TEILE,
+    Lauf,
+    buendel_aus_zeile,
+    gebremstes_loch,
+    lade_http_cfg,
+    lade_quellen,
+    tabellenzeile,
+)
 
 logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
 log = logging.getLogger("vodafone_lauf")
 
-HEUTE = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-AUSGABE = ROOT / "outputs" / "poc-daten" / "teile"
-AUSGABE.mkdir(parents=True, exist_ok=True)
 
 # Das Soll kommt aus der Geräteliste selbst, nie aus einer festen Zahl (die
 # alte Konstante 39 ist veraltet, Stand 08.12.2026: 48 Geräte). Die Liste
@@ -75,177 +58,6 @@ LISTE_URL = (
 # Geräteliste (Uhren/Tablets stehen woanders), aber ein unabhängiger Beleg
 # dafür, dass die Liste kein Modell versteckt.
 SITEMAP_URL = "https://www.vodafone.de/feed/google_sitemap.xml"
-
-SPALTEN = [
-    "anbieter", "geraet", "speicher_gb", "farbe", "sku_id", "tarif_name",
-    "tarif_id", "netz", "kundengruppe", "zahlweise", "laufzeit_monate",
-    "tarif_bindung_monate", "tarif_monatlich", "tarif_listenpreis",
-    "tarif_phasen", "geraet_zuzahlung", "geraet_monatsrate", "anschlusspreis",
-    "gesamtkosten_eur", "zeitraum_monate", "monatlich_schnitt_eur", "luecke",
-    "aktionen", "quelle_url", "abgerufen_am",
-]
-
-
-def lade_quellen() -> dict:
-    with open(ROOT / "config" / "geraete_quellen.yaml", encoding="utf-8") as f:
-        return {a["name"]: a for a in yaml.safe_load(f)["anbieter"]}
-
-
-def lade_http_cfg() -> dict:
-    with open(ROOT / "config" / "settings.yaml", encoding="utf-8") as f:
-        return yaml.safe_load(f).get("http", {})
-
-
-def uhr() -> datetime:
-    return datetime.now(timezone.utc)
-
-
-class Lauf:
-    """Zaehlt Abrufe und Luecken."""
-
-    def __init__(self, name: str):
-        self.name = name
-        self.abrufe = 0
-        self.luecken: dict[str, int] = {}
-        self.fehler: list[str] = []
-
-    def luecke(self, grund: str) -> None:
-        self.luecken[grund] = self.luecken.get(grund, 0) + 1
-
-
-def gebremstes_loch(http_cfg: dict, quelle: dict, lauf: Lauf):
-    """Abrufweg mit robots.txt, Besuchszeit und Abstand, Abrufe gezaehlt."""
-    roh = hole_fabrik(http_cfg)
-
-    def zaehlend(url: str, **kwargs):
-        lauf.abrufe += 1
-        return roh(url, **kwargs)
-
-    anbieter = SimpleNamespace(
-        user_agent=(quelle.get("user_agent") or "").strip(),
-        rate_limit_sekunden=float(quelle.get("rate_limit_sekunden") or 0.0),
-    )
-    return hole_fuer_anbieter(zaehlend, anbieter, uhr)
-
-
-def buendel_aus_zeile(anbieter: str, zeile: dict) -> Buendel | None:
-    """Eine Zeile des Lesers wird ein Buendel fuer die Rechnung."""
-    geraet = str(zeile.get("strukturierter_name") or "").strip()
-    if not geraet:
-        log.warning("Zeile ohne Geraetename verworfen (%s)", anbieter)
-        return None
-    # Der Modellname traegt den Hersteller vorn ("Apple iPhone 17");
-    # device_id legt ihn nicht doppelt an.
-    hersteller = geraet.split()[0]
-    geraet_id = device_id(hersteller, geraet)
-    try:
-        return Buendel(
-            sku_id=sku_id(
-                geraet_id, zeile.get("speicher_gb"), zeile.get("farbe") or None
-            ),
-            anbieter=anbieter,
-            tarif_name=str(zeile.get("tarif_name") or "").strip(),
-            tarif_id=str(zeile.get("tarif_slug") or zeile.get("tarif_id") or ""),
-            tarif_monatlich=zeile.get("tarif_monatlich"),
-            tarif_listenpreis=zeile.get("tarif_listenpreis"),
-            tarif_bindung_monate=zeile.get("tarif_bindung_monate"),
-            geraet_zuzahlung=zeile.get("geraet_zuzahlung"),
-            geraet_monatsrate=zeile.get("geraet_monatsrate"),
-            laufzeit_monate=zeile.get("laufzeit_monate"),
-            nachraten_monate=zeile.get("nachraten_monate"),
-            nachrate=zeile.get("nachrate"),
-            anschlusspreis=zeile.get("anschlusspreis"),
-            aktionen=aktionen_aus(zeile.get("aktionen")),
-            quelle_url=str(zeile.get("url") or ""),
-            abgerufen_am=HEUTE,
-            herleitung=str(zeile.get("quelle") or ""),
-            tarif_phasen=buendelphasen_aus(zeile.get("tarif_phasen")),
-            kundengruppe=zeile.get("kundengruppe"),
-        )
-    except (ValueError, TypeError) as exc:
-        log.warning("Zeile verworfen (%s): %s", anbieter, exc)
-        return None
-
-
-def phasen_text(buendel: Buendel) -> str:
-    teile = []
-    for p in buendel.tarif_phasen or []:
-        ende = p.bis_monat if p.bis_monat is not None else "offen"
-        teile.append(f"Monat {p.von_monat}-{ende}: {p.betrag:.2f}")
-    return "; ".join(teile)
-
-
-def aktionen_text(buendel: Buendel) -> str:
-    teile = []
-    for a in buendel.aktionen or []:
-        betrag = f"{a.betrag:.2f} EUR" if a.betrag is not None else "ohne Betrag"
-        drin = "ja" if a.eingerechnet else "nein"
-        teile.append(f"{a.art} ({betrag}, eingerechnet: {drin}): {a.bedingung}")
-    return " | ".join(teile)
-
-
-def zeile_fuer_tabelle(buendel: Buendel, geraet: str, lauf: Lauf) -> dict:
-    kosten = kosten_ueber(buendel)
-    if buendel.geraet_monatsrate is None and buendel.laufzeit_monate is None:
-        zahlweise = "Einmalzahlung mit Tarif"
-    elif buendel.geraet_monatsrate is not None:
-        zahlweise = f"Raten {buendel.laufzeit_monate} Monate"
-    elif buendel.laufzeit_monate is not None:
-        # FamilyCard-„sub": das Geraet steckt im Tarifpreis, es gibt keine
-        # Geraeterate - keine Schaetzung, sondern die Luecke „Geräterate".
-        zahlweise = "Geraet im Tarifpreis"
-    else:
-        zahlweise = "unbekannt"
-    luecke = "; ".join(kosten.luecken)
-    for grund in kosten.luecken:
-        lauf.luecke(grund)
-    return {
-        "anbieter": buendel.anbieter,
-        "geraet": geraet,
-        "speicher_gb": _speicher_aus_sku(buendel.sku_id),
-        "farbe": _farbe_aus_sku(buendel.sku_id),
-        "sku_id": buendel.sku_id,
-        "tarif_name": buendel.tarif_name,
-        "tarif_id": buendel.tarif_id,
-        "netz": "",
-        "kundengruppe": buendel.kundengruppe or "Standard",
-        "zahlweise": zahlweise,
-        "laufzeit_monate": buendel.laufzeit_monate,
-        "tarif_bindung_monate": buendel.tarif_bindung_monate,
-        "tarif_monatlich": buendel.tarif_monatlich,
-        "tarif_listenpreis": buendel.tarif_listenpreis,
-        "tarif_phasen": phasen_text(buendel),
-        "geraet_zuzahlung": buendel.geraet_zuzahlung,
-        "geraet_monatsrate": buendel.geraet_monatsrate,
-        "anschlusspreis": buendel.anschlusspreis,
-        "gesamtkosten_eur": kosten.gesamt,
-        "zeitraum_monate": kosten.monate,
-        "monatlich_schnitt_eur": kosten.monatlich,
-        "luecke": luecke,
-        "aktionen": aktionen_text(buendel),
-        "quelle_url": buendel.quelle_url,
-        "abgerufen_am": HEUTE,
-    }
-
-
-def _speicher_aus_sku(sku: str) -> str:
-    for teil in (sku or "").split("-"):
-        if teil.endswith("gb"):
-            return teil[:-2]
-    return ""
-
-
-def _farbe_aus_sku(sku: str) -> str:
-    teile = (sku or "").split("-")
-    for i, teil in enumerate(teile):
-        if teil.endswith("gb"):
-            return "-".join(teile[i + 1:])
-    # Geraete ohne Speicher (Watch, GigaCube): die Farbe steht hinter
-    # "ohne-speicher" (apple-watch-se-3-ohne-speicher-polarstern).
-    if "ohne" in teile and "speicher" in teile:
-        i = teile.index("speicher")
-        return "-".join(teile[i + 1:])
-    return ""
 
 
 def geraeteliste_snapshot(text: str) -> list[dict]:
@@ -361,9 +173,9 @@ def vodafone_lauf(
             if not str(zeile.get("tarif_name") or "").strip():
                 lauf.luecke("Vorschau ohne Tarifname (Tarifschnittstelle ohne Treffer)")
                 continue
-            buendel = buendel_aus_zeile("Vodafone", zeile)
+            geraet = str(zeile.get("strukturierter_name") or "").strip()
+            buendel = buendel_aus_zeile("Vodafone", zeile, geraet)
             if buendel is not None:
-                geraet = str(zeile.get("strukturierter_name") or modell or "").strip()
                 out.append((buendel, geraet))
     return out
 
@@ -449,7 +261,7 @@ def veraenderungen_gegen_vortag(neu: list[dict]) -> dict:
     Zeilen, gleiche Zeilen mit anderer Summe. Der Shop kann eine Variante
     streichen (Pixel 10a 256 GB am 08.12.2026) - das steht hier benannt, statt
     dass die Zeilenzahl still sinkt. Keine alte CSV: keine Aussage."""
-    alt_pfad = AUSGABE / "vodafone.csv"
+    alt_pfad = TEILE / "vodafone.csv"
     if not alt_pfad.exists():
         return {"status": "keine alte CSV"}
     with open(alt_pfad, encoding="utf-8") as f:
@@ -496,10 +308,12 @@ def main() -> int:
     except Exception as exc:  # noqa: BLE001 - Grund nennen, trotzdem schreiben
         lauf.fehler.append(f"{type(exc).__name__}: {exc}")
         paare = []
-    zeilen = [zeile_fuer_tabelle(b, g, lauf) for b, g in paare]
+    zeilen = [tabellenzeile(b, geraet) for b, geraet in paare]
+    for zeile in zeilen:
+        lauf.luecke(zeile["luecke"])
     mit_summe = sum(1 for z in zeilen if z["gesamtkosten_eur"] is not None)
     veraenderungen = veraenderungen_gegen_vortag(zeilen)
-    with open(AUSGABE / "vodafone.csv", "w", newline="", encoding="utf-8") as f:
+    with open(TEILE / "vodafone.csv", "w", newline="", encoding="utf-8") as f:
         schreiber = csv.DictWriter(f, fieldnames=SPALTEN)
         schreiber.writeheader()
         schreiber.writerows(zeilen)
@@ -614,7 +428,7 @@ def main() -> int:
         },
         "fehler": lauf.fehler,
     }
-    with open(AUSGABE / "vodafone.json", "w", encoding="utf-8") as f:
+    with open(TEILE / "vodafone.json", "w", encoding="utf-8") as f:
         json.dump(bericht, f, ensure_ascii=False, indent=2)
     print(
         f"Vodafone: {stand['modelle_gelesen']} von {soll} Modellen gelesen "
@@ -623,7 +437,7 @@ def main() -> int:
     )
     if lauf.fehler:
         print("Fehler: " + "; ".join(lauf.fehler))
-    print(f"geschrieben: {AUSGABE / 'vodafone.csv'} ({len(zeilen)} Zeilen)")
+    print(f"geschrieben: {TEILE / 'vodafone.csv'} ({len(zeilen)} Zeilen)")
     return 0
 
 

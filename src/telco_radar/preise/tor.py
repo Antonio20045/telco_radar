@@ -52,17 +52,11 @@ es ausfiel (kein young_*-Zaehler in den Outputs) - der Young-Lauf
 muss nachweisbar sein (Zaehler erhalten). Young steht in der
 Soll-Pruefung, damit es nie wieder unbemerkt vorbeigehen kann.
 
-Start im Repo-Wurzelverzeichnis:
-    ~/workspace/telco-radar/venv/bin/python \\
-        -m telco_radar.preise.tor [--ohne-abruf]
+Start: python -m telco_radar.preise.tor [--ohne-abruf]
 
 Ergebnis: outputs/poc-daten/tor-ergebnis.json (Maschine) und
 outputs/poc-daten/tor-bericht.md (Mensch, deutsch).
 Rueckgabe 0 = GRUEN, 1 = ROT (oder unvollstaendig geprueft).
-
-Hinweis VM: Die Umgebungsvariable NO_PROXY enthaelt hier [::1],
-was httpx mit "Invalid port" scheitern laesst. Das Tor setzt
-NO_PROXY selbst auf localhost,127.0.0.1, bevor httpx geladen wird.
 """
 
 from __future__ import annotations
@@ -70,47 +64,44 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import os
 import re
 import subprocess
 import time
-from datetime import date, datetime, timezone
+from datetime import date
 from pathlib import Path
 from types import SimpleNamespace
-from urllib.parse import urlparse, parse_qs
-
-# Vor jedem httpx-Import: NO_PROXY reparieren (siehe Modul-Docstring).
-os.environ["NO_PROXY"] = "localhost,127.0.0.1"
-os.environ["no_proxy"] = "localhost,127.0.0.1"
-
-ROOT = Path(__file__).resolve().parents[3]
-TEILE = ROOT / "outputs" / "poc-daten" / "teile"
-AUSGABE = ROOT / "outputs" / "poc-daten"
-BERICHT = AUSGABE / "tor-bericht.md"
-ERGEBNIS = AUSGABE / "tor-ergebnis.json"
-SOLL_TELEKOM = AUSGABE / "tor-soll-telekom.json"
-HEUTE = date.today().isoformat()
-
+from urllib.parse import parse_qs, urlparse
 
 import yaml  # noqa: E402
+
 from telco_radar.collect.geraete import (  # noqa: E402
-    congstar, o2, tarifwelt, telekom, vodafone,
+    congstar,
+    o2,
+    tarifwelt,
+    telekom,
+    vodafone,
 )
 from telco_radar.collect.geraete.basis import GeraeteAbrufFehler  # noqa: E402
-from telco_radar.collect.http import SchutzAntwort  # noqa: E402
 from telco_radar.collect.geraete.o2_referenz import modellname  # noqa: E402
 from telco_radar.collect.geraete.tarifwelt_modelle import (  # noqa: E402
     AUSGESCHLOSSEN,
     AUSSCHLUSS_GRUND,
     MODELL_SLUGS,
 )
-from telco_radar.geraete_abruf import hole_fabrik, hole_fuer_anbieter  # noqa: E402
+from telco_radar.collect.http import SchutzAntwort  # noqa: E402
 from telco_radar.geraete_model import normalisiere  # noqa: E402
 from telco_radar.tco_kosten import kosten_ueber  # noqa: E402
 
 from . import neu_berechnen as _nb  # noqa: E402  (_buendel/_phasen wiederverwenden)
 from . import o2_nachmessen as _o2nm  # noqa: E402  (bestaetigt, konfiguration)
-from .zeilen import anbieter_schluessel, zeilen_schluessel  # noqa: E402
+from .lesen import ROOT, TEILE, Lauf, gebremstes_loch, lade_http_cfg, lade_quellen
+from .zeilen import anbieter_schluessel, zeilen_schluessel
+
+AUSGABE = ROOT / "outputs" / "poc-daten"
+BERICHT = AUSGABE / "tor-bericht.md"
+ERGEBNIS = AUSGABE / "tor-ergebnis.json"
+SOLL_TELEKOM = AUSGABE / "tor-soll-telekom.json"
+HEUTE = date.today().isoformat()
 
 TOLERANZ = 0.01          # Cent-Toleranz bei Summenvergleichen
 PREIS_SPRUNG = 0.25      # Preisänderung über 25 % braucht einen Grund
@@ -245,32 +236,12 @@ def lese_json(pfad: Path) -> dict:
         return json.load(f)
 
 
-def lade_quellen() -> dict:
-    with open(ROOT / "config" / "geraete_quellen.yaml", encoding="utf-8") as f:
-        return {a["name"]: a for a in yaml.safe_load(f)["anbieter"]}
-
-
-def lade_http_cfg() -> dict:
-    with open(ROOT / "config" / "settings.yaml", encoding="utf-8") as f:
-        return yaml.safe_load(f).get("http", {})
-
-
-def uhr() -> datetime:
-    return datetime.now(timezone.utc)
-
-
 def loch(http_cfg: dict, quellen: dict, name: str, timeout: int | None = None):
     """Abruf mit Bremsung (robots.txt, Rate-Limit) für einen Anbieter."""
     cfg = dict(http_cfg)
     if timeout:
         cfg["timeout_seconds"] = timeout
-    roh = hole_fabrik(cfg)
-    eintrag = quellen.get(name) or {}
-    anbieter = SimpleNamespace(
-        user_agent=(eintrag.get("user_agent") or "").strip(),
-        rate_limit_sekunden=float(eintrag.get("rate_limit_sekunden") or 0.0),
-    )
-    return hole_fuer_anbieter(roh, anbieter, uhr)
+    return gebremstes_loch(cfg, quellen.get(name) or {}, Lauf("Tor"))
 
 
 def hole_mit_wiederholung(hole, url: str, warte=time.sleep, **kwargs):
@@ -814,7 +785,6 @@ def _sitemap_urls(text: str) -> list[str]:
     http://www.google.com/schemas/sitemap/0.9 statt des Standards."""
     return [u.strip() for u in re.findall(r"<loc>([^<]+)</loc>", text or "")
             if u.strip()]
-
 
 
 def _vodafone_liste_eintraege(text: str) -> list[dict]:
@@ -1797,8 +1767,7 @@ def regel2_zweite_liste(daten: dict, http_cfg: dict, quellen: dict,
             # lieferbar, der Bestand wechselt täglich. ROT nur,
             # wenn die Übersicht nicht lesbar ist oder das Modell
             # aus der Sitemap verschwindet.
-            from telco_radar.collect.geraete.tarifwelt_uebersicht import (
-                lies_uebersicht)
+            from telco_radar.collect.geraete.tarifwelt_uebersicht import lies_uebersicht
             ausgeschlossen = {(e[2], e[3]) for e in AUSGESCHLOSSEN.values()}
             namen_ausgeschlossen = {}
             for eintrag in AUSGESCHLOSSEN.values():
@@ -2692,18 +2661,6 @@ def _modell_noch_im_soll(zeile: dict, live: dict) -> bool:
     return False
 
 
-def _preise_gleich(a: dict, b: dict) -> bool:
-    for feld in ("tarif_monatlich", "geraet_zuzahlung",
-                 "geraet_monatsrate", "anschlusspreis",
-                 "gesamtkosten_eur"):
-        wa, wb = zahl(a.get(feld)), zahl(b.get(feld))
-        if wa is None and wb is None:
-            continue
-        if not nah(wa, wb):
-            return False
-    return True
-
-
 def _in_lueckenliste(zeile: dict, daten: dict) -> str | None:
     """Steht das Verschwinden dieser Zeile mit Grund in der
     Lückenliste des Lesers (z. B. nicht vorrätig, Ratenstufe fehlt,
@@ -2817,7 +2774,7 @@ def _sprung_bestaetigt(zeile: dict, feld: str, daten: dict,
             status, text = cache[url]
             if 200 <= status < 300 and "__INITIAL_STATE__" in (text or ""):
                 from . import telekom as _tkl
-                lauf = _tkl.Lauf("tor-sprung")
+                lauf = _tkl.TelekomLauf("tor-sprung")
                 buendel = _tkl._telekom_seite(
                     text, url, zeile.get("tarif_id") or "",
                     (zeile.get("tarif_name") or "").replace(

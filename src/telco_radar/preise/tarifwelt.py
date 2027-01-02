@@ -1,8 +1,7 @@
 """Voll-Lauf MediaMarkt/Saturn Tarifwelt: alle Modelle aus
 `tarifwelt_modelle.MODELL_SLUGS`, eine gemeinsame Tabelle.
 
-Verallgemeinerung von `outputs/poc-daten/poc_iphone17.py` (nur der
-Tarifwelt-Teil): je Modell erst der Kern je Netz und Band
+Je Modell erst der Kern je Netz und Band
 (`lies_modell(..., nur_kern=True)`), dann der Rest ueber `lies_offene`.
 Saturn hat keine eigene Schnittstelle - gleiche MediaMarkt-Tarifwelt, nur
 zweiter Verkaufsname. Das Netz steht je Zeile in der Antwort
@@ -23,13 +22,7 @@ Abrufschleuse des Repos, kein Umgehen von Bot-Schutz (403/Captcha heisst
 abbrechen und melden). Der Lauf schreibt nur nach outputs/poc-daten/teile/,
 nie nach data/ oder site/.
 
-Start im Repo-Wurzelverzeichnis:
-    NO_PROXY=localhost,127.0.0.1 no_proxy=localhost,127.0.0.1 \\
-      POC_CA_BUNDLE=/run/hatch/egress-tls/ca-bundle.pem \\
-      ~/workspace/telco-radar/venv/bin/python -m telco_radar.preise.tarifwelt
-Hinweis: Das alte Buendel `~/workspace/telco-radar/ca-bundle.pem` ist
-veraltet (Proxy-CA gewechselt, Abrufe schlagen mit TLS-Fehler fehl);
-das aktuelle Laufzeit-Buendel steht in `SSL_CERT_FILE`.
+Start: python -m telco_radar.preise.tarifwelt
 """
 
 from __future__ import annotations
@@ -37,58 +30,39 @@ from __future__ import annotations
 import csv
 import json
 import logging
-import os
 import re
 import time
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
-from pathlib import Path
-from types import SimpleNamespace
 
-ROOT = Path(__file__).resolve().parents[3]
-
-import yaml  # noqa: E402
-
-from telco_radar.collect.geraete.basis import GeraeteAbrufFehler  # noqa: E402
-from telco_radar.geraete_abruf import hole_fabrik, hole_fuer_anbieter  # noqa: E402
-from telco_radar.tarif_bezug import Tarifbestand  # noqa: E402
-from telco_radar.report.geraete_tco_band import tarifleiter  # noqa: E402
-from telco_radar.tco_kosten import kosten_ueber  # noqa: E402
-from telco_radar.tco_model import Buendel  # noqa: E402
 from telco_radar.collect.geraete import tarifwelt, tarifwelt_lauf  # noqa: E402
+from telco_radar.collect.geraete.basis import GeraeteAbrufFehler  # noqa: E402
 from telco_radar.collect.geraete.tarifwelt_lauf import Lauf as LeserLauf  # noqa: E402
 from telco_radar.collect.geraete.tarifwelt_merkmale import (  # noqa: E402
     unvergleichbar_grund,
 )
 from telco_radar.collect.geraete.tarifwelt_modelle import MODELL_SLUGS  # noqa: E402
+from telco_radar.report.geraete_tco_band import tarifleiter  # noqa: E402
+from telco_radar.tarif_bezug import Tarifbestand  # noqa: E402
+from telco_radar.tco_model import Buendel  # noqa: E402
 
-# Nur auf dem Testrechner: Der Ausgangs-Proxy legt sein eigenes Zertifikat
-# dazwischen. Die Umgebungsvariable nennt ein zusaetzliches Pruefbuendel
-# (echte CAs plus Proxy-CA); ohne sie laeuft der Lauf mit dem
-# certifi-Buendel des Repos. Es wird nichts abgeschaltet.
-if os.environ.get("POC_CA_BUNDLE"):
-    from telco_radar.collect import http as http_mod
-
-    _BUENDEL = os.environ["POC_CA_BUNDLE"]
-    http_mod._ca_bundle = lambda: _BUENDEL  # noqa: SLF001 - nur PoC-Lauf
+from .lesen import (
+    HEUTE,
+    ROOT,
+    SPALTEN,
+    TEILE,
+    Lauf,
+    gebremstes_loch,
+    lade_http_cfg,
+    lade_quellen,
+    tabellenzeile,
+)
 
 logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
 log = logging.getLogger("tarifwelt-lauf")
 
-HEUTE = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-AUSGABE = ROOT / "outputs" / "poc-daten" / "teile"
-AUSGABE.mkdir(parents=True, exist_ok=True)
 ANBIETER = "MediaMarkt/Saturn Tarifwelt"
 
-SPALTEN = [
-    "anbieter", "geraet", "speicher_gb", "farbe", "sku_id", "tarif_name",
-    "tarif_id", "netz", "kundengruppe", "zahlweise", "laufzeit_monate",
-    "tarif_bindung_monate", "tarif_monatlich", "tarif_listenpreis",
-    "tarif_phasen", "geraet_zuzahlung", "geraet_monatsrate", "anschlusspreis",
-    "shop_einmal_summe", "shop_monat_summe",
-    "gesamtkosten_eur", "zeitraum_monate", "monatlich_schnitt_eur", "luecke",
-    "aktionen", "quelle_url", "abgerufen_am",
-]
+SPALTEN_TARIFWELT = [*SPALTEN, "shop_einmal_summe", "shop_monat_summe"]
 
 # Anbieterzeile des Lesers ("Saturn/MediaMarkt · o2-Netz") -> Netz der Antwort.
 NETZ_AUS_ANBIETER = {
@@ -106,123 +80,21 @@ def geraet_name(hersteller: str, name: str) -> str:
     return f"{hersteller} {name}"
 
 
-def lade_quellen() -> dict:
-    with open(ROOT / "config" / "geraete_quellen.yaml", encoding="utf-8") as f:
-        return {a["name"]: a for a in yaml.safe_load(f)["anbieter"]}
-
-
-def lade_http_cfg() -> dict:
-    with open(ROOT / "config" / "settings.yaml", encoding="utf-8") as f:
-        return yaml.safe_load(f).get("http", {})
-
-
-def uhr() -> datetime:
-    return datetime.now(timezone.utc)
-
-
-class Lauf:
-    """Zaehlt Abrufe und Luecken je Modell."""
-
-    def __init__(self, name: str):
-        self.name = name
-        self.abrufe = 0
-        self.luecken: dict[str, int] = {}
-        self.fehler: list[str] = []
-
-    def luecke(self, grund: str) -> None:
-        self.luecken[grund] = self.luecken.get(grund, 0) + 1
-
-
-def gebremstes_loch(http_cfg: dict, quelle: dict, lauf: Lauf):
-    """Abrufweg mit robots.txt, Besuchszeit und Abstand, Abrufe gezaehlt."""
-    roh = hole_fabrik(http_cfg)
-
-    def zaehlend(url: str, **kwargs):
-        lauf.abrufe += 1
-        return roh(url, **kwargs)
-
-    anbieter = SimpleNamespace(
-        user_agent=(quelle.get("user_agent") or "").strip(),
-        rate_limit_sekunden=float(quelle.get("rate_limit_sekunden") or 0.0),
-    )
-    return hole_fuer_anbieter(zaehlend, anbieter, uhr)
-
-
-def phasen_text(buendel: Buendel) -> str:
-    teile = []
-    for p in buendel.tarif_phasen or []:
-        ende = p.bis_monat if p.bis_monat is not None else "offen"
-        teile.append(f"Monat {p.von_monat}-{ende}: {p.betrag:.2f}")
-    return "; ".join(teile)
-
-
-def aktionen_text(buendel: Buendel) -> str:
-    teile = []
-    for a in buendel.aktionen or []:
-        betrag = f"{a.betrag:.2f} EUR" if a.betrag is not None else "ohne Betrag"
-        teile.append(f"{a.art} ({betrag}, eingerechnet: nein): {a.bedingung}")
-    return " | ".join(teile)
-
-
 def zeile_fuer_tabelle(buendel: Buendel, geraet: str, lauf: Lauf) -> dict:
-    kosten = kosten_ueber(buendel)
-    if buendel.geraet_monatsrate is None and buendel.laufzeit_monate is None:
-        zahlweise = "Einmalzahlung mit Tarif"
-    elif buendel.geraet_monatsrate is not None:
-        zahlweise = f"Raten {buendel.laufzeit_monate} Monate"
-    else:
-        zahlweise = "unbekannt"
-    luecke = "; ".join(kosten.luecken)
-    if luecke:
-        lauf.luecke(luecke)
+    """Die Tabellenzeile mit dem Netz und den zwei Summen des Shops."""
     netz = NETZ_AUS_ANBIETER.get(buendel.anbieter)
     if netz is None:
         lauf.luecke("Netz der Zeile nicht bestimmbar")
         netz = "unbekannt"
-    return {
-        "anbieter": buendel.anbieter,
-        "geraet": geraet,
-        "speicher_gb": _speicher_aus_sku(buendel.sku_id),
-        "farbe": _farbe_aus_sku(buendel.sku_id),
-        "sku_id": buendel.sku_id,
-        "tarif_name": buendel.tarif_name,
-        "tarif_id": buendel.tarif_id,
-        "netz": netz,
-        "kundengruppe": buendel.kundengruppe or "Standard",
-        "zahlweise": zahlweise,
-        "laufzeit_monate": buendel.laufzeit_monate,
-        "tarif_bindung_monate": buendel.tarif_bindung_monate,
-        "tarif_monatlich": buendel.tarif_monatlich,
-        "tarif_listenpreis": buendel.tarif_listenpreis,
-        "tarif_phasen": phasen_text(buendel),
-        "geraet_zuzahlung": buendel.geraet_zuzahlung,
-        "geraet_monatsrate": buendel.geraet_monatsrate,
-        "anschlusspreis": buendel.anschlusspreis,
-        "shop_einmal_summe": getattr(buendel, "shop_einmal_summe", None),
-        "shop_monat_summe": getattr(buendel, "shop_monat_summe", None),
-        "gesamtkosten_eur": kosten.gesamt,
-        "zeitraum_monate": kosten.monate,
-        "monatlich_schnitt_eur": kosten.monatlich,
-        "luecke": luecke,
-        "aktionen": aktionen_text(buendel),
-        "quelle_url": buendel.quelle_url,
-        "abgerufen_am": HEUTE,
-    }
-
-
-def _speicher_aus_sku(sku: str) -> str:
-    for teil in (sku or "").split("-"):
-        if teil.endswith("gb"):
-            return teil[:-2]
-    return ""
-
-
-def _farbe_aus_sku(sku: str) -> str:
-    teile = (sku or "").split("-")
-    for i, teil in enumerate(teile):
-        if teil.endswith("gb"):
-            return "-".join(teile[i + 1:])
-    return ""
+    zeile = tabellenzeile(
+        buendel,
+        geraet,
+        netz=netz,
+        shop_einmal_summe=getattr(buendel, "shop_einmal_summe", None),
+        shop_monat_summe=getattr(buendel, "shop_monat_summe", None),
+    )
+    lauf.luecke(zeile["luecke"])
+    return zeile
 
 
 # --- Aussortierte Tarife als benannte Luecke zaehlen ---------------------
@@ -399,8 +271,8 @@ def main() -> int:
 
     mit_summe = sum(1 for z in alle_zeilen if z["gesamtkosten_eur"] is not None)
     sitemap = _sitemap_abgleich(hole) if not abgebrochen else {"fehler": "Lauf abgebrochen"}
-    with open(AUSGABE / "tarifwelt.csv", "w", newline="", encoding="utf-8") as f:
-        schreiber = csv.DictWriter(f, fieldnames=SPALTEN)
+    with open(TEILE / "tarifwelt.csv", "w", newline="", encoding="utf-8") as f:
+        schreiber = csv.DictWriter(f, fieldnames=SPALTEN_TARIFWELT)
         schreiber.writeheader()
         schreiber.writerows(alle_zeilen)
     bericht = {
@@ -425,7 +297,7 @@ def main() -> int:
         },
         "sitemap_abgleich": sitemap,
     }
-    with open(AUSGABE / "tarifwelt.json", "w", encoding="utf-8") as f:
+    with open(TEILE / "tarifwelt.json", "w", encoding="utf-8") as f:
         json.dump(bericht, f, ensure_ascii=False, indent=2)
     print(
         f"{ANBIETER}: {modelle_gelesen} von {len(modelle)} Modellen gelesen, "
@@ -433,7 +305,7 @@ def main() -> int:
         f"{gesamt.abrufe} Abrufe",
         flush=True,
     )
-    print(f"geschrieben: {AUSGABE / 'tarifwelt.csv'}", flush=True)
+    print(f"geschrieben: {TEILE / 'tarifwelt.csv'}", flush=True)
     return 0
 
 

@@ -2,7 +2,7 @@ PYTHON_VERSION := $(shell cat .python-version)
 PYTHON ?= .venv/bin/python
 
 # Jeder umgezogene Bereich kommt hier dazu: Ordner und seine Tests.
-BEREICHE := src/telco_radar/lieferzeit
+BEREICHE := src/telco_radar/lieferzeit src/telco_radar/preise/lesen.py src/telco_radar/preise/zeilen.py
 BEREICHSTESTS := tests/test_lieferzeit.py
 
 .PHONY: venv

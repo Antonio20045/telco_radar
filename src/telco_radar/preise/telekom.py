@@ -1,70 +1,35 @@
-"""Voll-Lauf Telekom: alle Geraete der Kategorieseite, je Tarif und Ratenstufe.
+"""Liest eine Telekom-Produktseite: Raten, Einmalpreis und Varianten je Tarif.
 
-Verallgemeinerung von `outputs/poc-daten/poc_iphone17.py` (dort nur ein
-Geraet, iPhone 17) auf alle Modelle, die die Kategorieseite serverseitig
-nennt. Je Modell wird die Produktseite je Tarif (MagentaMobil XS/S/M/L/XL)
-abgerufen; die Preise kommen aus `window.__INITIAL_STATE__` der
-Produktseite, die Gesamtkosten rechnet die vorhandene Funktion
-`tco_kosten.kosten_ueber()`; Aktionen stehen daneben und werden nie in die
-Summe eingerechnet. Was fehlt, steht als benannte Luecke in der Tabelle,
-nie als 0.
-
-Abrufe: ehrliche Kennung, robots.txt und Besuchszeit ueber die
-Abrufschleuse des Repos, kein Umgehen von Bot-Schutz (403/Captcha heisst
-abbrechen und melden; eine 202-Pruefseite heisst „Pruefseite, braucht
-Browser" und bricht fuer das Geraet ab). Der Lauf schreibt nur nach
-outputs/poc-daten/teile/, nie nach data/ oder site/.
-
-Start im Repo-Wurzelverzeichnis:
-    NO_PROXY=localhost,127.0.0.1 no_proxy=localhost,127.0.0.1 \\
-        POC_CA_BUNDLE=/run/hatch/egress-tls/ca-bundle.pem \\
-        ~/workspace/telco-radar/venv/bin/python \\
-        -m telco_radar.preise.telekom
+Die Preise kommen aus `window.__INITIAL_STATE__` der Seite. Geladen werden die
+Seiten in `telekom_browser`. Was fehlt, steht als benannte Luecke in der
+Tabelle, nie als 0.
 """
 
 from __future__ import annotations
 
-import csv
-import json
 import logging
-import os
 import re
 import time
-from datetime import datetime, timezone
-from pathlib import Path
-from types import SimpleNamespace
 
-ROOT = Path(__file__).resolve().parents[3]
-
+from telco_radar.collect.geraete import telekom  # noqa: E402
 from telco_radar.collect.geraete.basis import GeraeteAbrufFehler  # noqa: E402
-from telco_radar.geraete_abruf import hole_fabrik, hole_fuer_anbieter  # noqa: E402
-from telco_radar.geraete_model import device_id, sku_id  # noqa: E402
+from telco_radar.geraete_model import sku_id  # noqa: E402
 from telco_radar.tarif_model import Preisphase  # noqa: E402
-from telco_radar.tco_kosten import kosten_ueber  # noqa: E402
 from telco_radar.tco_model import (  # noqa: E402
     AKTION_CASHBACK,
     AKTION_GERAETERABATT,
     Aktion,
     Buendel,
 )
-from telco_radar.collect.geraete import telekom  # noqa: E402
 
-# Nur auf dem Testrechner: Der Ausgangs-Proxy legt sein eigenes Zertifikat
-# dazwischen. Die Umgebungsvariable nennt ein zusaetzliches Pruefbuendel
-# (echte CAs plus Proxy-CA); ohne sie laeuft der Lauf mit dem
-# certifi-Buendel des Repos. Es wird nichts abgeschaltet.
-if os.environ.get("POC_CA_BUNDLE"):
-    from telco_radar.collect import http as http_mod
-
-    _BUENDEL = os.environ["POC_CA_BUNDLE"]
-    http_mod._ca_bundle = lambda: _BUENDEL  # noqa: SLF001 - nur PoC-Lauf
+from .lesen import (
+    HEUTE,
+    Lauf,
+)
 
 logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
 log = logging.getLogger("telekom-lauf")
 
-HEUTE = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-AUSGABE = ROOT / "outputs" / "poc-daten" / "teile"
-AUSGABE.mkdir(parents=True, exist_ok=True)
 
 TELEKOM_TARIFE = {
     "XS": "MF_17779",
@@ -93,44 +58,15 @@ KATEGORIE_URL = "https://www.telekom.de/shop/geraete/smartphones/ohne-vertrag"
 # aus dem Abruf, nie aus dieser Zahl.
 MODELLE_SOLL = 55
 
-SPALTEN = [
-    "anbieter", "geraet", "speicher_gb", "farbe", "sku_id", "tarif_name",
-    "tarif_id", "netz", "kundengruppe", "zahlweise", "laufzeit_monate",
-    "tarif_bindung_monate", "tarif_monatlich", "tarif_listenpreis",
-    "tarif_phasen", "geraet_zuzahlung", "geraet_monatsrate", "anschlusspreis",
-    "gesamtkosten_eur", "zeitraum_monate", "monatlich_schnitt_eur", "luecke",
-    "aktionen", "quelle_url", "abgerufen_am",
-]
 
 _VARIANTE_RE = re.compile(r"^.+-\d+-(?:gb|tb)$", re.I)
 
 
-def lade_quellen() -> dict:
-    with open(ROOT / "config" / "geraete_quellen.yaml", encoding="utf-8") as f:
-        import yaml
-
-        return {a["name"]: a for a in yaml.safe_load(f)["anbieter"]}
-
-
-def lade_http_cfg() -> dict:
-    with open(ROOT / "config" / "settings.yaml", encoding="utf-8") as f:
-        import yaml
-
-        return yaml.safe_load(f).get("http", {})
-
-
-def uhr() -> datetime:
-    return datetime.now(timezone.utc)
-
-
-class Lauf:
-    """Zaehlt Abrufe und Luecken."""
+class TelekomLauf(Lauf):
+    """Zählt dazu, was das Tor über die Produktseiten wissen muss."""
 
     def __init__(self, name: str):
-        self.name = name
-        self.abrufe = 0
-        self.luecken: dict[str, int] = {}
-        self.fehler: list[str] = []
+        super().__init__(name)
         self.soll: int | None = None
         """Soll-Modelle aus dem Listen-Abruf (`resultCount`), sobald der
         Lauf ihn gelesen hat - nie eine feste Zahl."""
@@ -155,9 +91,6 @@ class Lauf:
         Damit kann das Tor einen Variantenwechsel (Shop-Vorgabe
         512 -> 256 GB, Lauf #12) von einer Leserlücke trennen."""
 
-    def luecke(self, grund: str) -> None:
-        self.luecken[grund] = self.luecken.get(grund, 0) + 1
-
     def ausgang(self, eintrag: dict) -> None:
         if eintrag not in self.ausgaenge:
             self.ausgaenge.append(eintrag)
@@ -172,92 +105,6 @@ class Lauf:
                 e.get("kundengruppe")) != schluessel
         ]
         self.varianten.append(eintrag)
-
-
-def gebremstes_loch(http_cfg: dict, quelle: dict, lauf: Lauf):
-    """Abrufweg mit robots.txt, Besuchszeit und Abstand, Abrufe gezaehlt."""
-    roh = hole_fabrik(http_cfg)
-
-    def zaehlend(url: str, **kwargs):
-        lauf.abrufe += 1
-        return roh(url, **kwargs)
-
-    anbieter = SimpleNamespace(
-        user_agent=(quelle.get("user_agent") or "").strip(),
-        rate_limit_sekunden=float(quelle.get("rate_limit_sekunden") or 0.0),
-    )
-    return hole_fuer_anbieter(zaehlend, anbieter, uhr)
-
-
-def phasen_text(buendel: Buendel) -> str:
-    teile = []
-    for p in buendel.tarif_phasen or []:
-        ende = p.bis_monat if p.bis_monat is not None else "offen"
-        teile.append(f"Monat {p.von_monat}-{ende}: {p.betrag:.2f}")
-    return "; ".join(teile)
-
-
-def aktionen_text(buendel: Buendel) -> str:
-    teile = []
-    for a in buendel.aktionen or []:
-        betrag = f"{a.betrag:.2f} EUR" if a.betrag is not None else "ohne Betrag"
-        teile.append(f"{a.art} ({betrag}, eingerechnet: nein): {a.bedingung}")
-    return " | ".join(teile)
-
-
-def zeile_fuer_tabelle(buendel: Buendel, lauf: Lauf, geraet: str) -> dict:
-    kosten = kosten_ueber(buendel)
-    if buendel.geraet_monatsrate is None and buendel.laufzeit_monate is None:
-        zahlweise = "Einmalzahlung mit Tarif"
-    elif buendel.geraet_monatsrate is not None:
-        zahlweise = f"Raten {buendel.laufzeit_monate} Monate"
-    else:
-        zahlweise = "unbekannt"
-    luecke = "; ".join(kosten.luecken)
-    if luecke:
-        lauf.luecke(luecke)
-    return {
-        "anbieter": buendel.anbieter,
-        "geraet": geraet,
-        "speicher_gb": _speicher_aus_sku(buendel.sku_id),
-        "farbe": _farbe_aus_sku(buendel.sku_id),
-        "sku_id": buendel.sku_id,
-        "tarif_name": buendel.tarif_name,
-        "tarif_id": buendel.tarif_id,
-        "netz": "",
-        "kundengruppe": buendel.kundengruppe or "Standard",
-        "zahlweise": zahlweise,
-        "laufzeit_monate": buendel.laufzeit_monate,
-        "tarif_bindung_monate": buendel.tarif_bindung_monate,
-        "tarif_monatlich": buendel.tarif_monatlich,
-        "tarif_listenpreis": buendel.tarif_listenpreis,
-        "tarif_phasen": phasen_text(buendel),
-        "geraet_zuzahlung": buendel.geraet_zuzahlung,
-        "geraet_monatsrate": buendel.geraet_monatsrate,
-        "anschlusspreis": buendel.anschlusspreis,
-        "gesamtkosten_eur": kosten.gesamt,
-        "zeitraum_monate": kosten.monate,
-        "monatlich_schnitt_eur": kosten.monatlich,
-        "luecke": luecke,
-        "aktionen": aktionen_text(buendel),
-        "quelle_url": buendel.quelle_url,
-        "abgerufen_am": HEUTE,
-    }
-
-
-def _speicher_aus_sku(sku: str) -> str:
-    for teil in (sku or "").split("-"):
-        if teil.endswith("gb"):
-            return teil[:-2]
-    return ""
-
-
-def _farbe_aus_sku(sku: str) -> str:
-    teile = (sku or "").split("-")
-    for i, teil in enumerate(teile):
-        if teil.endswith("gb"):
-            return "-".join(teile[i + 1:])
-    return ""
 
 
 def _preis(text: str | None) -> float | None:
@@ -354,7 +201,7 @@ def _tarif_phasen(
 def _summen_probe(
     pdd: dict, eintrag: dict, laufzeit: int, rate: float, anzahlung: float,
     anschluss: float | None, phasen: list[Preisphase], monatlich: float,
-    geraet: str, kurz: str, lauf: Lauf,
+    geraet: str, kurz: str, lauf: TelekomLauf,
 ) -> bool:
     """Summen-Probe je Raten-Zeile gegen die Summen, die der Shop selbst
     nennt (`totalPrices` der Produktseite, je `installmentId`):
@@ -507,7 +354,7 @@ def mit_wiederholung(versuch_fn, versuche: int = 3,
 
 
 def ausgang_fuer_tarif(
-    lauf: Lauf, geraet: str, kurz: str, ausgang: str, grund: str,
+    lauf: TelekomLauf, geraet: str, kurz: str, ausgang: str, grund: str,
     url: str = "",
 ) -> None:
     """Ausgang für eine ganze Tarifseite ohne Zeilen (Abruf
@@ -576,7 +423,7 @@ def _varianten_inventar(
 
 
 def _telekom_seite(
-    html: str, url: str, tarif_id: str, kurz: str, lauf: Lauf,
+    html: str, url: str, tarif_id: str, kurz: str, lauf: TelekomLauf,
     geraet: str, geraet_id: str,
 ) -> list[Buendel]:
     """Die Produktseite je Tarif aus `window.__INITIAL_STATE__` lesen."""
@@ -766,7 +613,7 @@ def _telekom_seite(
 
 
 def _varianten_luecken(
-    staat: dict, geraet: str, lauf: Lauf, young_versucht: bool = False,
+    staat: dict, geraet: str, lauf: TelekomLauf, young_versucht: bool = False,
 ) -> None:
     """Was die gelesene Produktseite anbietet, aber kein eigener Abruf
     erreicht: weitere Speicher, Young-Tarif, keine Vertragslaufzeit.
@@ -823,201 +670,3 @@ def _varianten_luecken(
     lauf.luecke(
         f"Telekom {geraet}: keine Vertragslaufzeit (agreement00) nicht belegt"
     )
-
-
-def telekom_lauf(
-    http_cfg: dict, quellen: dict, lauf: Lauf
-) -> tuple[list[tuple[Buendel, str]], dict]:
-    """Alle Modelle der Kategorieseite, je Modell die Produktseite je Tarif.
-
-    Gibt (Paare aus Buendel und Modellname, Bericht) zurueck.
-    """
-    quelle = quellen["Telekom"]
-    hole = gebremstes_loch(http_cfg, quelle, lauf)
-    try:
-        status, text = hole(KATEGORIE_URL)
-    except Exception as exc:  # noqa: BLE001 - Grund nennen, weiter
-        lauf.fehler.append(f"Kategorieseite: {type(exc).__name__}: {exc}")
-        return [], {"modelle_auf_seite": 0, "gesamt_auf_seite": None}
-    if status == 202:
-        lauf.fehler.append("Kategorieseite: Prüfseite, braucht Browser")
-        return [], {"modelle_auf_seite": 0, "gesamt_auf_seite": None}
-    if not 200 <= status < 300:
-        lauf.fehler.append(f"Kategorieseite: HTTP {status}")
-        return [], {"modelle_auf_seite": 0, "gesamt_auf_seite": None}
-    try:
-        staat = telekom.zustand(text)
-    except GeraeteAbrufFehler as exc:
-        lauf.fehler.append(f"Kategorieseite: Prüfseite, braucht Browser ({exc})")
-        return [], {"modelle_auf_seite": 0, "gesamt_auf_seite": None}
-    gesamt = ((staat.get("productList") or {}).get("pagination") or {}).get("totalItems")
-    # Die Geraeteliste kommt aus productList.data selbst: telekom.lies()
-    # liefert heute keine Eintraege mehr, weil die Preisform der Seite sich
-    # geaendert hat (price traegt nur noch basePrice, keine installments) -
-    # die Preise kommen ohnehin von den Produktseiten, hier zaehlen nur
-    # Name und Adresse je Modell.
-    daten = (staat.get("productList") or {}).get("data") or []
-    if not isinstance(daten, list):
-        lauf.fehler.append("Kategorieseite: productList.data ist keine Liste")
-        return [], {"modelle_auf_seite": 0, "gesamt_auf_seite": None}
-    links = telekom._produktlinks(text, KATEGORIE_URL)
-    modelle: dict[str, dict] = {}
-    for eintrag in daten:
-        if not isinstance(eintrag, dict):
-            continue
-        name = str(eintrag.get("name") or "").strip()
-        if not name or name in modelle:
-            continue
-        modelle[name] = {
-            "strukturierter_name": name,
-            "brandSlug": str(eintrag.get("brandSlug") or "").strip(),
-            "url": telekom._passende_adresse(eintrag, links),
-        }
-    if not modelle:
-        lauf.fehler.append(
-            "Kategorieseite: keine Modelle in productList.data "
-            "(Preisform geaendert: price ohne installments, nur basePrice)"
-        )
-    print(f"Kategorieseite: {len(modelle)} Modelle gelesen, Seite meldet {gesamt} Einträge")
-    if isinstance(gesamt, int) and gesamt > len(modelle):
-        # Die Luecke zaehlt je fehlendes Modell.
-        lauf.luecken[
-            "Kategorieseite liefert serverseitig nur "
-            f"{len(modelle)} von {gesamt} Modellen, Rest lädt erst im Browser"
-        ] = gesamt - len(modelle)
-        lauf.fehler.append(
-            f"Kategorieseite meldet totalItems={gesamt} (Soll laut Gegencheck "
-            f"07.12.: 48); serverseitig lesbar sind nur "
-            f"{len(modelle)} Modelle, der Rest lädt erst im Browser"
-        )
-    paare: list[tuple[Buendel, str]] = []
-    gelesen: set[str] = set()
-    for name, eintrag in modelle.items():
-        marke = str(eintrag.get("brandSlug") or "").strip()
-        geraet_id = device_id(marke, name)
-        basis = _basis_url(str(eintrag.get("url") or ""))
-        if not basis.startswith("https://www.telekom.de/shop/geraet/"):
-            lauf.luecke(f"Telekom {name}: keine Produktadresse auf der Kategorieseite")
-            lauf.ausgang({"geraet": name, "ausgang": "fehler",
-                          "grund": "keine Produktadresse auf der "
-                                   "Kategorieseite", "url": basis})
-            continue
-        erste_seite: str | None = None
-        for kurz, tarif_id in TELEKOM_TARIFE.items():
-            url = f"{basis}?tariffId={tarif_id}"
-
-            def _einmal(url=url, tarif_id=tarif_id, kurz=kurz):
-                nonlocal erste_seite
-                try:
-                    status, text = hole(url)
-                except Exception as exc:  # noqa: BLE001 - Grund nennen
-                    raise TarifseitenFehler(
-                        "fehler", f"{type(exc).__name__}: {exc}",
-                        f"Telekom {name} {kurz}: "
-                        f"{type(exc).__name__}: {exc}") from exc
-                if status in (202, 403):
-                    grund = ("Prüfseite, braucht Browser"
-                             if status == 202 else "HTTP 403")
-                    raise TarifseitenFehler(
-                        "blockiert", grund,
-                        f"Telekom {name} {kurz}: {grund}",
-                        abbrechen=True)
-                if not 200 <= status < 300:
-                    raise TarifseitenFehler(
-                        "blockiert" if status in (406, 429, 503)
-                        else "fehler",
-                        f"HTTP {status}",
-                        f"Telekom {name} {kurz}: HTTP {status}")
-                if erste_seite is None:
-                    erste_seite = text
-                try:
-                    return _telekom_seite(
-                        text, url, tarif_id, kurz, lauf, name, geraet_id)
-                except UnvollstaendigeSeite:
-                    raise
-                except GeraeteAbrufFehler as exc:
-                    raise TarifseitenFehler(
-                        "keine_zeilen", str(exc),
-                        f"Telekom {name} {kurz}: {exc}") from exc
-                except Exception as exc:  # noqa: BLE001 - Grund nennen
-                    raise TarifseitenFehler(
-                        "fehler", f"{type(exc).__name__}: {exc}",
-                        f"Telekom {name} {kurz}: "
-                        f"{type(exc).__name__}: {exc}") from exc
-
-            try:
-                buendel = mit_wiederholung(_einmal)
-            except UnvollstaendigeSeite as exc:
-                lauf.luecke(f"Telekom {name} {kurz}: {exc}")
-                ausgang_fuer_tarif(lauf, name, kurz, "keine_zeilen",
-                                   str(exc), url)
-                continue
-            except TarifseitenFehler as exc:
-                lauf.luecke(exc.luecke)
-                ausgang_fuer_tarif(lauf, name, kurz, exc.ausgang,
-                                   exc.grund, url)
-                if exc.abbrechen:
-                    break
-                continue
-            paare.extend((b, name) for b in buendel)
-        if erste_seite is not None:
-            try:
-                _varianten_luecken(telekom.zustand(erste_seite), name, lauf)
-            except GeraeteAbrufFehler as exc:
-                lauf.luecke(f"Telekom {name}: Varianten nicht lesbar ({exc})")
-        if any(n == name for _, n in paare):
-            gelesen.add(name)
-    return paare, {"modelle_auf_seite": len(modelle), "gesamt_auf_seite": gesamt,
-                   "modelle_gelesen": len(gelesen)}
-
-
-def main() -> int:
-    http_cfg = lade_http_cfg()
-    quellen = lade_quellen()
-    lauf = Lauf("Telekom")
-    try:
-        paare, bericht = telekom_lauf(http_cfg, quellen, lauf)
-    except GeraeteAbrufFehler as exc:
-        lauf.fehler.append(str(exc))
-        paare, bericht = [], {"modelle_auf_seite": 0, "gesamt_auf_seite": None,
-                              "modelle_gelesen": 0}
-    except Exception as exc:  # noqa: BLE001 - Grund nennen
-        lauf.fehler.append(f"{type(exc).__name__}: {exc}")
-        paare, bericht = [], {"modelle_auf_seite": 0, "gesamt_auf_seite": None,
-                              "modelle_gelesen": 0}
-    zeilen = [zeile_fuer_tabelle(b, lauf, name) for b, name in paare]
-    mit_summe = sum(1 for z in zeilen if z["gesamtkosten_eur"] is not None)
-    # Das Soll kommt aus dem Listen-Abruf (`totalItems` der Kategorieseite),
-    # nie aus einer festen Zahl.
-    soll = bericht.get("gesamt_auf_seite")
-    if not isinstance(soll, int):
-        soll = MODELLE_SOLL
-    with open(AUSGABE / "telekom.csv", "w", newline="", encoding="utf-8") as f:
-        schreiber = csv.DictWriter(f, fieldnames=SPALTEN)
-        schreiber.writeheader()
-        schreiber.writerows(zeilen)
-    zusammenfassung = {
-        "anbieter": "Telekom",
-        "modelle_soll": soll,
-        "modelle_gelesen": bericht.get("modelle_gelesen", 0),
-        "zeilen": len(zeilen),
-        "zeilen_mit_gesamtkosten": mit_summe,
-        "summen_probe_zeilen": lauf.summen_probe_ok,
-        "summen_probe_einmal_zeilen": lauf.summen_probe_einmal_ok,
-        "luecken": lauf.luecken,
-        "fehler": lauf.fehler,
-        "ausgaenge": lauf.ausgaenge,
-        "varianten_je_modell": lauf.varianten,
-    }
-    with open(AUSGABE / "telekom.json", "w", encoding="utf-8") as f:
-        json.dump(zusammenfassung, f, ensure_ascii=False, indent=2)
-    print(
-        f"Telekom: {bericht.get('modelle_gelesen', 0)} von {soll} Modellen, "
-        f"{len(zeilen)} Zeilen, {mit_summe} mit Gesamtkosten, {lauf.abrufe} Abrufe"
-    )
-    print(f"geschrieben: {AUSGABE / 'telekom.csv'} ({len(zeilen)} Zeilen)")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

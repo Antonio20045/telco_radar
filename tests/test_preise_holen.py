@@ -20,7 +20,7 @@ import pytest
 WURZEL = Path(__file__).resolve().parents[1]
 DATEN = Path("outputs") / "poc-daten"
 RECHNEN = ("neu_berechnen", "berichte_neu_zaehlen", "zusammenfuehren")
-ECHT = ("zeilen", *RECHNEN)
+ECHT = ("lesen", "zeilen", *RECHNEN)
 LESER = ("vodafone", "o2", "o2_nachmessen", "telekom_browser",
          "congstar", "congstar_einmalzahlung", "tarifwelt")
 ANBIETER = {"vodafone": "Vodafone", "o2": "o2", "telekom": "Telekom",

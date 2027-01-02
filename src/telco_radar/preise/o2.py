@@ -1,7 +1,6 @@
 """Voll-Lauf o2: alle Geraete aus den Daten der Seiten.
 
-Verallgemeinerung von `outputs/poc-daten/poc_iphone17.py` (dort nur das
-iPhone 17) auf alle o2-Geraete. Katalog aus der einen Antwort von
+Katalog aus der einen Antwort von
 /e-shop/rest/catalog/o2shop/privatkunden/ratenzahlung/default/
 __not-specified__/__not-specified__/__not-specified__ (Accept:
 application/vnd.commerce.message+json). Je Katalogbuendel vertieft
@@ -22,8 +21,7 @@ Abrufschleuse des Repos, kein Umgehen von Bot-Schutz (403/Captcha heisst
 abbrechen und melden). Der Lauf schreibt nur nach
 outputs/poc-daten/teile/, nie nach data/ oder site/.
 
-Start im Repo-Wurzelverzeichnis:
-    NO_PROXY=localhost,127.0.0.1 no_proxy=localhost,127.0.0.1 POC_CA_BUNDLE=/run/hatch/egress-tls/ca-bundle.pem ~/workspace/telco-radar/venv/bin/python -m telco_radar.preise.o2
+Start: python -m telco_radar.preise.o2
 """
 
 from __future__ import annotations
@@ -31,47 +29,30 @@ from __future__ import annotations
 import csv
 import json
 import logging
-import os
 import re
-from datetime import datetime, timezone
-from pathlib import Path
 from types import SimpleNamespace
 
-ROOT = Path(__file__).resolve().parents[3]
-
-import yaml  # noqa: E402
-
-from telco_radar.collect.geraete.basis import GeraeteAbrufFehler, _gleich  # noqa: E402
-from telco_radar.collect.http import SchutzAntwort  # noqa: E402
-from telco_radar.geraete_abruf import hole_fabrik, hole_fuer_anbieter  # noqa: E402
-from telco_radar.geraete_model import device_id, sku_id  # noqa: E402
-from telco_radar.geraete_o2_anschluss import bestaetigt  # noqa: E402
-from telco_radar.tarif_model import buendelphasen_aus  # noqa: E402
-from telco_radar.tco_kosten import kosten_ueber  # noqa: E402
-from telco_radar.tco_model import Buendel, aktionen_aus  # noqa: E402
 from telco_radar.collect.geraete import o2  # noqa: E402
+from telco_radar.collect.geraete.basis import GeraeteAbrufFehler, _gleich  # noqa: E402
 from telco_radar.collect.geraete.o2_referenz import modellname  # noqa: E402
+from telco_radar.collect.http import SchutzAntwort  # noqa: E402
+from telco_radar.geraete_o2_anschluss import bestaetigt  # noqa: E402
 
-# Nur auf dem Testrechner: Der Ausgangs-Proxy legt sein eigenes Zertifikat
-# dazwischen. Die Umgebungsvariable nennt ein zusaetzliches Pruefbuendel
-# (echte CAs plus Proxy-CA); ohne sie laeuft der Lauf mit dem
-# certifi-Buendel des Repos. Es wird nichts abgeschaltet.
-# Hinweis 08.12.2026: Das alte Buendel ~/workspace/telco-radar/ca-bundle.pem
-# ist veraltet (Proxy-CA gewechselt, Abrufe damit schlagen mit TLS-Fehler
-# fehl); zu nehmen ist das aktuelle Laufzeit-Buendel
-# /run/hatch/egress-tls/ca-bundle.pem (steht in SSL_CERT_FILE).
-if os.environ.get("POC_CA_BUNDLE"):
-    from telco_radar.collect import http as http_mod
-
-    _BUENDEL = os.environ["POC_CA_BUNDLE"]
-    http_mod._ca_bundle = lambda: _BUENDEL  # noqa: SLF001 - nur PoC-Lauf
+from .lesen import (
+    HEUTE,
+    SPALTEN,
+    TEILE,
+    Lauf,
+    buendel_aus_zeile,
+    gebremstes_loch,
+    lade_http_cfg,
+    lade_quellen,
+    tabellenzeile,
+)
 
 logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(message)s")
 log = logging.getLogger("o2_lauf")
 
-HEUTE = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-AUSGABE = ROOT / "outputs" / "poc-daten" / "teile"
-AUSGABE.mkdir(parents=True, exist_ok=True)
 
 # Das Soll kommt aus dem Katalog selbst (Zahl der Modelle im frischen
 # Abruf), nie aus einer festen Zahl - die alte Konstante 63 ist veraltet
@@ -105,30 +86,8 @@ TOR_ZEILEN = [
 _KEIN_HANDY = ("ipad", "airpods", "watch", "buds", "tablet", "galaxy-tab",
                 "macbook", "quest", "rayban", "xplora")
 
-SPALTEN = [
-    "anbieter", "geraet", "speicher_gb", "farbe", "sku_id", "tarif_name",
-    "tarif_id", "netz", "kundengruppe", "zahlweise", "laufzeit_monate",
-    "tarif_bindung_monate", "tarif_monatlich", "tarif_listenpreis",
-    "tarif_phasen", "geraet_zuzahlung", "geraet_monatsrate", "anschlusspreis",
-    "gesamtkosten_eur", "zeitraum_monate", "monatlich_schnitt_eur", "luecke",
-    "aktionen", "quelle_url", "abgerufen_am",
-]
 
 _BUENDEL_RE = re.compile(r"\bmit\b", re.IGNORECASE)
-
-
-def lade_quellen() -> dict:
-    with open(ROOT / "config" / "geraete_quellen.yaml", encoding="utf-8") as f:
-        return {a["name"]: a for a in yaml.safe_load(f)["anbieter"]}
-
-
-def lade_http_cfg() -> dict:
-    with open(ROOT / "config" / "settings.yaml", encoding="utf-8") as f:
-        return yaml.safe_load(f).get("http", {})
-
-
-def uhr() -> datetime:
-    return datetime.now(timezone.utc)
 
 
 def name_sauber(name: str) -> str:
@@ -137,136 +96,13 @@ def name_sauber(name: str) -> str:
     return " ".join(str(name or "").split())
 
 
-class Lauf:
-    """Zaehlt Abrufe und Luecken."""
+class O2Lauf(Lauf):
+    """Merkt sich dazu, ob der Shop einen Abruf abgewehrt hat."""
 
-    def __init__(self):
-        self.abrufe = 0
-        self.luecken: dict[str, int] = {}
-        self.fehler: list[str] = []
+    def __init__(self) -> None:
+        super().__init__("o2")
         self.schutz_gesehen = False
         self.schutz_url = ""
-
-    def luecke(self, grund: str) -> None:
-        self.luecken[grund] = self.luecken.get(grund, 0) + 1
-
-
-def gebremstes_loch(http_cfg: dict, quelle: dict, lauf: Lauf):
-    """Abrufweg mit robots.txt, Besuchszeit und Abstand, Abrufe gezaehlt."""
-    roh = hole_fabrik(http_cfg)
-
-    def zaehlend(url: str, **kwargs):
-        lauf.abrufe += 1
-        return roh(url, **kwargs)
-
-    anbieter = SimpleNamespace(
-        user_agent=(quelle.get("user_agent") or "").strip(),
-        rate_limit_sekunden=float(quelle.get("rate_limit_sekunden") or 0.0),
-    )
-    return hole_fuer_anbieter(zaehlend, anbieter, uhr)
-
-
-def buendel_aus_zeile(zeile: dict, geraet: str) -> Buendel | None:
-    """Eine Zeile des Lesers wird ein Buendel fuer die Rechnung."""
-    try:
-        geraet_id = device_id(geraet.split()[0], geraet)
-        return Buendel(
-            sku_id=sku_id(
-                geraet_id, zeile.get("speicher_gb"), zeile.get("farbe") or None
-            ),
-            anbieter="o2",
-            tarif_name=str(zeile.get("tarif_name") or "").strip(),
-            tarif_id=str(zeile.get("tarif_slug") or zeile.get("tarif_id") or ""),
-            tarif_monatlich=zeile.get("tarif_monatlich"),
-            tarif_listenpreis=zeile.get("tarif_listenpreis"),
-            tarif_bindung_monate=zeile.get("tarif_bindung_monate"),
-            geraet_zuzahlung=zeile.get("geraet_zuzahlung"),
-            geraet_monatsrate=zeile.get("geraet_monatsrate"),
-            laufzeit_monate=zeile.get("laufzeit_monate"),
-            nachraten_monate=zeile.get("nachraten_monate"),
-            nachrate=zeile.get("nachrate"),
-            anschlusspreis=zeile.get("anschlusspreis"),
-            aktionen=aktionen_aus(zeile.get("aktionen")),
-            quelle_url=str(zeile.get("url") or ""),
-            abgerufen_am=HEUTE,
-            herleitung=str(zeile.get("quelle") or ""),
-            tarif_phasen=buendelphasen_aus(zeile.get("tarif_phasen")),
-            kundengruppe=zeile.get("kundengruppe"),
-        )
-    except (ValueError, TypeError) as exc:
-        log.warning("Zeile verworfen (o2, %s): %s", geraet, exc)
-        return None
-
-
-def phasen_text(buendel: Buendel) -> str:
-    teile = []
-    for p in buendel.tarif_phasen or []:
-        ende = p.bis_monat if p.bis_monat is not None else "offen"
-        teile.append(f"Monat {p.von_monat}-{ende}: {p.betrag:.2f}")
-    return "; ".join(teile)
-
-
-def aktionen_text(buendel: Buendel) -> str:
-    teile = []
-    for a in buendel.aktionen or []:
-        betrag = f"{a.betrag:.2f} EUR" if a.betrag is not None else "ohne Betrag"
-        teile.append(f"{a.art} ({betrag}, eingerechnet: nein): {a.bedingung}")
-    return " | ".join(teile)
-
-
-def zeile_fuer_tabelle(buendel: Buendel, geraet: str, lauf: Lauf) -> dict:
-    kosten = kosten_ueber(buendel)
-    if buendel.geraet_monatsrate is None and buendel.laufzeit_monate is None:
-        zahlweise = "Einmalzahlung mit Tarif"
-    elif buendel.geraet_monatsrate is not None:
-        zahlweise = f"Raten {buendel.laufzeit_monate} Monate"
-    else:
-        zahlweise = "unbekannt"
-    luecke = "; ".join(kosten.luecken)
-    for grund in kosten.luecken:
-        lauf.luecke(grund)
-    return {
-        "anbieter": buendel.anbieter,
-        "geraet": geraet,
-        "speicher_gb": _speicher_aus_sku(buendel.sku_id),
-        "farbe": _farbe_aus_sku(buendel.sku_id),
-        "sku_id": buendel.sku_id,
-        "tarif_name": buendel.tarif_name,
-        "tarif_id": buendel.tarif_id,
-        "netz": "",
-        "kundengruppe": buendel.kundengruppe or "Standard",
-        "zahlweise": zahlweise,
-        "laufzeit_monate": buendel.laufzeit_monate,
-        "tarif_bindung_monate": buendel.tarif_bindung_monate,
-        "tarif_monatlich": buendel.tarif_monatlich,
-        "tarif_listenpreis": buendel.tarif_listenpreis,
-        "tarif_phasen": phasen_text(buendel),
-        "geraet_zuzahlung": buendel.geraet_zuzahlung,
-        "geraet_monatsrate": buendel.geraet_monatsrate,
-        "anschlusspreis": buendel.anschlusspreis,
-        "gesamtkosten_eur": kosten.gesamt,
-        "zeitraum_monate": kosten.monate,
-        "monatlich_schnitt_eur": kosten.monatlich,
-        "luecke": luecke,
-        "aktionen": aktionen_text(buendel),
-        "quelle_url": buendel.quelle_url,
-        "abgerufen_am": HEUTE,
-    }
-
-
-def _speicher_aus_sku(sku: str) -> str:
-    for teil in (sku or "").split("-"):
-        if teil.endswith("gb"):
-            return teil[:-2]
-    return ""
-
-
-def _farbe_aus_sku(sku: str) -> str:
-    teile = (sku or "").split("-")
-    for i, teil in enumerate(teile):
-        if teil.endswith("gb"):
-            return "-".join(teile[i + 1:])
-    return ""
 
 
 def ist_zubehoer(eintrag: dict) -> bool:
@@ -565,7 +401,7 @@ def zweite_quellen_pruefung(hole, hole_text, zeilen: list, katalog_namen: set) -
 def main() -> int:
     http_cfg = lade_http_cfg()
     quellen = lade_quellen()
-    lauf = Lauf()
+    lauf = O2Lauf()
     hole = gebremstes_loch(http_cfg, quellen["o2"], lauf)
 
     def hole_text(url: str) -> str:
@@ -662,7 +498,7 @@ def main() -> int:
         if not geraet:
             continue
         modelle_mit_basis.add(geraet)
-        buendel = buendel_aus_zeile(zeile, geraet)
+        buendel = buendel_aus_zeile("o2", zeile, geraet)
         if buendel is None:
             # Kein stilles Verwerfen: Die Kombination steht als
             # Ausgang im Bericht (keine_zeilen = Leserlücke).
@@ -681,7 +517,8 @@ def main() -> int:
             })
             continue
         modelle_gelesen.add(geraet)
-        alle_zeilen.append(zeile_fuer_tabelle(buendel, geraet, lauf))
+        alle_zeilen.append(tabellenzeile(buendel, geraet))
+        lauf.luecke(alle_zeilen[-1]["luecke"])
 
     for modell in sorted(modelle_mit_basis - modelle_gelesen):
         lauf.fehler.append(f"{modell}: Zeilen verworfen (Buendel ungueltig)")
@@ -745,7 +582,7 @@ def main() -> int:
         f"{len(alle_zeilen)} Zeilen, {mit_summe} mit Gesamtkosten, "
         f"{lauf.abrufe} Abrufe"
     )
-    print(f"geschrieben: {AUSGABE / 'o2.csv'} ({len(alle_zeilen)} Zeilen)")
+    print(f"geschrieben: {TEILE / 'o2.csv'} ({len(alle_zeilen)} Zeilen)")
     return 0
 
 
@@ -760,7 +597,7 @@ def _schreibe(
     pruefungen: dict | None = None,
     modelle_liste: list | None = None,
 ) -> None:
-    with open(AUSGABE / "o2.csv", "w", newline="", encoding="utf-8") as f:
+    with open(TEILE / "o2.csv", "w", newline="", encoding="utf-8") as f:
         schreiber = csv.DictWriter(f, fieldnames=SPALTEN)
         schreiber.writeheader()
         schreiber.writerows(zeilen)
@@ -805,7 +642,7 @@ def _schreibe(
     }
     if pruefungen is not None:
         bericht["pruefungen"] = pruefungen
-    with open(AUSGABE / "o2.json", "w", encoding="utf-8") as f:
+    with open(TEILE / "o2.json", "w", encoding="utf-8") as f:
         json.dump(bericht, f, ensure_ascii=False, indent=2)
 
 

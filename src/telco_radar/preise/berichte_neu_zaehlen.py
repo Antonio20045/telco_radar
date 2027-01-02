@@ -26,9 +26,9 @@ from __future__ import annotations
 import csv
 import json
 import sys
-from pathlib import Path
 
-TEILE = Path(__file__).resolve().parents[3] / "outputs" / "poc-daten" / "teile"
+from .lesen import TEILE
+
 STAEMME = ("vodafone", "o2", "telekom", "congstar", "tarifwelt")
 
 
