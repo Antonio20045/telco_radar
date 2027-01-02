@@ -16,6 +16,7 @@ import pathlib
 import sys
 
 import pytest
+from preislauf import antwort
 
 TEILE = (pathlib.Path(__file__).resolve().parents[1]
          / "outputs" / "poc-daten" / "teile")
@@ -72,14 +73,21 @@ def _kein_angebot(zeile):
 
 
 @pytest.fixture
+def congstar_seite():
+    return antwort("congstar_produkt_iphone17_20260929.html.gz")
+
+
+@pytest.fixture
 def pruefe(tmp_path, monkeypatch):
-    def lauf(gestern, heute, ausgaenge=(), ohne_probe=None, aendere=None):
+    def lauf(gestern, heute, ausgaenge=(), ohne_probe=None, aendere=None,
+             vodafone_liste=None, congstar_seite=None):
         je_stamm = {s: [z for z in heute if z["anbieter"] == name]
                     for s, (name, _) in ANBIETER.items()}
         teile = {s: {"zeilen": len(z), "zeilen_mit_gesamtkosten": len(z),
                      "young_zeilen": 1, "luecken": {}}
                  for s, z in je_stamm.items()}
         teile["telekom"]["ausgaenge"] = list(ausgaenge)
+        teile["vodafone"]["modelle_soll"] = len(vodafone_liste or ())
         namen = {s: n for s, (n, _) in ANBIETER.items()} | {
             "tarifwelt": "MediaMarkt/Saturn Tarifwelt"}
         daten = {
@@ -100,6 +108,16 @@ def pruefe(tmp_path, monkeypatch):
                     tor.ok(3, name, "Stichprobe stimmt.")
             tor._schreibe_gegenpruefung()
 
+        def shop(name):
+            if name == "Vodafone" and vodafone_liste:
+                return lambda url, **_: (200, json.dumps({"data": {
+                    "numberOfDevices": len(vodafone_liste), "devices": [
+                        {"modelName": n, "virtualItemId": n,
+                         "hubpage": {"href": f"/{n}"}} for n in vodafone_liste]}}))
+            if name == "congstar" and congstar_seite:
+                return lambda url, **_: (200, congstar_seite)
+            return lambda url, **_: (403, "gesperrt")
+
         for feld, wert in {
             "HEUTE": HEUTE, "AUSGABE": tmp_path, "BEFUNDE": [],
             "BERICHT": tmp_path / "bericht.md",
@@ -107,10 +125,11 @@ def pruefe(tmp_path, monkeypatch):
             "lade_tabelle": lambda: daten,
             "_tabelle_gestern": lambda: gestern,
             "_modell_noch_im_soll": lambda zeile, live: True,
-            "regel1_soll": lambda *_: {},
+            "regel1_soll": (
+                tor.regel1_soll if vodafone_liste else lambda *_: {}),
             "regel2_zweite_liste": lambda *_: None,
             "regel3_stichproben": stichproben,
-            "loch": lambda *_, **__: lambda url, **___: (403, "gesperrt"),
+            "loch": lambda cfg, quellen, name, **_: shop(name),
         }.items():
             monkeypatch.setattr(tor, feld, wert)
         monkeypatch.setattr(sys, "argv", ["tor.py"])
@@ -165,6 +184,124 @@ def test_ein_unbestaetigter_preissprung_laesst_den_alten_preis_stehen(
         [*_grundstock(), _zeile(farbe="blau", zuzahlung="149.0")])
     _ohne_befund(code, ergebnis)
     assert _weiter(ergebnis) == [("Telekom", "blau", "99.0", datum)] * erwartet
+
+
+def test_ein_vom_shop_bestaetigter_preissprung_gilt_sofort(pruefe):
+    """Die Telekom-Zeilen stimmen alle mit den Summen überein, die der Shop
+    selbst nennt."""
+    def bestaetigt(daten):
+        daten["teile_json"]["telekom"]["summen_probe_zeilen"] = 3
+
+    code, ergebnis = pruefe(
+        [*_grundstock(GESTERN), _zeile(farbe="blau", datum=GESTERN)],
+        [*_grundstock(), _zeile(farbe="blau", zuzahlung="149.0")],
+        aendere=bestaetigt)
+    _ohne_befund(code, ergebnis)
+    assert _weiter(ergebnis) == []
+
+
+def _iphone_bei_congstar(**felder):
+    """Zeile, die zur gespeicherten Produktseite passt: 19 € Zuzahlung."""
+    return _zeile("congstar", **felder) | {
+        "geraet": "Apple iPhone 17", "farbe": "white",
+        "sku_id": "iphone-17-256gb-white", "tarif_name": "Allnet Flat XS"}
+
+
+@pytest.mark.parametrize("neuer_preis, bleibt", [
+    pytest.param("19.0", 0, id="Produktseite nennt den neuen Preis"),
+    pytest.param("29.0", 1, id="Produktseite nennt einen anderen Preis"),
+])
+def test_bei_einem_preissprung_entscheidet_die_produktseite(
+        pruefe, congstar_seite, neuer_preis, bleibt):
+    code, ergebnis = pruefe(
+        [*_grundstock(GESTERN), _iphone_bei_congstar(datum=GESTERN)],
+        [*_grundstock(), _iphone_bei_congstar(zuzahlung=neuer_preis)],
+        congstar_seite=congstar_seite)
+    _ohne_befund(code, ergebnis)
+    assert _weiter(ergebnis) == [("congstar", "white", "99.0", GESTERN)] * bleibt
+
+
+@pytest.mark.parametrize("raten, bleibt", [("24", 1), ("12", 0)])
+def test_ein_angebot_ist_nicht_weg_solange_die_produktseite_es_nennt(
+        pruefe, congstar_seite, raten, bleibt):
+    """Die Produktseite nennt 24 und 36 Raten."""
+    fehlend = _iphone_bei_congstar(datum=GESTERN) | {
+        "zahlweise": f"Raten {raten} Monate", "laufzeit_monate": raten}
+
+    def gemeldet(daten):
+        daten["teile_json"]["congstar"]["ausgaenge"] = [_kein_angebot(fehlend)]
+
+    code, ergebnis = pruefe(
+        [*_grundstock(GESTERN), fehlend], _grundstock(), aendere=gemeldet,
+        congstar_seite=congstar_seite)
+    _ohne_befund(code, ergebnis)
+    assert len(_weiter(ergebnis)) == bleibt
+
+
+@pytest.mark.parametrize("geraete_im_shop, bleibt", [
+    pytest.param(1, 0, id="ganze Liste gelesen"),
+    pytest.param(2, 1, id="nur halbe Liste gelesen"),
+])
+def test_nur_die_ganze_geraeteliste_belegt_dass_ein_geraet_weg_ist(
+        pruefe, geraete_im_shop, bleibt):
+    def gelesen(daten):
+        daten["teile_json"]["telekom"] |= {
+            "modelle_liste": ["Gerät A"], "modelle_soll": geraete_im_shop}
+
+    fehlend = _zeile(datum=GESTERN) | {"geraet": "Gerät B"}
+    code, ergebnis = pruefe(
+        [*_grundstock(GESTERN), fehlend], _grundstock(), aendere=gelesen)
+    _ohne_befund(code, ergebnis)
+    assert len(_weiter(ergebnis)) == bleibt
+
+
+@pytest.mark.parametrize("ausgang", ["blockiert", "keine_zeilen", "fehler"])
+def test_nicht_gelesen_heisst_nicht_verschwunden(pruefe, ausgang):
+    fehlend = _zeile(farbe="blau", datum=GESTERN)
+    code, ergebnis = pruefe(
+        [*_grundstock(GESTERN), fehlend], _grundstock(),
+        ausgaenge=[_kein_angebot(fehlend) | {"ausgang": ausgang}])
+    _ohne_befund(code, ergebnis)
+    assert _weiter(ergebnis) == [("Telekom", "blau", "99.0", GESTERN)]
+
+
+def _auswahl(**felder):
+    """Was die Produktseite des Geräts heute zur Auswahl stellt."""
+    return {"geraet": "Gerät A"} | felder
+
+
+def _angebot(farbe, monate):
+    return {"speicher_gb": 256, "farbe": farbe, "tarif_name": "Tarif M",
+            "laufzeit_monate": monate}
+
+
+BLAU = {"speicher_gb": 256, "farbe": "blau"}
+GRUEN = {"speicher_gb": 256, "farbe": "grün"}
+
+
+@pytest.mark.parametrize("auswahl, bleibt", [
+    pytest.param(_auswahl(varianten=[GRUEN]), 0, id="Farbe weg"),
+    pytest.param(_auswahl(varianten=[GRUEN], unvollstaendig=True), 1,
+                 id="Seite nur halb gelesen"),
+    pytest.param(_auswahl(speicher_angeboten=[512]), 0, id="Speicher weg"),
+    pytest.param(_auswahl(speicher_angeboten=[512],
+                          speicher_nicht_vorraetig=[256]), 0,
+                 id="Speicher ausverkauft"),
+    pytest.param(_auswahl(varianten=[BLAU], kombinationen=[_angebot("blau", 36)]),
+                 0, id="24 Raten weg"),
+    pytest.param(_auswahl(varianten=[BLAU], kombinationen=[_angebot("blau", 24)]),
+                 1, id="steht noch zur Auswahl"),
+])
+def test_eine_variante_ist_weg_wenn_die_produktseite_sie_nicht_mehr_nennt(
+        pruefe, auswahl, bleibt):
+    def gelesen(daten):
+        daten["teile_json"]["telekom"]["varianten_je_modell"] = [auswahl]
+
+    fehlend = _zeile(farbe="blau", datum=GESTERN)
+    code, ergebnis = pruefe(
+        [*_grundstock(GESTERN), fehlend], _grundstock(), aendere=gelesen)
+    _ohne_befund(code, ergebnis)
+    assert _weiter(ergebnis) == [("Telekom", "blau", "99.0", GESTERN)] * bleibt
 
 
 @pytest.mark.parametrize("bestand, fehlen, erwartet", [
@@ -235,6 +372,16 @@ def test_eine_fehlende_stichprobe_haelt_nur_ihren_anbieter_zurueck(
         _grundstock(GESTERN), _grundstock(), ohne_probe=name)
     assert ergebnis.get("gescheiterte_anbieter") == [stamm], _rot(ergebnis)
     assert code == 1
+
+
+@pytest.mark.parametrize("liste, scheitert", [
+    (["Gerät A"], False), (["Gerät A", "Gerät B"], True)])
+def test_ein_geraet_der_shopliste_ohne_zeilen_haelt_den_anbieter_zurueck(
+        pruefe, liste, scheitert):
+    _, ergebnis = pruefe(
+        _grundstock(GESTERN), _grundstock(), vodafone_liste=liste)
+    assert ("vodafone" in ergebnis["gescheiterte_anbieter"]) == scheitert, \
+        _rot(ergebnis)
 
 
 def test_ohne_tabelle_von_gestern_sind_alle_betroffen(pruefe):
