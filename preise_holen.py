@@ -10,7 +10,8 @@ Was sie tut (in dieser Reihenfolge):
   4. Tor pruefen - sind die Zeilen jedes Anbieters vollstaendig und
      richtig? Einzelne Zeilen, die der Shop heute nicht belegt hat,
      bleiben mit ihrem alten Datum stehen.
-  5. Seite bauen.
+  5. Tabelle unter ihrem Messtag aufbewahren (Preisverlauf der Seite).
+  6. Seite bauen.
 
 Ein Anbieter, dessen Leser scheitert oder den das Tor zurueckhaelt,
 behaelt als Ganzes seinen letzten Stand samt altem Datum. Die anderen
@@ -33,6 +34,7 @@ from __future__ import annotations
 import csv
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -45,6 +47,7 @@ sys.path.insert(0, str(TEILE))
 from zeilen import anbieter_schluessel, zeilen_schluessel  # noqa: E402
 
 TABELLE = ROOT / "outputs" / "poc-daten" / "tabelle-alle.csv"
+VERLAUF = TABELLE.parent / "verlauf"
 TOR_ERGEBNIS = ROOT / "outputs" / "poc-daten" / "tor-ergebnis.json"
 
 # Die Leser je Anbieter, in der Reihenfolge des Laufs. Der Schluessel ist
@@ -154,6 +157,14 @@ def zeilen_eintragen(zeilen: list[dict]) -> None:
                 + alte)
 
 
+def messtag_aufbewahren() -> None:
+    """Die Tabelle von heute fuer die Kurven der Geraeteseite kopieren."""
+    with open(TABELLE, newline="", encoding="utf-8") as f:
+        tag = max(z["abgerufen_am"] for z in csv.DictReader(f))
+    VERLAUF.mkdir(exist_ok=True)
+    shutil.copyfile(TABELLE, VERLAUF / f"{tag}.csv")
+
+
 def main() -> int:
     alt: set[str] = set()
     for anbieter, leser in LESER.items():
@@ -190,6 +201,7 @@ def main() -> int:
         if gescheitert or zeilen:
             zeilen_eintragen(zeilen)
             tabelle_bauen()
+        messtag_aufbewahren()
         schritt("Seite bauen",
                 ["-m", "telco_radar.report.bauen", "--root", "."],
                 erlaubt=(0, SEITE_MIT_AUSFALL))

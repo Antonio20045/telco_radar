@@ -228,14 +228,18 @@ def _historienzeilen(historie: Path) -> Iterator[dict]:
             continue
 
 
-def _heutige_zeilen(
+def _tabellenzeilen(
     tabelle: list[dict], tarife: dict | None, heute: str
 ) -> Iterator[tuple[dict, dict]]:
     """`(Zeile wie aus der Historie, Bündel)` je zählendem Bündel der Preis-Tabelle.
 
-    Ohne sie endete jede Kurve bei einem alten Preis, den die Tafel nicht mehr nennt."""
+    Das sind die Messtage seit dem 12.12.2026. Ohne den heutigen endete jede Kurve
+    bei einem alten Preis, den die Tafel nicht mehr nennt. Gefragt ist, ob das
+    Bündel an seinem Messtag zählte: Eine seither abgelaufene Aktion galt damals."""
     for b in tabelle:
-        if not notbremse.zaehlt(notbremse.felder_aus_satz(b, heute)):
+        if not notbremse.zaehlt(
+            notbremse.felder_aus_satz(b, b.get("abgerufen_am") or heute)
+        ):
             continue
         try:
             date.fromisoformat(b.get("abgerufen_am") or "")
@@ -260,7 +264,7 @@ def _messungen(
     lauftage: set[str] | None = None,
 ) -> dict:
     """{(modell, band, laufzeit): {anbieter: {datum: MESSUNG}}} aus der Historie
-    und, als jüngster Punkt, aus der heutigen Preis-Tabelle (`tco["tabelle"]`).
+    und aus den Preis-Tabellen der Messtage seitdem (`tco["tabelle"]`).
 
     Datenkonzept Geräte Schritt 2: je Ratenlaufzeit eine eigene Reihe - 24
     Raten stehen nie gegen 36. Eine Laufzeit ausserhalb `LAUFZEITEN` hat
@@ -311,7 +315,7 @@ def _messungen(
     ohne_id = ohne_stand = ueber_basis = ohne_wert = 0
     fremder_zeitraum = fremde_laufzeit = 0
     alte = ((satz, None) for satz in _historienzeilen(historie))
-    neue = _heutige_zeilen(tco.get("tabelle") or [], tarife, heute)
+    neue = _tabellenzeilen(tco.get("tabelle") or [], tarife, heute)
     for satz, b in chain(alte, neue):
         if lauftage is not None and satz.get("datum"):
             lauftage.add(satz["datum"])

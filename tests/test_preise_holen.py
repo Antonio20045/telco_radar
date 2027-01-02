@@ -173,6 +173,12 @@ def lauf(vorlage, tmp_path):
     return starte
 
 
+def _verlauf(repo):
+    """{Tag: Inhalt} der aufbewahrten Tagestabellen."""
+    return {d.stem: d.read_bytes()
+            for d in (repo / DATEN / "verlauf").glob("*.csv")}
+
+
 def _stand(repo):
     """Je Anbieter die Abrufdaten seiner Zeilen in der Tabelle."""
     stand = {stamm: [] for stamm in ANBIETER}
@@ -300,3 +306,20 @@ def test_ein_massenwegfall_wird_veroeffentlicht_und_endet_rot(lauf):
     assert code == 3, ausgabe
     assert _stand(lauf.repo) == _nur_alt()
     assert "::warning::telekom" in ausgabe
+
+
+def test_jeder_lauf_bewahrt_seine_tabelle_unter_dem_messtag_auf(lauf):
+    gestern = lauf.repo / DATEN / "verlauf" / f"{GESTERN}.csv"
+    gestern.parent.mkdir()
+    gestern.write_text("Preise von gestern")
+    # Ein Anbieter auf altem Stand ändert nichts am Messtag der Tabelle.
+    code, ausgabe = lauf(scheitert=["o2_lauf"])
+    assert code == 3, ausgabe
+    assert _verlauf(lauf.repo) == {
+        GESTERN: b"Preise von gestern",
+        HEUTE: (lauf.repo / DATEN / "tabelle-alle.csv").read_bytes()}
+
+
+def test_ohne_brauchbare_preise_entsteht_kein_messtag(lauf):
+    lauf(tor=_tor(["alle"]))
+    assert _verlauf(lauf.repo) == {}

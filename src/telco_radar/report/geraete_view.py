@@ -70,7 +70,7 @@ from . import geraete_eigen_pruefung as eigen_pruefung
 from .geraete_datenvolumen import tarif_saetze
 from .geraete_katalog_buendel import buendel_je_anbieter_modell
 from .geraete_laufzeit import LAUFZEIT_STANDARD, ansicht, schnitt_anzeige, schnitt_grund
-from .geraete_tco_band import band_label
+from .geraete_tco_band import band_label, tarif_baender, tarifleiter
 from .geraete_tco_grafik import euro
 from ..analyze import geraete_lifecycle, klick_erfassung as erfassung
 from ..analyze.klick_lesestand import mit_klick
@@ -1653,6 +1653,9 @@ def aufbereiten(state_dir: Path, quellen, katalog, heute: str = "") -> dict:
     # mit den Phasen, die an der Messung selbst stehen.
     tarife_je_id = tarifbestand.je_id_aktuell
     stand = geraete_tabelle.lies(state_dir.parent.parent, katalog)
+    fruehere, unlesbare_tage = geraete_tabelle.fruehere_tage(
+        state_dir.parent.parent, katalog, vor=stand.updated
+    )
     tarife_je_id = {**tarif_saetze(stand.buendel, tarife_je_id), **tarife_je_id}
     if stand.katalog_zusaetze:
         # Tabellen-Modelle ohne Katalog-Eintrag stehen unter ihrem
@@ -1812,13 +1815,23 @@ def aufbereiten(state_dir: Path, quellen, katalog, heute: str = "") -> dict:
         heute=tco_heute,
         anbieter_anzeige=anzeige,
     )
-    tco["tabelle"] = sichtbar
+    tco["tabelle"] = [*fruehere, *sichtbar]
+    # Tarife, die es heute nicht mehr gibt, brauchen ihre Stufe nur noch in
+    # den Kurven. Zum heutigen Angebot (`tarife_je_id`) zählen sie nicht.
+    fruehere_tarife = {
+        t: satz
+        for t, satz in tarif_saetze(fruehere, tarife_je_id).items()
+        if t not in tarife_je_id
+    }
+    tco["band_je_tarif"].update(
+        tarif_baender(fruehere_tarife, tarifleiter(tarife_je_id))
+    )
     for modell in tco["modelle"]:
         modell["erfassung"] = erfassung.fuer_modell({}, modell)
         modell["belegte_luecken"] = geraete_luecken_beleg.fuer_modell(
             belegte_luecken, modell, tco_heute
         )
-    ausfaelle: list[Ausfall] = []
+    ausfaelle = [Ausfall(teil=ZEITREIHE_TEIL, grund=f) for f in unlesbare_tage]
     try:
         zeitreihe = geraete_zeitreihe.aufbereiten(
             state_dir, tco, tarife={}, heute=tco_heute
