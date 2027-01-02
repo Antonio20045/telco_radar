@@ -7,7 +7,7 @@ In frueheren Sessions haben Agents Quellen als "verifiziert" gemeldet, die ueber
 echten Projekt-Collector 0 Meldungen lieferten: geprueft wurde mit einem eigenen
 Skript, eigenem User-Agent, eigenem Parser. Das ist der teuerste Fehler in diesem
 Projekt. Hier laeuft jeder Vorschlag deshalb durch GENAU den Pfad, den auch die
-Pipeline nimmt - `telco_radar.collect.collect_source(...)` - und die Kriterien aus
+Pipeline nimmt - `telco_radar.collect.quellenabruf.lies_einzeln(...)` - und die Kriterien aus
 AUFTRAG_QUELLEN_AUSBAU.md Abschnitt 4 werden im Code geprueft, nicht im Modell.
 Ein Modell, das "ich habe es geprueft" sagt, zaehlt nicht. Nur ein PASS hier.
 
@@ -57,12 +57,12 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from telco_radar import collect  # noqa: E402
 from telco_radar.collect.http import configure_throttle  # noqa: E402
+from telco_radar.collect.quellenabruf import lies_einzeln  # noqa: E402
 from telco_radar.config import Source, load_config  # noqa: E402
 from telco_radar.models import normalize_url  # noqa: E402
 
-collect_source = partial(collect.collect_source, jetzt=datetime.now(UTC))
+collect_source = partial(lies_einzeln, jetzt=datetime.now(UTC))
 MIN_ITEMS = 5
 MIN_DATED_SHARE = 0.80
 MIN_FRESH = 1

@@ -21,7 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from telco_radar.collect import collect_source  # noqa: E402
+from telco_radar.collect.quellenabruf import lies_einzeln  # noqa: E402
 from telco_radar.config import load_config  # noqa: E402
 
 
@@ -29,7 +29,7 @@ def check(source, region, operator, origin, http_cfg, lookback):
     if source.kind == "official":
         return ("SKIP", 0, 0, None, 0, "reference-only (not crawled)")
     try:
-        items = collect_source(
+        items = lies_einzeln(
             source, region, operator, origin, http_cfg, jetzt=datetime.now(UTC)
         )
         dates = [i.published for i in items if i.published]

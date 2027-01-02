@@ -39,7 +39,7 @@ KIND_LABEL = {
 
 def _validate(cfg) -> dict[str, str]:
     """Ruft jede Quelle einmal ab und liefert je Quelle eine Belegzeile."""
-    from telco_radar.collect import collect_source
+    from telco_radar.collect.quellenabruf import lies_einzeln
 
     http_cfg = cfg.settings.get("http", {})
     lookback = int(cfg.settings.get("lookback_days", 8))
@@ -52,7 +52,7 @@ def _validate(cfg) -> dict[str, str]:
         if source.kind == "official":
             return name, source.url, "nicht gecrawlt (Referenz)"
         try:
-            items = collect_source(
+            items = lies_einzeln(
                 source, region, name, "operator", http_cfg, jetzt=datetime.now(UTC)
             )
         except Exception as exc:  # noqa: BLE001
