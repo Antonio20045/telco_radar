@@ -80,7 +80,7 @@ SEITE = "https://tarife.mediamarkt.de/smartphones"
 KENNUNG = "TelcoRadar/1.0 (+https://telco-radar.onrender.com/ueber)"
 PAUSE_SEKUNDEN = 1.0
 """Abstand Start zu Start zweier Anfragen, gleich `rate_limit_sekunden` der Quelle in
-`config/geraete_quellen.yaml` (Test `test_geraete_tarifwelt_abstand_2111`). 1 s seit
+`config/geraete_quellen.yaml`. 1 s seit
 dem 20.11.2026: kein Crawl-delay auf tarife.mediamarkt.de (nur Disallow /*/pks und
 /*/checkout), tarife-api2.mediamarkt.de ohne robots.txt (404). Bis 21.11.2026 lagen
 1 s nach dem Ende und 2 s Schleusen-Standard hintereinander: 2,0 s je Anfrage."""

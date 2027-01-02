@@ -132,6 +132,13 @@ def test_ohne_raten_ist_eine_seite_nur_bei_kleinem_rest_vollstaendig(
 # Ganzer Lauf: nur der Browser und die Geräteliste sind nachgebaut
 # ----------------------------------------------------------------------
 
+def _antwort(status, **kopf):
+    return types.SimpleNamespace(status=status, headers=kopf, body=lambda: b"")
+
+
+FREMDER_TARIF = "die Seite nennt einen anderen Tarif als den gewählten"
+
+
 class _Browser:
     """Steht für Playwright, Browser und Seite zugleich."""
 
@@ -167,6 +174,10 @@ class _Browser:
         tarif_id = url.split("tariffId=")[1].split("&")[0]
         nr = self.adressen.count(url) - 1
         inhalt = self.antworten[min(nr, len(self.antworten) - 1)]
+        if isinstance(inhalt, types.SimpleNamespace):
+            return inhalt
+        if inhalt == FREMDER_TARIF:
+            inhalt, tarif_id = VOLL, "MF_1"
         text = _html(*inhalt, tarif_id=tarif_id,
                      tarif_name=f"Tarif {tarif_id}")
         return types.SimpleNamespace(
@@ -192,10 +203,13 @@ def _lauf(leser, monkeypatch, modelle, antworten):
     return zeilen, bericht, browser.adressen
 
 
-def test_erst_unvollstaendig_dann_voll_liefert_alle_zeilen(
-        leser, monkeypatch):
+@pytest.mark.parametrize("zuerst", [
+    pytest.param(OHNE_RATEN, id="Seite ohne Raten"),
+    pytest.param(_antwort(503), id="Serverfehler"),
+])
+def test_ein_zweiter_versuch_liefert_alle_zeilen(leser, monkeypatch, zuerst):
     zeilen, bericht, _ = _lauf(
-        leser, monkeypatch, ["Apple iPhone 17"], [OHNE_RATEN, VOLL])
+        leser, monkeypatch, ["Apple iPhone 17"], [zuerst, VOLL])
     je_tarif = {}
     for z in zeilen:
         je_tarif.setdefault(z["tarif_id"], []).append(z["laufzeit_monate"])
@@ -203,6 +217,26 @@ def test_erst_unvollstaendig_dann_voll_liefert_alle_zeilen(
     assert all(sorted(v) == ["", "12", "24", "36"]
                for v in je_tarif.values()), je_tarif
     assert bericht["ausgaenge"] == []
+
+
+@pytest.mark.parametrize("abwehr", [
+    _antwort(403), _antwort(503, **{"cf-mitigated": "challenge"})])
+def test_wehrt_der_shop_ab_wird_keine_seite_ein_zweites_mal_geladen(
+        leser, monkeypatch, abwehr):
+    zeilen, bericht, adressen = _lauf(
+        leser, monkeypatch, ["Apple iPhone 17"], [abwehr, VOLL])
+    assert zeilen == []
+    assert len(adressen) == len(set(adressen))
+    assert {a["ausgang"] for a in bericht["ausgaenge"]} == {"blockiert"}
+
+
+def test_der_preis_eines_anderen_tarifs_wird_nicht_uebernommen(
+        leser, monkeypatch):
+    zeilen, bericht, _ = _lauf(
+        leser, monkeypatch, ["Apple iPhone 17"], [FREMDER_TARIF])
+    assert zeilen == []
+    # Auch kein Wegfall: über den gewählten Tarif sagt die Seite nichts.
+    assert {a["ausgang"] for a in bericht["ausgaenge"]} == {"keine_zeilen"}
 
 
 def test_dauerhaft_unvollstaendig_ist_kein_wegfall_und_zaehlt_nicht(

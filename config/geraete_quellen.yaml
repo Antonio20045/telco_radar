@@ -358,7 +358,7 @@ anbieter:
     # Schnittstelle tarife-api2.mediamarkt.de/v1/productdetail/<id>/tariff
     # (kein robots.txt, ehrliche Kennung TelcoRadar/1.0). Der Parser
     # (collect/geraete/tarifwelt.py, getestet gegen die vier Fixtures in
-    # tests/test_geraete_adapter_tarifwelt.py) liest Netz
+    # tests/test_preise_tarifwelt.py) liest Netz
     # (simCards[].carrier.name: "o2" | "freenet - Telekom" |
     # "freenet - Vodafone"), Datenvolumen (dataVolume) und Monatspreis
     # (monthlyPrice) direkt aus derselben JSON-Antwort - ein Browserlesen

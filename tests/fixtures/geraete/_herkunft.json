@@ -946,14 +946,6 @@
       "sha256_roh": "309a08fd31fb7c21f1c3775f42b05f1ee8f8b1c78f7e7657d013bd6cec89168e"
     },
     {
-      "datei": "tarifwelt_mm_detail_iphone17_256_telekom_allnet50_rate1250_abgeleitet_20261108.json",
-      "abgeleitet_aus": "tarifwelt_mm_detail_iphone17_256_telekom_allnet50_20261108.json",
-      "filter": "ABGELEITET, kein echter Abruf: byteidentische Kopie der Quelldatei, nur hardware.variants[0].monthlyPrice von 0 auf 12.5 gesetzt (Ersetzung der Bytes \"monthlyPrice\":0 im Variantenblock); tariff.monthlyPrice 29.99 und alle Kostenposten unveraendert.",
-      "zweck": "Abnahmetest tests/test_geraete_tarifwelt_rate_2111.py: eine Geraeterate in der Antwort muss als geraet_monatsrate im Buendel und in kosten_ueber ankommen statt der frueheren Konstante 0.0 (Befund regel11-2111, 21.11.2026).",
-      "bytes_abgelegt": 26230,
-      "sha256_roh": "6040d7dc69fc80be670286cf3429cb122d84527ff3226707a10c6f90bf0888af"
-    },
-    {
       "datei": "tarifwelt_mm_detail_iphone17_256_o2_unlimited_m_20261108.json",
       "url": "https://tarife-api2.mediamarkt.de/v1/productdetail/iphone-17?storage=256&tfi=6a1e946e959a3938fb86c58d",
       "abgerufen_am": "2026-11-08",
@@ -1015,16 +1007,6 @@
       "absender": "TelcoRadar/1.0 (+https://telco-radar.onrender.com/ueber)",
       "bytes_abgelegt": 115173,
       "zweck": "Beleg der eingerechneten congstar-Aktion anschluss_erlassen (Fussnote 'bis zum 07.12.2026', 15,00 EUR) neben anschlusspreis 0,00 EUR - Grundlage von tests/test_klick_aktion_belegt.py"
-    },
-    {
-      "datei": "o2_iphone14_erneuert_tarifoptionen_20261120.json.gz",
-      "url": "https://www.o2online.de/e-shop/apple/apple-iphone-14-128gb-mitternacht-erneuert-details?ohne-tarif=nein&zielgruppe=privatkunden&ratenzahlung=24&vertragsart=ratenzahlung&tarif=o2-mobile-on-demand-m-plus",
-      "abgerufen_am": "2026-11-20",
-      "filter": "gekuerzt, siehe beleg",
-      "beleg": "Echter Abruf 2026-11-20T19:10Z, HTTP 200, Absender TelcoRadar/1.0 (+https://telco-radar.onrender.com/ueber), robots.txt (User-agent: *) sperrt /e-shop/ nicht. Vollantwort 850920 B (sha256 0b3140a34b6b8148b32bec0492555cb92d781902c29fa069018bcae6a8eacded). GEKUERZT auf die pdp:PageValue-Felder, die o2.saetze_aus_konfiguration liest (priceSummary, hardware.offerName/paymentOptions/contents.selectedHardwareRateDurationModal, tariff.tariffDurationOptions, tariffOptions mit displayValue/selected/selectCall/monthlyCharges/blauFootnotes, ecommerceProductValue.attributes.dimension59); Werte und Texte unveraendert.",
-      "gzip": true,
-      "bytes_roh": 48415,
-      "sha256_roh": "8487d9c7a51d3fd5518df73992bbf0cd6338cd235a0cdcfd4e7bb5d75f0ac4ed"
     },
     {
       "datei": "o2_katalog_zugabe_20261121.json",
