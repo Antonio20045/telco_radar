@@ -9,7 +9,7 @@ from typing import Any
 
 from ..analyze.begriffe import MECHANICS
 from .abgleich import gleiches_angebot
-from .bilder import MOTIV
+from .frist import enddatum
 from .quellen import Marke
 from .speicher import AKTIV, VERMUTLICH_AUSGELAUFEN
 
@@ -30,24 +30,6 @@ _ZAHL = re.compile(
 _SATZTEIL = re.compile(r"\s*[:–—(]\s*|,\s+")
 _ERGAENZUNG = re.compile(r"\s+(?:auf|für|fuer|mit|bei|ohne|zum|zur|im|in|von)\s+")
 
-_MONATE = [
-    "januar",
-    "februar",
-    "märz",
-    "april",
-    "mai",
-    "juni",
-    "juli",
-    "august",
-    "september",
-    "oktober",
-    "november",
-    "dezember",
-]
-_ISO = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
-_PUNKTE = re.compile(r"(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})?")
-_WORT = re.compile(r"(\d{1,2})\.\s*([a-zä]+)(?:\s+(\d{4}))?", re.I)
-
 
 def baue_ansicht(
     aktionen: list[dict[str, Any]], marken: list[Marke], stand: date | None
@@ -62,7 +44,7 @@ def baue_ansicht(
     for marke in sorted((m for m in marken if m.crawled_pages), key=_platz):
         if je_marke[marke.name]:
             bloecke.append(_block(marke, je_marke[marke.name], stand))
-        else:
+        if not any(e["status"] == AKTIV for e in je_marke[marke.name]):
             ohne_aktion.append(marke)
     _jedes_bild_einmal([k for b in bloecke for k in b["karten"]])
     for block in bloecke:
@@ -127,7 +109,7 @@ def _ohne_doppelte(aktionen: list[dict[str, Any]]) -> list[dict[str, Any]]:
         if zwilling is None:
             behalten.append(dict(e))
         elif e.get("image") and not zwilling.get("image"):
-            for feld in ("image", "image_w", "image_h", "image_kind"):
+            for feld in ("image", "image_w", "image_h"):
                 zwilling[feld] = e.get(feld)
     return behalten
 
@@ -140,10 +122,11 @@ def _ist_dieselbe(a: dict[str, Any], b: dict[str, Any]) -> bool:
 
 
 def _karte(marke: Marke, e: dict[str, Any], stand: date | None) -> dict[str, Any]:
-    art = MECHANICS.get(e.get("mechanic") or "", "")
+    mechanik = e.get("mechanic") or ""
+    art = "" if mechanik in OHNE_ART else MECHANICS.get(mechanik, "")
     breite, hoehe = e.get("image_w"), e.get("image_h")
     frist = e.get("valid_until") or ""
-    ende = _frist_datum(frist, stand) if stand else None
+    ende = enddatum(frist, stand) if stand else None
     alter = (stand - date.fromisoformat(e["first_seen"])).days if stand else NEU_TAGE
     rest = (ende - stand).days if stand and ende else -1
     return {
@@ -161,7 +144,6 @@ def _karte(marke: Marke, e: dict[str, Any], stand: date | None) -> dict[str, Any
         "bild_w": breite,
         "bild_h": hoehe,
         "bild_panorama": bool(breite and hoehe and breite / hoehe > STREIFEN_AB),
-        "bild_ist_motiv": e.get("image_kind") == MOTIV,
     }
 
 
@@ -178,7 +160,7 @@ def _kacheln(titel: str, art: str) -> list[str]:
         " · ".join(zahlen[:2]),
         " · ".join(zahlen[2:4]),
         kern,
-        art if art not in OHNE_ART else "",
+        art,
         "Aktion",
     )
     return [t for t in texte if t]
@@ -198,7 +180,7 @@ def _jedes_bild_einmal(karten: list[dict[str, Any]]) -> None:
     gesehen: set[str] = set()
     for k in karten:
         if k["bild"] in gesehen:
-            k.update(bild="", bild_w=None, bild_h=None, bild_ist_motiv=False)
+            k.update(bild="", bild_w=None, bild_h=None)
         elif k["bild"]:
             gesehen.add(k["bild"])
 
@@ -220,27 +202,7 @@ def _marktlage(bloecke: list[dict[str, Any]]) -> list[dict[str, Any]]:
     marken: defaultdict[str, list[str]] = defaultdict(list)
     for block in bloecke:
         for k in block["karten"]:
-            if k["mechanic"] not in OHNE_ART:
+            if k["mechanic"]:
                 marken[k["mechanic"]].append(block["name"])
     rangliste = sorted(marken.items(), key=lambda m: (-len(set(m[1])), -len(m[1])))
     return [{"label": art, "marken": len(set(namen))} for art, namen in rangliste]
-
-
-def _frist_datum(text: str, stand: date) -> date | None:
-    """Liest ``2026-08-31``, ``31.08.2026``, ``31.08.`` und ``6. August 2026``."""
-    if m := _ISO.search(text):
-        return _datum(m[1], m[2], m[3])
-    if m := _PUNKTE.search(text):
-        jahr = m[3] or str(stand.year)
-        return _datum(jahr if len(jahr) == 4 else f"20{jahr}", m[2], m[1])
-    if (m := _WORT.search(text)) and m[2].lower() in _MONATE:
-        monat = _MONATE.index(m[2].lower()) + 1
-        return _datum(m[3] or stand.year, monat, m[1])
-    return None
-
-
-def _datum(jahr: str | int, monat: str | int, tag: str | int) -> date | None:
-    try:
-        return date(int(jahr), int(monat), int(tag))
-    except ValueError:
-        return None

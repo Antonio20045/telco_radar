@@ -11,7 +11,6 @@ import re
 import shutil
 from collections import Counter
 from collections.abc import Callable, Iterable
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -28,10 +27,7 @@ BELEG_AB = 0.9
 ZU_HAEUFIG_AB_ANTEIL = 0.5
 ABSTAND_DER_STUFEN = 10
 
-ANGEBOT = "angebot"
-MOTIV = "motiv"
-
-_FELDER = ("image", "image_w", "image_h", "image_src", "image_kind")
+_FELDER = ("image", "image_w", "image_h", "image_src")
 _SIEGEL = re.compile(
     r"siegel|testsieg|auszeichnung|ausgezeichnet|bewertung|tüv|tuev|"
     r"note\s+sehr\s+gut|leserwahl|award",
@@ -85,22 +81,14 @@ Ablage = Callable[[str, Path], tuple[str, int, int] | None]
 """Legt ein Bild ab: Dateiname, Breite, Höhe; ``None``, wenn es nicht taugt."""
 
 
-@dataclass(frozen=True)
-class Wahl:
-    """Die Bilder einer Aktion, bestes zuerst, und was sie belegen."""
-
-    art: str
-    urls: list[str]
-
-
 def _bildordner(wurzel: Path) -> Path:
     return wurzel / "data/state/promo_images"
 
 
 def waehle(
     aktionen: list[dict[str, Any]], bilder: list[Bild], hauptseite: str
-) -> dict[str, Wahl]:
-    """Die Bilder je Aktion einer Marke; ``aktionen`` mit der stärksten zuerst.
+) -> dict[str, list[str]]:
+    """Je Aktion einer Marke ihre Bilder, bestes zuerst; stärkste Aktion voran.
 
     Belegt ist ein Bild im Link des Angebots, dann im Link auf dieselbe Seite mit
     anderen Parametern, dann mit einem seltenen Wort des Angebots im Bildtext. Wer
@@ -117,14 +105,14 @@ def waehle(
         for b in bilder
         if (guete := _guete(e, b, haeufig, len(bilder)))
     ]
-    wahl: dict[str, Wahl] = {}
+    wahl: dict[str, list[str]] = {}
     vergeben: set[str] = set()
     for _, kennung, url in sorted(paare, key=lambda p: -p[0]):
-        urls = wahl.setdefault(kennung, Wahl(ANGEBOT, [])).urls
+        urls = wahl.setdefault(kennung, [])
         if url not in vergeben and len(urls) < VERSUCHE_JE_AKTION:
             urls.append(url)
             vergeben.add(url)
-    wahl = {kennung: w for kennung, w in wahl.items() if w.urls}
+    wahl = {kennung: urls for kennung, urls in wahl.items() if urls}
 
     for seite in dict.fromkeys(b.seite for b in bilder):
         leer = [
@@ -138,7 +126,7 @@ def waehle(
             if b.seite == seite and b.url not in vergeben and _ist_motiv(b)
         ][:VERSUCHE_JE_AKTION]
         if leer and motive:
-            wahl[leer[0]] = Wahl(MOTIV, motive)
+            wahl[leer[0]] = motive
             vergeben.update(motive)
     return wahl
 
@@ -146,22 +134,22 @@ def waehle(
 def hole(
     wurzel: Path,
     bestand: dict[str, dict[str, Any]],
-    wahl: dict[str, Wahl],
+    wahl: dict[str, list[str]],
     lege_ab: Ablage,
 ) -> None:
     """Legt je Aktion das erste brauchbare Bild ab; ohne eines hat sie keins mehr."""
-    for kennung, w in wahl.items():
+    for kennung, urls in wahl.items():
         eintrag = bestand[kennung]
         for feld in _FELDER:
             eintrag.pop(feld, None)
-        for url in w.urls:
+        for url in urls:
             try:
                 abgelegt = lege_ab(url, _bildordner(wurzel))
             except Exception as exc:  # noqa: BLE001 - ein Bild hält den Lauf nicht auf
                 log.warning("Bild %s nicht ladbar: %s", url, exc)
                 continue
             if abgelegt:
-                eintrag.update(zip(_FELDER, (*abgelegt, url, w.art), strict=True))
+                eintrag.update(zip(_FELDER, (*abgelegt, url), strict=True))
                 break
 
 

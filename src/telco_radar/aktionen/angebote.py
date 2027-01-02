@@ -75,7 +75,7 @@ def lies_angebote(
     """Die Angebote der Seite; ``url`` gilt, wo die KI keinen eigenen Link nennt.
 
     Eine leere Liste heißt: Hier läuft keine Aktion. Scheitert die KI oder ist ihre
-    Antwort kein JSON, wirft der Aufruf, damit die Seite als ungelesen gilt.
+    Antwort keine Liste, wirft der Aufruf, damit die Seite als ungelesen gilt.
     """
     anweisung = _ANWEISUNG.format(brand=marke)
     text = seite.text[:MAX_ZEICHEN_AN_DIE_KI]
@@ -88,7 +88,7 @@ def lies_angebote(
         text += "\n\nLINK-KANDIDATEN:\n" + "\n".join(liste)
     zeilen = extract_json(frage(anweisung, text))
     if not isinstance(zeilen, list):
-        return []
+        raise ValueError("KI-Antwort ist keine Liste")
     angebote = [
         {
             "headline": str(z["headline"]).strip(),

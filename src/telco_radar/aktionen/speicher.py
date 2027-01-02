@@ -22,7 +22,11 @@ Rücknahme des Umzugs den ganzen Bestand neu zusammen. Ab Februar 2027 entbehrli
 
 
 def lade_aktionen(wurzel: Path) -> tuple[list[dict[str, Any]], str]:
-    """Alle je gesehenen Aktionen und der Tag des letzten Laufs."""
+    """Alle je gesehenen Aktionen und der Tag des letzten Laufs.
+
+    Ist die Datei unlesbar, scheitert der Aufruf. Gälte sie als leer, würde der
+    nächste Lauf den Bestand überschreiben.
+    """
     daten = _lies(wurzel / _AKTIONEN)
     return daten.get("entries", []), daten.get("updated", "")
 
@@ -38,7 +42,11 @@ def speichere_aktionen(
 
 def lade_seitenstaende(wurzel: Path) -> dict[str, dict[str, str]]:
     """Je Seite der Fingerabdruck des letzten Laufs: Ohne Änderung keine KI-Anfrage."""
-    return _lies(wurzel / _SEITENSTAENDE)
+    try:
+        return _lies(wurzel / _SEITENSTAENDE)
+    except json.JSONDecodeError:
+        log.warning("Seitenstände unlesbar, alle Seiten werden neu gelesen")
+        return {}
 
 
 def speichere_seitenstaende(wurzel: Path, staende: dict[str, dict[str, str]]) -> None:
@@ -49,11 +57,7 @@ def speichere_seitenstaende(wurzel: Path, staende: dict[str, dict[str, str]]) ->
 def _lies(pfad: Path) -> dict[str, Any]:
     if not pfad.exists():
         return {}
-    try:
-        daten: dict[str, Any] = json.loads(pfad.read_text("utf-8"))
-    except json.JSONDecodeError:
-        log.warning("%s unlesbar, beginne leer", pfad.name)
-        return {}
+    daten: dict[str, Any] = json.loads(pfad.read_text("utf-8"))
     return daten
 
 

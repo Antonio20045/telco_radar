@@ -200,6 +200,13 @@ def _bestand(wurzel: Path) -> dict:
     return json.loads((wurzel / "data/state/promo_db.json").read_text("utf-8"))
 
 
+def _unlesbarer_bestand(wurzel: Path) -> Path:
+    datei = wurzel / "data/state/promo_db.json"
+    datei.parent.mkdir(parents=True)
+    datei.write_text("{halb geschrieben", "utf-8")
+    return datei
+
+
 def _gespeichert(wurzel: Path) -> dict[str, dict]:
     """Die Aktionen, wie Startseite, Wettbewerb, Suche und Newsletter sie bekommen."""
     return {e["headline"]: e for e in _bestand(wurzel)["entries"]}
@@ -352,7 +359,15 @@ def test_eine_vermutlich_beendete_aktion_steht_nicht_mehr_auf_der_seite(wurzel, 
 
 @pytest.mark.parametrize(
     "hindernis",
-    ["Seite weg", "Seite leer", "KI aus", "KI wirr", "ohne KI", "andere Seite"],
+    [
+        "Seite weg",
+        "Seite leer",
+        "KI aus",
+        "KI wirr",
+        "KI ohne Liste",
+        "ohne KI",
+        "andere Seite",
+    ],
 )
 def test_wer_nicht_gelesen_wurde_gilt_nicht_als_beendet(wurzel, netz, hindernis):
     netz.seiten = {ALPHA: [Angebot("Bonus")], ALPHA_HANDYS: [Angebot("Gerätedeal")]}
@@ -366,8 +381,27 @@ def test_wer_nicht_gelesen_wurde_gilt_nicht_als_beendet(wurzel, netz, hindernis)
         netz.ki_kaputt["lesen"] = httpx.Response(401)
     if hindernis == "KI wirr":
         netz.ki_kaputt["lesen"] = _ki_sagt("Dazu kann ich nichts sagen.")
+    if hindernis == "KI ohne Liste":
+        netz.ki_kaputt["lesen"] = _ki_sagt('{"fehler": "zu lang"}')
     _sammle(wurzel, TAG + timedelta(days=1), ki=hindernis != "ohne KI")
     assert _gespeichert(wurzel)["Bonus"]["status"] == "aktiv"
+
+
+@pytest.mark.parametrize("ki_an", [True, False], ids=["KI gestört", "ohne KI"])
+def test_eine_ungelesene_seite_kommt_am_naechsten_tag_dran(wurzel, netz, ki_an):
+    netz.seiten[ALPHA] = [Angebot("Bonus")]
+    netz.ki_kaputt["lesen"] = httpx.Response(401)
+    _sammle(wurzel, ki=ki_an)
+    netz.ki_kaputt.clear()
+    _sammle(wurzel, TAG + timedelta(days=1))
+    assert list(_karten(_seite(wurzel))) == ["Bonus"]
+
+
+def test_ein_unlesbarer_bestand_wird_nicht_ueberschrieben(wurzel, netz):
+    datei = _unlesbarer_bestand(wurzel)
+    with pytest.raises(ValueError):
+        _sammle(wurzel)
+    assert datei.read_text("utf-8") == "{halb geschrieben"
 
 
 def test_die_fassung_vor_dem_umzug_erkennt_den_bestand_wieder(wurzel, netz):
@@ -508,12 +542,25 @@ def test_die_staerkere_aktion_steht_vorn(wurzel, netz, vorteil):
         ),
         (ALPHA, {"hebel": 0, "tiefe": 3, "frist": "16.12.2026"}, 4, (0, 3, 2, 3, 2)),
         (ALPHA, {"hebel": 2, "tiefe": 2, "frist": "30.11.2026"}, 0, (2, 2, 2, 0, 0)),
+        (ALPHA, {"hebel": 2, "tiefe": 2, "frist": "6. Dezember"}, 0, (2, 2, 2, 0, 3)),
+        (ALPHA, {"hebel": 2, "tiefe": 2, "frist": "31.01."}, 0, (2, 2, 2, 0, 2)),
+        (ALPHA, {"hebel": 2, "tiefe": 2, "frist": "29.11. 11 Uhr"}, 0, (2, 2, 2, 0, 0)),
+        (
+            ALPHA,
+            {"hebel": 2, "tiefe": 2, "frist": "01.11. bis 31.12.2026"},
+            0,
+            (2, 2, 2, 0, 2),
+        ),
     ],
     ids=[
         "Netzbetreiber",
         "kleine Reichweite",
         "ganzer Markt zieht mit",
         "Frist vorbei",
+        "Frist mit Monatsnamen",
+        "Frist im nächsten Jahr",
+        "Frist ohne Jahr vorbei",
+        "Zeitspanne",
     ],
 )
 def test_die_punktzahl_folgt_der_festen_formel(
@@ -528,6 +575,16 @@ def test_die_punktzahl_folgt_der_festen_formel(
     _sammle(wurzel)
     erwartet = sum(g * a for g, a in zip((30, 25, 20, 15, 10), achsen, strict=True)) / 3
     assert _gespeichert(wurzel)["Geprüft"]["score"] == round(erwartet)
+
+
+def test_eine_dezemberfrist_ist_im_januar_vorbei(wurzel, netz):
+    netz.seiten = {
+        ALPHA: [Angebot("Vorbei", frist="31.12.")],
+        ALPHA_HANDYS: [Angebot("Läuft", frist="31.12.2027")],
+    }
+    _sammle(wurzel, date(2027, 1, 2))
+    vorbei, laeuft = (_gespeichert(wurzel)[t]["score"] for t in ("Vorbei", "Läuft"))
+    assert vorbei < laeuft
 
 
 def test_eine_nicht_mehr_beobachtete_marke_kostet_keine_ki_anfrage(wurzel, netz):
@@ -748,7 +805,6 @@ def test_die_karte_zeigt_das_bild_ihres_angebots(
     _sammle(wurzel)
     karte = _karten(_seite(wurzel))["Kinderuhr"]
     assert _bildbreite(karte) == breite
-    assert "Motiv der Aktionsseite" not in _text(karte)
 
 
 @pytest.mark.parametrize(
@@ -759,9 +815,7 @@ def test_die_karte_zeigt_das_bild_ihres_angebots(
     ],
     ids=["Bild der Seite", "Vorschaubild der Seite"],
 )
-def test_die_grosse_karte_zeigt_das_allgemeine_motiv_und_nennt_es_so(
-    wurzel, netz, motiv
-):
+def test_die_grosse_karte_zeigt_das_allgemeine_motiv(wurzel, netz, motiv):
     schwach = [Angebot("Gratis Kopfhörer"), Angebot("Flat halber Preis")]
     netz.seiten[ALPHA] = [Angebot("Stark", hebel=3), *schwach]
     netz.zusatz = motiv
@@ -771,7 +825,6 @@ def test_die_grosse_karte_zeigt_das_allgemeine_motiv_und_nennt_es_so(
         "Stark",
         "1000",
     )
-    assert "Motiv der Aktionsseite" in _text(stark)
     assert [_bildbreite(karte) for karte in andere] == [None, None]
 
 
@@ -901,6 +954,15 @@ def test_die_kopfzahl_zaehlt_nur_aktionen_der_wettbewerber(wurzel, netz):
     assert _text(kopf).startswith("3 Aktionen bei 2 Marken 3 neu diese Woche")
 
 
+def test_eine_marke_ohne_bestaetigte_aktion_wird_so_genannt(wurzel, netz):
+    netz.seiten = {ALPHA: [Angebot("Bonus")], BETA: [Angebot("Kinderuhr")]}
+    _sammle(wurzel)
+    netz.seiten[ALPHA] = []
+    _sammle(wurzel, TAG + timedelta(days=1))
+    namen = _texte(_seite(wurzel), ".promo-ruhe a")
+    assert namen == ["Alpha", "Gamma", "Epsilon", "Eigen"]
+
+
 def test_die_marktlage_zaehlt_marken_und_nicht_angebote(wurzel, netz):
     netz.seiten = {
         ALPHA: [
@@ -936,6 +998,12 @@ def test_ohne_bild_traegt_die_karte_den_kern_des_angebots(
     assert _texte(_seite(wurzel), ".pk-typo-zahl") == [kachel]
 
 
+def test_eine_aktion_ohne_bestimmte_art_nennt_keine(wurzel, netz):
+    netz.seiten[ALPHA] = [Angebot("20 GB geschenkt", mechanik="sonstiges")]
+    _sammle(wurzel)
+    assert "sonstiges" not in _text(_seite(wurzel))
+
+
 def test_zwei_karten_einer_marke_tragen_nicht_dieselbe_kachel(wurzel, netz):
     netz.seiten[ALPHA] = [
         Angebot("Jahrestarif: 10 € sparen", hebel=3),
@@ -953,6 +1021,8 @@ def test_zwei_karten_einer_marke_tragen_nicht_dieselbe_kachel(wurzel, netz):
         (10, None, []),
         (20, "28.12.2026", ["Endet bald"]),
         (20, "29.12.2026", []),
+        (30, "05.01.", ["Endet bald"]),
+        (30, "24. Dezember", []),
         (20, "nur kurze Zeit", []),
     ],
 )
@@ -1004,3 +1074,16 @@ def test_die_gebaute_website_zeigt_aktionen_bilder_bericht_und_quellen(website):
     assert "Mehrere Anbieter locken" in _text(seite.select_one("#promo-wochentext"))
     quellen = (website / "quellen.html").read_text("utf-8")
     assert ALPHA_HANDYS in quellen and "https://delta.test/aktionen" in quellen
+
+
+def test_ein_unlesbarer_bestand_steht_als_ausfall_auf_der_seite(wurzel):
+    _unlesbarer_bestand(wurzel)
+    shutil.copytree(REPO / "config", wurzel / "config", dirs_exist_ok=True)
+    (wurzel / "data/reports").mkdir()
+    html.render_site(wurzel / "site", wurzel / "data/reports", load_config(wurzel))
+    gebaut = (wurzel / "site/promo/index.html").read_text("utf-8")
+    seite = _text(BeautifulSoup(gebaut, "html.parser"))
+    assert "Die Aktionen sind gerade nicht lesbar." in seite
+    assert "bei keinem beobachteten" not in seite, (
+        "ein Ausfall ist kein leeres Ergebnis"
+    )
