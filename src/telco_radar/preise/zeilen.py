@@ -1,21 +1,8 @@
-"""Woran man eine Preiszeile und ihren Anbieter erkennt."""
+"""Woran man eine Preiszeile wiedererkennt."""
 
 from __future__ import annotations
 
 from collections import Counter
-
-
-def anbieter_schluessel(wert: str) -> str:
-    """Name der Anbieter-Dateien unter `teile/` zum Anbieter einer Zeile."""
-    wert = (wert or "").strip()
-    if wert.startswith(("Saturn/MediaMarkt", "MediaMarkt/Saturn")):
-        return "tarifwelt"
-    return {
-        "Vodafone": "vodafone",
-        "o2": "o2",
-        "Telekom": "telekom",
-        "congstar": "congstar",
-    }.get(wert, wert.lower())
 
 
 def zeilen_schluessel(zeile: dict) -> tuple:

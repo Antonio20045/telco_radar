@@ -46,9 +46,9 @@ from telco_radar.report.html import render_site; render_site(Path('/tmp/site'), 
 |---|---|
 | `config/*.yaml` | Watchlist, Fachpresse, Themenfelder, Settings, Promo-, Gerätequellen und -katalog, CTM-Fokus; kommen über `load_config()` |
 | `src/telco_radar/pipeline.py` | Sammeln → Delta → Analyse → Redaktion → Veröffentlichen |
-| `src/telco_radar/collect/` | RSS-, Newsroom-, JS-, JSON-Collector, HTTP mit robots.txt |
-| `src/telco_radar/dedupe.py` | Seen-Store und Frischefilter |
-| `src/telco_radar/analyze/` | Analysten, Editor, Wettbewerb, Differenzierung, CTM |
+| `src/telco_radar/collect/` | Abruf fremder Server mit robots.txt, Browser, Sammler der Geräte, Tarife und KI-Seiten |
+| `src/telco_radar/meldungen/` | Meldungen: Quellen lesen, Bekanntes aussortieren, Ereignisse bündeln, vorsortieren, bewerten, Themenseiten pflegen |
+| `src/telco_radar/analyze/` | Redaktion, Wettbewerb, Differenzierung, CTM |
 | `src/telco_radar/lieferzeit/` | Lieferzeiten, Sammeln bis Seite an einem Ort; **Vorbild für Bereiche** |
 | `src/telco_radar/aktionen/` | Aktionen der Anbieter („Promo“), Sammeln bis Seite an einem Ort |
 | `src/telco_radar/report/` | `render_site()`, Vorlagen, `style.css`, `app.js` (Vanilla JS) |

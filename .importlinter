@@ -79,13 +79,12 @@ forbidden_modules =
     telco_radar.aktionen
     telco_radar.analyze
     telco_radar.collect
-    telco_radar.dedupe
+    telco_radar.meldungen
     telco_radar.geraete_config
     telco_radar.geraete_model
     telco_radar.models
     telco_radar.newsletter
     telco_radar.pipeline
-    telco_radar.quellen_register
     telco_radar.tarif_bezug
     telco_radar.tarif_model
     telco_radar.tco_model
@@ -137,6 +136,41 @@ name = Aktionen importieren weder collect noch report
 type = forbidden
 source_modules =
     telco_radar.aktionen
+forbidden_modules =
+    telco_radar.collect
+    telco_radar.report
+    httpx
+
+[importlinter:contract:meldungen-eingang]
+name = Meldungen werden nur ueber ihren Eingang benutzt
+type = protected
+protected_modules =
+    telco_radar.meldungen.aehnlichkeit
+    telco_radar.meldungen.anlaesse
+    telco_radar.meldungen.anweisungen
+    telco_radar.meldungen.bewerten
+    telco_radar.meldungen.datum
+    telco_radar.meldungen.ereignisse
+    telco_radar.meldungen.feed
+    telco_radar.meldungen.fund
+    telco_radar.meldungen.gedaechtnis
+    telco_radar.meldungen.gruppen
+    telco_radar.meldungen.presseseite
+    telco_radar.meldungen.register
+    telco_radar.meldungen.sammeln
+    telco_radar.meldungen.schnittstelle
+    telco_radar.meldungen.themen
+    telco_radar.meldungen.themenspeicher
+    telco_radar.meldungen.vorsortieren
+    telco_radar.meldungen.zuordnung
+allowed_importers =
+    telco_radar.meldungen
+
+[importlinter:contract:meldungen-unabhaengig]
+name = Meldungen importieren weder collect noch report
+type = forbidden
+source_modules =
+    telco_radar.meldungen
 forbidden_modules =
     telco_radar.collect
     telco_radar.report

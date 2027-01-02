@@ -1,24 +1,14 @@
-"""Headless-browser newsroom collector (Playwright / Chromium).
+"""Öffnet eine Seite im Browser (Chromium), wenn ihr Inhalt erst dort entsteht.
 
-For operator press pages that are JavaScript-rendered (the article list is not
-in the static HTML). We render the operator's OWN page in headless Chromium,
-then reuse the exact same article-extraction heuristics as the static newsroom
-collector. Heavy resources (images/media/fonts) are blocked for speed.
-
-The run environment installs Chromium (see .github/workflows/radar.yml). If
-Playwright/Chromium is unavailable the source raises and is logged as a normal
-source failure - it never aborts the run.
+Bilder, Videos und Schriften werden nicht geladen. Fehlt der Browser, scheitert nur die
+Quelle, nie der Lauf.
 """
 
 from __future__ import annotations
 
 import logging
 import os
-from datetime import datetime
 
-from ..config import Source
-from ..models import Item
-from .newsroom import parse_newsroom_html
 from .http import BROWSER_UA, fetch
 
 log = logging.getLogger(__name__)
@@ -80,23 +70,6 @@ def render_html(url: str, timeout_s: float, ua: str) -> str:
             return page.content()
         finally:
             browser.close()
-
-
-def collect_newsroom_js(
-    source: Source,
-    region: str,
-    operator: str | None,
-    origin: str,
-    http_cfg: dict,
-    jetzt: datetime,
-) -> list[Item]:
-    timeout_s = float(
-        http_cfg.get("render_timeout_seconds", http_cfg.get("timeout_seconds", 25))
-    )
-    ua = http_cfg.get("user_agent", BROWSER_UA)
-    max_links = int(http_cfg.get("max_links_per_newsroom", 30))
-    html = render_html(source.url, timeout_s, ua)
-    return parse_newsroom_html(html, source, region, operator, origin, jetzt, max_links)
 
 
 def hole_html(url: str, art: str, http_cfg: dict) -> str:

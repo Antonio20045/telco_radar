@@ -62,6 +62,10 @@ log = logging.getLogger("tarifwelt-lauf")
 
 ANBIETER = "MediaMarkt/Saturn Tarifwelt"
 
+# Mit diesen Gruenden fehlt ein Angebot im Shop; jeder andere heisst, dass
+# wir es heute nicht lesen konnten.
+SHOP_SAGT_NEIN = ("nicht lieferbar", "waehlbar", "keine Tarife", "nicht vergleichbar")
+
 SPALTEN_TARIFWELT = [*SPALTEN, "shop_einmal_summe", "shop_monat_summe"]
 
 # Anbieterzeile des Lesers ("Saturn/MediaMarkt · o2-Netz") -> Netz der Antwort.
@@ -208,6 +212,7 @@ def main() -> int:
     alle_zeilen: list[dict] = []
     luecken: dict[str, int] = {}
     fehler: list[str] = []
+    ausgaenge: list[dict] = []
     je_modell: dict[str, dict] = {}
     modelle_gelesen = 0
     abgebrochen = False
@@ -241,6 +246,11 @@ def main() -> int:
         _AKTUELL["lauf"] = None
         for _, grund in ergebnis.luecken:
             lauf.luecke(grund)
+        if any(
+            all(nein not in grund for nein in SHOP_SAGT_NEIN)
+            for _, grund in ergebnis.luecken
+        ):
+            ausgaenge.append({"geraet": geraet, "ausgang": "fehler"})
         zeilen = [zeile_fuer_tabelle(b, geraet, lauf) for b in ergebnis.buendel]
         alle_zeilen.extend(zeilen)
         je_modell[modell_id] = {
@@ -286,12 +296,13 @@ def main() -> int:
         "zeilen_mit_gesamtkosten": mit_summe,
         "luecken": luecken,
         "fehler": fehler,
+        "ausgaenge": ausgaenge,
         # Jedes Listen-Modell mit Zeilenzahl und - ohne Zeilen - Grund.
         "je_modell": je_modell,
         # Der Slug aus der Shop-Adresse (quelle_url) ist der Pfad-Slug der
         # Liste, nicht der Listenschluessel: "15" ist xiaomi-15, "17"
         # xiaomi-17, "17-ultra" xiaomi-17-ultra, "17t" xiaomi-17t,
-        # "17t-pro" xiaomi-17t-pro. Das Tor verglich Slugs mit Schluesseln.
+        # "17t-pro" xiaomi-17t-pro.
         "slug_abgleich": {
             e[3]: schluessel for schluessel, e in MODELL_SLUGS.items()
         },

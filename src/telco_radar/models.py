@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import re
-from dataclasses import dataclass, field, asdict
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Optional
 from urllib.parse import urlsplit, urlunsplit, parse_qsl, urlencode
@@ -54,32 +54,6 @@ class Item:
                 )
             basis = normalize_url(self.url)
             self.id = hashlib.sha256(basis.encode("utf-8")).hexdigest()[:16]
-
-    def to_dict(self) -> dict:
-        d = asdict(self)
-        d["published"] = self.published.isoformat() if self.published else None
-        return d
-
-    @classmethod
-    def from_dict(cls, d: dict) -> "Item":
-        published = d.get("published")
-        if isinstance(published, str):
-            published = datetime.fromisoformat(published)
-        return cls(
-            title=d["title"],
-            url=d.get("url", ""),
-            source_name=d.get("source_name", ""),
-            region=d.get("region", "global"),
-            operator=d.get("operator"),
-            published=published,
-            summary=d.get("summary", ""),
-            origin=d.get("origin", "operator"),
-            source_url=d.get("source_url", ""),
-            image_url=d.get("image_url", ""),
-            volltext=d.get("volltext", ""),
-            sprache=d.get("sprache", ""),
-            id=d.get("id", ""),
-        )
 
     def age_days(self, now: datetime) -> Optional[float]:
         if self.published is None:

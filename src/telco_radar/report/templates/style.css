@@ -810,7 +810,7 @@ b,strong{font-weight:700}
   color:var(--red);margin-bottom:2px}
 .mz .ctm-satz{font-size:13.5px;margin:0 0 10px}
 
-/* Die weiteren Belege eines Ereignisses (analyze/clustering.py). Bewusst
+/* Die weiteren Belege eines Ereignisses (meldungen/ereignisse.py). Bewusst
    klein und unter der Meldung: sie sind der Nachweis, dass mehrere
    Redaktionen dieselbe Sache melden, nicht eine zweite Meldung. */
 .mz-belege{margin:2px 0 10px;padding-left:0;font-family:var(--sans);

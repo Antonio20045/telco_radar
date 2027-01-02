@@ -259,36 +259,23 @@ def test_der_aufrufanker_nimmt_die_kette_des_ankers_mit():
     assert llm._kette("pro", "klein") == ["pro", "klein", "noch-kleiner"]
 
 
-def test_die_analysten_stufe_reicht_ihren_anker_bis_zum_aufruf_durch(monkeypatch):
-    """Der Parameter nuetzt nur, wenn `analyze_region` ihn wirklich
-    weitergibt - eine Positivliste wie `_items_payload` vergisst so etwas
-    lautlos."""
-    from datetime import datetime, timezone
+def test_faellt_das_gute_modell_aus_bewertet_sein_eigener_ersatz(monkeypatch):
+    """Nicht der Ersatz der Redaktion: Bewerten braucht die meisten Aufrufe."""
+    from telco_radar import pipeline
 
-    from telco_radar.analyze import agents
-    from telco_radar.models import Item
+    modelle = pipeline.Modelle("pro", "pro", "flash", {}, "klein")
+    llm.set_fallback("pro", "gross")
+    gefragt = []
 
-    gesehen: dict = {}
+    def anbieter(system, user, modell, max_tokens, retries):
+        gefragt.append(modell)
+        if modell == "pro":
+            raise llm.LLMModelUnavailable("kein Guthaben")
+        return "Antwort"
 
-    def fake_complete(system, user, model, max_tokens=4096, ausweich=""):
-        gesehen["ausweich"] = ausweich
-        return '{"region_summary": "", "highlights": []}'
-
-    monkeypatch.setattr(agents, "complete", fake_complete)
-    agents.analyze_region(
-        "Europa",
-        [
-            Item(
-                title="t",
-                url="https://x/1",
-                source_name="Q",
-                published=datetime(2026, 8, 27, tzinfo=timezone.utc),
-            )
-        ],
-        model="pro",
-        ausweich="claude-haiku-4-5-20251001",
-    )
-    assert gesehen["ausweich"] == "claude-haiku-4-5-20251001"
+    monkeypatch.setattr(llm, "_dispatch", anbieter)
+    assert pipeline._meldungen_ki(modelle).gut("Anweisung", "Text") == "Antwort"
+    assert gefragt == ["pro", "klein"]
 
 
 def test_gleicher_analyst_und_editor_name_bekommt_den_redaktionsanker():
@@ -412,7 +399,7 @@ def test_ohne_usage_wird_nichts_gezaehlt(monkeypatch):
 
 def test_die_warnschwelle_schlaegt_erst_bei_erreichung_an(monkeypatch):
     """Die Schwelle warnt nur - was sie NICHT tut, steht in
-    tests/test_analyst_budget.py."""
+    tests/test_meldungen_bewerten.py."""
     monkeypatch.setenv("LLM_API_KEY", "k")
     monkeypatch.setenv("LLM_API_BASE", "https://example.invalid/v1")
     llm.budget_setzen(1.0, {"m": {"ein": 0.0, "aus": 1.0}})
