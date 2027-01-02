@@ -5380,7 +5380,7 @@ grFilterleiste('wr-abweichung', 'gr-wmehr');
     return n < D.klein ? 'nur ' + w : w;
   }
   /* werte[modell][wettbewerber] fuer den gewaehlten Zeitraum */
-  function werteAktuell() { return { zeilen: D.aktuell, tage: 0, aktuell: true }; }
+  function werteAktuell() { return { zeilen: D.aktuell, tage: 0 }; }
   function werteVonBis(v, b) {
     var idx = [];
     D.tage.forEach(function (t, i) { if (t >= v && t <= b) idx.push(i); });
@@ -5420,10 +5420,6 @@ grFilterleiste('wr-abweichung', 'gr-wmehr');
     var alle = zeile.classList.contains('gr-hm-zeile--alle');
     var y = parseFloat(zeile.getAttribute('data-y')) || 0;
     var da = [], fehlt = [];
-    /* Fehlt Vodafones Basis, sagt der Server den Grund einmal über dem Bild
-       (#hm-basis); die Zeile nennt in der Ansicht „aktuell“ keinen Preisgrund. */
-    var basisEl = document.getElementById('hm-basis');
-    var ohneBasis = erg.aktuell && basisEl ? basisEl.getAttribute('data-kurz') : '';
     [].forEach.call(zeile.querySelectorAll('.gr-pp-punkt'), function (p) {
       var name = p.getAttribute('data-anbieter');
       var j = D.w.indexOf(name);
@@ -5431,8 +5427,8 @@ grFilterleiste('wr-abweichung', 'gr-wmehr');
       if (!e) {
         p.setAttribute('hidden', 'hidden');
         p.classList.remove('gr-pp-duenn');
-        setzeTitel(p, name + ': ' + (ohneBasis || KEIN_PREIS));
-        if (!ohneBasis) fehlt.push(name);
+        setzeTitel(p, name + ': ' + KEIN_PREIS);
+        fehlt.push(name);
         return;
       }
       p.removeAttribute('hidden');
@@ -5503,8 +5499,6 @@ grFilterleiste('wr-abweichung', 'gr-wmehr');
       k.setAttribute('aria-pressed', String(k.getAttribute('data-zeit') === modus));
     });
     eigen.hidden = modus !== 'eigen';
-    var grund = document.getElementById('hm-basis');
-    if (grund) grund.hidden = !erg.aktuell;
     zeichne(erg);
     text(erg, v, b);
   }

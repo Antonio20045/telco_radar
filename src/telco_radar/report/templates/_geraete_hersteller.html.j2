@@ -30,9 +30,6 @@
     {% endfor %}
   </ul>
   <p class="gr-pp-einheit" id="hm-einheit" data-basis="{{ hm.einheit }}" aria-live="polite">{{ hm.einheit }} · Stand {{ hm.stand[8:] }}.{{ hm.stand[5:7] }}.{{ hm.stand[:4] }}</p>
-  {% if hm.basis_luecke %}
-  <p class="gr-hm-ohne gr-hm-basis" id="hm-basis" data-kurz="{{ hm.basis_kurz }}">{{ hm.basis_luecke }}</p>
-  {% endif %}
   <div class="gr-hm-richtung"><span>{{ hm.links }}</span><span>{{ hm.rechts }}</span></div>
   <div class="gr-pp-bild gr-pp-breit" data-mass="breit">{{ hm.svg_breit | safe }}</div>
   <div class="gr-pp-bild gr-pp-schmal" data-mass="schmal">{{ hm.svg_schmal | safe }}</div>

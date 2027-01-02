@@ -22,7 +22,6 @@ from __future__ import annotations
 import csv
 import logging
 import re
-from collections import Counter
 from pathlib import Path
 
 from ..geraete_model import zustand_aus_feldern, zustand_aus_titel
@@ -115,34 +114,6 @@ def _speicher(zeile: dict) -> int | None:
         return int(speicher)
     treffer = re.search(r"(\d+)\s*gb", (zeile.get("geraet") or "").lower())
     return int(treffer.group(1)) if treffer else None
-
-
-def rohzaehlung(repo_wurzel) -> dict:
-    """Die rohen Einmalzahlungs-Zeilen der Tabelle, unabhaengig vom Leser.
-
-    Zaehlt jede Zeile mit ``zahlweise`` „Einmalzahlung mit Tarif“ -
-    Zeilen, Gruppen (Geraet, Speicher mit demselben Namens-Fallback wie
-    der Leser), je Anbieter und je Abrufdatum. Gegen diese Zaehlung
-    haelt der Test den Leser: keine Zeile darf still verloren gehen,
-    egal wie gross die Tabelle des Tages ist."""
-    zeilen = 0
-    gruppen: set[tuple] = set()
-    je_anbieter: Counter = Counter()
-    je_datum: Counter = Counter()
-    with tabelle_pfad(repo_wurzel).open(newline="", encoding="utf-8") as handle:
-        for zeile in csv.DictReader(handle):
-            if (zeile.get("zahlweise") or "").strip() != ZAHLWEISE_EINMAL:
-                continue
-            zeilen += 1
-            gruppen.add(((zeile.get("geraet") or "").strip(), _speicher(zeile)))
-            je_anbieter[(zeile.get("anbieter") or "").strip()] += 1
-            je_datum[(zeile.get("abgerufen_am") or "").strip()] += 1
-    return {
-        "zeilen": zeilen,
-        "gruppen": len(gruppen),
-        "je_anbieter": je_anbieter,
-        "je_datum": je_datum,
-    }
 
 
 def _titel(geraet: str, speicher) -> str:

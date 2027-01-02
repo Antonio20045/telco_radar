@@ -34,7 +34,6 @@ from html import escape
 from . import geraete_zeitreihe_geometrie
 from .anbieter_farben import slug_fuer, stil_fuer
 from .geraete_hersteller_text import EIGEN, KLEIN, NBSP, prozent_text
-from .geraete_preisposition_preise import BASIS_KURZ, BASIS_TEXT, basis_luecke
 
 MAX_TICKS = 9
 TICK_SCHRITTE = (5, 10, 20, 25, 50, 100)
@@ -260,32 +259,12 @@ def zelle_werte(zeilen: list[dict]) -> list[float]:
     return [float(c["wert"]) for z in zeilen for c in z["zellen"] if not c["leer"]]
 
 
-def _ohne_basis(zeile: dict) -> dict:
-    """Die Zeile, deren leere Punkte den einen Grund tragen (Vodafone-Basis fehlt)
-    statt je ein „kein Preis“."""
-    return {
-        **zeile,
-        "zellen": [
-            {**c, "grund": BASIS_KURZ, "n_text": BASIS_KURZ} if c["leer"] else c
-            for c in zeile["zellen"]
-        ],
-    }
-
-
 def ergaenze(daten: dict, ach: dict | None) -> dict:
     """`daten` (aus `geraete_hersteller.aufbereiten`) um Achse, Legende und die
     zwei SVG erweitern. Die Achse kommt fertig herein, damit Bild und JSON
     dieselbe benutzen (Clean Code 1)."""
     if ach is None:
         return {**daten, "leer": True}
-    if basis_luecke(daten.get("basis") or []):
-        daten = {
-            **daten,
-            "basis_luecke": BASIS_TEXT,
-            "basis_kurz": BASIS_KURZ,
-            "ohne_spalte": [],
-            "zeilen": [_ohne_basis(z) for z in daten["zeilen"]],
-        }
     links, rechts = richtungstext()
     return {
         **daten,
