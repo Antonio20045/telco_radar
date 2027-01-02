@@ -1396,7 +1396,9 @@ def regel1_soll(daten: dict, http_cfg: dict, quellen: dict,
                    if not (namen & ist_namen))
     extra = sorted(ist_namen - alle_kandidaten)
     live["tarifwelt"] = {"soll_namen": alle_kandidaten,
-                         "soll_slugs": set(soll_je_slug),
+                         # Slugs der Shop-Adressen ("15"), nicht die
+                         # Listenschluessel ("xiaomi-15").
+                         "soll_slugs": {e[3] for e in MODELL_SLUGS.values()},
                          "anzahl": len(soll_je_slug)}
     luecken = luecken_text(teile_json, "tarifwelt")
     # Modelle ohne Zeilen sind in tarifwelt.json je Modell benannt
